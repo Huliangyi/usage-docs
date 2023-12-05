@@ -259,9 +259,11 @@ ohpm install
 
 **组件 AnyHeader**
 
+仅组件支持渲染，在 RNOH0.72.10 版本中需要给 List 类型子组件添加 bounces = {false}属性，否则无法触发本组件的下拉。（0.72.11 版本已解决）
+
 | 名称           | 说明                     | 类型   | 是否必填 | 原库平台 | 鸿蒙支持 |
 | -------------- | ------------------------ | ------ | -------- | -------- | -------- |
-| `primaryColor` | 刷新组件 Header 的主调色 | string | No       | Android  | 支持     |
+| `primaryColor` | 刷新组件 Header 的主调色 | string | No       | Android  | 不支持   |
 
 **组件 DefaultHeader/ClassicsHeader**
 
