@@ -90,6 +90,7 @@ const App = () => {
         }>
         <FlatList
           style={{flex: 1, height: '100%', width: '100%'}}
+          bounces={false}
           data={data}
           renderItem={renderItem}
           keyExtractor={item => item.id.toString()}
