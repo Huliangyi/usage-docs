@@ -16,7 +16,7 @@
 
 <!-- tabs:start -->
 
-**正在npm发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-image-picker/releases)中获取库tgz，通过使用本地依赖来安装本库。**
+**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-image-picker/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
 
 #### **yarn**
 
@@ -204,48 +204,48 @@ ohpm install
 
 ### Options
 
-| 名称                      | 说明                                       | 类型      | 是否必填 | 原库平台            | 鸿蒙支持 |
-| ----------------------- | ---------------------------------------- | ------- | ---- | --------------- | ---- |
-| mediaType               | photo or video or mixed(launchCamera on Android does not support 'mixed'). Web only supports 'photo' for now. | string  | yes  | iOS Android Web | yes  |
-| maxWidth                | To resize the image.                     | number  | no   | iOS Android     | no   |
-| maxHeight               | To resize the image.                     | number  | no   | iOS Android     | no   |
-| videoQuality            | low, medium, or high on iOS, low or high on Android. | string  | no   | iOS Android     | no   |
-| durationLimit           | Video max duration (in seconds).         | number  | no   | iOS Android     | no   |
-| quality                 | 0 to 1, photos.                          | number  | no   | iOS Android     | no   |
-| cameraType              | 'back' or 'front' (May not be supported in few android devices). | string  | no   | iOS Android     | no   |
-| includeBase64           | If true, creates base64 string of the image (Avoid using on large image files due to performance). | boolean | no   | iOS Android Web | no   |
-| includeExtra            | If true, will include extra data which requires library permissions to be requested (i.e. exif data). | boolean | no   | iOS Android     | no   |
-| saveToPhotos            | (Boolean) Only for launchCamera, saves the image/video file captured to public photo. | boolean | no   | iOS Android     | no   |
-| selectionLimit          | Supports providing any integer value. Use 0 to allow any number of files on iOS version >= 14 & Android version >= 13. Default is 1. | number  | no   | iOS Android Web | yes  |
-| presentationStyle       | Controls how the picker is presented. currentContext, pageSheet, fullScreen, formSheet, popover, overFullScreen, overCurrentContext. Default is currentContext. | string  | no   | iOS             | no   |
-| formatAsMp4             | Converts the selected video to MP4 (iOS Only). | boolean | no   | iOS             | no   |
-| assetRepresentationMode | A mode that determines which representation to use if an asset contains more than one. Possible values: 'auto', 'current', 'compatible'. Default is 'auto'. | boolean | no   | iOS             | no   |
+| 名称                    | 说明                                                                                                                                                            | 类型    | 是否必填 | 原库平台        | 鸿蒙支持 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | --------------- | -------- |
+| mediaType               | photo or video or mixed(launchCamera on Android does not support 'mixed'). Web only supports 'photo' for now.                                                   | string  | yes      | iOS Android Web | yes      |
+| maxWidth                | To resize the image.                                                                                                                                            | number  | no       | iOS Android     | no       |
+| maxHeight               | To resize the image.                                                                                                                                            | number  | no       | iOS Android     | no       |
+| videoQuality            | low, medium, or high on iOS, low or high on Android.                                                                                                            | string  | no       | iOS Android     | no       |
+| durationLimit           | Video max duration (in seconds).                                                                                                                                | number  | no       | iOS Android     | no       |
+| quality                 | 0 to 1, photos.                                                                                                                                                 | number  | no       | iOS Android     | no       |
+| cameraType              | 'back' or 'front' (May not be supported in few android devices).                                                                                                | string  | no       | iOS Android     | no       |
+| includeBase64           | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                              | boolean | no       | iOS Android Web | no       |
+| includeExtra            | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                           | boolean | no       | iOS Android     | no       |
+| saveToPhotos            | (Boolean) Only for launchCamera, saves the image/video file captured to public photo.                                                                           | boolean | no       | iOS Android     | no       |
+| selectionLimit          | Supports providing any integer value. Use 0 to allow any number of files on iOS version >= 14 & Android version >= 13. Default is 1.                            | number  | no       | iOS Android Web | yes      |
+| presentationStyle       | Controls how the picker is presented. currentContext, pageSheet, fullScreen, formSheet, popover, overFullScreen, overCurrentContext. Default is currentContext. | string  | no       | iOS             | no       |
+| formatAsMp4             | Converts the selected video to MP4 (iOS Only).                                                                                                                  | boolean | no       | iOS             | no       |
+| assetRepresentationMode | A mode that determines which representation to use if an asset contains more than one. Possible values: 'auto', 'current', 'compatible'. Default is 'auto'.     | boolean | no       | iOS             | no       |
 
 ### The Response Object
 
-| 名称           | 说明                                       | 类型      | 是否必填 | 原库平台            | 鸿蒙支持 |
-| ------------ | ---------------------------------------- | ------- | ---- | --------------- | ---- |
-| didCancel    | true if the user cancelled the process   | boolean | no   | iOS Android Web | yes  |
-| errorCode    | Check ErrorCode for all error codes      | string  | no   | iOS Android Web | no   |
-| errorMessage | Description of the error, use it for debug purpose only | string  | no   | iOS Android Web | no   |
-| assets       | Array of the selected media, refer to Asset Object | Asset   | no   | iOS Android Web | yes  |
+| 名称         | 说明                                                    | 类型    | 是否必填 | 原库平台        | 鸿蒙支持 |
+| ------------ | ------------------------------------------------------- | ------- | -------- | --------------- | -------- |
+| didCancel    | true if the user cancelled the process                  | boolean | no       | iOS Android Web | yes      |
+| errorCode    | Check ErrorCode for all error codes                     | string  | no       | iOS Android Web | no       |
+| errorMessage | Description of the error, use it for debug purpose only | string  | no       | iOS Android Web | no       |
+| assets       | Array of the selected media, refer to Asset Object      | Asset   | no       | iOS Android Web | yes      |
 
 ### Asset Object
 
-| 名称           | 说明                                       | 类型     | 是否必填 | 原库平台            | 鸿蒙支持 |
-| ------------ | ---------------------------------------- | ------ | ---- | --------------- | ---- |
-| base64       | The base64 string of the image (photos only) | string | no   | iOS Android Web | no   |
-| uri          | The file uri in app specific cache storage. Except when picking video from Android gallery where you will get read only content uri, to get file uri in this case copy the file to app specific storage using any react-native library. For web it uses the base64 as uri. | string | yes  | iOS Android Web | yes  |
-| originalPath | The original file path.                  | string | yes  | iOS Android Web | yes  |
-| width        | Asset dimensions                         | number | yes  | iOS Android Web | yes  |
-| height       | Asset dimensions                         | number | yes  | iOS Android Web | yes  |
-| fileSize     | The file size                            | number | yes  | iOS Android     | yes  |
-| type         | The file type                            | string | yes  | iOS Android     | yes  |
-| fileName     | The file name                            | string | yes  | iOS Android     | yes  |
-| duration     | The selected video duration in seconds   | number | no   | iOS Android     | yes  |
-| bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only) | number | no   | Android         | no   |
-| timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true | string | no   | iOS Android     | yes  |
-| id           | local identifier of the photo or video. On Android, this is the same as fileName | string | no   | iOS Android     | yes  |
+| 名称         | 说明                                                                                                                                                                                                                                                                       | 类型   | 是否必填 | 原库平台        | 鸿蒙支持 |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | --------------- | -------- |
+| base64       | The base64 string of the image (photos only)                                                                                                                                                                                                                               | string | no       | iOS Android Web | no       |
+| uri          | The file uri in app specific cache storage. Except when picking video from Android gallery where you will get read only content uri, to get file uri in this case copy the file to app specific storage using any react-native library. For web it uses the base64 as uri. | string | yes      | iOS Android Web | yes      |
+| originalPath | The original file path.                                                                                                                                                                                                                                                    | string | yes      | iOS Android Web | yes      |
+| width        | Asset dimensions                                                                                                                                                                                                                                                           | number | yes      | iOS Android Web | yes      |
+| height       | Asset dimensions                                                                                                                                                                                                                                                           | number | yes      | iOS Android Web | yes      |
+| fileSize     | The file size                                                                                                                                                                                                                                                              | number | yes      | iOS Android     | yes      |
+| type         | The file type                                                                                                                                                                                                                                                              | string | yes      | iOS Android     | yes      |
+| fileName     | The file name                                                                                                                                                                                                                                                              | string | yes      | iOS Android     | yes      |
+| duration     | The selected video duration in seconds                                                                                                                                                                                                                                     | number | no       | iOS Android     | yes      |
+| bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no       |
+| timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | yes      |
+| id           | local identifier of the photo or video. On Android, this is the same as fileName                                                                                                                                                                                           | string | no       | iOS Android     | yes      |
 
 ## 遗留问题
 

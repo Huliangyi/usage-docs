@@ -18,7 +18,7 @@
 
 <!-- tabs:start -->
 
-**正在npm发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)中获取库tgz，通过使用本地依赖来安装本库。**
+**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
 
 #### **yarn**
 
@@ -246,20 +246,20 @@ You should add `SafeAreaProvider` in your app root component. You may need to ad
 
 Note that providers should not be inside a View that is animated with Animated or inside a ScrollView since it can cause very frequent updates.
 
-| 名称               | 说明                                       | 类型     | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---------------- | ---------------------------------------- | ------ | ---- | ---- | ---- |
-| `Props`          | Accepts all View props. Has a default style of {flex: 1}. | object | no   | All  | yes  |
-| `initialMetrics` | Can be used to provide the initial value for frame and insets, this allows rendering immediatly. See optimization for more information on how to use this prop. | object | no   | All  | yes  |
+| 名称             | 说明                                                                                                                                                            | 类型   | 是否必填 | 原库平台 | 鸿蒙支持 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | -------- | -------- |
+| `Props`          | Accepts all View props. Has a default style of {flex: 1}.                                                                                                       | object | no       | All      | yes      |
+| `initialMetrics` | Can be used to provide the initial value for frame and insets, this allows rendering immediatly. See optimization for more information on how to use this prop. | object | no       | All      | yes      |
 
 **组件 SafeAreaView**
 
 `SafeAreaView` is a regular View component with the safe area insets applied as padding or margin.
 
-| 名称      | 说明                                       | 类型     | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ------- | ---------------------------------------- | ------ | ---- | ---- | ---- |
-| `Props` | Accepts all View props. Has a default style of {flex: 1}. | object | no   | All  | yes  |
-| `edges` | Sets the edges to apply the safe area insets to. Defaults to all. | array  | no   | All  | yes  |
-| `mode`  | Optional, padding (default) or margin. Apply the safe area to either the padding or the margin. | string | no   | All  | yes  |
+| 名称    | 说明                                                                                            | 类型   | 是否必填 | 原库平台 | 鸿蒙支持 |
+| ------- | ----------------------------------------------------------------------------------------------- | ------ | -------- | -------- | -------- |
+| `Props` | Accepts all View props. Has a default style of {flex: 1}.                                       | object | no       | All      | yes      |
+| `edges` | Sets the edges to apply the safe area insets to. Defaults to all.                               | array  | no       | All      | yes      |
+| `mode`  | Optional, padding (default) or margin. Apply the safe area to either the padding or the margin. | string | no       | All      | yes      |
 
 ## 遗留问题
 

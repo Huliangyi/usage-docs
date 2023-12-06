@@ -18,7 +18,7 @@
 
 <!-- tabs:start -->
 
-**正在npm发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-exception-handler/releases)中获取库tgz，通过使用本地依赖来安装本库。**
+**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-exception-handler/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
 
 #### **yarn**
 
@@ -340,16 +340,16 @@ ohpm install
 
 ## 静态方法
 
-| 名称                      | 说明           | 类型       | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ----------------------- | ------------ | -------- | ---- | ---- | ---- |
-| `setJSExceptionHandler` | 设置 JS 异常处理方法 | function | no   | All  | yes  |
-| `getJSExceptionHandler` | 获取 JS 异常处理方法 | function | no   | All  | yes  |
+| 名称                    | 说明                 | 类型     | 是否必填 | 原库平台 | 鸿蒙支持 |
+| ----------------------- | -------------------- | -------- | -------- | -------- | -------- |
+| `setJSExceptionHandler` | 设置 JS 异常处理方法 | function | no       | All      | yes      |
+| `getJSExceptionHandler` | 获取 JS 异常处理方法 | function | no       | All      | yes      |
 
 ## API
 
-| 名称                          | 说明               | 类型       | 是否必填 | 原库平台        | 鸿蒙支持 |
-| --------------------------- | ---------------- | -------- | ---- | ----------- | ---- |
-| `setNativeExceptionHandler` | 设置 native 异常处理方法 | function | no   | android，ios | yes  |
+| 名称                        | 说明                     | 类型     | 是否必填 | 原库平台     | 鸿蒙支持 |
+| --------------------------- | ------------------------ | -------- | -------- | ------------ | -------- |
+| `setNativeExceptionHandler` | 设置 native 异常处理方法 | function | no       | android，ios | yes      |
 
 ## 遗留问题
 
