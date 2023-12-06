@@ -18,6 +18,8 @@
 
 <!-- tabs:start -->
 
+**正在npm发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-SmartRefreshLayout/releases)中获取库tgz，通过使用本地依赖来安装本库。**
+
 #### **yarn**
 
 ```bash
