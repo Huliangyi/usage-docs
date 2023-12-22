@@ -1,4 +1,4 @@
-> 模板版本：v0.0.1
+> 模板版本：v0.1.1
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/datetimepicker</code> </h1>
@@ -12,24 +12,24 @@
     </a>
 </p>
 
+> [!tip] [Github 地址](https://github.com/react-native-oh-library/datetimepicker)
+
 ## 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/datetimepicker/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
-
 #### **yarn**
 
 ```bash
-yarn add xxx
+yarn add @react-native-oh-tpl/datetimepicker
 ```
 
 #### **npm**
 
 ```bash
-npm install xxx
+npm install @react-native-oh-tpl/datetimepicker
 ```
 
 <!-- tabs:end -->
@@ -37,7 +37,7 @@ npm install xxx
 下面的代码展示了这个库的基本使用场景：
 
 ```js
-import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePicker from '@react-native-oh-tpl/datetimepicker';
 
 export const App = () => {
   const [date, setDate] = useState(new Date(1598051730000));
@@ -101,7 +101,7 @@ export const App = () => {
 ```json
 "dependencies": {
     "rnoh": "file:../rnoh",
-    "rnoh-datetimepicker": "file:../../node_modules/@react-native-community/datetimepicker/harmony/datetimepicker.har"
+    "rnoh-datetimepicker": "file:../../node_modules/@react-native-oh-tpl/datetimepicker/harmony/datetimepicker.har"
   }
 ```
 
@@ -120,7 +120,7 @@ ohpm install
 ```json
 "dependencies": {
     "rnoh": "file:../rnoh",
-   "rnoh-datetimepicker": "file:../../node_modules/@react-native-community/datetimepicker/harmony/datetimepicker"
+   "rnoh-datetimepicker": "file:../../node_modules/@react-native-oh-tpl/datetimepicker/harmony/datetimepicker"
   }
 ```
 
@@ -198,14 +198,14 @@ import { createRNPackages } from '../RNPackagesFactory'
 
 @Builder
 function CustomComponentBuilder(ctx: ComponentBuilderContext) {
-  if (ctx.descriptor.type === SAMPLE_VIEW_TYPE) {
+  if (ctx.componentName === SAMPLE_VIEW_TYPE) {
     SampleView({
       ctx: ctx.rnohContext,
       tag: ctx.descriptor.tag,
       buildCustomComponent: CustomComponentBuilder
     })
   }
-+ else if (ctx.descriptor.type === DATETIME_PICKER_VIEW_TYPE) {
++ else if (ctx.componentName === DATETIME_PICKER_VIEW_TYPE) {
 +   RNDateTimePicker({
 +     ctx: ctx.rnohContext,
 +     tag: ctx.descriptor.tag,
