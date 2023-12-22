@@ -18,18 +18,16 @@
 
 <!-- tabs:start -->
 
-**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-video/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
-
 #### **yarn**
 
 ```bash
-yarn add xxx
+yarn add react-native-video@npm:@react-native-oh-tpl/react-native-video
 ```
 
 #### **npm**
 
 ```bash
-npm install xxx
+npm install react-native-video@npm:@react-native-oh-tpl/react-native-video
 ```
 
 <!-- tabs:end -->
@@ -52,7 +50,7 @@ function RNCVideoDemo() {
   const [txt, setTxt] = useState('empty');
   const [resizeMode, setResizeMode] = useState('none');
   const [posterResizeMode, setPosterResizeMode] = useState('cover');
-  const [seekSec, setSeekSec] = useState(5000);
+  const [seekSec, setSeekSec] = useState(5);
 
   const [onVideoLoad, setOnVideoLoad] = useState("onVideoLoad");
   const [onVideoLoadStart, setOnVideoLoadStart] = useState("onVideoLoadStart");
@@ -72,7 +70,8 @@ function RNCVideoDemo() {
                 padding: 0
               }}
             >
-       <Text style={styles.button} onPress={() => {  videoRef.current?.seek(5)}} >seek:5s</Text>
+       <Text style={styles.button_b} onPress={() => {  videoRef.current?.seek(3)}} >seek:3s</Text>
+		<Text style={styles.button_b} onPress={() => {  videoRef.current?.seek(5)}} >seek:5s</Text>
 	 </View>
 	<RNCVideo
         style={styles.video}
@@ -261,10 +260,10 @@ function CustomComponentBuilder(ctx: ComponentBuilderContext) {
       buildCustomComponent: CustomComponentBuilder
     })
   }
-+ else if (ctx.descriptor.type === RNC_VIDEO_TYPE) {
++ else if (ctx.componentName === RNC_VIDEO_TYPE) {
 +   RNCVideo({
 +     ctx: ctx.rnohContext,
-+     tag: ctx.descriptor.tag,
++     tag: ctx.tag,
 +     buildCustomComponent: CustomComponentBuilder
 +   })
 + }
