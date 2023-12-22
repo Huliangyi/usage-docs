@@ -18,18 +18,16 @@
 
 <!-- tabs:start -->
 
-**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-SmartRefreshLayout/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
-
 #### **yarn**
 
 ```bash
-yarn add xxx
+yarn add react-native-smartrefreshlayout@npm:@react-native-oh-tpl/react-native-smartrefreshlayout
 ```
 
 #### **npm**
 
 ```bash
-npm install xxx
+npm install react-native-smartrefreshlayout@npm:@react-native-oh-tpl/react-native-smartrefreshlayout
 ```
 
 <!-- tabs:end -->
@@ -236,29 +234,29 @@ import { createRNPackages } from '../RNPackagesFactory'
 
 @Builder
 function CustomComponentBuilder(ctx: ComponentBuilderContext) {
-  if (ctx.descriptor.type === SAMPLE_VIEW_TYPE) {
+  if (ctx.componentName === SAMPLE_VIEW_TYPE) {
     SampleView({
       ctx: ctx.rnohContext,
-      tag: ctx.descriptor.tag,
+      tag: ctx.tag,
       buildCustomComponent: CustomComponentBuilder
     })
   }
-+ else if (ctx.descriptor.type == SMART_REFRESH_CONTROL_TYPE){
++ else if (ctx.componentName == SMART_REFRESH_CONTROL_TYPE){
 +    SmartRefreshControl({
 +      ctx: ctx.rnohContext,
-+      tag: ctx.descriptor.tag,
++      tag: ctx.tag,
 +      buildCustomComponent: CustomComponentBuilder
 +    })
-+  } else if (ctx.descriptor.type == ANY_HEADER_TYPE){
++  } else if (ctx.componentName == ANY_HEADER_TYPE){
 +    RNCAnyHeader({
 +      ctx: ctx.rnohContext,
-+      tag: ctx.descriptor.tag,
++      tag: ctx.tag,
 +      buildCustomComponent: CustomComponentBuilder
 +    })
-+  } else if (ctx.descriptor.type == DEFAULT_HEADER_TYPE) {
++  } else if (ctx.componentName == DEFAULT_HEADER_TYPE) {
 +    RNCDefaultHeader({
 +      ctx: ctx.rnohContext,
-+      tag: ctx.descriptor.tag,
++      tag: ctx.tag,
 +      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }
