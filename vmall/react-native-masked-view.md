@@ -1,10 +1,10 @@
 > 模板版本：v0.1.1
 
 <p align="center">
-  <h1 align="center"> <code>masked-view</code> </h1>
+  <h1 align="center"> <code>@react-native-masked-view/masked-view</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/masked-view">
+    <a href="https://github.com/react-native-masked-view/masked-view">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://opensource.org/license/mit/">
@@ -37,7 +37,7 @@ npm install @react-native-oh-tpl/masked-view
 下面的代码展示了这个库的基本使用场景：
 
 ```js
-import MaskedView from "@react-native-oh-tpl/masked-view";
+import MaskedView from "@react-native-masked-view/masked-view";
 
 <MaskedView
   style={{ flex: 1, flexDirection: "row", height: "100%" }}
