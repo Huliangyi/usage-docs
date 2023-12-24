@@ -16,8 +16,6 @@
 
 ## 安装与使用
 
-**正在 npm 发布中，当前请先从仓库[Release](https://github.com/react-native-oh-library/react-native-qrcode-svg/releases)中获取库 tgz，通过使用本地依赖来安装本库。**
-
 进入到工程目录并输入以下命令：
 
 ```bash
@@ -70,7 +68,7 @@ render() {
 | `enableLinearGradient` | enables or disables linear gradient                                                                                       | boolean  | No       | All      | no       |
 | `linearGradient`       | array of 2 rgb colors used to create the linear gradient                                                                  | string[] | No       | All      | no       |
 | `gradientDirection`    | the direction of the linear gradient                                                                                      | string   | No       | All      | no       |
-| `logo`                 | Image source object. Ex. {uri: 'base64string'} or {require('pathToImage')}                                                |          | No       | All      | yes      |
+| `logo`                 | Image source object. Ex. {uri: 'base64string'} or {require('pathToImage')}                                                | object   | No       | All      | yes      |
 | `logoSize`             | Size of the imprinted logo. Bigger logo = less error correction in QR code                                                | number   | No       | All      | yes      |
 | `logoBackgroundColor`  | The logo gets a filled quadratic background with this color. Use 'transparent' if your logo already has its own backdrop. | string   | No       | All      | yes      |
 | `logoMargin`           | logo's distance to its wrapper                                                                                            | number   | No       | All      | yes      |
