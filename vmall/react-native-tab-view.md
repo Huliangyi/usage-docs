@@ -17,13 +17,13 @@
 正在 npm 发布中，当前请先从仓库Release中获取库 tgz，通过使用本地依赖来安装本库。
 
 ```bash
-yarn add xxx
+yarn add @react-native-oh-tpl/react-native-tab-view
 ```
 
 或者
 
 ```bash
-npm install xxx
+npm install @react-native-oh-tpl/react-native-tab-view
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -180,7 +180,7 @@ tabview是js库，依赖pagerview，原生不需要配置，只需配置好pager
 ```json
 "dependencies": {
     "rnoh": "file:../rnoh",
-    "rnoh-pager-view": "file:../../node_modules/react-native-pager-view/harmony/pager_view.har"
+    "rnoh-pager-view": "file:../../node_modules/@react-native-oh-tpl/react-native-pager-view/harmony/pager_view.har"
   }
 ```
 
@@ -199,7 +199,7 @@ ohpm install
 ```json
 "dependencies": {
     "rnoh": "file:../rnoh",
-    "rnoh-pager-view": "file:../../node_modules/react-native-pager-view/harmony/pager_view"
+    "rnoh-pager-view": "file:../../node_modules/@react-native-oh-tpl/react-native-pager-view/harmony/pager_view"
   }
 ```
 
