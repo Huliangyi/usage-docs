@@ -1,4 +1,4 @@
-> 模板版本：v0.0.1
+> 模板版本：v0.1.1
 
 <p align="center">
   <h1 align="center"> <code>react-native-tab-view</code> </h1>
@@ -13,8 +13,6 @@
 </p>
 
 ## 安装与使用
-
-正在 npm 发布中，当前请先从仓库Release中获取库 tgz，通过使用本地依赖来安装本库。
 
 ```bash
 yarn add @react-native-oh-tpl/react-native-tab-view
@@ -284,9 +282,9 @@ function CustomComponentBuilder(ctx: ComponentBuilderContext) {
       buildCustomComponent: CustomComponentBuilder
     })
   }
-+ else if(ctx.descriptor.type === PAGER_VIEW_TYPE){
++ else if(ctx.componentName === PAGER_VIEW_TYPE){
 +   RNCViewPager({
-+     tag:ctx.descriptor.tag,
++     tag:ctx.tag,
 +     ctx:ctx.rnohContext,
 +     buildCustomComponent:CustomComponentBuilder
 +   })
