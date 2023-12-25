@@ -59,27 +59,28 @@ render() {
 
 ## 属性
 
-| 名称                   | 说明                                                                                                                      | 类型     | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | -------- |
-| `size`                 | Size of rendered image in pixels                                                                                          | number   | No       | All      | yes      |
-| `value`                | String Value of the QR code                                                                                               | string   | yes      | All      | yes      |
-| `color`                | Color of the QR code                                                                                                      | string   | No       | All      | yes      |
-| `backgroundColor`      | Color of the background                                                                                                   | string   | No       | All      | yes      |
-| `enableLinearGradient` | enables or disables linear gradient                                                                                       | boolean  | No       | All      | no       |
-| `linearGradient`       | array of 2 rgb colors used to create the linear gradient                                                                  | string[] | No       | All      | no       |
-| `gradientDirection`    | the direction of the linear gradient                                                                                      | string   | No       | All      | no       |
-| `logo`                 | Image source object. Ex. {uri: 'base64string'} or {require('pathToImage')}                                                | object   | No       | All      | yes      |
-| `logoSize`             | Size of the imprinted logo. Bigger logo = less error correction in QR code                                                | number   | No       | All      | yes      |
-| `logoBackgroundColor`  | The logo gets a filled quadratic background with this color. Use 'transparent' if your logo already has its own backdrop. | string   | No       | All      | yes      |
-| `logoMargin`           | logo's distance to its wrapper                                                                                            | number   | No       | All      | yes      |
-| `logoBorderRadius`     | the border-radius of logo image (Android is not supported)                                                                | number   | No       | ios      | no       |
-| `quietZone`            | quiet zone around the qr in pixels (useful when saving image to gallery)                                                  | number   | No       | All      | yes      |
-| `getRef`               | Get SVG ref for further usage                                                                                             | callback | No       | All      | 不涉及   |
-| `ecl`                  | Error correction level                                                                                                    | string   | No       | All      | yes      |
-| `onError(error)`       | Callback fired when exception happened during the code generating process                                                 | callback | No       | All      | 不涉及   |
+| 名称                   | 说明                                                                                                                      | 类型     | 是否必填 | 原库平台 | 鸿蒙支持           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ------------------ |
+| `size`                 | Size of rendered image in pixels                                                                                          | number   | No       | All      | yes 不支持动态更新 |
+| `value`                | String Value of the QR code                                                                                               | string   | yes      | All      | yes                |
+| `color`                | Color of the QR code                                                                                                      | string   | No       | All      | yes                |
+| `backgroundColor`      | Color of the background                                                                                                   | string   | No       | All      | yes                |
+| `enableLinearGradient` | enables or disables linear gradient                                                                                       | boolean  | No       | All      | no                 |
+| `linearGradient`       | array of 2 rgb colors used to create the linear gradient                                                                  | string[] | No       | All      | no                 |
+| `gradientDirection`    | the direction of the linear gradient                                                                                      | string   | No       | All      | no                 |
+| `logo`                 | Image source object. Ex. {uri: 'base64string'} or {require('pathToImage')}                                                | object   | No       | All      | yes                |
+| `logoSize`             | Size of the imprinted logo. Bigger logo = less error correction in QR code                                                | number   | No       | All      | yes                |
+| `logoBackgroundColor`  | The logo gets a filled quadratic background with this color. Use 'transparent' if your logo already has its own backdrop. | string   | No       | All      | yes                |
+| `logoMargin`           | logo's distance to its wrapper                                                                                            | number   | No       | All      | yes                |
+| `logoBorderRadius`     | the border-radius of logo image (Android is not supported)                                                                | number   | No       | ios      | no                 |
+| `quietZone`            | quiet zone around the qr in pixels (useful when saving image to gallery)                                                  | number   | No       | All      | yes 不支持动态更新 |
+| `getRef`               | Get SVG ref for further usage                                                                                             | callback | No       | All      | 不涉及             |
+| `ecl`                  | Error correction level                                                                                                    | string   | No       | All      | yes                |
+| `onError(error)`       | Callback fired when exception happened during the code generating process                                                 | callback | No       | All      | 不涉及             |
 
 ## 遗留问题
 
+- [ ] size、quietZone 属性暂不支持动态更新
 - [ ] 部分属性未实现鸿蒙化
 
 ## 其他
