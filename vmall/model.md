@@ -251,7 +251,7 @@ ohpm install
 
 （填入相关权限配置）
 
- **以下属性、静态方法、API 需要检查说明中手机平台描述，例如已支持鸿蒙的接口并且说明中提到 ios 和 android，那么需要检查是否补充harmony进到描述中。示例如下**（删除） 
+ **以下属性、静态方法、API 需要检查说明中手机平台描述，例如已支持鸿蒙的接口并且说明中提到 ios 和 android，那么需要检查是否补充harmony进到描述中。示例如下（删除）** 
 
  ```
  // 原描述
@@ -259,7 +259,7 @@ ohpm install
  // 修改后
  Needed for Android and harmony to work properly with assets, iOS will ignore it.
  ```
-
+（删除）
 ## 属性（如有）
 
 | 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
@@ -296,7 +296,3 @@ ohpm install
 本项目基于 [XXX License (XXX)](https://github.com/xxx/xxx/blob/main/LICENSE.md) ，请自由地享受和参与开源。
 
 例子：本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。(删除)
-
- ```
-
- ```
