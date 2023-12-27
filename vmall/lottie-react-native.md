@@ -228,7 +228,7 @@ ohpm install
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name   | Description                                                                                                                                                                             | Type     | Required | Platform | Harmony |
+| Name   | Description                                                                                                                                                                             | Type     | Required | Platform | HarmonyOS Support |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ------- |
 | play   | Play the animation all the way through, at the speed specified as a prop. It can also play a section of the animation (not available on web) when called as play(startFrame, endFrame). | function | No       | All      | Yes     |
 | reset  | Reset the animation back to 0 progress.                                                                                                                                                 | function | No       | All      | Yes     |
