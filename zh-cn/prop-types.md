@@ -44,7 +44,7 @@ MyComponent.propTypes = {
 
 optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 ```
-### 兼容性章节
+### 兼容性
 
 在下述版本验证通过:
 1. ide: 4.1.3.313 
@@ -53,10 +53,8 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
    Rom: 2.0.0.51 (SP22C00E52R1P17log)
 3. rnoh: 0.72.11   
 
-### 接口章节
-[prop-types 源库地址](https://github.com/facebook/prop-types/tree/v15.8.1)
-
-## 属性
+#### 属性
+详情见 [prop-types 源库地址](https://github.com/facebook/prop-types/tree/v15.8.1)
 
 | 名称 | 说明 | 类型 | 是否必填 | 鸿蒙支持 |
 | ---- | ---- | ---- | -------- | -------- |
