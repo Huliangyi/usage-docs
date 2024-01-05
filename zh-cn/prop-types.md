@@ -1,4 +1,4 @@
-> 模板版本：v0.0.1
+> 模板版本：v0.1.2
 
 <p align="center">
   <h1 align="center"> <code>prop-types</code> </h1>
@@ -46,13 +46,13 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 ```
 ### 兼容性
 
-在下述版本验证通过:
-1. ide: 4.1.3.313 
-   sdk: openharomy (Api11) 4.1.0.53
-2. 测试设备: Mate40 Pro (NOH-AN00)
+在下述版本验证通过: 
+   ide: 4.1.3.313 
+   sdk: openharmony (Api11) 4.1.0.53 
+   测试设备: Mate40 Pro (NOH-AN00)
    Rom: 2.0.0.51 (SP22C00E52R1P17log)
-3. rnoh: 0.72.11   
-
+   rnoh: 0.72.11 
+   
 #### 属性
 详情见 [prop-types 源库地址](https://github.com/facebook/prop-types/tree/v15.8.1)
 
@@ -76,8 +76,6 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 | objectOf | 约束属性为具有指定类型属性值的对象 | function | NO | yes |
 | shape | 约束属性为指定构成方式的对象 | function | NO | yes |
 | exact | 约束属性包含指定属性 | function | NO | yes |
-
-
 
 ## 遗留问题
 
