@@ -31,7 +31,12 @@ npm install @react-navigation/stack@6.3.19
 <!-- tabs:end -->
 ## 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+在下述版本验证通过：
+
+    DevEco Studio: 4.1.3.313
+    OH SDK: 4.1.0.52 (API11)
+    ROM: 2.0.0.52(SP22C00E52R1P17log)
+    RNOH: 0.72.11
 
 ## 方法
 
