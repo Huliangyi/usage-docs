@@ -40,7 +40,7 @@ npm install @react-navigation/native@6.1.9
 
 ## 属性
 
-详细请查看 [react-navigation/native 的文档介绍](https://reactnavigation.org/docs/navigation-container)
+以下属性已验证，更多属性详情请查看 [react-navigation/native 的文档介绍](https://reactnavigation.org/docs/navigation-container)
 
 **NavigationContainer**：
 
