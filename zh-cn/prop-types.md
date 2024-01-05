@@ -48,8 +48,12 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 ```
 ### 兼容性
 
-在下述版本验证通过: 
-  1. IDE:Deveco Studio 4.1.3.413; SDK: OpenHarmony (Api11) 4.1.0.53;测试设备: Mate40 Pro (NOH-AN00);rom: 2.0.0.52 (SP22C00E52R1P17log);RNOH: 0.72.11。
+在下述版本验证通过:
+  1. IDE:Deveco Studio 4.1.3.412
+     SDK: OpenHarmony (Api11) 4.1.0.53
+     测试设备: Mate40 Pro (NOH-AN00)
+     Rom: 2.0.0.52 (SP22C00E52R1P17log)
+     RNOH: 0.72.11
 
 #### 属性
 
