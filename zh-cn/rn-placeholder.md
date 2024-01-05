@@ -14,6 +14,8 @@
 
 ## 安装与使用
 
+> [!tip] 因原作者未发布最新的组件版本到 npm 仓，如果 package.json 中 peerDependencies 依赖 react 版本与项目 react 版本不一致会产生依赖冲突。npm 安装需要引入--legacy-peer-deps 标志绕过 peerDependencies 自动安装
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -22,6 +24,12 @@
 
 ```bash
 yarn add rn-placeholder
+```
+
+#### **npm**
+
+```bash
+npm install rn-placeholder
 ```
 
 <!-- tabs:end -->
@@ -64,7 +72,7 @@ It's the wrapper around all of the other components. Using alone will not produc
 **_Animations_**
 | 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
 | --------- | -------------------------------------------------- | ------------- | -------- | -------- | -------- |
-| Fade | AThis is the base animation that makes the placeholder become clearer on a specified interval| ComponentType | no | All | Yes |
+| Fade | This is the base animation that makes the placeholder become clearer on a specified interval| ComponentType | no | All | Yes |
 | ShineOverlay | This applies a tiny overlay from left to right of the placeholder. It's pretty neat but it has the drawback to only work without style customization: only on white background with gray lines |ComponentType| no | All | Yes |
 | Shine | The shine animation is an attempt to overcome the overlay problem of the ShineOverlay animation by animating only the differnt part of the placeholder | ComponentType | no | All | Yes |
 | Loader | A simple placeholder animation based on the standard loader (ActivityIndicator) of each platforms | ComponentType | no | All | Yes |
@@ -87,14 +95,16 @@ A PlaceholderLine is one of the two basic and visual components of a placeholder
 
 A PlaceholderMedia is the second of the two basic and visual components of a placeholder. It can be used a single placeholder like following:
 
-| 名称    | 说明                                                     | 类型   | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ------- | -------------------------------------------------------- | ------ | -------- | -------- | -------- |
-| size    | The media size (height / width), default is 40           | number | no       | All      | Yes      |
-| isRound | Defines if the media is rounded or not, default is false | string | no       | All      | Yes      |
-| color   | The media color, default is #efefef                      | number | no       | All      | Yes      |
-| style   | Customize the style of the underlying View component     | object | no       | All      | Yes      |
+| 名称    | 说明                                                     | 类型    | 是否必填 | 原库平台 | 鸿蒙支持 |
+| ------- | -------------------------------------------------------- | ------- | -------- | -------- | -------- |
+| size    | The media size (height / width), default is 40           | number  | no       | All      | Yes      |
+| isRound | Defines if the media is rounded or not, default is false | boolean | no       | All      | Yes      |
+| color   | The media color, default is #efefef                      | string  | no       | All      | Yes      |
+| style   | Customize the style of the underlying View component     | object  | no       | All      | Yes      |
 
 ## 遗留问题
+
+- [ ] package.json 中 peerDependencies 依赖 react 版本与项目 react 版本不一致会产生依赖冲突，此问题只会导致 npm 安装依赖报错，不对组件功能造成影响。源库此问题 issues: [issue#226](https://github.com/mfrachet/rn-placeholder/issues/226)
 
 ## 其他
 
