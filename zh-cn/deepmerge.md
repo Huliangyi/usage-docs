@@ -81,15 +81,11 @@ deepmerge(x, y) // => output
 
  在下述版本验证通过：
 
- IDE：DevEco Studio 4.1.3.413
- 
- SDK：OpenHarmony(api11) 4.1.0.53
-
- 测试设备：Mate40 Pro(NOH-AN00)
-
- ROM：2.0.0.52(SP22C00E52R1P17log)
-
- RNOH：0.72.11
+ 1. IDE：DevEco Studio 4.1.3.412
+    SDK：OpenHarmony(api11) 4.1.0.53
+    测试设备：Mate40 Pro(NOH-AN00)
+    ROM：2.0.0.52(SP22C00E52R1P17log)
+    RNOH：0.72.11
 
 ## API
 
