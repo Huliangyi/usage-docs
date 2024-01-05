@@ -82,9 +82,13 @@ deepmerge(x, y) // => output
  在下述版本验证通过：
 
  ide:4.1.3.413
+ 
  sdk:openharmony(api11) 4.1.0.53
+
  测试设备：Mate40 Pro(NOH-AN00)
+
  rom:204.1.0.52(C00E52R1P17log)
+
  rnoh:0.72.11
 
 ## API
