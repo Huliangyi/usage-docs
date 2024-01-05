@@ -33,10 +33,9 @@ npm install @react-navigation/stack@6.3.19
 
 在下述版本验证通过：
 
-    DevEco Studio: 4.1.3.313
-    OH SDK: 4.1.0.52 (API11)
-    ROM: 2.0.0.52(SP22C00E52R1P17log)
-    RNOH: 0.72.11
+1. DevEco Studio: 4.0.3.700; SDK: OpenHarmony(API10) 4.0.10.15; 测试设备: Mate 40 Pro(NOH-AN00); ROM: 4.0.0.66(SP3C00E73R1P14log); RNOH: 0.72.10
+2. DevEco Studio: 4.1.3.313; SDK: OpenHarmony(API11) 4.1.0.52; 测试设备: Mate 40 Pro(NOH-AN00); ROM: 2.0.0.51(SP22C00E52R1P17log); RNOH: 0.72.11
+3. DevEco Studio: 4.1.3.313; SDK: OpenHarmony(API11) 4.1.0.52; 测试设备: Mate 40 Pro(NOH-AN00); ROM: 2.0.0.52(SP22C00E52R1P17log); RNOH: 0.72.11
 
 ## 方法
 
