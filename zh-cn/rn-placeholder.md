@@ -63,7 +63,7 @@ const App = () => (
 
 在下述版本验证通过:
 
-ide:4.1.3.412,sdk:4.1.0.53,rom:204.1.0.52(C00E52R1P17log),rnoh:0.72.11
+1. IDE: Deveco Studio 4.1.3.412;SDK: OpenHarmony (Api11) 4.1.0.53;测试设备: Mate40 Pro (NOH-AN00);ROM: 2.0.0.52(SP22C00E52R1P17log);RNOH: 0.72.11;
 
 ## 属性
 
