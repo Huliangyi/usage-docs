@@ -9,6 +9,8 @@
     </a>
 </p>
 
+> [!tip] [Github 地址](https://github.com/facebook/prop-types/tree/v15.8.1)
+
 ## 安装与使用
 
 #### **yarn**
@@ -47,14 +49,13 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 ### 兼容性
 
 在下述版本验证通过: 
-   ide: 4.1.3.313 
+   ide: 4.1.3.413
    sdk: openharmony (Api11) 4.1.0.53 
    测试设备: Mate40 Pro (NOH-AN00)
-   Rom: 2.0.0.51 (SP22C00E52R1P17log)
+   Rom: 2.0.0.52 (SP22C00E52R1P17log)
    rnoh: 0.72.11 
    
 #### 属性
-详情见 [prop-types 源库地址](https://github.com/facebook/prop-types/tree/v15.8.1)
 
 | 名称 | 说明 | 类型 | 是否必填 | 鸿蒙支持 |
 | ---- | ---- | ---- | -------- | -------- |
