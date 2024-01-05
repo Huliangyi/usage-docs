@@ -67,6 +67,8 @@ ide:4.1.3.412,sdk:4.1.0.53,rom:204.1.0.52(C00E52R1P17log),rnoh:0.72.11
 
 ## 属性
 
+Github链接：https://github.com/mfrachet/rn-placeholder
+
 **组件 Placeholder**
 
 It's the wrapper around all of the other components. Using alone will not produce anything interesting. You have put some line or media inside to make it powerful.It accepts all the props of a React Native View plus:
