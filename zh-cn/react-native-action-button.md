@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   1. IDE:4.1.3.313;
      SDK:4.1.0.53;
      测试设备：Mate40 pro(NOH-AN00);
-     Rom: NOH-AN00 204.1.0.52(C00E52R1P17);
+     Rom:2.0.0.52(C00E52R1P17log);
      RNOH:0.72.11。
 
 ## 属性
