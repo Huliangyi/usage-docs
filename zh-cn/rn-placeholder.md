@@ -67,7 +67,7 @@ ide:4.1.3.412,sdk:4.1.0.53,rom:204.1.0.52(C00E52R1P17log),rnoh:0.72.11
 
 ## 属性
 
-Github链接：https://github.com/mfrachet/rn-placeholder
+详情见 [Placeholder 源库地址](https://github.com/mfrachet/rn-placeholder)
 
 **组件 Placeholder**
 
