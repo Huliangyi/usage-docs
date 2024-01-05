@@ -44,11 +44,18 @@ MyComponent.propTypes = {
 
 optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 ```
-### 兼容性
+### 验证版本
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+在下述版本验证通过:
+1. ide: 4.1.3.313 
+   sdk: openharomy (Api11) 4.1.0.53
+2. 测试设备: Mate40 Pro (NOH-AN00)
+   Rom: 2.0.0.51 (SP22C00E52R1P17log)
+3. rnoh: 0.72.11   
 
 ## 属性
+详情查看[prop-types 源库地址](https://github.com/facebook/prop-types/tree/v15.8.1)
+
 | 名称 | 说明 | 类型 | 是否必填 | 鸿蒙支持 |
 | ---- | ---- | ---- | -------- | -------- |
 | any | 约束属性为任意类型 | Attribute | NO | yes |
