@@ -1,4 +1,4 @@
-> 模板版本：v0.0.1
+> 模板版本：v0.1.2
 
 <p align="center">
   <h1 align="center"> <code>rn-section-list-get-item-layout</code> </h1>
@@ -74,6 +74,9 @@ class MyComponent extends React.Component {
  1. IDE：DevEco Studio 4.1.3.313;SDK：OpenHarmony(api11) 4.1.0.52;测试设备：Mate40 Pro(NOH-AN00);ROM：2.0.0.51(SP22C00E52R1P17log);RNOH：0.72.11
 
 ## API
+
+详情见 [rn-section-list-get-item-layout源库地址](https://github.com/jsoendermann/rn-section-list-get-item-layout)
+
 | 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
 | ---- | ---- | ---- | -------- | -------- | -------- |
 | sectionListGetItemLayout({getItemHeight, getSeparatorHeight, getSectionHeaderHeight,getSectionFooterHeight,listHeaderHeight}) |This package provides a function that helps you construct the getItemLayout function for your SectionLists. For an explanation of why this exists, see this post. It's meant to be used like this | function | Yes | / | Yes |
