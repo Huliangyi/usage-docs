@@ -1,4 +1,4 @@
-> 模板版本：v0.0.1
+> 模板版本：v0.1.2
 
 <p align="center">
   <h1 align="center"> <code>rn-placeholder</code> </h1>
@@ -11,6 +11,8 @@
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
+
+> [!tip] [Github 地址](https://github.com/mfrachet/rn-placeholder)
 
 ## 安装与使用
 
@@ -31,8 +33,6 @@ yarn add rn-placeholder
 ```bash
 npm install rn-placeholder
 ```
-
-<!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -56,6 +56,14 @@ const App = () => (
   </Placeholder>
 );
 ```
+
+## 约束与限制
+
+### 兼容性
+
+在下述版本验证通过:
+
+ide:4.1.3.412,sdk:4.1.0.53,rom:204.1.0.52(C00E52R1P17log),rnoh:0.72.11
 
 ## 属性
 
