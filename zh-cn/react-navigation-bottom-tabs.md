@@ -46,7 +46,7 @@ npm install @react-navigation/bottom-tabs@6.5.11
 
 ## 属性
 
-详细请查看 [react-navigation/bottom-tabs 的文档介绍](https://reactnavigation.org/docs/bottom-tab-navigator)
+以下属性已验证，更多属性详情请查看 [react-navigation/bottom-tabs 的文档介绍](https://reactnavigation.org/docs/bottom-tab-navigator)
 
 **Navigator**：
 
