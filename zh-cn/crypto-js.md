@@ -531,8 +531,8 @@ export default CryptoJSDemo;
 
 crypto-js组件在鸿蒙环境内没有全局的crypto模块，导致crypto-js组件内的以下能力有限制。
 1. WordArray.random(),pad/Iso10126.pad()接口不支持；
-2. PasswordBaseCipher.encrypt,PasswordBaseCipher.decrypt,kdf/OpenSSL.execute接口需要传入salt参数才可用；
-3. AES,DES,TripleDES,RC4,RC4Drop,Rabbit,RabbitLegacy等算法不支持传入字符串格式密码，只接受WordArray格式密码。
+2. PasswordBaseCipher.encrypt(),PasswordBaseCipher.decrypt(),kdf/OpenSSL.execute()接口需要传入salt参数才可用；
+3. AES,DES,TripleDES,RC4,RC4Drop,Rabbit,RabbitLegacy等算法的加解密方法不支持传入字符串格式密码，只接受WordArray格式密码。
 
 ## 其他
 
