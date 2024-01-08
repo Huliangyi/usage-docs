@@ -116,27 +116,27 @@ const Box = styled.div`
 
 **API layout**
 
-| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---- | ---- | ---- | -------- | -------- | -------- |
+| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |备注 |
+| ---- | ---- | ---- | -------- | -------- | -------- |-------- |
 | width | 宽度 | prop | No | / | Yes |
 | height | 高度 | prop | No | /  | Yes |
-| display | 显示类型 | prop | No | / | 与android效果一致，设置后均无效果 |
+| display | 显示类型 | prop | No | / |Yes| 与android、ios效果一致，设置后均无效果 |
 | minWidth | 最小宽度 | prop | No | /  | Yes |
 | minHeight | 最小高度 | prop | No | /  | Yes |
 | maxHeight |最大高度 | prop | No | / | Yes |
 | size | 大小 | prop | No | /  | Yes |
-| verticalAlign | 垂直对齐 | prop | No | / | 与android效果一致，设置后均无效果 |
+| verticalAlign | 垂直对齐 | prop | No | / |Yes| 与android、ios效果一致，设置后均无效果 |
 | overflow | 溢出 | prop | No | /  | Yes |
 | overflowX | X轴溢出 | prop | No | / | Yes |
 | overflowY | Y轴溢出 | prop | No | / | Yes |
 
 **API flexbox**
 
-| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---- | ---- | ---- | -------- | -------- | -------- |
-| alignItems | 列内轴对齐项 | prop | No | / | Yes |
-| alignContent | 列内轴对齐内容 | prop | No | /  | 与android效果一致，设置后均无效果 |
-| justifyItems | 行内轴对齐项 | prop | No | / | 与android效果一致，设置后均无效果 |
+| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注|
+| ---- | ---- | ---- | -------- | -------- | -------- |-------- |
+| alignItems | 列内轴对齐项 | prop | No | / | Yes | |
+| alignContent | 列内轴对齐内容 | prop | No | /  | Yes|与android、ios效果一致，设置后均无效果 |
+| justifyItems | 行内轴对齐项 | prop | No | / | Yes|与android、ios效果一致，设置后均无效果 |
 | justifyContent | 行内轴对齐内容 | prop | No | /  | Yes |
 | flexWrap | 换行 | prop | No | / | Yes |
 | flexDirection | 弹性方向 | prop | No | /  | Yes |
@@ -146,46 +146,46 @@ const Box = styled.div`
 | flexBasis | 弹性初始长度 | prop | No | /  | Yes |
 | justifySelf | 行内对齐 | prop | No | / | Yes |
 | alignSelf | 对齐，覆盖alignItems | prop | No | / | Yes |
-| order | 弹性布局顺序 | prop | No | / | 与android效果一致，设置后均无效果 |
+| order | 弹性布局顺序 | prop | No | / |Yes| 与android、ios效果一致，设置后均无效果 |
 
 **API border**
 
-| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---- | ---- | ---- | -------- | -------- | -------- |
+| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |  备注|
+| ---- | ---- | ---- | -------- | -------- | -------- |-------- |
 | border | 边框 | prop | No | / | Yes |
 | borderWidth | 边框宽度 | prop | No | /  | Yes |
 | borderStyle | 边框样式 | prop | No | / | Yes |
 | borderColor | 边框颜色 | prop | No | /  | Yes |
 | borderRadius | 边框圆角 | prop | No | / | Yes |
-| borderTop | 上边框 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| borderTop | 上边框 | prop | No | /  | Yes |与android、ios效果一致，设置后均无效果 |
 | borderTopWidth | 上边框宽度 | prop | No | / | Yes |
-| borderTopStyle | 上边框样式 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| borderTopStyle | 上边框样式 | prop | No | /  | Yes |与android、ios效果一致，设置后均无效果 |
 | borderTopColor | 上边框颜色 | prop | No | / | Yes |
 | borderTopLeftRadius | 上左边框圆角 | prop | No | /  | Yes |
 | borderTopRightRadius | 上右边框圆角 | prop | No | / | Yes |
-| borderRight | 右边框 | prop | No | / | 与android效果一致，设置后均无效果 |
+| borderRight | 右边框 | prop | No | / | Yes |与android、ios效果一致，设置后均无效果 |
 | borderRightWidth | 右边框宽度 | prop | No | / | Yes |
-| borderRightStyle |右边框样式 | prop | No | / | 与android效果一致，设置后均无效果 |
+| borderRightStyle |右边框样式 | prop | No | / |Yes | 与android、ios效果一致，设置后均无效果 |
 | borderRightColor | 右边框颜色 | prop | No | /  | Yes |
-| borderBottom | 下边框 | prop | No | / | No |
+| borderBottom | 下边框 | prop | No | / | Yes | 与android、ios效果一致，设置后均无效果 |
 | borderBottomWidth |下边框宽度 | prop | No | /  | Yes |
-| borderBottomStyle |下边框样式 | prop | No | / | 与android效果一致，设置后均无效果 |
+| borderBottomStyle |下边框样式 | prop | No | / | Yes |与android、ios效果一致，设置后均无效果 |
 | borderBottomColor | 下边框颜色 | prop | No | / | Yes |
 | borderBottomLeftRadius | 左下边框圆角 | prop | No | / | Yes |
 | borderBottomRightRadius | 右下边框圆角 | prop | No | / | Yes |
-| borderLeft | 左边框 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| borderLeft | 左边框 | prop | No | /  | Yes |与android、ios效果一致，设置后均无效果 |
 | borderLeftWidth | 左边框宽度 | prop | No | / | Yes |
-| borderLeftStyle | 左边框样式 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| borderLeftStyle | 左边框样式 | prop | No | /  |Yes | 与android、ios效果一致，设置后均无效果 |
 | borderLeftColor | 左边框颜色 | prop | No | / | Yes |
-| borderX | X轴边框 | prop | No | / | 与android效果一致，设置后均无效果 |
-| borderY |Y轴边框 | prop | No | / | 与android效果一致，设置后均无效果 |
+| borderX | X轴边框 | prop | No | / |Yes | 与android、ios效果一致，设置后均无效果 |
+| borderY |Y轴边框 | prop | No | / | Yes |与android、ios效果一致，设置后均无效果 |
 
 **API position**
 
-| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---- | ---- | ---- | -------- | -------- | -------- |
+| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注|
+| ---- | ---- | ---- | -------- | -------- | -------- |-------- |
 | position | 定位 | prop | No | / | Yes |
-| zIndex | 元素堆叠顺序 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| zIndex | 元素堆叠顺序 | prop | No | /  |  Yes |与android、ios效果一致，设置后均无效果 |
 | top | 上偏移量 | prop | No | / | Yes |
 | right | 右偏移量 | prop | No | /  | Yes |
 | bottom | 下偏移量 | prop | No | / | Yes |
@@ -193,19 +193,19 @@ const Box = styled.div`
 
 **API shadow**
 
-| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---- | ---- | ---- | -------- | -------- | -------- |
+| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |备注|
+| ---- | ---- | ---- | -------- | -------- | -------- |-------- |
 | textShadow  | 文本阴影 | prop | No | / | Yes |
-| boxShadow | 盒子阴影 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| boxShadow | 盒子阴影 | prop | No | /  | Yes |与android、ios效果一致，设置后均无效果 |
 
 **API background**
 
-| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ---- | ---- | ---- | -------- | -------- | -------- |
-| backgroundImage  | 背景图片 | prop | No | / | 与android效果一致，设置后均无效果 |
-| backgroundSize | 背景尺寸 | prop | No | /  | 与android效果一致，设置后均无效果 |
-| backgroundPosition | 背景定位 | prop | No | /  | 与android效果一致，设置后均无效果 |
-| backgroundRepeat | 背景图平铺 | prop | No | /  | 与android效果一致，设置后均无效果 |
+| 名称 | 说明 | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |备注|
+| ---- | ---- | ---- | -------- | -------- | -------- |-------- |
+| backgroundImage  | 背景图片 | prop | No | / |Yes | 与android、ios效果一致，设置后均无效果 |
+| backgroundSize | 背景尺寸 | prop | No | /  | Yes |与android、ios效果一致，设置后均无效果 |
+| backgroundPosition | 背景定位 | prop | No | /  |Yes | 与android、ios效果一致，设置后均无效果 |
+| backgroundRepeat | 背景图平铺 | prop | No | /  | Yes |与android、ios效果一致，设置后均无效果 |
 
 ## 遗留问题
 
