@@ -16,12 +16,12 @@
 #### **yarn**
 
 ```bash
-yarn add lodash
+yarn add lodash@^4.17.21
 ```
 
 #### **npm**
 ```bash
-npm install lodash
+npm install lodash@4.17.21
 ```
 <!-- tabs:end -->
 
