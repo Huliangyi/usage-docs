@@ -77,12 +77,12 @@ console.log(str); //> '<div>Hello, <b>world</b>!</div>'
 
 详情见 [parse5文档地址](https://parse5.js.org/index.html)
 
-| Name                                           | Description                                                                   | Type     | Required | Platform | HarmonyOS Support |
-| ---------------------------------------------- | ----------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| parse(html, options?)                          | Parses an HTML string.                                                        | function | no       | /        | yes               |
-| parseFragment(fragmentContext, html, options?) | Parses an HTML fragment.                                                      | function | no       | /        | yes               |
-| serialize(node, options?)                      | Serializes an AST node to an HTML string.                                     | function | no       | /        | yes               |
-| serializeOuter(node, options?)                 | Serializes an AST element node to an HTML string, including the element node. | function | no       | /        | yes               |
+| Name                                           | Description                                                                   | Type     | Required | HarmonyOS Support |
+| ---------------------------------------------- | ----------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| parse(html, options?)                          | Parses an HTML string.                                                        | function | no       | yes               |
+| parseFragment(fragmentContext, html, options?) | Parses an HTML fragment.                                                      | function | no       | yes               |
+| serialize(node, options?)                      | Serializes an AST node to an HTML string.                                     | function | no       | yes               |
+| serializeOuter(node, options?)                 | Serializes an AST element node to an HTML string, including the element node. | function | no       | yes               |
 
 ## 遗留问题
 
