@@ -18,7 +18,7 @@
 #### **yarn**
 
 ```bash
-yarn add styled-system
+yarn add styled-system@^5.1.5
 ```
 
 <!-- tabs:start -->
@@ -26,7 +26,7 @@ yarn add styled-system
 #### **npm**
 
 ```bash
-npm i styled-system
+npm i styled-system@^5.1.5
 ```
 
 <!-- tabs:end -->
@@ -76,11 +76,15 @@ const Box = styled.div`
 
 ## 属性
 
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
 详情见 [styled-system 源库地址](https://github.com/styled-system/styled-system)
 
 **API space**
 
-| 名称          | 说明       | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support |
 | ------------- | ---------- | ---- | -------- | -------- | -------- |
 | margin        | 外边距     | prop | No       | /        | Yes      |
 | marginTop     | 上外边距   | prop | No       | /        | Yes      |
@@ -98,14 +102,14 @@ const Box = styled.div`
 
 **API color**
 
-| 名称  | 说明   | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support |
 | ----- | ------ | ---- | -------- | -------- | -------- |
 | color | 颜色   | prop | No       | /        | Yes      |
 | bg    | 背景色 | prop | No       | /        | Yes      |
 
 **API typography**
 
-| 名称          | 说明     | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support |
 | ------------- | -------- | ---- | -------- | -------- | -------- |
 | fontFamily    | 字体系列 | prop | No       | /        | Yes      |
 | fontSize      | 字号大小 | prop | No       | /        | Yes      |
@@ -117,7 +121,7 @@ const Box = styled.div`
 
 **API layout**
 
-| 名称          | 说明     | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注                                     |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support | Notes                                       |
 | ------------- | -------- | ---- | -------- | -------- | -------- | ---------------------------------------- |
 | width         | 宽度     | prop | No       | /        | Yes      |
 | height        | 高度     | prop | No       | /        | Yes      |
@@ -133,7 +137,7 @@ const Box = styled.div`
 
 **API flexbox**
 
-| 名称           | 说明                  | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注                                     |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support |Notes                                     |
 | -------------- | --------------------- | ---- | -------- | -------- | -------- | ---------------------------------------- |
 | alignItems     | 列内轴对齐项          | prop | No       | /        | Yes      |                                          |
 | alignContent   | 列内轴对齐内容        | prop | No       | /        | Yes      | 与 android、ios 效果一致，设置后均无效果 |
@@ -151,7 +155,7 @@ const Box = styled.div`
 
 **API border**
 
-| 名称                    | 说明         | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注                                     |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support | Notes                                     |
 | ----------------------- | ------------ | ---- | -------- | -------- | -------- | ---------------------------------------- |
 | border                  | 边框         | prop | No       | /        | Yes      |
 | borderWidth             | 边框宽度     | prop | No       | /        | Yes      |
@@ -183,7 +187,7 @@ const Box = styled.div`
 
 **API position**
 
-| 名称     | 说明         | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注                                     |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support | Notes                                       |
 | -------- | ------------ | ---- | -------- | -------- | -------- | ---------------------------------------- |
 | position | 定位         | prop | No       | /        | Yes      |
 | zIndex   | 元素堆叠顺序 | prop | No       | /        | Yes      | 与 android、ios 效果一致，设置后均无效果 |
@@ -194,14 +198,14 @@ const Box = styled.div`
 
 **API shadow**
 
-| 名称       | 说明     | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注                                     |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support | Notes                                       |
 | ---------- | -------- | ---- | -------- | -------- | -------- | ---------------------------------------- |
 | textShadow | 文本阴影 | prop | No       | /        | Yes      |
 | boxShadow  | 盒子阴影 | prop | No       | /        | Yes      | 与 android、ios 效果一致，设置后均无效果 |
 
 **API background**
 
-| 名称               | 说明       | 类型 | 是否必填 | 原库平台 | 鸿蒙支持 | 备注                                     |
+| Name          | Description       | Type | Required | Platform | HarmonyOS Support | Notes                                       |
 | ------------------ | ---------- | ---- | -------- | -------- | -------- | ---------------------------------------- |
 | backgroundImage    | 背景图片   | prop | No       | /        | Yes      | 与 android、ios 效果一致，设置后均无效果 |
 | backgroundSize     | 背景尺寸   | prop | No       | /        | Yes      | 与 android、ios 效果一致，设置后均无效果 |
