@@ -70,7 +70,7 @@ return (
 | Name | Description | Type | Required | Platform | HarmonyOS Support | Notes |
 | -----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- | -------- | -------- |-------- |
 | enabled     | If false the user won't be able to interact with the control. Default value is true. | boolean     | No       |All | Yes      |
-| momentary               | If true, then selecting a segment won't persist visually. The onValueChange callback will still work as expected.| boolean          | No       |iOS        | No      |
+| momentary               | If true, then selecting a segment won't persist visually. The onValueChange callback will still work as expected.| boolean          | No       |iOS        | No      | android和harmonyos侧,效果一致，不生效，ios侧有效果
 | onChange      |Callback that is called when the user taps a segment; passes the event as an argument | function      | No       | All     | Yes      |
 | onValueChange      | Callback that is called when the user taps a segment; passes the segment's value as an argument | function | No       |All        | Yes      |
 | selectedIndex |The index in props.values of the segment to be (pre)selected. | number      | No       | All     | Yes      |
@@ -78,8 +78,8 @@ return (
 | backgroundColor          |  Background color color of the control. | string      | No       | All   | Yes      |
 | values     |  The labels for the control's segment buttons, in order.| string | Yes       | All      | Yes      |
 | appearance | Overrides the control's appearance irrespective of the OS theme  | 'dark', 'light'	      | No       | All      | Yes       |
-| fontStyle         | An object container,color: color of segment;fontSize: font-size of segment text;fontFamily: font-family of segment text;fontWeight: font-weight of segment text| object      | No       | All      | Yes       | android和harmony侧，fontFamily效果一致，均不生效
-| activeFontStyle         | An object container,color: overrides color of selected segment text;fontSize: overrides font-size of selected segment text;fontFamily: overrides font-family of selected segment text;fontWeight: overrides font-weight of selected segment text| object      | No       | All    | Yes       |  android和harmony侧，fontFamily效果一致，均不生效
+| fontStyle         | An object container,color: color of segment;fontSize: font-size of segment text;fontFamily: font-family of segment text;fontWeight: font-weight of segment text| object      | No       | All      | Yes       | android和harmonyos侧，fontFamily效果一致，均不生效
+| activeFontStyle         | An object container,color: overrides color of selected segment text;fontSize: overrides font-size of selected segment text;fontFamily: overrides font-family of selected segment text;fontWeight: overrides font-weight of selected segment text| object      | No       | All    | Yes       |  android和harmonyos侧，fontFamily效果一致，均不生效
 | tabStyle         | Styles the clickable surface which is responsible to change tabs| object      | No       | Android, Web      | Yes       |
 
 ## 遗留问题
