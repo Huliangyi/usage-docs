@@ -28,6 +28,25 @@ yarn add mobx@^6.10.0
 ```bash
 npm install mobx@^6.10.0
 ```
+需要在bable.config.js文件修改配置:
+```js
+module.exports = {
+  presets: ['module:metro-react-native-babel-preset'],
+  plugins:[
+    ["@babel/plugin-proposal-decorators",{"version":"legacy"}],
+    ["@babel/plugin-transform-class-properties",{"loose":true}],
+  ]
+};
+```
+
+安装babel相关依赖:
+```bash
+npm install @babel/core
+
+npm install @babel/plugin-proposal-decorators --save-dev
+
+npm install @babel/plugin-transform-class-properties --save-dev
+```
 
 下面的代码展示了这个库的基本使用场景：
 
