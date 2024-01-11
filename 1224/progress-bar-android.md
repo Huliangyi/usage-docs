@@ -12,7 +12,7 @@
     </a>
 </p>
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-tpl/progress-bar-android)
+> [!tip] [Github 地址](https://github.com/react-native-oh-library/progress-bar-android)
 
 ## 安装与使用
 
