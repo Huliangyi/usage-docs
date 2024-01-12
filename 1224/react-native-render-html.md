@@ -23,12 +23,12 @@
 #### **yarn**
 
 ```bash
-yarn add react-native-render-html
+yarn add react-native-render-html@^6.3.4
 ```
 #### **npm**
 
 ```bash
-npm install react-native-render-html
+npm install react-native-render-html@^6.3.4
 ```
 
 <!-- tabs:end -->
@@ -104,6 +104,8 @@ export default function App() {
 
 
 ## 遗留问题
+
+- [ ] img的宽度不会随着contentWidth的动态修改而更改（由RN基座引起）
 
 ## 其他
 
