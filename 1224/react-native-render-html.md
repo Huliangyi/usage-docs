@@ -105,7 +105,7 @@ export default function App() {
 
 ## 遗留问题
 
-- [ ] img的宽度不会随着contentWidth的动态修改而更改（由RN基座引起）
+- [ ] img的宽度不会随着contentWidth的动态修改而更改（由RN基座引起，RNImage组件更新状态时this.descriptorWrapper没有重新赋值）
 
 ## 其他
 
