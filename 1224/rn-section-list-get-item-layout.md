@@ -23,13 +23,13 @@
 #### **yarn**
 
 ```bash
-yarn add react-native-section-list-get-item-layout
+yarn add react-native-section-list-get-item-layout@^2.2.3
 ```
 
 #### **npm**
 
 ```bash
-npm install react-native-section-list-get-item-layout
+npm install react-native-section-list-get-item-layout@^2.2.3
 ```
 
 <!-- tabs:end -->
