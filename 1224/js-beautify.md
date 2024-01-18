@@ -105,7 +105,7 @@ css_beautify(data,options)
 | preserve_newlines          | 保留数组/对象项间的新行，默认 true。                         | boolean | no       | yes               |                       |
 | max_preserve_newlines      | 保留连续新行的最大数量，默认值10。                           | number  | no       | yes               |                       |
 | space_in_paren             | 在括号内加上空格，默认值false。                              | boolean | no       | yes               |                       |
-| space_in_empty_paren       | 在空的括号加上空格，默认值false。                            | boolean | no       | no                | 与Android一致均无效果 |
+| space_in_empty_paren       | 在空的括号加上空格，默认值false。                            | boolean | no       | yes               | 与Android一致均无效果 |
 | jslint_happy               | 对jslint严格模式进行优化,默认值false。                       | boolean | no       | yes               |                       |
 | space_after_anon_function  | 在函数关键字（如function或=>）后面加空格，默认值false。      | boolean | no       | yes               |                       |
 | space-after-named-function | 在命名函数的括号前添加一个空格，默认值false。                | boolean | no       | yes               |                       |
@@ -113,7 +113,7 @@ css_beautify(data,options)
 | unindent-chained-methods   | 不缩进链式调用的方法,默认值false。                           | boolean | no       | yes               |                       |
 | break-chained-methods      | 在链式调用的方法之间插入换行符，默认值false。                | boolean | no       | yes               |                       |
 | keep_array_indentation     | 保持数组元素原来的缩进格式，默认值false。                    | boolean | no       | yes               |                       |
-| wrap_line_length           | 每行的最大字符数，默认值0。                                  | number  | no       | no                | 与Android一致均无效果 |
+| wrap_line_length           | 每行的最大字符数，默认值0。                                  | number  | no       | yes               | 与Android一致均无效果 |
 | e4x                        | 忽略XML元素，默认值false。                                   | boolean | no       | yes               |                       |
 | comma_first                | 将逗号置于行首，默认值false。                                | boolean | no       | yes               |                       |
 | operator_position          | 在打破行时，运算符放在新行的哪一侧，默认值"before-newline"。 | array   | no       | yes               |                       |
@@ -171,13 +171,13 @@ css_beautify(data,options)
 | max_preserve_newlines       | 保留连续新行的最大数量，默认值10。                    | number  | no       | yes               |                       |
 | brace_style                 | 设置括号样式，默认值"collapse"。                      | array   | no       | yes               |                       |
 | indent_scripts              | 设置script 标签内的内容应的缩进格式，默认值“normal”。 | array   | no       | yes               |                       |
-| wrap-line-length            | 每行的最大字符数,默认值250。                          | number  | no       | no                | 与Android一致均无效果 |
+| wrap-line-length            | 每行的最大字符数,默认值250。                          | number  | no       | yes               | 与Android一致均无效果 |
 | wrap_attributes             | 将属性换到新行,默认值"auto"。                         | array   | no       | yes               |                       |
 | wrap_attributes_min_attrs   | 标签的属性的个数达到该值，每个属性都会换行，默认值2。 | number  | no       | yes               |                       |
 | wrap-attributes-indent-size | 设置属性换行缩进大小，默认值4。                       | number  | no       | yes               |                       |
-| Inline                      | 指定某个元素为内联元素，内联元素不会换行。            | array   | no       | no                | 与Android一致均无效果 |
-| inline_custom_elements      | 设置自定义组件为内联元素，默认值true。                | boolean | no       | no                | 与Android一致均无效果 |
-| unformatted                 | 不被重新格式化的标签,默认值内联元素。                 | array   | no       | no                | 与Android一致均无效果 |
+| Inline                      | 指定某个元素为内联元素，内联元素不会换行。            | array   | no       | yes               | 与Android一致均无效果 |
+| inline_custom_elements      | 设置自定义组件为内联元素，默认值true。                | boolean | no       | yes               | 与Android一致均无效果 |
+| unformatted                 | 不被重新格式化的标签,默认值内联元素。                 | array   | no       | yes               | 与Android一致均无效果 |
 | content_unformatted         | 指定某些标签的内容不被重新格式化,默认值”pre”          | array   | no       | yes               |                       |
 | extra_liners                | 设置某些标签前面有换行,默认值[ head,body,/html]       | array   | no       | yes               |                       |
 
