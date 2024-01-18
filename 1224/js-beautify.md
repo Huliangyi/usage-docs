@@ -94,32 +94,31 @@ css_beautify(data,options)
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                       | Description                                                  | Type    | Required | HarmonyOS Support |
-| -------------------------- | ------------------------------------------------------------ | ------- | -------- | ----------------- |
-| indent_size                | 一个缩进级别的空格数,默认值4。                               | number  | no       | yes               |
-| indent_char                | 用于缩进的字符，默认值‘ ’（一个空格）。                      | string  | no       | yes               |
-| indent_with_tabs           | 使用制表符(tab)进行缩进，默认值false。                       | boolean | no       | yes               |
-| eol                        | 结束行的字符,默认值“\n”。                                    | string  | no       | yes               |
-| end_with_newline           | 以新行结束输出，默认值false。                                | boolean | no       | yes               |
-| indent_level               | 每行前的初始缩进级别,默认值0。                               | number  | no       | yes               |
-| preserve_newlines          | 保留数组/对象项间的新行，默认 true。                         | boolean | no       | yes               |
-| max_preserve_newlines      | 保留连续新行的最大数量，默认值10。                           | number  | no       | no（安卓支持）    |
-| space_in_paren             | 在括号内加上空格，默认值false。                              | boolean | no       | yes               |
-| space_in_empty_paren       | 在空的括号加上空格，默认值false。                            | boolean | no       | no(安卓也不支持)  |
-| jslint_happy               | 对jslint严格模式进行优化,默认值false。                       | boolean | no       | yes               |
-| space_after_anon_function  | 在函数关键字（如function或=>）后面加空格，默认值false。      | boolean | no       | yes               |
-| space-after-named-function | 在命名函数的括号前添加一个空格，默认值false。                | boolean | no       | yes               |
-| brace_style                | 设置括号样式，默认值"collapse"。                             | array   | no       | yes               |
-| unindent-chained-methods   | 不缩进链式调用的方法,默认值false。                           | boolean | no       | yes               |
-| break-chained-methods      | 在链式调用的方法之间插入换行符，默认值false。                | boolean | no       | yes               |
-| keep_array_indentation     | 保持数组元素原来的缩进格式，默认值false。                    | boolean | no       | yes               |
-| unescape_strings           | 将ES6模板字面量、字符串内容中的转义字符解编码，默认值false。 | boolean | no       | yes               |
-| wrap_line_length           | 每行的最大字符数，默认值0。                                  | number  | no       | no(安卓也不支持)  |
-| e4x                        | 忽略XML元素，默认值false。                                   | boolean | no       | yes               |
-| comma_first                | 将逗号置于行首，默认值false。                                | boolean | no       | yes               |
-| operator_position          | 在打破行时，运算符放在新行的哪一侧，默认值"before-newline"。 | array   | no       | yes               |
-| indent-empty-lines         | 保留空行上的缩进,默认值false                                 | boolean | no       | yes               |
-| templating                 | 模板语言列表，默认值["auto"]                                 | array   | no       | yes               |
+| Name                       | Description                                                  | Type    | Required | HarmonyOS Support | note                  |
+| -------------------------- | ------------------------------------------------------------ | ------- | -------- | ----------------- | --------------------- |
+| indent_size                | 一个缩进级别的空格数,默认值4。                               | number  | no       | yes               |                       |
+| indent_char                | 用于缩进的字符，默认值‘ ’（一个空格）。                      | string  | no       | yes               |                       |
+| indent_with_tabs           | 使用制表符(tab)进行缩进，默认值false。                       | boolean | no       | yes               |                       |
+| eol                        | 结束行的字符,默认值“\n”。                                    | string  | no       | yes               |                       |
+| end_with_newline           | 以新行结束输出，默认值false。                                | boolean | no       | yes               |                       |
+| indent_level               | 每行前的初始缩进级别,默认值0。                               | number  | no       | yes               |                       |
+| preserve_newlines          | 保留数组/对象项间的新行，默认 true。                         | boolean | no       | yes               |                       |
+| max_preserve_newlines      | 保留连续新行的最大数量，默认值10。                           | number  | no       | yes               |                       |
+| space_in_paren             | 在括号内加上空格，默认值false。                              | boolean | no       | yes               |                       |
+| space_in_empty_paren       | 在空的括号加上空格，默认值false。                            | boolean | no       | no                | 与Android一致均无效果 |
+| jslint_happy               | 对jslint严格模式进行优化,默认值false。                       | boolean | no       | yes               |                       |
+| space_after_anon_function  | 在函数关键字（如function或=>）后面加空格，默认值false。      | boolean | no       | yes               |                       |
+| space-after-named-function | 在命名函数的括号前添加一个空格，默认值false。                | boolean | no       | yes               |                       |
+| brace_style                | 设置括号样式，默认值"collapse"。                             | array   | no       | yes               |                       |
+| unindent-chained-methods   | 不缩进链式调用的方法,默认值false。                           | boolean | no       | yes               |                       |
+| break-chained-methods      | 在链式调用的方法之间插入换行符，默认值false。                | boolean | no       | yes               |                       |
+| keep_array_indentation     | 保持数组元素原来的缩进格式，默认值false。                    | boolean | no       | yes               |                       |
+| wrap_line_length           | 每行的最大字符数，默认值0。                                  | number  | no       | no                | 与Android一致均无效果 |
+| e4x                        | 忽略XML元素，默认值false。                                   | boolean | no       | yes               |                       |
+| comma_first                | 将逗号置于行首，默认值false。                                | boolean | no       | yes               |                       |
+| operator_position          | 在打破行时，运算符放在新行的哪一侧，默认值"before-newline"。 | array   | no       | yes               |                       |
+| indent-empty-lines         | 保留空行上的缩进,默认值false                                 | boolean | no       | yes               |                       |
+| templating                 | 模板语言列表，默认值["auto"]                                 | array   | no       | yes               |                       |
 
 #### css_beautify
 
@@ -160,27 +159,27 @@ css_beautify(data,options)
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                        | Description                                           | Type    | Required | HarmonyOS Support |
-| --------------------------- | ----------------------------------------------------- | ------- | -------- | ----------------- |
-| indent_size                 | 一个缩进级别的空格数,默认值4。                        | number  | no       | yes               |
-| indent_char                 | 用于缩进的字符，默认值‘ ’（一个空格）。               | string  | no       | yes               |
-| indent_with_tabs            | 使用制表符(tab)进行缩进，默认值false。                | boolean | no       | yes               |
-| eol                         | 结束行的字符,默认值“\n”。                             | string  | no       | yes               |
-| end_with_newline            | 以新行结束输出，默认值false。                         | boolean | no       | yes               |
-| indent-inner-html           | 缩进<head>和<body>部分。                              | boolean | no       | yes               |
-| preserve_newlines           | 保留数组/对象项间的新行，默认 true。                  | boolean | no       | yes               |
-| max_preserve_newlines       | 保留连续新行的最大数量，默认值10。                    | number  | no       | no（安卓支持）    |
-| brace_style                 | 设置括号样式，默认值"collapse"。                      | array   | no       | yes               |
-| indent_scripts              | 设置script 标签内的内容应的缩进格式，默认值“normal”。 | array   | no       | yes               |
-| wrap-line-length            | 每行的最大字符数,默认值250。                          | number  | no       | no(安卓也不支持)  |
-| wrap_attributes             | 将属性换到新行,默认值"auto"。                         | array   | no       | yes               |
-| wrap_attributes_min_attrs   | 标签的属性的个数达到该值，每个属性都会换行，默认值2。 | number  | no       | yes               |
-| wrap-attributes-indent-size | 设置属性换行缩进大小，默认值4。                       | number  | no       | yes               |
-| Inline                      | 指定某个元素为内联元素，内联元素不会换行。            | array   | no       | no                |
-| inline_custom_elements      | 设置自定义组件为内联元素，默认值true。                | boolean | no       | no                |
-| unformatted                 | 不被重新格式化的标签,默认值内联元素。                 | array   | no       | no                |
-| content_unformatted         | 指定某些标签的内容不被重新格式化,默认值”pre”          | array   | no       | yes               |
-| extra_liners                | 设置某些标签前面有换行,默认值[ head,body,/html]       | array   | no       | yes               |
+| Name                        | Description                                           | Type    | Required | HarmonyOS Support |                       |
+| --------------------------- | ----------------------------------------------------- | ------- | -------- | ----------------- | --------------------- |
+| indent_size                 | 一个缩进级别的空格数,默认值4。                        | number  | no       | yes               |                       |
+| indent_char                 | 用于缩进的字符，默认值‘ ’（一个空格）。               | string  | no       | yes               |                       |
+| indent_with_tabs            | 使用制表符(tab)进行缩进，默认值false。                | boolean | no       | yes               |                       |
+| eol                         | 结束行的字符,默认值“\n”。                             | string  | no       | yes               |                       |
+| end_with_newline            | 以新行结束输出，默认值false。                         | boolean | no       | yes               |                       |
+| indent-inner-html           | 缩进<head>和<body>部分。                              | boolean | no       | yes               |                       |
+| preserve_newlines           | 保留数组/对象项间的新行，默认 true。                  | boolean | no       | yes               |                       |
+| max_preserve_newlines       | 保留连续新行的最大数量，默认值10。                    | number  | no       | yes               |                       |
+| brace_style                 | 设置括号样式，默认值"collapse"。                      | array   | no       | yes               |                       |
+| indent_scripts              | 设置script 标签内的内容应的缩进格式，默认值“normal”。 | array   | no       | yes               |                       |
+| wrap-line-length            | 每行的最大字符数,默认值250。                          | number  | no       | no                | 与Android一致均无效果 |
+| wrap_attributes             | 将属性换到新行,默认值"auto"。                         | array   | no       | yes               |                       |
+| wrap_attributes_min_attrs   | 标签的属性的个数达到该值，每个属性都会换行，默认值2。 | number  | no       | yes               |                       |
+| wrap-attributes-indent-size | 设置属性换行缩进大小，默认值4。                       | number  | no       | yes               |                       |
+| Inline                      | 指定某个元素为内联元素，内联元素不会换行。            | array   | no       | no                | 与Android一致均无效果 |
+| inline_custom_elements      | 设置自定义组件为内联元素，默认值true。                | boolean | no       | no                | 与Android一致均无效果 |
+| unformatted                 | 不被重新格式化的标签,默认值内联元素。                 | array   | no       | no                | 与Android一致均无效果 |
+| content_unformatted         | 指定某些标签的内容不被重新格式化,默认值”pre”          | array   | no       | yes               |                       |
+| extra_liners                | 设置某些标签前面有换行,默认值[ head,body,/html]       | array   | no       | yes               |                       |
 
 ## 遗留问题
 
