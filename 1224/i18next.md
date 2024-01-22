@@ -20,13 +20,15 @@
 
 ```bash
 yarn add i18next@^23.7.16
+yarn add react-i18next@^14.0.1
 ```
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install i18next@^23.7.16 --save
+npm install i18next@^23.7.16
+npm install react-i18next@^14.0.1
 ```
 
 <!-- tabs:end -->
