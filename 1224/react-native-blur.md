@@ -4,10 +4,10 @@
   <h1 align="center"> <code>react-native-blur</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/DylanVann/react-native-fast-image">
+    <a href="https://github.com/Kureev/react-native-blur">
         <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-native-oh-library/react-native-fast-image/blob/harmony/LICENSE">
+    <a href="https://github.com/react-native-oh-library/Kureev-react-native-blur/blob/sig/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -241,7 +241,7 @@ cd entry
 ohpm install --no-link
 ```
 
-### 配置 CMakeLists 和引入 FastImagePackage
+### 配置 CMakeLists 和引入 BlurPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -256,7 +256,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: add_package_subdirectories
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-fast-image/src/main/cpp" ./blur)
++ add_subdirectory("${OH_MODULE_DIR}/rnoh-blur/src/main/cpp" ./blur)
 # RNOH_END: add_package_subdirectories
 
 add_library(rnoh_app SHARED
