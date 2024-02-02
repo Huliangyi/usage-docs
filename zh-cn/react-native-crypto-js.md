@@ -1,4 +1,4 @@
-> 模板版本：v0.1.2
+> 模板版本：v0.1.3
 
 <p align="center">
   <h1 align="center"> <code>react-native-crypto-js</code> </h1>
@@ -21,16 +21,16 @@
 
 <!-- tabs:start -->
 
-#### **yarn**
-
-```bash
-yarn add react-native-crypto-js@^1.0.0
-```
-
 #### **npm**
 
 ```bash
 npm install react-native-crypto-js@^1.0.0 --save
+```
+
+#### **yarn**
+
+```bash
+yarn add react-native-crypto-js@^1.0.0
 ```
 
 <!-- tabs:end -->
@@ -146,7 +146,8 @@ export const ReactNativeCryptoJsExample = () => {
 
 在下述版本验证通过:
 
-IDE: Deveco Studio 4.1.3.500;SDK: HarmonyOS NEXT Developer Preview1;测试设备: Mate60 (BRA-AL00);ROM: 204.1.0.59(SP2DEVC00E60R4P1);RNOH: 0.72.12;
+1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
+2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
 
 ## API
 
