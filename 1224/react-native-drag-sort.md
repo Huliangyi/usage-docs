@@ -32,14 +32,27 @@ yarn add react-native-drag-sort@2.4.4
 
 ```bash
 npm i react-native-drag-sort@2.4.4
+```
 
+#### 导出模块
+
+```js
 export { DragSortableView, AutoDragSortableView, AnySizeDragSortableView }
 ```
 
+### Tip
+
+> Use priority: DragSortableView > AutoDragSortableView > AnySizeDragSortableView
+
+- 1、If the width and height are fixed and there is no need to slide, use DragSortableView.
+- 2、If the width and height are fixed and you need to slide, use AutoDragSortableView.
+- 3、If the width and height are arbitrary and need to slide, please use AnySizeDragSortableView.
+
 下面的代码展示了这个库的基本使用场景：
 
+##### DragSortableView组件使用
+
 ```js
-//方法1
 import React, { useState } from "react";
 import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
 import { DragSortableView } from 'react-native-drag-sort';
@@ -157,9 +170,11 @@ const styles = StyleSheet.create({
   }
 })
 export default Dragsort;
+```
 
+##### AutoDragSortableView组件使用
 
-//方法2
+```js
 //此案例Item1、Item2不支持拖拽
 import React, { useState } from "react";
 import { View, Text } from 'react-native';
@@ -266,8 +281,11 @@ const AutoDragSortDemo = () => {
 };
 
 export default AutoDragSortDemo;
+```
 
-//方法3
+##### AnySizeDragSortableView组件使用
+
+```js
 import React,{createRef} from 'react';
 import {
   Text,
@@ -512,6 +530,8 @@ abottom_desc: {
 }
 });
 ```
+
+
 
 ## 约束与限制
 
