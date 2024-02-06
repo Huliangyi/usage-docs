@@ -1,17 +1,18 @@
-> 模板版本：v0.1.2
+> 模板版本：v0.1.3
 
 <p align="center">
   <h1 align="center"> <code>react-native-drag-sort</code> </h1>
 </p>
 <p align="center">
     <a href="https://github.com/<原库源码仓地址>">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|<如原库还支持其他平台，添加在此处>|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/<原库源码仓LICENSE的路径（如有）>">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    <a href="https://github.com/<原库源码仓LICENSE的路径>">
+        <img src="https://github.com/mochixuan/react-native-drag-sort/blob/master/LICENSE" alt="License" />
         <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
 </p>
+
 
 
 
@@ -518,7 +519,7 @@ abottom_desc: {
 
 在下述版本验证通过：
 
-1. IDE：DevEco Studio 4.1.3.500; SDK：OpenHarmony(api11) 4.1.5.6; 测试设备：Mate60 (BRA-AL00);ROM：HarmonyOS NEXT Developer Preview1(2.0.0.59); RNOH：0.72.13
+1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1(2.0.0.59); IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
 
 ### 权限要求
 
