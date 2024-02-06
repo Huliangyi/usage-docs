@@ -34,12 +34,6 @@ yarn add react-native-drag-sort@2.4.4
 npm i react-native-drag-sort@2.4.4
 ```
 
-#### 导出模块
-
-```js
-export { DragSortableView, AutoDragSortableView, AnySizeDragSortableView }
-```
-
 ### Tip
 
 > Use priority: DragSortableView > AutoDragSortableView > AnySizeDragSortableView
