@@ -123,7 +123,7 @@ export default ExampleComponent;
 
 ## 其他
 
-以下事项于原库保持一致需注意遵循：
+以下事项与原库保持一致需注意遵循：
 
 为了使polyfill工作，您的组件不能定义以下生命周期：componentWillMount，componentWillReceiveProps，componentWillUpdate.
 
