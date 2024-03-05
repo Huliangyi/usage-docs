@@ -29,7 +29,7 @@ npm install react-lifecycles-compat@3.0.4
 #### **yarn**
 
 ```bash
-yarn add react-lifecycles-compat@file@3.0.4
+yarn add react-lifecycles-compat@3.0.4
 ```
 
 <!-- tabs:end -->
@@ -123,8 +123,6 @@ export default ExampleComponent;
 
 ## 其他
 
-Note that in order for the polyfill to work, none of the following lifecycles can be defined by your component: `componentWillMount`, `componentWillReceiveProps`, or `componentWillUpdate`.
+请注意，为了使polyfill工作，您的组件不能定义以下生命周期：componentWillMount，componentWillReceiveProps，componentWillUpdate.
 
-Note also that if your component contains `getSnapshotBeforeUpdate`, `componentDidUpdate` must be defined as well.
-
-An error will be thrown if any of the above conditions are not met.
+还要注意，如果您的组件包含getSnapshotBeforeUpdate，那么也必须定义componentDidUpdate，如果不满足上述任何条件，将抛出错误.
