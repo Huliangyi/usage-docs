@@ -20,13 +20,13 @@
 #### **npm**
 
 ```bash
-npm i eventbusjs -S
+npm i eventbusjs@0.2.0 -S
 ```
 
 #### **yarn**
 
 ```bash
-yarn add eventbusjs
+yarn add eventbusjs@0.2.0
 ```
 
 <!-- tabs:end -->
@@ -242,13 +242,13 @@ export default EventBusDemo;
 
 详情见 [EventBus](https://github.com/krasimir/EventBus/blob/master/README.md)
 
-| Name                | Description        | Required | Platform    | HarmonyOS Support |
-|---------------------|--------------------|----------|-------------|-------------------|
-| addEventListener    | -                  |-         |-            | YES               |
-| removeEventListener | -                  |-         |-            | YES               |
-| hasEventListener    | -                  |-         |-            | YES               |
-| dispatch            | -                  |-         |-            | YES               |
-| getEvents           | -                  |-         |-            | YES               |
+| Name                | Description        | Required | HarmonyOS Support |
+|---------------------|--------------------|----------|-------------------|
+| addEventListener    | -                  |-         | YES               |
+| removeEventListener | -                  |-         | YES               |
+| hasEventListener    | -                  |-         | YES               |
+| dispatch            | -                  |-         | YES               |
+| getEvents           | -                  |-         | YES               |
 
 
 ## 遗留问题
