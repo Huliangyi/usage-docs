@@ -20,7 +20,7 @@
 #### **npm**
 
 ```bash
-npm i eventbusjs@0.2.0 -S
+npm i eventbusjs@0.2.0
 ```
 
 #### **yarn**
