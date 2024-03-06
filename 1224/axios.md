@@ -8,7 +8,7 @@
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
-> [!TIP] [Github 地址](https://github.com/axios/axios)
+> [!tip] [Github 地址](https://github.com/axios/axios)
 
 ## 安装与使用
 
@@ -30,12 +30,6 @@ bower install axios@0.28.0
 yarn add axios@0.28.0
 ```
 
-#### **pnpm**
-
-```bash
-pnpm add axios@0.28.0
-```
-
 Once the package is installed, you can import the library using `import` or `require` approach:
 
 ```js
@@ -48,7 +42,7 @@ You can also use the default export, since the named export is just a re-export 
 import axios from 'axios';
 
 console.log(axios.isCancel('something'));
-```
+````
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
