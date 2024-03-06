@@ -8,32 +8,32 @@
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
-> [!tip] [Github 地址](https://github.com/axios/axios)
+> [!TIP] [Github 地址](https://github.com/axios/axios)
 
 ## 安装与使用
 
 #### **npm**
 
 ```bash
-npm install axios
+npm install axios@0.28.0
 ```
 
 #### **bower**
 
 ```bash
-bower install axios
+bower install axios@0.28.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn add axios
+yarn add axios@0.28.0
 ```
 
 #### **pnpm**
 
 ```bash
-pnpm add axios
+pnpm add axios@0.28.0
 ```
 
 Once the package is installed, you can import the library using `import` or `require` approach:
@@ -49,37 +49,6 @@ import axios from 'axios';
 
 console.log(axios.isCancel('something'));
 ````
-
-If you use `require` for importing, **only default export is available**:
-
-```js
-const axios = require('axios');
-
-console.log(axios.isCancel('something'));
-```
-
-For cases where something went wrong when trying to import a module into a custom or legacy environment,
-you can try importing the module package directly:
-
-```js
-const axios = require('axios/dist/browser/axios.cjs'); // browser commonJS bundle (ES2017)
-// const axios = require('axios/dist/node/axios.cjs'); // node commonJS bundle (ES2017)
-```
-
-#### CDN
-
-Using jsDelivr CDN (ES5 UMD browser module):
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
-```
-
-Using unpkg CDN:
-
-```html
-<script src="https://unpkg.com/axios@1.6.7/dist/axios.min.js"></script>
-```
-
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
@@ -145,39 +114,39 @@ async function getUser() {
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name          | Description | Type | Required | Platform | HarmonyOS Support  |
-| :------------ | ----------- | :--: | :------: | :------: | :----------------: |
-| axios.request(config) | 别名发送request请求 | function | / | / | yes |
-| axios.get(url[, config]) | 别名发送get请求 | function | / | / | yes |
-| axios.delete(url[, config]) | 别名发送delete请求 | function | / | / | yes |
-| axios.head(url[, config]) | 别名发送head请求 | function | / | / | yes |
-| axios.options(url[, config]) | 别名发送options请求 | function | / | /      | yes |
-| axios.post(url[, data[, config]]) | 别名发送post请求 | function | / | / | yes |
-| axios.put(url[, data[, config]]) | 别名发送put请求 | function | / | / | yes |
-| axios.patch(url[, data[, config]]) | 别名发送patch请求 | function | / | / | yes |
-| axios#request(config) | 实例发送request请求 | function | / | / | yes |
-| axios#get(url[, config]) | 实例发送get请求 | function | / | / | yes |
-| axios#delete(url[, config]) | 实例发送delete请求 | function | / | / | yes |
-| axios#head(url[, config]) | 实例发送head请求 | function | / | / | yes |
-| axios#options(url[, config]) | 实例发送options请求 | function | / | /      | yes |
-| axios#post(url[, data[, config]]) | 实例发送post请求 | function | / | / | yes |
-| axios#put(url[, data[, config]]) | 实例发送put请求 | function | / | / | yes |
-| axios#patch(url[, data[, config]]) | 实例发送patch请求 | function | / | / | yes |
-| url | 配置中请求的地址 | function | / | / | yes |
-| method    | 配置中请求时使用的方法 | function | / | / | yes |
-| baseURL | 配置中自动加在url地址前 | function | / | / | yes |
-| headers   | 配置中自定义请求头 | function | / | / | yes |
-| params     | 配置中请求一起发送时的参数 | function | / | /      | yes |
-| data      | 配置中请求体发送的数据 | function | / | / | yes |
-| timeout | 配置中请求超时的毫秒数 | function | / | / | yes |
-| proxy     | 配置中设置代理 | function | / | / | yes |
-| Response Schema | 响应类型 | function | / | / | yes |
-| Config Defaults | 默认配置 | function | / | / | yes |
-| requestInterceptors | 请求拦截器 | function | / | / | yes |
-| responseInterceptors | 响应拦截器 | function | / | / | yes |
-| Handling Errors | 错误处理 | function | / | / | yes |
-| AbortController | 中止控制器 | function | / | / | yes |
-| CancelToken | 取消令牌 | function | / | / | yes |
+| Name          | Description | Type | Required | HarmonyOS Support  |
+| :------------ | ----------- | :--: | :------: | :----------------: |
+| axios.request(config) | 别名发送request请求 | function | / | yes |
+| axios.get(url[, config]) | 别名发送get请求 | function | / | yes |
+| axios.delete(url[, config]) | 别名发送delete请求 | function | / | yes |
+| axios.head(url[, config]) | 别名发送head请求 | function | / | yes |
+| axios.options(url[, config]) | 别名发送options请求 | function | / | yes |
+| axios.post(url[, data[, config]]) | 别名发送post请求 | function | / | yes |
+| axios.put(url[, data[, config]]) | 别名发送put请求 | function | / | yes |
+| axios.patch(url[, data[, config]]) | 别名发送patch请求 | function | / | yes |
+| axios#request(config) | 实例发送request请求 | function | / | yes |
+| axios#get(url[, config]) | 实例发送get请求 | function | / | yes |
+| axios#delete(url[, config]) | 实例发送delete请求 | function | / | yes |
+| axios#head(url[, config]) | 实例发送head请求 | function | / | yes |
+| axios#options(url[, config]) | 实例发送options请求 | function | / | yes |
+| axios#post(url[, data[, config]]) | 实例发送post请求 | function | / | yes |
+| axios#put(url[, data[, config]]) | 实例发送put请求 | function | / | yes |
+| axios#patch(url[, data[, config]]) | 实例发送patch请求 | function | / | yes |
+| url | 配置中请求的地址 | function | / | yes |
+| method    | 配置中请求时使用的方法 | function | / | yes |
+| baseURL | 配置中自动加在url地址前 | function | / | yes |
+| headers   | 配置中自定义请求头 | function | / | yes |
+| params     | 配置中请求一起发送时的参数 | function | / | yes |
+| data      | 配置中请求体发送的数据 | function | / | yes |
+| timeout | 配置中请求超时的毫秒数 | function | / | yes |
+| proxy     | 配置中设置代理 | function | / | yes |
+| Response Schema | 响应类型 | function | / | yes |
+| Config Defaults | 默认配置 | function | / | yes |
+| requestInterceptors | 请求拦截器 | function | / | yes |
+| responseInterceptors | 响应拦截器 | function | / | yes |
+| Handling Errors | 错误处理 | function | / | yes |
+| AbortController | 中止控制器 | function | / | yes |
+| CancelToken | 取消令牌 | function | / | yes |
 
 ## 其他
 
