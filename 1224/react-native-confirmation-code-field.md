@@ -134,6 +134,17 @@ export default App;
 | `rootStyle?`               | Styles for root component (optional)                                                        | StyleProp<RootComponent>           | No      | All      | yes               |
 | `RootProps?`                  | Any props that will applied for root component <RootComponent style={rootStyle} {...RootProps} />                                                              | Object             | No      | All     | yes|
 | `textInputStyle?`               | Styles for invisible <TextInput/>, can be used for testing or debug (optional)                                                       | StyleProp<TextStyle>           | No      | All      | yes               
+## Hooks
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name                           | Description                                                                               | Type             | Required | Platform | HarmonyOS Support |
+| ------------------------------ | ----------------------------------------------------------------------------------------- | ---------------- | -------- | -------- | ----------------- |
+| `useClearByFocusCell`   | Simple hook that add functionality that trim value by pressed cell,After invoke this hook wil return array with two values ` [props,getCellOnLayout] `;<br/> -` props `- an object that you should spreed to ` <CodeField/>`  <br/> - `getCellOnLayout(index: number): Function` - helper method that returns ` onLayout ` handler <br/> - If you need to style only one borderX (example `borderBottom`) you need to know about React Native issue with [border styles for `<Text/>` on iOS](https://github.com/facebook/react-native/issues/23537).<br/> - To fix it need `<View/>` wrapper for Cell, but don't forger to move `onLayout={getCellOnLayoutHandler(index)` to `<View/>`|   Function         | yes      | All      | yes               |
+| `useBlurOnFulfill`  | This hook include a logic to blurring` <TextInput/> `when value fulfilled You should pass two params: <br/> - `value?: string` - a string value that;<br/> - `cellCount: number`;<br/>Returned value will be a TextInput ref that you should pass to` <CodeField/> `component.And when a value length would equal cellCount will be called `.blur()` method.It work perfectly with `useClearByFocusCell` hook          | Ref<TextInput>    |  yes | All  |  yes         
+
 
 ## 其他
 
