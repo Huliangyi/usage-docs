@@ -48,7 +48,7 @@ You can also use the default export, since the named export is just a re-export 
 import axios from 'axios';
 
 console.log(axios.isCancel('something'));
-````
+```
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
