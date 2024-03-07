@@ -13,7 +13,7 @@
 </p>
 
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-navigation/tree/sig)
+> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig)
 
 ## 安装与使用
 
@@ -28,13 +28,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-markdown-display@file:#
+npm install @react-native-oh-tpl/react-native-markdown-display
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-markdown-display@file:#
+yarn add @react-native-oh-tpl/react-native-markdown-display
 ```
 
 <!-- tabs:end -->
@@ -79,17 +79,19 @@ export default App;
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前鸿蒙暂不支持` AutoLink`，所以` Link` 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony
+首先需要使用 `DevEco Studio` 打开项目里的鸿蒙工程 `harmony`
 
-## 兼容性
+## 约束与限制
+
+### 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[ @react-native-oh-tpl/react-native-markdown-display Releases](https://github.com/react-native-oh-library/react-native-markdown-display/releases/tag/7.0.2-0.0.1)
 
-## 属性
+### 属性
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -103,10 +105,10 @@ export default App;
 
 | Name                      | Description                                                  | Default                                                      | Required | Platform | HarmonyOS Support |
 | ------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | ----------------- |
-| `children`                | The markdown string to render, or the [pre-processed tree](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig_dev#pre-processing) | N/A                                                          | Yes      | All      | yes               |
-| `style`                   | An object to override the styling for the various rules, [see style section below](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig_dev#rules-and-styles) for more info | [source](https://github.com/iamacup/react-native-markdown-display/blob/master/src/lib/styles.js) | No       | All      | yes               |
+| `children`                | The markdown string to render, or the [pre-processed tree](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig#pre-processing) | N/A                                                          | Yes      | All      | yes               |
+| `style`                   | An object to override the styling for the various rules, [see style section below](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig#rules-and-styles) for more info | [source](https://github.com/react-native-oh-library/react-native-markdown-display/blob/7.0.2-0.0.1/src/lib/styles.js) | No       | All      | yes               |
 | `mergeStyle`              | If true, when a style is supplied, the individual items are merged with the default styles instead of overwriting them | `true`                                                       | No       | All      | yes               |
-| `rules`                   | An object of rules that specify how to render each markdown item, [see rules section below](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig_dev#rules) for more info | [source](https://github.com/iamacup/react-native-markdown-display/blob/master/src/lib/renderRules.js) | No       | All      | yes               |
+| `rules`                   | An object of rules that specify how to render each markdown item, [see rules section below](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig_dev#rules) for more info | [source](https://github.com/react-native-oh-library/react-native-markdown-display/blob/7.0.2-0.0.1/src/lib/renderRules.js) | No       | All      | yes               |
 | `onLinkPress`             | A handler function to change click behaviour, [see handling links section below](https://github.com/react-native-oh-library/react-native-markdown-display/tree/sig_dev#handling-links) for more info | `import { Linking } from 'react-native';` and `Linking.openURL(url);` | No       | All      | yes               |
 | `debugPrintTree`          | Will print the AST tree to the console to help you see what the markdown is being translated to | `false`                                                      | No       | All      | yes               |
 | `renderer`                | Used to specify a custom renderer, you can not use the rules or styles props with a custom renderer. | `instanceOf(AstRenderer)`                                    | No       | All      | yes               |
