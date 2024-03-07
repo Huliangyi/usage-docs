@@ -273,7 +273,7 @@ ohpm install
 
 | Name          | Description | Type     | Required | Platform | HarmonyOS Support |
 | :------------ | ----------- | -------- | -------- | -------- | ----------------- |
-| beginRefresh  | System Path | function | No       | IOS      | no                |
+| beginRefresh  | System Path | function | No       | IOS      | yes               |
 | finishRefresh | System Path | function | No       | IOS      | yes               |
 
 ## 其他
