@@ -27,14 +27,53 @@
 #### **npm**
 
 ```bash
-npm install --save react-native-marquee
+npm install --save react-native-marquee@0.5.0-0.0.1
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-marquee
+yarn add react-native-marquee@0.5.0-0.0.1
 ```
+
+<!-- tabs:end -->
+
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
+
+```tsx
+import React, { Component } from 'react';
+import { StyleSheet, View } from 'react-native';
+import MarqueeText from 'react-native-marquee';
+
+export default class MarqueeTextSample extends Component {
+  render() {
+    return (
+      <View style={styles.container}>
+        <MarqueeText
+          style={{ fontSize: 24 }}
+          speed={1}
+          marqueeOnStart={true}
+          loop={true}
+          delay={1000}
+        >
+          Lorem Ipsum is simply dummy text of the printing and typesetting industry and typesetting industry.
+        </MarqueeText>
+      </View>
+    );
+  }
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+});
+```
+
+## Link
 
 ## 属性
 
@@ -50,6 +89,12 @@ MarqueText组件基本上继承了TextProps，以下是附加组件：
 | onMarqueeComplete | function | true | void       | 字幕完成动画并停止时的回调      | yes               |
 | consecutive | boolean | true | false       | 一个标志，用于启用模仿HTML字幕元素默认行为的连续模式。如果循环为false，则不生效      | yes               |
 
+## 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
+2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
 
 ## 遗留问题
 
