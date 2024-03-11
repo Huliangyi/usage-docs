@@ -268,7 +268,7 @@ const PullListDemo = () => {
     }
 
    const renderRow = ({item}) => {
-//     console.log('renderRow', item.title)
+     console.log('renderRow', item.title)
       return (
           <View style={{height: 50, backgroundColor: '#fafafa', alignItems: 'center', justifyContent: 'center'}}>
               <Text>{item.title}</Text>
@@ -277,9 +277,6 @@ const PullListDemo = () => {
     }
 
    const renderFooter = () => {
-      //if(this.state.nomore) {
-       //   return null;
-      //}
       return (
           <View style={{height: 100}}>
               <ActivityIndicator />
@@ -338,14 +335,6 @@ const styles = StyleSheet.create({
 export default PullListDemo;
 
 ```
-
-## 
-
-## Link
-
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
-
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
 
 ## 约束与限制
 
