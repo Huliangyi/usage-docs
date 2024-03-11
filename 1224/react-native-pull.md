@@ -14,7 +14,7 @@
 
 
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-pager-view)
+> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-pull)
 
 ## 简介
 
