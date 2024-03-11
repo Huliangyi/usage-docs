@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-stickyheader</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig_dev/LICENSE">
+    <a href="https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p> 
@@ -12,7 +12,7 @@
 ## 介绍
 此组件实现类似React Native ScrollView组件的吸顶效果。 使用原生驱动动画，支持FlatList,SectionList,ListView等有onScroll方法的组件。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig_dev)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig)
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[<@react-native-oh-tpl/react-native-stickyheader> Releases](https://github.com/react-native-oh-library/react-native-stickyheader/releases)，并下载适用版本的 tgz 包。
@@ -125,13 +125,13 @@ RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1
 ## 属性
 ### 此组件有以下属性:
 
-| Property      | Type   | Required | Description   |
-|---------------|--------|----------|---------------|
-| stickyHeaderY | number | NO       | 滑动到多少悬浮   |
-| stickyScrollY | any    | Yes      | 动画的ScrollY回调|
+| Property      | Type   | Required | Description   |  Platform   |  HarmonyOS <br/>Support   |
+|---------------|--------|----------|---------------|-----|-----|
+| StickyHeaderY | number | NO       | 滑动到多少悬浮   |  Android <br/>IOS   |  YES   |
+| StickyScrollY | any    | Yes      | 动画的ScrollY回调|   Android <br/>IOS  |   YES  |
 
 ## 其他
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-stickyheader/blob/sig_dev/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-stickyheader/blob/sig/LICENSE) ，请自由地享受和参与开源。
