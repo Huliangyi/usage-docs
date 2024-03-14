@@ -4,13 +4,14 @@
   <h1 align="center"> <code>react-native-stickyheader</code> </h1>
 </p>
 <p align="center">
+    <a href="https://github.com/react-native-oh-library/react-native-stickyheader">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
     <a href="https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
-</p> 
-
-## 介绍
-此组件实现类似React Native ScrollView组件的吸顶效果。 使用原生驱动动画，支持FlatList,SectionList,ListView等有onScroll方法的组件。
+</p>
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig)
 ## 安装与使用
@@ -114,21 +115,23 @@ const styles = StyleSheet.create({
 
 export default App;
 ```
-Note: scrollEventThrottle={1}此属性必须设置且为1,因为要保证有足够的偏移量回调。
 
-## 兼容性
+## 约束与限制
+#### 兼容性
 
-本文档内容基于以下版本验证通过：
+在下述版本验证通过：
 
 RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
 
-## 属性
+#### 属性
 ### 此组件有以下属性:
 
 | Property      | Type   | Required | Description   |  Platform   |  HarmonyOS <br/>Support   |
 |---------------|--------|----------|---------------|-----|-----|
 | StickyHeaderY | number | NO       | 滑动到多少悬浮   |  Android <br/>IOS   |  YES   |
 | StickyScrollY | any    | Yes      | 动画的ScrollY回调|   Android <br/>IOS  |   YES  |
+
+## 遗留问题
 
 ## 其他
 
