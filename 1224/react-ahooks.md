@@ -3,7 +3,13 @@
     <img width="200" src="https://ahooks.js.org/logo.svg">
   </a>
 </p>
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/alibaba/hooks/blob/master/LICENSE)
+<p align="center">
+    <a href="https://github.com/alibaba/hooks/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
+
+>[!tip] [Github 地址](https://github.com/alibaba/hooks)
 
 ## 📚 文档
 
