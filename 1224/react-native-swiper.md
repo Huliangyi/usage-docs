@@ -20,13 +20,13 @@
 #### **npm**
 
 ```bash
-npm i react-native-swiper --save
+npm i react-native-swiper@1.6.0 --save
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-swiper
+yarn add react-native-swiper@1.6.0
 ```
 
 <!-- tabs:end -->
