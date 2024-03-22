@@ -217,9 +217,9 @@ var swiper = React.createClass({
 
 ### 遗留问题
 
-- [x]    组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持
-- [x] ​    组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持
-- [x]   组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持
+- [ ]    组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持
+- [ ] 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持
+- [ ]   组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持
 
 ### 其他
 
