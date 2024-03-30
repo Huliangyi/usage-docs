@@ -70,6 +70,9 @@
 | 54 | [rn-placeholder](https://github.com/mfrachet/rn-placeholder) | 3.0.3 | - | [rn-placeholder](https://github.com/mfrachet/rn-placeholder/releases) | [链接](/zh-cn/rn-placeholder.md) |
 | 55 | [styled-components](https://github.com/styled-components/styled-components) | 6.1.8 | - | [styled-components](https://github.com/styled-components/styled-components/releases) | [链接](/zh-cn/styled-components.md) |
 |  56  | [styled-system](https://github.com/react-native-picker/picker) |    5.1.5    | - | [styled-system](https://github.com/styled-system/styled-system) | [链接](/zh-cn/styled-system.md) |
+|  57  | [react-native-switch-pro](https://github.com/poberwong/react-native-switch-pro) |    1.0.5    | - | [react-native-switch-pro](https://github.com/react-native-oh-library/react-native-switch-pro) | [链接](/zh-cn/react-native-switch-pro.md) |
+|  58  | [react-native-flexi-radio-button](https://github.com/thegamenicorus/react-native-flexi-radio-button) |    0.2.1    | 是 | [react-native-flexi-radio-button](https://github.com/thegamenicorus/react-native-flexi-radio-button) | [链接](/zh-cn/react-native-flexi-radio-button.md) |
+|  59  | [react-native-drop-shadow](https://github.com/hoanglam10499/react-native-drop-shadow) |    1.0.0    | 是 | [react-native-drop-shadow](https://github.com/hoanglam10499/react-native-drop-shadow) | [链接](/zh-cn/react-native-drop-shadow.md) |
 
 ## 社区
 
