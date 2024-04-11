@@ -39,7 +39,7 @@ $ npm install @types/react-native-snap-carousel
 
 ```js
 import React, { useState } from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, StyleSheet } from "react-native";
 import Carousel from "react-native-snap-carousel";
 
 export default function SnapCarouselExample(): JSX.Element {
@@ -103,6 +103,13 @@ const styles = StyleSheet.create({
     width: "100%",
     marginBottom: 20,
   },
+  image: {
+    resizeMode: 'cover',
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+    width: 250,
+    height: 300
+  }
 });
 ```
 
