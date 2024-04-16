@@ -13,8 +13,6 @@
     </a>
 </p>
 
-
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-sound)
 
 ## 安装与使用
@@ -23,11 +21,11 @@
 
 进入到工程目录并输入以下命令：
 
->[!TIP] # 处替换为 tgz 包的路径
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
-####  npm
+#### npm
 
 ```bash
 npm install @react-native-oh-tpl/react-native-sound@file:#
@@ -43,11 +41,11 @@ yarn add @react-native-oh-tpl/react-native-sound@file:#
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
-import React, { useState } from 'react';
-import type {PropsWithChildren} from 'react';
+import React, { useState } from "react";
+import type { PropsWithChildren } from "react";
 import {
   SafeAreaView,
   ScrollView,
@@ -56,8 +54,8 @@ import {
   Text,
   useColorScheme,
   View,
-  Button
-} from 'react-native';
+  Button,
+} from "react-native";
 
 import {
   Colors,
@@ -65,27 +63,27 @@ import {
   Header,
   LearnMoreLinks,
   ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
+} from "react-native/Libraries/NewAppScreen";
 
-import Sound from 'react-native-sound';
+import Sound from "react-native-sound";
 
 type SectionProps = PropsWithChildren<{
   title: string;
-  func: ()=> void;
+  func: () => void;
 }>;
 
 type SliderSectionProps = PropsWithChildren<{
-  duration:number;
+  duration: number;
   value: number;
-  func: ()=> void;
+  func: () => void;
 }>;
 
-function Section({title,func}: SectionProps): JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+function Section({ title, func }: SectionProps): JSX.Element {
+  const isDarkMode = useColorScheme() === "dark";
   return (
     <View style={styles.sectionContainer}>
       <Button
-       onPress={func}
+        onPress={func}
         title={title}
         color="#2196f3"
         accessibilityLabel="Learn more about this purple button"
@@ -95,36 +93,40 @@ function Section({title,func}: SectionProps): JSX.Element {
 }
 
 function SoundDemo(): JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+  const isDarkMode = useColorScheme() === "dark";
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
   };
 
-  const navigationOptions = (props: { navigation: { state: { params: { title: any; }; }; }; }) => ({
-    title:props.navigation.state.params.title,}
-  );
+  const navigationOptions = (props: {
+    navigation: { state: { params: { title: any } } };
+  }) => ({
+    title: props.navigation.state.params.title,
+  });
 
-let sound=new Sound('whoosh.mp3');
-  
- const onPlay=()=>{
-   sound.play();
- }
-  
+  let sound = new Sound("whoosh.mp3");
+
+  const onPlay = () => {
+    sound.play();
+  };
+
   return (
     <SafeAreaView style={backgroundStyle}>
       <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+        barStyle={isDarkMode ? "light-content" : "dark-content"}
         backgroundColor={backgroundStyle.backgroundColor}
       />
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
+        style={backgroundStyle}
+      >
         <Header />
 
         <View
           style={{
             backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
+          }}
+        >
           <Section title="play" func={onPlay}></Section>
         </View>
       </ScrollView>
@@ -139,20 +141,19 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 24,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   sectionDescription: {
     marginTop: 8,
     fontSize: 18,
-    fontWeight: '400',
+    fontWeight: "400",
   },
   highlight: {
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });
 
 export default SoundDemo;
-
 ```
 
 ## Link
@@ -210,7 +211,7 @@ cd entry
 ohpm install --no-link
 ```
 
-###  配置 CMakeLists 和引入 SoundPackge
+### 配置 CMakeLists 和引入 SoundPackge
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -335,4 +336,3 @@ ohpm install
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/zmxv/react-native-sound/blob/master/LICENSE) ，请自由地享受和参与开源。
-

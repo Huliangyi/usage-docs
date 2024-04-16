@@ -12,7 +12,6 @@
     </a>
 </p>
 
-
 > [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-permissions)
 
 ## 安装与使用
@@ -39,7 +38,7 @@ yarn add @react-native-oh-tpl/react-native-permissions@file:#
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
 import { ScrollView, StyleSheet, View, Text, Button } from 'react-native';
@@ -298,8 +297,6 @@ ohpm install
           └─────────────────┘
 ```
 
-
-
 ### 权限要求
 
 需要在`entry/src/main/module.json5`中声明权限并创建reason string value。
@@ -331,11 +328,11 @@ ohpm install
 
 reason字段的内容写作规范及建议如下：
 
-	保持句子简洁、不要加入多余的分割符号。
-	
-	建议句式：用于某事。
-	
-	示例：用于扫码拍照。
+    保持句子简洁、不要加入多余的分割符号。
+
+    建议句式：用于某事。
+
+    示例：用于扫码拍照。
 
 ```
     {
@@ -402,14 +399,14 @@ system_basic列表
 ```
 
 注：
-    ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设备位置信息。
-    由于安全隐私要求，应用不能通过弹窗的形式被授予后台位置权限，应用如果需要使用后台位置权限，需要引导用户到设置界面手动授予。
-    申请流程：
-    通过弹窗申请前台位置权限。存在两种允许情况：
-    申请前台模糊位置权限：ohos.permission.APPROXIMATELY_LOCATION。
-    申请前台精确位置权限：ohos.permission.APPROXIMATELY_LOCATION和ohos.permission.LOCATION。
-    当用户点击弹窗授予前台位置权限后，应用通过弹窗、提示窗等形式告知用户前往设置界面授予后台位置权限。
-    用户在设置界面中的选择“始终允许”应用访问位置信息权限，完成手动授予。
+ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设备位置信息。
+由于安全隐私要求，应用不能通过弹窗的形式被授予后台位置权限，应用如果需要使用后台位置权限，需要引导用户到设置界面手动授予。
+申请流程：
+通过弹窗申请前台位置权限。存在两种允许情况：
+申请前台模糊位置权限：ohos.permission.APPROXIMATELY_LOCATION。
+申请前台精确位置权限：ohos.permission.APPROXIMATELY_LOCATION和ohos.permission.LOCATION。
+当用户点击弹窗授予前台位置权限后，应用通过弹窗、提示窗等形式告知用户前往设置界面授予后台位置权限。
+用户在设置界面中的选择“始终允许”应用访问位置信息权限，完成手动授予。
 
 ## 方法
 
@@ -433,4 +430,3 @@ system_basic列表
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-permissions/blob/master/LICENSE) ，请自由地享受和参与开源。
-
