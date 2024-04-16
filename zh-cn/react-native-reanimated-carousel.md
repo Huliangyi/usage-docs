@@ -9,7 +9,6 @@
     </a>
 </p>
 
-
 > [!tip] [Github 地址](https://github.com/dohooo/react-native-reanimated-carousel)
 
 ## 安装与使用
@@ -280,6 +279,7 @@ function App() {
 export default App;
 
 ```
+
 ## Link
 
 本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-reanimated 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
@@ -295,7 +295,6 @@ export default App;
 1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
 2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
 
-
 ## API
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
@@ -304,20 +303,20 @@ export default App;
 >
 > 详情见 [react-native-reanimated-carousel 源库地址](https://github.com/dohooo/react-native-reanimated-carousel/blob/main/README.md)
 
-| 名称          | 描述                                                                          | 参数类型 | 是否必填 | Platform | HarmonyOS Support |
-| ------------- | ---------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| data                             | 要显示的数据数组                                            | array    | yes      | All      | yes               |
-| renderItem                       | 渲染每个项目的函数。接收一个参数 index，表示当前项的索引       | func     | yes      | All      | yes               |
-| loop                             | 是否循环播放                                                | boolean  | yes      | All      | yes               |
-| enabled                          | 是否启用轮播图功能                                          | boolean  | yes      | All      | yes              |
-| autoPlay                         | 是否自动播放                                               | boolean   | yes      | All      | yes              |
-| autoPlayInterval                 | 自动播放的时间间隔（以毫秒为单位）                           | number   | yes      | All      | yes              |
-| defaultScrollOffsetValue         | 初始滚动偏移值                                             | number   | yes      | All      | yes              |
-| onScrollStart                    | 滚动开始时的回调函数                                        | func     | yes      | All      | yes              |
-| onScrollEnd                      | 滚动结束时的回调函数                                        | func     | yes      | All      | yes              |
-| onSnapToItem                     | 切换到新项目时的回调函数。接收一个参数 index，表示新项目的索引 | func     | yes      | All      | yes              |
-| pagingEnabled                    | 是否启用分页滚动                                            | boolean  | yes      | All      | yes              |
-| scrollTo                         | 滚动到指定项的方法                                          | func     | yes      | All      | yes              |
+| 名称                     | 描述                                                           | 参数类型 | 是否必填 | Platform | HarmonyOS Support |
+| ------------------------ | -------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
+| data                     | 要显示的数据数组                                               | array    | yes      | All      | yes               |
+| renderItem               | 渲染每个项目的函数。接收一个参数 index，表示当前项的索引       | func     | yes      | All      | yes               |
+| loop                     | 是否循环播放                                                   | boolean  | yes      | All      | yes               |
+| enabled                  | 是否启用轮播图功能                                             | boolean  | yes      | All      | yes               |
+| autoPlay                 | 是否自动播放                                                   | boolean  | yes      | All      | yes               |
+| autoPlayInterval         | 自动播放的时间间隔（以毫秒为单位）                             | number   | yes      | All      | yes               |
+| defaultScrollOffsetValue | 初始滚动偏移值                                                 | number   | yes      | All      | yes               |
+| onScrollStart            | 滚动开始时的回调函数                                           | func     | yes      | All      | yes               |
+| onScrollEnd              | 滚动结束时的回调函数                                           | func     | yes      | All      | yes               |
+| onSnapToItem             | 切换到新项目时的回调函数。接收一个参数 index，表示新项目的索引 | func     | yes      | All      | yes               |
+| pagingEnabled            | 是否启用分页滚动                                               | boolean  | yes      | All      | yes               |
+| scrollTo                 | 滚动到指定项的方法                                             | func     | yes      | All      | yes               |
 
 ## 遗留问题
 
