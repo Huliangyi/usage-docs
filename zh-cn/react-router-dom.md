@@ -12,8 +12,6 @@
     </a>
 </p>
 
-
-
 > [!tip] [Github 地址](https://github.com/remix-run/react-router)
 
 ## 安装与使用
@@ -39,12 +37,9 @@ yarn add react-router-dom@6.22.1
 下面的代码展示了这个库的基本使用场景：
 
 ```tsx
-import React from 'react';
-import { ScrollView } from 'react-native';
-import {
-  Route, Routes,
-  MemoryRouter as Router
-} from 'react-router-dom';
+import React from "react";
+import { ScrollView } from "react-native";
+import { Route, Routes, MemoryRouter as Router } from "react-router-dom";
 
 const DomDemo = () => {
   const initialEntries = [
@@ -55,9 +50,13 @@ const DomDemo = () => {
   ];
   return (
     <ScrollView style={styles.container}>
-      <Router initialEntries={initialEntries} initialIndex={initialIndex} future={{ v7_startTransition: true }}>
+      <Router
+        initialEntries={initialEntries}
+        initialIndex={initialIndex}
+        future={{ v7_startTransition: true }}
+      >
         <Routes>
-          <Route path="/" element={<Home />} >
+          <Route path="/" element={<Home />}>
             <Route path="messages" element={<HomeMessages />} />
             <Route path="tasks" element={<HomeTasks />} />
           </Route>
@@ -91,11 +90,11 @@ export default DomDemo;
 
 **Hooks**
 
-| Name        | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
-| ----------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| useLocation | This hook returns the current [`location`](https://reactrouter.com/en/main/utils/location) object. This can be useful if you'd like to perform some side effect whenever the current location changes. | Function | NO       | All      | YES               |
-| useNavigate | The `useNavigate` hook returns a function that lets you navigate programmatically, for example in an effect: | Function | NO       | All      | YES               |
-| useOutlet   | Returns the element for the child route at this level of the route hierarchy. This hook is used internally by < Outlet > to render child routes. | Function | NO       | All      | YES               |
+| Name        | Description                                                                                                                                                                                                                                         | Type     | Required | Platform | HarmonyOS Support |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
+| useLocation | This hook returns the current [`location`](https://reactrouter.com/en/main/utils/location) object. This can be useful if you'd like to perform some side effect whenever the current location changes.                                              | Function | NO       | All      | YES               |
+| useNavigate | The `useNavigate` hook returns a function that lets you navigate programmatically, for example in an effect:                                                                                                                                        | Function | NO       | All      | YES               |
+| useOutlet   | Returns the element for the child route at this level of the route hierarchy. This hook is used internally by < Outlet > to render child routes.                                                                                                    | Function | NO       | All      | YES               |
 | useRoutes   | The useRoutes hook is the functional equivalent of < Routes >, but it uses JavaScript objects instead of < Route > elements to define your routes. These objects have the same properties as normal < Route > elements, but they don't require JSX. | Function | NO       | All      | YES               |
 
 ## 遗留问题
