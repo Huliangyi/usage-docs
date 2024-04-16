@@ -20,11 +20,11 @@
 
 进入到工程目录并输入以下命令：
 
->[!TIP] # 处替换为 tgz 包的路径
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
-####  npm
+#### npm
 
 ```bash
 npm install @react-native-oh-tpl/toolbar-android@file:#
@@ -40,51 +40,56 @@ yarn add @react-native-oh-tpl/toolbar-android@file:#
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
-import React, { useState } from 'react';
-import { StyleSheet, View, Text } from 'react-native';
-import ToolbarAndroid from '@react-native-community/toolbar-android';
-function App({ }): JSX.Element {
+import React, { useState } from "react";
+import { StyleSheet, View, Text } from "react-native";
+import ToolbarAndroid from "@react-native-community/toolbar-android";
+function App({}): JSX.Element {
   const [state, setState] = useState<{
-    message?: string
+    message?: string;
   }>({
-    message: undefined
-  })
+    message: undefined,
+  });
 
-  const { message } = state
+  const { message } = state;
 
   return (
     <View style={styles.container}>
       <ToolbarAndroid
-        navIcon={require('./assets/ic_menu_black_24dp.png')}
-        logo={require('./assets/icon_app.png')}
+        navIcon={require("./assets/ic_menu_black_24dp.png")}
+        logo={require("./assets/icon_app.png")}
         title={"ToolbarAndroid Example"}
-        subtitle={'ToolbarAndroid Subtitle'}
-        titleColor={'#FFFFFF'}
-        subtitleColor={'#FF00FF'}
+        subtitle={"ToolbarAndroid Subtitle"}
+        titleColor={"#FFFFFF"}
+        subtitleColor={"#FF00FF"}
         contentInsetStart={10}
         contentInsetEnd={10}
         rtl={false}
         style={styles.toolbar}
         actions={[
-          { title: 'Action1', icon: require('./assets/icon_phone.png'), show: 'ifRoom', showWithText: true }
+          {
+            title: "Action1",
+            icon: require("./assets/icon_phone.png"),
+            show: "ifRoom",
+            showWithText: true,
+          },
         ]}
-        overflowIcon={require('./assets/relay.png')}
-        onIconClicked={() => setState({ message: 'Clicked nav icon' })}
-        onActionSelected={(position: number) => setState({ message: `Clicked Menu-${position}` })} />
+        overflowIcon={require("./assets/relay.png")}
+        onIconClicked={() => setState({ message: "Clicked nav icon" })}
+        onActionSelected={(position: number) =>
+          setState({ message: `Clicked Menu-${position}` })
+        }
+      />
       <View style={styles.centerContainer}>
         <Text style={styles.headText}>
           Click nav or action icon will trigger some events!
         </Text>
-        <Text style={styles.contentText}>
-          {message}
-        </Text>
+        <Text style={styles.contentText}>{message}</Text>
       </View>
-
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -92,23 +97,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   toolbar: {
-    backgroundColor: '#E9EAED',
+    backgroundColor: "#E9EAED",
     height: 56,
   },
   centerContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F5FCFF',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#F5FCFF",
   },
   headText: {
-    fontSize: 16
+    fontSize: 16,
   },
   contentText: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#ff681f'
-  }
+    fontWeight: "bold",
+    color: "#ff681f",
+  },
 });
 
 export default App;
@@ -169,7 +174,7 @@ cd entry
 ohpm install --no-link
 ```
 
-###  配置 CMakeLists 和引入 ToolbarAndroidPackage
+### 配置 CMakeLists 和引入 ToolbarAndroidPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -276,7 +281,7 @@ ohpm install
 Inherits [View Props](https://reactnative.dev/docs/view#props).
 
 | Name              | Description                                                                                                                                                                                     | Type                                                                                                          | Required | Platform | HarmonyOS Support |
-|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|----------|----------|-------------------|
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
 | actions           | Sets possible actions on the toolbar as part of the action menu. These are displayed as icons or text on the right side of the widget. If they don't fit they are placed in an 'overflow' menu. | array of object: {title: string,icon: ImageSource,show: enum('always', 'ifRoom', 'never'),showWithText: bool} | No       | Android  | yes               |
 | contentInsetStart | Sets the content inset for the toolbar starting edge.                                                                                                                                           | number                                                                                                        | No       | Android  | yes               |
 | contentInsetEnd   | Sets the content inset for the toolbar ending edge.                                                                                                                                             | number                                                                                                        | No       | Android  | yes               |
@@ -293,11 +298,11 @@ Inherits [View Props](https://reactnative.dev/docs/view#props).
 
 #### Props of ImageSource
 
-| Name   | Description                                             | Type   | Required | Platform | HarmonyOS Support |
-|--------|---------------------------------------------------------|--------|----------|----------|-------------------|
-| uri    | load image from a url, e.g. require('./some_icon.png')  | string | Yes      | android  | yes               |
-| width  | the width of the image                                  | number | No       | android  | yes               |
-| height | the height of the image                                 | number | No       | android  | yes               |
+| Name   | Description                                            | Type   | Required | Platform | HarmonyOS Support |
+| ------ | ------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| uri    | load image from a url, e.g. require('./some_icon.png') | string | Yes      | android  | yes               |
+| width  | the width of the image                                 | number | No       | android  | yes               |
+| height | the height of the image                                | number | No       | android  | yes               |
 
 ## 其他
 

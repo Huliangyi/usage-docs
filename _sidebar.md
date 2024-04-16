@@ -37,6 +37,14 @@
     - [react-native-cookies](/zh-cn/react-native-cookies.md)
     - [react-native-maps](/zh-cn/react-native-maps.md)
     - [react-native-pdf](/zh-cn/react-native-pdf.md)
+    - [react-native-text-size](/zh-cn/react-native-text-size.md)
+    - [react-native-fs](/zh-cn/react-native-fs.md)
+    - [react-native-permissions](/zh-cn/react-native-permissions.md)
+    - [react-native-sound](/zh-cn/react-native-sound.md)
+    - [react-native-blob-util](/zh-cn/react-native-blob-util.md)
+    - [react-native-reanimated-carousel](/zh-cn/react-native-reanimated-carousel.md)
+    - [toolbar-android](/zh-cn/toolbar-android.md)
+    - [react-native-mjrefresh](/zh-cn/react-native-mjrefresh.md)                               
   - RN JS库
     - [lottie-react-native](/zh-cn/lottie-react-native.md)
     - [react-i18next](/zh-cn/react-i18next.md)
@@ -64,6 +72,10 @@
     - [react-native-snap-carousel](/zh-cn/react-native-snap-carousel.md)
     - [react-native-transitiongroup](/zh-cn/react-native-transitiongroup.md)
     - [react-native-translucent-modal](/zh-cn/react-native-translucent-modal.md)
+    - [react-native-aria](/zh-cn/react-native-aria.md)
+    - [react-native-progress](/zh-cn/react-native-progress.md)
+    - [react-native-keyboard-aware-scroll-view](/zh-cn/react-native-keyboard-aware-scroll-view.md)
+    - [react-redux](/zh-cn/react-redux.md)             
   - 纯JS库
     - [crypto-js](/zh-cn/crypto-js.md)
     - [deepmerge](/zh-cn/deepmerge.md)
@@ -80,3 +92,10 @@
     - [redux-logger](/zh-cn/redux-logger.md)
     - [redux-persist](/zh-cn/redux-persist.md)
     - [qrcode-generator](/zh-cn/qrcode-generator.md)
+    - [react-router-dom](/zh-cn/react-router-dom.md)
+    - [redux-actions](/zh-cn/redux-actions.md)
+    - [redux-thunk](/zh-cn/redux-thunk.md)
+    - [react-native-drag-sort](/zh-cn/react-native-drag-sort.md)
+
+
+        
