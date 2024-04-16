@@ -12,7 +12,6 @@
     </a>
 </p>
 
-
 > [!tip] [Github 地址](https://github.com/reduxjs/redux-thunk)
 
 ## 安装与使用
@@ -38,24 +37,26 @@ yarn add redux-thunk@3.1.0
 1.在Redux store中引入redux-thunk中间件
 
 ```js
-import React from 'react'
-import { Provider } from 'react-redux'
-import reducers from './reducers'
-import {thunk} from 'redux-thunk'
-import { legacy_createStore as createStore,applyMiddleware } from 'redux'
-import App from './components/App'
+import React from "react";
+import { Provider } from "react-redux";
+import reducers from "./reducers";
+import { thunk } from "redux-thunk";
+import { legacy_createStore as createStore, applyMiddleware } from "redux";
+import App from "./components/App";
 
-const store = createStore(reducers,applyMiddleware(thunk));
+const store = createStore(reducers, applyMiddleware(thunk));
 
 export const TodosExample = () => {
   return (
     <Provider store={store}>
       <App />
     </Provider>
-  )
-}
+  );
+};
 ```
+
 2.编写一个异步操作的action creator
+
 ```
 //使用定时器
 export const addTodoasync=(text) =>{
@@ -65,7 +66,7 @@ export const addTodoasync=(text) =>{
       }, 3000)
     }
   }
-  
+
   //发起网路请求
 export const fetchUser = () => {
   return (dispatch) => {
@@ -82,6 +83,7 @@ export const fetchUser = () => {
 ```
 
 3.在组件中dispatch这个action
+
 ```
 ...
 let AddTodo = ({ dispatch }) => {
@@ -128,13 +130,13 @@ export default AddTodo
 >
 > 详情见 [redux-thunk 源库地址](https://github.com/reduxjs/redux-thunk)
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| -------------------- | --------------- | -------- | -------- | -------- | ----------------- |
-| thunk | Thunk中间件实例     | ThunkMiddleware   | yes      | All      | yes               |
-| ThunkAction | ThunkAction类型继承自Redux Action     | Action   | no      | All      | yes               |
-| ThunkActionDispatch | 接受一个thunk action创建器并返回一个函数   | Any   | no      | All      | yes               |
-| ThunkDispatch | Thunk重载的dispatch接口  | Interface   | no      | All      | yes               |
-| ThunkMiddleware | TThunk中间件类型     | Middleware   | no      | All      | yes               |
+| Name                | Description                              | Type            | Required | Platform | HarmonyOS Support |
+| ------------------- | ---------------------------------------- | --------------- | -------- | -------- | ----------------- |
+| thunk               | Thunk中间件实例                          | ThunkMiddleware | yes      | All      | yes               |
+| ThunkAction         | ThunkAction类型继承自Redux Action        | Action          | no       | All      | yes               |
+| ThunkActionDispatch | 接受一个thunk action创建器并返回一个函数 | Any             | no       | All      | yes               |
+| ThunkDispatch       | Thunk重载的dispatch接口                  | Interface       | no       | All      | yes               |
+| ThunkMiddleware     | TThunk中间件类型                         | Middleware      | no       | All      | yes               |
 
 ## 静态方法
 
@@ -142,9 +144,9 @@ export default AddTodo
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| withExtraArgument(extraArgument?: ExtraThunkArg) | 创建Thunk中间件方法     | function   | no      | All      | yes               |
+| Name                                             | Description         | Type     | Required | Platform | HarmonyOS Support |
+| ------------------------------------------------ | ------------------- | -------- | -------- | -------- | ----------------- |
+| withExtraArgument(extraArgument?: ExtraThunkArg) | 创建Thunk中间件方法 | function | no       | All      | yes               |
 
 ## 遗留问题
 
@@ -153,4 +155,3 @@ export default AddTodo
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/reduxjs/redux-thunk?tab=MIT-1-ov-file)，请自由地享受和参与开源。
-

@@ -12,7 +12,6 @@
     </a>
 </p>
 
-
 > [!tip] [Github 地址](https://github.com/gluestack/react-native-aria/tree/v0.2.4)
 
 ## 安装与使用
@@ -20,11 +19,13 @@
 React Native ARIA是可增量采用的。每个组件都作为单独的包发布，因此您可以在单个组件中使用它，并随着时间的推移逐渐添加更多组件。所有这些包都在npm上的@react-native-aria范围内发布。
 
 进入到工程目录并输入以下命令：
+
 #### **yarn**
 
 ```bash
 yarn add @react-native-aria/button@0.2.2
 ```
+
 <!-- tabs:end -->
 
 #### **npm**
@@ -32,15 +33,17 @@ yarn add @react-native-aria/button@0.2.2
 ```bash
 npm install @react-native-aria/button@0.2.2
 ```
+
 <!-- tabs:end -->
 
-
 除了单独的包之外，我们还提供了一个总包，其中包含所有React Native ARIA hooks
+
 #### **yarn**
 
 ```bash
 yarn add react-native-aria@0.2.2
 ```
+
 <!-- tabs:end -->
 
 #### **npm**
@@ -48,12 +51,13 @@ yarn add react-native-aria@0.2.2
 ```bash
 npm install react-native-aria@0.2.2
 ```
+
 <!-- tabs:end -->
 
 下面的代码展示了useToggleButton的基本使用场景：
 
 ```js
-import React from 'react';
+import React from "react";
 import { useToggleButton } from "@react-native-aria/button";
 import { Pressable, Text, View } from "react-native";
 import { useToggleState } from "@react-stately/toggle";
@@ -62,7 +66,7 @@ import { useRef } from "react";
 export function ToggleButton(props) {
   const ref = useRef(null);
   let state = useToggleState(props);
-  let { buttonProps, isPressed } = useToggleButton(props, state, ref);//useToggleButton 是一个用于创建可切换按钮的 Hook，接受三个参数
+  let { buttonProps, isPressed } = useToggleButton(props, state, ref); //useToggleButton 是一个用于创建可切换按钮的 Hook，接受三个参数
 
   return (
     <View>
@@ -94,14 +98,15 @@ export function ToggleButton(props) {
 
 export default function AriaDemo() {
   return (
-    <View style={{width:'100%',marginTop:'100'}}>
-     <ToggleButton>Toggle button</ToggleButton>
+    <View style={{ width: "100%", marginTop: "100" }}>
+      <ToggleButton>Toggle button</ToggleButton>
     </View>
-     );
+  );
 }
-
 ```
+
 下面的代码展示了useCheckbox与useCheckboxGroup的基本使用场景：
+
 ```javascript
 import React ,{ useContext, useRef }from 'react';
 import {useCheckboxGroupState} from '@react-stately/checkbox';
@@ -115,7 +120,7 @@ export function CheckboxGroup(props: any) {
   let {children, label} = props;
   let state = useCheckboxGroupState(props);
   let {checkboxgroupProps, labelProps} = useCheckboxGroup(props, state);
-  
+
   return (
     <View {...checkboxgroupProps}>
       {label && <Text {...labelProps}>{label}</Text>}
@@ -126,12 +131,12 @@ export function CheckboxGroup(props: any) {
   );
 }
 export function Checkbox(props: any) {
-  
+
   let state = useContext(CheckboxGroupContext);
   const inputRef = React.useRef(null);
   let {isFocusVisible, focusProps} = useFocusRing();
   let { inputProps } = state
-  ? 
+  ?
     useCheckboxGroupItem(
       {
         ...props,
@@ -141,7 +146,7 @@ export function Checkbox(props: any) {
       state,
       inputRef
     )
-  : 
+  :
     useCheckbox(props, useToggleState(props), inputRef);
   return (
     <>
@@ -169,7 +174,9 @@ export default function CheckboxDemo() {
 }
 
 ```
+
 下面的代码展示了useRadio与useRadioGroup的基本使用场景：
+
 ```javascript
 import React from "react";
 import { useRadioGroupState } from "@react-stately/radio";
@@ -239,7 +246,9 @@ export default function RadioDemo() {
      );
 }
 ```
+
 下面的代码展示了useSwitch的基本使用场景：
+
 ```javascript
 import { useToggleState } from "@react-stately/toggle";
 import React, { useRef } from "react";
@@ -410,12 +419,13 @@ export default function SwitchDemo () {
 ```
 
 下面的代码展示了useOverlayPosition的基本使用场景：
+
 ```javascript
 import React from "react";
 import {
   OverlayContainer,
   useOverlayPosition,
-  OverlayProvider
+  OverlayProvider,
 } from "@react-native-aria/overlays";
 import {
   View,
@@ -433,7 +443,6 @@ function CloseButton(props) {
     </TouchableWithoutFeedback>
   );
 }
-
 
 const OverlayView = ({ triggerRef, placement }) => {
   let overlayRef = React.useRef();
@@ -469,8 +478,8 @@ function Trigger({ placement }) {
   let triggerRef = React.useRef();
   const [visible, setVisible] = React.useState(false);
   const toggleVisible = () => {
-    setVisible(!visible)
-  }
+    setVisible(!visible);
+  };
 
   return (
     <View style={styles.wrapper}>
@@ -480,9 +489,7 @@ function Trigger({ placement }) {
         accessibilityRole="button"
         accessibilityLabel="Click here to open an overlay"
       >
-        <View
-          style={styles.trigger}
-        >
+        <View style={styles.trigger}>
           <Text>Trigger</Text>
         </View>
       </Pressable>
@@ -496,17 +503,17 @@ function Trigger({ placement }) {
   );
 }
 
-export default function OverlaysDemo () {
-  return <OverlayProvider>
-    <Trigger/>
-    <View style={{height:'100'}}></View>
+export default function OverlaysDemo() {
+  return (
+    <OverlayProvider>
+      <Trigger />
+      <View style={{ height: "100" }}></View>
     </OverlayProvider>
+  );
 }
 
-
-
 const styles = StyleSheet.create({
-  wrapper :{
+  wrapper: {
     height: 500,
     alignItems: "center",
     justifyContent: "center",
@@ -516,16 +523,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: 10,
     paddingVertical: 10,
-  }
-})
+  },
+});
 ```
+
 更多hooks请参考[react-native-aria官方文档](https://geekyants.github.io/react-native-aria/docs/)
+
 ## 约束与限制
 
 ## 兼容性
 
 本文档内容基于以下版本验证通过：
-
 
 1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
 
@@ -535,19 +543,21 @@ const styles = StyleSheet.create({
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
- 以下属性已验证，详情见 [react-native-aria官方文档](https://geekyants.github.io/react-native-aria/docs/)
->
- ### Hooks
+以下属性已验证，详情见 [react-native-aria官方文档](https://geekyants.github.io/react-native-aria/docs/)
 
-| Name | Description | Type | Platform | HarmonyOS Support  |
-| -------------------- | ----------------- | --------------- | -------- | ----------------- 
-| useToggleButton |Provides the behavior and accessibility implementation for a toggle button component. ToggleButtons allow users to toggle a selection on or off, for example switching between two states or modes.   | Function   | All      | yes    
-| useCheckbox |Provides the behavior and accessibility implementation for a checkbox component. Checkboxes allow users to select multiple items from a list of individual items, or to mark one individual item as selected.  | Function   | All      | yes  
-| useCheckboxGroup |Provides the behavior and accessibility implementation for a checkbox group component. Checkbox groups allow users to select multiple items from a list of options.   | Function   | All      | yes  
-| useRadioGroup |Provides the behavior and accessibility implementation for a radio group component. Radio groups allow users to select a single item from a list of mutually exclusive options.  | Function   | All      | yes   
-| useSwitch |Provides the behavior and accessibility implementation for a switch component. A switch is similar to a checkbox, but represents on/off values as opposed to selection.  | Function   | All      | yes
-| OverlayContainer |Provides React Portal like functionality for React Native apps which can be useful for displaying absolutely positioned components like Menu, Tooltip, Popover. | Function   | All      | yes   
-| useOverlayPosition |Handles positioning overlays like popovers and menus relative to a trigger element, and updating the position when the window resizes. | Function   | All      | yes   
+>
+
+### Hooks
+
+| Name               | Description                                                                                                                                                                                                   | Type     | Platform | HarmonyOS Support |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| useToggleButton    | Provides the behavior and accessibility implementation for a toggle button component. ToggleButtons allow users to toggle a selection on or off, for example switching between two states or modes.           | Function | All      | yes               |
+| useCheckbox        | Provides the behavior and accessibility implementation for a checkbox component. Checkboxes allow users to select multiple items from a list of individual items, or to mark one individual item as selected. | Function | All      | yes               |
+| useCheckboxGroup   | Provides the behavior and accessibility implementation for a checkbox group component. Checkbox groups allow users to select multiple items from a list of options.                                           | Function | All      | yes               |
+| useRadioGroup      | Provides the behavior and accessibility implementation for a radio group component. Radio groups allow users to select a single item from a list of mutually exclusive options.                               | Function | All      | yes               |
+| useSwitch          | Provides the behavior and accessibility implementation for a switch component. A switch is similar to a checkbox, but represents on/off values as opposed to selection.                                       | Function | All      | yes               |
+| OverlayContainer   | Provides React Portal like functionality for React Native apps which can be useful for displaying absolutely positioned components like Menu, Tooltip, Popover.                                               | Function | All      | yes               |
+| useOverlayPosition | Handles positioning overlays like popovers and menus relative to a trigger element, and updating the position when the window resizes.                                                                        | Function | All      | yes               |
 
 ## 遗留问题
 
@@ -556,4 +566,3 @@ const styles = StyleSheet.create({
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/gluestack/react-native-aria/blob/main/LICENSE)，请自由地享受和参与开源。
-
