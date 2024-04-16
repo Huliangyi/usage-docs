@@ -13,8 +13,6 @@
     </a>
 </p>
 
-
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-text-size)
 
 ## 安装与使用
@@ -23,7 +21,7 @@
 
 进入到工程目录并输入以下命令：
 
->[!TIP] # 处替换为 tgz 包的路径
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
@@ -43,7 +41,7 @@ yarn add @react-native-oh-tpl/react-native-text-size@file:#
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
 import React, { useState, useEffect } from 'react';
@@ -157,7 +155,7 @@ export function TextSizeExample() {
           onChangeText={value => {
             let value2 =value.split(",");
             setTexts3(value)
-            setTexts2(value2) 
+            setTexts2(value2)
           }}
           style={{ width: '100%', height: 28, borderWidth: 2, borderColor: 'black' }}
         />
@@ -331,8 +329,6 @@ ohpm install
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[<@react-native-oh-tpl/react-native-text-size> Releases](https://github.com/react-native-oh-library/react-native-text-size/releases)
 
-
-
 ## 属性
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
@@ -398,14 +394,14 @@ This is an object similar to the one you pass to `measure`, but the `text` optio
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                   | Description                                                  | Type                            | Required | Platform | HarmonyOS Support |
-| ---------------------- | ------------------------------------------------------------ | ------------------------------- | -------- | -------- | ----------------- |
-| measure                | Measurement Text                                             | TSMeasureResult                 | No       | All      | yes               |
-| flatHeights            | Measurement Text                                             | number[]                        | No       | All      | yes               |
-| specsForTextStyles     | Get system font information for the running OS               | {[key: string]: TSFontForStyle} | No       | All      | yes               |
+| Name                   | Description                                                                     | Type                            | Required | Platform | HarmonyOS Support |
+| ---------------------- | ------------------------------------------------------------------------------- | ------------------------------- | -------- | -------- | ----------------- |
+| measure                | Measurement Text                                                                | TSMeasureResult                 | No       | All      | yes               |
+| flatHeights            | Measurement Text                                                                | number[]                        | No       | All      | yes               |
+| specsForTextStyles     | Get system font information for the running OS                                  | {[key: string]: TSFontForStyle} | No       | All      | yes               |
 | fontFromSpecs          | Returns the characteristics of the font obtained from the given specifications. | TSFontInfo                      | No       | All      | yes               |
-| fontFamilyNames        | Returns a Promise for an array of font family names available on the system | string[]                        | No       | All      | yes               |
-| fontNamesForFamilyName | Return the data of the corresponding font according to the name | string[]                        | No       | All      | yes               |
+| fontFamilyNames        | Returns a Promise for an array of font family names available on the system     | string[]                        | No       | All      | yes               |
+| fontNamesForFamilyName | Return the data of the corresponding font according to the name                 | string[]                        | No       | All      | yes               |
 
 ## 遗留问题
 
@@ -416,4 +412,3 @@ This is an object similar to the one you pass to `measure`, but the `text` optio
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。
-
