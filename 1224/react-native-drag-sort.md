@@ -13,9 +13,6 @@
     </a>
 </p>
 
-
-
-
 > [!tip] [Github 地址](https://github.com/mochixuan/react-native-drag-sort)
 
 ## 安装与使用
@@ -48,8 +45,8 @@ npm i react-native-drag-sort@2.4.4
 
 ```js
 import React, { useState } from "react";
-import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
-import { DragSortableView } from 'react-native-drag-sort';
+import { View, Text, StyleSheet, SafeAreaView } from "react-native";
+import { DragSortableView } from "react-native-drag-sort";
 //此案例id1、id2不支持拖拽
 const Dragsort = () => {
   const [data, setData] = useState([
@@ -90,7 +87,7 @@ const Dragsort = () => {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.header}>
-            <Text style={styles.header_title}>DragSortableView</Text>
+        <Text style={styles.header_title}>DragSortableView</Text>
       </View>
       <DragSortableView
         dataSource={data}
@@ -106,8 +103,8 @@ const Dragsort = () => {
         onClickItem={(data, item, index) => {
           console.log("点击了第", index, "个元素");
         }}
-        onDragStart={() => console.log('Drag started')}
-        onDragEnd={() => console.log('Drag end')}
+        onDragStart={() => console.log("Drag started")}
+        onDragEnd={() => console.log("Drag end")}
         onDataChange={() => {
           console.log("数据发生变化");
         }}
@@ -118,16 +115,12 @@ const Dragsort = () => {
         minOpacity={0.7}
         renderItem={(item, index) => {
           return (
-            <View
-              key={item.id}
-              style={styles.box}
-            >
+            <View key={item.id} style={styles.box}>
               <Text style={styles.text}>{item.title}</Text>
             </View>
           );
         }}
         sortable={true}
-
       />
     </SafeAreaView>
   );
@@ -141,28 +134,28 @@ const styles = StyleSheet.create({
     alignContent: "center",
     borderRadius: 5,
     margin: 20,
-    backgroundColor: '#4e71f2',
+    backgroundColor: "#4e71f2",
     height: 50,
     width: 100,
   },
   text: {
     fontSize: 18,
-    color: '#fff',
-    textAlign: 'center'
+    color: "#fff",
+    textAlign: "center",
   },
   header: {
     height: 48,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderBottomColor: '#2ecc71',
+    justifyContent: "center",
+    alignItems: "center",
+    borderBottomColor: "#2ecc71",
     borderBottomWidth: 2,
   },
   header_title: {
-    color: '#333',
+    color: "#333",
     fontSize: 24,
-    fontWeight: 'bold',
-  }
-})
+    fontWeight: "bold",
+  },
+});
 export default Dragsort;
 ```
 
@@ -171,51 +164,55 @@ export default Dragsort;
 ```js
 //此案例Item1、Item2不支持拖拽
 import React, { useState } from "react";
-import { View, Text } from 'react-native';
+import { View, Text } from "react-native";
 import { AutoDragSortableView } from "react-native-drag-sort";
 
 const AutoDragSortDemo = () => {
   const [data, setData] = useState([
-    { id: '1', text: 'Item 1' },
-    { id: '2', text: 'Item 2' },
-    { id: '3', text: 'Item 3' },
-    { id: '4', text: 'Item 4' },
-    { id: '5', text: 'Item 5' },
-    { id: '6', text: 'Item 6' },
-    { id: '7', text: 'Item 7' },
-    { id: '8', text: 'Item 8' },
-    { id: '9', text: 'Item 9' },
-    { id: '10', text: 'Item 10' },
-    { id: '11', text: 'Item 11' },
-    { id: '12', text: 'Item 12' },
-    { id: '13', text: 'Item 13' },
-    { id: '14', text: 'Item 14' },
-    { id: '15', text: 'Item 15' },
-    { id: '16', text: 'Item 16' },
-    { id: '17', text: 'Item 17' },
-    { id: '18', text: 'Item 18' },
-    { id: '19', text: 'Item 19' },
-    { id: '20', text: 'Item 20' },
-    { id: '21', text: 'Item 21' },
-    { id: '22', text: 'Item 22' },
-    { id: '23', text: 'Item 23' },
-    { id: '24', text: 'Item 24' },
-    { id: '25', text: 'Item 25' },
-    { id: '26', text: 'Item 26' },
-    { id: '27', text: 'Item 27' },
-    { id: '28', text: 'Item 28' },
+    { id: "1", text: "Item 1" },
+    { id: "2", text: "Item 2" },
+    { id: "3", text: "Item 3" },
+    { id: "4", text: "Item 4" },
+    { id: "5", text: "Item 5" },
+    { id: "6", text: "Item 6" },
+    { id: "7", text: "Item 7" },
+    { id: "8", text: "Item 8" },
+    { id: "9", text: "Item 9" },
+    { id: "10", text: "Item 10" },
+    { id: "11", text: "Item 11" },
+    { id: "12", text: "Item 12" },
+    { id: "13", text: "Item 13" },
+    { id: "14", text: "Item 14" },
+    { id: "15", text: "Item 15" },
+    { id: "16", text: "Item 16" },
+    { id: "17", text: "Item 17" },
+    { id: "18", text: "Item 18" },
+    { id: "19", text: "Item 19" },
+    { id: "20", text: "Item 20" },
+    { id: "21", text: "Item 21" },
+    { id: "22", text: "Item 22" },
+    { id: "23", text: "Item 23" },
+    { id: "24", text: "Item 24" },
+    { id: "25", text: "Item 25" },
+    { id: "26", text: "Item 26" },
+    { id: "27", text: "Item 27" },
+    { id: "28", text: "Item 28" },
   ]);
-  const renderHeaderView=(
+  const renderHeaderView = (
     <View style={{ height: 50, backgroundColor: "#ff4d4d" }}>
-      <Text style={{ fontSize: 18, color: "#fff", textAlign: "center" }}>标题</Text>
+      <Text style={{ fontSize: 18, color: "#fff", textAlign: "center" }}>
+        标题
+      </Text>
     </View>
-  ) 
-  const renderBottomView=(
+  );
+  const renderBottomView = (
     <View style={{ height: 50, backgroundColor: "#ff4d4d" }}>
-      <Text style={{ fontSize: 18, color: "#fff", textAlign: "center" }}>底部</Text>
+      <Text style={{ fontSize: 18, color: "#fff", textAlign: "center" }}>
+        底部
+      </Text>
     </View>
-  )
-  
+  );
+
   return (
     <AutoDragSortableView
       dataSource={data}
@@ -249,16 +246,16 @@ const AutoDragSortDemo = () => {
           </View>
         );
       }}
-      scaleDuration={500}  //拖拽项缩放效果的持续时间
-      slideDuration={200}  //拖拽项滑动效果的持续时间
-      autoThrottle={100}  //自动滑动到目的地的间隔时间
-      autoThrottleDuration={500}  //自动滑动到目的地的持续时间
+      scaleDuration={500} //拖拽项缩放效果的持续时间
+      slideDuration={200} //拖拽项滑动效果的持续时间
+      autoThrottle={100} //自动滑动到目的地的间隔时间
+      autoThrottleDuration={500} //自动滑动到目的地的持续时间
       sortable={true}
       isDragFreely={false}
       fixedItems={[0, 1]}
       delayLongPress={100}
-      onDragStart={() => console.log('Drag started')}
-      onDragEnd={() => console.log('Drag end')}
+      onDragStart={() => console.log("Drag started")}
+      onDragEnd={() => console.log("Drag end")}
       renderHeaderView={renderHeaderView}
       headerViewHeight={50}
       scrollIndicatorInsets={{ top: 0, left: 0, bottom: 0, right: 0 }}
@@ -280,7 +277,7 @@ export default AutoDragSortDemo;
 ##### AnySizeDragSortableView组件使用
 
 ```js
-import React,{createRef} from 'react';
+import React, { createRef } from "react";
 import {
   Text,
   TouchableOpacity,
@@ -288,244 +285,271 @@ import {
   View,
   Image,
   Dimensions,
-  SafeAreaView
-} from 'react-native';
-import { AnySizeDragSortableView } from 'react-native-drag-sort'
+  SafeAreaView,
+} from "react-native";
+import { AnySizeDragSortableView } from "react-native-drag-sort";
 
-const {width} = Dimensions.get('window')
-const headerViewHeight = 160
-const bottomViewHeight = 40
+const { width } = Dimensions.get("window");
+const headerViewHeight = 160;
+const bottomViewHeight = 40;
 
-const getW = (index, isWidth) => isWidth ? index % 3 === 0 ? (width - 40) : (width - 60) / 2 : 80;
+const getW = (index, isWidth) =>
+  isWidth ? (index % 3 === 0 ? width - 40 : (width - 60) / 2) : 80;
 
 export default class AnySizeDragSortDemo extends React.Component {
   constructor(props) {
     super(props);
-    const items = []
+    const items = [];
     for (let i = 0; i < 26; i++) {
-        items.push({
-            text: String.fromCharCode(65 + i),
-            width: getW(i, true),
-            height: getW(i, false)
-        })
+      items.push({
+        text: String.fromCharCode(65 + i),
+        width: getW(i, true),
+        height: getW(i, false),
+      });
     }
-    this.state = { 
-        items,
-        movedKey: null
+    this.state = {
+      items,
+      movedKey: null,
     };
 
-    this.sortableViewRef = createRef()
+    this.sortableViewRef = createRef();
   }
 
   onDeleteItem = (item, index) => {
-    const items = [...this.state.items]
-    items.splice(index, 1)
-    this.setState({ items })
-  }
+    const items = [...this.state.items];
+    items.splice(index, 1);
+    this.setState({ items });
+  };
 
   _renderItem = (item, index, isMoved) => {
-    const {movedKey} = this.state
+    const { movedKey } = this.state;
     return (
       <TouchableOpacity
         onLongPress={() => {
-            this.setState({movedKey: item.text})
-            this.sortableViewRef.current.startTouch(item, index)
+          this.setState({ movedKey: item.text });
+          this.sortableViewRef.current.startTouch(item, index);
         }}
-        onPressOut = {() => this.sortableViewRef.current.onPressOut()}
+        onPressOut={() => this.sortableViewRef.current.onPressOut()}
       >
-        <View style={[styles.item_wrap, {opacity: (movedKey === item.text && !isMoved) ? 1 : 1}]}>
-            {
-                <View style={styles.item_clear_wrap}>
-                    <TouchableOpacity onPress={() => this.onDeleteItem(item, index)}>
-                        <Image source={require('../SourceLibraryDemo/data/img/clear.png')} style={styles.item_clear}/>
-                    </TouchableOpacity>
-                </View>
-            }
-            <View style={[styles.item, {width: item.width, height: item.height, backgroundColor: isMoved ? 'red' : '#f39c12'}]}>
-                {
-                    isMoved ? (
-                        <View style={styles.item_icon_swipe}>
-                            <Image source={{uri: 'https://img0.baidu.com/it/u=4232278629,1470839503&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=746'}} style={styles.item_icon}/>
-                        </View>
-                    ) : null
-                }
-                <View style={styles.item_text_swipe}>
-                    <Text style={styles.item_text}>{item.text}</Text>
-                </View>
+        <View
+          style={[
+            styles.item_wrap,
+            { opacity: movedKey === item.text && !isMoved ? 1 : 1 },
+          ]}
+        >
+          {
+            <View style={styles.item_clear_wrap}>
+              <TouchableOpacity onPress={() => this.onDeleteItem(item, index)}>
+                <Image
+                  source={require("../SourceLibraryDemo/data/img/clear.png")}
+                  style={styles.item_clear}
+                />
+              </TouchableOpacity>
             </View>
+          }
+          <View
+            style={[
+              styles.item,
+              {
+                width: item.width,
+                height: item.height,
+                backgroundColor: isMoved ? "red" : "#f39c12",
+              },
+            ]}
+          >
+            {isMoved ? (
+              <View style={styles.item_icon_swipe}>
+                <Image
+                  source={{
+                    uri: "https://img0.baidu.com/it/u=4232278629,1470839503&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=746",
+                  }}
+                  style={styles.item_icon}
+                />
+              </View>
+            ) : null}
+            <View style={styles.item_text_swipe}>
+              <Text style={styles.item_text}>{item.text}</Text>
+            </View>
+          </View>
         </View>
       </TouchableOpacity>
-    )
-  }
+    );
+  };
 
   render() {
     const { items } = this.state;
     const renderHeaderView = (
-        <View style={styles.aheader}>
-            <Image source={{uri: 'https://p7.itc.cn/mpbp/pro/20200929/650b94a7b8a542fda242a6575f51d74f.jpeg'}} style={styles.aheader_img}/>
-            <View style={styles.aheader_context}>
-                <Text style={styles.aheader_title}>mochixuan</Text>
-                <Text style={styles.aheader_desc}>Android, React-Native, Flutter, React, Web。Learn new knowledge and share new knowledge.</Text>
-            </View>
+      <View style={styles.aheader}>
+        <Image
+          source={{
+            uri: "https://p7.itc.cn/mpbp/pro/20200929/650b94a7b8a542fda242a6575f51d74f.jpeg",
+          }}
+          style={styles.aheader_img}
+        />
+        <View style={styles.aheader_context}>
+          <Text style={styles.aheader_title}>mochixuan</Text>
+          <Text style={styles.aheader_desc}>
+            Android, React-Native, Flutter, React, Web。Learn new knowledge and
+            share new knowledge.
+          </Text>
         </View>
-    )
+      </View>
+    );
     const renderBottomView = (
-        <View style={styles.abottom}>
-            <Text style={styles.abottom_desc}>yarn add react-native-drag-sort</Text>
-        </View>
-    )
+      <View style={styles.abottom}>
+        <Text style={styles.abottom_desc}>yarn add react-native-drag-sort</Text>
+      </View>
+    );
     return (
       <>
         <View style={styles.header}>
-            <Text style={styles.header_title}>AnySize</Text>
+          <Text style={styles.header_title}>AnySize</Text>
         </View>
         <AnySizeDragSortableView
-            ref={this.sortableViewRef}
-            dataSource={items}
-            keyExtractor={(item) => item.text}
-            renderItem={this._renderItem}
-            onDataChange={(data, callback)=> {
-                this.setState({items: data},()=>{
-                    callback()
-                    console.log('移动了')
-                })
-            }}
-            renderHeaderView = {renderHeaderView}
-            headerViewHeight={headerViewHeight}
-            renderBottomView = {renderBottomView}
-            bottomViewHeight={bottomViewHeight}
-            movedWrapStyle={styles.item_moved}
-            onDragEnd={()=> console.log('Drag end')}
-            scrollIndicatorInsets={{ top: 1, left: 1, bottom: 1, right: 1 }}
-            autoThrottle={100}
-            autoThrottleDuration={500}
-            areaOverlapRatio={0.5}
-            childMarginTop={10}
-            childMarginBottom={10}
-            childMarginLeft={10}
-            childMarginRight={10}
+          ref={this.sortableViewRef}
+          dataSource={items}
+          keyExtractor={(item) => item.text}
+          renderItem={this._renderItem}
+          onDataChange={(data, callback) => {
+            this.setState({ items: data }, () => {
+              callback();
+              console.log("移动了");
+            });
+          }}
+          renderHeaderView={renderHeaderView}
+          headerViewHeight={headerViewHeight}
+          renderBottomView={renderBottomView}
+          bottomViewHeight={bottomViewHeight}
+          movedWrapStyle={styles.item_moved}
+          onDragEnd={() => console.log("Drag end")}
+          scrollIndicatorInsets={{ top: 1, left: 1, bottom: 1, right: 1 }}
+          autoThrottle={100}
+          autoThrottleDuration={500}
+          areaOverlapRatio={0.5}
+          childMarginTop={10}
+          childMarginBottom={10}
+          childMarginLeft={10}
+          childMarginRight={10}
         />
-        </>
+      </>
     );
   }
 }
 
 const styles = StyleSheet.create({
   item_wrap: {
-    position: 'relative',
+    position: "relative",
     paddingLeft: 20,
-    paddingTop: 20
+    paddingTop: 20,
   },
   item: {
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    backgroundColor: '#f39c12',
+    justifyContent: "space-around",
+    alignItems: "center",
+    backgroundColor: "#f39c12",
     borderRadius: 4,
   },
   item_clear_wrap: {
-    position: 'absolute',
+    position: "absolute",
     left: 10,
     top: 10,
     width: 20,
     height: 20,
-    zIndex: 999
+    zIndex: 999,
   },
   item_clear: {
     width: 20,
-    height: 20
+    height: 20,
   },
   item_moved: {
     opacity: 0.95,
     borderRadius: 4,
   },
   item_icon_swipe: {
-      width: 50,
-      height: 50,
-      backgroundColor: '#fff',
-      borderRadius: 50 * 0.5,
-      justifyContent: 'center',
-      alignItems: 'center',
+    width: 50,
+    height: 50,
+    backgroundColor: "#fff",
+    borderRadius: 50 * 0.5,
+    justifyContent: "center",
+    alignItems: "center",
   },
   item_icon: {
     width: 30,
     height: 30,
-    resizeMode: 'contain',
+    resizeMode: "contain",
   },
   item_text_swipe: {
-      backgroundColor: '#fff',
-      width: 56,
-      height: 30,
-      borderRadius: 15,
-      justifyContent: 'center',
-      alignItems: 'center',
+    backgroundColor: "#fff",
+    width: 56,
+    height: 30,
+    borderRadius: 15,
+    justifyContent: "center",
+    alignItems: "center",
   },
   item_text: {
-      color: '#444',
-      fontSize: 20,
-      fontWeight: 'bold',
+    color: "#444",
+    fontSize: 20,
+    fontWeight: "bold",
   },
   header: {
     height: 48,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderBottomColor: '#2ecc71',
+    justifyContent: "center",
+    alignItems: "center",
+    borderBottomColor: "#2ecc71",
     borderBottomWidth: 2,
-},
-header_title: {
-    color: '#333',
+  },
+  header_title: {
+    color: "#333",
     fontSize: 24,
-    fontWeight: 'bold'
-},
+    fontWeight: "bold",
+  },
   aheader: {
     height: headerViewHeight,
-    flexDirection: 'row',
-    borderBottomColor: '#2ecc71',
+    flexDirection: "row",
+    borderBottomColor: "#2ecc71",
     borderBottomWidth: 2,
     zIndex: 100,
-    backgroundColor: '#fff'
-},
-aheader_img: {
+    backgroundColor: "#fff",
+  },
+  aheader_img: {
     width: headerViewHeight * 0.6,
     height: headerViewHeight * 0.6,
-    resizeMode: 'cover',
+    resizeMode: "cover",
     borderRadius: headerViewHeight * 0.3,
     marginLeft: 16,
     marginTop: 10,
-},
-aheader_context: {
+  },
+  aheader_context: {
     marginLeft: 8,
     height: headerViewHeight * 0.4,
-    marginTop: 10
-},
-aheader_title: {
-    color: '#333',
+    marginTop: 10,
+  },
+  aheader_title: {
+    color: "#333",
     fontSize: 20,
     marginBottom: 10,
-    fontWeight: 'bold'
-},
-aheader_desc: {
-    color: '#444',
+    fontWeight: "bold",
+  },
+  aheader_desc: {
+    color: "#444",
     fontSize: 16,
-    width: width - headerViewHeight * 0.6 - 32
-},
-abottom: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: width - headerViewHeight * 0.6 - 32,
+  },
+  abottom: {
+    justifyContent: "center",
+    alignItems: "center",
     height: bottomViewHeight,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     zIndex: 100,
-    borderTopColor: '#2ecc71',
+    borderTopColor: "#2ecc71",
     borderTopWidth: 2,
-},
-abottom_desc: {
-    color: '#333',
+  },
+  abottom_desc: {
+    color: "#333",
     fontSize: 20,
-    fontWeight: 'bold'
-}
+    fontWeight: "bold",
+  },
 });
 ```
-
-
 
 ## 约束与限制
 
@@ -539,7 +563,7 @@ abottom_desc: {
 
 ## API（AutoDragSortableView、DragSortableView）
 
-**isRequired if there is a * in the name field**
+**isRequired if there is a \* in the name field**
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -547,29 +571,29 @@ abottom_desc: {
 >
 > 详情见 [react-native-drag-sort 源库地址](https://github.com/mochixuan/react-native-drag-sort)
 
-|           Name           |                         Description                          |   Type   | Required |  Platform   | HarmonyOS Support |
-| :----------------------: | :----------------------------------------------------------: | :------: | :------: | :---------: | :---------------: |
-|     **dataSource** *     |                                                              |  array   |   Yes    | iOS/Android |        Yes        |
-|     **parentWidth**      |                         parent width                         |  number  |    No    | iOS/Android |        Yes        |
-|   **childrenHeight** *   |                       Each item height                       |  number  |   Yes    | iOS/Android |        Yes        |
-|   **childrenWidth** *    |                       Each item width                        |  number  |   Yes    | iOS/Android |        Yes        |
+|           Name           |                               Description                               |   Type   | Required |  Platform   | HarmonyOS Support |
+| :----------------------: | :---------------------------------------------------------------------: | :------: | :------: | :---------: | :---------------: |
+|    **dataSource** \*     |                                                                         |  array   |   Yes    | iOS/Android |        Yes        |
+|     **parentWidth**      |                              parent width                               |  number  |    No    | iOS/Android |        Yes        |
+|  **childrenHeight** \*   |                            Each item height                             |  number  |   Yes    | iOS/Android |        Yes        |
+|   **childrenWidth** \*   |                             Each item width                             |  number  |   Yes    | iOS/Android |        Yes        |
 |  **marginChildrenTop**   | So the item's outermost view adds margin, you can only use this method. |  number  |    No    | iOS/Android |        Yes        |
-| **marginChildrenBottom** |                                                              |  number  |    No    | iOS/Android |        Yes        |
-|  **marginChildrenLeft**  |                                                              |  number  |    No    | iOS/Android |        Yes        |
-| **marginChildrenRight**  |                                                              |  number  |    No    | iOS/Android |        Yes        |
-|       **sortable**       |                    Do not allow dragging                     |   bool   |    No    | iOS/Android |        Yes        |
-|     **onClickItem**      |                            click                             | function |    No    | iOS/Android |        Yes        |
-|     **onDragStart**      |                                                              | function |    No    | iOS/Android |        Yes        |
-|      **onDragEnd**       |                                                              | function |    No    | iOS/Android |        Yes        |
-|     **onDataChange**     |      This method is called every time the data changes.      | function |    No    | iOS/Android |        Yes        |
-|     **renderItem** *     |                       render item view                       | function |   Yes    | iOS/Android |        Yes        |
-|      **fixedItems**      |                          no remove                           |  array   |    No    | iOS/Android |        Yes        |
-|     **keyExtractor**     |                     (item,index) => key                      | function |    No    | iOS/Android |        Yes        |
-|    **delayLongPress**    |                                                              |  number  |    No    | iOS/Android |        Yes        |
-|     **isDragFreely**     |               Whether to limit the drag space                |   bool   |    No    | iOS/Android |        Yes        |
-|      **onDragging**      |                                                              | function |    No    | iOS/Android |        Yes        |
-|       **maxScale**       |                                                              |  number  |    No    | iOS/Android |        Yes        |
-|      **minOpacity**      |                                                              |  number  |    No    | iOS/Android |        Yes        |
+| **marginChildrenBottom** |                                                                         |  number  |    No    | iOS/Android |        Yes        |
+|  **marginChildrenLeft**  |                                                                         |  number  |    No    | iOS/Android |        Yes        |
+| **marginChildrenRight**  |                                                                         |  number  |    No    | iOS/Android |        Yes        |
+|       **sortable**       |                          Do not allow dragging                          |   bool   |    No    | iOS/Android |        Yes        |
+|     **onClickItem**      |                                  click                                  | function |    No    | iOS/Android |        Yes        |
+|     **onDragStart**      |                                                                         | function |    No    | iOS/Android |        Yes        |
+|      **onDragEnd**       |                                                                         | function |    No    | iOS/Android |        Yes        |
+|     **onDataChange**     |           This method is called every time the data changes.            | function |    No    | iOS/Android |        Yes        |
+|    **renderItem** \*     |                            render item view                             | function |   Yes    | iOS/Android |        Yes        |
+|      **fixedItems**      |                                no remove                                |  array   |    No    | iOS/Android |        Yes        |
+|     **keyExtractor**     |                           (item,index) => key                           | function |    No    | iOS/Android |        Yes        |
+|    **delayLongPress**    |                                                                         |  number  |    No    | iOS/Android |        Yes        |
+|     **isDragFreely**     |                     Whether to limit the drag space                     |   bool   |    No    | iOS/Android |        Yes        |
+|      **onDragging**      |                                                                         | function |    No    | iOS/Android |        Yes        |
+|       **maxScale**       |                                                                         |  number  |    No    | iOS/Android |        Yes        |
+|      **minOpacity**      |                                                                         |  number  |    No    | iOS/Android |        Yes        |
 
 #### The following attributes belong only to AutoDragSortableView
 
@@ -591,7 +615,7 @@ abottom_desc: {
 
 |           Name            |                    Description                    |                           Type                           | Required |  Platform   | HarmonyOS Support |
 | :-----------------------: | :-----------------------------------------------: | :------------------------------------------------------: | :------: | :---------: | :---------------: |
-|     **renderItem** *      |                 render item view                  |                         function                         |   Yes    | iOS/Android |        Yes        |
+|     **renderItem** \*     |                 render item view                  |                         function                         |   Yes    | iOS/Android |        Yes        |
 |     **onDataChange**      | This method is called every time the data changes |                         function                         |    No    | iOS/Android |        Yes        |
 |   **renderHeaderView**    |                                                   |                         element                          |    No    | iOS/Android |        Yes        |
 |   **headerViewHeight**    |                                                   |                          number                          |    No    | iOS/Android |        Yes        |
@@ -609,7 +633,7 @@ abottom_desc: {
 |   **childMarginRight**    |                                                   |                          number                          |    No    | iOS/Android |        Yes        |
 | **autoThrottleDuration**  |                                                   |                          number                          |    No    | iOS/Android |        Yes        |
 |       **onDragEnd**       |                                                   |                         function                         |    No    | iOS/Android |        Yes        |
-|     **dataSource** *      |                                                   |                          array                           |   Yes    | iOS/Android |        Yes        |
+|     **dataSource** \*     |                                                   |                          array                           |   Yes    | iOS/Android |        Yes        |
 |     **keyExtractor**      |                (item,index) => key                |                   function.isRequired                    |    No    | iOS/Android |        Yes        |
 
 ## 遗留问题
