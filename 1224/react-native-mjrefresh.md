@@ -13,7 +13,6 @@
     </a>
 </p>
 
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-MJRefresh)
 
 ## 安装与使用
@@ -22,11 +21,11 @@
 
 进入到工程目录并输入以下命令：
 
->[!TIP] # 处替换为 tgz 包的路径
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
-####  npm
+#### npm
 
 ```bash
 npm install @react-native-oh-tpl/react-native-mjrefresh@file:#
@@ -42,63 +41,59 @@ yarn add @react-native-oh-tpl/react-native-mjrefresh@file:#
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
-import React, { useState } from 'react';
-import {
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
-import { MJRefreshControl } from 'react-native-mjrefresh'
+import React, { useState } from "react";
+import { ScrollView, Text, View } from "react-native";
+import { MJRefreshControl } from "react-native-mjrefresh";
 
 export const MjRefreshDemo = () => {
-
   const [state, setState] = useState<{
-    message?: string
+    message?: string;
   }>({
-    message: ''
-  })
-  const { message } = state
+    message: "",
+  });
+  const { message } = state;
   let mjRefreshRef: React.RefObject<MJRefreshControl>;
   return (
     <View>
-      <ScrollView style={{ width: '100%', height: '80%' }}
-        refreshControl={<MJRefreshControl 
-          ref={(ref) => this.mjRefreshRef = ref}
-          onRefresh={() => {
-            setState({ message: '正在刷新' })
-            console.log("------------onRefresh")
-            // 开始刷新
-            this.mjRefreshRef.beginRefresh()
-            // 自定义刷新结束事件
-            setTimeout(() => {
-              console.log("------------ Finish Refresh")
-              // 结束刷新
-              this.mjRefreshRef.finishRefresh()
-            }, 2000)
-          }}
-          onRefreshIdle={() => {
-            setState({ message: '下拉刷新' })
-            console.log("------------onRefreshIdle")
-          }}
-          onReleaseToRefresh={() => {
-            setState({ message: '释放刷新' })
-            console.log("------------onReleaseToRefresh")
-          }}
-          onPulling={() => {
-            setState({ message: '下拉刷新' })
-            console.log("------------onPulling")
-          }}>
-        </MJRefreshControl>
+      <ScrollView
+        style={{ width: "100%", height: "80%" }}
+        refreshControl={
+          <MJRefreshControl
+            ref={(ref) => (this.mjRefreshRef = ref)}
+            onRefresh={() => {
+              setState({ message: "正在刷新" });
+              console.log("------------onRefresh");
+              // 开始刷新
+              this.mjRefreshRef.beginRefresh();
+              // 自定义刷新结束事件
+              setTimeout(() => {
+                console.log("------------ Finish Refresh");
+                // 结束刷新
+                this.mjRefreshRef.finishRefresh();
+              }, 2000);
+            }}
+            onRefreshIdle={() => {
+              setState({ message: "下拉刷新" });
+              console.log("------------onRefreshIdle");
+            }}
+            onReleaseToRefresh={() => {
+              setState({ message: "释放刷新" });
+              console.log("------------onReleaseToRefresh");
+            }}
+            onPulling={() => {
+              setState({ message: "下拉刷新" });
+              console.log("------------onPulling");
+            }}
+          ></MJRefreshControl>
         }
-      >
-      </ScrollView>
+      ></ScrollView>
       <Text>Refresh State:{message}</Text>
     </View>
   );
-}
+};
 ```
 
 ## Link
@@ -156,7 +151,7 @@ cd entry
 ohpm install --no-link
 ```
 
-###  配置 CMakeLists 和引入 MJRefreshPackge
+### 配置 CMakeLists 和引入 MJRefreshPackge
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 

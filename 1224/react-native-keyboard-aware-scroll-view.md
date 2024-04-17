@@ -12,8 +12,6 @@
     </a>
 </p>
 
-
-
 > [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-keyboard-aware-scroll-view)
 
 ## 安装与使用
@@ -101,24 +99,24 @@ export default KasvCom;
 
 **组件 KeyboardAwareScrollView**
 
-| Name                      | Description                                                  | Type                                                         | Required | Platform | HarmonyOS Support |
-| ------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | ----------------- |
-| viewIsInsideTabBar        | Adds an extra offset that represents the `TabBarIOS` height. | boolean                                                      | NO       | IOS      | NO                |
-| resetScrollToCoords       | Coordinates that will be used to reset the scroll when the keyboard hides. | Object: {x: number, y: number}                               | NO       | All      | YES               |
-| enableAutomaticScroll     | When focus in `TextInput` will scroll the position, default is enabled. | boolean                                                      | NO       | All      | YES               |
-| extraHeight               | Adds an extra offset when focusing the `TextInput`s.         | number                                                       | NO       | All      | YES               |
-| extraScrollHeight         | Adds an extra offset to the keyboard. Useful if you want to stick elements above the keyboard. | number                                                       | NO       | All      | YES               |
-| enableResetScrollToCoords | Lets the user enable or disable automatic resetScrollToCoords. | boolean                                                      | NO       | All      | YES               |
-| keyboardOpeningTime       | Sets the delay time before scrolling to new position, default is 250 | number                                                       | NO       | IOS      | NO                |
-| keyboardWillShow          | What to do when the keyboard is about to appear              | (event?) => void                                             | NO       | IOS      | NO                |
-| keyboardDidShow           | What to do when the keyboard appears                         | (event?) => void                                             | NO       | All      | YES               |
-| keyboardWillHide          | What to do when the keyboard is about to be hidden           | (event?) => void                                             | NO       | IOS      | NO                |
-| keyboardDidHide           | What to do when hiding the keyboard                          | (event?) => void                                             | NO       | All      | YES               |
-| keyboardWillChangeFrame   | When the keyboard status is about to change                  | (event?) => void                                             | NO       | IOS      | NO                |
-| keyboardDidChangeFrame    | When the keyboard status changes                             | (event?) => void                                             | NO       | IOS      | NO                |
-| scrollToPosition          | Scroll to specific position with or without animation.       | (x: number, y: number, animated: bool = true) => void        | NO       | All      | YES               |
-| scrollToEnd               | Scroll to end with or without animation.                     | (animated?: bool = true) => void                             | NO       | All      | YES               |
-| scrollIntoView            | Scrolls an element inside a KeyboardAwareScrollView into view. | (element: React.Element<\*>, options: { getScrollPosition: ?(parentLayout, childLayout, contentOffset) => { x: number, y: number, animated: boolean } }) => void | NO       | All      | NO                |
+| Name                      | Description                                                                                    | Type                                                                                                                                                             | Required | Platform | HarmonyOS Support |
+| ------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| viewIsInsideTabBar        | Adds an extra offset that represents the `TabBarIOS` height.                                   | boolean                                                                                                                                                          | NO       | IOS      | NO                |
+| resetScrollToCoords       | Coordinates that will be used to reset the scroll when the keyboard hides.                     | Object: {x: number, y: number}                                                                                                                                   | NO       | All      | YES               |
+| enableAutomaticScroll     | When focus in `TextInput` will scroll the position, default is enabled.                        | boolean                                                                                                                                                          | NO       | All      | YES               |
+| extraHeight               | Adds an extra offset when focusing the `TextInput`s.                                           | number                                                                                                                                                           | NO       | All      | YES               |
+| extraScrollHeight         | Adds an extra offset to the keyboard. Useful if you want to stick elements above the keyboard. | number                                                                                                                                                           | NO       | All      | YES               |
+| enableResetScrollToCoords | Lets the user enable or disable automatic resetScrollToCoords.                                 | boolean                                                                                                                                                          | NO       | All      | YES               |
+| keyboardOpeningTime       | Sets the delay time before scrolling to new position, default is 250                           | number                                                                                                                                                           | NO       | IOS      | NO                |
+| keyboardWillShow          | What to do when the keyboard is about to appear                                                | (event?) => void                                                                                                                                                 | NO       | IOS      | NO                |
+| keyboardDidShow           | What to do when the keyboard appears                                                           | (event?) => void                                                                                                                                                 | NO       | All      | YES               |
+| keyboardWillHide          | What to do when the keyboard is about to be hidden                                             | (event?) => void                                                                                                                                                 | NO       | IOS      | NO                |
+| keyboardDidHide           | What to do when hiding the keyboard                                                            | (event?) => void                                                                                                                                                 | NO       | All      | YES               |
+| keyboardWillChangeFrame   | When the keyboard status is about to change                                                    | (event?) => void                                                                                                                                                 | NO       | IOS      | NO                |
+| keyboardDidChangeFrame    | When the keyboard status changes                                                               | (event?) => void                                                                                                                                                 | NO       | IOS      | NO                |
+| scrollToPosition          | Scroll to specific position with or without animation.                                         | (x: number, y: number, animated: bool = true) => void                                                                                                            | NO       | All      | YES               |
+| scrollToEnd               | Scroll to end with or without animation.                                                       | (animated?: bool = true) => void                                                                                                                                 | NO       | All      | YES               |
+| scrollIntoView            | Scrolls an element inside a KeyboardAwareScrollView into view.                                 | (element: React.Element<\*>, options: { getScrollPosition: ?(parentLayout, childLayout, contentOffset) => { x: number, y: number, animated: boolean } }) => void | NO       | All      | NO                |
 
 ## 遗留问题
 

@@ -21,11 +21,11 @@
 
 进入到工程目录并输入以下命令：
 
->[!TIP] # 处替换为 tgz 包的路径
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
-####  npm
+#### npm
 
 ```bash
 npm install @react-native-oh-tpl/react-native-fs@file:#
@@ -41,103 +41,106 @@ yarn add @react-native-oh-tpl/react-native-fs@file:#
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
-import React , { useState } from 'react';
+import React, { useState } from "react";
 import {
-    SafeAreaView,
-    StyleSheet,
-    ScrollView,
-    View,
-    Text,
-    StatusBar,
-    TextInput,
-    Button
-} from 'react-native';
-import FS from 'react-native-fs';
-import { Colors} from 'react-native/Libraries/NewAppScreen';
+  SafeAreaView,
+  StyleSheet,
+  ScrollView,
+  View,
+  Text,
+  StatusBar,
+  TextInput,
+  Button,
+} from "react-native";
+import FS from "react-native-fs";
+import { Colors } from "react-native/Libraries/NewAppScreen";
 function App(): React.JSX.Element {
-    // 参数
-    const [mkdirParam, setMkdirParam] = useState('');
-    // 创建文件夹接口调用
-    const mkdirExample = () => {
-      FS.mkdir(FS.DocumentDirectoryPath + '/' + mkdirParam).then((result) => {
-        console.log('file mkdirParam： '+ mkdirParam);
-        console.log('file Successfully created directory.');
-      }, err => {
-        console.error('file mkdir: '+ err.message)
-      });
-    }
-    // 组件
-    return (
-      <>
+  // 参数
+  const [mkdirParam, setMkdirParam] = useState("");
+  // 创建文件夹接口调用
+  const mkdirExample = () => {
+    FS.mkdir(FS.DocumentDirectoryPath + "/" + mkdirParam).then(
+      (result) => {
+        console.log("file mkdirParam： " + mkdirParam);
+        console.log("file Successfully created directory.");
+      },
+      (err) => {
+        console.error("file mkdir: " + err.message);
+      },
+    );
+  };
+  // 组件
+  return (
+    <>
       <StatusBar barStyle="dark-content" />
       <SafeAreaView>
         <ScrollView
           contentInsetAdjustmentBehavior="automatic"
-          style={styles.scrollView}>
+          style={styles.scrollView}
+        >
           <Text style={styles.sectionTitle}>
             {"React Native File Harmony Demo App"}
           </Text>
           <View style={styles.body}>
             <View style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>
-              {"mkdir"}
-            </Text>
+              <Text style={styles.sectionTitle}>{"mkdir"}</Text>
               <View style={styles.sectionDescription}>
-              <TextInput style = {styles.input}
-                placeholder = "Folder Path"
-                onChangeText={mkdirParam => setMkdirParam(mkdirParam)}
-                placeholderTextColor = "#9a73ef"
-                autoCapitalize = "none"
-              />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Folder Path"
+                  onChangeText={(mkdirParam) => setMkdirParam(mkdirParam)}
+                  placeholderTextColor="#9a73ef"
+                  autoCapitalize="none"
+                />
               </View>
-            <Button
-              title="Create Directory"
-              color="#9a73ef"
-              onPress={mkdirExample}
-            />
+              <Button
+                title="Create Directory"
+                color="#9a73ef"
+                onPress={mkdirExample}
+              />
             </View>
           </View>
         </ScrollView>
       </SafeAreaView>
     </>
-    );
+  );
 }
- // 组件样式
- const styles = StyleSheet.create({
-    scrollView: {
-      backgroundColor: Colors.black,
-    },
-    engine: {
-      position: 'absolute',
-      right: 0,
-    },
-    body: {
-      backgroundColor: Colors.dark,
-    },
-    sectionContainer: {
-      marginTop: 32,
-      paddingHorizontal: 24,
-    },
-    sectionTitle: {
-      fontSize: 24,
-      fontWeight: '600',
-      color: Colors.white,
-    },
-    sectionDescription: {
-      marginTop: 8,
-      fontSize: 18,
-      fontWeight: '400',
-      color: Colors.dark,
-    },
-    input: {
-      marginTop: 12,
-    },
-  });
-  
-  export default App;
+// 组件样式
+const styles = StyleSheet.create({
+  scrollView: {
+    backgroundColor: Colors.black,
+  },
+  engine: {
+    position: "absolute",
+    right: 0,
+  },
+  body: {
+    backgroundColor: Colors.dark,
+  },
+  sectionContainer: {
+    marginTop: 32,
+    paddingHorizontal: 24,
+  },
+  sectionTitle: {
+    fontSize: 24,
+    fontWeight: "600",
+    color: Colors.white,
+  },
+  sectionDescription: {
+    marginTop: 8,
+    fontSize: 18,
+    fontWeight: "400",
+    color: Colors.dark,
+  },
+  input: {
+    marginTop: 12,
+  },
+});
+
+export default App;
 ```
 
 ## Link
@@ -195,7 +198,7 @@ cd entry
 ohpm install --no-link
 ```
 
-###  配置 CMakeLists 和引入 FsPackge
+### 配置 CMakeLists 和引入 FsPackge
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -311,48 +314,48 @@ ohpm install
 
 详情请见[react-native-fs](https://github.com/react-native-oh-library/react-native-fs)
 
-| Name                    | Description                                                  | Type     | Platform    | Required | HarmonyOS Support | Remark            |
-| ----------------------- | ------------------------------------------------------------ | -------- | ----------- | -------- | ----------------- | ----------------- |
-| mkdir                   | Create a directory at `filepath`.                            | function | Android     | No       | yes               |                   |
-| exists                  | Check if the item exists at `filepath`.                      | function | IOS/Android | No       | yes               |                   |
-| readFile                | Reads the file at `path` and return contents.                | function | IOS/Android | No       | yes               |                   |
-| readFileAssets          | Reads the file at `path` in the harmony app's assets folder and return contents. | function | Android     | No       | yes               |                   |
-| writeFile               | Write the `contents` to `filepath`.                          | function | IOS/Android | No       | yes               |                   |
-| appendFile              | Append the `contents` to `filepath`.                         | function | IOS/Android | No       | yes               |                   |
-| copyFile                | Copies the file located at `filepath` to `destPath`.         | function | IOS         | No       | yes               |                   |
-| unlink                  | Unlinks the item at `filepath`.                              | function | IOS/Android | No       | yes               |                   |
-| hash                    | Reads the file at `path` and returns its checksum as determined by `algorithm`, which can be one of `md5`, `sha1`, `sha256`. | function | IOS/Android | No       | partially         |                   |
-| moveFile                | Moves the file located at `filepath` to `destPath`.          | function | IOS/Android | No       | yes               |                   |
-| read                    | Reads `length` bytes from the given `position` of the file at `path` and returns contents. | function | IOS/Android | No       | yes               |                   |
-| write                   | Write the `contents` to `filepath` at the given random access position. | function | IOS/Android | No       | yes               |                   |
-| touch                   | Sets the modification timestamp `mtime`of the file at `filepath`. | function | IOS/Android | No       | partially         |                   |
-| stat                    | Stats an item at `filepath`.                                 | function | IOS/Android | No       | yes               |                   |
-| readDir                 | Reads the contents of `path`.                                | function | IOS/Android | No       | No                | No API on Harmony |
-| readDirAssets           | Reads the contents of `dirpath ` in the Android app's assets folder. | function | Android     | No       | No                | Android only      |
-| readdir                 | Node.js style version of `readDir` that returns only the names. | function | IOS/Android | No       | No                | No API on Harmony |
-| readFileRes             | Reads the file named `filename` in the Android app's `res` folder and return contents. | function | Android     | No       | No                | Android only      |
-| copyFolder              | Copies the contents located at `srcFolderPath` to `destFolderPath`. | function | Windows     | No       | No                | Windows only      |
-| copyFileAssets          | Copies the file at `filepath` in the Android app's assets folder and copies it to the given `destPath ` path. | function | Android     | No       | No                | Android only      |
-| copyFileRes             | Copies the file named `filename` in the Android app's res folder and copies it to the given `destPath ` path. | function | Android     | No       | No                | Android only      |
-| copyAssetsFileIOS       | Reads an image file from Camera Roll and writes to `destPath`. | function | IOS         | No       | No                | IOS only          |
-| copyAssetsVideoIOS      | Copies a video from assets-library, that is prefixed with 'assets-library://asset/asset.MOV?...' to a specific destination. | function | IOS         | No       | No                | IOS only          |
-| existsAssets            | Check in the Android assets folder if the item exists.       | function | Android     | No       | No                | Android only      |
-| existsRes               | Check in the Android res folder if the item named `filename` exists. | function | Android     | No       | No                | Android only      |
-| downloadFile            | Abort the current download job with this ID.                 | function | IOS/Android | No       | No                | No API on Harmony |
-| stopDownload            | Abort the current download job with this ID.                 | function | IOS/Android | No       | No                | No API on Harmony |
-| resumeDownload          | Resume the current download job with this ID.                | function | IOS         | No       | No                | IOS only          |
-| isResumable             | Check if the the download job with this ID is resumable with `resumeDownload()`. | function | IOS         | No       | No                | IOS only          |
-| completeHandlerIOS      | For use when using background downloads, tell iOS you are done handling a completed download. | function | IOS         | No       | No                | IOS only          |
-| uploadFiles             | Percentage can be computed easily by dividing `totalBytesSent` by `totalBytesExpectedToSend`. | function | IOS/Android | No       | No                | No API on Harmony |
-| stopUpload              | Abort the current upload job with this ID.                   | function | IOS         | No       | No                | IOS only          |
-| getFSInfo               | Returns an object with the following properties.             | function | IOS/Android | No       | No                | No API on Harmony |
-| scanFile                | Scan the file using [Media Scanner](https://developer.android.com/reference/android/media/MediaScannerConnection). | function | Android     | No       | No                | Android only      |
+| Name                    | Description                                                                                                                                                                   | Type     | Platform    | Required | HarmonyOS Support | Remark            |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- | -------- | ----------------- | ----------------- |
+| mkdir                   | Create a directory at `filepath`.                                                                                                                                             | function | Android     | No       | yes               |                   |
+| exists                  | Check if the item exists at `filepath`.                                                                                                                                       | function | IOS/Android | No       | yes               |                   |
+| readFile                | Reads the file at `path` and return contents.                                                                                                                                 | function | IOS/Android | No       | yes               |                   |
+| readFileAssets          | Reads the file at `path` in the harmony app's assets folder and return contents.                                                                                              | function | Android     | No       | yes               |                   |
+| writeFile               | Write the `contents` to `filepath`.                                                                                                                                           | function | IOS/Android | No       | yes               |                   |
+| appendFile              | Append the `contents` to `filepath`.                                                                                                                                          | function | IOS/Android | No       | yes               |                   |
+| copyFile                | Copies the file located at `filepath` to `destPath`.                                                                                                                          | function | IOS         | No       | yes               |                   |
+| unlink                  | Unlinks the item at `filepath`.                                                                                                                                               | function | IOS/Android | No       | yes               |                   |
+| hash                    | Reads the file at `path` and returns its checksum as determined by `algorithm`, which can be one of `md5`, `sha1`, `sha256`.                                                  | function | IOS/Android | No       | partially         |                   |
+| moveFile                | Moves the file located at `filepath` to `destPath`.                                                                                                                           | function | IOS/Android | No       | yes               |                   |
+| read                    | Reads `length` bytes from the given `position` of the file at `path` and returns contents.                                                                                    | function | IOS/Android | No       | yes               |                   |
+| write                   | Write the `contents` to `filepath` at the given random access position.                                                                                                       | function | IOS/Android | No       | yes               |                   |
+| touch                   | Sets the modification timestamp `mtime`of the file at `filepath`.                                                                                                             | function | IOS/Android | No       | partially         |                   |
+| stat                    | Stats an item at `filepath`.                                                                                                                                                  | function | IOS/Android | No       | yes               |                   |
+| readDir                 | Reads the contents of `path`.                                                                                                                                                 | function | IOS/Android | No       | No                | No API on Harmony |
+| readDirAssets           | Reads the contents of `dirpath ` in the Android app's assets folder.                                                                                                          | function | Android     | No       | No                | Android only      |
+| readdir                 | Node.js style version of `readDir` that returns only the names.                                                                                                               | function | IOS/Android | No       | No                | No API on Harmony |
+| readFileRes             | Reads the file named `filename` in the Android app's `res` folder and return contents.                                                                                        | function | Android     | No       | No                | Android only      |
+| copyFolder              | Copies the contents located at `srcFolderPath` to `destFolderPath`.                                                                                                           | function | Windows     | No       | No                | Windows only      |
+| copyFileAssets          | Copies the file at `filepath` in the Android app's assets folder and copies it to the given `destPath ` path.                                                                 | function | Android     | No       | No                | Android only      |
+| copyFileRes             | Copies the file named `filename` in the Android app's res folder and copies it to the given `destPath ` path.                                                                 | function | Android     | No       | No                | Android only      |
+| copyAssetsFileIOS       | Reads an image file from Camera Roll and writes to `destPath`.                                                                                                                | function | IOS         | No       | No                | IOS only          |
+| copyAssetsVideoIOS      | Copies a video from assets-library, that is prefixed with 'assets-library://asset/asset.MOV?...' to a specific destination.                                                   | function | IOS         | No       | No                | IOS only          |
+| existsAssets            | Check in the Android assets folder if the item exists.                                                                                                                        | function | Android     | No       | No                | Android only      |
+| existsRes               | Check in the Android res folder if the item named `filename` exists.                                                                                                          | function | Android     | No       | No                | Android only      |
+| downloadFile            | Abort the current download job with this ID.                                                                                                                                  | function | IOS/Android | No       | No                | No API on Harmony |
+| stopDownload            | Abort the current download job with this ID.                                                                                                                                  | function | IOS/Android | No       | No                | No API on Harmony |
+| resumeDownload          | Resume the current download job with this ID.                                                                                                                                 | function | IOS         | No       | No                | IOS only          |
+| isResumable             | Check if the the download job with this ID is resumable with `resumeDownload()`.                                                                                              | function | IOS         | No       | No                | IOS only          |
+| completeHandlerIOS      | For use when using background downloads, tell iOS you are done handling a completed download.                                                                                 | function | IOS         | No       | No                | IOS only          |
+| uploadFiles             | Percentage can be computed easily by dividing `totalBytesSent` by `totalBytesExpectedToSend`.                                                                                 | function | IOS/Android | No       | No                | No API on Harmony |
+| stopUpload              | Abort the current upload job with this ID.                                                                                                                                    | function | IOS         | No       | No                | IOS only          |
+| getFSInfo               | Returns an object with the following properties.                                                                                                                              | function | IOS/Android | No       | No                | No API on Harmony |
+| scanFile                | Scan the file using [Media Scanner](https://developer.android.com/reference/android/media/MediaScannerConnection).                                                            | function | Android     | No       | No                | Android only      |
 | getAllExternalFilesDirs | Returns an array with the absolute paths to application-specific directories on all shared/external storage devices where the application can place persistent files it owns. | function | Android     | No       | No                | Android only      |
-| pathForGroup            | Returns the absolute path to the directory shared for all applications with the same security group identifier. | function | IOS         | No       | No                | IOS only          |
+| pathForGroup            | Returns the absolute path to the directory shared for all applications with the same security group identifier.                                                               | function | IOS         | No       | No                | IOS only          |
 
-##  遗留问题
+## 遗留问题
 
-- HarmonyOS的hash哈希API中关于算法参数algorithm目前仅支持"md5"、"sha1"、  "sha256"，其他相关算法参数目前不支持，问题: [issue#1](https://github.com/react-native-oh-library/react-native-fs/issues/1)
+- HarmonyOS的hash哈希API中关于算法参数algorithm目前仅支持"md5"、"sha1"、 "sha256"，其他相关算法参数目前不支持，问题: [issue#1](https://github.com/react-native-oh-library/react-native-fs/issues/1)
 - 原库部分接口在HarmonyOS中没有对应文件路径常量及接口处理相关逻辑，问题: [issue#2](https://github.com/react-native-oh-library/react-native-fs/issues/2)
 
 ## 其他
