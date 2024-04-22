@@ -76,7 +76,7 @@ const FitImageDemo=()=>{
     const [reshUiData,setReshUi] = useState(0)
     useEffect(() => {;
         getReloadFres()
-      }, []);
+      }, [])
       const getReloadFres =()=>{
          // http远程文件
          Image.getSize(imgHttp.uri, (width,height) => {
