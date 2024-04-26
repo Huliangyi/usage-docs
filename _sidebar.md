@@ -47,6 +47,7 @@
     - [@react-native-community/toolbar-android](/zh-cn/react-native-toolbar-android.md)
     - [react-native-MJRefresh](/zh-cn/react-native-MJRefresh.md)
     - [react-native-sensors](/zh-cn/react-native-sensors.md)
+    - [react-native-image-sequence-2](/zh-cn/react-native-image-sequence-2.md)
   - RN JS库
     - [lottie-react-native](/zh-cn/lottie-react-native.md)
     - [react-i18next](/zh-cn/react-i18next.md)
