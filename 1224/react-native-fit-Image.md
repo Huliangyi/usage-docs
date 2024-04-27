@@ -76,7 +76,7 @@ const FitImageDemo=()=>{
     const [reshUiData,setReshUi] = useState(0)
     useEffect(() => {;
         getReloadFres()
-      }, []);
+      }, [])
       const getReloadFres =()=>{
          // http远程文件
          Image.getSize(imgHttp.uri, (width,height) => {
@@ -288,7 +288,7 @@ export default FitImageDemo;
 | Name               | Description                                                  | Type          | Required | Platform                      | HarmonyOS Support | 备注                                                         |
 | ------------------ | ------------------------------------------------------------ | ------------- | -------- | ----------------------------- | ----------------- | ------------------------------------------------------------ |
 | `style`            | 图片宽(width)高(height)，边框等样式                          | object        | yes      | Android IOS                   | YES               | 在不加orginalWidth与orginalHeight属性时，style里面必须设置宽width，高height才能把图片加载出来 |
-| `source`           | 图片文件源：                                                                                               本地图片 source={require('./assets/expo.png')}；<br />网略图片 source={{uri:"https://octodex.github.com/images/stormtroopocat.jpg"}} | string        | yes      | Android IOS                   | YES               |                                                              |
+| `source`           | 图片文件源：                                                                                               本地图片 source={require('./assets/expo.png')}；<br />网络图片 source={{uri:网络图片路径}} | string        | yes      | Android IOS                   | YES               |                                                              |
 | `width`            | 图片style中属性                                              | number        | yes      | Android IOS                   | YES               |                                                              |
 | `height`           | 图片style中属性                                              | number        | yes      | Android IOS                   | YES               |                                                              |
 | `borderRadius`     | 图片样式（圆角）                                             | number        | No       | Android IOS HarmonyOS都不支持 | NO                | 此属性在HarmonyOS，Android ，IOS均不生效;[issues](https://github.com/huiseoul/react-native-fit-image/issues/111) |
