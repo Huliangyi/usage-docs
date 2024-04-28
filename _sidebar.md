@@ -46,8 +46,9 @@
     - [react-native-blob-util](/zh-cn/react-native-blob-util.md)
     - [@react-native-community/toolbar-android](/zh-cn/react-native-toolbar-android.md)
     - [react-native-MJRefresh](/zh-cn/react-native-MJRefresh.md)
-  - RN JS库
+    - [react-native-sensors](/zh-cn/react-native-sensors.md)
     - [lottie-react-native](/zh-cn/lottie-react-native.md)
+  - RN JS库
     - [react-i18next](/zh-cn/react-i18next.md)
     - [react-native-action-button](/zh-cn/react-native-action-button.md)
     - [react-native-autoheight-webview](/zh-cn/react-native-autoheight-webview.md)
@@ -74,8 +75,8 @@
     - [react-native-transitiongroup](/zh-cn/react-native-transitiongroup.md)
     - [react-native-translucent-modal](/zh-cn/react-native-translucent-modal.md)
     - [axios](/zh-cn/axios.md)
-    - [dayjs](/zh-cn/dayjs.md)
-    - [immer](/zh-cn/immer.md)
+    - [dayjs](/zh-cn/dayJs.md)
+    - [immer](/zh-cn/Immer.md)
     - [jsbarcode](/zh-cn/jsbarcode.md)
     - [moment](/zh-cn/moment.md)
     - [qrcode-generator](/zh-cn/qrcode-generator.md)
@@ -108,7 +109,8 @@
     - [react-native-keyboard-aware-scroll-view](/zh-cn/react-native-keyboard-aware-scroll-view.md)
     - [react-native-reanimated-carousel](/zh-cn/react-native-reanimated-carousel.md)
     - [react-native-drag-sort](/zh-cn/react-native-drag-sort.md)
-    - [react-redux](/zh-cn/react-redux.md)
+    - [react-native-sortable-list](/zh-cn/react-native-sortable-list.md)
+    
   - 纯JS库
     - [crypto-js](/zh-cn/crypto-js.md)
     - [deepmerge](/zh-cn/deepmerge.md)
@@ -129,3 +131,4 @@
     - [react-router-dom](/zh-cn/react-router-dom.md)
     - [redux-actions](/zh-cn/redux-actions.md)
     - [redux-thunk](/zh-cn/redux-thunk.md)
+    - [react-redux](/zh-cn/react-redux.md)
