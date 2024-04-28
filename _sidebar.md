@@ -111,6 +111,7 @@
     - [react-native-reanimated-carousel](/zh-cn/react-native-reanimated-carousel.md)
     - [react-native-drag-sort](/zh-cn/react-native-drag-sort.md)
     - [react-native-sortable-list](/zh-cn/react-native-sortable-list.md)
+    - [react-native-feather](/zh-cn/react-native-feather.md)
     
   - 纯JS库
     - [crypto-js](/zh-cn/crypto-js.md)
