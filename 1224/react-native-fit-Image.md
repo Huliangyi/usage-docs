@@ -97,6 +97,7 @@ const FitImageDemo=()=>{
         <SafeAreaView>
             <ScrollView>
                 {/* button刷新按钮方便压力测试 */}
+                <View style={{marginTop:50}}></View>
                 <Button onPress={()=>{reLoadFun()}} title='刷新'></Button>
                 {refLoadData&&(
                     <View style={{width:'100%',height:'100%'}}>
@@ -281,7 +282,7 @@ export default FitImageDemo;
 
 在以下版本验证通过
 
-1. RNOH：0.72.5; SDK：HarmonyOS NEXT DP2; IDE：DevEco Studio 4.1.3.700; ROM：204.1.0.72(SP2DEVC00E72R1P1);
+1. RNOH：NOH-AN00; IDE：DevEco Studio 5.0.3.21; ROM：2.0.0.13(COOE13R1P2Log);
 
 ## 属性
 
