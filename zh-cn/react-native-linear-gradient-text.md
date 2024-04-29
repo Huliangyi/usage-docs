@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.21;
 
 ## 属性
 
@@ -94,6 +94,8 @@ const styles = StyleSheet.create({
 如未引入请参照[@react-native-oh-tpl/masked-view 文档的 Link 章节 ](file://zh-cn/react-native-masked-view-masked-view.md#link) 和 [@react-native-oh-tpl/react-native-linear-gradient 文档的 Link 章节 ](file://zh-cn/react-native-linear-gradient.md#link)进行引入。
 
 ## 遗留问题
+
+- [x] 渐变颜色不生效: 由于 mask 遮罩在文字的场景下，依赖 ROM 3.0.0.21 以后版本能力，之前版本仍不支持如 3.0.0.18。
 
 ## 其他
 
