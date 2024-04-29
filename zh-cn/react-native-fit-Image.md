@@ -282,9 +282,7 @@ export default FitImageDemo;
 
 在以下版本验证通过
 
-1. RNOH：NOH-AN00; IDE：DevEco Studio 5.0.3.21; ROM：2.0.0.13(COOE13R1P2Log);
-
-## 属性
+1. RNOH：0.72.20;SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 | Name               | Description                                                  | Type          | Required | Platform                      | HarmonyOS Support | 备注                                                         |
 | ------------------ | ------------------------------------------------------------ | ------------- | -------- | ----------------------------- | ----------------- | ------------------------------------------------------------ |
