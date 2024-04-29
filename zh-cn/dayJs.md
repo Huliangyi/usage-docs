@@ -26,7 +26,7 @@ npm install dayjs --save
 #### **yarn**
 
 ```bash
-yarn dayjs --save
+yarn add dayjs --save
 ```
 
 <!-- tabs:end -->
