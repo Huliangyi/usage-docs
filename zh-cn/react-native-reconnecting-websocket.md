@@ -9,7 +9,9 @@
 </p> 
 
 
-> [Github 地址](https://github.com/react-native-openharmony/react-native-reconnecting-websocket>)
+> [!TIP] 
+>
+> [Github 地址](https://github.com/React-Sextant/react-native-reconnecting-websocket)
 
 # 安装与使用
 
