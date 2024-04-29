@@ -120,7 +120,7 @@ export default class TestPage extends Component {
 
 ## 遗留问题
 
-- [ ] MarqueeHorizontal的reverse属性只有进入后第一次会生效，点击事件后值会变，但效果不变
+- [ ] MarqueeHorizontal的reverse属性在鸿蒙上第一次点击时效果会改变，再次点击时效果不会变，但值会变。在IOS上效果不变，但值会改变。
 
 ## 开源协议
 
