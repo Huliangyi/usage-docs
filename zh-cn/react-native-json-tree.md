@@ -14,7 +14,9 @@
 </p>
 
 
-> [!tip] [Github 地址](https://github.com/Dean177/react-native-json-tree)
+> [!tip]
+>
+>  [Github 地址](https://github.com/Dean177/react-native-json-tree)
 >
 > `react-native-json-tree` 是一个用于在 React Native 应用中可视化 JSON 数据的组件库。它可以帮助您以树状结构的方式呈现和浏览复杂的 JSON 数据。
 
@@ -134,6 +136,20 @@ export default MyComponent;
   valueRenderer={raw => <Text style={{ fontStyle: 'italic' }}>{raw}</Text>}
 />
 ```
+
+## 属性
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name            | Description                                                  | Required | Platform | HarmonyOS Support |
+| --------------- | ------------------------------------------------------------ | -------- | -------- | ----------------- |
+| `data`          | json tree displays the data                                  | yes      | All      | yes               |
+| ``theme``       | can customize the theme                                      | no       | All      | yes               |
+| `getItemString` | can use getItemString to customize the display of arrays, objects, and iterable nodes | no       | All      | yes               |
+| `labelRenderer` | can pass the following properties to customize the label for rendering | no       | All      | yes               |
+| `valueRenderer` | You can pass the following properties to customize the rendered values | no       | All      | yes               |
 
 ## 遗留问题
 
