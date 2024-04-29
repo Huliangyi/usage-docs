@@ -120,7 +120,7 @@ export default class TestPage extends Component {
 
 ## 遗留问题
 
-- [ ] MarqueeHorizontal的reverse属性在HarmonyOS上只有第一次修改会触发生效，而原库在iOS上该属性已经失效，issue:https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58。
+- [ ] MarqueeHorizontal的reverse属性在HarmonyOS上只有第一次修改会触发生效，而原库在iOS上该属性已经失效。issue:https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58
 
 ## 开源协议
 
