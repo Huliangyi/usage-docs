@@ -1,22 +1,31 @@
-# `react-native-vconsole`
+> 模板版本：v0.2.0
 
-[![Supported platforms](https://img.shields.io/badge/platforms-android%20%7C%20ios%20%20harmony%20-lightgrey.svg) ](https://github.com/kafudev/react-native-vconsole)[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/<原库源码仓LICENSE的路径（如有）>)
+<p align="center">
+  <h1 align="center"> <code>react-native-vconsole</code> </h1>
+</p>
+<p align="center">
+    <a href="https://github.com/mastermoo/react-native-action-button/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-Tip
-
-[Github 地址](https://github.com/kafudev/react-native-vconsole)
+> [!TIP] [Github 地址](https://github.com/kafudev/react-native-vconsole)
 
 ## [安装与使用](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=安装与使用)
 
-yarn 与 npm 的安装命令
+
+#### **npm**
+
+```bash
+npm i @kafudev/react-native-vconsole
+```
+
+#### **yarn**
 
 ```bash
 yarn add @kafudev/react-native-vconsole
-// or
-npm i @kafudev/react-native-vconsole
-
-Copy to clipboardErrorCopied
 ```
+
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -45,7 +54,6 @@ render() {
     </View>
   )
 }
-Copy to clipboardErrorCopied
 ```
 
 ## [约束与限制](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=约束与限制)
@@ -55,6 +63,19 @@ Copy to clipboardErrorCopied
 本文档内容基于以下版本验证：
 
 1. RNOH: 0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+
+## [属性](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=属性)
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name    | Description                              | Type    | Required | Platform | HarmonyOS Support |
+| ------- | ---------------------------------------- | ------- | -------- | -------- | ----------------- |
+| appInfo | Customized Version Info you want to show | json    | no       | All      | yes               |
+| panels  | Custom panels                            | json    | no       | All      | yes               |
+| console | Whether to show console                  | boolean | no       | All      | yes               |
+| showBtn | Whether to show buttons                  | boolean | no       | All      | yes               |
 
 ## [遗留问题](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=遗留问题)
 
