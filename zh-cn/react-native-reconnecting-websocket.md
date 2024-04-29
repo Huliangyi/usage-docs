@@ -13,15 +13,12 @@
 
 # 安装与使用
 
-> 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-reconnecting-websocket Releases](https://github.com/react-native-openharmony/react-native-reconnecting-websocket?tab=readme-ov-file)，并下载适用版本的 tgz 包。
->
-
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
 ```bash
-npm i react-native-reconnecting-websocket
+npm install react-native-reconnecting-websocket@^1.0.3
 ```
 
 <!-- tabs:end -->
@@ -40,7 +37,7 @@ const WebSocketExample = () => {
   // 初始化 WebSocket 连接
   useEffect(() => {
     // WebSocket 连接地址
-    const url = 'wss://echo.websocket.org';
+    const url = 'ws://124.222.224.186:8800';
 
     // 创建 WebSocket 实例
     ws.current = new ReconnectingWebSocket(url);
