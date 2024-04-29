@@ -14,7 +14,7 @@
 
 > [!tip]
 >
->  [Github 地址](https://github.com/react-native-oh-library/react-native-ezswiper/tree/sig)
+>  [Github 地址](https://github.com/react-native-oh-library/react-native-ezswiper)
 
 ## 安装与使用
 
