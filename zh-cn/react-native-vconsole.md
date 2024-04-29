@@ -12,9 +12,10 @@
     </a>
 </p>
 
+
 > [!TIP] [Github 地址](https://github.com/kafudev/react-native-vconsole)
 
-## [安装与使用](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=安装与使用)
+## 安装与使用
 
 
 #### **npm**
@@ -59,15 +60,15 @@ render() {
 }
 ```
 
-## [约束与限制](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=约束与限制)
+## 约束与限制
 
-### [兼容性](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=兼容性)
+### 兼容性
 
 本文档内容基于以下版本验证：
 
 1. RNOH: 0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
 
-## [属性](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=属性)
+## 属性
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -80,12 +81,12 @@ render() {
 | console | Whether to show console                  | boolean | no       | All      | yes               |
 | showBtn | Whether to show buttons                  | boolean | no       | All      | yes               |
 
-## [遗留问题](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=遗留问题)
+## 遗留问题
 
 - cppcrash 问题：在鸿蒙测试时，当 network 里有数据时，tab 页从 network 切换到 info 时，会出现 cppcrash 问题，提示/system/lib64/module/application/libapplicationcontext.z.so 包不存在。
 
-## [其他](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=其他)
+## 其他
 
-## [开源协议](https://react-native-oh-library.gitee.io/usage-docs/#/zh-cn/model?id=开源协议)
+## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。
