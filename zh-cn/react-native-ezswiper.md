@@ -4,14 +4,11 @@
   <h1 align="center"> <code>react-native-ez-swiper</code> </h1>
 </p>
 <p align="center">
-    <a href="https://npmjs.org/package/react-native-ezswiper">
-        <img src="https://camo.githubusercontent.com/b4b64b0c25a2058c3bc3e6de2d990229638484bccccea867cdde2fcfdf98806c/68747470733a2f2f696d672e736869656c64732e696f2f6e706d2f762f72656163742d6e61746976652d657a7377697065722e7376673f7374796c653d666c61742d737175617265" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/easyui/react-native-ezswiper/releases">
-        <img src="https://camo.githubusercontent.com/8f644313b2ec3e28368179a1f34fe850f5fef70e8b2649884a5757b31e7e1c4d/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f72656c656173652f6561737975692f72656163742d6e61746976652d657a7377697065722e7376673f7374796c653d666c61742d737175617265" alt="License" />
+    <a href="https://npmjs.org/package/react-native-ezswiper">       
+         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://raw.githubusercontent.com/joeferraro/react-native-ezswiper/master/LICENSE.md">
-        <img src="https://camo.githubusercontent.com/2bb6ac78e5a9f4f688a6a066cc71b62012101802fcdb478e6e4c6b6ec75dc694/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d626c75652e737667" alt="License" />
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
@@ -319,12 +316,6 @@ react-native-harmony：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevE
 >
 > "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-如下是 ezswiper 已经鸿蒙化的属性：
-
-> [!tip] 
->
-> "鸿蒙支持"列为 yes 的属性表示支持鸿蒙平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
-
 | Name                  | Description                                                                                            | Type     | default | Required | Platform | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- | ----------------- |
 | `width`       | swiper width                 | number |  | Yes       | All      | yes               |
@@ -351,13 +342,13 @@ cardParams is object：{cardSide,cardSmallSide,cardSpace}
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-如下是 tabview 已经鸿蒙化的属性：
-
-> [!tip] "鸿蒙支持"列为 yes 的属性表示支持鸿蒙平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
-
 | Name                  | Description                                                                                            | Type     | Required | Platform | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
 | `scrollTo(index, animated = true)`       | scroll to position                | function | No       | All      | yes               |
+
+## 遗留问题
+
+ 无
 
 ## 其他
 
