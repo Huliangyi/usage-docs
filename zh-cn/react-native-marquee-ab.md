@@ -1,24 +1,43 @@
 > 模板版本：v0.2.0
 
-# 										react-native-marquee-ab
+<p align="center">
+  <h1 align="center"> <code>react-native-marquee-ab</code> </h1>
+</p>
+<p align="center">
+    <a href="https://github.com/react-navigation/react-navigation/tree/6.x/packages/stack">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://choosealicense.com/licenses/mit/">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-​								                                    			 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ZhangTaoK/react-native-marquee-ab)
 
-###### [Github 地址](https://github.com/ZhangTaoK/react-native-marquee-ab)
+> [!TIP] 
+>
+> [Github 地址](https://github.com/ZhangTaoK/react-native-marquee-ab)
 
 ## 安装与使用
 
 进入到工程目录并输入以下命令：
 
-npm（版本下载v1.2.6）
+#### **npm**
 
 ```bash
-npm i react-native-marquee-ab --save
+npm install --save react-native-marquee-ab@1.2.6
 ```
+
+#### **yarn**
+
+```bash
+yarn add react-native-marquee-ab@1.2.6
+```
+
+<!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
 
-```js
+```tsx
 import React, { Component } from 'react';
 import {
     View,
@@ -56,11 +75,11 @@ export default class TestPage extends Component {
 }
 ```
 
-# Props
+## Props
 
 **MarqueeHorizontal props**
 
-| Name             | Description | Type    | Required | Platform                                         |                                        |
+| Name             | Description | Type    | Required | Platform                                         | notes                                  |
 | ---------------- | ----------- | ------- | -------- | :----------------------------------------------- | -------------------------------------- |
 | duration         | number      | 10000ms | yes      | 执行完成整个动画所需要的时间(ms)不常用           |                                        |
 | speed            | number      | 0       | no       | 平均的滚动速度，跑马灯使用这个属性（建议传入60） |                                        |
@@ -101,7 +120,7 @@ export default class TestPage extends Component {
 
 ## 遗留问题
 
--  MarqueeHorizontal的reverse属性只有进入后第一次会生效，点击事件后值会变，但效果不变
+- [ ] MarqueeHorizontal的reverse属性只有进入后第一次会生效，点击事件后值会变，但效果不变
 
 ## 开源协议
 
