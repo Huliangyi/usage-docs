@@ -120,7 +120,7 @@ export default class TestPage extends Component {
 
 ## 遗留问题
 
-- [ ] MarqueeHorizontal的reverse属性在鸿蒙上第一次点击时效果会改变，再次点击时效果不会变，但值会变。在IOS上效果不变，但值会改变。
+- [ ] MarqueeHorizontal的reverse属性在HarmonyOS上只有第一次修改会触发生效，而原库在iOS上该属性已经失效，issue:https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58。
 
 ## 开源协议
 
