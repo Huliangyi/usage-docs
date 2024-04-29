@@ -73,7 +73,10 @@ export const YourComponent = () => (
 
 在以下版本验证通过
 
-- RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：204.1.0.59;
+- RNOH：0.72.20; 
+- SDK：HarmonyOS NEXT Developer Preview2; 
+- IDE：DevEco Studio 5.0.3.29; 
+- ROM：5.0.0.178;
 
 ## 属性
 
