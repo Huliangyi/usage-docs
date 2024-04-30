@@ -185,7 +185,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: manual_package_linking_2
 ```
 
-### 在 ArkTs 侧引入 RNKeepAwakePackage
+### 在 ArkTs 侧引入 RNLocalizePackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
