@@ -1,13 +1,13 @@
 > 模板版本：v0.2.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-scrollable-tabview</code> </h1>
+  <h1 align="center"> <code>react-native-scrollable-tabview</code></h1>
 </p>
 <p align="center">
     <a href="https://github.com/itenl/react-native-scrollable-tabview">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/itenl/react-native-scrollable-tabview>">
+    <a href="https://github.com/itenl/react-native-scrollable-tabview/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -27,13 +27,13 @@
 #### **npm**
 
 ```bash
-npm install @itenl/react-native-scrollable-tabview
+npm install @itenl/react-native-scrollable-tabview@1.1.7
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @itenl/react-native-scrollable-tabview
+yarn add @itenl/react-native-scrollable-tabview@1.1.7
 ```
 
 <!-- tabs:end -->
@@ -123,7 +123,8 @@ export default function ScrollTabsDemo() {
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.20-CAPI; SDK：OpenHarmony(api12) 5.0.0.18; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.19;
+1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：204.1.0.59;
+2. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1 B.0.18、HarmonyOS NEXT Developer Preview0 B.0.60、HarmonyOS NEXT Developer Preview2 B.0.73; IDE：DevEco Studio 5.0.3.200; ROM：2.0.0.18;
 
 
 ## 属性
