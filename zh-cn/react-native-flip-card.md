@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-flip-card</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/moschan/react-native-flip-card">
+    <a href="https://github.com/moschan/react-native-flip-card/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
         <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
