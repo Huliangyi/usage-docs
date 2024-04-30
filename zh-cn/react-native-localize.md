@@ -7,18 +7,17 @@
     <a href="https://github.com/zoontek/react-native-localize">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/zoontek/react-native-localize/blob/main/LICENSE">
+    <a href="https://github.com/zoontek/react-native-localize/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/zoontek/react-native-localize)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-localize)
 
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[<@react-native-oh-tpl/react-native-localize> Releases]
-(https://github.com/react-native-oh-library/react-native-localize/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-localize Releases](https://github.com/react-native-oh-library/react-native-localize/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -111,8 +110,8 @@ export default LocalizeDemo;
 
 ```json
 "dependencies": {
-    "rnoh": "file:../react_native_openharmony",
-    "rnoh-localize": "file:../../node_modules/@react-native-oh-tpl/react-native-localize/harmony/rn_localize.har"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-localize": "file:../../node_modules/@react-native-oh-tpl/react-native-localize/harmony/rn_localize.har"
   }
 ```
 
@@ -133,8 +132,8 @@ ohpm install
 
 ```json
 "dependencies": {
-    "rnoh": "file:../react_native_openharmony",
-    "rnoh-localize": "file:../../node_modules/@react-native-oh-tpl/react-native-localize/harmony/rn_localize"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-localize": "file:../../node_modules/@react-native-oh-tpl/react-native-localize/harmony/rn_localize"
   }
 ```
 
@@ -145,53 +144,13 @@ cd entry
 ohpm install --no-link
 ```
 
-### 配置 CMakeLists
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-set(OH_MODULES_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-localize/src/main/cpp" ./rn-localize)
-# RNOH_END: manual_package_linking_1
-
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_localize)
-# RNOH_END: manual_package_linking_2
-```
-
 ### 在 ArkTs 侧引入 RNLocalizePackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
 ...
-+ import { RNLocalizePackage } from "rnoh-localize/ts";
++ import { RNLocalizePackage } from "@react-native-oh-tpl/react-native-localize/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -217,13 +176,13 @@ ohpm install
 ## 约束与限制
 
 ### 兼容性
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 电脑ROM。
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机ROM。
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18
+RNOH：0.72.23; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.19
 
-## 方法
+## API
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -243,7 +202,7 @@ ohpm install
 | usesMetricSystem() | Returns true if the user prefers metric measure system, false if they prefer imperial. | No       | All      | No                |
 | usesAutoDateAndTime()         | Tells if the automatic date & time setting is enabled on the phone. Android only                                 | No       | Android  | No                |
 | usesAutoTimeZone()    | Tells if the automatic time zone setting is enabled on the phone. Android only | No       | Android  | No                |
-
+| findBestLanguageTag()    | Returns the best language tag possible and its reading direction | No       | All      | yes               |
 
 ## 遗留问题
 - [ ] 鸿蒙侧无法获取温度及长度单位[issue#2](https://github.com/react-native-oh-library/react-native-localize/issues/2)
@@ -252,4 +211,4 @@ ohpm install
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/zoontek/react-native-localize/blob/main/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/zoontek/react-native-localize/blob/master/LICENSE) ，请自由地享受和参与开源。
