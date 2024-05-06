@@ -1,4 +1,4 @@
-> 模板版本：v0.1.3
+> 模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-worklets-core</code> </h1>
@@ -74,8 +74,8 @@ yarn start --reset-cache
 
 ```diff
 "dependencies": {
-    "rnoh": "file:../rnoh",
-+   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets.har"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
++   "@react-native-oh-tpl/react-native-worklets-core": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets.har"
   }
 ```
 
@@ -96,8 +96,8 @@ ohpm install
 
 ```diff
 "dependencies": {
-    "rnoh": "file:../rnoh",
-+   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
++   "@react-native-oh-tpl/react-native-worklets-core": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets"
   }
 ```
 
@@ -115,7 +115,7 @@ ohpm install --no-link
 ```diff
 # RNOH_BEGIN: add_package_subdirectories
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-worklets/src/main/cpp" ./worklets)
++ add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-worklets-core/src/main/cpp" ./worklets)
 # RNOH_END: add_package_subdirectories
 
 # RNOH_BEGIN: link_packages
@@ -147,7 +147,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-+ import { WorkletsPackage } from "rnoh-worklets/ts";
++ import { WorkletsPackage } from "@react-native-oh-tpl/react-native-worklets-core/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [

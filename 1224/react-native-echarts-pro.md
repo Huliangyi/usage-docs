@@ -1,10 +1,10 @@
-模板版本：v0.1.3
+模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-echarts-pro</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-echarts-pro">
+    <a href="https://github.com/supervons/react-native-echarts-pro/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
