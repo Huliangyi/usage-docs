@@ -1,10 +1,10 @@
-
+模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-use</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/zenghongtu/react-use">
+    <a href="https://github.com/zenghongtu/react-use/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
