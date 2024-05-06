@@ -9,8 +9,6 @@
     </a>
 </p>
 
-
-
 > [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-worklets-core)
 
 ## 安装与使用
@@ -21,7 +19,7 @@
 
 <!-- tabs:start -->
 
->[!TIP] # 处替换为 tgz 包的路径
+> [!TIP] # 处替换为 tgz 包的路径
 
 #### **npm**
 
@@ -77,7 +75,7 @@ yarn start --reset-cache
 ```diff
 "dependencies": {
     "rnoh": "file:../rnoh",
-+   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/worklets.har"
++   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets.har"
   }
 ```
 
@@ -99,7 +97,7 @@ ohpm install
 ```diff
 "dependencies": {
     "rnoh": "file:../rnoh",
-+   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/worklets"
++   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets"
   }
 ```
 
@@ -179,13 +177,13 @@ ohpm install
 ```tsx
 import { useState } from "react";
 import { Button, Text, View } from "react-native"
-import { useRunInJS, useWorklet } from "react-native-worklets-core";
+import { useRunOnJS, useWorklet } from "react-native-worklets-core";
 
 const App = () => {
     // 计数器
     const [count, setCount] = useState(0);
     // 定义一个useRunJS方法
-    const setCountRunInJS = useRunInJS(() => {
+    const setCountRunInJS = useRunOnJS(() => {
         setCount(Math.random());
     }, [count])
     // 在worklets线程使用RunInJS方法
@@ -218,15 +216,19 @@ export default App;
 
 ### API
 
-| NAME                 | Description                                             | Required | Platform | HarmonyOS Support |
-| -------------------- | ------------------------------------------------------- | -------- | -------- | ----------------- |
-| createContext        | Create a worker thread context object                   | YES      | All      | YES               |
-| createRunInContextFn | Create a function to execute within a specified context | YES      | All      | YES               |
-| createRunInJsFn      | Create a function to execute in the JavaScript thread   | YES      | All      | YES               |
-| createSharedValue    | Create a value shared across threads                    | YES      | All      | YES               |
-| useRunInJS           | Same as `createRunInJsFn`                               | YES      | All      | YES               |
-| useWorklet           | Same as `createRunInContextFn`                          | YES      | All      | YES               |
-| useSharedValue       | Same as `createSharedValue`                             | YES      | All      | YES               |
+| NAME                   | Description                                                  | Required | Platform | HarmonyOS Support |
+| ---------------------- | ------------------------------------------------------------ | -------- | -------- | ----------------- |
+| createContext          | Create a worker thread context object                        | YES      | All      | YES               |
+| createSharedValue      | Creates a new worklet context with the given name            | YES      | All      | YES               |
+| createRunOnJS          | Creates a function that can be executed asynchronously on the default React-JS context | YES      | All      | YES               |
+| runOnJS                | Runs the given Function asynchronously on the default React-JS context | YES      | All      | YES               |
+| getCurrentThreadId     | Returns a unique identifier for the Thread this method is called on | YES      | All      | YES               |
+| defaultContext         | Get the default Worklet context                              | YES      | All      | YES               |
+| context.createRunAsync | Creates a function that can be executed asynchronously on the Worklet context. | YES      | All      | YES               |
+| context.runAsync       | Runs the given Function asynchronously on this Worklet context. | YES      | All      | YES               |
+| useWorklet             | Same as `context.createRunAsync`                             | YES      | All      | YES               |
+| useRunOnJS             | Same as `createRunOnJS`                                      | YES      | All      | YES               |
+| useSharedValue         | Same as `createSharedValue`                                  | YES      | All      | YES               |
 
 ## 遗留问题
 
