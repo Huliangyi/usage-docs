@@ -18,7 +18,7 @@
 
 > [!TIP] native-stack和elements的tgz包都在react-navigation Releases。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases)、[@react-native-oh-library/react-native-safe-area-context Releases]([Releases · react-native-oh-library/react-native-safe-area-context (github.com)](https://github.com/react-native-oh-library/react-native-safe-area-context/releases))，并下载native-stack、elements、react-native-safe-area-context适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases)、[@react-native-oh-library/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)，并下载native-stack、elements、react-native-safe-area-context适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
