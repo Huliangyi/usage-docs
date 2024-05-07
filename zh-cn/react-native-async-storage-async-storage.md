@@ -50,7 +50,7 @@ const storeData = async (value) => {
   try {
     await AsyncStorage.setItem("my-key", value);
   } catch (e) {
-    // saving error
+    // saving error 
   }
 };
 
@@ -88,7 +88,7 @@ const getData = async () => {
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
     "rnoh-async-storage": "file:../../node_modules/@react-native-oh-tpl/async-storage/harmony/async_storage.har"
   }
 ```
@@ -110,7 +110,7 @@ ohpm install
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
     "rnoh-async-storage": "file:../../node_modules/@react-native-oh-tpl/async-storage/harmony/async-storage"
   }
 ```
