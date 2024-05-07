@@ -1,4 +1,4 @@
-> 模板版本：v0.1.3
+> 模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-worklets-core</code> </h1>
@@ -74,8 +74,8 @@ yarn start --reset-cache
 
 ```diff
 "dependencies": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
-+   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/worklets.har"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
++   "@react-native-oh-tpl/react-native-worklets-core": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets.har"
   }
 ```
 
@@ -96,8 +96,8 @@ ohpm install
 
 ```diff
 "dependencies": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
-+   "rnoh-worklets": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/worklets"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
++   "@react-native-oh-tpl/react-native-worklets-core": "file:../../node_modules/@react-native-oh-tpl/react-native-worklets-core/harmony/rn_worklets"
   }
 ```
 
@@ -115,7 +115,7 @@ ohpm install --no-link
 ```diff
 # RNOH_BEGIN: add_package_subdirectories
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-worklets/src/main/cpp" ./worklets)
++ add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-worklets-core/src/main/cpp" ./worklets)
 # RNOH_END: add_package_subdirectories
 
 # RNOH_BEGIN: link_packages
@@ -147,7 +147,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-+ import { WorkletsPackage } from "rnoh-worklets/ts";
++ import { WorkletsPackage } from "@react-native-oh-tpl/react-native-worklets-core/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -172,39 +172,35 @@ ohpm install
 
 快速使用：
 
-> [!WARNING] 使用时 import 的库名不变。
+>[!WARNING] 使用时 import 的库名不变。
 
 ```tsx
 import { useState } from "react";
-import { Button, Text, View } from "react-native";
-import { useRunInJS, useWorklet } from "react-native-worklets-core";
+import { Button, Text, View } from "react-native"
+import { useRunOnJS, useWorklet } from "react-native-worklets-core";
 
 const App = () => {
-  // 计数器
-  const [count, setCount] = useState(0);
-  // 定义一个useRunJS方法
-  const setCountRunInJS = useRunInJS(() => {
-    setCount(Math.random());
-  }, [count]);
-  // 在worklets线程使用RunInJS方法
-  const countInWorkLet = useWorklet(
-    "default",
-    () => {
-      "worklet";
-      setCountRunInJS();
-    },
-    [setCountRunInJS],
-  );
+    // 计数器
+    const [count, setCount] = useState(0);
+    // 定义一个useRunJS方法
+    const setCountRunInJS = useRunOnJS(() => {
+        setCount(Math.random());
+    }, [count])
+    // 在worklets线程使用RunInJS方法
+    const countInWorkLet = useWorklet('default', () => {
+        'worklet'
+        setCountRunInJS();
+    }, [setCountRunInJS])
 
-  return (
-    <View>
-      <View style={{ flexDirection: "row", gap: 10 }}>
-        <Button title="SetCount" onPress={() => countInWorkLet()} />
-      </View>
-      <Text>count:{count}</Text>
-    </View>
-  );
-};
+    return (
+        <View>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+                <Button title="SetCount" onPress={() => countInWorkLet()} />
+            </View>
+            <Text>count:{count}</Text>
+        </View>
+    )
+}
 
 export default App;
 ```
@@ -214,21 +210,25 @@ export default App;
 ### 兼容性
 本文档内容基于以下版本验证通过：
 
-RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.1.700; ROM：2.0.0.72;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-worklets-core Releases](https://github.com/react-native-oh-library/react-native-worklets-core/releases)
 
 ### API
 
-| NAME                 | Description                                             | Required | Platform | HarmonyOS Support |
-| -------------------- | ------------------------------------------------------- | -------- | -------- | ----------------- |
-| createContext        | Create a worker thread context object                   | YES      | All      | YES               |
-| createRunInContextFn | Create a function to execute within a specified context | YES      | All      | YES               |
-| createRunInJsFn      | Create a function to execute in the JavaScript thread   | YES      | All      | YES               |
-| createSharedValue    | Create a value shared across threads                    | YES      | All      | YES               |
-| useRunInJS           | Same as `createRunInJsFn`                               | YES      | All      | YES               |
-| useWorklet           | Same as `createRunInContextFn`                          | YES      | All      | YES               |
-| useSharedValue       | Same as `createSharedValue`                             | YES      | All      | YES               |
+| NAME                   | Description                                                  | Required | Platform | HarmonyOS Support |
+| ---------------------- | ------------------------------------------------------------ | -------- | -------- | ----------------- |
+| createContext          | Create a worker thread context object                        | YES      | All      | YES               |
+| createSharedValue      | Creates a new worklet context with the given name            | YES      | All      | YES               |
+| createRunOnJS          | Creates a function that can be executed asynchronously on the default React-JS context | YES      | All      | YES               |
+| runOnJS                | Runs the given Function asynchronously on the default React-JS context | YES      | All      | YES               |
+| getCurrentThreadId     | Returns a unique identifier for the Thread this method is called on | YES      | All      | YES               |
+| defaultContext         | Get the default Worklet context                              | YES      | All      | YES               |
+| context.createRunAsync | Creates a function that can be executed asynchronously on the Worklet context. | YES      | All      | YES               |
+| context.runAsync       | Runs the given Function asynchronously on this Worklet context. | YES      | All      | YES               |
+| useWorklet             | Same as `context.createRunAsync`                             | YES      | All      | YES               |
+| useRunOnJS             | Same as `createRunOnJS`                                      | YES      | All      | YES               |
+| useSharedValue         | Same as `createSharedValue`                                  | YES      | All      | YES               |
 
 ## 遗留问题
 
