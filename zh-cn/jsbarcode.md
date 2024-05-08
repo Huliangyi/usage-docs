@@ -20,7 +20,7 @@
 #### **npm**
 
 ```bash
-npm install jsbarcode --save@3.11.6
+npm install jsbarcode@3.11.6 --save
 ```
 
 #### **yarn**

@@ -4,20 +4,20 @@
   <h1 align="center"> <code>react-native-intersection-observer</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-intersection-observer">
+    <a href="https://github.com/react-native-oh-library/react-native-clippath">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-native-oh-library/react-native-intersection-observer/blob/sig/LICENSE">
+    <a href="https://github.com/react-native-oh-library/react-native-clippath/blob/sig/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
         <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-intersection-observer/tree/sig)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-clippath)
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[<@react-native-oh-library/react-native-intersection-observer> Releases](https://github.com/react-native-oh-library/react-native-intersection-observer/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[<@react-native-oh-library/react-native-intersection-observer> Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -100,9 +100,9 @@ export default App;
 
 Props: Inherits [ScrollView Props](https://reactnative.dev/docs/scrollview#props)
 
-| Name       | Description   | Type                                                         | Default   | Require | HarmonyOS Support |
-| ---------- | ------------- | ------------------------------------------------------------ | --------- | ------- | ----------------- |
-| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | undefined | false   | yes               |
+| Name       | Description   | Type                                                         | Required | HarmonyOS Support |
+| ---------- | ------------- | ------------------------------------------------------------ | -------- | ----------------- |
+| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | false    | yes               |
 
 Methods: Inherits [ScrollView Methods](https://reactnative.dev/docs/scrollview#methods)
 
@@ -114,9 +114,9 @@ Methods: Inherits [ScrollView Methods](https://reactnative.dev/docs/scrollview#m
 
 Props: Inherits [FlatList Props](https://reactnative.dev/docs/flatlist#props)
 
-| Name       | Description   | Type                                                         | Default   | Require | HarmonyOS Support |
-| ---------- | ------------- | ------------------------------------------------------------ | --------- | ------- | ----------------- |
-| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | undefined | false   | yes               |
+| Name       | Description   | Type                                                         | Required | HarmonyOS Support |
+| ---------- | ------------- | ------------------------------------------------------------ | -------- | ----------------- |
+| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | false    | yes               |
 
 Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#methods)
 
@@ -126,12 +126,12 @@ Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#metho
 
 #### 此组件有以下属性:
 
-| Name        | Description                                                  | Type                        | Default | Require | HarmonyOS Support |
-| ----------- | ------------------------------------------------------------ | --------------------------- | ------- | ------- | ----------------- |
-| as          | `Render the wrapping element as this element. Defaults to `View`.` | `ComponentType`             | View    | false   | yes               |
-| children    | Children expects a plain child, to have the `<InView />` deal with the wrapping element. | ReactNode                   |         | true    | yes               |
-| triggerOnce | Only trigger this method once.                               | boolean                     | false   | false   | yes               |
-| onChange    | Call this function whenever the in view state changes. It will receive the `inView` boolean, alongside the current `IntersectionObserverEntry`. | `(inView: boolean) => void` |         | false   | yes               |
+| Name        | Description                                                  | Type                        | Required | HarmonyOS Support |
+| ----------- | ------------------------------------------------------------ | --------------------------- | -------- | ----------------- |
+| as          | `Render the wrapping element as this element. Defaults to `View`.` | `ComponentType`             | false    | yes               |
+| children    | Children expects a plain child, to have the `<InView />` deal with the wrapping element. | ReactNode                   | true     | yes               |
+| triggerOnce | Only trigger this method once.                               | boolean                     | false    | yes               |
+| onChange    | Call this function whenever the in view state changes. It will receive the `inView` boolean, alongside the current `IntersectionObserverEntry`. | `(inView: boolean) => void` | false    | yes               |
 
 
 
@@ -141,4 +141,4 @@ Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#metho
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-intersection-observer/blob/sig/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-clippath/blob/sig/LICENSE) ，请自由地享受和参与开源。
