@@ -80,7 +80,8 @@ export default App;
 
 在下述版本验证通过：
 
-RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
+1.RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
+2.RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Bate1; IDE：DevEco Studio 5.0.3.29; ROM：3.0.0.18(SP32DEVC00E18R4Plog);
 
 #### 组件及属性
 
