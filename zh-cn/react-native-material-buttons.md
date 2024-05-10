@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-material-buttons</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-material-buttons">
+    <a href="https://github.com/n4kz/react-native-material-buttons">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/n4kz/react-native-material-buttons/blob/master/license.txt">
@@ -201,7 +201,11 @@ export function MaterialButtons() {
 
 ## 约束与限制
 
-#### 兼容性
+### 兼容性
+
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-material-buttons Releases](https://github.com/react-native-oh-library/react-native-material-buttons/releases)
 
 在下述版本验证通过：
 
