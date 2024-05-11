@@ -49,6 +49,7 @@
     - [react-native-sensors](/zh-cn/react-native-sensors.md)
     - [lottie-react-native](/zh-cn/lottie-react-native.md)
     - [react-native-image-sequence-2](/zh-cn/react-native-image-sequence-2.md)
+    - [react-native-clippath](/zh-cn/react-native-clippath.md)
   - RN JS库
     - [react-i18next](/zh-cn/react-i18next.md)
     - [react-native-action-button](/zh-cn/react-native-action-button.md)
@@ -113,6 +114,7 @@
     - [react-native-sortable-list](/zh-cn/react-native-sortable-list.md)
     - [react-native-easy-toast](/zh-cn/react-native-easy-toast.md)
     - [react-native-feather](/zh-cn/react-native-feather.md)
+    - [react-navigation-native-stack](/zh-cn/react-navigation-native-stack.md)
   - 纯JS库
     - [crypto-js](/zh-cn/crypto-js.md)
     - [deepmerge](/zh-cn/deepmerge.md)

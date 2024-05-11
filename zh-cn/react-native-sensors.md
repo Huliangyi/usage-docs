@@ -139,10 +139,12 @@ ohpm install
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+在 `harmony` 文件夹下新建 `sensors` 模块，把源库中react-native-sensors/harmony/sensors目录下代码copy到 `sensors`模块下面
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-sensors": "file:../../node_modules/@react-native-oh-tpl/react-native-sensors/harmony/sensors"
+    "@react-native-oh-tpl/react-native-sensors": "file:../sensors"
   }
 ```
 
@@ -153,7 +155,7 @@ cd entry
 ohpm install --no-link
 ```
 
-### 配置 CMakeLists 和引入 SensorsPackage
+### 配置 CMakeLists 和引入 SensorsPackage（codegen方式忽略此步骤）
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -252,8 +254,7 @@ ohpm install
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.13; SDK: HarmonyOS NEXT Developer Preview1; IDE: DevEco Studio 4.1.3.500; ROM: 2.0.0.72;
-2. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1 B.0.18、HarmonyOS NEXT Developer Preview0 B.0.60、HarmonyOS NEXT Developer Preview2 B.0.73; IDE：DevEco Studio 5.0.3.200; ROM：2.0.0.13;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 ### 权限要求
 在module.json5中配置所需要的权限
