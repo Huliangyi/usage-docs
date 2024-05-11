@@ -1,17 +1,14 @@
-> 模板版本：v0.1.3
+> 模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-oh-tpl/react-native-image-crop-picker</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-image-crop-picker">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-oh-library/react-native-image-crop-picker">
+    <a href="https://github.com/react-native-oh-library/react-native-image-crop-picker/blob/sig/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
 </p>
+
 
 
 >  [Github 地址](https://github.com/react-native-oh-library/react-native-image-crop-picker)
@@ -19,6 +16,10 @@
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-image-crop-picker ](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases)，并下载适用版本的 tgz 包。
+
+进入到工程目录并输入以下命令：
+
+[!tip] #处替换为tgz包的路径
 
 #### **npm**
 
@@ -241,7 +242,7 @@ struct ImageEdit {
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-crop-picker.har"
+    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-crop-picker/harmony/react-native-image-crop-picker.har"
   }
 ```
 
@@ -263,7 +264,7 @@ ohpm install
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-crop-picker/harmony/image_crop_picker"
+    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../image_crop_picker"
   }
 ```
 
@@ -315,7 +316,9 @@ RNOH：0.72.20; SDK：HarmonyOS-NEXT-DB1; IDE：DevEco Studio 5.0.3.200; ROM：3
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[Releases](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases)
 
-## API
+## 属性
+
+[!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | Name        | Description                                                  | Platform    | HarmonyOS Support |
 | ----------- | ------------------------------------------------------------ | ----------- | ----------------- |
