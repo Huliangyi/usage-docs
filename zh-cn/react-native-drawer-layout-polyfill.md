@@ -154,6 +154,19 @@ const App = () => {
         <Text style={styles.textCommon}>
           弹框状态切换触发:{drawerStateChangedOutput}
         </Text>
+        <TextInput
+          style={{
+            height: 40,
+            borderColor: "gray",
+            borderWidth: 1,
+            width: 300,
+          }}
+          onChangeText={(text) => onChangeText(text)}
+          value={value}
+        />
+        <View style={styles.buttonMargin}></View>
+        <Button title="修改弹框宽度" onPress={() => changeDrawerWidth()} />
+        <View style={styles.buttonMargin}></View>
         <Button title="打开弹框" onPress={() => open()} />
         <View style={styles.buttonMargin}></View>
         <Button title="改变弹框位置" onPress={() => changeDrawerPosition()} />
@@ -178,18 +191,6 @@ const App = () => {
           onPress={() => changeDrawerLockMode("locked-open")}
         />
         <View style={styles.buttonMargin}></View>
-        <TextInput
-          style={{
-            height: 40,
-            borderColor: "gray",
-            borderWidth: 1,
-            width: 300,
-          }}
-          onChangeText={(text) => onChangeText(text)}
-          value={value}
-        />
-        <View style={styles.buttonMargin}></View>
-        <Button title="修改弹框宽度" onPress={() => changeDrawerWidth()} />
       </View>
     </DrawerLayout>
   );
@@ -199,7 +200,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center",
     paddingTop: 50,
     padding: 8,
   },
