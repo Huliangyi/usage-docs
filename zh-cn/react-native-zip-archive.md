@@ -62,7 +62,7 @@ yarn add @react-native-oh-tpl/react-native-zip-archive@file:#
   }
 ```
 
-点击右上角的 `sync` 按钮
+点击右上角的 `sync` 按钮。
 
 或者在终端执行：
 
