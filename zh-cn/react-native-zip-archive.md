@@ -25,13 +25,13 @@
 #### **npm**
 
 ```bash
-npm i @react-native-oh-tpl/react-native-zip-archive
+npm i @react-native-oh-tpl/react-native-zip-archive@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-zip-archive
+yarn add @react-native-oh-tpl/react-native-zip-archive@file:#
 ```
 
 <!-- tabs:end -->
@@ -49,7 +49,7 @@ yarn add @react-native-oh-tpl/react-native-zip-archive
 1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
 2. 直接链接源码。
 
-方法一：通过 har 包引入
+第一步：通过 har 包引入
 
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
@@ -58,7 +58,7 @@ yarn add @react-native-oh-tpl/react-native-zip-archive
 ```diff
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-+   "@react-native-oh-tpl/react-native-zip-archive": "file:../../node_modules/@react-native-oh-tpl/react-native-zip-archive/harmony/zipArchive_package.har"
++   "rnoh-zipArchive-package": "file:../../node_modules/@react-native-oh-tpl/react-native-zip-archive/harmony/zipArchive_package.har"
   }
 ```
 
@@ -71,16 +71,16 @@ cd entry
 ohpm install
 ```
 
-方法二：直接链接源码
+第二步：在harmony中添加
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
+> [!TIP] 安装路径的 `harmony` 文件夹下。
 
-打开 `entry/oh-package.json5`，添加以下依赖
+打开 `harmony/oh-package.json5`，添加以下依赖
 
 ```diff
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-+   "@react-native-oh-tpl/react-native-zip-archive": "file:../../node_modules/@react-native-oh-tpl/react-native-zip-archive/harmony/zipArchive"
+ "overrides": {
+    "@rnoh/react-native-openharmony": 'file:./react_native_openharmony',
+    "rnoh": 'file:./react_native_openharmony'
   }
 ```
 
@@ -195,15 +195,30 @@ const styles = StyleSheet.create({
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-zip-archive Releases](https://github.com/react-native-oh-library/react-native-zip-archive/releases)
 
+##  属性
+
+[!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
 ### API
 
-| NAME              | Description                               | Required | Platform | HarmonyOS Support |
-| ----------------- | ----------------------------------------- | -------- | -------- | ----------------- |
-| compress          | File or folder compression                | YES      | All      | YES               |
-| decompress        | Decompression of files or folders         | YES      | All      | YES               |
-| compressWithPsd   | Compress files or folders with a password | YES      | All      | YES               |
-| decompressWithPsd | Extract files or folders with a password  | YES      | All      | YES               |
-|                   |                                           |          |          |                   |
+| Name              | DescriptionPlatform                       | Platform | HarmonyOS Support |
+| ----------------- | ----------------------------------------- | -------- | ----------------- |
+| compress          | File or folder compression                | All      | Yes               |
+| decompress        | Decompression of files or folders         | All      | Yes               |
+| compressWithPsd   | Compress files or folders with a password | All      | Yes               |
+| decompressWithPsd | Extract files or folders with a password  | All      | Yes               |
+
+Not supported
+
+| 名称                | 类型    | 说明                                                         | 是否必填 | 原库平台 | 鸿蒙支持 |
+| ------------------- | ------- | ------------------------------------------------------------ | -------- | -------- | -------- |
+| isPasswordProtected | boolean | Determine whether password protection is required during compression and decompression | No       | ios      | No       |
+| zip                 | string  | compress                                                     | No       | ios      | No       |
+| zipWithPassword     | string  | Password required for compression                            | No       | ios      | No       |
+| unzip               | string  | decompression                                                | No       | ios      | No       |
+| unzipWithPassword   | string  | Password required for decompression                          | No       | ios      | No       |
+| unzipAssets         | string  | Decompression of assets                                      | No       | ios      | No       |
+| getUncompressedSize | number  | Get uncompressed size                                        | No       | ios      | No       |
 
 ## 遗留问题
 
