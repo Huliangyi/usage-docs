@@ -4,16 +4,16 @@
   <h1 align="center"> <code>react-native-map-link</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/oblador/react-native-animatable">
+    <a href="https://github.com/react-native-oh-library/react-native-map-linking">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/oblador/react-native-animatable/blob/master/LICENSE">
+    <a href="https://github.com/react-native-oh-library/react-native-map-linking/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/oblador/react-native-animatable)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-map-linking)
 
 
 ## 安装与使用
@@ -169,5 +169,5 @@ navigate(distLocation) | 启动当前位置到目标位置的导航 | distLocati
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/oblador/react-native-animatable/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-map-linking/blob/master/LICENSE) ，请自由地享受和参与开源。
 
