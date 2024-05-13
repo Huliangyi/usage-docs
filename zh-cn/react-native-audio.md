@@ -1,5 +1,5 @@
 
-> 模板版本：v0.1.3
+> 模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-audio</code> </h1>
@@ -23,18 +23,20 @@
 
 进入到工程目录并输入以下命令：
 
+> [!TIP] # 处替换为 tgz 包的路径
+
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-audio
+npm install @react-native-oh-tpl/react-native-audio@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-audio
+yarn add @react-native-oh-tpl/react-native-audio@file:#
 ```
 
 <!-- tabs:end -->
@@ -63,12 +65,12 @@ AudioRecorder.prepareRecordingAtPath(path,{
   Channels: 2,
   AudioQuality:'High',//only ios
   AudioEncoding: 'aac',
-  AudioEncodingBitRate: 32000,
+  AudioEncodingBitRate: 100000,
   AudioSource: 1,
   OutputFormat: 'm4a',
   MeteringEnabled:false,//only ios
   MeasurementMode:false,//only ios
-  IncludeBase64:false//ios and Android
+  IncludeBase64:false
 })
 
 // start recording
@@ -90,7 +92,11 @@ AudioRecorder.onProgress = (data) => {
 
 // add function onFinished
 AudioRecorder.onFinished = (data) => {
-  console.log(data.currentTime)
+  console.log(data.base64);//base64
+  console.log(data.duration);//audio duration
+  console.log(data.status);//OK/REEOR
+  console.log(data.audioFileSize);//audioFileSize
+  console.log(data.audioFileURL);//audio file url
 }
 ```
 
@@ -115,8 +121,8 @@ AudioRecorder.onFinished = (data) => {
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-audio": "file:../../node_modules/@react-native-oh-tpl/react-native-audio/harmony/audio.har"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-audio": "file:../../node_modules/@react-native-oh-tpl/react-native-audio/harmony/audio.har"
   }
 ```
 
@@ -137,8 +143,8 @@ ohpm install
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-audio": "file:../../node_modules/@react-native-oh-tpl/react-native-audio/harmony/audio"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-audio": "file:../../node_modules/@react-native-oh-tpl/react-native-audio/harmony/audio"
   }
 ```
 
@@ -268,5 +274,5 @@ AudioQuality、MeteringEnabled、MeasurementMode is only for ios; IncludeBase64 
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/jsierles/react-native-audio/blob/master/README.md) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/jsierles/react-native-audio/blob/master/LICENSE) ，请自由地享受和参与开源。
 
