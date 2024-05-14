@@ -234,6 +234,8 @@ Not supported
 
 ## 遗留问题
 
+- [ ] 源库接口不支持[#I9P73](https://gitee.com/ning-pengfei/usage-docs/issues/I9P73J)
+
 ## 其他
 
 ## 开源协议
