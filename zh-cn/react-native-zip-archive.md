@@ -42,6 +42,18 @@ yarn add @react-native-oh-tpl/react-native-zip-archive@file:#
 
 首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
 
+###  在工程根目录的 `oh-package.json` 添加 overrides字段
+
+```
+{
+  "overrides": {
+   "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+}
+```
+
+
+
 ### 引入原生端代码
 
 目前有两种方法：
@@ -58,7 +70,7 @@ yarn add @react-native-oh-tpl/react-native-zip-archive@file:#
 ```diff
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-+   "rnoh-zipArchive-package": "file:../../node_modules/@react-native-oh-tpl/react-native-zip-archive/harmony/zipArchive_package.har"
++   "@react-native-oh-tpl/react-native-zip-archive": "file:../../node_modules/@react-native-oh-tpl/react-native-zip-archive/harmony/zipArchive_package.har"
   }
 ```
 
@@ -71,16 +83,16 @@ cd entry
 ohpm install
 ```
 
-第二步：在harmony中添加
+方法二：直接链接源码
 
-> [!TIP] 安装路径的 `harmony` 文件夹下。
+> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
 
-打开 `harmony/oh-package.json5`，添加以下依赖
+打开 `entry/oh-package.json5`，添加以下依赖
 
 ```diff
- "overrides": {
-    "@rnoh/react-native-openharmony": 'file:./react_native_openharmony',
-    "rnoh": 'file:./react_native_openharmony'
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
++   "@react-native-oh-tpl/react-native-zip-archive": "file:../../node_modules/@react-native-oh-tpl/react-native-zip-archive/harmony/zipArchive_package"
   }
 ```
 
@@ -221,6 +233,8 @@ Not supported
 | getUncompressedSize | number  | Get uncompressed size                                        | No       | ios      | No       |
 
 ## 遗留问题
+
+- [ ] 源库接口不支持[#I9P73](https://gitee.com/ning-pengfei/usage-docs/issues/I9P73J)
 
 ## 其他
 
