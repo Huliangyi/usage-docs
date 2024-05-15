@@ -300,13 +300,37 @@ ohpm install
 |  cx  | 圆心在 x 轴上平移距离 | number\| string | No       | All      | Yes               |
 |  cy  | 圆心在 y 轴上平移距离 | number\| string | No       | All      | Yes               |
 
+**Ellipse**： 椭圆绘制组件，基于一个中心坐标以及它们的x半径和y半径
+
+| Name |      Description      |      Type       | Required | Platform | HarmonyOS Support |
+| :--: | :-------------------: | :-------------: | -------- | -------- | ----------------- |
+|  cx  | 圆心在 x 轴上平移距离 | number\| string | No       | All      | Yes               |
+|  cy  | 圆心在 y 轴上平移距离 | number\| string | No       | All      | Yes               |
+|  rx  | 定义 x 轴上的半径    | number\| string | No       | All      | Yes               |
+|  ry  | 定义 y 轴上的半径    | number\| string | No       | All      | Yes               |
+
+**Symbol**： 该元素用来定义一个图形模板对象，它可以用一个<use>元素实例化
+
+| Name |      Description      |      Type       | Required | Platform | HarmonyOS Support |
+| :--: | :-------------------: | :-------------: | -------- | -------- | ----------------- |
+|preserveAspectRatio| 是否强制进行统一缩放|    string  | No       | All      | Yes       |
+| viewBox |  组件视区   |     string      | No       | All      | Yes               |
+
 **Polygon**： 多边形制组件，用于创建至少包含三条边的图形
 
 |  Name  |          Description           |      Type      | Required | Platform | HarmonyOS Support |
 | :----: | :----------------------------: | :------------: | -------- | -------- | ----------------- |
 | points | 定义多边形每个角的 x 和 y 坐标 | string\| array | Yes      | All      | Yes               |
 
+**ClipPath**：该元素定义一条剪切路径，可作为其他元素的clipPath属性的值
+|    Name     |         Description          |      Type       | Required | Platform | HarmonyOS Support |
+| :---------: | :--------------------------: | :-------------: | -------- | -------- | ----------------- |
+|  /  |        /      |     /      | /       | All      | Yes               |
+
 **Defs**：该元素是用于对其他 SVG 元素进行分组的容器
+|    Name     |         Description          |      Type       | Required | Platform | HarmonyOS Support |
+| :---------: | :--------------------------: | :-------------: | -------- | -------- | ----------------- |
+|  /  |        /      |     /      | /       | All      | Yes               |
 
 **LinearGradient**：用于定义线性渐变
 
@@ -332,8 +356,6 @@ ohpm install
 > [!tip] 注： Mask 目前自有属性均不支持，仅支持 Path、Rect、Circle 组件的单一组件嵌套，不支持多组件嵌套
 
 **Use**：该元素可以重复使用 SVG 元素
-
-> [!tip] 注： Use 目前仅支持 Path、Rect、Circle 组件
 
 |  Name  |    Description    |      Type       | Required | Platform | HarmonyOS Support |
 | :----: | :---------------: | :-------------: | -------- | -------- | ----------------- |
