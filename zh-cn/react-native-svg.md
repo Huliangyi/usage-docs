@@ -323,8 +323,14 @@ ohpm install
 | points | 定义多边形每个角的 x 和 y 坐标 | string\| array | Yes      | All      | Yes               |
 
 **ClipPath**：该元素定义一条剪切路径，可作为其他元素的clipPath属性的值
+|    Name     |         Description          |      Type       | Required | Platform | HarmonyOS Support |
+| :---------: | :--------------------------: | :-------------: | -------- | -------- | ----------------- |
+|  /  |        /      |     /      | /       | All      | Yes               |
 
 **Defs**：该元素是用于对其他 SVG 元素进行分组的容器
+|    Name     |         Description          |      Type       | Required | Platform | HarmonyOS Support |
+| :---------: | :--------------------------: | :-------------: | -------- | -------- | ----------------- |
+|  /  |        /      |     /      | /       | All      | Yes               |
 
 **LinearGradient**：用于定义线性渐变
 
@@ -350,8 +356,6 @@ ohpm install
 > [!tip] 注： Mask 目前自有属性均不支持，仅支持 Path、Rect、Circle 组件的单一组件嵌套，不支持多组件嵌套
 
 **Use**：该元素可以重复使用 SVG 元素
-
-> [!tip] 注： Use 目前仅支持 Path、Rect、Circle 组件
 
 |  Name  |    Description    |      Type       | Required | Platform | HarmonyOS Support |
 | :----: | :---------------: | :-------------: | -------- | -------- | ----------------- |
