@@ -4,10 +4,10 @@
   <h1 align="center"> <code>react-native-map-link</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-map-linking">
+    <a href="https://github.com/starlight36/react-native-map-linking">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-native-oh-library/react-native-map-linking/blob/master/LICENSE">
+    <a href="https://github.com/starlight36/react-native-map-linking/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -137,31 +137,31 @@ navigate(distLocation) | 启动当前位置到目标位置的导航 | distLocati
 
 - 使用iOS内建地图时, 地图标记和导航功能可能不精确, 推荐使用高德地图
 
-  ### Harmony配置Schema支持
+### Harmony配置Schema支持
 
-  Harmony系统下需要在module.json5中配置querySchemes支持才能唤起花瓣地图，后续要唤起高德地图和百度地图，也需要将它们的scheme加到这里。
+Harmony系统下需要在module.json5中配置querySchemes支持才能唤起花瓣地图，后续要唤起高德地图和百度地图，也需要将它们的scheme加到这里。
   
-  ```
-  "querySchemes":[
-  	"maps"
-  ]
-  ```
+```
+"querySchemes":[
+  "maps"
+]
+```
   
   
   
-  ### iOS配置Schema支持
+### iOS配置Schema支持
   
-  iOS系统下需要在App的`info.plist`中配置Schema支持才能唤起地图:
+iOS系统下需要在App的`info.plist`中配置Schema支持才能唤起地图:
 
  ```
-  <key>LSApplicationQueriesSchemes</key>
-  <array>
-      <string>baidumap</string>
-      <string>iosamap</string>
-  </array>
+<key>LSApplicationQueriesSchemes</key>
+<array>
+    <string>baidumap</string>
+    <string>iosamap</string>
+</array>
  ```
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-map-linking/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/starlight36/react-native-map-linking/blob/master/LICENSE) ，请自由地享受和参与开源。
 
