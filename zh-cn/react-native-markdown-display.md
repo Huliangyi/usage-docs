@@ -1,4 +1,4 @@
-> 模板版本：v0.1.3
+> 模板版本：v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>react-native-markdown-display</code> </h1>
@@ -27,13 +27,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-markdown-display
+npm install @react-native-oh-tpl/react-native-markdown-display@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-markdown-display
+yarn add @react-native-oh-tpl/react-native-markdown-display@file:#
 ```
 
 <!-- tabs:end -->
