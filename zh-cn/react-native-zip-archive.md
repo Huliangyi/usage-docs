@@ -148,37 +148,79 @@ ohpm install
 >[!WARNING] 使用时 import 的库名不变。
 
 ```tsx
-import React from 'react';
-import { View, Button, StyleSheet } from 'react-native';
-import { compress, decompress, compressWithPsd, decompressWithPsd } from 'react-native-zip-archive';
-
+import React, { useState, useEffect } from 'react';
+import { View, Button, StyleSheet, TextInput, Alert } from 'react-native';
+import { pathParameters, zip, unzip, zipWithPassword, unzipWithPassword } from 'react-native-zip-archive';
 
 export function ZipArchiveDemo() {
+    const [newZipPath, setNewZipPath]: any = useState();
+    const [newSourcePath, setNewSourcePath]: any = useState();
+    const [newFolder, setNewFolder]: any = useState();
+    const [password, setPassword] = useState('');
+    const correctPassword = '123456'
+
+    useEffect(() => {
+        let filesDir = pathParameters(); // 获取鸿蒙应用文件路径
+        let newZipPath: any = filesDir + '.zip'; //压缩时zip包路径
+        let newSourcePath: any = filesDir; //压缩前文件路径
+        let newFolder: any = filesDir + 'Out';//解压时新建的文件夹
+
+        setNewZipPath(newZipPath);//存储压缩包
+        setNewSourcePath(newSourcePath);//原文件路径
+        setNewFolder(newFolder);//解压时新建的文件夹
+    }, []);
+
+
+    const handleZipWithPassword = () => {
+        if (newZipPath && newSourcePath) {
+            if (password === correctPassword) {
+                zipWithPassword(newSourcePath, newZipPath, password);
+                Alert.alert('加密压缩成功');
+                setPassword('');
+            } else {
+                Alert.alert('错误', '密码不正确，请重新输入!');
+            }
+        }
+    }
+
+    const handleUnzipWithPassword = () => {
+        if (newZipPath && newSourcePath) {
+            if (password === correctPassword) {
+                unzipWithPassword(newFolder, newZipPath, password);
+                Alert.alert('加密解压成功');
+                setPassword('');
+            } else {
+                Alert.alert('错误', '密码不正确，请重新输入!');
+            }
+        }
+    }
 
     return (
         <View style={styles.content}>
             <View style={styles.buttonSix}>
                 <Button title='压缩' onPress={() => {
-                    compress();
+                    zip(newSourcePath, newZipPath);
                 }} />
             </View>
 
             <View style={styles.buttonSix}>
                 <Button title='解压' onPress={() => {
-                    decompress();
+                    unzip(newFolder, newZipPath, 'UTF-8');
                 }} />
             </View>
 
+            <TextInput
+                placeholder='请输入密码'
+                onChangeText={(text) => setPassword(text)}
+                value={password}
+                style={styles.inputStyle}
+            />
             <View style={styles.buttonSix}>
-                <Button title='加密压缩' onPress={() => {
-                    compressWithPsd();
-                }} />
+                <Button title='加密压缩' onPress={handleZipWithPassword} />
             </View>
 
             <View style={styles.buttonSix}>
-                <Button title='加密解压' onPress={() => {
-                    decompressWithPsd();
-                }} />
+                <Button title='加密解压' onPress={handleUnzipWithPassword} />
             </View>
         </View>
     )
@@ -194,6 +236,14 @@ const styles = StyleSheet.create({
     buttonSix: {
         width: '65%',
         marginBottom: 30
+    },
+    inputStyle: {
+        height: 40,
+        borderColor: 'gray',
+        borderWidth: 1,
+        width: '65%',
+        marginVertical: 20,
+        paddingHorizontal: 10
     }
 })
 ```
@@ -215,26 +265,22 @@ const styles = StyleSheet.create({
 
 | Name              | DescriptionPlatform                       | Platform | HarmonyOS Support |
 | ----------------- | ----------------------------------------- | -------- | ----------------- |
-| compress          | File or folder compression                | All      | Yes               |
-| decompress        | Decompression of files or folders         | All      | Yes               |
-| compressWithPsd   | Compress files or folders with a password | All      | Yes               |
-| decompressWithPsd | Extract files or folders with a password  | All      | Yes               |
+| zip               | File or folder compression                | All      | Yes               |
+| unzip             | Decompression of files or folders         | All      | Yes               |
+| zipWithPassword   | Compress files or folders with a password | All      | Yes               |
+| unzipWithPassword | Extract files or folders with a password  | All      | Yes               |
 
 Not supported
 
 | 名称                | 类型    | 说明                                                         | 是否必填 | 原库平台 | 鸿蒙支持 |
 | ------------------- | ------- | ------------------------------------------------------------ | -------- | -------- | -------- |
 | isPasswordProtected | boolean | Determine whether password protection is required during compression and decompression | No       | ios      | No       |
-| zip                 | string  | compress                                                     | No       | ios      | No       |
-| zipWithPassword     | string  | Password required for compression                            | No       | ios      | No       |
-| unzip               | string  | decompression                                                | No       | ios      | No       |
-| unzipWithPassword   | string  | Password required for decompression                          | No       | ios      | No       |
 | unzipAssets         | string  | Decompression of assets                                      | No       | ios      | No       |
 | getUncompressedSize | number  | Get uncompressed size                                        | No       | ios      | No       |
 
 ## 遗留问题
 
-- [ ] 源库接口不支持[#I9P73](https://gitee.com/ning-pengfei/usage-docs/issues/I9P73J)
+- [ ] 源库接口暂为实现[#I9P73](https://gitee.com/ning-pengfei/usage-docs/issues/I9P73J)
 
 ## 其他
 
