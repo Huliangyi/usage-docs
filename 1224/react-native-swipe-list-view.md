@@ -14,19 +14,19 @@
 ## 安装与使用
 
 进入到工程目录并输入以下命令：
-
+> [!TIP] # 处替换为 tgz 包的路径
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install --save react-native-swipe-list-view@3.2.9
+npm install --save react-native-swipe-list-view@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-swipe-list-view@3.2.9
+yarn add react-native-swipe-list-view@file:#
 ```
 
 <!-- tabs:end -->
