@@ -1,13 +1,14 @@
 > 模板版本：v0.2.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-clippathview</code> </h1>
+  <h1 align="center"> <code>react-native-clippath</code> </h1>
 </p>
 <p align="center">
     <a href="https://github.com/react-native-oh-library/react-native-clippath/blob/sig/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
+
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-clippath)
 
@@ -49,7 +50,7 @@ export default function index() {
   return (
     <ScrollView style={{ width: '100%', height: '100%' }}>
       <ClipPathView d={path} style={{  backgroundColor: '#ff0' }}>
-        <Text style={{ lineHeight: 5, fontSize: 6 }}>MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</Text>
+        <Text style={{ height: 800, fontSize: 26 }}>MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</Text>
       </ClipPathView>
     </ScrollView>
   )
@@ -65,6 +66,13 @@ export default function index() {
 - SDK：HarmonyOS-NEXT-DP2; 
 - IDE：DevEco Studio 5.0.3.29; 
 - ROM：205.0.0.18;
+
+此外
+
+- RNOH：0.72.26; 
+- IDE：DevEco Studio: 5.0.3.300；
+- SDK: HarmonyOS NEXT Developer preview2、5.0.0.22(API Version 12 Canary3)
+- ROM: 3.0.0.22
 
 ## Link
 
