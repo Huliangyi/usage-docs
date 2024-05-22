@@ -60,19 +60,14 @@ export default function index() {
 
 ## 兼容性
 
-在以下版本验证通过
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-- RNOH：0.72.20; 
-- SDK：HarmonyOS-NEXT-DP2; 
-- IDE：DevEco Studio 5.0.3.29; 
-- ROM：205.0.0.18;
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[ Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)
 
-此外
+本文档内容基于以下版本验证通过：
 
-- RNOH：0.72.26; 
-- IDE：DevEco Studio: 5.0.3.300；
-- SDK: HarmonyOS NEXT Developer preview2、5.0.0.22(API Version 12 Canary3)
-- ROM: 3.0.0.22
+1. RNOH: 0.72.26; SDK: HarmonyOS-NEXT-DP2; IDE: DevEco Studio 5.0.3.29;  ROM: 205.0.0.18;
+2. RNOH: 0.72.26; SDK: armonyOS NEXT Developer preview2、5.0.0.22(API Version 12 Canary3); IDE: DevEco Studio: 5.0.3.300；ROM: 3.0.0.22;
 
 ## Link
 
@@ -187,8 +182,12 @@ ohpm install
 
 然后编译、运行即可。
 
-
 ## 属性
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
 | Name                 | Description                                                  | Type              | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------ | ----------------- | -------- | ----------- | ----------------- |
 | svgKey               | 唯一key                                                      | string            | No       | IOS/Android | Yes               |
