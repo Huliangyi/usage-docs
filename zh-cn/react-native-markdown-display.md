@@ -7,7 +7,7 @@
     <a href="https://github.com/react-native-oh-library/react-native-markdown-display">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20macos%20|%20web%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-native-oh-library/react-native-markdown-display/blob/sig/LICENSE">
+    <a href="https://github.com/iamacup/react-native-markdown-display/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
