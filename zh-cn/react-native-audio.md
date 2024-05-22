@@ -170,7 +170,7 @@ ohpm install --no-link
 
 ```diff
 ...
-+ import {AudioPackage} from 'rnoh-async-storage/ts';
++ import {AudioPackage} from '@react-native-oh-tpl/react-native-audio/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
