@@ -408,6 +408,21 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   }
   ...
 ```
+### 在ArkTs侧引入ImageSequencePackage组件
+打开`entry/src/main/ets/RNPackagesFactory.ts`,添加：
+
+```diff
+...
++ import { ImageSequencePackage } from "rnoh-image-sequence"
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new ImageSequencePackage(ctx) 
+    ];
+}
+
+```
 
 ### 运行
 
