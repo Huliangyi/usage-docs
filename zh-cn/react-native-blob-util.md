@@ -63,7 +63,7 @@ export default function BlobUtilDemo() {
     await ReactNativeBlobUtil.fs.createFile(
       result + "/text.txt",
       "123456",
-      "utf8",
+      "utf8"
     );
   };
 
@@ -75,7 +75,7 @@ export default function BlobUtilDemo() {
     await ReactNativeBlobUtil.fs.createFile(
       result + "/text.txt",
       [102, 111, 111],
-      "ascii",
+      "ascii"
     );
   };
 
@@ -92,7 +92,7 @@ export default function BlobUtilDemo() {
     ReactNativeBlobUtil.fs.writeFile(
       result + "/text.txt",
       "Try to write str",
-      "utf8",
+      "utf8"
     );
   };
 
@@ -132,7 +132,7 @@ export default function BlobUtilDemo() {
 
   const mkdir = () => {
     ReactNativeBlobUtil.fs.mkdir(
-      ReactNativeBlobUtil.fs.dirs.DocumentDir + "/" + mkdirParam,
+      ReactNativeBlobUtil.fs.dirs.DocumentDir + "/" + mkdirParam
     );
   };
 
@@ -148,7 +148,7 @@ export default function BlobUtilDemo() {
     ReactNativeBlobUtil.fs.writeFile(
       result + "/text.txt",
       [102, 111, 111],
-      "ascii",
+      "ascii"
     );
   };
 
@@ -177,7 +177,7 @@ export default function BlobUtilDemo() {
       result + "/text.txt",
       result + "/text1.txt",
       2,
-      5,
+      5
     );
   };
 
@@ -448,24 +448,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
-    "rnoh-blob-util": "file:../../node_modules/@react-native-oh-tpl/react-native-blob-util/harmony/blobUtil"
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/直接链接源码说明.md)
 
 ### 配置 CMakeLists 和引入 BlobUtilPackage
 
@@ -612,8 +595,8 @@ ohpm install
 
 | Name          | Description | Required | Platform    | HarmonyOS Support |
 | ------------- | ----------- | -------- | ----------- | ----------------- |
-| getCookies    | 获取cookie  | No       | IOS/Android | No                |
-| removeCookies | 删除cookie  | No       | IOS/Android | No                |
+| getCookies    | 获取 cookie | No       | IOS/Android | No                |
+| removeCookies | 删除 cookie | No       | IOS/Android | No                |
 
 #### Session API
 
