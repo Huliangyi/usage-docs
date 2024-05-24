@@ -319,7 +319,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md)
 
 把`tester/node_modules/@react-native-oh-tpl/react-native-image-sequence-2/harmony/`目录下的源码image_sequence复制到`harmony`工程根目录下
 
@@ -401,7 +401,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 在 ArkTs 侧引入 image sequence 组件
+### 在 ArkTs 侧引入 image sequence 组件（若需要运行 ArkTs 版本）
 
 [!WARNING] Deprecated！该库已接入 CAPI。
 
