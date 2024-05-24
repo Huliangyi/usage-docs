@@ -156,14 +156,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ### 在 ArkTs 侧引入 ProgressViewPackage 组件
 
-> [!WARNING] Deprecated！该库已接入 CAPI。（若已经 CAPI 化则需要加上这行）
-
 找到 **function buildCustomComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
 ...
 import { SampleView, SAMPLE_VIEW_TYPE, PropsDisplayer } from "rnoh-sample-package"
-+ import { RNCProgressView, PROGRESS_VIEW_TYPE } from "rnoh-progress-view"
++ import { RNCProgressView, PROGRESS_VIEW_TYPE } from "@react-native-oh-tpl/rnoh-progress-view"
 
 @Builder
 function buildCustomComponent(ctx: ComponentBuilderContext) {
