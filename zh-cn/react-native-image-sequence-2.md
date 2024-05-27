@@ -404,7 +404,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-+ import { ImageSequencePackage } from "rnoh-image-sequence"
++ import { ImageSequencePackage } from "rnoh-image-sequence/ts"
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
