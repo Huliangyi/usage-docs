@@ -321,37 +321,6 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-把`tester/node_modules/@react-native-oh-tpl/react-native-image-sequence-2/harmony/`目录下的源码image_sequence复制到`harmony`工程根目录下
-
-在`harmony`工程根目录的 `build-profile.template.json5`（若存在）和`build-profile.json5` 添加以下模块
-
-```
-modules:[
-  ...
-  {
-    name: 'image_sequence',
-    srcPath: './image_sequence',
-  }
-]
-```
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
-    "rnoh-image-sequence": "file:../image_sequence"
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
-
 ### 配置 CMakeLists 和引入 ImageSequencePackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
