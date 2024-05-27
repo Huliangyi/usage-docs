@@ -162,13 +162,13 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 在 ArkTs 侧引入 xxx Package
+### 在 ArkTs 侧引入 ToastPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
 ...
-+ import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-toast/ts';
++ import {ToastPackage} from '@react-native-oh-tpl/react-native-toast/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -200,6 +200,10 @@ ohpm install
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-toast Releases](https://github.com/react-native-oh-library/react-native-toast/releases)
 
+本文档内容基于以下版本验证通过：
+
+1.RNOH：0.72.23; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.228; ROM：3.0.0.19
+
 ## API（TurboModules）
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
@@ -208,8 +212,8 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| show()  | Displays the location of the toast, its duration, the content of the message | function  | (yes) | ios      | (yes) |
-| hide()  | Hide the toast that is being displayed         | function  | (yes) | android      | (no) |
+| show()  | Displays the location of the toast, its duration, the content of the message | function  | yes | ios      | yes |
+| hide()  | Hide the toast that is being displayed         | function  | yes | android      | no |
 
 ## 遗留问题
 
@@ -219,4 +223,4 @@ ohpm install
 
 ## 开源协议
 
-本项目基于 [The MIT License MIT](https://github.com/react-native-oh-library/react-native-toast/blob/dev-sig/LICENSE)，请自由地享受和参与开源。
+本项目基于 [The MIT License](https://github.com/remobile/react-native-toast/blob/master/LICENSE)，请自由地享受和参与开源。
