@@ -79,6 +79,19 @@ yarn start --reset-cache
   }
 ```
 
+打开harmony工程根目录下的 `oh-package.json5` ，添加以下代码
+
+```diff
+{
+  "dependencies": {},
++  "overrides": {
++    "@rnoh/react-native-openharmony": "file:./react_native_openharmony"
++  }
+}
+```
+
+
+
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
