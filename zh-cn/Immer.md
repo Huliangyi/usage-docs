@@ -1,4 +1,4 @@
-模板版本：v0.1.3
+模板版本：v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>immer</code> </h1>
@@ -15,7 +15,6 @@
 
 进入到工程目录并输入以下命令：
 
-> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
