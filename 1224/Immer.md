@@ -26,7 +26,7 @@
 #### **npm**
 
 ```bash
-npm immer@10.0.4
+npm i immer@10.0.4
 ```
 
 #### **yarn**
