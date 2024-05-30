@@ -43,15 +43,25 @@ yarn add @react-native-oh-tpl/react-native-geolocation@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
-// setRNConfiguration 为例
-Geolocation.setRNConfiguration(
-  config: {
-    skipPermissionRequests: boolean;
-    authorizationLevel?: 'always' | 'whenInUse' | 'auto';
-    enableBackgroundLocationUpdates?: boolean;
-    locationProvider?: 'playServices' | 'android' | 'auto';
-  }
-) => void
+
+	import Geolocation from '@react-native-oh-tpl/react-native-geolocation';
+	import { Button } from 'react-native';
+
+	export function GeolocationDemo(): JSX.Element{
+	const tap=()=>{
+	  Geolocation.setRNConfiguration({
+		skipPermissionRequests: true,
+		authorizationLevel:  'auto' ,
+		enableBackgroundLocationUpdates: true,
+		locationProvider: 'auto'
+	  });
+	}
+	  return(
+		<Button title='test' onPress={tap}/>
+	  )
+	}
+
+
 ```
 
 ## Link
