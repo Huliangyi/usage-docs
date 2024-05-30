@@ -311,22 +311,6 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../image_crop_picker"
-  }
-```
-
-打开终端，执行：
-
-```
-cd entry
-ohpm install --no-link
-```
-
 ### 在 ArkTs 侧引入 ImageCropPickerPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
@@ -360,11 +344,13 @@ ohpm install
 
 ### 兼容性
 
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-image-crop-picker Releases ](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-image-crop-picker%2Freleases)
+
 本文档内容基于以下版本验证通过：
 
 RNOH：0.72.20; SDK：HarmonyOS-NEXT-DB1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.21;
-
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[Releases](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-image-crop-picker%2Freleases)
 
 ## 属性
 
