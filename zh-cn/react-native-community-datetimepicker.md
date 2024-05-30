@@ -43,48 +43,64 @@ yarn add @react-native-oh-tpl/datetimepicker@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
+import React from 'react';
+import { View,Button, Text, SafeAreaView } from 'react-native';
+
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { isNil } from 'lodash';
 
-export const App = () => {
-  const [date, setDate] = useState(new Date(1598051730000));
-  const [mode, setMode] = useState('date');
-  const [show, setShow] = useState(false);
+export type AndroidMode = 'date' | 'time';
 
-  const onChange = (event, selectedDate) => {
-    const currentDate = selectedDate;
-    setShow(false);
-    setDate(currentDate);
-  };
+export type EvtTypes = 'set' | 'neutralButtonPressed' | 'dismissed';
 
-  const showMode = (currentMode) => {
-    setShow(true);
-    setMode(currentMode);
-  };
+export type DateTimePickerEvent = {
+    type: EvtTypes;
+    nativeEvent: {
+        timestamp: number;
+        utcOffset: number;
+    };
+};
 
-  const showDatepicker = () => {
-    showMode('date');
-  };
+export function DatetimepickerExample() {
+     const [date, setDate] = React.useState(new Date());
+    const [mode, setMode] = React.useState('date' as AndroidMode);
+    const [show, setShow] = React.useState(false);
 
-  const showTimepicker = () => {
-    showMode('time');
-  };
+    const onChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
+        const currentDate = selectedDate;
+        setShow(false);
+        if (!isNil(currentDate)) {
+            setDate(currentDate);
+        }
+    };
 
-  return (
-     </SafeAreaView>
-      <Button onPress={showDatepicker} title="Show date picker!" />
-      <Button onPress={showTimepicker} title="Show time picker!" />
-      <Text>selected: {date.toLocaleString()}</Text>
-      {show && (
-        <DateTimePicker
-          testID="dateTimePicker"
-          value={date}
-          mode={mode}
-          is24Hour={true}
-          onChange={onChange}
-        />
-      )}
-    </SafeAreaView>
-  );
+    const showMode = (currentMode: AndroidMode) => {
+        setShow(true);
+        setMode(currentMode);
+    };
+
+    const showDatepicker = () => {
+        showMode('date');
+    };
+
+    const showTimepicker = () => {
+        showMode('time');
+    };
+
+    return (
+        <SafeAreaView>
+            <Button onPress={showDatepicker} title="Show date picker!" />
+             <Button onPress={showTimepicker} title="Show time picker!" />
+            <Text>selected: {date.toLocaleString()}</Text>
+            <DateTimePicker
+                testID="dateTimePicker"
+                value={date}
+                mode={mode}
+                is24Hour={true}
+                onChange={onChange}
+            />
+        </SafeAreaView>
+    );
 };
 ```
 
