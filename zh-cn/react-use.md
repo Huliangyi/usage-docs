@@ -1,4 +1,4 @@
-模板版本：v0.2.0
+模板版本：v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>react-use</code> </h1>
@@ -20,16 +20,17 @@
 #### **npm**
 
 ```bash
-npm install react-use@17.2.4
+npm install react-use@17.5.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-use@17.2.4
+yarn add react-use@17.5.0
 ```
 
 [!TIP] 如果依赖安装报错，请执行：
+
 ```bash
 npm install react-use@17.2.4 --legacy-peer-deps
 ```
@@ -47,7 +48,7 @@ npm install rebound --legacy-peer-deps
 
 在以下版本验证通过
 
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.29; ROM：205.0.0.18;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.29; ROM：3.0.0.18;
 
 ## 方法
 
@@ -158,3 +159,8 @@ npm install rebound --legacy-peer-deps
 ## 遗留问题
 
 ## 其他
+
+## 开源协议
+
+本项目基于 [The MIT License (MIT)](https://github.com/zenghongtu/react-use/blob/master/LICENSE) ，请自由地享受和参与开源。
+
