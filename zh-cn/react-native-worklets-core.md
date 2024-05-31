@@ -40,8 +40,6 @@ npm i @react-native-oh-tpl/react-native-worklets-core@file:#
 yarn add @react-native-oh-tpl/react-native-worklets-core@file:#
 ```
 
-------
-
 在项目根目录下的 `babel.config.js` 中添加 `babel` 插件
 
 ```js
@@ -253,19 +251,19 @@ ohpm install
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| NAME                   | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
-| ---------------------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| createContext          | Create a worker thread context object                        | function | no       | All      | yes               |
-| createSharedValue      | Creates a new worklet context with the given name            | function | no       | All      | yes               |
-| createRunOnJS          | Creates a function that can be executed asynchronously on the default React-JS context | function | no       | All      | yes               |
-| runOnJS                | Runs the given Function asynchronously on the default React-JS context | function | no       | All      | yes               |
-| getCurrentThreadId     | Returns a unique identifier for the Thread this method is called on | function | no       | All      | yes               |
-| defaultContext         | Get the current Worklet context, or `undefined` if called in main React JS context. | function | no       | All      | yes               |
-| context.createRunAsync | Creates a function that can be executed asynchronously on the Worklet context. | function | no       | All      | yes               |
-| context.runAsync       | Runs the given Function asynchronously on this Worklet context. | function | no       | All      | yes               |
-| useWorklet             | Same as `context.createRunAsync`                             | function | no       | All      | yes               |
-| useRunOnJS             | Same as `createRunOnJS`                                      | function | no       | All      | yes               |
-| useSharedValue         | Same as `createSharedValue`                                  | function | no       | All      | yes               |
+| NAME                   | Description                                                  | Type                                                         | Required | Platform | HarmonyOS Support |
+| ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | ----------------- |
+| createContext          | Create a worker thread context object                        | function                                                     | no       | All      | yes               |
+| createSharedValue      | Creates a new worklet context with the given name            | function                                                     | no       | All      | yes               |
+| createRunOnJS          | Creates a function that can be executed asynchronously on the default React-JS context | function                                                     | no       | All      | yes               |
+| runOnJS                | Runs the given Function asynchronously on the default React-JS context | function                                                     | no       | All      | yes               |
+| getCurrentThreadId     | Returns a unique identifier for the Thread this method is called on | function                                                     | no       | All      | yes               |
+| defaultContext         | Get the current Worklet context, or `undefined` if called in main React JS context. | [IWorkletContext](https://github.com/react-native-oh-library/react-native-worklets-core/blob/sig/src/types.ts#L29) | no       | All      | yes               |
+| context.createRunAsync | Creates a function that can be executed asynchronously on the Worklet context. | function                                                     | no       | All      | yes               |
+| context.runAsync       | Runs the given Function asynchronously on this Worklet context. | function                                                     | no       | All      | yes               |
+| useWorklet             | Same as `context.createRunAsync`                             | function                                                     | no       | All      | yes               |
+| useRunOnJS             | Same as `createRunOnJS`                                      | function                                                     | no       | All      | yes               |
+| useSharedValue         | Same as `createSharedValue`                                  | function                                                     | no       | All      | yes               |
 
 ## 遗留问题
 
