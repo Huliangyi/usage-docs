@@ -18,7 +18,7 @@
 
 进入到工程目录并输入以下命令：
 
-
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
@@ -34,11 +34,13 @@ npm install @react-navigation/routers@6.1.9
 yarn add @react-navigation/routers@6.1.9
 ```
 
-[!TIP] 如果要体验全部demo效果，还需要安装以下依赖：
+[!TIP] 如果要体验全部demo效果，还需要安装以下依赖，[@react-native-oh-tpl/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)和[@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)需要进行额外的配置，详情请去对应的文档查看：
 ```bash
 npm install @react-navigation/core@6.4.16
 npm install @react-navigation/native@6.1.17
 npm install @react-navigation/stack@6.3.29
+npm install @react-native-oh-tpl/react-native-gesture-handler@file:#
+npm install @react-native-oh-tpl/react-native-safe-area-context@file:#
 ```
 
 <!-- tabs:end -->
