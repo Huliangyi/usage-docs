@@ -43,10 +43,15 @@ npm install @react-native-oh-tpl/progress-bar-android@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
- import {ProgressBar} from '@react-native-community/progress-bar-android';
-
-<ProgressBar styleAttr="Horizontal" indeterminate={true} animating={true}  />
-<ProgressBar  indeterminate={true}/>
+import { ProgressBar } from '@react-native-community/progress-bar-android';
+export default function ProgressBarExample() {
+    return (
+        <>
+        <ProgressBar styleAttr="Horizontal" indeterminate={true} animating={true} />
+        <ProgressBar indeterminate={true} />
+        </>
+    )
+}
 ```
 
 ## Link
