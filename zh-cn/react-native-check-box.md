@@ -31,10 +31,17 @@ npm install react-native-check-box@2.1.0
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, ScrollView, View, Image, Text} from 'react-native';
 import CheckBox from 'react-native-check-box';
-import keys from './keys.json';
-import {Indata} from './CheckBox';
-import type {dataType} from './CheckBox';
-
+interface Indate {
+    name:string,
+    checked:boolean
+}
+type dataType = Indate[]
+const keys:Indata[]=[
+    {
+        name:"张三"，
+        checked:true
+    }
+]
 
 function example() {
   const [dataArray, setDataArray] = useState<dataType>([]);
