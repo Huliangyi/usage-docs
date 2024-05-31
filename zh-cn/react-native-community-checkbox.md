@@ -43,27 +43,33 @@ yarn add @react-native-oh-tpl/checkbox@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
+import React, { useState } from "react"; 
 import CheckBox from "@react-native-community/checkbox";
 
-<CheckBox
-  disabled={false}
-  value={toggleCheckBox}
-  style={{ width: 70, height: 70 }}
-  tintColor={"red"}
-  onCheckColor={"green"}
-  onChange={(event) => {
-    console.log("" + event.nativeEvent.value);
-    setMsg2("onChange" + event.nativeEvent.target);
-    setValue(event.nativeEvent.value);
-  }}
-  markSize={70}
-  strokeColor={"yellow"}
-  strokeWidth={5}
-  onValueChange={(newValue) => {
-    setToggleCheckBox(newValue);
-    setMsg("onValueChange----");
-  }}
-/>;
+function RNCCommunityCheckBoxDemo() { 
+    const [toggleCheckBox, setToggleCheckBox] = useState(false) 
+    const [msg2, setMsg2] = useState("") 
+    const [msg, setMsg] = useState("") 
+    const [value, setValue] = useState(false)
+
+   return <CheckBox
+            disabled={false}
+            value={toggleCheckBox}
+            style={{ width: 70, height: 70 }}
+            tintColor={"red"}
+            onCheckColor={"green"}
+            onChange={(event) => {
+                console.log("" + event.nativeEvent.value);
+                setMsg2("onChange" + event.nativeEvent.target);
+                setValue(event.nativeEvent.value);
+            }}
+            onValueChange={(newValue) => {
+                setToggleCheckBox(newValue);
+                setMsg("onValueChange----");
+            }}
+  		/>
+}
+export default RNCCommunityCheckBoxDemo
 ```
 
 ## Link
