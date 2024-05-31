@@ -43,28 +43,41 @@ yarn add @react-native-oh-tpl/async-storage@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
+import React,{useState} from 'react';
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { View,Text,Button } from "react-native-harmony";
 
 // Storing data
-const storeData = async (value) => {
-  try {
-    await AsyncStorage.setItem("my-key", value);
-  } catch (e) {
-    // saving error
-  }
-};
+export function AsyncDemo(): JSX.Element{
+    const [storageValue,setStorageValue] = useState("张三")
+    const storeData = async () => {
+        try {
+          await AsyncStorage.setItem("my-key", "李四");
+        } catch (e) {
+          
+        }
+      };
+      
+      // Reading data
+      const getData = async () => {
+        try {
+          const value = await AsyncStorage.getItem("my-key");
+          
+          if (value !== null) {
+            setStorageValue(value)
+          }
 
-// Reading data
-const getData = async () => {
-  try {
-    const value = await AsyncStorage.getItem("my-key");
-    if (value !== null) {
-      // value previously stored
-    }
-  } catch (e) {
-    // error reading value
-  }
-};
+        } catch (e) {
+         
+        }
+      };
+     return <View>
+        <Button onPress={storeData} title="设置storage!" />
+        <Button onPress={getData} title="获取storage!" />
+        <Text style={{color:"#fff"}}>{storageValue}</Text>
+      </View>
+}
+
 ```
 
 ## Link
