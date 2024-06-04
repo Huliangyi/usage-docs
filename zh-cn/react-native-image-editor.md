@@ -68,7 +68,7 @@ interface State {
   cropHorizontal: boolean;
 }
 
-export class ImageCropperFull extends Component<Props, State> {
+export default class ImageEditor extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
     this.state = {
