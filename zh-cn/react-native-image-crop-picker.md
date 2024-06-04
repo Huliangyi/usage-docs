@@ -805,7 +805,7 @@ export default ImageCropPickDemo;
 
 ## 配置Entry
 
-## 1.在 entry\src\main\ets\entryability 下创建 ImageEditAbility.ets
+## 1.在 entry/src/main/ets/entryability 下创建 ImageEditAbility.ets
 
 ```
 import UIAbility from '@ohos.app.ability.UIAbility'
@@ -967,14 +967,14 @@ ohpm install
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
-```
+```diff
 ...
-+ import {ImageCropPickerPackage} from "@react-native-oh-tpl/image-crop-picker/ts";
++ import { ImageCropPickerPackage } from '@react-native-oh-tpl/image-crop-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+   new ImageCropPickerPackage(ctx)
++   new ImageCropPickerPackage(ctx),
   ];
 }
 ```
