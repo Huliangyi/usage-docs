@@ -1064,17 +1064,17 @@ RNOH：0.72.20; SDK：HarmonyOS-NEXT-DB1; IDE：DevEco Studio 5.0.3.200; ROM：3
 
 ## 遗留问题
 
-- [ ] react-native-image-crop-picker 图像将始终填充蒙版空间 [#I9T4NG](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T4NG)
-- [ ] Android Demo中 ActiveWidget 改变颜色 [#I9T4TG](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T4TG)
-- [ ] Android Demo中 改变状态栏颜色 [#I9T4U7](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T4U7)
-- [ ] Android Demo中 改变工具栏颜色 [#I9T4X4](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T4X4)
-- [ ] 裁剪图像时，禁用裁剪库的颜色设置器 [#I9T4Z2](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T4Z2)
-- [ ] 裁剪图像时，确定工具栏文本和按钮的颜色 [#I9T50E](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T50E)
-- [ ] 调用ViewController“completion”块，Promise将解析/拒绝，鸿蒙不支持 [#I9T51U](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T51U)
-- [ ] Ios支持智能相册列表  [#I9T52Q](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T52Q)
-- [ ] Ios视频压缩的预设 [#I9T54P](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T54P)
-- [ ] Ios智能相册排序  [#I9T559](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T559)
-- [ ] Android Demo 设置是否显示底部控件 [#I9T56M](https://gitee.com/react-native-oh-library/usage-docs/issues/I9T56M)
+- [ ] react-native-image-crop-picker 图像将始终填充蒙版空间 [#4](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/4)
+- [ ] Android Demo中 ActiveWidget 改变颜色 [#5](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/5)
+- [ ] Android Demo中 改变状态栏颜色 [#6](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/6)
+- [ ] Android Demo中 改变工具栏颜色 [#7](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/7)
+- [ ] 裁剪图像时，禁用裁剪库的颜色设置器 [#8](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/8)
+- [ ] 裁剪图像时，确定工具栏文本和按钮的颜色 [#9](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/9)
+- [ ] 调用ViewController“completion”块，Promise将解析/拒绝，鸿蒙不支持 [#10](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/10)
+- [ ] Ios支持智能相册列表  [#11](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/11)
+- [ ] Ios视频压缩的预设 [#12](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/12)
+- [ ] Ios智能相册排序  [#13](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/13)
+- [ ] Android Demo 设置是否显示底部控件 [#14](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/14)
 
 ## 其他
 
