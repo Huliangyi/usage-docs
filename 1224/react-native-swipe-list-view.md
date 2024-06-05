@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-swipe-list-view</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-swipe-list-view">
+    <a href="https://github.com/jemise111/react-native-swipe-list-view">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/react-native-oh-library/react-native-swipe-list-view/blob/sig/LICENSE">
