@@ -89,7 +89,7 @@ export default function ProgressViewExample() {
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/rnoh-progress-view": "file:../../node_modules/@react-native-oh-tpl/progress-view/harmony/progress_view.har"
+    "rnoh-progress-view": "file:../../node_modules/@react-native-oh-tpl/progress-view/harmony/progress_view.har"
   }
 ```
 
@@ -161,7 +161,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ```diff
 ...
 import { SampleView, SAMPLE_VIEW_TYPE, PropsDisplayer } from "rnoh-sample-package"
-+ import { RNCProgressView, PROGRESS_VIEW_TYPE } from "@react-native-oh-tpl/rnoh-progress-view"
++ import { RNCProgressView, PROGRESS_VIEW_TYPE } from "rnoh-progress-view"
 
 @Builder
 function buildCustomComponent(ctx: ComponentBuilderContext) {
