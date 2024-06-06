@@ -4,12 +4,15 @@
   <h1 align="center"> <code>react-use</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/zenghongtu/react-use/blob/master/LICENSE">
+    <a href="https://github.com/streamich/react-use">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/streamich/react-use/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/zenghongtu/react-use)
+> [!TIP] [Github 地址](https://github.com/streamich/react-use)
 
 ## 安装与使用
 
@@ -29,13 +32,13 @@ npm install react-use@17.5.0
 yarn add react-use@17.5.0
 ```
 
-[!TIP] 如果依赖安装报错，请执行：
+> [!TIP] 如果依赖安装报错，请执行：
 
 ```bash
 npm install react-use@17.5.0 --legacy-peer-deps
 ```
 
-[!TIP] 如果要体验全部demo效果，还需要安装以下依赖：
+> [!TIP] 如果要体验全部demo效果，还需要安装以下依赖：
 ```bash
 npm install @types/lodash --legacy-peer-deps
 npm install rxjs --legacy-peer-deps
@@ -50,111 +53,112 @@ npm install rebound --legacy-peer-deps
 
 1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.29; ROM：3.0.0.18;
 
-## 方法
+## API
 
-| title         | hook-name                                       | 描述                                                                                                                                                                                              | 类型     | HarmonyOS Support |
-| :------------ | :---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------- |
-| Sensors       | useMotion                                       | 跟踪设备运动传感器的状态。                                                                                                                                                                        | Function | YES               |
-| Animations    | useRaf                                          | 重新渲染每个请求上的组件AnimationFrame。                                                                                                                                                          | Function | YES               |
-| Animations    | useInterval and useHarmonicIntervalFn           | 使用setInterval在设置的间隔上重新渲染组件。                                                                                                                                                       | Function | YES               |
-| Animations    | useSpring                                       | 根据弹簧动力学随时间插值数字。                                                                                                                                                                    | Function | YES               |
-| Animations    | useTimeout                                      | 超时后重新渲染组件。                                                                                                                                                                              | Function | YES               |
-| Animations    | useTimeoutFn                                    | 超时后调用给定的函数。                                                                                                                                                                            | Function | YES               |
-| Animations    | useTween                                        | 重新渲染组件，同时推特从0到1的数字。                                                                                                                                                              | Function | YES               |
-| Animations    | useUpdate                                       | 返回一个回调，该回调在调用时重新呈现组件。                                                                                                                                                        | Function | YES               |
-| Side-effects  | useAsync useAsyncFn and useAsyncRetry           | 解析异步函数。                                                                                                                                                                                    | Function | YES               |
-| Side-effects  | useBeforeUnload                                 | 当用户尝试重新加载或关闭页面时，显示浏览器警报。                                                                                                                                                  | Function | YES               |
-| Side-effects  | useCookie                                       | 提供了读取、更新和删除cookie的方法。                                                                                                                                                              | Function | YES               |
-| Side-effects  | useDebounce                                     | 取消对函数的反弹。                                                                                                                                                                                | Function | YES               |
-| Side-effects  | useError                                        | 错误调度器。                                                                                                                                                                                      | Function | YES               |
-| Side-effects  | useRafLoop                                      | 调用RAF循环内的给定函数。                                                                                                                                                                         | Function | YES               |
-| Side-effects  | useThrottle`and`useThrottleFn                   | 抑制函数。                                                                                                                                                                                        | Function | YES               |
-| Lifecycles    | useEffectOnce                                   | 仅运行一次的修改后的[`useEffect`](https://reactjs.org/docs/hooks-reference.html#useeffect)。                                                                                                      | Function | YES               |
-| Lifecycles    | useLifecycles                                   | 调用`mount`和`unmount`回调。                                                                                                                                                                      | Function | YES               |
-| Lifecycles    | useMountedState and useUnmountPromise           | 跟踪是否安装了组件。                                                                                                                                                                              | Function | YES               |
-| Lifecycles    | useLogger                                       | 在组件经历生命周期时登录控制台。                                                                                                                                                                  | Function | YES               |
-| Lifecycles    | useMount                                        | 调用`mount`回调。                                                                                                                                                                                 | Function | YES               |
-| Lifecycles    | useUnmount                                      | 调用`unmount`回调。                                                                                                                                                                               | Function | YES               |
-| Lifecycles    | useUpdateEffect                                 | 仅在更新时运行一个`effect。`                                                                                                                                                                      | Function | YES               |
-| Lifecycles    | useIsomorphicLayoutEffect                       | useLayoutEffect在服务器上工作。                                                                                                                                                                   | Function | YES               |
-| Lifecycles    | useDeepCompareEffect and useCustomCompareEffect | 运行一个`effect`通过深度比较其依赖项。                                                                                                                                                            | Function | YES               |
-| State         | createMemo                                      | 记忆挂钩工厂。                                                                                                                                                                                    | Function | YES               |
-| State         | createReducerContext and createStateContext     | 用于组件之间共享状态的挂钩的工厂。                                                                                                                                                                | Function | YES               |
-| State         | useDefault                                      | 当state为null或未定义时，返回默认值。                                                                                                                                                             | Function | YES               |
-| State         | useGetSet                                       | 返回状态getter get（），而不是原始状态。                                                                                                                                                          | Function | YES               |
-| State         | useGetSetState                                  | as if [`useGetSet`](https://github.com/streamich/react-use/blob/master/docs/useGetSet.md) and [`useSetState`](https://github.com/streamich/react-use/blob/master/docs/useSetState.md) had a baby. | Function | YES               |
-| State         | useLatest                                       | 返回最新状态或道具。                                                                                                                                                                              | Function | YES               |
-| State         | usePrevious                                     | 返回以前的状态或道具。                                                                                                                                                                            | Function | YES               |
-| State         | usePreviousDistinct                             | 类似于usePrevious，但有一个谓词来确定是否应该更新previous。                                                                                                                                       | Function | YES               |
-| State         | useObservable                                   | 跟踪Observable的最新值。                                                                                                                                                                          | Function | YES               |
-| State         | useRafState                                     | 创建setState方法，该方法仅在requestAnimationFrame之后更新。                                                                                                                                       | Function | YES               |
-| State         | useSetState                                     | 创建setState方法，其工作方式如下:this.setState。                                                                                                                                                  | Function | YES               |
-| State         | useStateList                                    | 在数组上循环迭代。                                                                                                                                                                                | Function | YES               |
-| State         | useToggle                                       | 跟踪布尔值的状态。                                                                                                                                                                                | Function | YES               |
-| State         | useCounter                                      | 跟踪数字的状态。                                                                                                                                                                                  | Function | YES               |
-| State         | useList                                         | 跟踪数组的状态。                                                                                                                                                                                  | Function | YES               |
-| State         | useMap                                          | 跟踪对象的状态。                                                                                                                                                                                  | Function | YES               |
-| State         | useSet                                          | 跟踪集合的状态。                                                                                                                                                                                  | Function | YES               |
-| State         | useQueue                                        | 实现了简单的队列。                                                                                                                                                                                | Function | YES               |
-| State         | useStateValidator                               | 跟踪对象的状态。                                                                                                                                                                                  | Function | YES               |
-| State         | useStateWithHistory                             | 存储以前的状态值，并提供通过这些值的句柄。                                                                                                                                                        | Function | YES               |
-| State         | useMultiStateValidator                          | 类似于useStateValidator，但一次跟踪多个状态。                                                                                                                                                     | Function | YES               |
-| State         | useMediatedState                                | 类似于常规的useState，但具有自定义功能的中介。                                                                                                                                                    | Function | YES               |
-| State         | useFirstMountState                              | 检查当前渲染是否是第一个。                                                                                                                                                                        | Function | YES               |
-| State         | useRendersCount                                 | 计数组件渲染。                                                                                                                                                                                    | Function | YES               |
-| State         | createGlobalState                               | 跨组件共享状态。                                                                                                                                                                                  | Function | YES               |
-| State         | useMethods                                      | 使用Reducer的整洁替代方案。                                                                                                                                                                       | Function | YES               |
-| Miscellaneous | useEnsuredForwardedRef                          | 安全地使用React.forwardedRef。                                                                                                                                                                    | Function | YES               |
+>[!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
-## IOS & android 不支持方法澄清
+>[!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| title        | hook-name                                                | 解释                                   | 问题描述                                                       | HarmonyOS Support |
-| ------------ | -------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------- | ----------------- |
-| Sensors      | useBattery                                               | 跟踪设备电池状态。                     | 无报错，不支持蓄电池传感器                                     | NO                |
-| Sensors      | useGeolocation                                           | 跟踪用户设备的地理位置状态。           | Cannot read property 'getCurrentPosition' of undefined没有属性 | NO                |
-| Sensors      | useHover and useHoverDirty                               | 跟踪某些元素的鼠标悬停状态。           | 无报错，无反应                                                 | NO                |
-| Sensors      | useHash                                                  | 跟踪位置哈希值。                       | Hash of undefined                                              | NO                |
-| Sensors      | useIdle                                                  | 跟踪用户是否处于非活动状态。           | Property 'document' doesn't exist                              | NO                |
-| Sensors      | useIntersection                                          | 跟踪HTML元素的交集。                   | 无报错，无反应，状态不对应                                     | NO                |
-| Sensors      | useKey, useKeyPress, useKeyboardJs, and useKeyPressEvent | 追踪按键。                             | 无报错，无反应                                                 | NO                |
-| Sensors      | useLocation and useSearchParam                           | 跟踪页面导航栏的位置状态。             | Cannot convert undefined value to object                       | NO                |
-| Sensors      | useLongPress                                             | 跟踪某些元素的长按手势。               | 无报错，无反应                                                 | NO                |
-| Sensors      | useMedia                                                 | 跟踪CSS媒体查询的状态。                | window.matchMedia is not a function (it is undefined)          | NO                |
-| Sensors      | useMediaDevices                                          | 跟踪连接的硬件设备的状态。             | 无报错，值为空                                                 | NO                |
-| Sensors      | useMouse and useMouseHovered                             | 跟踪鼠标位置的状态。                   | Property 'document' doesn't exist                              | NO                |
-| Sensors      | useMouseWheel                                            | 跟踪滚动鼠标滚轮的deltaY。             | 无报错，无反应                                                 | NO                |
-| Sensors      | useNetworkState                                          | 跟踪浏览器的网络连接状态。             | 无报错，值为空                                                 | NO                |
-| Sensors      | useOrientation                                           | 跟踪设备屏幕方向的状态。               | Cannot read property 'orientation' of undefined                | NO                |
-| Sensors      | usePageLeave                                             | 当鼠标离开页面边界时触发。             | Property 'document' doesn't exist 属性“document”不存在         | NO                |
-| Sensors      | useScratch                                               | 跟踪鼠标单击和拖动状态。               | 未报错，无反应                                                 | NO                |
-| Sensors      | useScroll                                                | 跟踪HTML元素的滚动位置。               | 未报错，无反应                                                 | NO                |
-| Sensors      | useScrolling                                             | 跟踪HTML元素是否正在滚动。             | 未报错，无反应                                                 | NO                |
-| Sensors      | useStartTyping                                           | 检测用户何时开始键入。                 | Property 'document' doesn't exist 属性“document”不存在         | NO                |
-| Sensors      | useWindowScroll                                          | 轨迹窗口滚动位置。                     | 无报错，值为空                                                 | NO                |
-| Sensors      | useWindowSize                                            | 跟踪窗口尺寸。                         | 无报错，值为空                                                 | NO                |
-| Sensors      | useMeasure and useSize                                   | 跟踪HTML元素的维度。                   | 无报错，值为空                                                 | NO                |
-| Sensors      | createBreakpoint                                         | 跟踪内部宽度。                         | 无报错，返回设备不正确                                         | NO                |
-| Sensors      | useScrollbarWidth                                        | 检测浏览器的本地滚动条宽度。           | 无报错，值为0                                                  | NO                |
-| Sensors      | usePinchZoom                                             | 跟踪指针事件以检测收缩放大和缩小状态。 | Property 'useState' doesn't exist                              | NO                |
-| UI           | useAudio                                                 | 播放音频并公开其控件。                 | 组件“audio”的 View config getter 回调必须是一个函数            | NO                |
-| UI           | useClickAway                                             | 当用户在目标区域外单击时触发回调。     | Property 'document' doesn't exist 属性“document”不存在         | NO                |
-| UI           | useCss                                                   | 动态调整CSS。                          | Property 'document' doesn't exist 属性“document”不存在         | NO                |
-| UI           | useDrop and useDropArea                                  | 跟踪文件、链接和复制粘贴滴漏。         | Property 'document' doesn't exist 属性“document”不存在         | NO                |
-| UI           | useFullscreen                                            | 全屏显示元素或视频。                   | 组件“video”的视图配置getter回调必须是一个函数                  | NO                |
-| UI           | useSlider                                                | 在任何HTML元素上提供幻灯片行为。       | Cannot set property 'userSelect' of undefined                  | NO                |
-| UI           | useSpeech                                                | 从文本字符串合成语音。                 | Cannot read property 'getVoices' of undefined                  | NO                |
-| UI           | useVibrate                                               | 使用振动API提供物理反馈。              | 0, \_react.useToggle is not a function (it is undefined)       | NO                |
-| UI           | useVideo                                                 | 播放视频、跟踪其状态并公开播放控件。   | 组件“video”的视图配置getter回调必须是一个函数                  | NO                |
-| Side-effects | useCopyToClipboard                                       | 将文本复制到剪切板。                   | 无报错无反应                                                   | NO                |
-| Side-effects | useFavicon                                               | 设置页面的useFavicon。                 | Property 'document' doesn't exist 属性“document”不存在         | NO                |
-| Side-effects | useLocalStorage                                          | 管理useLocalStorage中的值。            | 无报错无反应                                                   | NO                |
-| Side-effects | useLockBodyScroll                                        | 锁定body元素的滚动。                   | 无报错无反应                                                   | NO                |
-| Side-effects | useSessionStorage                                        | 管理sessionStorage中的值。             | 无报错无反应                                                   | NO                |
-| Side-effects | useTitle                                                 | 设置页面的标题。                       | 无报错无反应                                                   | NO                |
-| Side-effects | usePermission                                            | 查询浏览器API的权限状态。              | Cannot read property 'query' of undefined                      | NO                |
-| Lifecycles   | usePromise                                               | 仅在安装组件时解析promise。            | 无报错无反应                                                   | NO                |
-| Lifecycles   | useEvent                                                 | 订阅事件。                             | 无报错无反应                                                   | NO                |
-| State        | createReducer                                            | 带有定制中间件的减速器挂钩工厂。       | 无报错无反应                                                   | NO                |
+详情请查看[react-use 官方文档](https://github.com/streamich/react-use/blob/master/README.md)
+
+| Category      | Name                                                     | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
+| :------------ | :------------------------------------------------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
+| Sensors       | useMotion                                                | tracks state of device's motion sensor                       | Function | NO       | Android/ios | YES               |
+| Sensors       | useBattery                                               | tracks device battery state                                  | Function | NO       | web         | NO                |
+| Sensors       | useGeolocation                                           | tracks geo location state of user's device                   | Function | NO       | web         | NO                |
+| Sensors       | useHover and useHoverDirty                               | tracks mouse hover state of some element                     | Function | NO       | web         | NO                |
+| Sensors       | useHash                                                  | tracks location hash value                                   | Function | NO       | web         | NO                |
+| Sensors       | useIdle                                                  | tracks whether user is being inactive                        | Function | NO       | web         | NO                |
+| Sensors       | useIntersection                                          | tracks an HTML element's intersection                        | Function | NO       | web         | NO                |
+| Sensors       | useKey, useKeyPress, useKeyboardJs, and useKeyPressEvent | track keys                                                   | Function | NO       | web         | NO                |
+| Sensors       | useLocation and useSearchParam                           | tracks page navigation bar location state                    | Function | NO       | web         | NO                |
+| Sensors       | useLongPress                                             | tracks long press gesture of some element                    | Function | NO       | web         | NO                |
+| Sensors       | useMedia                                                 | tracks state of a CSS media query                            | Function | NO       | web         | NO                |
+| Sensors       | useMediaDevices                                          | tracks state of connected hardware devices                   | Function | NO       | web         | NO                |
+| Sensors       | useMouse and useMouseHovered                             | tracks state of mouse position                               | Function | NO       | web         | NO                |
+| Sensors       | useMouseWheel                                            | tracks deltaY of scrolled mouse wheel                        | Function | NO       | web         | NO                |
+| Sensors       | useNetworkState                                          | tracks the state of browser's network connection             | Function | NO       | web         | NO                |
+| Sensors       | useOrientation                                           | tracks state of device's screen orientation                  | Function | NO       | web         | NO                |
+| Sensors       | usePageLeave                                             | triggers when mouse leaves page boundaries                   | Function | NO       | web         | NO                |
+| Sensors       | useScratch                                               | tracks mouse click-and-scrub state                           | Function | NO       | web         | NO                |
+| Sensors       | useScroll                                                | tracks an HTML element's scroll position                     | Function | NO       | web         | NO                |
+| Sensors       | useScrolling                                             | tracks whether HTML element is scrolling                     | Function | NO       | web         | NO                |
+| Sensors       | useStartTyping                                           | detects when user starts typing                              | Function | NO       | web         | NO                |
+| Sensors       | useWindowScroll                                          | tracks `Window` scroll position                              | Function | NO       | web         | NO                |
+| Sensors       | useWindowSize                                            | tracks `Window` dimensions                                   | Function | NO       | web         | NO                |
+| Sensors       | useMeasure and useSize                                   | tracks an HTML element's dimensions                          | Function | NO       | web         | NO                |
+| Sensors       | createBreakpoint                                         | tracks `innerWidth`                                          | Function | NO       | web         | NO                |
+| Sensors       | useScrollbarWidth                                        | detects browser's native scrollbars width                    | Function | NO       | web         | NO                |
+| Sensors       | usePinchZoom                                             | tracks pointer events to detect pinch zoom in and out status | Function | NO       | web         | NO                |
+| UI            | useAudio                                                 | plays audio and exposes its controls                         | Function | NO       | web         | NO                |
+| UI            | useClickAway                                             | triggers callback when user clicks outside target area       | Function | NO       | web         | NO                |
+| UI            | useCss                                                   | dynamically adjusts CSS                                      | Function | NO       | web         | NO                |
+| UI            | useDrop and useDropArea                                  | tracks file, link and copy-paste drops                       | Function | NO       | web         | NO                |
+| UI            | useFullscreen                                            | display an element or video full-screen                      | Function | NO       | web         | NO                |
+| UI            | useSlider                                                | provides slide behavior over any HTML element                | Function | NO       | web         | NO                |
+| UI            | useSpeech                                                | synthesizes speech from a text string                        | Function | NO       | web         | NO                |
+| UI            | useVibrate                                               | provide physical feedback using the [Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API) | Function | NO       | web         | NO                |
+| UI            | useVideo                                                 | plays video, tracks its state, and exposes playback controls | Function | NO       | web         | NO                |
+| Animations    | useRaf                                                   | re-renders component on each `requestAnimationFrame`         | Function | NO       | Android/ios | YES               |
+| Animations    | useInterval and useHarmonicIntervalFn                    | re-renders component on a set interval using `setInterval`   | Function | NO       | Android/ios | YES               |
+| Animations    | useSpring                                                | interpolates number over time according to spring dynamics   | Function | NO       | Android/ios | YES               |
+| Animations    | useTimeout                                               | re-renders component after a timeout                         | Function | NO       | Android/ios | YES               |
+| Animations    | useTimeoutFn                                             | calls given function after a timeout                         | Function | NO       | Android/ios | YES               |
+| Animations    | useTween                                                 | re-renders component, while tweening a number from 0 to 1    | Function | NO       | Android/ios | YES               |
+| Animations    | useUpdate                                                | returns a callback, which re-renders component when called.  | Function | NO       | Android/ios | YES               |
+| Side-effects  | useAsync useAsyncFn and useAsyncRetry                    | resolves an `async` function                                 | Function | NO       | Android/ios | YES               |
+| Side-effects  | useBeforeUnload                                          | shows browser alert when user try to reload or close the page | Function | NO       | Android/ios | YES               |
+| Side-effects  | useCookie                                                | provides way to read, update and delete a cookie             | Function | NO       | Android/ios | YES               |
+| Side-effects  | useDebounce                                              | debounces a function                                         | Function | NO       | Android/ios | YES               |
+| Side-effects  | useError                                                 | error dispatcher                                             | Function | NO       | Android/ios | YES               |
+| Side-effects  | useRafLoop                                               | calls given function inside the RAF loop                     | Function | NO       | Android/ios | YES               |
+| Side-effects  | useThrottle`and`useThrottleFn                            | throttles a function                                         | Function | NO       | Android/ios | YES               |
+| Side-effects  | useCopyToClipboard                                       | copies text to clipboard                                     | Function | NO       | web         | NO                |
+| Side-effects  | useFavicon                                               | sets favicon of the page                                     | Function | NO       | web         | NO                |
+| Side-effects  | useLocalStorage                                          | manages a value in `localStorage`                            | Function | NO       | web         | NO                |
+| Side-effects  | useLockBodyScroll                                        | lock scrolling of the body element                           | Function | NO       | web         | NO                |
+| Side-effects  | useSessionStorage                                        | manages a value in `sessionStorage`                          | Function | NO       | web         | NO                |
+| Side-effects  | useTitle                                                 | sets title of the page                                       | Function | NO       | web         | NO                |
+| Side-effects  | usePermission                                            | query permission status for browser APIs                     | Function | NO       | web         | NO                |
+| Lifecycles    | useEffectOnce                                            | a modified [`useEffect`](https://reactjs.org/docs/hooks-reference.html#useeffect) hook that only runs once | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useLifecycles                                            | calls `mount` and `unmount` callbacks                        | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useMountedState and useUnmountPromise                    | track if component is mounted                                | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useLogger                                                | logs in console as component goes through life-cycles        | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useMount                                                 | calls `mount` callbacks                                      | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useUnmount                                               | calls `unmount` callbacks                                    | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useUpdateEffect                                          | run an `effect` only on updates                              | Function | NO       | Android/ios | YES               |
+| Lifecycles    | useIsomorphicLayoutEffect                                | `useLayoutEffect` that that works on server                  | Function | NO       | Android/ios | YES               |
+| Lifecycles    | usePromise                                               | resolves promise only while component is mounted             | Function | NO       | web         | NO                |
+| Lifecycles    | useEvent                                                 | subscribe to events                                          | Function | NO       | web         | NO                |
+| Lifecycles    | useDeepCompareEffect and useCustomCompareEffect          | run an `effect` depending on deep comparison of its dependencies | Function | NO       | Android/ios | YES               |
+| State         | createMemo                                               | factory of memoized hooks                                    | Function | NO       | Android/ios | YES               |
+| State         | createReducerContext and createStateContext              | factory of hooks for a sharing state between components      | Function | NO       | Android/ios | YES               |
+| State         | useDefault                                               | returns the default value when state is `null` or `undefined` | Function | NO       | Android/ios | YES               |
+| State         | useGetSet                                                | as if [`useGetSet`](https://github.com/streamich/react-use/blob/master/docs/useGetSet.md) and [`useSetState`](https://github.com/streamich/react-use/blob/master/docs/useSetState.md) had a baby | Function | NO       | Android/ios | YES               |
+| State         | useGetSetState                                           | as if [`useGetSet`](https://github.com/streamich/react-use/blob/master/docs/useGetSet.md) and [`useSetState`](https://github.com/streamich/react-use/blob/master/docs/useSetState.md) had a baby. | Function | NO       | Android/ios | YES               |
+| State         | useLatest                                                | returns the latest state or props                            | Function | NO       | Android/ios | YES               |
+| State         | usePrevious                                              | returns the previous state or props                          | Function | NO       | Android/ios | YES               |
+| State         | usePreviousDistinct                                      | like `usePrevious` but with a predicate to determine if `previous` should update | Function | NO       | Android/ios | YES               |
+| State         | useObservable                                            | tracks latest value of an `Observable`                       | Function | NO       | Android/ios | YES               |
+| State         | useRafState                                              | creates `setState` method which only updates after `requestAnimationFrame` | Function | NO       | Android/ios | YES               |
+| State         | useSetState                                              | creates `setState` method which works like `this.setState`   | Function | NO       | Android/ios | YES               |
+| State         | useStateList                                             | circularly iterates over an array                            | Function | NO       | Android/ios | YES               |
+| State         | useToggle                                                | tracks state of a boolean                                    | Function | NO       | Android/ios | YES               |
+| State         | useCounter                                               | tracks state of a number                                     | Function | NO       | Android/ios | YES               |
+| State         | useList                                                  | tracks state of an array                                     | Function | NO       | Android/ios | YES               |
+| State         | useMap                                                   | tracks state of an object                                    | Function | NO       | Android/ios | YES               |
+| State         | useSet                                                   | tracks state of a Set                                        | Function | NO       | Android/ios | YES               |
+| State         | useQueue                                                 | implements simple queue                                      | Function | NO       | Android/ios | YES               |
+| State         | useStateValidator                                        | tracks state of an object                                    | Function | NO       | Android/ios | YES               |
+| State         | useStateWithHistory                                      | stores previous state values and provides handles to travel through them | Function | NO       | Android/ios | YES               |
+| State         | useMultiStateValidator                                   | alike the `useStateValidator`, but tracks multiple states at a time | Function | NO       | Android/ios | YES               |
+| State         | useMediatedState                                         | like the regular `useState` but with mediation by custom function | Function | NO       | Android/ios | YES               |
+| State         | useFirstMountState                                       | check if current render is first                             | Function | NO       | Android/ios | YES               |
+| State         | useRendersCount                                          | count component renders                                      | Function | NO       | Android/ios | YES               |
+| State         | createGlobalState                                        | cross component shared state                                 | Function | NO       | Android/ios | YES               |
+| State         | useMethods                                               | neat alternative to `useReducer`                             | Function | NO       | Android/ios | YES               |
+| State         | createReducer                                            | factory of reducer hooks with custom middleware              | Function | NO       | web         | NO                |
+| Miscellaneous | useEnsuredForwardedRef                                   | use a React.forwardedRef safely                              | Function | NO       | Android/ios | YES               |
 
 ## 遗留问题
 
@@ -162,5 +166,5 @@ npm install rebound --legacy-peer-deps
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/zenghongtu/react-use/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/streamich/react-use/blob/master/LICENSE) ，请自由地享受和参与开源。
 
