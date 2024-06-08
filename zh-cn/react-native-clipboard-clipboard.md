@@ -191,10 +191,10 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     "requestPermissions": [
 +     { 
 +		"name": "ohos.permission.READ_PASTEBOARD",
-+		"reason": "$string:module_desc",
++		"reason": "xxxx",
 +       "usedScene": {
 +         "abilities": [
-+           "FormAbility"
++           "EntryAbility"
 +         ],
 +         "when":"always"
 +       }
