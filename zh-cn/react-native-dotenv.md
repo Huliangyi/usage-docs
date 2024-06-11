@@ -36,6 +36,37 @@ yarn add -D react-native-dotenv@^3.4.9
 
 <!-- tabs:end -->
 
+#### 快速使用：
+
+```bash
+import {API_URL, API_TOKEN} from '@env';
+import {View, Text} from 'react-native';
+import {useState, useEffect} from 'react';
+
+export function TestDotenv() {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    fetch(`${API_URL}/product/mirrors.html`, {
+      headers: {
+        Authorization: `Bearer ${API_TOKEN}`,
+      },
+    })
+      .then(res => res.json())
+      .then(res => {
+        console.log(res);
+      });
+  }, []);
+
+  return (
+    <View>
+      <Text style={{color:"red",fontSize:30}}>{API_URL}</Text>
+    </View>
+  );
+}
+
+```
+
 ### 使用
 
 基础配置：
