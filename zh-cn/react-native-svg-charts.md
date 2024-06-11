@@ -493,7 +493,6 @@ export default PieChartWithLabelExample
 
 详情见[react-native-svg-charts](https://github.com/JesperLekland/react-native-svg-charts)
 
--------------------------------------------------------------------------------------------------------
 ### 共有属性
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
@@ -531,14 +530,14 @@ children | One or many react-native-svg components that will be used to enhance 
 | data  | the same data array provided to the chart, use this to map over your data points if you want decorators on each point        |  array  | YES | ALL      | YES |
 | ticks  | if numberOfTicks has been provided to the chart this array will include the calculated tick values (useful for grids)       |  array  | YES | ALL      | YES |
 
-## 组件特有属性
+### 组件特有属性
 
-### Area
+#### Area
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | start  | The value of which the area should start (will always end on the data point)    |  number/undefined  | YES | ALL      | YES |
 
-### StackedAreaChart
+#### StackedAreaChart
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | data  | An array of the data entries    |  array  | YES | ALL      | YES |
@@ -547,7 +546,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | order  | The order in which to sort the areas    |  d3.stackOrderNone  | YES | ALL      | YES |
 | offset  | A function to determine the offset of the areas    |  d3.stackOffsetNone  | YES | ALL  | YES |
 
-### BarChart
+#### BarChart
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | data  | The data prop in a barChart can look exactly like in a Line- or AreaChart, i.e an array of just numbers or complex objects. It can however also be an array with several data sets. A data object can contain a svg property which allows you two override styles on that specific object.     |  array  | YES | ALL      | YES |
@@ -558,7 +557,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | contentInset  | PropTypes.shape    |  object  | YES | ALL      | YES |
 | children.bandwidth  | the width of a band (a.k.a bar)    |  number  | YES | ALL      | YES |
 
-### StackedBarChart
+#### StackedBarChart
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | data  | An array of the data entries: each value can be a number or a complex object with custom svg props for example    |  array  | YES | ALL      | YES |
@@ -569,7 +568,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | order  | The order in which to sort the areas    |  d3.stackOrderNone  | YES | ALL      | YES |
 | offset  | A function to determine the offset of the areas    |  d3.stackOffsetNone | YES | ALL  | YES |
 
-### PieChart
+#### PieChart
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | data  | Very similar to the data prop of our other charts, the only exception is that the PieChart only accepts complex objects (not just numbers). An item can also contain the arc property which allows you two override settings on that specific arc    |  array  | YES | ALL      | YES |
@@ -583,7 +582,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | sort  | Like any normal sort function it expects either 0, a positive or negative return value. The arguments are each an object from the dataPoints array   |  function  | YES | ALL      | YES |
 | children.slices  | an array of the pie chart slices. See source code and examples for what it includes    |  array  | YES | ALL      | YES |
 
-### ProgressCircle
+#### ProgressCircle
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | progress  | PropTypes.number.isRequired    |  number  | YES | ALL  | YES |
@@ -594,7 +593,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | strokeWidth  | PropTypes.number    |  number/undefined  | YES | ALL  | YES |
 | cornerRadius  | PropTypes.number    |  number/undefined | YES | ALL  | YES |
 
-### YAxis
+#### YAxis
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | scale  | Should be the same as passed into the charts yScale, or d3Scale.scaleBand if used in conjunction with a horizontal BarChart   |  d3Scale.scaleLinear  | YES | ALL  | YES |
@@ -606,7 +605,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | min  | Used to sync layout with chart (if gridMin is used there)  | number/undefined | YES | ALL      | YES |
 | max  | Used to sync layout with chart (if gridMax is used there)  | number/undefined | YES | ALL      | YES |
 
-### XAxis
+#### XAxis
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | data  | An array of values or objects to render on the xAxis. Should preferably have the same length as the chart's dataPoints. If a complex object is used instead of a simple value, a xAccessor prop is required to calculate the axis' extent. A data object can contain a svg property which allows you to override styles on that specific object  |  array  | YES | ALL      | YES |
@@ -618,7 +617,7 @@ children | One or many react-native-svg components that will be used to enhance 
 | contentInset  | Used to sync layout with chart (if same prop used there)  |  object  | YES | ALL      | YES |
 
 
-### Grid
+#### Grid
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | svg  | an object containing all the props that should be passed down to the underlying react-native-svg component.   |  object  | YES | ALL      | YES |
