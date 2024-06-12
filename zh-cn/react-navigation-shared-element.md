@@ -42,50 +42,169 @@ yarn add react-native-shared-element@0.8.9
 >[!WARNING] 使用时 import 的库名不变。
 
 ```js
-import React, { Component } from 'react';
+import  React, { Component } from "react";
 import {
-    AppRegistry,
-    StyleSheet,
-    TextInput,
-    View,
-    Text,
-    Platform,
-    StatusBar
-} from 'react-native';
-import { SafeAreaProvider } from "react-native-safe-area-context";
+  View,
+  StyleSheet,
+  Animated,
+  Dimensions,
+  TouchableOpacity,
+  Button
+} from "react-native";
+import {
+  SharedElement,
+  SharedElementTransition,
+  nodeFromRef,
+} from "react-native-shared-element";
 
-//以下文件引用自：https://github.com/react-native-oh-library/RNOHDCS/tree/main/react-navigation-shared-element/reactNativeShared
-import { Router } from "./reactNativeShared/components";
-import { MainScreen } from "./reactNativeShared/screens";
+export class Rativesharedelement extends Component {
+  state = {
+    progress: new Animated.Value(0),
+    isScene2Visible: false,
+    isInProgress: false,
+    scene1Ancestor: null,
+    scene1Node: null,
+    scene2Ancestor: null,
+    scene2Node: null,
+  };
 
-const TEST_ANDROID_STATUSBAR_OFFSET = false;
+  onPressNavigate = () => {
+    this.setState({ isScene2Visible: true, isInProgress: true });
+    Animated.timing(this.state.progress, {
+      toValue: 1,
+      duration: 1000,
+      useNativeDriver: true,
+    }).start(() => this.setState({ isInProgress: false }));
+  };
 
-if (Platform.OS === "android") {
-    StatusBar.setTranslucent(!TEST_ANDROID_STATUSBAR_OFFSET);
-    StatusBar.setBackgroundColor("transparent");
-}
+  onPressBack = () => {
+    this.setState({ isInProgress: true });
+    Animated.timing(this.state.progress, {
+      toValue: 0,
+      duration: 1000,
+      useNativeDriver: true,
+    }).start(() =>
+      this.setState({ isScene2Visible: false, isInProgress: false })
+    );
+  };
 
-export default class ReactNavigationSharedElementDemo extends Component {
+  onSetScene1Ref = (ref: View | null) => {
+    this.setState({ scene1Ancestor: nodeFromRef(ref) });
+  };
 
-    render() {
-        return (
-            <View style={[styles.container]}>
-                <SafeAreaProvider>
-                    <View style={{ flex: 1, marginTop: 0, transform: [{ translateY: 0 }] }}>
-                        <Router initialNode={<MainScreen />} />
-                    </View>
-                </SafeAreaProvider>
+  onSetScene2Ref = (ref: View | null) => {
+    this.setState({ scene2Ancestor: nodeFromRef(ref) });
+  };
+
+  render() {
+    const { state } = this;
+    const { width } = Dimensions.get("window");
+    return (
+      <>
+        <TouchableOpacity
+          style={styles.container}
+          activeOpacity={0.5}
+          onPress={
+            state.isScene2Visible ? this.onPressBack : this.onPressNavigate
+          }
+        >
+
+          <Animated.View
+            style={{
+              ...StyleSheet.absoluteFillObject,
+              transform: [
+                { translateX: Animated.multiply(-200, state.progress) },
+              ],
+            }}
+          >
+            <View style={styles.scene} ref={this.onSetScene1Ref}>
+              <SharedElement
+                onNode={(node) => this.setState({ scene1Node: node })}
+              >
+                <Button title="页面1" color="#39b362" />
+              </SharedElement>
             </View>
-        )
-    }
+          </Animated.View>
+
+          {state.isScene2Visible ? (
+            <Animated.View
+              style={{
+                ...StyleSheet.absoluteFillObject,
+                transform: [
+                  {
+                    translateX: Animated.multiply(
+                      -width,
+                      Animated.add(state.progress, -1)
+                    ),
+                  },
+                ],
+              }}
+            >
+              <View style={styles.scene2} ref={this.onSetScene2Ref}>
+                <SharedElement
+                  onNode={(node) => this.setState({ scene2Node: node })}
+                >
+                  <Button title="页面2" color="#841584" />
+                </SharedElement>
+              </View>
+            </Animated.View>
+          ) : undefined}
+        </TouchableOpacity>
+
+        {state.isInProgress ? (
+          <View style={styles.sharedElementOverlay} pointerEvents="none">
+            <SharedElementTransition
+              start={{
+                node: state.scene1Node,
+                ancestor: state.scene1Ancestor,
+              }}
+              end={{
+                node: state.scene2Node,
+                ancestor: state.scene2Ancestor,
+              }}
+              position={state.progress}
+              animation="move"
+              resize="auto"
+              align="auto"
+            />
+          </View>
+        ) : undefined}
+      </>
+    );
+  }
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        paddingTop: 15,
-        backgroundColor: '#ffffff'
-    }
+  container: {
+    flex: 1,
+    backgroundColor: "#ecf0f1",
+  },
+  scene: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "white",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  scene2: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: "#00d8ff",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  image1: {
+    resizeMode: "cover",
+    width: 160,
+    height: 160,
+  },
+  image2: {
+    resizeMode: "cover",
+    width: 300,
+    height: 300,
+    borderRadius: 0,
+  },
+  sharedElementOverlay: {
+    ...StyleSheet.absoluteFillObject,
+  }
 });
 
 ```
@@ -97,13 +216,22 @@ const styles = StyleSheet.create({
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.26-CAPI; SDK：HarmonyOS NEXT Developer Beta1 B.0.22、IDE：DevEco Studio 5.0.3.300; ROM：2.0.0.18;
+1. RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1 B.0.22、IDE：DevEco Studio 5.0.3.300; ROM：3.0.0.24;
 
 ## 属性
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+**SharedElement**
+
+| Prop   | Description   | Type       | Required | Platform | HarmonyOS Support |
+| ----- | ----- | -------- | -------- | -------- | -------- |
+| `children`  |A single child component, which must map to a real view in the native view hierarchy. |  element | no     | All  | yes      |
+| `onNode`  | Event handler that sets or unsets the node-handle. | function |  no     | All   | yes      |
+
+**SharedElementTransition**
 
 | Prop   | Description   | Type       | Required | Platform | HarmonyOS Support |
 | ----- | ----- | -------- | -------- | -------- | -------- |
@@ -115,6 +243,7 @@ const styles = StyleSheet.create({
 | `align`  | 	Align behavior of the transition (default = auto).| 	auto or top-left    |  no     | All   | yes      |
 | `debug`  | 	Renders debug overlays for diagnosing measuring and animations.| 	boolean |  no     | All   | yes      |
 | `onMeasure`  | Event handler that is called when nodes have been measured and snapshotted.| function |  no     | All   | yes      |
+
 
 ## 遗留问题
 
