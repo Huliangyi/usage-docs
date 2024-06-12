@@ -867,7 +867,7 @@ export default class ImageEditAbility extends UIAbility {
 "requestPermissions": [
       {
         "name": "ohos.permission.MEDIA_LOCATION",
-        "reason": "$string:reason", // 需在src/main/resources/base/element/string.json 中修改、添加
+        "reason": "$string:reason", // 需在src/main/resources/base/element/string.json 中修改添加
         "usedScene": {
           "abilities": [
             "ImageEditAbility"
