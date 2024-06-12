@@ -853,21 +853,21 @@ export default class ImageEditAbility extends UIAbility {
 **2.在 entry/src/main/module.json5 注册 ImageEditAbility 并添加 requestPermissions**
 
 ```
-{
+"ablilities":[{
         "name": "ImageEditAbility",
-        "srcEntrance": "./ets/entryability/ImageEditAbility.ets",
+        "srcEntry": "./ets/entryability/ImageEditAbility.ets",
         "description": "$string:EntryAbility_desc",
         "icon": "$media:icon",
         "startWindowIcon": "$media:startIcon",
         "startWindowBackground": "$color:start_window_background",
         "visible": true,
 
-}
+}]
 
 "requestPermissions": [
       {
         "name": "ohos.permission.MEDIA_LOCATION",
-        "reason": "$string:reason",
+        "reason": "$string:reason", // 需在src/main/resources/base/element/string.json 中修改、添加
         "usedScene": {
           "abilities": [
             "ImageEditAbility"
@@ -901,7 +901,7 @@ export default class ImageEditAbility extends UIAbility {
 **3.在 entry/src/main/ets/pages 下创建 ImageEdit.ets**
 
 ```
-import { ImageEditInfo } from 'rnoh-image-crop-picker';
+import { ImageEditInfo } from '@react-native-oh-tpl/react-native-image-crop-picker';
 
 @Entry
 @Component
@@ -946,7 +946,7 @@ struct ImageEdit {
 ```
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-crop-picker/harmony/react-native-image-crop-picker.har"
+    "@react-native-oh-tpl/react-native-image-crop-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-crop-picker/harmony/image_crop_picker.har"
   }
 ```
 
@@ -969,7 +969,7 @@ ohpm install
 
 ```diff
 ...
-+ import { ImageCropPickerPackage } from '@react-native-oh-tpl/image-crop-picker/ts';
++ import { ImageCropPickerPackage } from '@react-native-oh-tpl/react-native-image-crop-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
