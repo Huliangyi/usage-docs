@@ -44,25 +44,10 @@ yarn add @react-native-oh-tpl/react-native-splash-screen@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 
-## 安装说明
-
-### 第一步(下载):
-在项目根目录打开终端运行：
-
- `npm i @react-native-oh-tpl/react-native-splash-screen --save`
-
-### 第二步 (安装):
-终端运行：
-
-`react-native link @react-native-oh-tpl/react-native-splash-screen` 或 `rnpm link @react-native-oh-tpl/react-native-splash-screen`
-
-### 第三步(配置):
+```tsx
 
 1. 新建启动页SplashScreenPage.ets，代码如下：
-
-```js
 import { SplashScreen } from '@react-native-oh-tpl/react-native-splash-screen/src/main/ets/SplashScreenView'
-
 @Component
 export struct SplashScreenPage {
   build() {
@@ -71,21 +56,16 @@ export struct SplashScreenPage {
     }
   }
 }
-```
 
 2. main_pages.json 内添加 `SplashScreenPage`，代码如下：
-```js
 {
   "src": [
     "pages/SplashScreenPage"
   ]
 }
-```
 
 3. 修改EntryAbility.ets，添加如下代码：
-```js
 import { SplashScreen } from '@react-native-oh-tpl/react-native-splash-screen/src/main/ets/SplashScreen'
-
 onWindowStageCreate(windowStage: window.WindowStage): void {
   let startWindowIcon = $r('app.media.splashIcon'); // 启动页图片
   let startWindowBackground = "#FFFFFF"; // 启动页背景色
@@ -94,23 +74,95 @@ onWindowStageCreate(windowStage: window.WindowStage): void {
     super.onWindowStageCreate(windowStage);
   })
 }
-```
 
-## 使用说明
-
-将 `react-native-splash-screen` 导入你的JS 文件；
-在适当的时候关闭启动屏幕（如：启动初始化完成后）:
-
-```JavaScript
+4. 在适当的时候关闭启动屏幕（如：启动初始化完成后）:
 import SplashScreen from '@react-native-oh-tpl/react-native-splash-screen/src/RNSplashScreenModule';
-
 export default class WelcomePage extends Component {
-
     componentDidMount() {
         SplashScreen.hide(); // 关闭启动屏幕
     }
 }
 ```
+
+
+## Link
+
+目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+
+首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+
+### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+
+```json
+{
+  ...
+  "overrides": {
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+}
+```
+
+### 引入原生端代码
+
+目前有两种方法：
+
+1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
+2. 直接链接源码。
+
+方法一：通过 har 包引入（推荐）
+
+> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
+
+打开 `entry/oh-package.json5`，添加以下依赖
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-splash-screen": "file:../../node_modules/@react-native-oh-tpl/react-native-splash-screen/harmony/splash-screen.har"
+  }
+```
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+方法二：直接链接源码
+
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+
+### 在 ArkTs 侧引入 SplashScreenPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+...
++ import {SplashScreenPackage} from '@react-native-oh-tpl/react-native-splash-screen/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new SplashScreenPackage(ctx)
+  ];
+}
+```
+
+### 运行
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+然后编译、运行即可。
 
 
 ## 约束与限制
