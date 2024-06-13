@@ -44,8 +44,31 @@ yarn add @react-native-oh-tpl/lottie-react-native@file:#
 
 ```js
 import LottieView from "lottie-react-native";
+import { View, StyleSheet } from 'react-native';
 
-<LottieView source={require("./assets/animations.json")} autoPlay loop />;
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: 200,
+        height: 200,
+        backgroundColor: 'white',
+    },
+    lottie: {
+        width: 200,
+        height: 200,
+    }
+});
+// source所需要的json动画自行准备
+export default function LottieViewExample() {
+    return (
+        <View style={styles.container}>
+            <LottieView style={styles.lottie} source={require("./testJson/animations.json")} autoPlay loop />;
+        </View>
+
+    )
+}
 ```
 
 ## Link
