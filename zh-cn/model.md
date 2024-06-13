@@ -2,7 +2,7 @@
 
 > [!ATTENTION] 使用模板时请将后面带有 (删除) 的语句删除。<>内是需要修改的内容。(删除)
 
-> 模板版本：v0.2.2
+> 模板版本：v0.2.2  
 
 <p align="center">
   <h1 align="center"> <code><原库 npm 包名></code> </h1>
@@ -49,7 +49,7 @@ yarn add @react-native-oh-tpl/<库名>@file:#
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+快速使用：
 
 > [!WARNING] 使用时 import 的库名不变。
 
