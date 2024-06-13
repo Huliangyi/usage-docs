@@ -220,7 +220,7 @@ ohpm install
 
 ## 遗留问题
 
-- [ ] Harmony的指纹认证只支持title修改，并没有subTitle，description，cancelButton，fallbackEnabled参数， [issue#6](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/issues/6) 
+- [ ] Harmony的指纹认证只支持title修改，并没有subTitle，description，cancelButton，fallbackEnabled参数， [issue#8](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/issues/8) 
 - [ ] authenticate的参数不支持onAttempt，authenticate的参数onAttempt为回调方法，接口type形式不支持function,所以将onAttempt方法单独抽离出来 [issue#7](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/issues/7) 
 
 
