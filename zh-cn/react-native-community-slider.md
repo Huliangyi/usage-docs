@@ -45,13 +45,18 @@ yarn add @react-native-oh-tpl/slider@file:#
 ```js
 import Slider from "@react-native-community/slider";
 
-<Slider
-  style={{ width: 200, height: 40 }}
-  minimumValue={0}
-  maximumValue={1}
-  minimumTrackTintColor="#FFFFFF"
-  maximumTrackTintColor="#000000"
-/>;
+export default function SliderExample() {
+    return (
+        <Slider
+            style={{ width: 200, height: 40 }}
+            minimumValue={0}
+            maximumValue={1}
+            minimumTrackTintColor="#FFFFFF"
+            maximumTrackTintColor="#000000"
+        />
+    );
+};
+
 ```
 
 ## Link
