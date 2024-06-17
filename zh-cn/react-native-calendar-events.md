@@ -329,7 +329,7 @@ RNOH：0.72.23; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.
 "requestPermissions": [
 +  {
 +    "name": "ohos.permission.READ_CALENDAR",
-+    "reason": "$string:calendarPermission",
++    "reason": "$string:Access_calendar",
 +    "usedScene": {
 +      "abilities": [
 +        "FormAbility"
