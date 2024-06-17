@@ -1,4 +1,4 @@
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-gesture-handler</code> </h1>
@@ -12,7 +12,7 @@
     </a>
 </p>
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-gesture-handler)
+> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-harmony-gesture-handler)
 
 ## 安装与使用
 
