@@ -35,6 +35,12 @@ yarn add @react-native-oh-tpl/react-native-progress@file:#
 
 <!-- tabs:end -->
 
+如果在node_modules 里面没有react-native-progress 执行一次下面命令，如果已经存在则不要执行
+
+```
+ npm install react-native-progress	
+```
+
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
