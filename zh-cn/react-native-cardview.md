@@ -159,7 +159,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 配置 CMakeLists 和引入 xxxPackge
+### 配置 CMakeLists 和引入 CardViewPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
