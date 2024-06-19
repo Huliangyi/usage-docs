@@ -166,7 +166,7 @@
 | 140 | [react-native-map-linking](https://github.com/starlight36/react-native-map-linking) | 1.0.1 | − | [@react-native-oh-tpl/react-native-map-linking](https://github.com/react-native-oh-library/react-native-map-linking/releases) | [链接](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-map-linking.md) |
 | 141 | [react-native-vision-camera](https://github.com/mrousavy/react-native-vision-camera) | 4.3.2 | 否 | [@react-native-oh-tpl/react-native-vision-camera](https://github.com/react-native-oh-library/react-native-vision-camera/releases) | [链接](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-vision-camera.md) |
 | 142 | [react-native-zip-archive](https://github.com/mockingbot/react-native-zip-archive) | 7.0.0 | 否 | [@react-native-oh-tpl/react-native-zip-archive](https://github.com/react-native-oh-library/react-native-zip-archive/releases) | [链接](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-zip-archive.md) |
-| 143 | [react-native-audio](https://github.com/jsierles/react-native-audio) | 4.3.1 | 否 | [@react-native-oh-tpl/react-native-audio](https://github.com/react-native-oh-library/react-native-audio) | [链接](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-audio.md) |
+| 143 | [react-native-audio](https://github.com/jsierles/react-native-audio) | 4.3.1 | 否 | [@react-native-oh-tpl/react-native-audio](https://github.com/react-native-oh-library/react-native-audio/releases) | [链接](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-audio.md) |
 
 ## 社区
 
