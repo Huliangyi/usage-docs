@@ -16,7 +16,7 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-webview Releases](https://github.com/react-native-oh-library/react-native-webview/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-webview Releases](https://github.com/react-native-oh-library/react-native-webview/releases)，并下载适用版本的 tgz 包。**带有 nc 的版本（如13.10.2-nc.0.0.1）表示不使用 codegen 形式，其中 nc 意为 no codegen。**
 
 进入到工程目录并输入以下命令：
 
@@ -107,7 +107,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 配置 CMakeLists 和引入 WebViewPackage
+### 配置 CMakeLists 和引入 WebViewPackage（仅带有nc以及小于13.10.2-0.0.1的版本需要配置）
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -270,6 +270,9 @@ RNOH: 0.72.26; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.300
 | `clearHistory?`: () => void                        | Tells this WebView to clear its internal back/forward list.  | function | No       | android           | yes                                                          |
 | `loadUrl?`: (url: string) => void                  | Loads a specified URL.                                       | function | No       | -                 | yes                                                          |
 | `incognito?`                                       | Does not store any data within the lifetime of the WebView.  | boolean  | NO       | All               | yes                                                          |
+| `onNavigationStateChange?`                                       | Function that is invoked when the WebView loading starts or ends. | function  | NO       | All               | yes                                                          |
+| `onLoadProgress?`                                       | Function that is invoked when the WebView is loading. | function  | NO       | All               | yes                                                          |
+| `scrollEnabled?`                                       | Boolean value that determines whether scrolling is enabled in the WebView. The default value is true. Setting this to false will prevent the webview from moving the document body when the keyboard appears over an input. | boolean  | NO       | All               | yes                                                          |
 
 ## 遗留问题
 
@@ -281,4 +284,3 @@ RNOH: 0.72.26; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.300
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-webview/react-native-webview/blob/master/LICENSE) ，请自由地享受和参与开源。
-[react-native-vconsole.md](react-native-vconsole.md)
