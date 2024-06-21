@@ -16,9 +16,11 @@
 > [!TIP] [Github 地址](https://github.com/iconfont-cli/react-native-iconfont-cli)
 
 ## 安装与使用
-进入到工程目录并输入以下命令：
 <!-- tabs:start -->
 
+> [!tip] 使用之前请确保您的工程已经按照 [react-native-svg harmony适配安装指引](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md) 正确安装`react-native-svg-capi`
+
+进入到工程目录并输入以下命令：
 
 #### **npm**
 
@@ -63,7 +65,7 @@ iconfont.json 属性说明
 | local_svgs  | 本地 svg 的路径(暂不支持 color 参数) | string | 和symbol_url可以二选一也可以都用   | Android/IOS | yes |
 
 
-开始生成React-Native标准组件
+在配置的"save_dir"下生成React-Native标准组件
 ```bash
 npx npx iconfont-rn
 ```
@@ -194,16 +196,8 @@ export default function () {
 
 ### 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 本文档内容基于以下版本验证通过：
-
-(示例)
-
-- react-native-harmony: 0.72.26-CAPI
-- DevEco Studio: 5.0.3.300
-- OH SDK: HarmonyOS NEXT Developer Canary3 SP2
-- ROM: 3.0.0.22(Canary3)
-> [!tip] react-native-iconfont-cli依赖react-native-svg，在HarmonyOS平台基于react-native-harmony-svg：15.0.0-0.5.0做的验证
+1. react-native-harmony: 0.72.26-CAPI; DevEco Studio: 5.0.3.300; OH SDK: HarmonyOS NEXT Developer Canary3 SP2; ROM: 3.0.0.22(Canary3);
 
 ## 属性
 
