@@ -128,7 +128,7 @@ let Strong: React.FC<{ children: React.ReactNode }> = ({ children, ...props }) =
 );
 /* eslint-enable */
 
-export function MaterialButtons() {
+const MaterialButtons = () => {
       return (
         <SafeAreaView style={styles.safeContainer}>
           <ScrollView style={styles.scroll}>
@@ -196,6 +196,8 @@ export function MaterialButtons() {
         </SafeAreaView>
       );
 }
+
+export default MaterialButtons;
 
 
 ```
