@@ -17,9 +17,6 @@
 
 ## 安装与使用
 <!-- tabs:start -->
-
-> [!tip] 使用之前请确保您的工程已经按照 [react-native-svg harmony适配安装指引](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md) 正确安装`react-native-svg-capi`
-
 进入到工程目录并输入以下命令：
 
 #### **npm**
@@ -67,12 +64,12 @@ iconfont.json 属性说明
 
 在配置的"save_dir"下生成React-Native标准组件
 ```bash
-npx npx iconfont-rn
+npx iconfont-rn
 ```
 
 当您在iconfont.cn中的图标有变更时，只需更改配置symbol_url，然后再次执行以下命令即可生成最新的图标组件
 ```bash
-npx npx iconfont-rn
+npx iconfont-rn
 ```
 
 <!-- tabs:end -->
@@ -191,6 +188,11 @@ export default function () {
     )
 }
 ```
+## Link
+
+本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+
+如未引入请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md#link)进行引入
 
 ## 约束与限制
 
