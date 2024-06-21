@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   }
 });
 
-export function RatingsDemo () {
+const RatingsDemo = () => {
   const [rating, setRating] = useState(3);
 
   const ratingCompleted = (rating: number) => {
@@ -116,6 +116,8 @@ export function RatingsDemo () {
     </View>
   );
 };
+
+export default RatingsDemo;
 
 ```
 
