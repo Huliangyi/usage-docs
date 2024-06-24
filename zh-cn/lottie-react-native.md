@@ -229,7 +229,21 @@ ohpm install
 ### 权限要求
 
 - 如果 source 使用网络 url 应用需要申请网络权限
+
+  在`entry/src/main/module.json5`中添加
+
+```diff
+"requestPermissions": [
+    + {
+    +  "name": "ohos.permission.INTERNET"
+    + },
+
+    ]
+```
+
 - 如果使用的 json 文件里有依赖图片资源或使用 imageAssetsFolder 属性，需要将资源文件放置到 HarmonyOS 工程 rawfile 下对应的路径中
+
+rawfile 路径：`entry/src/main/resources/rawfile`
 
 ## 属性
 
