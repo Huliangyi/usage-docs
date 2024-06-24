@@ -379,7 +379,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 引入 RNImageBase64Package
+### 引入 DocViewPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -422,14 +422,13 @@ ohpm install
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                | Description                                                                   | Type     | Required | Platform | HarmonyOS Support |
-| ------------------- | ----------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| openDoc     |  打开一个在线文档   | function | no       | All      | yes               |
-| openDocBinaryinUrl  | 打开一个在线文档                                    | function | no       | All      | yes               |
-| openDocb64 | 将base64字符串打开为文档  | function | no       | All      | yes               |
+| Name               | Description                | Type     | Required | Platform | HarmonyOS Support |
+| ------------------ | -------------------------- | -------- | -------- | -------- | ----------------- |
+| openDoc            | 打开一个在线文档           | function | no       | All      | yes               |
+| openDocBinaryinUrl | 打开一个在线文档           | function | no       | All      | yes               |
+| openDocb64         | 将 base64 字符串打开为文档 | function | no       | All      | yes               |
 
 ## 遗留问题
-
 
 ## 开源协议
 
