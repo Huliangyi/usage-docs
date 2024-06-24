@@ -207,10 +207,12 @@ ohpm install
 
 ## 遗留问题
 
+- [ ] useViewFrame()接口harmony暂不支持[issue#1](https://github.com/react-native-oh-library/react-native-text-gradient/issues/1)
+
 ## 其他
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-text-gradient/blob/main/LICENSE.md) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/iyegoroff/react-native-text-gradient/blob/master/LICENSE) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
