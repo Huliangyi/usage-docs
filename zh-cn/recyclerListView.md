@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.2
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>RecyclerListView</code> </h1>
@@ -24,13 +24,13 @@
 #### **npm**
 
 ```bash
-npm install recyclerlistview
+npm install recyclerlistview@^4.2.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn add recyclerlistview
+yarn add recyclerlistview@^4.2.0
 ```
 
 <!-- tabs:end -->
