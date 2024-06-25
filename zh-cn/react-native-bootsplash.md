@@ -7,7 +7,7 @@
 </p>
 <p align="center">
     <a href="https://github.com/zoontek/react-native-bootsplash">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|<如原库还支持其他平台，添加在此处>|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/zoontek/react-native-bootsplash/blob/expo-plugin/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
@@ -16,15 +16,12 @@
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-bootsplash)
 
-如：
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-bootsplash)
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-bootsplash Releases](https://github.com/<仓库地址>/releases)，并下载适用版本的 tgz 包。
-
-如：请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-bootsplash Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)，并下载适用版本的 tgz 包。（删除）
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-bootsplash Releases](https://github.com/react-native-oh-library/react-native-bootsplash/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -115,7 +112,6 @@ export const AnimatedBootSplash = ({ onAnimationEnd }: Props) => {
         {...logo}
         style={[logo.style, { transform: [{ translateY }] }]}
       />
-      {/* <Animated.Image {...brand} style={[brand.style, { opacity }]} /> */}
     </Animated.View>
   );
 };
@@ -242,7 +238,10 @@ ohpm install
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.26; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.300; ROM: 3.0.0.25;
+1. RNOH: 0.72.26; 
+2. SDK: HarmonyOS NEXT Developer Beta1;
+3.  IDE: DevEco Studio 5.0.3.300; 
+4. ROM: 3.0.0.25;
 
 ## API
 
@@ -250,12 +249,12 @@ ohpm install
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name             | Description  | Type     | Required | Platform     | HarmonyOS Support |
-| ---------------- | ------------ | -------- | -------- | ------------ | ----------------- |
-| getConstants     | 获取默认配置 | function | yes      | Android、IOS | yes               |
-| hide             | 隐藏         | function | yes      | Android、IOS | yes               |
-| isVisible        | 是否可见     | function | yes      | Android、IOS | yes               |
-| useHideAnimation | 使用隐藏动画 | function | yes      | Android、IOS | yes               |
+| Name             | Description                                                  | Type     | Required | Platform     | HarmonyOS Support |
+| ---------------- | ------------------------------------------------------------ | -------- | -------- | ------------ | ----------------- |
+| getConstants     | Obtaining the Default Configuration                          | function | yes      | Android、IOS | yes               |
+| hide             | Hide the splash screen                                       | function | yes      | Android、IOS | yes               |
+| isVisible        | Return the current visibility status of the native splash screen | function | yes      | Android、IOS | yes               |
+| useHideAnimation | A hook to easily creation a hide custom hide animation, by animating all splash screen elements using Animated | function | yes      | Android、IOS | yes               |
 
 ## 遗留问题
 
