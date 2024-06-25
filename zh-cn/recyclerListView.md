@@ -188,7 +188,7 @@ const styles = {
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.26; SDK：OpenHarmony(api12)5.0.0.22; IDE：DevEco Studio 5.0.3.300SP2; ROM：205.0.0.22(SP80DEVC00E22R1P3);
+1. RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.300; ROM：205.0.0.22;
 
 ## 属性
 
