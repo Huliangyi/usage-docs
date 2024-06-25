@@ -147,7 +147,7 @@ const App = () => {
           setText1("时间：" + new Date().getTime() + "onRefresh触发刷新");
         }}
         HeaderComponent={
-          <AnyHeader>
+          <AnyHeader style = {{ height: 0 }}>
             <Text style={{ height: 66, width: "100%" }}>{text}</Text>
           </AnyHeader>
         }
@@ -276,36 +276,52 @@ import { createRNPackages } from '../RNPackagesFactory'
 + import { SmartRefreshControl,SMART_REFRESH_CONTROL_TYPE ,ANY_HEADER_TYPE,RNCAnyHeader,DEFAULT_HEADER_TYPE,RNCDefaultHeader} from "rnoh-smart-refresh-layout"
 
 @Builder
-function buildCustomComponent(ctx: ComponentBuilderContext) {
+function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   if (ctx.componentName === SAMPLE_VIEW_TYPE) {
     SampleView({
       ctx: ctx.rnComponentContext,
       tag: ctx.tag,
-      buildCustomComponent: buildCustomComponent
+      buildCustomComponent: buildCustomRNComponent
     })
   }
 + else if (ctx.componentName === SMART_REFRESH_CONTROL_TYPE){
 +    SmartRefreshControl({
 +      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: buildCustomComponent
++      buildCustomComponent: buildCustomRNComponent
 +    })
 +  } else if (ctx.componentName === ANY_HEADER_TYPE){
 +    RNCAnyHeader({
 +      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: buildCustomComponent
++      buildCustomComponent: buildCustomRNComponent
 +    })
 +  } else if (ctx.componentName === DEFAULT_HEADER_TYPE) {
 +    RNCDefaultHeader({
 +      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: buildCustomComponent
++      buildCustomComponent: buildCustomRNComponent
 +    })
 +  }
  ...
 }
 ...
+```
+
+### 在 ArkTs 侧引入 SmartRefreshPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+...
++ import { SmartRefreshPackage } from '@react-native-oh-tpl/react-native-smartrefreshlayout/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new SmartRefreshPackage(ctx)
+  ];
+}
 ```
 
 ### 运行
