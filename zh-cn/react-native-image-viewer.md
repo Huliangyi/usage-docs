@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 > 模板版本：v0.1.3
 
 <p align="center">
@@ -266,8 +267,8 @@ export default ReactImageZoon;
 
 ## 遗留问题
 
-- [ ] 本库 CameraRoll.saveToCameraRoll 还未完全鸿蒙化，暂不支持调起相册 （未解决）[#I99NUM](https://gitee.com/chenchen2019710/usage-docs/issues/I99NUM)
-- [ ] 本库依赖 react-native-image-zoom ,enableImageZoom属性还未完全鸿蒙化（未解决）[#I99NP7](https://gitee.com/wuyasmile/usage-docs/issues/I99NP7)
+- [ ] 本库 CameraRoll.saveToCameraRoll 还未完全 HarmonyOS 化，暂不支持调起相册 （未解决）[#I99NUM](https://gitee.com/chenchen2019710/usage-docs/issues/I99NUM)
+- [ ] 本库依赖 react-native-image-zoom ,enableImageZoom属性还未完全 HarmonyOS 化（未解决）[#I99NP7](https://gitee.com/wuyasmile/usage-docs/issues/I99NP7)
 - [ ] 本库依赖 react-native-image-zoom ,长按触发框架图片拖拽，应用崩溃（未解决）[#I99NQ7](https://gitee.com/wuyasmile/usage-docs/issues/I99NQ7)
 
 ## 其他
@@ -275,3 +276,5 @@ export default ReactImageZoon;
 ## 开源协议
 
 本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-image-viewer/blob/sig/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

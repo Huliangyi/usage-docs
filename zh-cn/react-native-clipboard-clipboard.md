@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 > 模板版本：v0.1.3
 
 <p align="center">
@@ -70,9 +71,9 @@ const fetchCopiedText = async () => {
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
 ### 引入原生端代码
 
@@ -174,6 +175,36 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ```
 
+### 应用权限申请
+
+> [!tip] "ohos.permission.READ_PASTEBOARD"权限等级为<B>system_basic</B>，授权方式为<B>user_grant</B>，[使用 ACL 签名的配置指导](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
+
+在 `YourProject/entry/src/main/module.json5`补上配置
+
+```diff
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+
+  ···
+
+    "requestPermissions": [
++     { 
++		"name": "ohos.permission.READ_PASTEBOARD",
++		"reason": "xxxx",
++       "usedScene": {
++         "abilities": [
++           "EntryAbility"
++         ],
++         "when":"always"
++       }
++     }
+    ]
+  }
+}
+```
+
 ### 运行
 
 点击右上角的 `sync` 按钮
@@ -222,3 +253,5 @@ ohpm install
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/clipboard/blob/harmony/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 > 模板版本：v0.2.0
 
 <p align="center">
@@ -125,7 +126,7 @@ export default RNCommunications;
 
 ## 遗留问题
 
-- [ ] 鸿蒙侧没有邮箱应用，导致email方法无法打开发送邮件界面问题: [issue#1](https://github.com/react-native-oh-library/react-native-communications/issues/1)
+- [ ]  HarmonyOS 侧没有邮箱应用，导致email方法无法打开发送邮件界面问题: [issue#1](https://github.com/react-native-oh-library/react-native-communications/issues/1)
 - [ ] text添加body之后，没法在短信界面拆分进短信输入栏问题: [issue#2](https://github.com/react-native-oh-library/react-native-communications/issues/2)
 
 ## 其他
@@ -133,3 +134,5 @@ export default RNCommunications;
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/davebeehively/react-native-communications/blob/master/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->
