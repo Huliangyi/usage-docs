@@ -24,13 +24,13 @@
 #### **npm**
 
 ```bash
-npm install recyclerlistview@^4.2.0
+npm install recyclerlistview@4.2.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn add recyclerlistview@^4.2.0
+yarn add recyclerlistview@4.2.0
 ```
 
 <!-- tabs:end -->
