@@ -48,20 +48,6 @@ npx iconfont-init
     "local_svgs": "./localSvgs"
 }
 ```
-iconfont.json 属性说明
-> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-| Name | Description                                               | Type   | Required        | Platform | HarmonyOS Support  |
-| ---- |-----------------------------------------------------------|--------|-----------------| -------- | ------------------ |
-| symbol_url  | iconfont官网的.js后缀项目链接 | string | 和local_svgs可以二选一也可以都用 | Android/IOS | yes |
-| use_typescript  | 项目使用Typescript编写，请设置为true，生成的图标组件是.tsx和.js后缀。当该值为false时，生成.js和.d.ts两种文件 | bool   | yes  | Android/IOS | yes |
-| save_dir  | iconfont图标生成的组件存放的位置 | string | yes  | Android/IOS | yes |
-| trim_icon_prefix  | 统一去掉图标通用的前缀  | string | no   | Android/IOS | yes |
-| default_icon_size  | 图标组件默认的字体大小  | string | no   | Android/IOS | yes |
-| local_svgs  | 本地 svg 的路径(暂不支持 color 参数) | string | 和symbol_url可以二选一也可以都用   | Android/IOS | yes |
-
 
 在配置的"save_dir"下生成React-Native标准组件
 ```bash
@@ -200,18 +186,33 @@ export default function () {
 ### 兼容性
 
 本文档内容基于以下版本验证通过：
-1. react-native-harmony: 0.72.26-CAPI; DevEco Studio: 5.0.3.300; OH SDK: HarmonyOS NEXT Developer Canary3 SP2; ROM: 3.0.0.22(Canary3);
+
+RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.300; ROM：3.0.0.22;
 
 ## 属性
+详细请查看 [react-native-iconfont-cli](https://github.com/iconfont-cli/react-native-iconfont-cli/blob/master/README.md) 的文档介绍
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+**IconFont组件属性**
+
 | Name  | Description | Type            | Required | Platform    | HarmonyOS Support |
 |-------|-------------|-----------------| -- |-------------| --- |
-| color | 图标颜色        | string/string[] | no | ios、android | yes |
-| size  | 图标尺寸        | number          | no | ios、android | yes |
+| color | 图标颜色        | string/string[] | no | Android/IOS | yes |
+| size  | 图标尺寸        | number          | no | Android/IOS | yes |
+
+**iconfont.json配置文件属性**
+
+| Name | Description                                               | Type   | Required        | Platform | HarmonyOS Support  |
+| ---- |-----------------------------------------------------------|--------|-----------------| -------- | ------------------ |
+| symbol_url  | iconfont官网的.js后缀项目链接 | string | 和local_svgs可以二选一也可以都用 | Android/IOS | yes |
+| use_typescript  | 项目使用Typescript编写，请设置为true，生成的图标组件是.tsx和.js后缀。当该值为false时，生成.js和.d.ts两种文件 | bool   | yes  | Android/IOS | yes |
+| save_dir  | iconfont图标生成的组件存放的位置 | string | yes  | Android/IOS | yes |
+| trim_icon_prefix  | 统一去掉图标通用的前缀  | string | no   | Android/IOS | yes |
+| default_icon_size  | 图标组件默认的字体大小  | string | no   | Android/IOS | yes |
+| local_svgs  | 本地 svg 的路径(暂不支持 color 参数) | string | 和symbol_url可以二选一也可以都用   | Android/IOS | yes |
 
 ## 遗留问题
 
