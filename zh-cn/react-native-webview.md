@@ -172,7 +172,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 + import { WebView, WEB_VIEW } from "@react-native-oh-tpl/react-native-webview"
-+const arkTsComponentNames: Array<string> = [SampleView.NAME, GeneratedSampleView.NAME, PropsDisplayer.NAME,WEB_VIEW];//RNOH：0.72.27按需加入
 
 @Builder
 function buildCustomComponent(ctx: ComponentBuilderContext) {
@@ -193,6 +192,21 @@ function buildCustomComponent(ctx: ComponentBuilderContext) {
 }
 ...
 ```
+
+> [!TIP] 本库使用了混合方案，需要添加组件名。（如使用混合方案）
+
+在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
+
+```
+const arkTsComponentNames: Array<string> = [
+  SampleView.NAME,
+  GeneratedSampleView.NAME,
+  PropsDisplayer.NAME,
++ WEB_VIEW
+  ];
+```
+
+**提示：TurboModule**（删除）
 
 ### 在 ArkTs 侧引入 WebViewPackage
 
