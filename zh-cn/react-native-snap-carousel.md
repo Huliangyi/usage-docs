@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-snap-carousel</code> </h1>
@@ -10,7 +10,7 @@
     </a> 
 </p>
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
+> [!Tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
 
 ## 安装与使用
 
