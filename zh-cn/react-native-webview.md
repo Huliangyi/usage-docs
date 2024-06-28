@@ -197,7 +197,7 @@ function buildCustomComponent(ctx: ComponentBuilderContext) {
 
 在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
 
-```
+```diff
 const arkTsComponentNames: Array<string> = [
   SampleView.NAME,
   GeneratedSampleView.NAME,
@@ -205,8 +205,6 @@ const arkTsComponentNames: Array<string> = [
 + WEB_VIEW
   ];
 ```
-
-**提示：TurboModule**（删除）
 
 ### 在 ArkTs 侧引入 WebViewPackage
 
@@ -244,7 +242,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[ @react-native-oh-tpl/react-native-webview Releases](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-webview%2Freleases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[ @react-native-oh-tpl/react-native-webview Releases](https://github.com/react-native-oh-library/react-native-webview/releases)
 
 ## 属性
 
