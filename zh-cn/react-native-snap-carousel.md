@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-snap-carousel</code> </h1>
@@ -10,7 +10,7 @@
     </a> 
 </p>
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
+> [!Tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
 
 ## 安装与使用
 
@@ -111,6 +111,8 @@ const styles = StyleSheet.create({
   }
 });
 ```
+## 使用 Codegen（如本库已适配了 Codegen ）
+本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考[Codegen 使用文档。](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/model.md#https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/codegen.md)
 
 ### 兼容性
 
