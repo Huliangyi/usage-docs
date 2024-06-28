@@ -192,7 +192,7 @@ export default App;
     "@rnoh/react-native-openharmony" : "./react_native_openharmony"
   }
 }
-
+```
 ### 引入原生端代码
 
 目前有两种方法：
@@ -282,51 +282,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 在 ArkTs 侧引入 SmartRefreshLayout 组件（若需要运行 ArkTs 版本）
-
-> [!WARNING] Deprecated！该库已接入 CAPI。
-
-找到 **function buildCustomRNComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
-
-```diff
-...
-import { SampleView, SAMPLE_VIEW_TYPE, PropsDisplayer } from "rnoh-sample-package"
-import { createRNPackages } from '../RNPackagesFactory'
-+ import { SmartRefreshControl,SMART_REFRESH_CONTROL_TYPE ,ANY_HEADER_TYPE,RNCAnyHeader,DEFAULT_HEADER_TYPE,RNCDefaultHeader} from "rnoh-smart-refresh-layout"
-
-@Builder
-function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-  if (ctx.componentName === SAMPLE_VIEW_TYPE) {
-    SampleView({
-      ctx: ctx.rnComponentContext,
-      tag: ctx.tag,
-      buildCustomComponent: buildCustomRNComponent
-    })
-  }
-+ else if (ctx.componentName === SMART_REFRESH_CONTROL_TYPE){
-+    SmartRefreshControl({
-+      ctx: ctx.rnComponentContext,
-+      tag: ctx.tag,
-+      buildCustomComponent: buildCustomRNComponent
-+    })
-+  } else if (ctx.componentName === ANY_HEADER_TYPE){
-+    RNCAnyHeader({
-+      ctx: ctx.rnComponentContext,
-+      tag: ctx.tag,
-+      buildCustomComponent: buildCustomRNComponent
-+    })
-+  } else if (ctx.componentName === DEFAULT_HEADER_TYPE) {
-+    RNCDefaultHeader({
-+      ctx: ctx.rnComponentContext,
-+      tag: ctx.tag,
-+      buildCustomComponent: buildCustomRNComponent
-+    })
-+  }
- ...
-}
-...
-```
-
 ### 在 ArkTs 侧引入 SmartRefreshPackage（版本>=0.6.7-0.2.9）
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
@@ -376,18 +331,18 @@ ohpm install
 | --------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | -------- | ----------------- |
 | `HeaderComponent`     | 用于渲染 SmartRefreshLayout 组件的 header,默认为 DefaultHeader。 | Element                                                                      | No       | Android  | Yes               |
 | `renderHeader`        | 用于渲染 SmartRefreshLayout 组件的 header,默认为 DefaultHeader。 | Element/func                                                                 | No       | Android  | No                |
-| `enableRefresh`       | 是否启用下拉刷新,默认为 true                                     | boolean                                                                      | No       | Android  | No                |
+| `enableRefresh`       | 是否启用下拉刷新,默认为 true                                     | boolean                                                                      | No       | Android  | Yes                |
 | `headerHeight`        | 设定 header 的高度                                               | number                                                                       | No       | Android  | Yes               |
 | `primaryColor`        | 设置刷新组件的主调色                                             | string                                                                       | No       | Android  | Yes               |
-| `autoRefresh`         | 是否自动刷新                                                     | object:{refresh:boolean, time:number}                                        | No       | Android  | No                |
+| `autoRefresh`         | 是否自动刷新                                                     | object:{refresh:boolean, time:number}                                        | No       | Android  | Yes                |
 | `pureScroll`          | 是否启用纯滚动                                                   | boolean                                                                      | No       | Android  | No                |
 | `overScrollBounce`    | 是否启用越界拖动，类似 IOS 样式。                                | boolean                                                                      | No       | Android  | No                |
 | `dragRate`            | 设置组件下拉高度与手指真实下拉高度的比值,默认为 0.5。            | number                                                                       | No       | Android  | No                |
 | `maxDragRate`         | 设置最大显示下拉高度与 header 标准高度的比值，默认为 2.0。       | number                                                                       | No       | Android  | No                |
-| `onPullDownToRefresh` | 可下拉刷新时触发                                                 | function                                                                     | No       | Android  | No                |
-| `onReleaseToRefresh`  | 可释放刷新时触发                                                 | function                                                                     | No       | Android  | No                |
+| `onPullDownToRefresh` | 可下拉刷新时触发                                                 | function                                                                     | No       | Android  | Yes                |
+| `onReleaseToRefresh`  | 可释放刷新时触发                                                 | function                                                                     | No       | Android  | Yes                |
 | `onRefresh`           | 刷新时触发                                                       | function                                                                     | No       | Android  | Yes               |
-| `onHeaderReleased`    | Header 释放时触发                                                | function                                                                     | No       | Android  | No                |
+| `onHeaderReleased`    | Header 释放时触发                                                | function                                                                     | No       | Android  | Yes                |
 | `onHeaderMoving`      | header 移动过程中触发,包括下拉过程和释放过程。                   | ({nativeEvent: {percent:number, offset:number, headerHeight:number}})=>void; | No       | Android  | Yes               |
 | `finishRefresh`       | 完成刷新                                                         | Methods                                                                      | No       | Android  | Yes               |
 
@@ -395,28 +350,28 @@ ohpm install
 
 仅组件支持渲染，在 RNOH0.72.10 版本中需要给 List 类型子组件添加 bounces = {false}属性，否则无法触发本组件的下拉。（0.72.11 版本已解决）
 
-| 名称           | 说明                     | 类型   | 是否必填 | 原库平台 |  HarmonyOS 支持 |
+| Name           | Description                      | Type   | Required | Platform |  HarmonyOS Support |
 | -------------- | ------------------------ | ------ | -------- | -------- | -------- |
-| `primaryColor` | 刷新组件 Header 的主调色 | string | No       | Android  | 不支持   |
+| `primaryColor` | 刷新组件 Header 的主调色 | string | No       | Android  | No   |
 
 **组件 DefaultHeader/ClassicsHeader**
 
-当前组件不支持
+当前组件支持
 
-| 名称           | 说明                     | 类型   | 是否必填 | 原库平台 |  HarmonyOS 支持 |
+| Name          | Description                      | Type   | Required  | Platform |  HarmonyOS Support |
 | -------------- | ------------------------ | ------ | -------- | -------- | -------- |
-| `primaryColor` | 刷新组件 Header 的主调色 | string | No       | Android  | 不支持   |
-| `accentColor`  | 刷新组件 Header 的强调色 | string | No       | Android  | 不支持   |
+| `primaryColor` | 刷新组件 Header 的主调色 | string | No       | Android  | No   |
+| `accentColor`  | 刷新组件 Header 的强调色 | string | No       | Android  | No   |
 
 **组件 StoreHouseHeader**
 
 当前组件不支持
 
-| 名称        | 说明                        | 类型   | 是否必填 | 原库平台 |  HarmonyOS 支持 |
+| Name       | Description                         | Type    | Required  | Platform |  HarmonyOS Support |
 | ----------- | --------------------------- | ------ | -------- | -------- | -------- |
-| `text`      | StoreHouseHeader 的文字     | string | No       | Android  | 不支持   |
-| `textColor` | StoreHouseHeader 的文字颜色 | string | No       | Android  | 不支持   |
-| `lineWidth` | StoreHouseHeader 的文字线宽 | number | No       | Android  | 不支持   |
+| `text`      | StoreHouseHeader 的文字     | string | No       | Android  | No   |
+| `textColor` | StoreHouseHeader 的文字颜色 | string | No       | Android  | No   |
+| `lineWidth` | StoreHouseHeader 的文字线宽 | number | No       | Android  | No   |
 
 ---
 
