@@ -1,9 +1,18 @@
 <!-- {% raw %} -->
 > 模板版本：v0.2.1
 
+该仓库已经迁移，请移步到最新的仓库 react-native-harmony-svg.
+
+文档链接：https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md
+
+This repository is deprecated! Please use react-native-harmony-svg instead.
+
+doc: https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md
+
 <p align="center">
   <h1 align="center"> <code>react-native-svg(ArkTS)</code> </h1>
 </p>
+
 <p align="center">
     <a href="https://github.com/software-mansion/react-native-svg">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20windows%20|%20macos%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
