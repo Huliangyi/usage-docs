@@ -225,7 +225,7 @@ export default CodePush(codePushOptions)(App);
 
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
-打开 **`entry/oh-package.json5`**，添加以下依赖
+打开 `entry/oh-package.json5`，添加以下依赖
 
 ```json
 "dependencies": {
@@ -274,7 +274,7 @@ cd entry
 ohpm install
 ```
 
-修改tester\harmony\entry\src\main\ets\pages\Index.ets文件
+修改`tester\harmony\entry\src\main\ets\pages\Index.ets`文件
 
 ```diff
 ...
