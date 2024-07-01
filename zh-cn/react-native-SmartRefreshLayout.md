@@ -344,7 +344,7 @@ ohpm install
 | `onRefresh`           | 刷新时触发                                                       | function                                                                     | No       | Android  | Yes               |
 | `onHeaderReleased`    | Header 释放时触发                                                | function                                                                     | No       | Android  | Yes                |
 | `onHeaderMoving`      | header 移动过程中触发,包括下拉过程和释放过程。                   | ({nativeEvent: {percent:number, offset:number, headerHeight:number}})=>void; | No       | Android  | Yes               |
-| `finishRefresh`       | 完成刷新                                                         | Methods                                                                      | No       | Android  | Yes               |
+
 
 **组件 AnyHeader**
 
@@ -374,6 +374,16 @@ ohpm install
 | `lineWidth` | StoreHouseHeader 的文字线宽 | number | No       | Android  | No   |
 
 ---
+
+## 静态方法
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| finishRefresh  | complete refresh         | function  | No | Android      | Yes |
 
 ## 遗留问题
 
