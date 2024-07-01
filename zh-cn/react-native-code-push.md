@@ -24,8 +24,13 @@
 请到三方库下下载并安装[code-push-cli](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-cli) 脚手架，本仓库的目的是为了适配开源的code-push-serve.源库地址[code-push-cli](https://github.com/shm-open/code-push-cli)
 
 ```
-code-push -v
-2.6.5
+code-push -v  // 2.6.5
+code-push login //登录
+code-push app add <AppName> harmony react-native //创建应用
+code-push app list //列出账号下所有的app
+code-push deployment ls <AppName> -k //查询部署环境的key
+code-push deployment ls <AppName> //查看 应用部署信息
+code-push release <AppName> <bundle.harmony.js> "<0.0.4>" --description "<v1.0.0 测试更新>" -m //发布命令，加-m是强制更新,例如：code-push release CodePush_Local ./bundle.harmony.js "0.0.4" --description "v1.0.0 测试更新"
 ```
 
 ### code-push-serve
@@ -308,24 +313,24 @@ struct Index {
 +     }
 +   }
 +  }
-	
+
 build() {
    Column() {
     ...
 +if(context && this.hasBundle){
-	RNApp({
-  	...
-  	//替换jsBundleProvider
-+	jsBundleProvider: new FileJSBundleProvider(context.filesDir + '/' + this.bundlePath)
-	})
+    RNApp({
+      ...
+      //替换jsBundleProvider
++    jsBundleProvider: new FileJSBundleProvider(context.filesDir + '/' + this.bundlePath)
+    })
 +}else {
 +    Row(){
-+   	Text('未加载bundle');
++       Text('未加载bundle');
 +   }
 +   .height(100)
 +}
     }
-    
+
    }
 
 }
@@ -394,4 +399,5 @@ build() {
 本项目基于 [The MIT License (MIT)](https://github.com/microsoft/react-native-code-push/blob/master/LICENSE.md) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
+
 
