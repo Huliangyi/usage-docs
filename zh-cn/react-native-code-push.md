@@ -35,7 +35,7 @@ code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1
 
 ### code-push-serve
 
-请到三方库下载并搭建[code-push-serve](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-server) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-serve](https://github.com/shm-open/code-push-server)
+请到三方库下载并搭建[code-push-serve](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-server) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-server](https://github.com/shm-open/code-push-server)
 
 ## 安装与使用
 
