@@ -1,16 +1,20 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-snap-carousel</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/meliorence/react-native-snap-carousel/blob/master/LICENSE">
+    <a href="https://github.com/react-native-oh-library/react-native-snap-carousel">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a> 
+    <a href="https://github.com/react-native-oh-library/react-native-snap-carousel/blob/sig/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
+    </a>
 </p>
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
+> [!Tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
 
 ## 安装与使用
 
@@ -160,6 +164,6 @@ const styles = StyleSheet.create({
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FShopify%2Fflash-list%2Fblob%2Fmain%2FLICENSE.md) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-snap-carousel/blob/sig/LICENSE) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
