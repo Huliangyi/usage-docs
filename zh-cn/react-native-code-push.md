@@ -21,7 +21,7 @@
 
 ### code-push-cli
 
-请到三方库下下载并安装[code-push-cli](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-cli) 脚手架，本仓库的目的是为了适配开源的code-push-serve.源库地址[code-push-cli](https://github.com/shm-open/code-push-cli)
+请到三方库下载并安装[code-push-cli](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-cli) 脚手架，本仓库的目的是为了适配开源的code-push-server.源库地址[code-push-cli](https://github.com/shm-open/code-push-cli)
 
 ```
 code-push -v  // 2.6.5
@@ -35,7 +35,7 @@ code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1
 
 ### code-push-serve
 
-请到三方库下下载并搭建[code-push-serve](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-serve) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-serve](https://github.com/shm-open/code-push-serve)
+请到三方库下载并搭建[code-push-serve](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-server) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-serve](https://github.com/shm-open/code-push-server)
 
 ## 安装与使用
 
@@ -225,7 +225,7 @@ export default CodePush(codePushOptions)(App);
 
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
-打开 `entry/oh-package.json5`，添加以下依赖
+打开 **`entry/oh-package.json5`**，添加以下依赖
 
 ```json
 "dependencies": {
