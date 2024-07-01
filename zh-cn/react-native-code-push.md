@@ -33,9 +33,9 @@ code-push deployment ls <AppName> //查看 应用部署信息
 code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1.0.0 测试更新>" -m //发布命令，加-m是强制更新, * 代表所有版本，例如：code-push release CodePush_Local ./bundle.harmony.js "*" --description "v1.0.0 测试更新"
 ```
 
-### code-push-serve
+### code-push-server
 
-请到三方库下载并搭建[code-push-serve](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-server) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-server](https://github.com/shm-open/code-push-server)
+请到三方库下载并搭建[code-push-server](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-server) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-server](https://github.com/shm-open/code-push-server)
 
 ## 安装与使用
 
