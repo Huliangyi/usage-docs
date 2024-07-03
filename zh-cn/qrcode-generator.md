@@ -83,7 +83,7 @@ export const CustomQrCode = ({ text, style }) => {
 | errorCorrectionLevel | Error correction level ('L', 'M', 'Q', 'H')                | string   | Yes      | IOS/Android | Yes               |
 | s                    | string to encode                                           | string   | Yes      | IOS/Android | Yes               |
 | data                 | string to encode                                           | string   | Yes      | IOS/Android | Yes               |
-| mode                 | Mode ('Numeric', 'Alphanumeric', 'Byte'(default), 'Kanji') | Yes      |          | IOS/Android |                   |
+| mode                 | Mode ('Numeric', 'Alphanumeric', 'Byte'(default), 'Kanji') | function | Yes      | IOS/Android | Yes               |
 | row                  | 0 ~ moduleCount - 1                                        | number   | Yes      | IOS/Android | Yes               |
 | col                  | 0 ~ moduleCount - 1                                        | number   | Yes      | IOS/Android | Yes               |
 | cellSize             | default: 2                                                 | function | No       | IOS/Android | Yes               |
@@ -96,19 +96,19 @@ export const CustomQrCode = ({ text, style }) => {
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                                      | Description                                                  | Type     | Required    | Platform    | HarmonyOS Support |
-| ----------------------------------------- | ------------------------------------------------------------ | -------- | ----------- | ----------- | ----------------- |
-| QRCode(typeNumber,errorCorrectionLevel)   | Create a QRCode Object.                                      | function | Yes         | IOS/Android | Yes               |
-| QRCode.stringToBytes(s)                   | Encodes a string into an array of number(byte) using any charset. This function is used by internal. Overwrite this function to encode using a multibyte charset. | function | Yes         | IOS/Android | Yes               |
-| QRCode.make()                             | Make a QR Code.                                              | function | IOS/Android | Yes         | Yes               |
-| QRCode.getModuleCount()                   | The number of modules(cells) for each orientation. [Note] call make() before this function. | function | IOS/Android | Yes         | Yes               |
-| QRCode.isDark(row,col)                    | The module at row and col is dark or not. [Note] call make() before this function. | function | IOS/Android | Yes         | Yes               |
-| QRCode.addData(data,mode)                 | Add a data to encode.                                        | function | Yes         | IOS/Android | Yes               |
-| QRCode.createDataURL(cellSize, margin)    | Generate base64 links,Helper functions for HTML. [Note] call make() before these functions. | function | Yes         | IOS/Android | Yes               |
-| QRCode.createImgTag(cellSize, margin,alt) | Generate img tag QR code,Helper functions for HTML. [Note] call make() before these functions. | function | Yes         | IOS/Android | Yes               |
-| QRCode.createSvgTag(cellSize, margin)     | Generate QR codes for svg tags,Helper functions for HTML. [Note] call make() before these functions. | function | Yes         | IOS/Android | Yes               |
-| QRCode.createTableTag(cellSize, margin)   | Generate QR codes for table tags,Helper functions for HTML. [Note] call make() before these functions. | function | Yes         | IOS/Android | Yes               |
-| QRCode.createASCII(cellSize, margin)      | Generate ASCII code,Helper functions for HTML. [Note] call make() before these functions. | function | Yes         | IOS/Android | Yes               |
+| Name                                      | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
+| ----------------------------------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
+| QRCode(typeNumber,errorCorrectionLevel)   | Create a QRCode Object.                                      | function | Yes      | IOS/Android | Yes               |
+| QRCode.stringToBytes(s)                   | Encodes a string into an array of number(byte) using any charset. This function is used by internal. Overwrite this function to encode using a multibyte charset. | function | Yes      | IOS/Android | Yes               |
+| QRCode.make()                             | Make a QR Code.                                              | function | Yes      | IOS/Android | Yes               |
+| QRCode.getModuleCount()                   | The number of modules(cells) for each orientation. [Note] call make() before this function. | function | Yes      | IOS/Android | Yes               |
+| QRCode.isDark(row,col)                    | The module at row and col is dark or not. [Note] call make() before this function. | function | Yes      | IOS/Android | Yes               |
+| QRCode.addData(data,mode)                 | Add a data to encode.                                        | function | Yes      | IOS/Android | Yes               |
+| QRCode.createDataURL(cellSize, margin)    | Generate base64 links,Helper functions for HTML. [Note] call make() before these functions. | function | Yes      | IOS/Android | Yes               |
+| QRCode.createImgTag(cellSize, margin,alt) | Generate img tag QR code,Helper functions for HTML. [Note] call make() before these functions. | function | Yes      | IOS/Android | Yes               |
+| QRCode.createSvgTag(cellSize, margin)     | Generate QR codes for svg tags,Helper functions for HTML. [Note] call make() before these functions. | function | Yes      | IOS/Android | Yes               |
+| QRCode.createTableTag(cellSize, margin)   | Generate QR codes for table tags,Helper functions for HTML. [Note] call make() before these functions. | function | Yes      | IOS/Android | Yes               |
+| QRCode.createASCII(cellSize, margin)      | Generate ASCII code,Helper functions for HTML. [Note] call make() before these functions. | function | Yes      | IOS/Android | Yes               |
 
 ## 遗留问题
 
