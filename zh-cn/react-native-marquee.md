@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-marquee</code> </h1>
@@ -75,8 +75,6 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
-
 ## 属性
 
 MarqueText组件基本上继承了TextProps，以下是附加组件：
@@ -91,6 +89,10 @@ MarqueText组件基本上继承了TextProps，以下是附加组件：
 | consecutive       | boolean  | true     | false   | 一个标志，用于启用模仿HTML字幕元素默认行为的连续模式。如果循环为false，则不生效 | yes               |
 
 ## 兼容性
+
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[<@react-native-oh-tpl/react-native-marquee> Releases](https://github.com/react-native-oh-library/react-native-marquee/releases)
 
 本文档内容基于以下版本验证通过：
 
