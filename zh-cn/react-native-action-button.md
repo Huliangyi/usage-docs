@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-action-button</code> </h1>
@@ -36,11 +36,11 @@ yarn add react-native-action-button@2.8.5
 
 ```js
 import React, { Component } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View,Text } from "react-native";
 import ActionButton from "react-native-action-button";
-import Icon from "react-native-vector-icons/Ionicons";
+// import Icon from "react-native-vector-icons/Ionicons";
 
-class App extends Component {
+export class App extends Component {
   render() {
     return (
       <View style={{ flex: 1, backgroundColor: "#f3f3f3" }}>
@@ -51,21 +51,21 @@ class App extends Component {
             title="New Task"
             onPress={() => console.log("notes tapped!")}
           >
-            <Icon name="md-create" style={styles.actionButtonIcon} />
+            <Text>1</Text>
           </ActionButton.Item>
           <ActionButton.Item
             buttonColor="#3498db"
             title="Notifications"
             onPress={() => {}}
           >
-            <Icon name="md-notifications-off" style={styles.actionButtonIcon} />
+             <Text>2</Text>
           </ActionButton.Item>
           <ActionButton.Item
             buttonColor="#1abc9c"
             title="All Tasks"
             onPress={() => {}}
           >
-            <Icon name="md-done-all" style={styles.actionButtonIcon} />
+             <Text>3</Text>
           </ActionButton.Item>
         </ActionButton>
       </View>
@@ -77,10 +77,11 @@ const styles = StyleSheet.create({
   actionButtonIcon: {
     fontSize: 20,
     height: 22,
-    color: "white",
+    color: "#000",
   },
 });
 ```
+## 约束与限制
 
 ## 兼容性
 
@@ -88,14 +89,15 @@ const styles = StyleSheet.create({
 
 1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
 2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
+3. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.400; ROM：3.0.0.25;
 
 ## 属性
 
-详情见[react-native-action-button](https://github.com/mastermoo/react-native-action-button)
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-### ActionButton:
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| 名称                      | 说明                                                                                                                                                                                                                                              | 类型     | 是否必填 | 原库平台 |  HarmonyOS 支持 |
+| Name                      |  Description                                                                                                                                                                                                                                             | Type     | Required | Platform |  HarmonyOS Support |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | -------- |
 | resetToken                | use this to reset the internal component state (expand/collapse) in a re-render cycle. Synchronize the component state.                                                                                                                           | any      | No       | /        | Yes      |
 | size                      | use this to change the size of the Button                                                                                                                                                                                                         | number   | No       | /        | Yes      |
@@ -123,7 +125,7 @@ const styles = StyleSheet.create({
 
 ### ActionButton.Item:
 
-| 名称                      | 说明                                                                       | 类型     | 是否必填 | 原库平台 |  HarmonyOS 支持 |
+| Name                      |  Description                                                                                                                                                                                                                                             | Type     | Required | Platform |  HarmonyOS Support |
 | ------------------------- | -------------------------------------------------------------------------- | -------- | -------- | -------- | -------- |
 | size                      | use this to change the size of the Button                                  | number   | No       | /        | Yes      |
 | buttonColor               | background color of the Button                                             | string   | No       | /        | Yes      |
