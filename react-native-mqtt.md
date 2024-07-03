@@ -164,7 +164,12 @@ function sendMessage() {
 | subscribe        | 订阅主题topic      | func | no       | Android、IOS | yes               |
 | unSubscribe      | 取消订阅topic      | func | no       | Android、IOS | yes               |
 | sendMessage      | 发布消息           | func | no       | Android、IOS | yes               |
+## 遗留问题
 
+## 其他
 
+## 开源协议
+
+本项目基于 [The MIT License (MIT)](https://github.com/Introvertuous/react-native-mqtt?tab=MIT-1-ov-file) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
