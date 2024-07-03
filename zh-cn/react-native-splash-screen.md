@@ -8,7 +8,7 @@
     <a href="https://github.com/crazycodeboy/react-native-splash-screen">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-native-oh-library/react-native-splash-screen/blob/master/LICENSE">
+    <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -48,7 +48,7 @@ yarn add @react-native-oh-tpl/react-native-splash-screen@file:#
 ```tsx
 
 1. 新建启动页SplashScreenPage.ets，代码如下：
-import { SplashScreen } from '@react-native-oh-tpl/react-native-splash-screen/src/main/ets/SplashScreenView'
+import { SplashScreen } from 'react-native-splash-screen'
 @Component
 export struct SplashScreenPage {
   build() {
@@ -85,12 +85,15 @@ export default class WelcomePage extends Component {
 }
 ```
 
+## 使用 Codegen
+
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
 目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `HarmonyOS`
 
 ### 在工程根目录的 `oh-package.json` 添加 overrides 字段
 
@@ -172,24 +175,20 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[Releases](https://github.com/react-native-oh-library/react-native-splash-screen/releases)
-
-本文档内容基于以下版本验证通过：
-
-1. RNOH: 0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-splash-screen/releases)
 
 
-## 方法
+## API
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 
-Name | Description | Type | Required | HarmonyOS   Support
--- | -- | -- | -- | --
-show() | 打开启动屏幕(原生方法) | Function | Yes | Yes |  
-hide() | 关闭启动屏幕 | Function | Yes | Yes |  
+Name | Description | Type | Required | Platform | HarmonyOS Support
+-- | -- | -- | -- | -- | --
+show() | 打开启动屏幕(原生方法) | void | Yes | iOS/Android | Yes  
+hide() | 关闭启动屏幕 | void | Yes | iOS/Android | Yes  
 
 
 ## 属性
@@ -216,5 +215,5 @@ hide() | 关闭启动屏幕 | Function | Yes | Yes |
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-splash-screen/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [MIT License](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE) ，请自由地享受和参与开源。
 <!-- {% endraw %} -->
