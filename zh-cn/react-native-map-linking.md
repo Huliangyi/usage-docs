@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.2.0
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-map-link</code> </h1>
@@ -108,7 +108,9 @@ export default MapLinkingDemo;
 ## 约束与限制
 
 ### 兼容性
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 电脑ROM。
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-map-linking Releases](https://github.com/react-native-oh-library/react-native-map-linking/releases/tag/1.0.1-0.0.1)
 
 本文档内容基于以下版本验证通过：
 
@@ -141,17 +143,17 @@ navigate(distLocation) | 启动当前位置到目标位置的导航 | distLocati
 ### Harmony配置Schema支持
 
 Harmony系统下需要在module.json5中配置querySchemes支持才能唤起花瓣地图，后续要唤起高德地图和百度地图，也需要将它们的scheme加到这里。
-  
+
 ```
 "querySchemes":[
   "maps"
 ]
 ```
+
   
-  
-  
+
 ### iOS配置Schema支持
-  
+
 iOS系统下需要在App的`info.plist`中配置Schema支持才能唤起地图:
 
  ```
