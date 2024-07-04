@@ -45,9 +45,9 @@ yarn add @react-native-oh-tpl/react-native-splash-screen@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 
-```tsx
+##### **新建启动页SplashScreenPage.ets**
 
-1. 新建启动页SplashScreenPage.ets，代码如下：
+```ets
 import { SplashScreen } from 'react-native-splash-screen'
 @Component
 export struct SplashScreenPage {
@@ -57,15 +57,19 @@ export struct SplashScreenPage {
     }
   }
 }
+```
 
-2. main_pages.json 内添加 `SplashScreenPage`，代码如下：
+##### **main_pages.json 内添加 `SplashScreenPage`**
+```json
 {
   "src": [
     "pages/SplashScreenPage"
   ]
 }
+```
 
-3. 修改EntryAbility.ets，添加如下代码：
+##### **修改EntryAbility.ets**
+```ets
 import { SplashScreen } from 'react-native-splash-screen'
 onWindowStageCreate(windowStage: window.WindowStage): void {
   let startWindowIcon = $r('app.media.splashIcon'); // 启动页图片
@@ -75,8 +79,10 @@ onWindowStageCreate(windowStage: window.WindowStage): void {
     super.onWindowStageCreate(windowStage);
   })
 }
+```
 
-4. 在适当的时候关闭启动屏幕（如：启动初始化完成后）:
+##### **在适当的时候关闭启动屏幕（如：启动初始化完成后）**
+```ets
 import SplashScreen from 'react-native-splash-screen';
 export default class WelcomePage extends Component {
     componentDidMount() {
@@ -175,7 +181,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-splash-screen/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-splash-screen Releases](https://github.com/react-native-oh-library/react-native-splash-screen/releases)
 
 
 ## API
