@@ -229,14 +229,14 @@ const createCard = (val, i) => <MyFlipCard key={i} val={val}/>
 | flip        |boolean|If you change default display side, you can set true to this param. If you change side, you can pass bool variable dynamically.                                          | false |no       |IOS/Android| yes               |
 |clickable     |boolean| If you want to disable click a card, you can set false to this paramicon.                                          | true  | no |IOS/Android     | yes               |
 | friction   |number| The friction of card animation      | 6|no | IOS/Android|yes               |
-| perspective |number| The amount of perspective applied to the flip transformation | 0   |no   | IOS/Android     | yes               |
+| perspective |number| The amount of perspective applied to the flip transformation | 1000   |no   | IOS/Android     | yes               |
 | flipHorizontal        |boolean| If you set true, a card flip to horizontal.           | false |no    | IOS/Android   | yes               |
 | flipVertical        |boolean| If you set false, a card not flip to vertical. If you set true both flipHorizontal and flipVertical , a card flip to diagonal.          | true  |no   |IOS/Android    | yes               |
 |onFlipStart       |function| When a card starts a flip animation, call onFlipEnd function with param.         |     NA  |no   | IOS/Android|yes               |
 |onFlipEnd      |function| When a card finishes a flip animation, call onFlipEnd function with param.        |     NA  |no   |IOS/Android| yes               |
 |alignHeight     |boolean| If you pass true to alignHeight param, the card keep height of bigger side.        |   false  |no  |IOS/Android   | yes               |
 |alignWidth        |boolean| If you pass true to alignWidth param, the card keep width of bigger side.       |   false |no  |IOS/Android    | yes               |
-|useNativeDriver       |boolean| If you pass true to useNativeDriver param, the card animation will utilize the native driver.       |   false |no |IOS/Android     | yes               |
+|useNativeDriver       |boolean| If you pass true to useNativeDriver param, the card animation will utilize the native driver.       |   true |no |IOS/Android     | yes               |
 
 
 
