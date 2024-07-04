@@ -21,21 +21,208 @@
 
 ### code-push-cli
 
-请到三方库下载并安装[code-push-cli](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-cli) 脚手架，本仓库的目的是为了适配开源的code-push-server.源库地址[code-push-cli](https://github.com/shm-open/code-push-cli)
+1.下载源库地址[code-push-cli](https://github.com/shm-open/code-push-cli)，`npm install -g @shm-open/code-push-cli`
+
+2.修改`src\lib\react-native-utils.ts`
+
+```diff
++31 if (command.platform === 'ios' || command.platform === 'harmony') {
+    ...
++49 const iOSDirectory: string = command.platform;
+    ...
+    }
+...
++530 export function getiOSHermesEnabled(platform: string,podFile: string): Promise<boolean> {
++531    let podPath = path.join(platform, 'Podfile');
+         ...
+    }
+```
+
+3.修改`src\commands\debug.ts`
+
+```diff
+class iOSDebugPlatform implements IDebugPlatform {
+    ...
+}
++class HarmonyPlatform implements IDebugPlatform {
++    private getSimulatorID(): string {
++       const output: any = simctl.list({ devices: true, silent: true });
++        const simulators: string[] = output.json.devices
++           .map((platform: any) => platform.devices)
++           .reduce((prev: any, next: any) => prev.concat(next))
++           .filter((device: any) => device.state === 'Booted')
++           .map((device: any) => device.id);
++
++       return simulators[0];
++   }
++
++   public getLogProcess(): any {
++       if (process.platform !== 'darwin') {
++           throw new Error('harmony debug logs can only be viewed on OS X.');
++       }
++
++       const simulatorID: string = this.getSimulatorID();
++        if (!simulatorID) {
++            throw new Error('No harmony simulators found. Re-run this command after starting one.');
++        }
++
++        const logFilePath: string = path.join(
++            process.env.HOME,
++            'Library/Logs/CoreSimulator',
++            simulatorID,
++            'system.log',
++        );
++        return childProcess.spawn('tail', ['-f', logFilePath]);
++    }
++
++    public normalizeLogMessage(message: string): string {
++        return message;
++    }
++}
+```
+
+4.修改`src\command-parser.ts`
+
+```diff
++341 .example(
++342    'app add MyApp harmony react-native',
++343    'Adds app "MyApp", indicating that it\'s an Harmony React Native app',
++344  )
+    ...
++437 .example('debug harmony', 'View the CodePush debug logs for the Harmony simulator');
+    ...
++838 .example(
++839     'release-cordova MyApp harmony',
++840     'Releases the Cordova Harmony project in the current working directory to the "MyApp" app\'s "Staging" deployment',
++841  )
+    ...
++941 .example(
++942      'release-react MyApp harmony',
++943      'Releases the React Native Harmony project in the current working directory to the "MyApp" app\'s "Staging" deployment',
++944   )
+```
+
+5.修改`src\command-executor.ts`
+
+```diff
++186 else if (normalizedOs === 'harmony') {
++187        os = 'Harmony';
+     }else{
+         return Promise.reject<void>(
+            new Error(
++            `"${command.os}" is an unsupported OS. Available options are "ios", "android", "windows" and "harmony".`,
+            ),
+        );
+    }
+...
+   else{
++1232    throw new Error('Platform must be either "ios","android" or "harmony".');
+    }
+...
++1216 if (platform === 'ios' || platform === 'harmony') {
+                outputFolder = path.join(platformFolder, 'www');
+       }
+...
+   else{
++1234    throw new Error('Platform must be either "ios","android" or "harmony".');
+    }
+...
+1310 switch(platform){
+        case 'android':
+        case 'ios':
++        case 'harmony':
+        case 'windows':
+        if (!bundleName) {
+            bundleName =
++             platform === 'ios' || platform === 'harmony' ? 'main.jsbundle' : `index.${platform}.bundle`;
+         }
+
+        break;
+        default:
++        throw new Error('Platform must be "android", "ios", "harmony" ,or "windows".');
+}
+...
+1405      if (platform === 'android') {
+              ...
++1416      }else if(platform === 'ios' || platform === 'harmony'){
++1417         return getiOSHermesEnabled(platform,command.podFile).then((isHermesEnabled) => {
+                ...
+             });
+            }
 
 ```
-code-push -v  // 2.6.5
-code-push login //登录
-code-push app add <AppName> harmony react-native //创建应用
-code-push app list //列出账号下所有的app
-code-push deployment ls <AppName> -k //查询部署环境的key
-code-push deployment ls <AppName> //查看 应用部署信息
+
+6.发包命令
+
+```
 code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1.0.0 测试更新>" -m //发布命令，加-m是强制更新, * 代表所有版本，例如：code-push release CodePush_Local ./bundle.harmony.js "*" --description "v1.0.0 测试更新"
 ```
 
 ### code-push-server
 
-请到三方库下载并搭建[code-push-server](https://github.com/react-native-oh-library/react-native-code-push/tree/sig/code-push-server) 服务，此库担任类似中间仓库的角色，开发者可以把更新（JS，HTML，CSS和图片）发布到这个仓库上，然后那些Apps就能查询到更新了.源库地址[code-push-server](https://github.com/shm-open/code-push-server)
+1.下载并搭建[code-push-server](https://github.com/shm-open/code-push-server) 服务
+
+2.修改`src\core\const.ts`
+
+```diff
++ export const HARMONY = 4;
++ export const HARMONY_NAME = 'Harmony';
+```
+
+3.修改`src\core\services\app-manager.ts`
+
+```diff
+import { AppError } from '../app-error';
+import {
+    ...
++    HARMONY,
++    HARMONY_NAME,
+     ...
+} from '../const';
+...
+125 else if (info.os === WINDOWS) {
+126       os = WINDOWS_NAME;
++127 }else if(info.os === HARMONY){
++128      os = HARMONY_NAME;
+   }
+...
+```
+
+4.修改`src\core\utils\security.ts`
+
+```diff
++ import { ANDROID, HARMONY, IOS } from '../const';
+...
+142   const aregex = /android\.bundle/;
+143   const aregexIOS = /main\.jsbundle/;
++144  const aregexHarmony = /harmony\.jsbundle/;
+    ...
++155 if (aregexHarmony.test(value)) {
++156    packageType = HARMONY;
++157    return false;
++158 }
+```
+
+5.修改`src\routes\apps.ts`
+
+```diff
+import {
+    ...
++    HARMONY,
++    HARMONY_NAME,
+   ....
+} from '../core/const';
+
+
+1212        else if (osName === _.toLower(WINDOWS_NAME)) {
+1213           os = WINDOWS;
++1214       } else if (osName === _.toLower(HARMONY_NAME)) {
++1215            os = HARMONY;
+            } else {
++1217            res.status(406).send('Please input os [iOS|Android|Windows|Harmony]!');
+             return;
+            }
+```
 
 ## 安装与使用
 
@@ -402,15 +589,15 @@ build() {
 
 当使用**CodePush.SyncStatus**时，codePushStatusDidChange回调函数中获取应用状态
 
-| Name                 | Description                                                         | Type     | Required | Platform    | HarmonyOS Support |
-| -------------------- | ------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| UP_TO_DATE           | 值为0，代表应用程序已完全更新到配置的部署,                                              | number   | no       | Android IOS | yes               |
-| UPDATE_INSTALLED     | 值为1，已安装可用更新，并将在syncStatusChangedCallback函数返回后立即运行或在下次应用程序恢复/重新启动时运行 | number   | no       | Android IOS | yes               |
-| UNKNOWN_ERROR        | 值为3，同步操作发现未知错误                                                      | number   | no       | Android IOS | yes               |
-| CHECKING_FOR_UPDATE  | 值为5，正在查询 CodePush 服务器是否有更新                                          | number   | no       | Android IOS | yes               |
-| AWAITING_USER_ACTION | 值为6，有更新可用，并向最终用户显示确认对话框。（仅在updateDialog使用时适用）                       | number   | no       | Android IOS | yes               |
-| DOWNLOADING_PACKAGE  | 值为7，在从 CodePush 服务器下载可用更新                                           | number   | no       | Android IOS | yes               |
-| INSTALLING_UPDATE    | 值为8，已下载可用更新并将安装                                                     | 参number数 | no       | Android IOS | yes               |
+| Name                 | Description                                                         | Type   | Required | Platform    | HarmonyOS Support |
+| -------------------- | ------------------------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
+| UP_TO_DATE           | 值为0，代表应用程序已完全更新到配置的部署,                                              | number | no       | Android IOS | yes               |
+| UPDATE_INSTALLED     | 值为1，已安装可用更新，并将在syncStatusChangedCallback函数返回后立即运行或在下次应用程序恢复/重新启动时运行 | number | no       | Android IOS | yes               |
+| UNKNOWN_ERROR        | 值为3，同步操作发现未知错误                                                      | number | no       | Android IOS | yes               |
+| CHECKING_FOR_UPDATE  | 值为5，正在查询 CodePush 服务器是否有更新                                          | number | no       | Android IOS | yes               |
+| AWAITING_USER_ACTION | 值为6，有更新可用，并向最终用户显示确认对话框。（仅在updateDialog使用时适用）                       | number | no       | Android IOS | yes               |
+| DOWNLOADING_PACKAGE  | 值为7，在从 CodePush 服务器下载可用更新                                           | number | no       | Android IOS | yes               |
+| INSTALLING_UPDATE    | 值为8，已下载可用更新并将安装                                                     | number | no       | Android IOS | yes               |
 
 
 
