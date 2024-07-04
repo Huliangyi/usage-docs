@@ -8,10 +8,11 @@
     <a href="https://github.com/ptomasroos/react-native-scrollable-tab-view">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/ptomasroos/react-native-scrollable-tab-view">
-        <img src="https://badge.fury.io/js/react-native-scrollable-tab-view.svg" alt="npm package" />
+    <a href="https://www.mit-license.org/">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
+
 
 
 > [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-scrollable-tab-view)

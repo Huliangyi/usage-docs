@@ -14,10 +14,6 @@
 </p>
 
 
-
-
-
-
 > [!tip] [Github 地址](https://github.com/leecade/react-native-swiper)
 
 ## 安装与使用
@@ -103,7 +99,7 @@ AppRegistry.registerComponent("myproject", () => SwiperComponent);
 
 2.RNOH：0.72.20; SDK:HarmonyOS NEXT Developer Preview2 B.0.73; IDE：DevEco Studio 5.0.3.29; ROM：205.0.0.18;
 
-### 属性
+## 属性
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 

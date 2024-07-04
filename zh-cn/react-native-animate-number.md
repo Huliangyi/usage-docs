@@ -8,10 +8,11 @@
         <a href="https://github.com/wkh237/react-native-animate-number">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/wkh237/react-native-animate-number">
+    <a href="https://www.mit-license.org/">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
+
 
 
 > [!TIP] [Github 地址](https://github.com/wkh237/react-native-animate-number)
@@ -144,7 +145,7 @@ export default App;
 
 ## 约束与限制
 
-## 兼容性
+### 兼容性
 
 在以下版本验证通过
 
@@ -169,6 +170,6 @@ export default App;
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/wkh237/react-native-animate-number) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://www.mit-license.org/) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
