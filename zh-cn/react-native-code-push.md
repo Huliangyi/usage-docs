@@ -23,17 +23,21 @@
 
 1.三方库下载[code-push-cli](https://github.com/react-native-oh-library/code-push-cli)
 
-2.npm install <code-push-cli文件夹目录>
+2.npm install -g <code-push-cli文件夹目录>
+
+3.常用命令：
 
 ```
-code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1.0.0 测试更新>" -m //发布命令，加-m是强制更新, * 代表所有版本，例如：code-push release CodePush_Local ./bundle.harmony.js "*" --description "v1.0.0 测试更新"
+code-push -v
+code-push login <服务器地址>
+code-push app list //列出账号下面的所有app
+code-push app add <apppname> harmony react-native //创建应用
+code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1.0.0 测试更新>" -m //发包命令，加-m是强制更新, * 代表所有版本，例如：code-push release CodePush_Local ./bundle.harmony.js "*" --description "v1.0.0 测试更新"
 ```
 
 ### code-push-server
 
-1.三方库下载并搭建[code-push-server](https://github.com/react-native-oh-library/code-push-server) 服务
-
-2.如果想要私有化部署，请参考文献 [code-push-server的私有化部署](https://blog.csdn.net/liuxingyuzaixian/article/details/100976199/)
+三方库下载并搭建[code-push-server](https://github.com/react-native-oh-library/code-push-server) 服务
 
 ## 安装与使用
 
