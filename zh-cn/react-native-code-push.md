@@ -21,7 +21,7 @@
 
 ### code-push-cli
 
-1.三方库下载[code-push-cli](https://github.com/react-native-oh-library/code-push-cli)
+1.下载[code-push-cli](https://github.com/react-native-oh-library/code-push-cli)
 
 2.npm install -g <code-push-cli文件夹目录>
 
@@ -37,7 +37,7 @@ code-push release <AppName> <bundle.harmony.js> "<版本号>" --description "<v1
 
 ### code-push-server
 
-三方库下载并搭建[code-push-server](https://github.com/react-native-oh-library/code-push-server) 服务
+下载并搭建[code-push-server](https://github.com/react-native-oh-library/code-push-server) 服务
 
 ## 安装与使用
 
