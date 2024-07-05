@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 # 贡献文档
 
 非常欢迎您贡献文档，我们鼓励开发者以各种方式参与文档反馈和贡献。您可以对现有文档进行评价、简单更改、反馈文档质量问题、贡献您的原创内容。
@@ -21,7 +22,7 @@
 
 新增 HarmonyOS 化 RN 三方库使用文档：
 
-1. 参考[文档](https://react-native-oh-library.gitee.io/docs/#/zh-cn/third-party?id=%e4%b8%89%e6%96%b9%e5%ba%93%e5%88%86%e7%b1%bb)将三方库按纯 JS 库/JS 库/原生库进行分类，并且根据[模板](/zh-cn/model.md)撰写不同类型的使用文档，然后放入 `/zh-cn` 目录下。
+1. 参考[文档](https://gitee.com/react-native-oh-library/docs/blob/master/zh-cn/third-party.md)将三方库按纯 JS 库/JS 库/原生库进行分类，并且根据[模板](/zh-cn/model.md)撰写不同类型的使用文档，然后放入 `/zh-cn` 目录下。
 
 2. 文档命名样例：
 
@@ -46,3 +47,5 @@ react-native-pager-view -> react-native-pager-view.md
    `commit 信息模板`
    [Issues: #I8K7DK] 新增 react-native-svg 文档
    ```
+
+<!-- {% endraw %} -->

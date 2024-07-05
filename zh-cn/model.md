@@ -1,8 +1,9 @@
+<!-- {% raw %} -->
 # 文档模板(删除)
 
 > [!ATTENTION] 使用模板时请将后面带有 (删除) 的语句删除。<>内是需要修改的内容。(删除)
 
-> 模板版本：v0.2.0
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code><原库 npm 包名></code> </h1>
@@ -17,7 +18,7 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/<鸿蒙化源码仓地址>)
+> [!TIP] [Github 地址](https://github.com/< HarmonyOS 化源码仓地址>)
 
 如：
 
@@ -76,16 +77,19 @@ const App = () => {
 };
 
 export default App;
-
 ```
+
+## 使用 Codegen（如本库已适配了 Codegen ）
+
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides字段
+### 在工程根目录的 `oh-package.json` 添加 overrides 字段
 
 ```json
 {
@@ -128,24 +132,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/<Package_Name>": "file:../../node_modules/@react-native-oh-tpl/<Package_Name>/harmony/<xxx>"
-    // 提示: "@react-native-oh-tpl/react-native-safe-area-context": "file:../../node_modules/@react-native-oh-tpl/react-native-safe-area-context/harmony/safe_area"（删除）
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 ### 配置 CMakeLists 和引入 xxxPackge
 
@@ -206,11 +193,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-**提示：ArkTs侧引入 Fabric 组件**（删除）
+**提示：ArkTs 侧引入 Fabric 组件**（删除）
 
-### 在 ArkTs 侧引入 xxx 组件（若需要运行ArkTs版本）
+### 在 ArkTs 侧引入 xxx 组件（若需要运行 ArkTs 版本）
 
-> [!WARNING] Deprecated！该库已接入CAPI。（若已经CAPI化则需要加上这行）
+> [!WARNING] Deprecated！该库已接入 CAPI。（若已经 CAPI 化则需要加上这行）
 
 找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
@@ -224,13 +211,25 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 + if (ctx.componentName === SAFE_AREA_VIEW_TYPE) {
 +   SafeAreaView({
 +     ctx: ctx.rnComponentContext,
-+     tag: ctx.tag,
-+     buildCustomComponent: buildCustomRNComponent
++     tag: ctx.tag
 +   })
 + }
 ...
 }
 ...
+```
+
+> [!TIP] 本库使用了混合方案，需要添加组件名。（如使用混合方案）
+
+在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
+
+```diff
+const arkTsComponentNames: Array<string> = [
+  SampleView.NAME,
+  GeneratedSampleView.NAME,
+  PropsDisplayer.NAME,
++ RNC_VIDEO_TYPE
+  ];
 ```
 
 **提示：TurboModule**（删除）
@@ -268,7 +267,7 @@ ohpm install
 
 ### 兼容性
 
-**已发Releases的库**（删除）
+**已发 Releases 的库**（删除）
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -276,7 +275,7 @@ ohpm install
 
 提示：[@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)（删除）
 
-**未发Releases使用原库的库**（删除）
+**未发 Releases 使用原库的库**（删除）
 
 本文档内容基于以下版本验证通过：
 
@@ -290,7 +289,7 @@ ohpm install
 
 （填入相关权限配置）
 
-**以下属性、静态方法、API 需要检查说明中手机平台描述，例如已支持鸿蒙的接口并且说明中提到 ios 和 android，那么需要检查是否补充 harmony 进到描述中。示例如下（删除）**
+**以下属性、静态方法、API 需要检查说明中手机平台描述，例如已支持 HarmonyOS 的接口并且说明中提到 ios 和 android，那么需要检查是否补充 harmony 进到描述中。示例如下（删除）**
 
 ```
 // 原描述
@@ -343,3 +342,5 @@ Needed for Android and harmony to work properly with assets, iOS will ignore it.
 本项目基于 [XXX License (XXX)](https://github.com/xxx/xxx/blob/main/LICENSE.md) ，请自由地享受和参与开源。
 
 例子：本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。(删除)
+
+<!-- {% endraw %} -->

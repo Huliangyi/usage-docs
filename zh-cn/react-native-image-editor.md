@@ -1,4 +1,5 @@
-> 模板版本：v0.1.3
+<!-- {% raw %} -->
+> 模板版本：V0.2.1
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/image-editor</code> </h1>
@@ -36,18 +37,166 @@ yarn add @react-native-oh-tpl/image-editor@file:#
 > [!TIP] 使用时 import 的库名不变。
 
 ```js
+import React, { Component } from "react";
+import {
+  Image,
+  ScrollView,
+  Text,
+  View,
+  StyleSheet,
+  Button,
+  Alert,
+  KeyboardAvoidingView,
+} from "react-native";
+
 import ImageEditor from "@react-native-community/image-editor";
 
-ImageEditor.cropImage(uri, cropData).then((result) => {
-  console.log("Cropped image uri:", result);
+export interface Props {
+  // noop
+}
+
+interface Size {
+  width: number;
+  height: number;
+}
+
+interface State {
+  photoUri: any;
+  photoWidth: number;
+  photoHeight: number;
+  croppedImageURI: string | null;
+  targetSize?: Size;
+  cropHorizontal: boolean;
+}
+
+export default class ImageEditor extends Component<Props, State> {
+  constructor(props: Props) {
+    super(props);
+    this.state = {
+      photoUri: "https://octodex.github.com/images/OctoAsians_dex_Full.png",
+      photoWidth: 896,
+      photoHeight: 896,
+      croppedImageURI: null,
+      targetSize: {
+        width: 0,
+        height: 0,
+      },
+      cropHorizontal: false,
+    };
+  }
+
+  _crop = async () => {
+    let cropData = {
+      offset: { x: 100, y: 100 },
+      size: { width: 300, height: 300 },
+      quality: 1,
+      format: "jpeg",
+    };
+    if (
+      cropData.size.width + cropData.offset.x > this.state.photoWidth ||
+      cropData.size.height + cropData.offset.y > this.state.photoHeight
+    ) {
+      Alert.alert("The cropped size exceeds the original size");
+      return;
+    }
+    const croppedImageURI = await ImageEditor.cropImage(
+      this.state.photoUri,
+      cropData
+    );
+    if (croppedImageURI) {
+      this.setState({
+        croppedImageURI,
+        targetSize: {
+          width: cropData.size.width,
+          height: cropData.size.height,
+        },
+      });
+
+      if (this.state.targetSize.width >= this.state.targetSize.height) {
+        this.setState({
+          cropHorizontal: true,
+        });
+      } else {
+        this.setState({
+          cropHorizontal: false,
+        });
+      }
+    }
+  };
+
+  render() {
+    const {
+      photoUri,
+      photoWidth,
+      photoHeight,
+      croppedImageURI,
+      targetSize,
+      cropHorizontal,
+    } = this.state;
+    return (
+      <KeyboardAvoidingView behavior="position">
+        <ScrollView>
+          <ScrollView style={{ height: photoHeight }} horizontal={true}>
+            <Image
+              source={{ uri: photoUri }}
+              style={{ width: photoWidth, height: photoHeight }}
+            />
+          </ScrollView>
+          {croppedImageURI ? (
+            <ScrollView
+              style={{ height: targetSize?.height }}
+              horizontal={cropHorizontal}
+            >
+              <Image
+                source={{ uri: croppedImageURI }}
+                style={{ width: targetSize?.width, height: targetSize?.height }}
+              />
+            </ScrollView>
+          ) : (
+            <Text>未生成图片</Text>
+          )}
+          <View style={styles.button}>
+            <Text>{croppedImageURI}</Text>
+            <Button title="确定" onPress={() => this._crop()} />
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    );
+  }
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  button: {
+    padding: 10,
+  },
+  flex: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    alignItems: "center",
+  },
 });
 ```
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+
+### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+
+```json
+{
+  ...
+  "overrides": {
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+}
+```
 
 ### 引入原生端代码
 
@@ -64,8 +213,8 @@ ImageEditor.cropImage(uri, cropData).then((result) => {
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-image-editor": "file:../../node_modules/@react-native-oh-tpl/image-editor/harmony/image_editor.har"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/image-editor": "file:../../node_modules/@react-native-oh-tpl/image-editor/harmony/image_editor.har"
   }
 ```
 
@@ -80,71 +229,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-image-editor": "file:../../node_modules/@react-native-oh-tpl/image-editor/harmony/image_editor"
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
-
-### 配置 CMakeLists 和引入ImageEditorPackage
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: add_package_subdirectories
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-image-editor/src/main/cpp" ./image-editor)
-# RNOH_END: add_package_subdirectories
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: link_packages
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_image_editor)
-# RNOH_END: link_packages
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "ImageEditorPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<ImageEditorPackage>(ctx)
-    };
-}
-```
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 ### 在 ArkTs 侧引入 ImageEditorPackage
 
@@ -152,7 +237,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-+ import {ImageEditorPackage} from "rnoh-image-editor/ts";
++ import {ImageEditorPackage} from "@react-native-oh-tpl/image-editor/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -178,30 +263,39 @@ ohpm install
 ## 约束与限制
 
 ### 兼容性
+
 本文档内容基于以下版本验证通过：
 
-RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 4.1.1.700; ROM：2.0.0.72;
+RNOH：0.72.20; SDK：HarmonyOS-NEXT-DB1; IDE：DevEco Studio 5.0.3.200; ROM：2.0.0.13;
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[Releases](https://github.com/react-native-oh-library/react-native-image-editor/releases)
 
 ## API
 
-| Name      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Platform    | HarmonyOS Support |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------- |
-| cropImage | Crop the image specified by the URI param. If URI points to a remote image, it will be downloaded automatically. If the image cannot be loaded/downloaded, the promise will be rejected.<br/><br/>If the cropping process is successful, the resultant cropped image will be stored in the cache path, and the CropResult returned in the promise will point to the image in the cache path. ⚠️ Remember to delete the cropped image from the cache path when you are done with it. | ios/Android | yes               |
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
-cropData
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| 名称          | 类型                              | 说明                                                                                                                                                                                                      | 是否必填 | 原库平台 | 鸿蒙支持 |
-| ------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- |
-| `offset`      | { x: number, y: number }          | The top-left corner of the cropped image, specified in the original image's coordinate space                                                                                                              | yes      | All      | yes      |
-| `size`        | { width: number, height: number } | Size (dimensions) of the cropped image                                                                                                                                                                    | yes      | All      | yes      |
-| `displaySize` | { width: number, height: number } | Size to which you want to scale the cropped image                                                                                                                                                         | no       | All      | yes      |
-| `resizeMode`  | 'contain' \| 'cover' \| 'stretch' | Resizing mode to use when scaling the image**Default value**: `'cover'`                                                                                                                                   | no       | All      | yes      |
-| `quality`     | number                            | A value in range `0.0` - `1.0` specifying compression level of the result image. `1` means no compression (highest quality) and `0` the highest compression (lowest quality)<br/>**Default value**: `0.9` | no       | All      | yes      |
-| `format`      | 'jpeg' \| 'png' \| 'webp'         | The format of the resulting image.<br/>**Default value**: based on the provided image;<br/>if value determination is not possible, `'jpeg'` will be used as a fallback.                                   | no       | All      | yes      |
+| Name      | Type    | Description                                                  | Platform    | HarmonyOS Support |
+| --------- | -------- | ------------------------------------------------------------ | ----------- | ----------------- |
+| cropImage | function | Crop the image specified by the URI param. If URI points to a remote image, it will be downloaded automatically. If the image cannot be loaded/downloaded, the promise will be rejected.<br/><br/>If the cropping process is successful, the resultant cropped image will be stored in the cache path, and the CropResult returned in the promise will point to the image in the cache path. ⚠️ Remember to delete the cropped image from the cache path when you are done with it. | ios/Android | yes               |
 
-##
+## 属性
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+**cropData**
+
+| Name          | Value                             | Type   | Description                                                                                                                                                                                               | Required | Platform | HarmonyOS Support |
+| ------------- | --------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `offset`      | { x: number, y: number }          | object | The top-left corner of the cropped image, specified in the original image's coordinate space                                                                                                              | yes      | All      | yes               |
+| `size`        | { width: number, height: number } | object | Size (dimensions) of the cropped image                                                                                                                                                                    | yes      | All      | yes               |
+| `displaySize` | { width: number, height: number } | object | Size to which you want to scale the cropped image                                                                                                                                                         | no       | All      | yes               |
+| `resizeMode`  | 'contain' \| 'cover' \| 'stretch' | string | Resizing mode to use when scaling the image**Default value**: `'cover'`                                                                                                                                   | no       | All      | yes               |
+| `quality`     | 0.0 - 1.0                         | number | A value in range `0.0` - `1.0` specifying compression level of the result image. `1` means no compression (highest quality) and `0` the highest compression (lowest quality)<br/>**Default value**: `0.9` | no       | All      | yes               |
+| `format`      | 'jpeg' \| 'png' \| 'webp'         | string | The format of the resulting image.<br/>**Default value**: based on the provided image;<br/>if value determination is not possible, `'jpeg'` will be used as a fallback.                                   | no       | All      | yes               |
 
 ## 遗留问题
 
@@ -210,3 +304,4 @@ cropData
 ## 开源协议
 
 本项目基于 [ [The MIT License (MIT)]](https://github.com/callstack/react-native-image-editor/blob/master/LICENSE) ，请自由地享受和参与开源。
+<!-- {% endraw %} -->

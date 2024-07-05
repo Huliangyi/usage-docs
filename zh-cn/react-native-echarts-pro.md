@@ -1,10 +1,11 @@
-模板版本：v0.1.3
+<!-- {% raw %} -->
+模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-echarts-pro</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-echarts-pro">
+    <a href="https://github.com/supervons/react-native-echarts-pro/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -82,7 +83,7 @@ export default function RNEPDemo() {
 
 ## Link
 
-本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-webview 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-webview 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[@react-native-oh-tpl/react-native-webview 文档的 Link 章节](/zh-cn/react-native-webview.md)进行引入
 
@@ -90,7 +91,7 @@ export default function RNEPDemo() {
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 ## 属性
 
@@ -119,11 +120,12 @@ export default function RNEPDemo() {
 
 ## 遗留问题
 
-- [ ] setNewOption/getInstance/dispatchAction 这三个实例方法依赖于 react-native-webview 的 postMessage 方法，react-native-webview暂未实现这个方法，所以暂不支持 [issue#17](https://github.com/react-native-oh-library/react-native-webview/issues/17)
-- [ ] fontFamilies自定义字体属性未生效，该属性需要将字体文件转为base64字符串，拼接在html中的style标签中使用，经验证，这种用法在react-native-webview的最小化demo也不生效，一旦有base64字体加载，就会白屏并无法触发loadEnd，而原生鸿蒙webview上显示正常 [issues#20](https://github.com/react-native-oh-library/react-native-webview/issues/20)
+- [ ] fontFamilies自定义字体属性未生效，该属性需要将字体文件转为base64字符串，拼接在html中的style标签中使用，经验证，这种用法在react-native-webview的最小化demo也不生效，一旦有base64字体加载，就会白屏并无法触发loadEnd，而原生 HarmonyOS webview上显示正常 [issues#20](https://github.com/react-native-oh-library/react-native-webview/issues/20)
 
 ## 其他
 
 ## 开源协议
 
 本项目基于 [MIT License](https://github.com/oblador/react-native-progress/blob/master/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

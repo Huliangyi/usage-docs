@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 > 模板版本：v0.2.1
 
 <p align="center">
@@ -20,7 +21,7 @@
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-barcode-builder)
 
 ## 安装与使用
-1、库依赖的@react-native-community/art停止维护，与鸿蒙侧不兼容，需引入@react-native-oh-tpl/react-native-svg 的原生端代码，请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/zh-cn/react-native-svg.md#link)进行引入。
+1、库依赖的@react-native-community/art停止维护，与 HarmonyOS 侧不兼容，需引入@react-native-oh-tpl/react-native-svg 的原生端代码，请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/zh-cn/react-native-svg.md#link)进行引入。
 
 2、请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-barcode-builder](https://github.com/react-native-oh-library/react-native-barcode-builder/releases)，并下载适用版本的 tgz 包。
 
@@ -109,7 +110,7 @@ export const BarcodeBuilderExample = () => {
 
 ## Link
 
-本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/zh-cn/react-native-svg.md#link)进行引入
 
@@ -133,19 +134,22 @@ export const BarcodeBuilderExample = () => {
 
 该库为UI组件库，通过配置属性标签，实现对应的功能。
 
-| Name        |  Type       |Description                                                  | Default |Required |Platform      | HarmonyOS Support |
-| ----------- | -------------------------------------------------- | ------------ | ----------------- |-----------------|------- |-----|
-| value        |string|What the barcode stands for. | NA |yes      |IOS/Android| yes               |
-|format     |string | Which barcode type to use.     [learn more](https://github.com/lindell/JsBarcode#supported-barcodes)                                       | CODE128   | no |IOS/Android     | yes               |
-| width   |number| Width of a single bar.       | 2|no | IOS/Android|yes               |
-| height |number|Height of the barcode. | 100   |no   | IOS/Android     | yes               |
-| text        |string| Override text that is displayed.           | NA |no    | IOS/Android   | yes               |
-| lineColor        |string| Color of the bars and text.          |  #000000  |no   |IOS/Android    | yes               |
-|background       |string| Background color of the barcode.        |     #ffffff  |no   | IOS/Android|yes               |
-|onError      |function| Handler for invalid barcode of selected format.       |     NA  |no   |IOS/Android| yes               |
+| Name        |  Type       |Description  |Required |Platform      | HarmonyOS Support |
+| ----------- | -------------------------------------------------- | ------------  |-----------------|------- |-----|
+| value        |string|What the barcode stands for.  |yes      |IOS/Android| yes               |
+|format     |string | Which barcode type to use.     [learn more](https://github.com/lindell/JsBarcode#supported-barcodes) | no |IOS/Android     | yes               |
+| width   |number| Width of a single bar.       |no | IOS/Android|yes               |
+| height |number|Height of the barcode.   |no   | IOS/Android     | yes               |
+| text        |string| Override text that is displayed.    |no    | IOS/Android   | yes               |
+| lineColor        |string| Color of the bars.    |no   |IOS/Android    | yes               |
+| textColor        |string| Color of the text.    |no   |IOS/Android    | yes               |
+|background       |string| Background color of the barcode.   |no   | IOS/Android|yes               |
+|onError      |function| Handler for invalid barcode of selected format.   |no   |IOS/Android| yes               |
 
 
 ## 开源协议
 
 本项目基于 [The Apache License (Apache)](https://github.com/wonsikin/react-native-barcode-builder/blob/master/LICENSE) ，请自由地享受和参与开源。
 
+
+<!-- {% endraw %} -->

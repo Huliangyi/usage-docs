@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 > 模板版本：v0.1.3
 
 <p align="center">
@@ -113,7 +114,7 @@ export default example;
 
 ### React-navite-check-box:
 
-| 名称                   | 说明                                                                                                                  | 类型                      | 是否必填 | 原库平台    | 鸿蒙支持 |
+| 名称                   | 说明                                                                                                                  | 类型                      | 是否必填 | 原库平台    |  HarmonyOS 支持 |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------- | ----------- | -------- |
 | style                  | Custom style checkbox                                                                                                 | ViewPropTypes.style       | No       | Android/IOS | Yes      |
 | leftText               | Custom left Text                                                                                                      | PropTypes.string          | No       | Android/IOS | Yes      |
@@ -137,3 +138,5 @@ export default example;
 ## 开源协议
 
 本项目基于 [MIT License](https://github.com/crazycodeboy/react-native-check-box/blob/master/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

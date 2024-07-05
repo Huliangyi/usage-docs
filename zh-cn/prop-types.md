@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 > 模板版本：v0.1.3
 
 <p align="center">
@@ -60,7 +61,7 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 
 #### 属性
 
-| 名称        | 说明                                                 | 类型      | 是否必填 | 鸿蒙支持 |
+| 名称        | 说明                                                 | 类型      | 是否必填 |  HarmonyOS 支持 |
 | ----------- | ---------------------------------------------------- | --------- | -------- | -------- |
 | any         | 约束属性为任意类型                                   | Attribute | NO       | yes      |
 | array       | 约束属性为数组类型                                   | Attribute | NO       | yes      |
@@ -88,3 +89,5 @@ optionalEnum: PropTypes.oneOf(['News', 'Photos']),
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/facebook/prop-types/blob/v15.8.1/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

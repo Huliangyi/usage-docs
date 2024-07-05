@@ -1,7 +1,8 @@
+<!-- {% raw %} -->
 > 模板版本：v0.2.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-scrollable-tabview</code></h1>
+  <h1 align="center"> <code>react-native-scrollable-tabview</code> </h1>
 </p>
 <p align="center">
     <a href="https://github.com/itenl/react-native-scrollable-tabview">
@@ -17,10 +18,7 @@
 
 ## 安装与使用
 
-
 进入到工程目录并输入以下命令：
-
->[!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
@@ -207,3 +205,5 @@ clearStacks(callback:   function.optional) | 清空栈以及相关状态   (Tabs
 本项目基于 [The MIT License (MIT)](https://github.com/itenl/react-native-scrollable-tabview/blob/main/LICENSE) ，请自由地享受和参与开源。
 
 
+
+<!-- {% endraw %} -->

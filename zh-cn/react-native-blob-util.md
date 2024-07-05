@@ -1,4 +1,5 @@
-> 模板版本：v0.1.3
+<!-- {% raw %} -->
+> 模板版本：v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>react-native-blob-util</code> </h1>
@@ -63,7 +64,7 @@ export default function BlobUtilDemo() {
     await ReactNativeBlobUtil.fs.createFile(
       result + "/text.txt",
       "123456",
-      "utf8",
+      "utf8"
     );
   };
 
@@ -75,7 +76,7 @@ export default function BlobUtilDemo() {
     await ReactNativeBlobUtil.fs.createFile(
       result + "/text.txt",
       [102, 111, 111],
-      "ascii",
+      "ascii"
     );
   };
 
@@ -92,7 +93,7 @@ export default function BlobUtilDemo() {
     ReactNativeBlobUtil.fs.writeFile(
       result + "/text.txt",
       "Try to write str",
-      "utf8",
+      "utf8"
     );
   };
 
@@ -132,7 +133,7 @@ export default function BlobUtilDemo() {
 
   const mkdir = () => {
     ReactNativeBlobUtil.fs.mkdir(
-      ReactNativeBlobUtil.fs.dirs.DocumentDir + "/" + mkdirParam,
+      ReactNativeBlobUtil.fs.dirs.DocumentDir + "/" + mkdirParam
     );
   };
 
@@ -148,7 +149,7 @@ export default function BlobUtilDemo() {
     ReactNativeBlobUtil.fs.writeFile(
       result + "/text.txt",
       [102, 111, 111],
-      "ascii",
+      "ascii"
     );
   };
 
@@ -177,7 +178,7 @@ export default function BlobUtilDemo() {
       result + "/text.txt",
       result + "/text1.txt",
       2,
-      5,
+      5
     );
   };
 
@@ -412,9 +413,20 @@ const styles = StyleSheet.create({
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+
+### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+
+```
+{
+  ...
+  "overrides": {
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+}
+```
 
 ### 引入原生端代码
 
@@ -431,8 +443,8 @@ const styles = StyleSheet.create({
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-blob-util": "file:../../node_modules/@react-native-oh-tpl/react-native-blob-util/harmony/blobUtil.har"
+     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/rnoh-blob-util": "file:../../node_modules/@react-native-oh-tpl/react-native-blob-util/harmony/blobUtil.har"
   }
 ```
 
@@ -447,71 +459,8 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-blob-util": "file:../../node_modules/@react-native-oh-tpl/react-native-blob-util/harmony/blobUtil"
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
-
-### 配置 CMakeLists 和引入 BlobUtilPackage
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: add_package_subdirectories
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-blob-util/src/main/cpp" ./blobUtil)
-# RNOH_END: add_package_subdirectories
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: link_packages
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_blob_util)
-# RNOH_END: link_packages
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "BlobUtilPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<BlobUtilPackage>(ctx)
-    };
-}
-```
 
 ### 在 ArkTs 侧引入 BlobUtilPackage
 
@@ -519,7 +468,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-+ import {BlobUtilPackage} from 'rnoh-blob-util/ts';
++ import {BlobUtilPackage} from '@react-native-oh-tpl/rnoh-blob-util/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -548,7 +497,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-blob-util Releases](https://github.com/react-native-blob-util/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-blob-util Releases](https://github.com/react-native-oh-library/react-native-blob-util/releases)
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18
 
 ## API
 
@@ -608,8 +561,8 @@ ohpm install
 
 | Name          | Description | Required | Platform    | HarmonyOS Support |
 | ------------- | ----------- | -------- | ----------- | ----------------- |
-| getCookies    | 获取cookie  | No       | IOS/Android | No                |
-| removeCookies | 删除cookie  | No       | IOS/Android | No                |
+| getCookies    | 获取 cookie | No       | IOS/Android | No                |
+| removeCookies | 删除 cookie | No       | IOS/Android | No                |
 
 #### Session API
 
@@ -644,3 +597,5 @@ ohpm install
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-blob-util/blob/master/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

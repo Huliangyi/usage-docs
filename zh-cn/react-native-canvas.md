@@ -1,4 +1,5 @@
-模板版本：v0.1.3
+<!-- {% raw %} -->
+模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-canvas</code> </h1>
@@ -29,6 +30,11 @@ npm install react-native-canvas@0.1.39
 yarn add react-native-canvas@0.1.39
 ```
 
+[!TIP] 如果依赖未完全安装，请执行：
+```bash
+npm install --save-dev @type/react-native-canvas@0.1.39
+```
+
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
@@ -39,7 +45,7 @@ import { View, StyleSheet, Text, ScrollView } from "react-native";
 import Canvas, {
   Image as CanvasImage,
   CanvasRenderingContext2D,
-  Path2D,
+  Path2D
 } from "react-native-canvas";
 
 const CanvasDemo = () => {
@@ -123,7 +129,7 @@ export default CanvasDemo;
 
 ## Link
 
-本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-webview 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-webview 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[@react-native-oh-tpl/react-native-webview 文档的 Link 章节](https://gitee.com/zhanghao2519/usage-docs/blob/master/zh-cn/react-native-webview.md)进行引入
 
@@ -131,7 +137,7 @@ export default CanvasDemo;
 
 在以下版本验证通过
 
-1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.700; ROM：2.0.0.72;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 ## 属性
 
@@ -150,3 +156,5 @@ export default CanvasDemo;
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/iddan/react-native-canvas/blob/master/license.txt) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

@@ -1,4 +1,5 @@
-> 模板版本：v0.1.3
+<!-- {% raw %} -->
+> 模板版本：v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-intersection-observer</code> </h1>
@@ -81,7 +82,7 @@ export default App;
 
 在下述版本验证通过：
 
-RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 #### 组件及属性
 
@@ -89,9 +90,9 @@ RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1
 
 详情请查看[react-native-intersection-observer](https://github.com/zhbhun/react-native-intersection-observer/blob/master/README.md)
 
-如下是已经鸿蒙化的属性：
+如下是已经 HarmonyOS 化的属性：
 
-> [!tip] "鸿蒙支持"列为 yes 的属性表示支持鸿蒙平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
+> [!tip] " HarmonyOS 支持"列为 yes 的属性表示支持 HarmonyOS 平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
 
 #### **IOScrollView** **组件**
 
@@ -99,9 +100,9 @@ RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1
 
 Props: Inherits [ScrollView Props](https://reactnative.dev/docs/scrollview#props)
 
-| Name       | Description   | Type                                                         | Default   | Require | HarmonyOS Support |
-| ---------- | ------------- | ------------------------------------------------------------ | --------- | ------- | ----------------- |
-| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | undefined | false   | yes               |
+| Name       | Description   | Type                                                         | Required | HarmonyOS Support |
+| ---------- | ------------- | ------------------------------------------------------------ | -------- | ----------------- |
+| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | false    | yes               |
 
 Methods: Inherits [ScrollView Methods](https://reactnative.dev/docs/scrollview#methods)
 
@@ -111,9 +112,9 @@ Methods: Inherits [ScrollView Methods](https://reactnative.dev/docs/scrollview#m
 
 Props: Inherits [FlatList Props](https://reactnative.dev/docs/flatlist#props)
 
-| Name       | Description   | Type                                                         | Default   | Require | HarmonyOS Support |
-| ---------- | ------------- | ------------------------------------------------------------ | --------- | ------- | ----------------- |
-| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | undefined | false   | yes               |
+| Name       | Description   | Type                                                         | Required | HarmonyOS Support |
+| ---------- | ------------- | ------------------------------------------------------------ | -------- | ----------------- |
+| rootMargin | `root margin` | { top: number; left: number; right: number; bottom: number } | false    | yes               |
 
 Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#methods)
 
@@ -121,12 +122,12 @@ Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#metho
 
 #### 此组件有以下属性:
 
-| Name        | Description                                                                                                                                     | Type                        | Default | Require | HarmonyOS Support |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ------- | ------- | ----------------- |
-| as          | `Render the wrapping element as this element. Defaults to `View`.`                                                                              | `ComponentType`             | View    | false   | yes               |
-| children    | Children expects a plain child, to have the `<InView />` deal with the wrapping element.                                                        | ReactNode                   |         | true    | yes               |
-| triggerOnce | Only trigger this method once.                                                                                                                  | boolean                     | false   | false   | yes               |
-| onChange    | Call this function whenever the in view state changes. It will receive the `inView` boolean, alongside the current `IntersectionObserverEntry`. | `(inView: boolean) => void` |         | false   | yes               |
+| Name        | Description                                                  | Type                        | Required | HarmonyOS Support |
+| ----------- | ------------------------------------------------------------ | --------------------------- | -------- | ----------------- |
+| as          | `Render the wrapping element as this element. Defaults to `View`.` | `ComponentType`             | false    | yes               |
+| children    | Children expects a plain child, to have the `<InView />` deal with the wrapping element. | ReactNode                   | true     | yes               |
+| triggerOnce | Only trigger this method once.                               | boolean                     | false    | yes               |
+| onChange    | Call this function whenever the in view state changes. It will receive the `inView` boolean, alongside the current `IntersectionObserverEntry`. | `(inView: boolean) => void` | false    | yes               |
 
 ## 遗留问题
 
@@ -135,3 +136,5 @@ Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#metho
 ## 开源协议
 
 本项目基于 [MIT License](https://github.com/react-native-oh-library/react-native-intersection-observer/blob/sig/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

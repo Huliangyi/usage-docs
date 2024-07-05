@@ -1,4 +1,5 @@
-> 模板版本：v0.1.3
+<!-- {% raw %} -->
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-maps</code> </h1>
@@ -43,14 +44,11 @@ yarn add @react-native-oh-tpl/react-native-maps@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
-import React from 'react';
-import {StyleSheet, View, Text, Dimensions} from 'react-native';
+import React from "react";
+import { StyleSheet, View, Text, Dimensions } from "react-native";
+import MapView, { Circle, Polygon, Polyline, Marker } from "react-native-maps";
 
-import MapView, {Circle, Polygon, Polyline} from 'react-native-maps';
-import flagBlueImg from './assets/flag-blue.png';
-import flagPinkImg from './assets/flag-pink.png';
-
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
 
 const ASPECT_RATIO = width / height;
 const LATITUDE = 39.9;
@@ -64,7 +62,7 @@ class Overlays extends React.Component<any, any> {
     super(props);
 
     this.state = {
-	  marker1: true,
+      marker1: true,
       region: {
         latitude: LATITUDE,
         longitude: LONGITUDE,
@@ -114,23 +112,23 @@ class Overlays extends React.Component<any, any> {
   }
 
   render() {
-    const {region, circle, polygon, polyline} = this.state;
+    const { region, circle, polygon, polyline } = this.state;
     return (
       <View style={styles.container}>
         <MapView
           provider={this.props.provider}
           style={styles.map}
-          initialRegion={region}>
+          initialRegion={region}
+        >
           <Marker
-            onPress={() => this.setState({marker1: !this.state.marker1})}
+            onPress={() => this.setState({ marker1: !this.state.marker1 })}
             coordinate={{
               latitude: LATITUDE + SPACE,
               longitude: LONGITUDE - SPACE,
             }}
-            centerOffset={{x: -42, y: -60}}
-            anchor={{x: 0.84, y: 1}}
+            centerOffset={{ x: -42, y: -60 }}
+            anchor={{ x: 0.84, y: 1 }}
             opacity={0.6}
-            image={this.state.marker1 ? flagBlueImg : flagPinkImg}
           />
           <Circle
             center={circle.center}
@@ -166,42 +164,53 @@ class Overlays extends React.Component<any, any> {
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
-    justifyContent: 'flex-end',
-    alignItems: 'center',
+    justifyContent: "flex-end",
+    alignItems: "center",
   },
   map: {
     ...StyleSheet.absoluteFillObject,
   },
   bubble: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.7)',
+    backgroundColor: "rgba(255,255,255,0.7)",
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderRadius: 20,
   },
   latlng: {
     width: 200,
-    alignItems: 'stretch',
+    alignItems: "stretch",
   },
   button: {
     width: 80,
     paddingHorizontal: 12,
-    alignItems: 'center',
+    alignItems: "center",
     marginHorizontal: 10,
   },
   buttonContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginVertical: 20,
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
   },
 });
 ```
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+
+### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+
+```json
+{
+  ...
+  "overrides": {
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+}
+```
 
 ### 引入原生端代码
 
@@ -218,8 +227,8 @@ const styles = StyleSheet.create({
 
 ```json
 "dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-maps": "file:../../node_modules/@react-native-oh-tpl/react-native-maps/harmony/maps.har"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-maps": "file:../../node_modules/@react-native-oh-tpl/react-native-maps/harmony/maps.har"
   }
 ```
 
@@ -234,23 +243,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "rnoh": "file:../rnoh",
-    "rnoh-maps": "file:../../node_modules/@react-native-oh-tpl/react-native-maps/harmony/maps"
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 ### 配置 CMakeLists 和引入 MapsPackge
 
@@ -259,34 +252,44 @@ ohpm install --no-link
 ```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
-# RNOH_BEGIN: add_package_subdirectories
+# RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/rnoh-maps/src/main/cpp" ./maps)
-# RNOH_END: add_package_subdirectories
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-maps/src/main/cpp" ./maps)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 
 add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
-
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
-# RNOH_BEGIN: link_packages
+# RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_maps)
-# RNOH_END: link_packages
+# RNOH_END: manual_package_linking_2
 ```
 
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
 ```diff
 #include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
 + #include "MapsPackage.h"
 
@@ -294,15 +297,17 @@ using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<MapsPackage>(ctx)
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<MapsPackage>(ctx)
     };
 }
 ```
 
-### 在 ArkTs 侧引入 AIRMap等 组件
 
-找到 **function buildCustomComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
+### 在 ArkTs 侧引入 AIRMap 等组件
+
+找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
 ...
@@ -318,93 +323,95 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 +  AIR_WMSTILE_TYPE,
 +  AIR_OVERLAY_TYPE,
 +  AIRMapOverlay
-+ } from "rnoh-maps"
++ } from "@react-native-oh-tpl/react-native-maps"
 
-  @Builder
-  function buildCustomComponent(ctx: ComponentBuilderContext) {
-    if (ctx.componentName === SAMPLE_VIEW_TYPE) {
-      SampleView({
-        ctx: ctx.rnComponentContext,
-        tag: ctx.tag,
-        buildCustomComponent: buildCustomComponent
-      })
-    }
-+   else if (ctx.componentName === AIR_MAP_TYPE) {
+@Builder
+export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
+...
++  if (ctx.componentName === AIR_MAP_TYPE) {
 +    AIRMap({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_MARKER_TYPE) {
 +    AIRMapMarker({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_POLYLINE_TYPE) {
 +    AIRMapPolyline({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_POLYGON_TYPE) {
 +    AIRMapPolygon({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_CIRCLE_TYPE) {
 +    AIRMapCircle({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_CALLOUT_TYPE) {
 +    AIRMapCallout({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_CALLOUT_SUBVIEW_TYPE) {
 +    AIRMapCalloutSubview({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_MAP_CALLOUT_SUBVIEW_TYPE) {
 +    AIRMapCalloutSubview({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_GEOJSON_TYPE) {
 +    Geojson({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_URLTILE_TYPE) {
 +    AIRMapUrlTile({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_WMSTILE_TYPE) {
 +    AIRMapWMSTile({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }else if (ctx.componentName === AIR_OVERLAY_TYPE) {
 +    AIRMapOverlay({
-+      ctx: ctx.rnohContext,
++      ctx: ctx.rnComponentContext,
 +      tag: ctx.tag,
-+      buildCustomComponent: CustomComponentBuilder
 +    })
 +  }
-    ...
-  }
-  ...
+...
+}
+...
+```
+[!TIP] 本库使用了混合方案，需要添加组件名。
+
+在entry/src/main/ets/pages/index.ets 或 entry/src/main/ets/rn/LoadBundle.ets 找到常量 arkTsComponentNames 在其数组里添加组件名
+```diff
+const arkTsComponentNames: Array<string> = [
+  SampleView.NAME,
+  GeneratedSampleView.NAME,
+  PropsDisplayer.NAME,
++ AIR_MAP_TYPE, 
++ AIR_MAP_MARKER_TYPE, 
++ AIR_MAP_POLYLINE_TYPE, 
++ AIR_MAP_POLYGON_TYPE, 
++ AIR_MAP_CIRCLE_TYPE, 
++ AIR_MAP_CALLOUT_TYPE, 
++ AIR_GEOJSON_TYPE, 
++ AIR_URLTILE_TYPE, 
++ AIR_WMSTILE_TYPE, 
++ AIR_OVERLAY_TYPE
+  ];
 ```
 
 ### 在 ArkTs 侧引入 MapsPackage
@@ -413,7 +420,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-+ import {MapsPackage} from 'rnoh-maps/ts';
++ import {MapsPackage} from '@react-native-oh-tpl/react-native-maps/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -446,14 +453,15 @@ ohpm install
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
-2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
+1. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
 
-### 权限配置相关
+### 权限要求
 
 > [!tip] 如需自建项目使用华为地图可以跳过以下第一步，并前往[华为开发者联盟](https://developer.huawei.com/consumer/cn/wiki/index.php)平台申请对应项目和应用程序
->
-> [!tip] 以下是示例项目配置
+
+> [!tip] 详细配置参考华为开发者官网[地图服务](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/appgallery-connect-0000001751989088)
+
+以下是示例项目配置
 
 1.打开 `工程目录/AppScope/app.json5`,修改
 
@@ -501,7 +509,7 @@ ohpm install
     ]
 ```
 
-3.打开 `工程目录/build-profile.json5` 在app节点下修改
+3.打开 `工程目录/build-profile.json5` 在 app 节点下修改
 
 ```
  signingConfigs: [
@@ -579,7 +587,7 @@ ohpm install
 | isAccessibilityElement          | Determines whether the MapView captures VoiceOver touches or forwards them to children. When `true`, map markers are not visible to VoiceOver. **Note:** iOS Maps only.                                                                                                                          | Boolean                                 | false      | no       | ios         | no                |
 | cameraZoomRange                 | Map camera distance limits. `minCenterCoordinateDistance` for minimum distance, `maxCenterCoordinateDistance` for maximum, `animated` for animated zoom range changes. Takes precedence if conflicting with `minZoomLevel`, `maxZoomLevel`. **Note**: iOS 13.0+ only.                            | cameraZoomRange                         |            | no       | ios         | no                |
 
-注：HarmonyOS侧的mapType支持以下字符串值
+注：HarmonyOS 侧的 mapType 支持以下字符串值
 
 'none' \ 'standard' \ 'terrain'
 
@@ -679,7 +687,7 @@ ohpm install
 | lineDashPattern | An array of numbers specifying the dash pattern to use for the path. The array contains one or more numbers that indicate the lengths (measured in points) of the line segments and gaps in the pattern. The values in the array alternate, starting with the first line segment length, followed by the first gap length, followed by the second line segment length, and so on.                                                                                                 | Array<Number> |                       | no       | ios/android | yes               |
 | tappable        | Boolean to allow a polyline to be tappable and use the onPress function.                                                                                                                                                                                                                                                                                                                                                                                                          | Bool          |                       | no       | ios/android | yes               |
 
-注：HarmonyOS侧的lineJoin支持以下字符串值
+注：HarmonyOS 侧的 lineJoin 支持以下字符串值
 
 'default' \ 'bevel' \ 'round'
 
@@ -707,7 +715,7 @@ ohpm install
 | tappable        | Boolean to allow a polygon to be tappable and use the onPress function.                                                                                                                                                                                                                                                                                                                                                                                                           | Bool                 | false                   | no       | ios/android | yes               |
 | zIndex          | (Android Only) The order in which this polygon overlay is drawn with respect to other overlays. An overlay with a larger z-index is drawn over overlays with smaller z-indices. The order of overlays with the same z-index is arbitrary. The default zIndex is 0.                                                                                                                                                                                                                | Number               | 0                       | no       | ios/android | yes               |
 
-注：HarmonyOS侧的lineJoin支持以下字符串值
+注：HarmonyOS 侧的 lineJoin 支持以下字符串值
 
 'default' \ 'bevel' \ 'round'
 
@@ -848,12 +856,13 @@ ohpm install
 ## 遗留问题
 
 - [ ] AIRMap 和 AIRMapMarker 中 Animated 未实现 [issues#1](https://github.com/react-native-oh-library/react-native-maps/issues/1)
-- [ ] AIRMapOverlay 组件目前华为地图中不支持往地图组件中添加自定义view [issues#2](https://github.com/react-native-oh-library/react-native-maps/issues/2)
-- [ ] AIRMap AIRMapMarker AIRMapPolyline AIRMapPolygon AIRMapCircle 组件在HarmonyOS中的不支持属性是因为华为地图没提供对应的属性 [issues#3](https://github.com/react-native-oh-library/react-native-maps/issues/3)
-- [ ] AIRMapCallout AIRMapCalloutSubview 组件为 marker 子组件，华为地图中marker有自带的，但是目前不支持自定义样式显示 [issues#4](https://github.com/react-native-oh-library/react-native-maps/issues/4)
+- [ ] AIRMapOverlay 组件目前华为地图中不支持往地图组件中添加自定义 view [issues#2](https://github.com/react-native-oh-library/react-native-maps/issues/2)
+- [ ] AIRMap AIRMapMarker AIRMapPolyline AIRMapPolygon AIRMapCircle 组件在 HarmonyOS 中的不支持属性是因为华为地图没提供对应的属性 [issues#3](https://github.com/react-native-oh-library/react-native-maps/issues/3)
+- [ ] AIRMapCallout AIRMapCalloutSubview 组件为 marker 子组件，华为地图中 marker 有自带的，但是目前不支持自定义样式显示 [issues#4](https://github.com/react-native-oh-library/react-native-maps/issues/4)
 - [ ] AIRMapUrlTile AIRMapWMSTile 瓦片地图加载方式华为地图不支持 [issues#5](https://github.com/react-native-oh-library/react-native-maps/issues/5)
 - [ ] Heatmap 华为地图不支持 [issues#6](https://github.com/react-native-oh-library/react-native-maps/issues/6)
 
 ## 开源协议
 
 本项目基于 [MIT License (MIT)](https://github.com/react-native-maps/react-native-maps/blob/master/LICENSE) ，请自由地享受和参与开源。
+<!-- {% endraw %} -->

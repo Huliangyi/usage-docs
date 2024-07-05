@@ -1,4 +1,5 @@
-> 模板版本：v0.1.3
+<!-- {% raw %} -->
+> 模板版本：v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>react-native-markdown-display</code> </h1>
@@ -7,7 +8,7 @@
     <a href="https://github.com/react-native-oh-library/react-native-markdown-display">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20macos%20|%20web%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-native-oh-library/react-native-markdown-display/LICENSE">
+    <a href="https://github.com/iamacup/react-native-markdown-display/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -27,13 +28,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-markdown-display
+npm install @react-native-oh-tpl/react-native-markdown-display@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-markdown-display
+yarn add @react-native-oh-tpl/react-native-markdown-display@file:#
 ```
 
 <!-- tabs:end -->
@@ -78,9 +79,9 @@ export default App;
 
 ## Link
 
-目前鸿蒙暂不支持` AutoLink`，所以` Link` 步骤需要手动配置。
+目前 HarmonyOS 暂不支持` AutoLink`，所以` Link` 步骤需要手动配置。
 
-首先需要使用 `DevEco Studio` 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 `DevEco Studio` 打开项目里的 HarmonyOS 工程 `harmony`
 
 ## 约束与限制
 
@@ -99,9 +100,9 @@ export default App;
 
 详情请查看[react-native-markdown-display](https://github.com/iamacup/react-native-markdown-display/blob/master/README.md)
 
-如下是已经鸿蒙化的属性：
+如下是已经 HarmonyOS 化的属性：
 
-> [!tip] "鸿蒙支持"列为 yes 的属性表示支持鸿蒙平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
+> [!tip] " HarmonyOS 支持"列为 yes 的属性表示支持 HarmonyOS 平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
 
 | Name                      | Description                                                                                                                                                                                           | Default                                                                                                                    | Required | Platform | HarmonyOS Support |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
@@ -125,3 +126,5 @@ export default App;
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-markdown-display/blob/sig/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->

@@ -1,4 +1,5 @@
-> 模板版本：v0.2.0
+<!-- {% raw %} -->
+> 模板版本：v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>react-native-sensors</code> </h1>
@@ -12,7 +13,7 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-sensors/react-native-sensors)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-sensors)
 
 ## 安装与使用
 
@@ -84,16 +85,15 @@ gravity.subscribe(({ x, y, z, timestamp }) =>
 );
 // setUpdateIntervalForType(type: string, interval: number)
 setUpdateIntervalForType(SensorTypes.accelerometer, 100);
-
 ```
 
 ## Link
 
-目前鸿蒙暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides字段
+### 在工程根目录的 `oh-package.json` 添加 overrides 字段
 
 ```json
 {
@@ -135,82 +135,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-sensors": "file:../../node_modules/@react-native-oh-tpl/react-native-sensors/harmony/sensors"
-  }
-```
-
-打开终端，执行：
-
-```bash
-cd entry
-ohpm install --no-link
-```
-
-### 配置 CMakeLists 和引入 SensorsPackage
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-sensors/src/main/cpp" ./sensors)
-# RNOH_END: manual_package_linking_1
-
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_sensors)
-# RNOH_END: manual_package_linking_2
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
-+ #include "SensorsPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-        std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<SensorsPackage>(ctx)
-    };
-}
-```
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 ### 在 ArkTs 侧引入 SensorsPackage
 
@@ -249,18 +174,17 @@ ohpm install
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-sensors Releases](https://github.com/react-native-oh-library/react-native-sensors/releases)
 
-
 本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.13; SDK: HarmonyOS NEXT Developer Preview1; IDE: DevEco Studio 4.1.3.500; ROM: 2.0.0.72;
-2. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1 B.0.18、HarmonyOS NEXT Developer Preview0 B.0.60、HarmonyOS NEXT Developer Preview2 B.0.73; IDE：DevEco Studio 5.0.3.200; ROM：2.0.0.13;
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
 ### 权限要求
-在module.json5中配置所需要的权限
 
-accelerometer需要的权限：ohos.permission.ACCELEROMETER
+在 module.json5 中配置所需要的权限
 
-gyroscope需要的权限：ohos.permission.GYROSCOPE
+accelerometer 需要的权限：ohos.permission.ACCELEROMETER
+
+gyroscope 需要的权限：ohos.permission.GYROSCOPE
 
 ## API
 
@@ -268,16 +192,16 @@ gyroscope需要的权限：ohos.permission.GYROSCOPE
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| accelerometer  | 加速度计         | Observable  | no | ios/Android      | yes |
-| gyroscope  | 陀螺仪         | Observable  | no | ios/Android      | yes |
-| magnetometer  | 磁力计         | Observable  | no | ios/Android      | yes |
-| barometer  | 气压计         | Observable  | no | ios/Android      | yes |
-| orientation  | 方向         | Observable  | no | ios/Android      | yes |
-| gravity  | 重力         | Observable  | no | ios/Android      | yes |
-| setUpdateIntervalForType  | 间隔时间         | function  | no | ios/Android      | yes |
-| setLogLevelForType  | 日志打印级别         | function  | no | ios/Android      | yes |
+| Name                     | Description  | Type       | Required | Platform    | HarmonyOS Support |
+| ------------------------ | ------------ | ---------- | -------- | ----------- | ----------------- |
+| accelerometer            | accelerometer     | Observable | no       | ios/Android | yes               |
+| gyroscope                | gyroscope       | Observable | no       | ios/Android | yes               |
+| magnetometer             | magnetometer       | Observable | no       | ios/Android | yes               |
+| barometer                | barometer       | Observable | no       | ios/Android | yes               |
+| orientation              | orientation         | Observable | no       | ios/Android | yes               |
+| gravity                  | gravity         | Observable | no       | ios/Android | yes               |
+| setUpdateIntervalForType | setUpdateIntervalForType     | function   | no       | ios/Android | yes               |
+| setLogLevelForType       | setLogLevelForType | function   | no       | ios/Android | yes               |
 
 ## 遗留问题
 
@@ -286,3 +210,5 @@ gyroscope需要的权限：ohos.permission.GYROSCOPE
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-sensors/blob/sig/LICENSE) ，请自由地享受和参与开源。
+
+<!-- {% endraw %} -->
