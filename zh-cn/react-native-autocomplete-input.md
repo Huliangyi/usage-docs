@@ -155,7 +155,7 @@ export default App;
 
 本文档内容基于以下版本验证通过：
 
-RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.300; ROM：3.0.0.22;
+RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
 
 ## 属性
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
