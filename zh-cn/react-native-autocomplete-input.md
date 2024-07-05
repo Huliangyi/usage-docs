@@ -24,13 +24,13 @@
 #### **npm**
 
 ```bash
-$ npm install --save react-native-autocomplete-input
+$ npm install --save react-native-autocomplete-input@5.4.0
 ```
 
 #### **yarn**
 
 ```bash
-$ yarn add react-native-autocomplete-input
+$ yarn add react-native-autocomplete-input@5.4.0
 ```
 
 <!-- tabs:end -->
@@ -61,9 +61,7 @@ const styles = StyleSheet.create({
     itemText: {
         paddingTop: 10,
         paddingBottom: 10,
-
     },
-
 });
 
 interface AutocompleteItem {
@@ -144,10 +142,8 @@ class App extends Component {
         );
     }
 }
-
-
-
-export default App;
+//
+export default App ;
 ```
 ## 约束与限制
 
