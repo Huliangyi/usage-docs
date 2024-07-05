@@ -85,7 +85,9 @@ export default App;
 
 1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
 
-#### 组件及属性
+## 属性
+
+> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
@@ -93,11 +95,9 @@ export default App;
 
 如下是已经 HarmonyOS 化的属性：
 
-> [!tip] " HarmonyOS 支持"列为 yes 的属性表示支持 HarmonyOS 平台，并且效果对标"原库平台"列中的 ios 或 android 的效果。
+此组件有以下属性:
 
 #### **IOScrollView** **组件**
-
-#### 此组件有以下属性:
 
 Props: Inherits [ScrollView Props](https://reactnative.dev/docs/scrollview#props)
 
@@ -109,7 +109,7 @@ Methods: Inherits [ScrollView Methods](https://reactnative.dev/docs/scrollview#m
 
 #### **IOFlatList** **组件**
 
-#### 此组件有以下属性:
+此组件有以下属性:
 
 Props: Inherits [FlatList Props](https://reactnative.dev/docs/flatlist#props)
 
@@ -121,7 +121,7 @@ Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#metho
 
 #### **InView** **组件**
 
-#### 此组件有以下属性:
+此组件有以下属性:
 
 | Name        | Description                                                  | Type                        | Required | HarmonyOS Support |
 | ----------- | ------------------------------------------------------------ | --------------------------- | -------- | ----------------- |
