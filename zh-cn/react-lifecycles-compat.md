@@ -150,6 +150,8 @@ polyfill(ExampleComponent);
 export default ExampleComponent;
 ```
 
+## 约束与限制
+
 ### 兼容性
 
 在以下版本验证通过
