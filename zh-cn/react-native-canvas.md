@@ -139,7 +139,9 @@ export default CanvasDemo;
 
 如未引入请参照[@react-native-oh-tpl/react-native-webview ](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-webview.md)文档的 Link 章节进行引入
 
-## 兼容性
+## 约束与限制
+
+### 兼容性
 
 在以下版本验证通过
 
