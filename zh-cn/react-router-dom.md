@@ -350,13 +350,6 @@ export default DomDemo;
 | useActionData   | Returns the nearest ancestor Route error which could be a loader/action error or a render error.  This is intended to be called from your. ErrorBoundary/errorElement to display a proper error message. | Function | NO       | iOS/Android      | YES               |
 | useAsyncError   | Allow the application to block navigations within the SPA and present the user a confirmation dialog to confirm the navigation Mostly used to avoid. using half-filled form data.  This does not handle hard-reloads or. cross-origin navigations. | Function | NO       | iOS/Android      | YES               |
 | useAsyncValue   | Returns the error from the nearest ancestor < Await /> value | Function | NO       | iOS/Android      | YES               |
-| useHref   | Returns true if this component is a descendant of a < Router >. | Function | NO       | iOS/Android      | YES               |
-| useInRouterContext   | Returns the current location object, which represents the current URL in web browsers. | Function | NO       | iOS/Android      | YES               |
-| useLoaderData   | Returns the loaderData for the given routeId. | Function | NO       | iOS/Android      | YES               |
-| useMatch   | The interface for the navigate() function returned from useNavigate(). | Function | NO       | iOS/Android      | YES               |
-| useRouteError   | Returns the happy-path data from the nearest ancestor < Await /> value. | Function | NO       | iOS/Android      | YES               |
-| useRouteId   | Returns the current navigation, defaulting to an "idle" navigation when no navigation is in progress. | Function | NO       | iOS/Android      | YES               |
-| useRouteLoaderData   | Returns the action data for the nearest ancestor Route action. | Function | NO       | iOS/Android      | YES               |
 
 
 ## 遗留问题
