@@ -107,19 +107,21 @@ const styles = StyleSheet.create({
 
 ### Properties for all react-native-reanimated-table components:
 
-| Name                      | Description                                                  | **Type** | Platform    | HarmonyOS Support |
-| ------------------------- | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
-| data                      | Table data.                                                  | Array    | All         | Yes               |
-| style                     | Container style.                                             | Style   | All         | Yes               |
-| borderStyle               | Table border line width and color.                           | Object   | All         | Yes               |
-| textStyle                 | Cell font style.                                             | Style   | All         | Yes               |
-| flexArr                   | Flex value per column.                                       | Array   | All         | Yes               |
-| widthArr                  | Width per column.                                            | Array   | All         | Yes               |
-| heightArr                 | Height per line.                                             | Array   | All         | Yes               |
-| ...props                  | more props                                                   | any     | All         | Yes               |
+| Name                      | Description                                                  | **Type** | Required | Platform    | HarmonyOS Support |
+| ------------------------- | ------------------------------------------------------------ | -------- | ----------- | ----------------- | ----------------- |
+| data                      | Table data.                                                  | Array    | Yes | All         | Yes               |
+| style                     | Container style.                                             | Style   | Yes | All         | Yes               |
+| borderStyle               | Table border line width and color.                           | Object   | Yes | All         | Yes               |
+| textStyle                 | Cell font style.                                             | Style   | Yes | All         | Yes               |
+| flexArr                   | Flex value per column.                                       | Array   | Yes | All         | Yes               |
+| widthArr                  | Width per column.                                            | Array   | Yes | All         | Yes               |
+| heightArr                 | Height per line.                                             | Array   | Yes | All         | Yes               |
+| ...props                  | more props                                                   | any     | Yes  | All         | Yes               |
 
 
 ## 其他
+
+## 遗留问题
 
 ## 开源协议
 
