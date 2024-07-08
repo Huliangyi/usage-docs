@@ -304,6 +304,8 @@ const styles = StyleSheet.create({
 
 ## 遗留问题
 
+- [ ] 属性leftActivationValue在鸿蒙暂时未适配
+
 ## 其他
 
 ## 开源协议
