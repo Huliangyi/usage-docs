@@ -329,7 +329,7 @@ export default DomDemo;
 本文档内容基于以下版本验证通过：
 
 1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
-2. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
+2. RNOH：0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE：DevEco Studio 5.0.3.400; ROM：3.0.0.25;
 
 ## 属性
 
@@ -337,16 +337,27 @@ export default DomDemo;
 
 > [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-以下属性已验证，详情见 [react-router-dom源库地址](https://github.com/remix-run/react-router)
+以下属性已验证，详情见 [react-router-dom源库地址](https://github.com/remix-run/react-router/tree/main/packages/react-router-dom)
 
 **Hooks**
 
 | Name        | Description                                                                                                                                                                                                                                         | Type     | Required | Platform | HarmonyOS Support |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| useLocation | This hook returns the current [`location`](https://reactrouter.com/en/main/utils/location) object. This can be useful if you'd like to perform some side effect whenever the current location changes.                                              | Function | NO       | All      | YES               |
-| useNavigate | The `useNavigate` hook returns a function that lets you navigate programmatically, for example in an effect:                                                                                                                                        | Function | NO       | All      | YES               |
-| useOutlet   | Returns the element for the child route at this level of the route hierarchy. This hook is used internally by < Outlet > to render child routes.                                                                                                    | Function | NO       | All      | YES               |
-| useRoutes   | The useRoutes hook is the functional equivalent of < Routes >, but it uses JavaScript objects instead of < Route > elements to define your routes. These objects have the same properties as normal < Route > elements, but they don't require JSX. | Function | NO       | All      | YES               |
+| useLocation | This hook returns the current [`location`](https://reactrouter.com/en/main/utils/location) object. This can be useful if you'd like to perform some side effect whenever the current location changes.                                              | Function | NO       | iOS/Android      | YES               |
+| useNavigate | The `useNavigate` hook returns a function that lets you navigate programmatically, for example in an effect:                                                                                                                                        | Function | NO       | iOS/Android      | YES               |
+| useOutlet   | Returns the element for the child route at this level of the route hierarchy. This hook is used internally by < Outlet > to render child routes.                                                                                                    | Function | NO       | iOS/Android      | YES               |
+| useRoutes   | The useRoutes hook is the functional equivalent of < Routes >, but it uses JavaScript objects instead of < Route > elements to define your routes. These objects have the same properties as normal < Route > elements, but they don't require JSX. | Function | NO       | iOS/Android      | YES               |
+| useActionData   | Returns the nearest ancestor Route error which could be a loader/action error or a render error.  This is intended to be called from your. ErrorBoundary/errorElement to display a proper error message. | Function | NO       | iOS/Android      | YES               |
+| useAsyncError   | Allow the application to block navigations within the SPA and present the user a confirmation dialog to confirm the navigation Mostly used to avoid. using half-filled form data.  This does not handle hard-reloads or. cross-origin navigations. | Function | NO       | iOS/Android      | YES               |
+| useAsyncValue   | Returns the error from the nearest ancestor < Await /> value | Function | NO       | iOS/Android      | YES               |
+| useHref   | Returns true if this component is a descendant of a < Router >. | Function | NO       | iOS/Android      | YES               |
+| useInRouterContext   | Returns the current location object, which represents the current URL in web browsers. | Function | NO       | iOS/Android      | YES               |
+| useLoaderData   | Returns the loaderData for the given routeId. | Function | NO       | iOS/Android      | YES               |
+| useMatch   | The interface for the navigate() function returned from useNavigate(). | Function | NO       | iOS/Android      | YES               |
+| useRouteError   | Returns the happy-path data from the nearest ancestor < Await /> value. | Function | NO       | iOS/Android      | YES               |
+| useRouteId   | Returns the current navigation, defaulting to an "idle" navigation when no navigation is in progress. | Function | NO       | iOS/Android      | YES               |
+| useRouteLoaderData   | Returns the action data for the nearest ancestor Route action. | Function | NO       | iOS/Android      | YES               |
+
 
 ## 遗留问题
 
