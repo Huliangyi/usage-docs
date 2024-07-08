@@ -39,13 +39,17 @@ yarn add react-router-dom@6.22.1
 
 ```tsx
 import React from 'react';
+import {Suspense} from "react";
 import { Platform, StyleSheet, Text, TextInput, View, Button, ScrollView } from 'react-native';
 import {
   Route, Routes, Navigate, Outlet, useLocation,
   useNavigate,
   useOutlet,
   useRoutes,
-  MemoryRouter as Router
+  MemoryRouter as Router,
+  Await,
+  useAsyncError,
+  useAsyncValue
 } from 'react-router-dom';
 
 const Home = () => {
@@ -236,6 +240,9 @@ const Detail = () => {
   );
 };
 
+
+
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -277,6 +284,63 @@ function UseRoutesTest2() {
   return element;
 }
 
+function ErrorElement() {
+  const error:any = useAsyncError();
+  return (
+      <Text>页面出错了：{error.message}</Text>
+  );
+}
+
+const DomUseAsyncError = () => {
+  const asyncLoadData =()=>{
+      return new Promise((resolve, reject) => {
+          setTimeout(() => {
+              resolve({message:'异步请求失败'})
+          }, 2000)
+      });
+  }
+
+  return (<View style={
+      {backgroundColor:"red"}
+  }>
+      <Text>home页</Text>
+      <Suspense fallback={<Text>加载中.....</Text>}>
+          <Await resolve={asyncLoadData()} errorElement={<ErrorElement />}>
+              <Text>加载成功</Text>
+          </Await>
+      </Suspense>
+  </View>);
+};
+
+function SuccessElement(){
+  const result:any = useAsyncValue();
+  return (
+      <Text>页面请求成功：{result.message}</Text>
+  );
+}
+
+const DomUseAsyncValue = () => {
+  const asyncLoadData =()=>{
+      return new Promise((resolve, reject) => {
+          // 异步操作，比如请求数据
+          setTimeout(() => {
+              resolve({message:'请求成功'})
+          }, 2000)
+      });
+  }
+
+  return (<View style={
+      {backgroundColor:"yellow"}
+  }>
+      <Text>home页</Text>
+      <Suspense fallback={<Text>加载中.....</Text>}>
+          <Await resolve={asyncLoadData()} errorElement={<ErrorElement/>}>
+              <SuccessElement/>
+          </Await>
+      </Suspense>
+  </View>);
+};
+
 const DomDemo = () => {
   const initialEntries = [
     "/",
@@ -315,6 +379,12 @@ const DomDemo = () => {
           <Route path="/detail" element={<Detail />} />
           <Route path="/index3" element={<Index3 />} />
         </Routes>
+      </Router>
+      <Router>
+        <DomUseAsyncError />
+      </Router>
+      <Router>s
+        <DomUseAsyncValue />
       </Router>
     </ScrollView>
   );
