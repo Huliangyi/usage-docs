@@ -281,7 +281,9 @@ const FitImageDemo=()=>{
 export default FitImageDemo;
 ```
 
-## 兼容性
+## 约束与限制
+
+### 兼容性
 
 在以下版本验证通过
 
