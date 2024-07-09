@@ -193,13 +193,27 @@ ohpm install
 
 Name | Description | Type | Required | Platform | HarmonyOS Support
 -- | -- | -- | -- | -- | --
-show() | 打开启动屏幕(原生方法) | void | Yes | iOS/Android | Yes  
-hide() | 关闭启动屏幕 | void | Yes | iOS/Android | Yes  
+show() | 显示启动屏幕(原生方法) | void | Yes | iOS | No  
+show(abilityContext: UIAbilityContext, windowStage: window.WindowStage, iconResource: any, backgroundColor: string, pageUrl: string) | 显示启动屏幕(原生方法) | void | Yes | iOS/Android | Yes  
+hide() | 隐藏启动屏幕 | void | Yes | iOS/Android | Yes  
+
+
+> [!tip] **show(abilityContext: UIAbilityContext, windowStage: window.WindowStage, iconResource: any, backgroundColor: string, pageUrl: string) 方法的参数说明：**
+
+| Name                                                      | Description                                                                                                         | Type     |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------- |
+| abilityContext | 应用上下文 | UIAbilityContext |
+| windowStage | 窗口管理器 | window.WindowStage |
+| iconResource | 启动页图片 | Resource |
+| backgroundColor | 启动页背景色 | string |
+| pageUrl | 首页路由 | bool |
 
 ## 遗留问题
 
-
 ## 其他
+
+在 iOS 中，show() 方法的工作原理是： 在入口 application 方法中，首先加载 App 首页，然后使用 while 循环让界面停留在 App 启动屏，此时首页仍然会异步加载，加载完成后，停止 while 循环即可隐藏启动屏，显示首页。
+HarmonyOS 中，在入口 onWindowStageCreate 中调用 windowStage.loadContent 加载首页，如果此时使用 while 循环，首页无法异步加载。
 
 ## 开源协议
 
