@@ -19,7 +19,7 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[<@react-native-oh-library/react-native-intersection-observer> Releases](https://github.com/react-native-oh-library/react-native-intersection-observer/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-intersection-observer Releases](https://github.com/react-native-oh-library/react-native-intersection-observer/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -93,10 +93,6 @@ export default App;
 
 详情请查看[react-native-intersection-observer](https://github.com/zhbhun/react-native-intersection-observer/blob/master/README.md)
 
-如下是已经 HarmonyOS 化的属性：
-
-此组件有以下属性:
-
 #### **IOScrollView** **组件**
 
 Props: Inherits [ScrollView Props](https://reactnative.dev/docs/scrollview#props)
@@ -109,8 +105,6 @@ Methods: Inherits [ScrollView Methods](https://reactnative.dev/docs/scrollview#m
 
 #### **IOFlatList** **组件**
 
-此组件有以下属性:
-
 Props: Inherits [FlatList Props](https://reactnative.dev/docs/flatlist#props)
 
 | Name       | Description   | Type                                                         | Required | HarmonyOS Support |
@@ -120,8 +114,6 @@ Props: Inherits [FlatList Props](https://reactnative.dev/docs/flatlist#props)
 Methods: Inherits [FlatList Methods](https://reactnative.dev/docs/flatlist#methods)
 
 #### **InView** **组件**
-
-此组件有以下属性:
 
 | Name        | Description                                                  | Type                        | Required | HarmonyOS Support |
 | ----------- | ------------------------------------------------------------ | --------------------------- | -------- | ----------------- |
