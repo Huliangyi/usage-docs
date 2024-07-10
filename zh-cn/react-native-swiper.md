@@ -95,6 +95,7 @@ AppRegistry.registerComponent("myproject", () => SwiperComponent);
 ### 兼容性
 
 在下述版本验证通过:
+
 1.RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
 
 2.RNOH：0.72.20; SDK:HarmonyOS NEXT Developer Preview2 B.0.73; IDE：DevEco Studio 5.0.3.29; ROM：205.0.0.18;
@@ -227,7 +228,7 @@ var swiper = React.createClass({
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持
-- [ ] 组件轮播图roh版本为0.72.13暂时有不居中问题，在roh版本为0.72.19上解决
+- [ ] 组件轮播图RNOH版本为0.72.13暂时有不居中问题，在RNOH版本为0.72.19上解决
 
 ### 其他
 
