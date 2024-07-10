@@ -35,7 +35,7 @@ npm install qrcode-generator@1.4.4
 yarn add qrcode-generator@1.4.4
 ```
 
-快速使用：
+下面的代码展示了这个库的基本使用场景：
 
 ```js
 import React, { useState, useEffect } from "react";
