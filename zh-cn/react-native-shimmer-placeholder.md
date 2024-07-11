@@ -22,13 +22,6 @@
 
 <!-- tabs:start -->
 
-！！！重要
-
-`react-native-shimmer-placeholder` 依赖于 `react-native-linear-gradient` or `expo-linear-gradient`模块
-本指导文档基于 `react-native-linear-gradient` 编写
-
-使用之前请确保您的工程已经按照 [react-native-linear-gradient 适配安装指引](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-linear-gradient.md) 正确安装`react-native-linear-gradient`模块
-
 #### **npm**
 
 ```bash
@@ -85,6 +78,12 @@ const FacebookContent = () => {
   );
 };
 ```
+
+## Link
+
+本库 HarmonyOS 侧实现依赖`@react-native-oh-tpl/react-native-linear-gradient` 或`expo-linear-gradient`的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+
+如未引入请参照[@react-native-oh-tpl/react-native-linear-gradient 文档的 Link 章节](/zh-cn/react-native-linear-gradient.md)进行引入
 
 ## 约束与限制
 
