@@ -2,7 +2,7 @@
 > 模板版本：v0.2.2
 
 <p align="center">
-  <h1 align="center"> <code>react-native-clippath</code> </h1>
+  <h1 align="center"> <code>react-native-clippathview</code> </h1>
 </p>
 <p align="center">
         <a href="https://github.com/Only-IceSoul/react-native-clippath/blob/main">
@@ -12,6 +12,7 @@
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
+
 
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-clippath)
@@ -216,7 +217,7 @@ ohpm install
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/Only-IceSoul/react-native-clippath/blob/main/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/Only-IceSoul/react-native-clippath/blob/main/LICENSE) ，请自由地享受和参与开源。
 
 ---
 
