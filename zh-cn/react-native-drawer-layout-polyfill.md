@@ -264,12 +264,12 @@ export default App;
 
 ## 遗留问题
 
-- [ ] 属性statusBarBackgroundColor 鸿蒙暂不支持。
+- [ ] 属性statusBarBackgroundColor 鸿蒙暂不支持。[issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
 
 ## 其他
 
 ## 开源协议
 
-本项目基于 [MIT License](https://www.mit-license.org/) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://www.mit-license.org/) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
