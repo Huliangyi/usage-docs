@@ -267,7 +267,7 @@ struct Index {
   @StorageLink('RNOHCoreContext') private rnohCoreContext: RNOHCoreContext | undefined = undefined
   @State shouldShow: boolean = false
   private logger!: RNOHLogger
-+ bundlePath:string = 'bunlde.harmony.js'
++ bundlePath:string = 'bundle.harmony.js'
 + @State hasBundle:boolean = false
 aboutToAppear() {
      ...
@@ -276,7 +276,7 @@ aboutToAppear() {
     stopTracing()
   }
 
-+ async downloadBunlde(){
++ async downloadBundle(){
 +    let uint8Array = await context.resourceManager.getRawFileContent('rawfile/bundle.harmony.js');
 +    let rawBuffer = uint8Array.buffer;
 +    const bundlePath = context.filesDir + '/' + this.bundlePath;
@@ -292,12 +292,12 @@ aboutToAppear() {
 +     try{
 +       const  stat = fs.statSync(bundlePath)
 +       if(stat.size == 0){
-+         this.downloadBunlde()
++         this.downloadBundle()
 +       }else{
 +         this.hasBundle = true
 +       }
 +     } catch (e) {
-+       this.downloadBunlde()
++       this.downloadBundle()
 +     }
 +   }
 +  }
