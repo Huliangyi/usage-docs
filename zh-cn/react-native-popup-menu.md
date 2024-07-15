@@ -9,9 +9,10 @@
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/instea/react-native-popup-menu/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+        <img src="https://img.shields.io/badge/license-ISC-green.svg" alt="License" />
     </a>
 </p>
+
 
 
 > [!TIP] [Github 地址](https://github.com/instea/react-native-popup-menu)
@@ -155,6 +156,6 @@ export const YourComponent = () => (
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/instea/react-native-popup-menu/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The ISC License (ISC)](https://github.com/instea/react-native-popup-menu/blob/master/LICENSE) ，请自由地享受和参与开源。
 
 <!-- {% endraw %} -->
