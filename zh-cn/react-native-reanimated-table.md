@@ -125,5 +125,5 @@ const styles = StyleSheet.create({
 
 ## 开源协议
 
-本项目基于 [MIT License](https://github.com/dohooo/react-native-reanimated-table/blob/main/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/dohooo/react-native-reanimated-table/blob/main/LICENSE) ，请自由地享受和参与开源。
 <!-- {% endraw %} -->
