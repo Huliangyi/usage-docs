@@ -71,7 +71,7 @@ yarn add @react-native-oh-tpl/react-native-code-push@file:#
 
 import React, {Component} from 'react'
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
-import CodePush from '@react-native-oh-tpl/react-native-code-push';
+import CodePush from 'react-native-code-push';
 class App extends Component<any,any>{
     constructor(props:any) {
         super(props);
