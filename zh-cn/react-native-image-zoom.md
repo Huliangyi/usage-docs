@@ -2,7 +2,7 @@
 模板版本：v0.2.2
 
 <p align="center">
-  <h1 align="center"> <code>react-native-image-zoom</code> </h1>
+  <h1 align="center"> <code>react-native-image-pan-zoom</code> </h1>
 </p>
 <p align="center">
         <a href="https://github.com/ascoders/react-native-image-zoom/blob/master">
@@ -14,11 +14,12 @@
 </p>
 
 
+
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-image-zoom)
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[<@react-native-oh-library/react-native-image-zoom> Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-image-zoom Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -493,9 +494,9 @@ export default ImageZoomDemo;
 
 ### 兼容性
 
-在以下版本验证通过
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases)
 
 ## 属性
 
