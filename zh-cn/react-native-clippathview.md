@@ -211,7 +211,7 @@ ohpm install
 
 ## 遗留问题
 
-部分属性目前版本暂不支持，具体参考属性表格 `HarmonyOS ` 列。
+- [ ] 部分属性目前版本暂不支持，具体参考属性表格 `HarmonyOS ` 列: [issue#\15](https://github.com/react-native-oh-library/react-native-clippath/issues/15)
 
 ## 其他
 
