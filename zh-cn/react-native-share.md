@@ -1,5 +1,6 @@
 <!-- {% raw %} -->
 
+
 > 模板版本：v0.2.2
 
 <p align="center">
@@ -106,7 +107,7 @@ import RNShare from "react-native-share";
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-share": "file:../../node_modules/@react-native-oh-tpl/react-native-share/harmony/react_native_share.har"
+    "@react-native-oh-tpl/react-native-share": "file:../../node_modules/@react-native-oh-tpl/react-native-share/harmony/react—_native_share.har"
   }
 ```
 
@@ -245,7 +246,7 @@ ohpm install
 
 ## 遗留问题
 
-- [ ] react-native-share 原生三方库分享到国外主流三方APP（facebook，pagesmanager，twitter，whatsapp，whatsappbusiness，instagram，googleplus，pinterest，linkedin，telegram，snapchat，messenger，viber，discord，Sms，Email）功能在harmonyOS上暂时无法实现问题：[issue#1](https://github.com/react-native-oh-library/react-native-share/issues/1)
+- [  分享三方APP 问题]: react-native-share 原生三方库分享到国外主流三方APP（facebook，pagesmanager，twitter，whatsapp，whatsappbusiness，instagram，googleplus，pinterest，linkedin，telegram，snapchat，messenger，viber，discord，Sms，Email）功能在harmonyOS上暂时无法实现，需要三方APP技术支持可行再实现，问题：[issue#1](https://github.com/react-native-oh-library/react-native-share/issues/1)
 
 
 ## 其他
@@ -254,4 +255,4 @@ ohpm install
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-share/react-native-share/blob/main/LICENSE) ，请自由地享受和参与开源。
 
-<!-- {% endraw %} -->
+
