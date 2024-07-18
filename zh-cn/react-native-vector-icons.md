@@ -6,14 +6,12 @@
 </p>
 <p align="center">
     <a href="https://github.com/oblador/react-native-vector-icons">
-        <img src="https://cloud.githubusercontent.com/assets/378279/12009887/33f4ae1c-ac8d-11e5-8666-7a87458753ee.png" alt="Supported platforms" />
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20windows%20%7C%20macos%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/oblador/react-native-vector-icons/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
 </p>
-
 > [!TIP] [Github 地址](https://github.com/oblador/react-native-vector-icons)
 
 ## 安装与使用
@@ -36,113 +34,13 @@ yarn add react-native-vector-icons@10.0.3
 
 <!-- tabs:end -->
 
-### 基本使用
+下面的代码展示了这个库的基本使用场景：
 
-#### 自带字体图标对照网页
-
-[Explore all icons](https://oblador.github.io/react-native-vector-icons/).
-
-- [`AntDesign`](https://ant.design/) from AntFinance (*298* icons)
-- [`Entypo`](http://entypo.com) by Daniel Bruce (v1.0.1 with *411* icons)
-- [`EvilIcons`](http://evil-icons.io) designed by Alexander Madyankin & Roman Shamin (v1.10.1 with *70* icons)
-- [`Feather`](http://feathericons.com) created by Cole Bemis & Contributors (v4.28.0 featuring *286* icons)
-- [`FontAwesome`](http://fortawesome.github.io/Font-Awesome/icons/) by Dave Gandy (v4.7.0 containing *675* icons)
-- [`FontAwesome 5`](https://fontawesome.com/v5/icons/) from Fonticons, Inc. (v5.15.3 offering *1598* free and *7848* pro icons)
-- [`FontAwesome 6`](https://fontawesome.com) designed by Fonticons, Inc. (v6.1.2 featuring *2016* free and *16150* pro icons)
-- [`Fontisto`](https://github.com/kenangundogan/fontisto) created by Kenan Gündoğan (v3.0.4 featuring *615* icons)
-- [`Foundation`](http://zurb.com/playground/foundation-icon-fonts-3) by ZURB, Inc. (v3.0 with *283* icons)
-- [`Ionicons`](https://ionicons.com/) crafted by Ionic (v7.1.0 containing *1338* icons)
-- [`MaterialIcons`](https://fonts.google.com/icons/) by Google, Inc. (v4.0.0 featuring *2189* icons)
-- [`MaterialCommunityIcons`](https://materialdesignicons.com/) from MaterialDesignIcons.com (v6.5.95 including *6596* icons)
-- [`Octicons`](http://octicons.github.com) designed by Github, Inc. (v16.3.1 with *250* icons)
-- [`Zocial`](http://zocial.smcllns.com/) by Sam Collins (v1.4.0 with *100* icons)
-- [`SimpleLineIcons`](https://simplelineicons.github.io/) crafted by Sabbir & Contributors (v2.5.5 with *189* icons)
-
-### 本库自带字体的使用
-
-```js
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
-<FontAwesome.Button 
-    name="glass"
-    backgroundColor="#3b5998"
-    size={20}
-    >
-</FontAwesome.Button>
-```
-
-### 外部字体使用
-使用外部字体时，不管是用户自己制作的字体文件还是从网站下载的字体文件，都需要有 *.ttf 和 *.json 文件(文件目录不固定，能引用到就可以了)
-
-#### 用户自制字体文件
-用户自己制作的字体文件导入使用，以下字体文件名和字体家族名仅供参考，以用户实际输出字体文件信息为准
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
 import { createIconSet } from 'react-native-vector-icons';
 
-const CustomTest = createIconSet(
-    require('../assets/fonts/test.json'),
-    'poppy-icon',
-    '../assets/fonts/test.ttf',
-  );
-
-<CustomFont.Button
-    name="to-do"
-    backgroundColor="#3b5998"
-    size={20}
-    >
-</CustomFont.Button>
-```
-
-#### [fontello](http://fontello.com)网站中的字体使用
-从[fontello](http://fontello.com)网站选择合适的字体之后下载对应的字体文件和配置文件导入使用
-
-```js
-import { createIconSetFromFontello } from 'react-native-vector-icons';
-import fontelloConfig from '../assets/fonts/config.json';
-
-const CustomFontello = createIconSetFromFontello(
-    fontelloConfig,
-    'fontello',
-    '../assets/fonts/fontello.ttf',
-  );
-
-<CustomFontello.Button
-    name="emo-happy"
-    backgroundColor="#3b5998"
-    size={20}
-    >
-</CustomFontello.Button>
-```
-
-#### [IcoMoon](https://icomoon.io/app)网站中的字体使用
-从[IcoMoon](https://icomoon.io/app)网站选择合适的字体之后下载对应的字体文件和配置文件导入使用
-
-```js
-import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
-import icoMoonConfig from '../assets/fonts/selection.json';
-
-const CustomFontIcoMoon = createIconSetFromIcoMoon(
-    icoMoonConfig,
-    'icomoon',
-    '../assets/fonts/icomoon.ttf',
-  );
-
-<CustomFontIcoMoon.Button
-    name="home2"
-    backgroundColor="#3b5998"
-    size={20}
-    >
-</CustomFontIcoMoon.Button>
-```
-
-### 以下展示了本库的基本用法
-
-```js
-import React from 'react';
-import {ScrollView} from 'react-native';
-
-//导入原库自带字体
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
 import Fontisto from 'react-native-vector-icons/Fontisto';
@@ -159,67 +57,10 @@ import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
-
-import { createIconSetFromIcoMoon, createIconSetFromFontello, createIconSet } from 'react-native-vector-icons';
-import icoMoonConfig from '../assets/fonts/icomoon-selection.json';
-import fontelloConfig from '../assets/fonts/fontello-config.json';
-
 export function VectorIconsDemo() {
-
-  //引入用户自制字体
-  const CustomTest = createIconSet(
-    require('../assets/fonts/test.json'),
-    'poppy-icon',
-    '../assets/fonts/test.ttf',
-  );
-
-  //引入 IcoMoon 自定义字体
-  const CustomIconMoon = createIconSetFromIcoMoon(
-    icoMoonConfig,
-    'icomoon',
-    '../assets/fonts/icomoon.ttf'
-  );
-
-  //引入 fontello 自定义字体
-  const CustomFontello = createIconSetFromFontello(
-    fontelloConfig,
-    'fontello',
-    '../assets/fonts/fontello.ttf'
-  );
 
   return (
     <ScrollView style={{ padding:20 }}>
-
-      <CustomTest.Button
-          name="application-record"
-          backgroundColor="#3b5998"
-          size={20}
-       >
-        CustomTest application-record
-       </CustomTest.Button>
-
-       <CustomTest.Button
-          name="to-do"
-          backgroundColor="#3b5998"
-          size={20}
-       >
-        CustomTest to-do
-       </CustomTest.Button>
-
-      <CustomIconMoon.Button
-          name="home2"
-          backgroundColor="#3b5998"
-       >
-        CustomIconMoon home2
-       </CustomIconMoon.Button>
-
-       <CustomFontello.Button
-          name="emo-happy"
-          backgroundColor="#3b5998"
-       >
-        CustomFontello emo-happy
-       </CustomFontello.Button>
-
         <AntDesign.Button
             name="forward"
             backgroundColor="#3b5998"
@@ -364,6 +205,7 @@ export function VectorIconsDemo() {
     </ScrollView>
   );
 }
+
 ```
 
 ## Link
