@@ -306,7 +306,7 @@ ohpm install --no-link
 
 ```diff
   ...
-import { CalendarEventPackage } from "@react-native-oh-tpl/react-native-calendar-events/ts"
++ import { CalendarEventPackage } from "@react-native-oh-tpl/react-native-calendar-events/ts"
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [

@@ -281,7 +281,7 @@ ohpm install --no-link
 
 ```diff
   ...
-import { BackgroundTimerTurboModulePackage } from '@react-native-oh-tpl/react-native-background-timer/ts';
++ import { BackgroundTimerTurboModulePackage } from '@react-native-oh-tpl/react-native-background-timer/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new SamplePackage(ctx), new BackgroundTimerTurboModulePackage(ctx)];
