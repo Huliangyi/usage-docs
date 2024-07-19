@@ -56,26 +56,26 @@ yarn add @react-native-oh-tpl/react-native-share@file:#
 
 ```js
 
-  import React from 'react';
-  import { Button } from 'react-native';
-  import RNShare,{ShareSheet} from 'react-native-share';
+import React from 'react';
+import { Button } from 'react-native';
+import RNShare,{ShareSheet} from 'react-native-share';
 
-  function App() {
-    return (
-      <ShareSheet style={{padding:20}} visible onCancel={()=>{}}>
-          <Button title='分享' onPress={()=>{
-              RNShare.open({
-              title:'分享标题',
-              subject:'分享摘要',
-              url:'https://www.baidu.com/'
-              }).then((res) => {
-              
-              }).catch((err) => {
-              })
-          }}></Button>
-      </ShareSheet>
-    );
-  }
+function App() {
+  return (
+    <ShareSheet style={{padding:20}} visible onCancel={()=>{}}>
+        <Button title='分享' onPress={()=>{
+            RNShare.open({
+            title:'分享标题',
+            subject:'分享摘要',
+            url:'https://www.baidu.com/'
+            }).then((res) => {
+            
+            }).catch((err) => {
+            })
+        }}></Button>
+    </ShareSheet>
+  );
+}
 
 export default App;
 
