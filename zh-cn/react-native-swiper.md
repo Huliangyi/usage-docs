@@ -97,7 +97,6 @@ AppRegistry.registerComponent("myproject", () => SwiperComponent);
 在以下版本验证通过
 
 1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
-2. RNOH：0.72.20; SDK:HarmonyOS NEXT Developer Preview2 B.0.73; IDE：DevEco Studio 5.0.3.29; ROM：205.0.0.18;
 
 ## 属性
 
@@ -210,8 +209,6 @@ var swiper = React.createClass({
   }
 })
 ```
-
-> More ScrollResponder info, see: https://github.com/facebook/react-native/blob/master/Libraries/Components/ScrollResponder.js
 
 ### 方法
 
