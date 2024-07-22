@@ -788,7 +788,7 @@ const styles = StyleSheet.create({
 export default ImageCropPickDemo;
 ```
 
-## 使用 Codegen（如本库已适配了 Codegen ）
+## 使用 Codegen
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
@@ -799,7 +799,7 @@ export default ImageCropPickDemo;
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 harmony
 
 ```
-在工程根目录的 oh-package.json 添加 overrides字段
+在工程根目录的 oh-package.json5 添加 overrides字段
 {
   ...
   "overrides": {
@@ -852,10 +852,14 @@ export default class ImageEditAbility extends UIAbility {
       windowInstance.setPreferredOrientation(orientation);
     })
   }
+
+  onBackground() {
+    this.context.terminateSelf();
+  }
 }
 ```
 
-**2.在 entry/src/main/module.json5 注册 ImageEditAbility 并添加 requestPermissions**
+**2.在 entry/src/main/module.json5 注册 ImageEditAbility**
 
 ```
 "ablilities":[{
@@ -865,44 +869,12 @@ export default class ImageEditAbility extends UIAbility {
         "icon": "$media:icon",
         "startWindowIcon": "$media:startIcon",
         "startWindowBackground": "$color:start_window_background",
-        "visible": true,
+        "removeMissionAfterTerminate": true,
 
 }
 ...
 ]
 
-"requestPermissions": [
-      {
-        "name": "ohos.permission.MEDIA_LOCATION",
-        "reason": "$string:reason",
-        "usedScene": {
-          "abilities": [
-            "ImageEditAbility"
-          ],
-          "when": "inuse"
-        }
-      },
-      {
-        "name": "ohos.permission.READ_MEDIA",
-        "reason": "$string:reason",
-        "usedScene": {
-          "abilities": [
-            "ImageEditAbility"
-          ],
-          "when": "inuse"
-        }
-      },
-      {
-        "name": "ohos.permission.WRITE_MEDIA",
-        "reason": "$string:reason",
-        "usedScene": {
-          "abilities": [
-            "ImageEditAbility"
-          ],
-          "when": "inuse"
-        }
-      }
-    ]
 ```
 
 **3.在 entry/src/main/ets/pages 下创建 ImageEdit.ets**
@@ -934,21 +906,6 @@ struct ImageEdit {
   "pages/Index",
   "pages/ImageEdit"
  ]
-}
-```
-
-**5.在 entry 目录下添加申请权限的原因**
-
-打开 `entry/src/main/resources/base/element/string.json`，添加：
-
-```
-{
-  "string": [
-+    {
-+      "name": "reason",
-+      "value": "Access Write Media"
-+    }
-  ]
 }
 ```
 
@@ -990,7 +947,7 @@ ohpm install
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
+  ...
 + import { ImageCropPickerPackage } from '@react-native-oh-tpl/react-native-image-crop-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
