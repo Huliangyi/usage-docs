@@ -260,7 +260,6 @@ ohpm install
 
 ```diff
 ...
-+ import fs from  "@ohos.file.fs";
 + import common from '@ohos.app.ability.common';
 + let context = getContext(this) as common.UIAbilityContext;
 struct Index {
@@ -268,56 +267,28 @@ struct Index {
   @State shouldShow: boolean = false
   private logger!: RNOHLogger
 + bundlePath:string = 'bundle.harmony.js'
-+ @State hasBundle:boolean = false
 aboutToAppear() {
      ...
-+   this.checkBundleUpdated()
     this.shouldShow = true
     stopTracing()
   }
-
-+ async downloadBundle(){
-+    let uint8Array = await context.resourceManager.getRawFileContent('rawfile/bundle.harmony.js');
-+    let rawBuffer = uint8Array.buffer;
-+    const bundlePath = context.filesDir + '/' + this.bundlePath;
-+    let stream = fs.createStreamSync(bundlePath,'w');
-+    stream.writeSync(rawBuffer);
-+    stream.closeSync();
-+    this.hasBundle = true;
-+  }
-
-+ checkBundleUpdated():void{
-+    if(context){
-+     const bundlePath = context.filesDir + '/' + this.bundlePath;
-+     try{
-+       const  stat = fs.statSync(bundlePath)
-+       if(stat.size == 0){
-+         this.downloadBundle()
-+       }else{
-+         this.hasBundle = true
-+       }
-+     } catch (e) {
-+       this.downloadBundle()
-+     }
-+   }
-+  }
-
 build() {
    Column() {
     ...
-+if(context && this.hasBundle){
     RNApp({
-      ...
-      //替换jsBundleProvider
-+    jsBundleProvider: new FileJSBundleProvider(context.filesDir + '/' + this.bundlePath)
+    jsBundleProvider:new TraceJSBundleProviderDecorator(
+            new AnyJSBundleProvider([
+              new MetroJSBundleProvider(),
+              // NOTE: to load the bundle from file, place it in
+              // `/data/app/el2/100/base/com.rnoh.tester/files/bundle.harmony.js`
+              // on your device. The path mismatch is due to app sandboxing on HarmonyOS
++              new FileJSBundleProvider(context.filesDir + '/' + this.bundlePath),
+              new FileJSBundleProvider('/data/storage/el2/base/files/bundle.harmony.js'),
+              new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'hermes_bundle.hbc'),
+              new ResourceJSBundleProvider(this.rnohCoreContext.uiAbilityContext.resourceManager, 'bundle.harmony.js')
+            ]),
+            this.rnohCoreContext.logger),
     })
-+}else {
-+    Row(){
-+       Text('未加载bundle');
-+   }
-+   .height(100)
-+}
-    }
 
    }
 
