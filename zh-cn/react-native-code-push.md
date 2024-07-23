@@ -262,6 +262,13 @@ ohpm install
 ...
 + import common from '@ohos.app.ability.common';
 + let context = getContext(this) as common.UIAbilityContext;
++ import BuildProfile from 'BuildProfile';
++ interface CodePushConfig {
++  Staging:String;
++  Production:String;
++  ServerUrl:String;
++  PublicKey:String;
++ }
 struct Index {
   @StorageLink('RNOHCoreContext') private rnohCoreContext: RNOHCoreContext | undefined = undefined
   @State shouldShow: boolean = false
@@ -269,9 +276,19 @@ struct Index {
 + bundlePath:string = 'bundle.harmony.js'
 aboutToAppear() {
      ...
++   this.setCodeConfig()
     this.shouldShow = true
     stopTracing()
   }
++ setCodeConfig(){
++    const CodePushConfig: CodePushConfig = {
++      Staging:BuildProfile.Staging,
++      Production:BuildProfile.Production,
++      ServerUrl:BuildProfile.ServerUrl,
++      PublicKey:BuildProfile.PublicKey
++    }
++    AppStorage.SetOrCreate('CodePushConfig',CodePushConfig)
++  }
 build() {
    Column() {
     ...
@@ -295,28 +312,34 @@ build() {
 }
 ```
 
-打开`tester/harmony/entry/src/main/resources/base/element/string.json`，添加配置
+打开`tester/harmony/entry/build-profile.json5`，添加配置
 
 ```diff
 {
-  "string": [
-   ...
-+     {
-+       "name": "Staging",
-+       "value": "" //绑定服务平台，返回的测试环境的Key
-+     },
-+     {
-+       "name": "Production",
-+       "value": "" //绑定服务平台，返回的生产环境的Key
-+     },
-+     {
-+       "name": "ServerUrl",
-+       "value": "" //code-push-server服务地址
-+     },
-+     {
-+       "name": "PublicKey",
-+       "value": "PublicKey"
-+     }
+  "apiType": 'stageMode',
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "-s",
+    },
++    "arkOptions": {
++      "buildProfileFields": {
++        "Staging": "", //测试环境Key
++        "Production": "",//生产环境Key
++        "ServerUrl": "",//服务端地址
++        "PublicKey": "PublicKey"
+      }
+    }
+  },
+  "targets": [
+    {
+      "name": "default",
+      "runtimeOS": "HarmonyOS"
+    },
+    {
+      "name": "ohosTest",
+    }
   ]
 }
 ```
