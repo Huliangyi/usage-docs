@@ -54,7 +54,7 @@ import {
   invert,
   contrast,
   saturate
-} from '@react-native-oh-tpl/react-native-color-matrix-image-filters'
+} from 'react-native-color-matrix-image-filters'
 
 const GrayscaledImage = (imageProps) => (
   <Grayscale>
@@ -81,7 +81,7 @@ const ColorMatrixImage = (imageProps) => (
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides字段
 
 ```json
 {

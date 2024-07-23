@@ -45,13 +45,13 @@ yarn add @react-native-oh-tpl/react-native-bindingx@file:#
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
-import ReactBindingXModule from 'react-native-bindingx'    
+import bindingx from 'react-native-bindingx'    
 
 
 onBind() {
 
         let anchor = findNodeHandle(this.refs._anchor);
-        this._token = ReactBindingXModule.bind({
+        this._token = bindingx.bind({
             eventType: 'orientation',
             options: {
                 sceneType: '2d'
@@ -72,7 +72,7 @@ onBind() {
     }
 
     onUnBind() {
-        ReactBindingXModule.unbind({
+        bindingx.unbind({
             token:this._token,
             eventType: 'orientation'
         });
@@ -129,7 +129,7 @@ render() {
 
 首先需要使用 DevEco Studio 打开项目里的HarmonyOS工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -239,7 +239,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
+  ...
 + import {ReactBindingXPackage} from '@react-native-oh-tpl/react-native-bindingx/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
