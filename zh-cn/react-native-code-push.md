@@ -263,7 +263,7 @@ ohpm install
 + import common from '@ohos.app.ability.common';
 + let context = getContext(this) as common.UIAbilityContext;
 + import BuildProfile from 'BuildProfile';
-+ interface CodePushConfig {
++ interface CodePushConfig{
 +  Staging:String;
 +  Production:String;
 +  ServerUrl:String;
@@ -356,14 +356,14 @@ build() {
 
 ## API
 
-| Name              | Description                                                                                                                  | Type     | Required | Platform    | HarmonyOS Support |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| Name              | Description                                                                                                                  | Type     | Required | Platform                                | HarmonyOS Support |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | --------------------------------------- | ----------------- |
 | sync              | sync方法，自动模式更新                                                                                                                | function | yes      | Android IOS | yes               |
-| getUpdateMetadata | 获取当前已安装更新的元数据(RemotePackage),当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                 | function | no       | Android IOS | yes               |
-| DownloadProgress  | 下载中的进度回调，当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                                     | function | no       | Android IOS | yes               |
-| restartApp        | 重启App，当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                                        | function | no       | Android IOS | yes               |
-| getCurrentPackage | 获取应用版本信息，当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                                     | function | no       | Android IOS | yes               |
-| getConfiguration  | 获取应用配置信息，appVersion（版本号），deploymentKey（deploymentKey），serverUrl（服务器地址），clientUniqueId（唯一标识码）,当使用sync方法时，不需要调用本方法，因为sync会自动调用 | function | no       | Android IOS | yes               |
+| getUpdateMetadata | 获取当前已安装更新的元数据(RemotePackage),当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                 | function | no       | Android iOS                             | yes               |
+| DownloadProgress  | 下载中的进度回调，当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                                     | function | no       | Android iOS                             | yes               |
+| restartApp        | 重启App，当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                                        | function | no       | Android iOS                             | yes               |
+| getCurrentPackage | 获取应用版本信息，当使用sync方法时，不需要调用本方法，因为sync会自动调用                                                                                     | function | no       | Android iOS                             | yes               |
+| getConfiguration  | 获取应用配置信息，appVersion（版本号），deploymentKey（deploymentKey），serverUrl（服务器地址），clientUniqueId（唯一标识码）,当使用sync方法时，不需要调用本方法，因为sync会自动调用 | function | no       | Android iOS                             | yes               |
 
 **updateDialog**
 
@@ -371,14 +371,14 @@ build() {
 
 | Name                         | Description                                                                      | Type    | Required | Platform    | HarmonyOS Support |
 | ---------------------------- | -------------------------------------------------------------------------------- | ------- | -------- | ----------- | ----------------- |
-| appendReleaseDescription     | 是否显示更新description，默认为false                                                       | boolean | no       | Android IOS | yes               |
-| descriptionPrefix            | 更新说明的前缀。 默认是” Description:                                                       | string  | no       | Android IOS | yes               |
-| mandatoryContinueButtonLabel | 强制更新的按钮文字，默认为continue                                                            | string  | no       | Android IOS | yes               |
-| mandatoryUpdateMessage       | 强制更新时，更新通知. Defaults to “An update is available that must be installed.”         | string  | no       | Android IOS | yes               |
-| optionalIgnoreButtonLabel    | updateDialog非强制更新时，取消按钮文字,默认是ignore                                              | string  | no       | Android IOS | yes               |
-| optionalInstallButtonLabel   | 非强制更新时，确认文字. Defaults to “Install”                                               | string  | no       | Android IOS | yes               |
-| optionalUpdateMessage        | 非强制更新时，更新通知. Defaults to “An update is available. Would you like to install it?” | string  | no       | Android IOS | yes               |
-| title                        | 要显示的更新通知的标题. Defaults to “Update available”.                                     | string  | no       | Android IOS | yes               |
+| appendReleaseDescription     | 是否显示更新description，默认为false                                                       | boolean | no       | Android iOS | yes               |
+| descriptionPrefix            | 更新说明的前缀。 默认是” Description:                                                       | string  | no       | Android iOS | yes               |
+| mandatoryContinueButtonLabel | 强制更新的按钮文字，默认为continue                                                            | string  | no       | Android iOS | yes               |
+| mandatoryUpdateMessage       | 强制更新时，更新通知. Defaults to “An update is available that must be installed.”         | string  | no       | Android iOS | yes               |
+| optionalIgnoreButtonLabel    | updateDialog非强制更新时，取消按钮文字,默认是ignore                                              | string  | no       | Android iOS | yes               |
+| optionalInstallButtonLabel   | 非强制更新时，确认文字. Defaults to “Install”                                               | string  | no       | Android iOS | yes               |
+| optionalUpdateMessage        | 非强制更新时，更新通知. Defaults to “An update is available. Would you like to install it?” | string  | no       | Android iOS | yes               |
+| title                        | 要显示的更新通知的标题. Defaults to “Update available”.                                     | string  | no       | Android iOS | yes               |
 
 **SyncStatus**
 
@@ -386,13 +386,13 @@ build() {
 
 | Name                 | Description                                                         | Type   | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
-| UP_TO_DATE           | 值为0，代表应用程序已完全更新到配置的部署,                                              | number | no       | Android IOS | yes               |
-| UPDATE_INSTALLED     | 值为1，已安装可用更新，并将在syncStatusChangedCallback函数返回后立即运行或在下次应用程序恢复/重新启动时运行 | number | no       | Android IOS | yes               |
-| UNKNOWN_ERROR        | 值为3，同步操作发现未知错误                                                      | number | no       | Android IOS | yes               |
-| CHECKING_FOR_UPDATE  | 值为5，正在查询 CodePush 服务器是否有更新                                          | number | no       | Android IOS | yes               |
-| AWAITING_USER_ACTION | 值为6，有更新可用，并向最终用户显示确认对话框。（仅在updateDialog使用时适用）                       | number | no       | Android IOS | yes               |
-| DOWNLOADING_PACKAGE  | 值为7，在从 CodePush 服务器下载可用更新                                           | number | no       | Android IOS | yes               |
-| INSTALLING_UPDATE    | 值为8，已下载可用更新并将安装                                                     | number | no       | Android IOS | yes               |
+| UP_TO_DATE           | 值为0，代表应用程序已完全更新到配置的部署,                                              | number | no       | Android iOS | yes               |
+| UPDATE_INSTALLED     | 值为1，已安装可用更新，并将在syncStatusChangedCallback函数返回后立即运行或在下次应用程序恢复/重新启动时运行 | number | no       | Android iOS | yes               |
+| UNKNOWN_ERROR        | 值为3，同步操作发现未知错误                                                      | number | no       | Android iOS | yes               |
+| CHECKING_FOR_UPDATE  | 值为5，正在查询 CodePush 服务器是否有更新                                          | number | no       | Android iOS | yes               |
+| AWAITING_USER_ACTION | 值为6，有更新可用，并向最终用户显示确认对话框。（仅在updateDialog使用时适用）                       | number | no       | Android iOS | yes               |
+| DOWNLOADING_PACKAGE  | 值为7，在从 CodePush 服务器下载可用更新                                           | number | no       | Android iOS | yes               |
+| INSTALLING_UPDATE    | 值为8，已下载可用更新并将安装                                                     | number | no       | Android iOS | yes               |
 
 
 
