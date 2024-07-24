@@ -59,7 +59,6 @@ import {
 } from 'react-native';
 import {Header, Colors} from 'react-native/Libraries/NewAppScreen';
 import RNCalendarEvents from 'react-native-calendar-events';
-import {CalendarType, EventType, ServiceType, RecurrenceFrequency} from "react-native-calendar-events"
 
 const sourceStruct = {
     /** The Account name */
@@ -71,7 +70,7 @@ const sourceStruct = {
 //saveEvent
 const calendarOptions = {
     title: 'test1',
-    type: CalendarType.LOCAL,
+    type: 'local',
     displayName: "testSaveCalendar"
 };
 
@@ -82,7 +81,7 @@ const location = {
     latitude: 31,
 }
 const eventService = {
-    type: ServiceType.MEETING,
+    type: 'Meeting',
     uri: "",
     description: "testEventService",
 }
@@ -91,12 +90,12 @@ const attendees = {
     email: "testEmail",
 }
 const recurrenceRuleHarmony = {
-    recurrenceFrequency: RecurrenceFrequency.WEEKLY,
+    recurrenceFrequency: 2,
     expire: 0,
 }
 const eventDetails = {
     id: 1,
-    type: EventType.NORMAL,
+    type: 0,
     title: 'testEvent',
     location: location,
     startTime: new Date().getTime() + 60 * 60 * 1000 * 3,
@@ -246,7 +245,7 @@ export default CalendarDemo;
 首先需要使用 DevEco Studio 打开项目里的HarmonyOS工程 `harmony`
 
 
-### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -305,8 +304,8 @@ ohpm install --no-link
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
-import { CalendarEventPackage } from "@react-native-oh-tpl/react-native-calendar-events/ts"
+  ...
++ import { CalendarEventPackage } from "@react-native-oh-tpl/react-native-calendar-events/ts"
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [

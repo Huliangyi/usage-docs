@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -258,7 +258,7 @@ ohpm install
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
+  ...
 + import { RNImageColorsPackage } from "@react-native-oh-tpl/react-native-image-colors/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -341,6 +341,14 @@ HarmonyImageColors
 | `averageColor`  | `string`   |
 | `platform` | `harmony`   |
 
+### ImageColors.cache
+
+| Name       | Description             | Type     | Params                                | Platform | HarmonyOS Support |
+| ---------- | ----------------------- | -------- | ------------------------------------- | -------- | ----------------- |
+| getItem    | Read cache result.      | Function | key: string                           | all      | yes               |
+| setItem    | Set a cached result.    | Function | key: string, value: ImageColorsResult | all      | yes               |
+| removeItem | Delete a cached result. | Function | key: string                           | all      | yes               |
+| clear      | Clearing the cache.     | Function |                                       | all      | yes               |
 
 ## 遗留问题
 

@@ -162,7 +162,7 @@ export default App;
 
 首先需要使用 DevEco Studio 打开项目里的harmonyOS工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -270,7 +270,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
+  ...
 + import {BaiduMapPackage} from '@react-native-oh-tpl/react-native-baidu-map/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -287,7 +287,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
-...
+  ...
 + import {
 +  BAIDU_MAP_OVERLAY_CIRCLE_TYPE,
 +  BAIDU_MAP_OVERLAY_MARKER_TYPE,
@@ -304,7 +304,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-...
+  ...
 + if (ctx.componentName === BAIDU_MAP_VIEW_TYPE) {
 +      BaiduMapView({
 +        ctx: ctx.rnComponentContext,
@@ -454,7 +454,7 @@ ohpm install
 |-------------------------|----------------------------------|----------|----------|----------|-------------------|
 | zoomControlsVisible     | 显示或隐藏缩放控件，仅 Android              | Boolean  | no      | Android  | yes               |
 | trafficEnabled          | 是否启用交通图层                         | Boolean  | no      | All      | yes                |
-| baiduHeatMapEnabled     | 是否启用百度热力图                        | Boolean  | no      | All      | yes                |
+| baiduHeatMapEnabled     | 是否启用百度热力图                        | Boolean  | no      | All      | no                |
 | zoomGesturesEnabled     | 允许手势缩放                           | Boolean  | no      | All      | yes                |
 | scrollGesturesEnabled   | 允许拖动                             | Boolean  | no      | All      | yes                |
 | mapType                 | 地图类型                             | Number   | no      | All      | partially                |

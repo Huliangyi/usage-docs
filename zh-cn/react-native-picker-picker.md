@@ -74,7 +74,7 @@ export const PickerExample = ()=>{
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -124,7 +124,7 @@ ohpm install
 找到 **function buildCustomComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
-...
+  ...
 + import { RNCPicker, PICKER_TYPE } from "@react-native-oh-tpl/picker"
 
   @Builder
@@ -165,7 +165,7 @@ const arkTsComponentNames: Array<string> = [
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
+  ...
 + import { RNCPickerPackage } from '@react-native-oh-tpl/picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
