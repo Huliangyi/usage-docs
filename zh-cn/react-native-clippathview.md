@@ -19,7 +19,7 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-clippath Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-clippathview Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -30,13 +30,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/clip-path@file:#
+npm install @react-native-oh-tpl/react-native-clippathview@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/clip-path@file:#
+yarn add @react-native-oh-tpl/react-native-clippathview@file:#
 ```
 
 <!-- tabs:end -->
@@ -70,7 +70,7 @@ export default function index() {
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[ Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-clippathview Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)
 
 ## 使用 Codegen
 
@@ -98,7 +98,7 @@ export default function index() {
 ```json
 "dependencies": {
     "rnoh": "file:../rnoh",
-    "rnoh-clip-path": "file:../../node_modules/@react-native-oh-tpl/clip-path/harmony/clip_path.har",
+    "rnoh-clip-path-view": "file:../../node_modules/@react-native-oh-tpl/react-native-clippathview/harmony/clip_path.har",
 }
 ```
 
@@ -121,7 +121,7 @@ ohpm install
 
 ```diff
 ...
-+ import { ClipPath } from 'rnoh-clip-path';
++ import { ClipPath } from 'rnoh-clip-path-view';
 
 @Builder
 function buildCustomComponent(ctx: ComponentBuilderContext) {
@@ -150,7 +150,7 @@ function buildCustomComponent(ctx: ComponentBuilderContext) {
 ```diff
 import type {RNPackageContext, RNPackage} from 'rnoh/ts';
 import {SamplePackage} from 'rnoh-sample-package/ts';
-+ import { ClipPathPackage } from 'rnoh-clip-path/ts'
++ import { ClipPathPackage } from 'rnoh-clip-path-view/ts'
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
