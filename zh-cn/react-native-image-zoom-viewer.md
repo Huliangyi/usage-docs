@@ -31,13 +31,13 @@
 #### npm
 
 ```bash
-npm install @react-native-oh-tpl/react-native-image-viewer@file:#
+npm install @react-native-oh-tpl/react-native-image-zoom-viewer@file:#
 ```
 
 #### yarn
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-image-viewer@file:#
+yarn add @react-native-oh-tpl/react-native-image-zoom-viewer@file:#
 ```
 
 <!-- tabs:end -->
