@@ -304,7 +304,9 @@ const styles = StyleSheet.create({
 
 ## 遗留问题
 
-- [ ] 属性leftActivationValue在鸿蒙暂时未适配 [issue#\4](https://github.com/react-native-oh-library/react-native-swipe-list-view/issues/4) 
+- [ ] 属性leftActivationValue在鸿蒙暂时未适配 [issue#4](https://github.com/react-native-oh-library/react-native-swipe-list-view/issues/4) 
+
+## 其他
 
 ## 开源协议
 
