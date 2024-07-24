@@ -166,7 +166,7 @@ SyanImagePicker.openVideoPicker(options, (err, videos) => {
 
 首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmonyOS`
 
-### 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -215,7 +215,7 @@ ohpm install
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
+  ...
 +   import {SyanImagePickerPackage} from '@react-native-oh-tpl/react-native-syan-image-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
