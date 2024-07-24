@@ -98,7 +98,7 @@ export default function index() {
 ```json
 "dependencies": {
     "rnoh": "file:../rnoh",
-    "rnoh-clip-path-view": "file:../../node_modules/@react-native-oh-tpl/react-native-clippathview/harmony/clip_path.har",
+    "@react-native-oh-library/react-native-clippathview": "file:../../node_modules/@react-native-oh-tpl/react-native-clippathview/harmony/clip_path.har",
 }
 ```
 
