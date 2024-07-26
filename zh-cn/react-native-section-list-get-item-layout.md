@@ -9,7 +9,7 @@
         <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20windows%20%7C%20macos%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/jsoendermann/rn-section-list-get-item-layout/blob/master/README.md">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+        <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License" />
     </a>
 </p>
 
@@ -19,7 +19,7 @@
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
+<!-- tabs:start --> 
 
 #### **npm**
 
@@ -61,6 +61,8 @@ class MyComponent extends React.Component {
     return <SectionList {...otherStuff} getItemLayout={this.getItemLayout} />;
   }
 }
+
+export default MyComponent
 ```
 
 ## 约束与限制
@@ -81,7 +83,7 @@ class MyComponent extends React.Component {
 
 | Name                                                         | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| sectionListGetItemLayout({getItemHeight, getSeparatorHeight, getSectionHeaderHeight,getSectionFooterHeight,listHeaderHeight}) | This package provides a function that helps you construct the getItemLayout function for your SectionLists. For an explanation of why this exists, see this post. It's meant to be used like this | function | Yes      | ios and  | Yes               |
+| sectionListGetItemLayout({getItemHeight, getSeparatorHeight, getSectionHeaderHeight,getSectionFooterHeight,listHeaderHeight}) | This package provides a function that helps you construct the getItemLayout function for your SectionLists. For an explanation of why this exists, see this post. It's meant to be used like this | function | Yes      | All      | Yes               |
 
 ## 遗留问题
 
