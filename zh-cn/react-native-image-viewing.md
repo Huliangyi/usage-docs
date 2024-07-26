@@ -99,7 +99,9 @@ const ImageList = ({ images, shift = 0, onPress }: Props) => (
         activeOpacity={0.8}
         onPress={() => onPress(index)}
       >
-        <Image source={{ uri: imageUrl }} style={styles1.image} />
+        {
+          typeof imageUrl === 'string' ? <Image source={{ uri: imageUrl }} key={`${index}`} style={styles1.image} /> : <Image source={ imageUrl } key={`${index}`} doubleTapToZoomEnabled={true} style={styles1.image} />
+        }
       </TouchableOpacity>
     ))}
   </ScrollView>
@@ -220,7 +222,7 @@ const styles = StyleSheet.create({
 
 ## 遗留问题
 
-- [ ] 本库 swipeToCloseEnabled，doubleTapToZoomEnabled，animationType HarmonyOS暂不支持，上下滑动关闭、双击放大与动画效果功能 [#I9DNQU](https://gitee.com/react-native-oh-library/usage-docs/issues/I9DQPA)
+- [ ] 本库 swipeToCloseEnabled，doubleTapToZoomEnabled，animationType HarmonyOS暂不支持，上下滑动关闭、双击放大与动画效果功能 [issue#2](https://github.com/react-native-oh-library/react-native-image-viewing/issues/2)
 
 ## 其他
 
