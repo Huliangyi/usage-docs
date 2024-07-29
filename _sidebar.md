@@ -59,7 +59,7 @@
     - [react-i18next](/zh-cn/react-i18next.md)
     - [react-native-action-button](/zh-cn/react-native-action-button.md)
     - [react-native-autoheight-webview](/zh-cn/react-native-autoheight-webview.md)
-    - [@react-native-community/segmented-control](/zh-cn/react-native-community-segmented-control.md)
+    - [@react-native-segmented-control/segmented-control](/zh-cn/react-native-segmented-control-segmented-control.md)
     - [react-native-dotenv](/zh-cn/react-native-dotenv.md)
     - [react-native-qrcode-svg](/zh-cn/react-native-qrcode-svg.md)
     - [react-native-render-html](/zh-cn/react-native-render-html.md)
