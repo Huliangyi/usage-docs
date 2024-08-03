@@ -1,19 +1,20 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>rn-section-list-get-item-layout</code> </h1>
 </p>
+
 <p align="center">
     <a href="https://github.com/jsoendermann/rn-section-list-get-item-layout">
-        <img src="https://img.shields.io/badge/platforms-ios%20|%20android%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20||%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/jsoendermann/rn-section-list-get-item-layout/blob/master/README.md">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
-> [!tip] [Github 地址](https://github.com/jsoendermann/rn-section-list-get-item-layout)
+> [!TIP] [Github 地址](https://github.com/jsoendermann/rn-section-list-get-item-layout)
 
 ## 安装与使用
 
@@ -36,6 +37,8 @@ yarn add react-native-section-list-get-item-layout@^2.2.3
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
 import sectionListGetItemLayout from "react-native-section-list-get-item-layout";
@@ -69,7 +72,7 @@ class MyComponent extends React.Component {
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52(SP22C00E52R1P17log);
+1. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.1.430; ROM：3.0.0.26;
 
 ## API
 
