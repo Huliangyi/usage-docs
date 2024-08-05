@@ -8,7 +8,7 @@
 
 需要在 `package.json` 添加如下配置：
 
-```
+```diff
 {
   "name": "@react-native-oh-tpl/react-native-svg",
 +  "harmony": {
