@@ -128,8 +128,8 @@ navigate(distLocation) | 启动当前位置到目标位置的导航 | distLocati
 
 ## 遗留问题
 
-- [ ] react-native-map-link目前无法唤起百度地图 [issue#1](https://github.com/react-native-oh-library/react-native-map-linking/issues/1)
-- [ ] react-native-map-link目前无法唤起高德地图 [issue#2](https://github.com/react-native-oh-library/react-native-map-linking/issues/2)
+- [ ] react-native-map-link目前无法唤起百度地图，未提供应用市场地址和具体参数供react-native-map-link调用 [issue#1](https://github.com/react-native-oh-library/react-native-map-linking/issues/1)
+- [ ] react-native-map-link目前无法唤起高德地图，未提供具体参数供react-native-map-link调用 [issue#2](https://github.com/react-native-oh-library/react-native-map-linking/issues/2)
 
 ## 其他
 
