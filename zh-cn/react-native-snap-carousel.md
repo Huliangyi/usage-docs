@@ -34,7 +34,7 @@ yarn add @react-native-oh-tpl/react-native-snap-carousel@file:#
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：\
+下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
 
