@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-snap-carousel</code> </h1>
@@ -7,10 +7,10 @@
 <p align="center">
     <a href="https://github.com/meliorence/react-native-snap-carousel/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a> 
+    </a>
 </p>
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/react-native-snap-carousel)
+> [!TIP] [Github 地址]( https://github.com/react-native-oh-library/react-native-snap-carousel)
 
 ## 安装与使用
 
@@ -25,16 +25,18 @@
 #### **npm**
 
 ```bash
-$ npm install @react-native-oh-tpl/react-native-snap-carousel@file:#
+npm install @react-native-oh-tpl/react-native-snap-carousel@file:#
 ```
 
 ```bash
-$ yarn add @react-native-oh-tpl/react-native-snap-carousel@file:#
+yarn add @react-native-oh-tpl/react-native-snap-carousel@file:#
 ```
 
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
 import React, { useState } from "react";
