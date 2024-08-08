@@ -271,7 +271,7 @@ ohpm install
 | duration     | The selected video duration in seconds                                                                                                                                                                                                                                     | number | no       | iOS Android     | no                |
 | bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no                |
 | timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | no                |
-| id           | local identifier of the photo or video. On Android & HarmonyOS, this is the same as | string | no       | iOS Android     | yes                |
+| id           | local identifier of the photo or video. On Android & HarmonyOS, this is the same as | string | no       | iOS Android     | no                |
 
 ## 静态方法
 
