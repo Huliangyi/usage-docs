@@ -47,22 +47,22 @@ To catch <b>JS_Exceptions</b>
 
 ```typescript
 import {
-  setJSExceptionHandler,
-  getJSExceptionHandler,
+    setJSExceptionHandler,
+    getJSExceptionHandler,
 } from "react-native-exception-handler";
 
 // For most use cases:
 // registering the error handler (maybe u can do this in the index.android.js or index.ios.js)
 setJSExceptionHandler((error, isFatal) => {
-  // This is your custom global error handler
-  // You do stuff like show an error dialog
-  // or hit google analytics to track crashes
-  // or hit a custom api to inform the dev team.
+    // This is your custom global error handler
+    // You do stuff like show an error dialog
+    // or hit google analytics to track crashes
+    // or hit a custom api to inform the dev team.
 });
 //=================================================
 // ADVANCED use case:
 const exceptionhandler = (error, isFatal) => {
-  // your error handler function
+    // your error handler function
 };
 setJSExceptionHandler(exceptionhandler, allowInDevMode);
 // - exceptionhandler is the exception handler function
@@ -81,21 +81,21 @@ import { setNativeExceptionHandler } from "react-native-exception-handler";
 
 //For most use cases:
 setNativeExceptionHandler((exceptionString) => {
-  // This is your custom global error handler
-  // You do stuff likehit google analytics to track crashes.
-  // or hit a custom api to inform the dev team.
-  //NOTE: alert or showing any UI change via JS
-  //WILL NOT WORK in case of NATIVE ERRORS.
+    // This is your custom global error handler
+    // You do stuff likehit google analytics to track crashes.
+    // or hit a custom api to inform the dev team.
+    //NOTE: alert or showing any UI change via JS
+    //WILL NOT WORK in case of NATIVE ERRORS.
 });
 //====================================================
 // ADVANCED use case:
 const exceptionhandler = (exceptionString) => {
-  // your exception handler code here
+    // your exception handler code here
 };
 setNativeExceptionHandler(
-  exceptionhandler,
-  forceAppQuit,
-  executeDefaultHandler
+    exceptionhandler,
+    forceAppQuit,
+    executeDefaultHandler
 );
 // - exceptionhandler is the exception handler function
 // - forceAppQuit is an optional ANDROID specific parameter that defines
@@ -229,27 +229,27 @@ import { ExceptionComponent } from '@react-native-oh-tpl/react-native-exception-
 import router from '@ohos.router';
 
 interface RouterParam {
-  errMsg: string
+    errMsg: string
 }
 
 @Entry
 @Component
 struct ExceptionView {
-  @State errMsg: string = ''
+@State errMsg: string = ''
 
-  aboutToAppear() {
-    let params = router.getParams() as RouterParam
-    this.errMsg = params.errMsg
-    router.clear()
-  }
-
-  build() {
-    Column() {
-      ExceptionComponent({ errMsg: this.errMsg })
+    aboutToAppear() {
+        let params = router.getParams() as RouterParam
+        this.errMsg = params.errMsg
+        router.clear()
     }
+
+    build() {
+        Column() {
+            ExceptionComponent({ errMsg: this.errMsg })
+        }
     .width('100%')
-    .height('100%')
-  }
+            .height('100%')
+    }
 }
 ```
 
@@ -274,14 +274,14 @@ import appRecovery from "@ohos.app.ability.appRecovery";
 import Want from "@ohos.app.ability.Want";
 
 export default class MyAbilityStage extends AbilityStage {
-  onCreate() {
-    appRecovery.enableAppRecovery();
-    let want: Want = {
-      bundleName: this.context.applicationInfo.name,
-      abilityName: this.context.currentHapModuleInfo.mainElementName,
-    };
-    appRecovery.setRestartWant(want);
-  }
+    onCreate() {
+        appRecovery.enableAppRecovery();
+        let want: Want = {
+            bundleName: this.context.applicationInfo.name,
+            abilityName: this.context.currentHapModuleInfo.mainElementName,
+        };
+        appRecovery.setRestartWant(want);
+    }
 }
 ```
 
