@@ -366,7 +366,6 @@ ohpm install
 | :-----------------: | :------------------: | :-------------: | -------- | -------- | ----------------- |
 | preserveAspectRatio | 是否强制进行统一缩放 |     string      | No       | All      | Yes               |
 |       viewBox       |       组件视区       |     string      | No       | All      | Yes               |
-|       opacity       |        透明度        | number\| string | No       | All      | Yes               |
 
 **ClipPath**：该元素定义一条剪切路径，可作为其他元素的 clipPath 属性的值
 
@@ -410,7 +409,6 @@ ohpm install
 |         id          |                           为元素分配唯一的名称                            |     string      | Yes      | All      | Yes               |
 |       viewBox       |                     定义视窗在用户空间中的位置和尺寸                      |     string      | No       | All      | Yes               |
 | preserveAspectRatio | 指示具有提供给定宽高比的 viewBox 的元素必须如何适应具有不同宽高比的视口。 |     string      | No       | All      | Yes               |
-|       opacity       |      指定一个对象或一组对象的透明度，即元素后面的背景被覆盖的程度。       | number\| string | No       | All      | Yes               |
 
 **Line**：SVG 基本形状，用于创建连接两点的线。
 
