@@ -462,9 +462,6 @@ ohpm install
 | :------: | :--------------------------: | :------: | :------: | :------: | :---------------: |
 |   ast    | 解析 svg 字符串得到的 ast 树 |  JsxAST  |   Yes    |   All    |        Yes        |
 | override |    覆盖 svg 样式，如宽高     |  object  |    No    |   All    |        Yes        |
-| onError  |          错误时触发          | function |    No    |   All    |        Yes        |
-|  onLoad  |        加载成功后触发        | function |    No    |   All    |        Yes        |
-| fallback |          加载中元素          | function |    No    |   All    |        Yes        |
 
 **SvgFromUri**：该组件通过传入 uri 地址来渲染出 svg
 
@@ -472,9 +469,6 @@ ohpm install
 | :------: | :-------------------: | :------: | :------: | :------: | :---------------: |
 |   uri    |     svg 资源地址      |  string  |   Yes    |   All    |        Yes        |
 | override | 覆盖 svg 样式，如宽高 |  object  |    No    |   All    |        Yes        |
-| onError  |      错误时触发       | function |    No    |   All    |        Yes        |
-|  onLoad  |    加载成功后触发     | function |    No    |   All    |        Yes        |
-| fallback |      加载中元素       | function |    No    |   All    |        Yes        |
 
 **SvgFromXml**：该组件通过传入字符串来渲染出 svg
 
@@ -482,9 +476,6 @@ ohpm install
 | :------: | :-------------------: | :------: | :------: | :------: | :---------------: |
 |   xml    |   svg 代码的字符串    |  string  |   Yes    |   All    |        Yes        |
 | override | 覆盖 svg 样式，如宽高 |  object  |    No    |   All    |        Yes        |
-| onError  |      错误时触发       | function |    No    |   All    |        Yes        |
-|  onLoad  |    加载成功后触发     | function |    No    |   All    |        Yes        |
-| fallback |      加载中元素       | function |    No    |   All    |        Yes        |
 
 **SvgUri**：该组件通过传入 uri 地址来渲染出 svg
 
