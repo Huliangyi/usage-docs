@@ -862,9 +862,9 @@ export default class ImageEditAbility extends UIAbility {
 **2.在 entry/src/main/module.json5 注册 ImageEditAbility**
 
 ```
-"ablilities":[{
+"abilities":[{
         "name": "ImageEditAbility",
-        "srcEntrance": "./ets/entryability/ImageEditAbility.ets",
+        "srcEntry": "./ets/entryability/ImageEditAbility.ets",
         "description": "$string:EntryAbility_desc",
         "icon": "$media:icon",
         "startWindowIcon": "$media:startIcon",
