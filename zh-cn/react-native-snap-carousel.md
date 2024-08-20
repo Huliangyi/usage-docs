@@ -34,7 +34,6 @@ npm install @react-native-oh-tpl/react-native-snap-carousel@file:#
 ```bash
 yarn add @react-native-oh-tpl/react-native-snap-carousel@file:#
 ```
-
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
@@ -172,7 +171,7 @@ const styles = StyleSheet.create({
 | `vertical`                  | Layout slides vertically instead of horizontally                                                                                                                                                                                                                                                                                                                                   | Boolean | no                                             | iOS/Android      | yes               |
 
 
-### 静态方法
+## 静态方法
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
 
