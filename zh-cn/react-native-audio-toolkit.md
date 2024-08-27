@@ -3,7 +3,7 @@
 > 模板版本：v0.2.2
 
 <p align="center">
-  <h1 align="center"> <code>@react-native-community/audio-toolkit</code> </h1>
+  <h1 align="center"> <code>@react-native-oh-tpl/audio-toolkit</code> </h1>
 </p>
 <p align="center">
     <a href="https://github.com/react-native-audio-toolkit/react-native-audio-toolkit">
@@ -19,7 +19,7 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/audio-toolkit](https://github.com/react-native-oh-library/react-native-audio-toolkit/releases/tag/2.0.3-0.0.1) [Releases](https://github.com/react-native-oh-library/lottie-react-native/releases)，并下载适用版本的 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/audio-toolkit](https://github.com/react-native-oh-library/react-native-audio-toolkit/releases/tag/2.0.3-0.0.2) [Releases](https://github.com/react-native-oh-library/lottie-react-native/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -45,13 +45,15 @@ yarn add @react-native-oh-tpl/audio-toolkit@file:#
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```tsx
 import React, { Component } from 'react';
-import { Button, PermissionsAndroid, Platform, SafeAreaView, StyleSheet, Switch, Text, View } from 'react-native';
-import Slider from '@react-native-community/slider';
+import { Button, PermissionsAndroid, Platform, SafeAreaView, StyleSheet, Switch, Systrace, Text, View, InteractionManager, ScrollView } from 'react-native';
+import Slider from '@react-native-oh-tpl/react-native-slider';
 import { Player, Recorder, MediaStates } from '@react-native-community/audio-toolkit';
+import { Tester, TestCase, TestSuite } from '@rnoh/testerino';
 
 const filename = 'test.mp4';
+
 
 type Props = {};
 
@@ -60,8 +62,10 @@ type State = {
   recordButton: string,
 
   stopButtonDisabled: boolean,
-  playButtonDisabled: boolean,
+  playButtonDisabled: boolean | undefined,
   recordButtonDisabled: boolean,
+
+  recordPauseButtonDisabled: boolean,
 
   loopButtonStatus: boolean,
   progress: number,
@@ -70,10 +74,10 @@ type State = {
 };
 
 export default class App extends Component<Props, State> {
-  player: Player | null;
-  recorder: Recorder | null;
-  lastSeek: number;
-  _progressInterval: IntervalID;
+  player: Player | null = null;
+  recorder: Recorder | null = null;
+  lastSeek: number = 0;
+  _progressInterval: NodeJS.Timeout | null = null;
 
   constructor(props: Props) {
     super(props);
@@ -85,6 +89,7 @@ export default class App extends Component<Props, State> {
       stopButtonDisabled: true,
       playButtonDisabled: true,
       recordButtonDisabled: true,
+      recordPauseButtonDisabled:true,
 
       loopButtonStatus: false,
       progress: 0,
@@ -97,7 +102,6 @@ export default class App extends Component<Props, State> {
     this.player = null;
     this.recorder = null;
     this.lastSeek = 0;
-
     this._reloadPlayer();
     this._reloadRecorder();
 
@@ -113,7 +117,9 @@ export default class App extends Component<Props, State> {
   }
 
   componentWillUnmount() {
-    clearInterval(this._progressInterval);
+    if (this._progressInterval) {
+      clearInterval(this._progressInterval);
+    }
   }
 
   _shouldUpdateProgressBar() {
@@ -121,19 +127,22 @@ export default class App extends Component<Props, State> {
     return Date.now() - this.lastSeek > 200;
   }
 
-  _updateState(err) {
+  _updateState() {
+
     this.setState({
       playPauseButton: this.player && this.player.isPlaying ? 'Pause' : 'Play',
       recordButton: this.recorder && this.recorder.isRecording ? 'Stop' : 'Record',
 
+      recordPauseButtonDisabled: !this.recorder || !this.recorder.isRecording,
+
       stopButtonDisabled: !this.player || !this.player.canStop,
-      playButtonDisabled: !this.player || !this.player.canPlay || this.recorder.isRecording,
-      recordButtonDisabled: !this.recorder || (this.player && !this.player.isStopped),
+      playButtonDisabled: !this.player || !this.player.canPlay || this.recorder?.isRecording,
+      recordButtonDisabled: (!this.recorder || (this.player && !this.player.isStopped)) ?? true,
     });
   }
 
   _playPause() {
-    this.player.playPause((err, paused) => {
+    this.player?.playPause((err, paused) => {
       if (err) {
         this.setState({
           error: err.message
@@ -144,38 +153,43 @@ export default class App extends Component<Props, State> {
   }
 
   _stop() {
-    this.player.stop(() => {
+    this.player?.stop(() => {
       this._updateState();
     });
   }
 
-  _seek(percentage) {
+  _seek(percentage: number) {
     if (!this.player) {
       return;
     }
 
     this.lastSeek = Date.now();
-
     let position = percentage * this.player.duration;
 
-    this.player.seek(position, () => {
-      this._updateState();
-    });
+    this.player.seek(position, () => { });
+  }
+
+  _getPlayPath() {
+    if (this.recorder) {
+      return this.recorder.fsPath;
+    }
+    return filename;
   }
 
   _reloadPlayer() {
     if (this.player) {
       this.player.destroy();
     }
-
-    this.player = new Player(filename, {
+    this.player = new Player(this._getPlayPath(), {
       autoDestroy: false
     }).prepare((err) => {
       if (err) {
         console.log('error at _reloadPlayer():');
         console.log(err);
       } else {
-        this.player.looping = this.state.loopButtonStatus;
+        if (this.player) {
+          this.player.looping = this.state.loopButtonStatus;
+        }
       }
 
       this._updateState();
@@ -207,6 +221,12 @@ export default class App extends Component<Props, State> {
   }
 
   _toggleRecord() {
+    if(this.recorder && this.recorder.state === MediaStates.PAUSED){
+      this.recorder?.record((err) => {
+        this._updateState();
+      })
+      return
+    }
     if (this.player) {
       this.player.destroy();
     }
@@ -225,8 +245,8 @@ export default class App extends Component<Props, State> {
         });
         return;
       }
-
-      this.recorder.toggleRecord((err, stopped) => {
+     
+      this.recorder?.toggleRecord((err, stopped) => {
         if (err) {
           this.setState({
             error: err.message
@@ -236,7 +256,6 @@ export default class App extends Component<Props, State> {
           this._reloadPlayer();
           this._reloadRecorder();
         }
-
         this._updateState();
       });
     });
@@ -265,7 +284,7 @@ export default class App extends Component<Props, State> {
     }
   }
 
-  _toggleLooping(value) {
+  _toggleLooping(value: boolean) {
     this.setState({
       loopButtonStatus: value
     });
@@ -276,7 +295,7 @@ export default class App extends Component<Props, State> {
 
   render() {
     return (
-      <SafeAreaView>
+      <ScrollView>
         <View>
           <Text style={styles.title}>
             Playback
@@ -303,10 +322,18 @@ export default class App extends Component<Props, State> {
         <View>
           <Button title={this.state.recordButton} disabled={this.state.recordButtonDisabled} onPress={() => this._toggleRecord()} />
         </View>
+        
+        <View style={styles.recordPause}>
+          <Button title={'Pause recording'} disabled={this.state.recordPauseButtonDisabled} onPress={() => {
+            this.recorder?.pause((err) => {
+              this._updateState();
+            })
+          }} />
+        </View>
         <View>
           <Text style={styles.errorMessage}>{this.state.error}</Text>
         </View>
-      </SafeAreaView>
+      </ScrollView>
     );
   }
 }
@@ -315,7 +342,7 @@ const styles = StyleSheet.create({
   slider: {
     height: 10,
     margin: 10,
-    marginBottom: 50,
+    marginBottom: 30,
   },
   settingsContainer: {
     alignItems: 'center',
@@ -336,6 +363,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     padding: 10,
     color: 'red'
+  },
+  recordPause:{
+    marginTop:15
   }
 });
 ```
