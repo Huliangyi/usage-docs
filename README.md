@@ -410,6 +410,8 @@
 | 378  | [react-subscribe](https://github.com/tdzl2003/react-subscribe) |1.3.2     | -                 |  -  |  [链接](/zh-cn/react-subscribe.md)  |
 | 379  | [react-native-pickers](https://github.com/iberHK/react-native-picker) |2.0.0     | -                 |  -  |  [链接](/zh-cn/react-native-pickers.md)  |
 | 380  | [react-native-qrcode](https://github.com/cssivision/react-native-qrcode) |0.2.7     | -             |  [@react-native-oh-tpl/react-native-qrcode](https://github.com/react-native-oh-library/react-native-qrcode/releases)  |  [链接](/zh-cn/react-native-QRCode.md)  |
+| 381 | [react-native-calendars](https://github.com/wix/react-native-calendars) |1.1304.1 | - | - | [链接](zh-cn/react-native-calendars.md) |
+| 382 | [react-native-doc-viewer](https://github.com/philipphecht/react-native-doc-viewer) |0.0.2 | - | [@react-native-oh-tpl/react-native-doc-viewer](https://github.com/react-native-oh-library/react-native-doc-viewer/releases) | [链接](zh-cn/react-native-doc-viewer.md) |
 ## 社区
 
 [Github Organization: react-native-oh-library](https://github.com/react-native-oh-library)
