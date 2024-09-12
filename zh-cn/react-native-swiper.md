@@ -1,235 +1,372 @@
-<!-- {% raw %} -->
 > 模板版本：v0.2.2
 
 <p align="center">
-  <h1 align="center"> <code>react-native-swiper</code> </h1>
+  <h1 align="center"> <code>react-native-ezswiper</code> </h1>
 </p>
 <p align="center">
-        <a href="https://github.com/leecade/react-native-swiper/blob/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    <a href="https://github.com/easyui/react-native-ezswiper">       
+         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/leecade/react-native-swiper/blob/master/LICENSE">
+    <a href="https://github.com/easyui/react-native-ezswiper/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
-
-> [!tip] [Github 地址](https://github.com/leecade/react-native-swiper)
+> [!Tip] [Github 地址](https://github.com/easyui/react-native-ezswiper)
 
 ## 安装与使用
+
+进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm i react-native-swiper@1.6.0 --save
+npm install react-native-ezswiper@1.3.0 --save
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-swiper@1.6.0
+yarn add react-native-ezswiper@1.3.0 --save
 ```
 
 <!-- tabs:end -->
 
-快速使用：
+下面的代码展示了这个库的基本使用场景：
 
 ```js
-import React, { Component } from "react";
-import { AppRegistry, StyleSheet, Text, View } from "react-native";
+/**
+ * Sample React Native App
+ * https://github.com/facebook/react-native
+ * @flow
+ */
 
-import Swiper from "react-native-swiper";
+import React, { Component } from 'react';
+import {
+  StyleSheet,
+  Text,
+  Button,
+  View,
+  Dimensions,
+  ScrollView,
+  SafeAreaView,
+  Image
+} from 'react-native';
 
-const styles = StyleSheet.create({
-  wrapper: {},
-  slide1: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#9DD6EB",
-  },
-  slide2: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#97CAE5",
-  },
-  slide3: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#92BBD9",
-  },
-  text: {
-    color: "#fff",
-    fontSize: 30,
-    fontWeight: "bold",
-  },
-});
+const { width } = Dimensions.get('window');
+import EZSwiper from 'react-native-ezswiper';
 
-export default class SwiperComponent extends Component {
-  render() {
+export default class ezswiperApp extends Component<{}> {
+  constructor(props) {
+    super(props)
+    this.state = {
+      currentPage: 0,
+    };
+  }
+
+  renderTitle(title) {
+    return <Text style={{ backgroundColor: 'green' }}>{title}</Text>
+  }
+
+  renderRow(obj, index) {
     return (
-      <Swiper style={styles.wrapper} showsButtons={true}>
-        <View style={styles.slide1}>
-          <Text style={styles.text}>Hello Swiper</Text>
-        </View>
-        <View style={styles.slide2}>
-          <Text style={styles.text}>Beautiful</Text>
-        </View>
-        <View style={styles.slide3}>
-          <Text style={styles.text}>And simple</Text>
-        </View>
-      </Swiper>
+      <View style={[styles.cell, { backgroundColor: index % 2 === 0 ? 'red' : 'yellow' }]}>
+        <Text>{obj}</Text>
+      </View>
+    )
+  }
+
+  renderImageRow(obj, index) {
+    return (
+      <View style={[styles.cell, { backgroundColor: 'gray', overflow: 'hidden' }]}>
+        <Image
+          style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: undefined, height: undefined }}
+          resizeMode={'contain'}
+          source={obj} />
+        <Text style={{ backgroundColor: 'transparent', color: 'white' }}>{'Victoria\'s Secre ' + index}</Text>
+
+      </View>
+    )
+  }
+
+
+  onPressRow(obj, index) {
+    console.log('onPressRow=>obj:' + obj + ' ,index:' + index);
+    alert('onPressRow=>obj:' + obj + ' ,index:' + index);
+  }
+
+  onWillChange(obj, index) {
+    console.log('onWillChange=>obj:' + obj + ' ,index:' + index);
+  }
+
+  onDidChange(obj, index, setDidChangeObj, setIndex) {
+    setDidChangeObj(obj);
+    setIndex(index)
+  }
+
+  render() {
+
+    return (
+      <SafeAreaView>
+        <ScrollView>
+          <View style={styles.tips}>
+            <Text>card:ratio 0.6</Text>
+          </View>
+          <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+            dataSource={['0', '1', '2', '3']}
+            width={width}
+            height={150}
+            autoplayDirection={false}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow}
+            onWillChange={this.onWillChange}
+            ratio={0.6}
+            index={2}
+            horizontal={true}
+            loop={true}
+            autoplayTimeout={2}
+          />
+          <View style={styles.tips}>
+            <Text>left</Text>
+          </View>
+          <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+            dataSource={['0', '1', '2', '3']}
+            width={width}
+            height={150}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow}
+            onWillChange={this.onWillChange}
+            index={2}
+            horizontal={true}
+            loop={true}
+            autoplayTimeout={2}
+            cardParams={{ cardSide: width * 0.6, cardSmallSide: 150 * 0.6, cardSpace: width * (1 - 0.6) / 2 * 0.4 }}
+            offset={-width * 0.2 + 20}
+          />
+          <View style={styles.tips}>
+            <Text>right</Text>
+          </View>
+          <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+            dataSource={['0', '1', '2', '3']}
+            width={width}
+            height={150}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow}
+            onWillChange={this.onWillChange}
+            ratio={0.6}
+            index={2}
+            horizontal={true}
+            loop={true}
+            autoplayTimeout={2}
+            offset={60}
+          />
+          <View style={styles.tips}>
+            <Text>normal</Text>
+          </View>
+          <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+            dataSource={['0', '1', '2', '3']}
+            width={width}
+            height={150}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow} />
+          <View style={styles.tips}>
+            <Text>card ratio:0.867 loop:false index:2</Text>
+          </View>
+          <EZSwiper style={[styles.swiper, { width: width - 100, height: 150, marginHorizontal: 50 }]}
+            dataSource={['0', '1', '2', '3', '4']}
+            width={width - 100}
+            height={150}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow}
+            ratio={0.867}
+            loop={false}
+            index={2}
+          />
+
+          <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+            dataSource={['0', '1', '2', '3']}
+            width={width}
+            height={150}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow}
+            cardParams={{ cardSide: width * 0.867, cardSmallSide: 150 * 0.867, cardSpace: width * (1 - 0.867) / 2 * 0.2 }}
+          />
+          <View style={styles.tips}>
+            <Text>card ratio:0.867 horizontal:false</Text>
+          </View>
+          <EZSwiper style={[styles.swiper, { width: width, height: 200 }]}
+            dataSource={['0', '1', '2', '3']}
+            width={width}
+            height={200}
+            renderRow={this.renderRow}
+            onPress={this.onPressRow}
+            ratio={0.867}
+            horizontal={false}
+          />
+          <DidChangeDom renderRow={this.renderRow} />
+          <WillChangeDom renderRow={this.renderRow} />
+          <ScrollToDom renderRow={this.renderRow} />
+        </ScrollView>
+      </SafeAreaView>
+
     );
   }
 }
 
-AppRegistry.registerComponent("myproject", () => SwiperComponent);
+
+const DidChangeDom = (props) => {
+  const [didChangeObj, setDidChangeObj] = React.useState(0);
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <View>
+      <View style={styles.tips}>
+        <Text>obj:{didChangeObj}   index:{index}</Text>
+      </View>
+      <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+        dataSource={['0', '1', '2', '3']}
+        width={width}
+        height={150}
+        renderRow={props.renderRow}
+        onDidChange={(obj, index) => {
+          setDidChangeObj(obj)
+          setIndex(index)
+        }} />
+    </View>)
+}
+
+const WillChangeDom = (props) => {
+  const [didChangeObj, setDidChangeObj] = React.useState(0);
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <View>
+      <View style={styles.tips}>
+        <Text>obj:{didChangeObj}   index:{index}</Text>
+      </View>
+      <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+        dataSource={['0', '1', '2', '3']}
+        width={width}
+        height={150}
+        renderRow={props.renderRow}
+        onWillChange={(obj, index) => {
+          setDidChangeObj(obj)
+          setIndex(index)
+        }} />
+    </View>)
+}
+
+function ScrollToDom(props) {
+  this.refDom = null;
+  const refDomFn = (view) => {
+    this.refDom = view
+  }
+  const scrollTo = (index) => {
+    if (this.refDom) {
+      this.refDom.scrollTo(index + 1, true)
+    }
+  }
+  return (
+    <View>
+      <View style={{ display: 'flex' }}>
+        <Button onPress={() => scrollTo(0)} style={styles.button} title="Press 0" />
+        <Button onPress={() => scrollTo(1)} style={styles.button} title="Press 1" />
+        <Button onPress={() => scrollTo(2)} style={styles.button} title="Press 2" />
+        <Button onPress={() => scrollTo(3)} style={styles.button} title="Press 3" />
+        <Button onPress={() => scrollTo(4)} style={styles.button} title="Press 4" />
+      </View>
+      <EZSwiper style={[styles.swiper, { width: width, height: 150 }]}
+        dataSource={['0', '1', '2', '3', '4']}
+        width={width}
+        ref={refDomFn}
+        height={150}
+        renderRow={props.renderRow}
+      />
+    </View>)
+}
+
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
+  swiper: {
+    backgroundColor: 'white'
+  },
+  button: {
+    width: 50,
+    height: 30,
+  },
+  cell: {
+    backgroundColor: 'red',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pageControl: {
+    position: 'absolute',
+    bottom: 4,
+    right: 10,
+  },
+  tips:{
+    backgroundColor:'green'
+  }
+});
 ```
+
+
 
 ## 约束与限制
 
-### 兼容性
+## 兼容性
 
-在以下版本验证通过
+本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
+1.RNOH: 0.72.29; SDK：HarmonyOS-Next-DB1 5.0.0.61; IDE：DevEco Studio 5.0.3.706; ROM：5.0.0.61;
 
 ## 属性
 
-> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+> [!Tip] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!Tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-#### basics
+| Name                  | Description                                                                                            | Type     | default | Required | Platform | HarmonyOS Support |
+| --------------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- | ----------------- |
+| `width`       | swiper width                 | number |  | Yes       | All      | yes               |
+| `height`         | swiper height                             | number |  | Yes       | All      | yes               |
+| `index`        | initial index bar.                                   | number | 0 | No       | All      | yes               |
+| `offset`      | initial left and right or up and down offsets view.                                                               | number | 0 | No       | All      | yes               |
+| `horizontal` | swiper derection is horizontal                   | boolean | true | No       | All      | yes               |
+| `loop`        | swiper is loop | boolean  | true | No       | All      | yes               |
+| `autoplayTimeout`               | auto play mode (in second)                       | number | 5 | No       | All      | yes               |
+| `autoplayDirection`            | cycle direction control                                            | boolean  | true | No       | All      | yes               |
+| `ratio`      | scaling ratio                                                         | number | 1 | No       | All      | yes               |
+| `cardParams`          | swiper card advanced object                                                      | object | {} | No       | All      | yes               |
+| `renderRow`               | render card view                                    | function |   | Yes    | All      | yes               |
+| `onPress`         | card is clicked action                                   | function |    | No       | All      | yes               |
+| `onWillChange`       | next card will show                              | function |    | No       | All      | yes               |
+| `onDidChange`       | next card showed                               | function  |   | No       | All      | yes               |
 
-| Name           | Description                                                  |   Type   |     Default     | platform | HarmonyOS Support |
-| :------------- | ------------------------------------------------------------ | :------: | :-------------: | -------- | ----------------- |
-| horizontal     | If `true`, the scroll view's children are arranged horizontally in a row instead of vertically in a column. |  `bool`  |      true       | All      | YES               |
-| loop           | Set to `false` to disable continuous loop mode.              |  `bool`  |      true       | All      | YES               |
-| index          | Index number of initial slide.                               | `number` |        0        | All      | YES               |
-| showsButtons   | Set to `true` make control buttons visible.                  |  `bool`  |      false      | All      | YES               |
-| autoplay       | Set to `true` enable auto play mode.                         |  `bool`  |      false      | All      | YES               |
-| onIndexChanged | Called with the new index when the user swiped               |  `func`  | (index) => null | All      | YES               |
+cardParams is object：{cardSide,cardSmallSide,cardSpace}
+<img src="../img/cardParams.png" />
 
-#### Custom basic style & content
+## 静态方法
 
-| Name              | Description                                                  |   Type    |         Default         | platform | HarmonyOS Support |
-| :---------------- | :----------------------------------------------------------- | :-------: | :---------------------: | -------- | ----------------- |
-| width             | If no specify default enable fullscreen mode by `flex: 1`.   | `number`  |            -            | All      | YES               |
-| height            | If no specify default fullscreen mode by `flex: 1`.          | `number`  |            -            | All      | YES               |
-| style             | See default style in source.                                 |  `style`  |          {...}          | All      | YES               |
-| containerStyle    | See default container style in source.                       |  `style`  |          {...}          | All      | YES               |
-| loadMinimal       | Only load current index slide , `loadMinimalSize` slides before and after. |  `bool`   |          false          | All      | YES               |
-| loadMinimalSize   | see `loadMinimal`                                            | `number`  |            1            | All      | YES               |
-| loadMinimalLoader | Custom loader to display when slides aren't loaded           | `element` | `<ActivityIndicator />` | All      | YES               |
+> [!Tip] "Platform"列表示该属性在原三方库上支持的平台。
 
-#### Pagination
+> [!Tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name             | Description                                                  |    Type    |                           Default                            | platform | HarmonyOS Support |
-| :--------------- | :----------------------------------------------------------- | :--------: | :----------------------------------------------------------: | -------- | ----------------- |
-| showsPagination  | Set to `true` make pagination visible.                       |   `bool`   |                             true                             | All      | YES               |
-| paginationStyle  | Custom styles will merge with the default styles.            |  `style`   |                            {...}                             | All      | YES               |
-| renderPagination | Complete control how to render pagination with three params (`index`, `total`, `context`) ref to `this.state.index` / `this.state.total` / `this`, For example: show numbers instead of dots. | `function` |                              -                               | All      | YES               |
-| dot              | Allow custom the dot element.                                | `element`  | `<View style={{backgroundColor:'rgba(0,0,0,.2)', width: 8, height: 8,borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               |
-| activeDot        | Allow custom the active-dot element.                         | `element`  | `<View style={{backgroundColor: '#007aff', width: 8, height: 8, borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               |
-| dotStyle         | Allow custom the dot element.                                |  `object`  |                              -                               | All      | YES               |
-| dotColor         | Allow custom the dot element.                                |  `string`  |                              -                               | All      | YES               |
-| activeDotColor   | Allow custom the active-dot element.                         |  `string`  |                              -                               | All      | YES               |
-| activeDotStyle   | Allow custom the active-dot element.                         |  `object`  |                              -                               | All      | YES               |
+| Name                  | Description                                                                                            | Type     | Required | Platform | HarmonyOS Support |
+| --------------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
+| `scrollTo(index, animated = true)`       | scroll to position                | function | No       | All      | yes               |
 
-#### Autoplay
+## 遗留问题
 
-| Name              | Description                                      |   Type   | Default | platform | HarmonyOS Support |
-| :---------------- | :----------------------------------------------- | :------: | :-----: | -------- | ----------------- |
-| autoplay          | Set to `true` enable auto play mode.             |  `bool`  |  true   | All      | YES               |
-| autoplayTimeout   | Delay between auto play transitions (in second). | `number` |   2.5   | All      | YES               |
-| autoplayDirection | Cycle direction control.                         |  `bool`  |  true   | All      | YES               |
+## 其他
 
-#### Control buttons
+## 开源协议
 
-| Prop               |                                                                                                   Default                                                                                                   |   Type    | Description                                 | platform | HarmonyOS Support | remark |
-| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------: | :------------------------------------------ | -------- | ----------------- | ------ |
-| showsButtons       |                                                                                                    true                                                                                                     |  `bool`   | Set to `true` make control buttons visible. | All      | YES               | --     |
-| buttonWrapperStyle | `{backgroundColor: 'transparent', flexDirection: 'row', position: 'absolute', top: 0, left: 0, flex: 1, paddingHorizontal: 10, paddingVertical: 10, justifyContent: 'space-between', alignItems: 'center'}` |  `style`  | Custom styles.                              | All      | YES               | --     |
-| nextButton         |                                                                                 `<Text style={styles.buttonText}>›</Text>`                                                                                  | `element` | Allow custom the next button.               | All      | YES               | --     |
-| prevButton         |                                                                                 `<Text style={styles.buttonText}>‹</Text>`                                                                                  | `element` | Allow custom the prev button.               | All      | YES               | --     |
-
-#### Props of Children
-
-| Name  | Description                                                  |   Type    |               Default                | platform | HarmonyOS Support |
-| :---- | :----------------------------------------------------------- | :-------: | :----------------------------------: | -------- | ----------------- |
-| style | Custom styles will merge with the default styles.            |  `style`  |                {...}                 | All      | YES               |
-| title | If this parameter is not specified, will not render the title. | `element` | {<Text numberOfLines={1}>...</Text>} | All      | YES               |
-
-#### Basic props of `<ScrollView />`
-
-| Name                             | Description                                                  |  Type  | Default | platform | HarmonyOS Support | remark                                                       |
-| :------------------------------- | :----------------------------------------------------------- | :----: | :-----: | -------- | ----------------- | ------------------------------------------------------------ |
-| horizontal                       | If `true`, the scroll view's children are arranged horizontally in a row instead of vertically in a column. | `bool` |  true   | All      | YES               | --                                                           |
-| pagingEnabled                    | If true, the scroll view stops on multiples of the scroll view's size when scrolling. This can be used for horizontal pagination. | `bool` |  true   | All      | YES               | --                                                           |
-| showsHorizontalScrollIndicator   | Set to `true` if you want to show horizontal scroll bar.     | `bool` |  false  | All      | YES               | --                                                           |
-| showsVerticalScrollIndicator     | Set to `true` if you want to show vertical scroll bar.       | `bool` |  false  | All      | YES               | --                                                           |
-| bounces                          | If `true`, the scroll view bounces when it reaches the end of the content if the content is larger then the scroll view along the axis of the scroll direction. If `false`, it disables all bouncing even if the alwaysBounce\* props are true. | `bool` |  false  | All      | YES               | --                                                           |
-| scrollsToTop                     | If true, the scroll view scrolls to top when the status bar is tapped. | `bool` |  false  | All      | NO                | 组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持 |
-| removeClippedSubviews            | If true, offscreen child views (whose overflow value is hidden) are removed from their native backing superview when offscreen. This canimprove scrolling performance on long lists. | `bool` |  true   | All      | NO                | 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持 |
-| automaticallyAdjustContentInsets | Set to `true` if you need adjust content insets automation.  | `bool` |  false  | All      | NO                | 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持 |
-| scrollEnabled                    | Enables/Disables swiping                                     | `bool` |  true   | All      | YES               | --                                                           |
-
-> @see: http://facebook.github.io/react-native/docs/scrollview.html
-
-#### Supported ScrollResponder
-
-| Name                | Description                                                 |    Type    |          Params           | platform | HarmonyOS Support |
-| :------------------ | :---------------------------------------------------------- | :--------: | :-----------------------: | -------- | ----------------- |
-| onScrollBeginDrag   | When animation begins after letting up                      | `function` | `e` / `state` / `context` | All      | YES               |
-| onMomentumScrollEnd | Makes no sense why this occurs first during bounce          | `function` | `e` / `state` / `context` | All      | YES               |
-| onTouchStartCapture | Immediately after `onMomentumScrollEnd`                     | `function` | `e` / `state` / `context` | All      | YES               |
-| onTouchStart        | Same, but bubble phase                                      | `function` | `e` / `state` / `context` | All      | YES               |
-| onTouchEnd          | You could hold the touch start for a long time              | `function` | `e` / `state` / `context` | All      | YES               |
-| onResponderRelease  | When lifting up - you could pause forever before \* lifting | `function` | `e` / `state` / `context` | All      | YES               |
-
-> Note: each ScrollResponder be injected with two params: `state` and `context`, you can get `state` and `context`(ref to swiper's `this`) from params, for example:
-
-```jsx
-var swiper = React.createClass({
-  _onMomentumScrollEnd: function (e, state, context) {
-    console.log(state, context.state)
-  },
-  render: function() {
-    return (
-      <Swiper style={styles.wrapper}
-      onMomentumScrollEnd ={this._onMomentumScrollEnd}
-     ...
-      </Swiper>
-    )
-  }
-})
-```
-
-### 方法
-
-#### scrollBy(index, animated)
-
-| Name     | Description  |   Type   |   default   | platform | HarmonyOS Support |
-| :------- | :----------- | :------: | :---------: | -------- | ----------------- |
-| index    | offset index | `number` | `undefined` | All      | YES               |
-| animated | offset index |  `bool`  |   `true`    | All      | YES               |
-
-### 遗留问题
-
-- [ ] 组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持
-- [ ] 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持
-- [ ] 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持
-- [ ] 组件轮播图RNOH版本为0.72.13暂时有不居中问题，在RNOH版本为0.72.19上解决
-
-### 其他
-
-### 开源协议
-
-本项目基于 [The MIT License (MIT)](https://github.com/leecade/react-native-swiper/blob/master/LICENSE) ，请自由地享受和参与开源。
-
-<!-- {% endraw %} -->
+本项目基于 [The MIT License (MIT)](https://github.com/easyui/react-native-ezswiper) ，请自由地享受和参与开源。
