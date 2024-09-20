@@ -1,5 +1,4 @@
-<!-- {% raw %} -->
-> 模板版本：v0.2.0  
+> 模板版本：v0.2.2  
 
   <p align="center">  
   <h1 align="center"> <code>react-native-reconnecting-websocket</code> </h1>  
@@ -21,7 +20,7 @@
 <!-- tabs:start -->
 
 ```bash
-npm install react-native-reconnecting-websocket@^1.0.3
+npm install react-native-reconnecting-websocket
 ```
 
 <!-- tabs:end -->
@@ -34,77 +33,81 @@ import { View, Text, Button } from 'react-native';
 import ReconnectingWebSocket from 'react-native-reconnecting-websocket';
 
 const WebSocketExample = () => {
-  // WebSocket 实例的引用
-  const ws = useRef(null);
-
-  // 初始化 WebSocket 连接
-  useEffect(() => {
+    // WebSocket 实例的引用
+    const ws = useRef(null);
+    
+    // 初始化 WebSocket 连接
+    useEffect(() => {
     // WebSocket 连接地址
     const url = 'ws://124.222.224.186:8800';
+        // 创建 WebSocket 实例
+        ws.current = new ReconnectingWebSocket(url);
 
-    // 创建 WebSocket 实例
-    ws.current = new ReconnectingWebSocket(url);
+        // 监听连接成功事件
+        ws.current.onopen = () => {
+            console.log('WebSocket 连接已打开');
+        };
 
-    // 监听连接成功事件
-    ws.current.onopen = () => {
-      console.log('WebSocket 连接已打开');
+        // 监听接收到消息事件
+        ws.current.onmessage = (event) => {
+            console.log('接收到消息:', event.data);
+        };
+
+        // 监听连接关闭事件
+        ws.current.onclose = () => {
+            console.log('WebSocket 连接已关闭');
+        };
+
+        // 监听连接发生错误事件
+        ws.current.onerror = (error) => {
+            console.error('WebSocket 连接发生错误:', error);
+        };
+
+        // 组件卸载时关闭 WebSocket 连接
+        return () => {
+            if (ws.current) {
+                ws.current.close();
+            }
+        };
+    }, []);
+
+    // 发送消息
+    const sendMessage = () => {
+        if (ws.current) {
+            const message = 'Hello, WebSocket!';
+            ws.current.send(message);
+            console.log('发送消息:', message);
+        }
     };
 
-    // 监听接收到消息事件
-    ws.current.onmessage = (event) => {
-      console.log('接收到消息:', event.data);
+    // 关闭连接
+    const closeConnection = () => {
+        if (ws.current) {
+            ws.current.close();
+        }
     };
 
-    // 监听连接关闭事件
-    ws.current.onclose = () => {
-      console.log('WebSocket 连接已关闭');
+    // 发送 ping
+    const sendPing = () => {
+        if (ws.current) {
+            ws.current.ping();
+            console.log('发送 ping');
+        }
     };
 
-    // 监听连接发生错误事件
-    ws.current.onerror = (error) => {
-      console.error('WebSocket 连接发生错误:', error);
-    };
-
-    // 组件卸载时关闭 WebSocket 连接
-    return () => {
-      if (ws.current) {
-        ws.current.close();
-      }
-    };
-  }, []);
-
-  // 发送消息
-  const sendMessage = () => {
-    if (ws.current) {
-      const message = 'Hello, WebSocket!';
-      ws.current.send(message);
-      console.log('发送消息:', message);
+    const NewConnection = () => {
+        ws.current.reconnect()
     }
-  };
 
-  // 关闭连接
-  const closeConnection = () => {
-    if (ws.current) {
-      ws.current.close();
-    }
-  };
-
-  // 发送 ping
-  const sendPing = () => {
-    if (ws.current) {
-      ws.current.ping();
-      console.log('发送 ping');
-    }
-  };
-
-  return (
-    <View>
-      <Text>WebSocket Example</Text>
-      <Button title="Send Message" onPress={sendMessage} />
-      <Button title="Close Connection" onPress={closeConnection} />
-      <Button title="Send Ping" onPress={sendPing} />
-    </View>
-  );
+    return (
+        <View style={{ marginTop: 50 }}>
+            <Text>WebSocket Example</Text>
+            <Button title="Send Message" onPress={sendMessage} />
+            <Button title="Close Connection" onPress={closeConnection} />
+            <Button title="Send Ping" onPress={sendPing} />
+            <Button title="New Connection" onPress={NewConnection} />
+        </View>
+    );
 };
 
 export default WebSocketExample;
@@ -128,7 +131,7 @@ export default WebSocketExample;
 | `close(): void`               | Closes the WebSocket connection.                             | Method | No       | All      | Yes               |
 | `open(): void`                | Opens the WebSocket connection if it's not already open.     | Method | No       | All      | Yes               |
 | `ping(): void`                | Sends a ping frame to the server.                            | Method | No       | All      | Yes               |
-| `reconnect(): void`           | Closes the current WebSocket connection and attempts to reconnect using the initial parameters. | Method | No       | All      | Yes               |
+| `reconnect(): void`           | Closes the current WebSocket connection and attempts to reconnect using the initial parameters. | Method | Yes       | All      | Yes               |
 
 以上是 `react-native-reconnecting-websocket` 的主要方法和参数说明。
 
@@ -137,4 +140,3 @@ export default WebSocketExample;
 # 开源协议
 
 本项目基于 [MIT License](https://github.com/eranbo/react-native-base64/blob/master/LICENSE) ，请自由地享受和参与开源。
-<!-- {% endraw %} -->

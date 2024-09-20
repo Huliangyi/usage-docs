@@ -1,5 +1,4 @@
-<!-- {% raw %} -->
-> 模板版本：v0.2.0
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-vconsole</code> </h1>
@@ -37,30 +36,101 @@ yarn add @kafudev/react-native-vconsole@0.1.11
 下面的代码展示了这个库的基本使用场景：
 
 ```js
-import VConsole from '@kafudev/react-native-vconsole'
-/* INFO is optional */
+import React, { useState } from 'react';
+import { StyleSheet, View, Text, Button } from 'react-native';
+import Vconsole from '@kafudev/react-native-vconsole';
 
-// in render function
-render() {
+const SEVERITIES = ['Log', 'Info', 'Warn', 'Error', 'All'] as const;
+
+export const ConsoleTest = () => {
   return (
-    <View>
-        <VConsole
-            // 使用 'react-native-config-reader' 库获获取额外信息
-            appInfo={{
-                原生构建类型: ConfigReader.BUILD_TYPE,
-                原生版本号: ConfigReader.VERSION_NAME || ConfigReader.CFBundleShortVersionString,
-                原生构建时间: ConfigReader.BUILD_TIME,
-                热更新版本号: codePushStore.info.label,
-                热更新详情: codePushStore.info.desc,
-            }}
-            // 另外的的面板
-            panels={panels}
-            // console.time 可辨别是否开启 debug 网页
-            console={__DEV__ ? !console.time : true}
-        />
+    <View style={styles.container}>
+      <PropsType />
+      <Log />
     </View>
-  )
+  );
+};
+
+
+const styles = StyleSheet.create({
+  container: {
+    position: 'absolute', // 绝对定位
+    bottom: 210, // 底部边界与父容器底部对齐
+    width: '100%',
+    height: 200,
+    borderWidth: 1,
+    borderColor: 'red',
+    button: 0
+  },
+  container1: {
+    width: '100%',
+    height: 200,
+    borderWidth: 1,
+    borderColor: 'Black',
+    paddingVertical: 20,
+    button: 0
+  },
+  box: {
+    width: 60,
+    height: 60,
+  },
+});
+
+function Log() {
+  return (
+    <View style={styles.container1}>
+      <Button title="addLog" onPress={addLog} />
+      <Button title="addInfoLog" onPress={addInfoLog} />
+      <Button title="addWarnLog" onPress={addWarnLog} />
+      <Button title="addErrorLog" onPress={addErrorLog} />
+    </View>
+  );
 }
+
+function addLog() {
+  console.log('this is a manual log message.');
+}
+function addInfoLog() {
+  console.info('this is a manual info log message.');
+}
+function addWarnLog() {
+  console.warn('this is a manual info warn message.');
+}
+function addErrorLog() {
+  console.error('this is a manual info error message.');
+}
+
+function PropsType() {
+  const appInfo = {
+    原生构建类型: "1",
+    原生版本号: "ConfigReader.VERSION_NAME",
+    原生构建时间: "ConfigReader.BUILD_TIME",
+    热更新版本号: "codePushStore.info.label",
+    热更新详情: "codePushStore.info.desc"
+  }
+  const [Btn, setBtn] = useState(true)
+  const [Btn2, setBtn2] = useState(false);
+  return (
+    <View style={styles.container1}>
+
+      <Vconsole appInfo={appInfo} console={false} showBtn={Btn} />
+      {/* <Text>Result: 'testVConsole'</Text> */}
+      <Vconsole appInfo={appInfo} console={true} showBtn={Btn2} />
+      <View style={{ marginTop: 5, width: 100 }}><Button title='showBtn' onPress={() => {
+        setBtn(!Btn),setBtn2(false)
+      }} />
+      </View>
+      <View style={{ marginTop: 5, width: 100 }}><Button title='showBtn2' onPress={() => {
+        setBtn2(!Btn2),setBtn(false)
+      }} />
+      </View>
+    </View>
+
+  );
+
+}
+
+export default ConsoleTest;
 ```
 
 ## 约束与限制
@@ -90,12 +160,11 @@ render() {
 
 ## 遗留问题
 
-- [ ] cppcrash 问题：在 HarmonyOS 测试时，当 network 里有数据时，tab 页从 network 切换到 info 时，会出现 cppcrash 问题，提示/system/lib64/module/application/libapplicationcontext.z.so 包不存在。
+- [ ] 无法使用Clipboard相关功能，其已从rn框架中移除
+- [ ] 无法启用DevMenu菜单，在新版本rn框架中已经将其从NativeModules移除
 
 ## 其他
 
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。
-
-<!-- {% endraw %} -->
