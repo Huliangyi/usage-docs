@@ -209,7 +209,7 @@ export default function LineChartExample() {
 | startAngle | A number which defines the starting angle of the chart. Changing this prop will rotate the chart     | number   | no  | all | yes
 | children | The children prop is a render function which maps through the data and whose sole argument is each individual slice of the pie, allowing you to customize each slice as needed. E.g. this slice will have all the data needed to render a Pie.Slice />   | function  | no  | all | yes
 
-
+## 遗留问题
 
 ## 其他
 
