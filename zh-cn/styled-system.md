@@ -1,4 +1,5 @@
 <!-- {% raw %} -->
+
 > 模板版本：v0.1.3
 
 <p align="center">
@@ -35,9 +36,9 @@ yarn add styled-system@5.1.5
 下面的代码展示了这个库的基本使用场景：
 
 ```js
-import React from 'react';
-import styled from 'styled-components/native';
-import { space, layout, color } from 'styled-system';
+import React from "react";
+import styled from "styled-components/native";
+import { space, layout, color } from "styled-system";
 
 // 创建一个基础的 Box 组件
 const Box = styled.View`
@@ -90,99 +91,89 @@ export default App;
 
 | Name          | Description | Type | Required | HarmonyOS Support |
 | ------------- | ----------- | ---- | -------- | ----------------- |
-| margin        | 外边距         | prop | no       | yes               |
-| marginTop     | 上外边距        | prop | no       | yes               |
-| marginRight   | 右外边距        | prop | no       | yes               |
-| marginLeft    | 左外边距        | prop | no       | yes               |
-| marginX       | X 轴外边距      | prop | no       | yes               |
-| marginY       | Y 轴外边距      | prop | no       | yes               |
-| padding       | 内边距         | prop | no       | yes               |
-| paddingTop    | 上内边距        | prop | no       | yes               |
-| paddingRight  | 右内边距        | prop | no       | yes               |
-| paddingLeft   | 左内边距        | prop | no       | yes               |
-| paddingBottom | 下内边距        | prop | no       | yes               |
-| paddingX      | X 轴内边距      | prop | no       | yes               |
-| paddingY      | Y 轴内边距      | prop | no       | yes               |
+| margin        | 外边距      | prop | no       | yes               |
+| marginTop     | 上外边距    | prop | no       | yes               |
+| marginRight   | 右外边距    | prop | no       | yes               |
+| marginLeft    | 左外边距    | prop | no       | yes               |
+| marginX       | X 轴外边距  | prop | no       | yes               |
+| marginY       | Y 轴外边距  | prop | no       | yes               |
+| padding       | 内边距      | prop | no       | yes               |
+| paddingTop    | 上内边距    | prop | no       | yes               |
+| paddingRight  | 右内边距    | prop | no       | yes               |
+| paddingLeft   | 左内边距    | prop | no       | yes               |
+| paddingBottom | 下内边距    | prop | no       | yes               |
+| paddingX      | X 轴内边距  | prop | no       | yes               |
+| paddingY      | Y 轴内边距  | prop | no       | yes               |
 
 **API color**
 
 | Name  | Description | Type | Required | HarmonyOS Support |
 | ----- | ----------- | ---- | -------- | ----------------- |
-| color | 颜色          | prop | no       | yes               |
-| bg    | 背景色         | prop | no       | yes               |
+| color | 颜色        | prop | no       | yes               |
+| bg    | 背景色      | prop | no       | yes               |
 
 **API typography**
 
-| Name          | Description | Type | Required | HarmonyOS Support | Notes                     |
-| ------------- | ----------- | ---- | -------- | ----------------- | ------------------------- |
-| fontFamily    | 字体系列        | prop | no       | yes               | 与 Android、iOS效果一致，设置后均无效果 |
-| fontSize      | 字号大小        | prop | no       | yes               |                           |
-| fontWeight    | 字体权重        | prop | no       | yes               |                           |
-| lineHeight    | 行高          | prop | no       | yes               |                           |
-| letterSpacing | 字符间距        | prop | no       | yes               |                           |
-| textAlign     | 文本对齐        | prop | no       | yes               |                           |
-| fontStyle     | 字体样式        | prop | no       | yes               |                           |
+| Name          | Description | Type | Required | HarmonyOS Support | Notes |
+| ------------- | ----------- | ---- | -------- | ----------------- | ----- |
+| fontSize      | 字号大小    | prop | no       | yes               |       |
+| fontWeight    | 字体权重    | prop | no       | yes               |       |
+| lineHeight    | 行高        | prop | no       | yes               |       |
+| letterSpacing | 字符间距    | prop | no       | yes               |       |
+| textAlign     | 文本对齐    | prop | no       | yes               |       |
+| fontStyle     | 字体样式    | prop | no       | yes               |       |
 
 **API layout**
 
 | Name      | Description | Type | Required | HarmonyOS Support | Notes |
 | --------- | ----------- | ---- | -------- | ----------------- | ----- |
-| width     | 宽度          | prop | no       | yes               |       |
-| height    | 高度          | prop | no       | yes               |       |
-| minHeight | 最小高度        | prop | no       | yes               |       |
-| maxHeight | 最大高度        | prop | no       | yes               |       |
-| size      | 大小          | prop | no       | yes               |       |
+| width     | 宽度        | prop | no       | yes               |       |
+| height    | 高度        | prop | no       | yes               |       |
+| minHeight | 最小高度    | prop | no       | yes               |       |
+| maxHeight | 最大高度    | prop | no       | yes               |       |
+| size      | 大小        | prop | no       | yes               |       |
 
 **API flexbox**
 
-| Name           | Description | Type | Required | HarmonyOS Support | Notes                      |
-| -------------- | ----------- | ---- | -------- | ----------------- | -------------------------- |
-| alignItems     | 列内轴对齐项      | prop | no       | yes               |                            |
-| justifyContent | 行内轴对齐内容     | prop | no       | yes               |                            |
-| flexWrap       | 换行          | prop | no       | yes               |                            |
-| flexDirection  | 弹性方向        | prop | no       | yes               |                            |
-| flex           | 弹性布局        | prop | no       | yes               |                            |
-| flexGrow       | 分配剩余空间比例    | prop | no       | yes               |                            |
-| flexShrink     | 弹性收缩        | prop | no       | yes               |                            |
-| flexBasis      | 弹性初始长度      | prop | no       | yes               |                            |
-| order          | 弹性布局顺序      | prop | no       | yes               | 与 Android、iOS 效果一致，设置后均无效果 |
+| Name           | Description      | Type | Required | HarmonyOS Support | Notes |
+| -------------- | ---------------- | ---- | -------- | ----------------- | ----- |
+| alignItems     | 列内轴对齐项     | prop | no       | yes               |       |
+| justifyContent | 行内轴对齐内容   | prop | no       | yes               |       |
+| flexWrap       | 换行             | prop | no       | yes               |       |
+| flexDirection  | 弹性方向         | prop | no       | yes               |       |
+| flex           | 弹性布局         | prop | no       | yes               |       |
+| flexGrow       | 分配剩余空间比例 | prop | no       | yes               |       |
+| flexShrink     | 弹性收缩         | prop | no       | yes               |       |
+| flexBasis      | 弹性初始长度     | prop | no       | yes               |       |
 
 **API border**
 
-| Name                    | Description | Type | Required | HarmonyOS Support | Notes |
-| ----------------------- | ----------- | ---- | -------- | ----------------- | ----- |
-| border                  | 边框          | prop | no       | yes               |       |
-| borderWidth             | 边框宽度        | prop | no       | yes               |       |
-| borderStyle             | 边框样式        | prop | no       | yes               |       |
-| borderColor             | 边框颜色        | prop | no       | yes               |       |
-| borderRadius            | 边框圆角        | prop | no       | yes               |       |
-| borderTopWidth          | 上边框宽度       | prop | no       | yes               |       |
-| borderTopColor          | 上边框颜色       | prop | no       | yes               |       |
-| borderTopLeftRadius     | 上左边框圆角      | prop | no       | yes               |       |
-| borderTopRightRadius    | 上右边框圆角      | prop | no       | yes               |       |
-| borderRightWidth        | 右边框宽度       | prop | no       | yes               |       |
-| borderRightColor        | 右边框颜色       | prop | no       | yes               |       |
-| borderBottomWidth       | 下边框宽度       | prop | no       | yes               |       |
-| borderBottomColor       | 下边框颜色       | prop | no       | yes               |       |
-| borderBottomLeftRadius  | 左下边框圆角      | prop | no       | yes               |       |
-| borderBottomRightRadius | 右下边框圆角      | prop | no       | yes               |       |
-| borderLeftWidth         | 左边框宽度       | prop | no       | yes               |       |
-| borderLeftColor         | 左边框颜色       | prop | no       | yes               |       |
+| Name                    | Description  | Type | Required | HarmonyOS Support | Notes |
+| ----------------------- | ------------ | ---- | -------- | ----------------- | ----- |
+| border                  | 边框         | prop | no       | yes               |       |
+| borderWidth             | 边框宽度     | prop | no       | yes               |       |
+| borderStyle             | 边框样式     | prop | no       | yes               |       |
+| borderColor             | 边框颜色     | prop | no       | yes               |       |
+| borderRadius            | 边框圆角     | prop | no       | yes               |       |
+| borderTopWidth          | 上边框宽度   | prop | no       | yes               |       |
+| borderTopColor          | 上边框颜色   | prop | no       | yes               |       |
+| borderTopLeftRadius     | 上左边框圆角 | prop | no       | yes               |       |
+| borderTopRightRadius    | 上右边框圆角 | prop | no       | yes               |       |
+| borderRightWidth        | 右边框宽度   | prop | no       | yes               |       |
+| borderRightColor        | 右边框颜色   | prop | no       | yes               |       |
+| borderBottomWidth       | 下边框宽度   | prop | no       | yes               |       |
+| borderBottomColor       | 下边框颜色   | prop | no       | yes               |       |
+| borderBottomLeftRadius  | 左下边框圆角 | prop | no       | yes               |       |
+| borderBottomRightRadius | 右下边框圆角 | prop | no       | yes               |       |
+| borderLeftWidth         | 左边框宽度   | prop | no       | yes               |       |
+| borderLeftColor         | 左边框颜色   | prop | no       | yes               |       |
 
 **API position**
 
 | Name | Description | Type | Required | HarmonyOS Support |
 | ---- | ----------- | ---- | -------- | ----------------- |
-| top  | 上偏移量        | prop | no       | yes               |
-| left | 左偏移量        | prop | no       | yes               |
-
-**API shadow**
-
-| Name       | Description | Type | Required | HarmonyOS Support |
-| ---------- | ----------- | ---- | -------- | ----------------- |
-| textShadow | 文本阴影        | prop | no       | yes               |
-| boxShadow  | 盒子阴影        | prop | no       | yes               |
-
+| top  | 上偏移量    | prop | no       | yes               |
+| left | 左偏移量    | prop | no       | yes               |
 
 ## 遗留问题
 
