@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version：v0.1.3
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>parse5</code> </h1>
@@ -32,7 +32,7 @@ yarn add parse5@7.1.2
 
 <!-- tabs:end -->
 
-usage：
+The following code shows the basic use scenario of the repository:
 
 ```js
 import React, { useEffect, useState } from 'react';

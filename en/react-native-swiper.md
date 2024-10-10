@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version:：v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-swiper</code> </h1>
@@ -34,7 +34,7 @@ yarn add react-native-swiper@1.6.0
 
 <!-- tabs:end -->
 
-usage:
+The following code shows the basic use scenario of the repository:
 
 ```js
 import React, { Component } from "react";

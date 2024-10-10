@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version：v0.1.3
+> Template version:v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>deepmerge</code> </h1>
@@ -32,7 +32,7 @@ yarn add deepmerge@4.3.1
 
 <!-- tabs:end -->
 
-usage:
+The following code shows the basic use scenario of the repository:
 
 ```js
 import React from 'react';
@@ -103,7 +103,7 @@ export default App;
 
 ### Compatibility
 
-This document is verified based on the following versions:：
+This document is verified based on the following versions:
 
 1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
 2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
