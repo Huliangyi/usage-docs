@@ -38,7 +38,6 @@ The following code shows the basic use scenario of the repository:
 import React, { useState } from 'react';
 import styled from 'styled-components/native';
 
-// 使用 styled-components 创建一个带样式的容器
 const Container = styled.View`
   flex: 1;
   justify-content: center;
@@ -46,14 +45,12 @@ const Container = styled.View`
   background-color: #f5fcff;
 `;
 
-// 使用 styled-components 创建一个带样式的文本组件
 const StyledText = styled.Text`
   font-size: 24px;
   color: ${(props) => (props.children === 'Highlighted!' ? 'tomato' : 'black')};
   margin-bottom: 20px;
 `;
 
-// 使用 styled-components 创建一个带样式的按钮
 const StyledButton = styled.TouchableOpacity`
   background-color: #3498db;
   padding: 10px 20px;

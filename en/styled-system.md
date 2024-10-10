@@ -40,14 +40,12 @@ import React from "react";
 import styled from "styled-components/native";
 import { space, layout, color } from "styled-system";
 
-// 创建一个基础的 Box 组件
 const Box = styled.View`
   ${space}
   ${layout}
   ${color}
 `;
 
-// 使用 Box 组件并应用不同的样式属性
 const App = () => {
   return (
     <Box

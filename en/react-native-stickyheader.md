@@ -93,7 +93,7 @@ function App() {
         <Text>文字</Text>
         <Text>文字</Text>
         <StickyHeader
-          stickyHeaderY={60} // 滑动到多少悬浮
+          stickyHeaderY={60} 
           stickyScrollY={scrollY.current}
         >
           <View style={{ height: 60, backgroundColor: "#d22222" }} />
