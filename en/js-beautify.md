@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.1.3
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>js-beautify</code> </h1>
@@ -11,9 +11,9 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/beautifier/js-beautify)
+> [!TIP] [Github address](https://github.com/beautifier/js-beautify)
 
-## 安装与使用
+## Installation and Usage
 
 <!-- tabs:start -->
 
@@ -31,11 +31,11 @@ ynpm install js-beautify@^1.15.1
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+The following code shows the basic use scenario of the repository:
 
-详情可见[js-beautify 官方演示](https://beautifier.io/)
+For details, see [js-beautify 官方演示](https://beautifier.io/)
 
-> [!WARNING] 使用时 import 的库名不变。
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
 import React from 'react';
@@ -716,16 +716,16 @@ const styles = StyleSheet.create({
 export default BeautifyDemo;
 ```
 
-## 约束与限制
+## Constraints
 
-### 兼容性
+### Compatibility
 
 1. RNOH：0.72.11; SDK：OpenHarmony(api11) 4.1.0.53; IDE：DevEco Studio 4.1.3.412; ROM：2.0.0.52;
 2. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.59;
 
-## 静态方法
+## Static Methods
 
-具体详情可见[js-beautify 官方文档](https://github.com/beautifier/js-beautify)
+For details, see [js-beautify document](https://github.com/beautifier/js-beautify)
 
 ### js_beautify
 
@@ -769,10 +769,10 @@ options对应的参数如下所示，当对应属性未指定时，均为如下�
 }
 ```
 
-## 遗留问题
+## Known Issues
 
-## 开源协议
+## License
 
-本项目基于 [The MIT License (MIT)](https://github.com/beautifier/js-beautify/blob/main/LICENSE) ，请自由地享受和参与开源。
+This project is licensed under [The MIT License (MIT)](https://github.com/beautifier/js-beautify/blob/main/LICENSE).
 
 <!-- {% endraw %} -->
