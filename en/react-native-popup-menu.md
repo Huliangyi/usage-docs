@@ -15,7 +15,7 @@
 
 
 
-> [!TIP] [Github address](https://github.com/instea/react-native-popup-menu)
+> [!TIP] [GitHub address](https://github.com/instea/react-native-popup-menu)
 
 ## Installation and Usage
 

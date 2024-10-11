@@ -16,7 +16,7 @@
 
 
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-image-viewer)
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-image-viewer)
 
 ## Installation and Usage
 

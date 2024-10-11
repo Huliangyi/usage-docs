@@ -14,7 +14,7 @@
     </a>
 </p>
 
-> [!tip] [Github address](https://github.com/react-native-oh-library/react-native-popover-view)
+> [!tip] [GitHub address](https://github.com/react-native-oh-library/react-native-popover-view)
 
 ## Installation and Usage
 

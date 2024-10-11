@@ -15,7 +15,7 @@
 </p>
 
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-swipe-list-view)
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-swipe-list-view)
 
 ## Installation and Usage
 

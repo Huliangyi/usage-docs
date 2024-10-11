@@ -10,7 +10,7 @@
     </a>
 </p>
 
-> [!tip] [Github address](https://github.com/reduxjs/react-redux?tab=readme-ov-file)
+> [!tip] [GitHub address](https://github.com/reduxjs/react-redux?tab=readme-ov-file)
 
 ## Installation and Usage
 

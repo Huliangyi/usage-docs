@@ -10,7 +10,7 @@
     </a>
 </p>
 
-> [!tip] [Github address](https://github.com/styled-components/styled-components)
+> [!tip] [GitHub address](https://github.com/styled-components/styled-components)
 
 ## Installation and Usage
 

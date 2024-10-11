@@ -15,7 +15,7 @@
 </p>
 
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig)
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-stickyheader/tree/sig)
 
 ## Installation and Usage
 

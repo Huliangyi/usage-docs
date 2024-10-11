@@ -11,7 +11,7 @@
     </a>
 </p>
 
-> [!TIP] [Github address](https://github.com/beautifier/js-beautify)
+> [!TIP] [GitHub address](https://github.com/beautifier/js-beautify)
 
 ## Installation and Usage
 
@@ -33,7 +33,7 @@ ynpm install js-beautify@^1.15.1
 
 The following code shows the basic use scenario of the repository:
 
-For details, see [js-beautify 官方演示](https://beautifier.io/)
+For details, see [js-beautify Official demo](https://beautifier.io/)
 
 > [!WARNING] The name of the imported repository remains unchanged.
 

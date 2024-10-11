@@ -14,7 +14,7 @@
 </p>
 
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-marquee)
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-marquee)
 
 ## Installation and Usage
 

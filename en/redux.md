@@ -10,7 +10,7 @@
     </a>
 </p>
 
-> [!tip] [Github address](https://github.com/reduxjs/redux)
+> [!tip] [GitHub address](https://github.com/reduxjs/redux)
 
 ## Installation and Usage
 

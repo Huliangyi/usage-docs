@@ -15,7 +15,7 @@
 
 
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-map-linking)
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-map-linking)
 
 
 ## Installation and Usage
