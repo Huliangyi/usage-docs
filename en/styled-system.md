@@ -107,29 +107,29 @@ For details, see [styled-system GitHub](https://github.com/styled-system/styled-
 
 | Name  | Description | Type | Required | HarmonyOS Support |
 | ----- | ----------- | ---- | -------- | ----------------- |
-| color | 颜色        | prop | no       | yes               |
-| bg    | 背景色      | prop | no       | yes               |
+| color | color        | prop | no       | yes               |
+| bg    | background color      | prop | no       | yes               |
 
 **API typography**
 
 | Name          | Description | Type | Required | HarmonyOS Support | Notes |
 | ------------- | ----------- | ---- | -------- | ----------------- | ----- |
-| fontSize      | 字号大小    | prop | no       | yes               |       |
-| fontWeight    | 字体权重    | prop | no       | yes               |       |
-| lineHeight    | 行高        | prop | no       | yes               |       |
-| letterSpacing | 字符间距    | prop | no       | yes               |       |
-| textAlign     | 文本对齐    | prop | no       | yes               |       |
-| fontStyle     | 字体样式    | prop | no       | yes               |       |
+| fontSize      | fontSize    | prop | no       | yes               |       |
+| fontWeight    | fontWeight    | prop | no       | yes               |       |
+| lineHeight    | lineHeight        | prop | no       | yes               |       |
+| letterSpacing | letterSpacing    | prop | no       | yes               |       |
+| textAlign     | textAlign    | prop | no       | yes               |       |
+| fontStyle     | fontStyle    | prop | no       | yes               |       |
 
 **API layout**
 
 | Name      | Description | Type | Required | HarmonyOS Support | Notes |
 | --------- | ----------- | ---- | -------- | ----------------- | ----- |
-| width     | 宽度        | prop | no       | yes               |       |
-| height    | 高度        | prop | no       | yes               |       |
-| minHeight | 最小高度    | prop | no       | yes               |       |
-| maxHeight | 最大高度    | prop | no       | yes               |       |
-| size      | 大小        | prop | no       | yes               |       |
+| width     | width        | prop | no       | yes               |       |
+| height    | height        | prop | no       | yes               |       |
+| minHeight | minHeight    | prop | no       | yes               |       |
+| maxHeight | maxHeight    | prop | no       | yes               |       |
+| size      | size        | prop | no       | yes               |       |
 
 **API flexbox**
 
@@ -170,8 +170,8 @@ For details, see [styled-system GitHub](https://github.com/styled-system/styled-
 
 | Name | Description | Type | Required | HarmonyOS Support |
 | ---- | ----------- | ---- | -------- | ----------------- |
-| top  | 上偏移量    | prop | no       | yes               |
-| left | 左偏移量    | prop | no       | yes               |
+| top  | top offset    | prop | no       | yes               |
+| left | left offset  | prop | no       | yes               |
 
 ## Known Issues
 

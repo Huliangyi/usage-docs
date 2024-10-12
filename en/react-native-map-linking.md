@@ -65,7 +65,7 @@ class MapLinkingDemo extends Component {
         <TouchableOpacity
           onPress={() => {MapLinking.markLocation({lat: 39.9901079, lng:116.1887467},'香山公园','bbb')}}>
           <View style={styles.button}>
-            <Text style={styles.text}>在地图上标记位置</Text>
+            <Text style={styles.text}>Mark the location on the map</Text>
           </View>
         </TouchableOpacity>
         <TouchableOpacity
@@ -77,7 +77,7 @@ class MapLinkingDemo extends Component {
         <TouchableOpacity
           onPress={() => {MapLinking.navigate({lat:40.0382556, lng:116.3144536, title:'清河站'} )}}>
           <View style={styles.button}>
-            <Text style={styles.text}>导航</Text>
+            <Text style={styles.text}>navigation</Text>
           </View>
         </TouchableOpacity>
       </View>

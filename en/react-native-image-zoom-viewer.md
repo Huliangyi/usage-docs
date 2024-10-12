@@ -200,7 +200,7 @@ const ReactImageZoon = () => {
             title="页脚位置"
             onPress={() => setFlexooterContainerStyle(200)}
           />
-          <Button title="清空" onPress={clearBtn} />
+          <Button title="Clear" onPress={clearBtn} />
         </View>
         <Text></Text>
         <Button
