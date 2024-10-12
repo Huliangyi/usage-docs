@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-notifier</code> </h1>
@@ -14,10 +14,10 @@
 </p>
 
 
->[!TIP] [Github 地址](https://github.com/seniv/react-native-notifier)
-## 安装与使用
+>[!TIP] [GitHub address](https://github.com/seniv/react-native-notifier)
+## Installation and Usage
 
-进入到工程目录并输入以下命令：
+Go to the project directory and execute the following instruction:
 
 #### **npm**
 
@@ -33,7 +33,7 @@ yarn add react-native-notifier@2.0.0
 
 
 
-下面的代码展示了这个库的基本使用场景：
+The following code shows the basic use scenario of the repository:
 
 
 ```js
@@ -80,22 +80,22 @@ export const Notifier = () => {
 本库 HarmonyOS 侧实现依赖 @react-native-oh-tpl/react-native-gesture-handler 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)进行引入
-## 约束与限制
-### 兼容性
+## Constraints
+### Compatibility
 
-本文档内容基于以下版本验证通过:
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.28; SDK: HarmonyOS-NEXT-DB1 5.0.0.31; IDE: DevEco Studio 5.0.3.500; ROM: 3.0.0.25;
 
-## 属性
+## Properties
 
 详细请查看 [react-native-notifier 的文档介绍](https://github.com/seniv/react-native-notifier)
 
 Both `NotifierWrapper` and `NotifierRoot` receive the same props.
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
@@ -105,9 +105,9 @@ Both `NotifierWrapper` and `NotifierRoot` receive the same props.
 
 ## API
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
@@ -177,10 +177,10 @@ All possible modes:
 | next | Put notification in the first place in the queue. Will be shown right after the current notification disappears.
 | immediate | Similar to next, but also it will hide currently displayed notification.
 
-## 静态方法
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+## Properties
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 ### `NotifierComponents.Notifications`
 Currently, there are 2 components out of the box. If none of them fits your needs, then you can easily create your [Custom Component].
@@ -213,14 +213,14 @@ Currently, there are 2 components out of the box. If none of them fits your need
 | componentProps.maxTitleLines  | number | null  | The maximum number of lines to use for rendering title. |  All | Yes
 | componentProps.maxDescriptionLines  | number | null  | The maximum number of lines to use for rendering description. | All | Yes
 
-## 遗留问题
+## Known Issues
 
-- [ ] translucentStatusBar状态栏透明在HarmonyOS不支持,useRNScreensOverlay,rnScreensOverlayViewStyle两个属性依赖于react-native-screens，暂未适配harmonyOS  
+- [ ] translucentStatusBar状态栏透明在HarmonyOS不支持,useRNScreensOverlay,rnScreensOverlayViewStyle两个Properties依赖于react-native-screens，暂未适配harmonyOS  
 
-## 其他
+## Others
 
-- omitGlobalMethodsHookup源库属性未生效 问题：[issues#102](https://github.com/seniv/react-native-notifier/issues/102) 
-## 开源协议
+- omitGlobalMethodsHookup源库Properties未生效 问题：[issues#102](https://github.com/seniv/react-native-notifier/issues/102) 
+## License
 
-本项目基于 [The MIT License (MIT)](https://github.com/seniv/react-native-notifier/blob/main/LICENSE) ，请自由地享受和参与开源。
+This project is licensed under [The MIT License (MIT)](https://github.com/seniv/react-native-notifier/blob/main/LICENSE).
 <!-- {% endraw %} -->
