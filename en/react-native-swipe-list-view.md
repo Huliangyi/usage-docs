@@ -79,7 +79,7 @@ render() {
 }
 ```
 
-完整使用案例如下：
+Complete usage example:
 
 ```jsx
 import React, { useState } from "react";
