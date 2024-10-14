@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-模板版本：v0.2.0
+> Template version: v0.2.0
 
 <p align="center">
   <a href="https://ahooks.js.org">
@@ -28,7 +28,7 @@
 - 包含丰富的基础 Hooks
 - 使用 TypeScript 构建，提供完整的类型定义文件
 
-## 📦 安装
+## 📦 Installation
 
 ```bash
 $ npm install --save ahooks
@@ -46,7 +46,7 @@ $ npm install @ahooksjs/use-url-state --legacy-peer-deps
 $ npm install react-json-view@1.21.3
 ```
 
-## 使用
+## Usage
 
 ```tsx
 /**

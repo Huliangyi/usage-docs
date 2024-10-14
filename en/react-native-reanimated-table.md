@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-Template version：v0.2.2
+Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-reanimated-table</code> </h1>

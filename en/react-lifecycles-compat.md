@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version：v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-lifecycles-compat</code> </h1>
@@ -60,7 +60,7 @@ class ShowComponent extends React.Component {
             borderRadius: 30,
           }}
         >
-            New component
+          New component
         </Text>
       </View>
     );
@@ -68,15 +68,15 @@ class ShowComponent extends React.Component {
 }
 class ExampleComponent extends React.Component {
   state = {
-    Text1: "Not execute",
+    Text1: "Not Executed ",
     count1: 0,
-    Text2: "Not execute",
+    Text2: "Not Executed ",
     visible: false,
   };
   static getDerivedStateFromProps = (nextProps, prevState) => {
     // Normally this method would only work for React 16.3 and newer,
     // But the polyfill will make it work for older versions also!
-    return { Text1: "Execute", count1: prevState.count1 + 1 };
+    return { Text1: "Executed ", count1: prevState.count1 + 1 };
   };
 
   getSnapshotBeforeUpdate(prevProps, prevState) {
@@ -86,9 +86,9 @@ class ExampleComponent extends React.Component {
   }
   componentDidUpdate(prevProps, prevState, snapshot) {
     if (snapshot) {
-      if (this.state.Text2 !== "Execute") {
+      if (this.state.Text2 !== "Executed ") {
         this.setState({
-          Text2: "Execute",
+          Text2: "Executed ",
         });
       }
     }
@@ -105,10 +105,10 @@ class ExampleComponent extends React.Component {
           {visible ? <ShowComponent></ShowComponent> : <Text>{visible}</Text>}
         </View>
         <Text style={{ backgroundColor: "#F5F5F5", margin: 5 }}>
-            GetderivedateFromprops Life cycle will call before react initialization and mounting and subsequent updates. Back a object to update the state, or return NULL to update any content without updating any content
+          GetderivedateFromprops Life cycle will call before react initialization and mounting and subsequent updates. Back a object to update the state, or return NULL to update any content without updating any content
         </Text>
         <Text style={{ backgroundColor: "#F5F5F5", margin: 5 }}>
-            GetsnapshotBeForeupDate will be called directly before react update DOM, so that your component can capture some information before the DOM changes changes.
+          GetsnapshotBeForeupDate will be called directly before react update DOM, so that your component can capture some information before the DOM changes changes.
         </Text>
         <Button title="Click to create components!" onPress={this.handleClick} />
         <Text
@@ -122,7 +122,7 @@ class ExampleComponent extends React.Component {
             fontSize: 16,
           }}
         >
-            life cycle getDerivedStateFromProps{this.state.Text1}+{this.state.count1}
+          life cycle getDerivedStateFromProps{this.state.Text1}+{this.state.count1}
         </Text>
         <Text
           style={{
@@ -135,7 +135,7 @@ class ExampleComponent extends React.Component {
             fontSize: 16,
           }}
         >
-            life cycle getSnapshotBeforeUpdate{this.state.Text2}
+          life cycle getSnapshotBeforeUpdate{this.state.Text2}
         </Text>
       </View>
     );

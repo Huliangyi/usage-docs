@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version：v0.1.3
+> Template version: v0.1.3
 
 <p align="center">
   <h1 align="center"> <code>redux-persist</code> </h1>

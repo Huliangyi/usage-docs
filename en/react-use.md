@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-Template version：v0.2.1
+Template version: v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>react-use</code> </h1>

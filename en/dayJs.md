@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version：v0.2.0
+> Template version: v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>DayJs</code> </h1>

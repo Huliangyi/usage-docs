@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-Template version：v0.2.2
+Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-drawer-layout-polyfill</code> </h1>
@@ -265,7 +265,7 @@ This document is verified based on the following versions
 
 ## Known Issues
 
-- [ ] PropertiesstatusBarBackgroundColor HarmonyOS does not support it for the time being。[issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
+- [ ] The property statusbarbackgroundcolor is temporarily not supported by HarmonyOS. [issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
 
 ## Others
 

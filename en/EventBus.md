@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-Template version：v0.2.0
+Template version: v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>EventBus</code> </h1>
@@ -100,7 +100,7 @@ var TestParamsClass1 = function (this: any) {
     param2: number | string,
   ) {
     console.warn(
-      `${TAG},className=${this.className},event=${JSON.stringify(event)},params=${param1}--${param2}`,
+      `${TAG}, className=${this.className},event=${JSON.stringify(event)},params=${param1}--${param2}`,
     );
   };
 };
@@ -123,11 +123,11 @@ function EventBusDemo() {
     const has = EventBus.hasEventListener("test_event", eventTest, 0);
     if (has) {
       setMsg("There are already test_evnt types of eventTest events in eventBus");
-      console.log(`${TAG},There are already test_evnt types of eventTest events in eventBus`);
+      console.log(`${TAG}, There are already test_evnt types of eventTest events in eventBus`);
     } else {
       EventBus.addEventListener("test_event", eventTest, 0);
       setMsg("The eventTest event of type test_event is successfully added");
-      console.log(`${TAG},The eventTest event of type test_event is successfully added`);
+      console.log(`${TAG}, The eventTest event of type test_event is successfully added`);
     }
   }
 
@@ -139,7 +139,7 @@ function EventBusDemo() {
         : "There is no eventTest event of type test_event",
     );
     console.log(
-      `${TAG},${has ? "An eventTest of type test_event exists" : "There is no eventTest event of type test_event"}`,
+      `${TAG}, ${has ? "An eventTest of type test_event exists" : "There is no eventTest event of type test_event"}`,
     );
   }
 
@@ -148,10 +148,10 @@ function EventBusDemo() {
     if (has) {
       EventBus.removeEventListener("test_event", eventTest, 0);
       setMsg("The EventTest event of test_event type has been deleted");
-      console.log(`${TAG},The EventTest event of test_event type has been deleted`);
+      console.log(`${TAG}, The EventTest event of test_event type has been deleted`);
     } else {
       setMsg("No eventTest event of Test_event type");
-      console.log(`${TAG},No eventTest event of Test_event type`);
+      console.log(`${TAG}, No eventTest event of Test_event type`);
     }
   }
 
@@ -160,16 +160,16 @@ function EventBusDemo() {
     if (has) {
       EventBus.dispatch("test_event");
       setMsg("The eventTest event of type test_event is successfully executed");
-      console.log(`${TAG},The eventTest event of type test_event is successfully executed`);
+      console.log(`${TAG}, The eventTest event of type test_event is successfully executed`);
     } else {
       setMsg("test_event type of eventTest event has been deleted or no event found");
-      console.log(`${TAG},test_event type of eventTest event has been deleted or no event found`);
+      console.log(`${TAG}, test_event type of eventTest event has been deleted or no event found`);
     }
   }
 
   function handleGet() {
     setMsg(`${JSON.stringify(EventBus.getEvents())}`);
-    console.log(`${TAG},${JSON.stringify(EventBus.getEvents())}`);
+    console.log(`${TAG}, ${JSON.stringify(EventBus.getEvents())}`);
   }
 
   function handleAddForParams() {
@@ -177,7 +177,7 @@ function EventBusDemo() {
     if (has) {
       setMsgParams("P1.dosomething events in EventBus exist in P1.dosomething");
       console.log(
-        `${TAG},P1.dosomething events in EventBus exist in P1.dosomething`,
+        `${TAG}, P1.dosomething events in EventBus exist in P1.dosomething`,
       );
     } else {
       if (firstVal.length <= 1 || secondVal.length <= 1) {
@@ -185,7 +185,7 @@ function EventBusDemo() {
       } else {
         EventBus3.addEventListener("custom_event", p1.doSomeThing, p1);
         setMsgParams("Successfully add the P1.dosomething event of Custom_Event type");
-        console.log(`${TAG},'Successfully add the P1.dosomething event of Custom_Event type'`);
+        console.log(`${TAG}, 'Successfully add the P1.dosomething event of Custom_Event type'`);
         setOnOff(true);
       }
     }
@@ -197,7 +197,7 @@ function EventBusDemo() {
         p2.ready(firstVal, secondVal);
         setMsgParams(`Dispatching the event succeeded，param1=${firstVal},param2=${secondVal}`);
         console.log(
-          `${TAG},Dispatching the event succeeded，param1=${firstVal},param2=${secondVal}`,
+          `${TAG}, Dispatching the event succeeded，param1=${firstVal},param2=${secondVal}`,
         );
         setOnOff(false);
       } else {
@@ -205,12 +205,12 @@ function EventBusDemo() {
           "The P1.Dosomething event of Custom_event type has been deleted or found not found",
         );
         console.log(
-          `${TAG},The P1.Dosomething event of Custom_event type has been deleted or found not found`,
+          `${TAG}, The P1.Dosomething event of Custom_event type has been deleted or found not found`,
         );
       }
     } else {
       setMsgParams("Please remove the old P1.Dosomething event first");
-      console.log(`${TAG},Please remove the old P1.Dosomething event first`);
+      console.log(`${TAG}, Please remove the old P1.Dosomething event first`);
     }
   }
   function handleRemoveForParams() {
@@ -219,10 +219,10 @@ function EventBusDemo() {
     if (has) {
       EventBus3.removeEventListener("custom_event", p1.doSomeThing, p1);
       setMsgParams("Successfully delete the P1.dosomething event of Custom_Event type");
-      console.log(`${TAG},Successfully delete the P1.dosomething event of Custom_Event type`);
+      console.log(`${TAG}, Successfully delete the P1.dosomething event of Custom_Event type`);
     } else {
       setMsgParams("The P1.dosomething event that did not find the Custom_Event type");
-      console.log(`${TAG},The P1.dosomething event that did not find the Custom_Event type`);
+      console.log(`${TAG}, The P1.dosomething event that did not find the Custom_Event type`);
     }
   }
   return (
@@ -266,13 +266,13 @@ function EventBusDemo() {
               <TextInput
                 onChangeText={(text) => setFirstVal(text)}
                 style={styles.inputText}
-                placeholder="Please enter the parameter with greater than 1"
+                placeholder="Please enter a parameter with a length greater than 1"
                 maxLength={12}
               />
               <TextInput
                 onChangeText={(text) => setSecondVal(text)}
                 style={styles.inputText}
-                placeholder="Please enter the parameter with greater than 1"
+                placeholder="Please enter a parameter with a length greater than 1"
                 maxLength={12}
               />
             </View>
