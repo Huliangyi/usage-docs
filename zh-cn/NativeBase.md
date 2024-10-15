@@ -307,8 +307,8 @@ const styles = StyleSheet.create({
 |        _invalid         |           无效状态下传递参数      |        Object        |    No    |   All    |        Yes        |
 |        _input         |           传递给InputBase组件参数      |        Object        |    No    |   All    |        Yes        |
 |        _stack         |            要传递给按钮内部使用的 HStack 的参数      |        Object        |    No    |   All    |        Yes        |
-|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
-|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
+|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
+|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
 |        ref         |           节点      |        Any        |    No    |   All    |        Yes        |
 
 **TextArea**: 文本域
@@ -339,6 +339,7 @@ const styles = StyleSheet.create({
 |        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
 |        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
 |        ref         |           节点      |        Any        |    No    |   All    |        Yes        |
+|        placeholder           |            提示文本      |        String         |    No    |   All    |        Yes        |
 
 **Link**: 超链接
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
@@ -618,6 +619,7 @@ const styles = StyleSheet.create({
 |        _overlay         |            背景覆盖层参数    |        Object       |    No    |   All    |        Yes        |
 |        useRNModal         |          是否使用 React Native 的原生Modal组件来实现模态框      |        Boolean       |    No    |   All    |        Yes        |
 |        _backdropFade         |            背景遮罩参数    |        Boolean       |    No    |   All    |        Yes        |
+|        closeOnOverlayClick         |            点击关闭    |        () => void       |    No    |   All    |        Yes        |
 
 **Popover**: 局部弹框
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
@@ -625,21 +627,19 @@ const styles = StyleSheet.create({
 |        isOpen         |            是否打开    |        Boolean        |    No    |   All    |        Yes        |
 |        onClose         |           关闭事件    |        () => void        |    No    |   All    |        Yes        |
 |        onOpen         |           打开事件    |        () => void        |    No    |   All    |        Yes        |
+|        placement         |           位置    |        String        |    No    |   All    |        Yes        |
 |        defaultIsOpen         |             默认打开    |        Boolean        |    No    |   All    |        Yes        |
-|        size         |            尺寸   |        String        |    No    |   All    |        Yes        |
 |        initialFocusRef         |            模态框打开时最初获得焦点的元素节点    |        Any       |    No    |   All    |        Yes        |
 |        finalFocusRef         |            模态框关闭时最终获得焦点的元素节点    |        Any       |    No    |   All    |        Yes        |
-|        avoidKeyboard         |            键盘打开，则 Modal 将向上移动相当于键盘高度      |        Boolean       |    No    |   All    |        Yes        |
 |        isKeyboardDismissable         |            控制是否可以通过触摸屏幕外部或按下系统返回键来关闭键盘和模态框    |        Boolean       |    No    |   All    |        Yes        |
-|        overlayVisible         |            控制模态框的背景覆盖层（overlay）是否可见    |        Boolean       |    No    |   All    |        Yes        |
-|        backdropVisible         |            控制模态框的背景遮罩是否可见    |        Boolean       |    No    |   All    |        Yes        |
-|        animationPreset         |            动画效果    |        String       |    No    |   All    |        Yes        |
-|        _fade         |            动画参数    |        Object       |    No    |   All    |        Yes        |
-|        _slide         |            幻灯片动画参数    |        Object       |    No    |   All    |        Yes        |
-|        _overlay         |            背景覆盖层参数    |        Object       |    No    |   All    |        Yes        |
 |        useRNModal         |            是否使用 React Native 的原生Modal组件来实现局部弹框     |        Boolean       |    No    |   All    |        Yes        |
 |        trigger         |            手动触发显示的元素  |        () => void        |    No    |   All    |        Yes        |
+|        trapFocus         |            是否应该捕获焦点  |        Boolean        |    No    |   All    |        Yes        |
+|        crossOffset         |            x轴偏移量  |       Number        |    No    |   All    |        Yes        |
+|        offset         |            y轴偏移量  |       Number        |    No    |   All    |        Yes        |
 |        shouldOverlapWithTrigger         |            控制菜单是否与触发元素重叠显示。    |        boolean       |    No    |   All    |        Yes        |
+|        children         |             子元素    |   JSX.Element             |    No    |   All    |        Yes        |
+|        shouldFlip         |             元素渲染位置不够是否反转    |   Boolean             |    No    |   All    |        Yes        |
 
 **Avatar**: 显示用户头像或图像
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
