@@ -307,8 +307,8 @@ const styles = StyleSheet.create({
 |        _invalid         |           无效状态下传递参数      |        Object        |    No    |   All    |        Yes        |
 |        _input         |           传递给InputBase组件参数      |        Object        |    No    |   All    |        Yes        |
 |        _stack         |            要传递给按钮内部使用的 HStack 的参数      |        Object        |    No    |   All    |        Yes        |
-|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
-|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
+|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
+|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
 |        ref         |           节点      |        Any        |    No    |   All    |        Yes        |
 
 **TextArea**: 文本域
