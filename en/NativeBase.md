@@ -338,7 +338,6 @@ const styles = StyleSheet.create({
 |        _stack         |            要传递给按钮内部使用的 HStack 的参数      |        Object        |    No    |   All    |        Yes        |
 |        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
 |        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
-|        ref         |           节点      |        Any        |    No    |   All    |        Yes        |
 |        placeholder           |            提示文本      |        String         |    No    |   All    |        Yes        |
 
 **Link**: 超链接
