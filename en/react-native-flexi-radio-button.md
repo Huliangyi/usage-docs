@@ -1,5 +1,4 @@
-<!-- {% raw %} -->
-> Template version: v0.2.0
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-flexi-radio-button</code> </h1>
@@ -177,5 +176,3 @@ react-native-harmony: 0.72.33; SDK: Openharmony 5.0.0.71(API Version 12 Release)
 ## License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/thegamenicorus/react-native-flexi-radio-button/blob/master/LICENSE).
-
-<!-- {% endraw %} -->
