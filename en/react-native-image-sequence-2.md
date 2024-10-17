@@ -149,7 +149,7 @@ const ImageSequenceDemo = (props: any) => {
             Activate Loop:<Switch onValueChange={(value) => setLoopData(value)}></Switch>
           </Text>
           <View>
-            <Text>Image Width/Height :</Text>
+            <Text>Image Width/Height:</Text>
             <View style={styles.box}>
               <TextInput
                 style={[styles.input, styles.input1]}
@@ -165,14 +165,14 @@ const ImageSequenceDemo = (props: any) => {
               />
             </View>
           </View>
-          <Text>Initial Position :</Text>
+          <Text>Initial Position:</Text>
           <TextInput
             style={styles.input}
             onChangeText={(value) => inputStartFrameIndex(value)}
             defaultValue="0"
             keyboardType="numeric"
           />
-          <Text>Playback Speed :</Text>
+          <Text>Playback Speed:</Text>
           <TextInput
             style={styles.input}
             onChangeText={(value) => inputFramesPerSecond(value)}
@@ -180,7 +180,7 @@ const ImageSequenceDemo = (props: any) => {
             keyboardType="numeric"
           />
           <View>
-             <Text>Sampling Width/Height :</Text>
+             <Text>Sampling Width/Height:</Text>
              <View style={styles.box}>
                 <TextInput style={[styles.input, styles.input1]} onChangeText={value => inputSampleWidth(value)} defaultValue='-1' keyboardType='default' />
                  <TextInput style={[styles.input, styles.input1]} onChangeText={value => inputSampleHeight(value)} defaultValue='-1' keyboardType='default' />
@@ -419,4 +419,4 @@ This document is verified based on the following versions:
 
 ## License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/bwindsor/react-native-image-sequence/blob/master/LICENSE) ，Please enjoy and participate freely in open source.
+This project is licensed under [The MIT License (MIT)](https://github.com/bwindsor/react-native-image-sequence/blob/master/LICENSE), Please enjoy and participate freely in open source.
