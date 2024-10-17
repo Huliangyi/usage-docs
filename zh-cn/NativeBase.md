@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
 |        startIcon         |           开始图标元素      |        React.element         |    No    |   All    |        Yes        |
 |        endIcon         |           结束图标元素      |        React.element         |    No    |   All    |        Yes        |
 |        isLoadingText         |           正在加载文本      |         String        |    No    |   All    |        Yes        |
-|        spinner         |           是否加载中      |        Boolean         |    No    |   All    |        Yes        |
+|        spinner         |           加载中传入的元素      |        JSX.Element         |    No    |   All    |        Yes        |
 |        isDisabled         |           是否禁用      |        Boolean         |    No    |   All    |        Yes        |
 |        _text_         |          用于为框内的文本提供参数      |        Object         |    No    |   All    |        Yes        |
 |        _stack         |           要传递给按钮内部使用的 HStack 的参数      |        Object         |    No    |   All    |        Yes        |
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 |        colorScheme         |            主题，可选primary，green，red      |        String         |    No    |   All    |        Yes        |
 |        variant         |           风格，可选link，unstyled，solid，ghost，subtle      |        String         |    No    |   All    |        Yes        |
-|        size         |            按钮大小，可选sm（小尺寸）、md（中等尺寸）、lg（大尺寸）      |        String         |    No    |   All    |        Yes        |
+|        size         |            按钮大小，可选xs（微小尺寸）、sm（小尺寸）、md（中等尺寸）、lg（大尺寸）      |        String         |    No    |   All    |        Yes        |
 |        isDisabled         |           是否禁用    |        Boolean         |    No    |   All    |        Yes        |
 |        icon         |           要使用的图标      |         React.element         |    No    |   All    |        Yes        |
 |        _icon         |           要传递给IconButton内部使用的图标的参数      |        Object        |    No    |   All    |        Yes        |
