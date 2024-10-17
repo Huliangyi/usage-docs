@@ -94,7 +94,7 @@ export const { increment, decrement, incrementByAmount } = counterSlice.actions
 export default counterSlice.reducer
 ```
 
-3.Create store.exe and use configurationStore to import the reducer exported above
+3.Create store.js and use configurationStore to import the reducer exported above
 
 ```js
 // app/store.js
@@ -224,6 +224,6 @@ This document is verified based on the following versions:
 
 ## License
 
-This project is licensed under  [The MIT License (MIT)](https://github.com/reduxjs/redux-toolkit?tab=readme-ov-file)，Please enjoy and participate freely in open source.
+This project is licensed under  [The MIT License (MIT)](https://github.com/reduxjs/redux-toolkit?tab=readme-ov-file), Please enjoy and participate freely in open source.
 
 <!-- {% endraw %} -->
