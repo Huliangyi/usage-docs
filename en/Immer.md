@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-Template version:v0.2.1
+Template version: v0.2.1
 
 <p align="center">
   <h1 align="center"> <code>immer</code> </h1>
@@ -815,6 +815,6 @@ This document is verified based on the following versions:
 
 ## License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/immerjs/immer/blob/main/LICENSE) ，Please enjoy and participate freely in open source.
+This project is licensed under [The MIT License (MIT)](https://github.com/immerjs/immer/blob/main/LICENSE), Please enjoy and participate freely in open source.
 
 <!-- {% endraw %} -->
