@@ -213,6 +213,6 @@ gyroscope Required permissions: ohos.permission.GYROSCOPE
 
 ## License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/react-native-sensors/react-native-sensors/blob/master/LICENSE) ，Please enjoy and participate freely in open source.
+This project is licensed under [The MIT License (MIT)](https://github.com/react-native-sensors/react-native-sensors/blob/master/LICENSE), Please enjoy and participate freely in open source.
 
 <!-- {% endraw %} -->
