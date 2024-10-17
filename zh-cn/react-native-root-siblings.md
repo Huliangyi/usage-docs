@@ -272,6 +272,8 @@ var styles = StyleSheet.create({
 
 RNOH: 0.72.23; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio: 5.0.3.27; ROM: 3.0.0.19; 
 
+RNOH: 0.72.33; SDK: Openharmony 5.0.0.71(API Version 12 Release); IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+
 ## 静态方法
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
