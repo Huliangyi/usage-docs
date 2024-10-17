@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> Template version:v0.1.3
+> Template version: v0.1.3
 
 <p align="center">
   <h1 align="center"> <code>mobx</code> </h1>
@@ -54,7 +54,7 @@ npm install @babel/plugin-proposal-decorators --save-dev
 npm install @babel/plugin-transform-class-properties --save-dev
 ```
 
-mobx is used as an example.
+The following code shows the basic use scenario of the repository:
 
 ```js
 import React from 'react';
@@ -192,6 +192,6 @@ The following is a display of validated interfaces:
 
 ## License
 
-This project is licensed under  [The MIT License (MIT)](https://github.com/mobxjs/mobx/blob/mobx%406.10.0/LICENSE) ，Please enjoy and participate freely in open source.
+This project is licensed under  [The MIT License (MIT)](https://github.com/mobxjs/mobx/blob/mobx%406.10.0/LICENSE), Please enjoy and participate freely in open source.
 
 <!-- {% endraw %} -->
