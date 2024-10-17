@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
 |        onFocus         |           聚焦时调用      |        () => void         |    No    |   All    |        Yes        |
 |        onBlur         |           失焦时调用      |        () => void         |    No    |   All    |        Yes        |
 |        _hover         |           悬停参数      |        Object         |    No    |   Web    |        No        |
-|        _pressed         |           按下禁用时参数      |        Object         |    No    |   All    |        Yes        |
+|        _pressed         |           按下时参数      |        Object         |    No    |   All    |        Yes        |
 |        _focus         |           获得焦点时参数      |        Object         |    No    |   All    |        Yes        |
 |        _disabled         |           禁用时参数      |        Object         |    No    |   All    |        Yes        |
 |        isDisabled         |           是否禁用     |        Boolean         |    No    |   All    |        Yes        |
