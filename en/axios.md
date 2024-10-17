@@ -150,4 +150,4 @@ This document is verified based on the following versions:
 
 ## License
 
-This project is licensed under  [The MIT License (MIT)](https://github.com/Kureev/react-native-blur/blob/master/LICENSE) ，Please enjoy and participate freely in open source.
+This project is licensed under  [The MIT License (MIT)](https://github.com/Kureev/react-native-blur/blob/master/LICENSE), Please enjoy and participate freely in open source.
