@@ -24,13 +24,13 @@
 #### **npm**
 
 ```bash
-npm i react-native-waterflow-list@1.2.2
+npm i react-native-waterflow-list@1.2.3
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-waterflow-list@1.2.2
+yarn add react-native-waterflow-list@1.2.3
 ```
 
 <!-- tabs:end -->
