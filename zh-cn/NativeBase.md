@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
 |        placeholder           |            提示文本      |        String         |    No    |   All    |        Yes        |
 |        color         |            选中颜色      |        String         |    No    |   All    |        Yes        |
 |        placeholderTextColor         |            提示文本颜色     |        String         |    No    |   All    |        Yes        |
-|        _item         |           每个选项的参数    |        Object         |    No    |   No    |        No        |
+|        _item         |           每个选项的参数    |        Object         |    No    |   All    |        Yes        |
 |        _selectedItem         |           选中选项的参数      |         Object         |    No    |   All    |        Yes        |
 |        selectedValue         |           选中值      |        Boolean        |    No    |   All    |        Yes        |
 |        defaultValue         |           初始值      |        Boolean        |    No    |   All    |        Yes        |
