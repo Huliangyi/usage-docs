@@ -98,7 +98,7 @@ Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually 
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1.Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -109,7 +109,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2.Introducing Native Code
+### 2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -156,7 +156,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.Running
+### 4. Running
 
 Click the `sync` button in the upper right corner.
 
