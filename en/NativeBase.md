@@ -756,6 +756,7 @@ const styles = StyleSheet.create({
 | useMediaQuery     | 检测单个媒体查询或多个媒体查询之间的匹配。React Native本身不支持媒体查询，因此useMediaQuery仍然有限 | NO        | All               | YES               |
 | useToken     | 解析主题中的设计标记. | NO        | All              | YES               |
 | useColorMode     |设置或检索颜色模式 | NO        | All               | YES               |
+| useTheme     |从上下文调用主题对象 | NO        | All               | YES               |
 | useColorModeValue     | 基于活动颜色模式值传递的参数中检索值 | NO        | All              | YES               |
 | useContrastText     | 提供与作为参数传递的背景颜色的颜色对比文本颜色（lightText或darkText） | NO        | All               | YES               |
 | useAccessibleColors  | 更新您的颜色配置，以在应用程序中获得更好的颜色和对比度可访问性。默认情况下，可访问的颜色是关闭的如果您想继续使用可访问的文本颜色，可以使用此挂钩。您还可以使用extendTheme在NativeBaseProvider的配置中传递它 | NO        | All               | YES               |
