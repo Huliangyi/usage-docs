@@ -295,7 +295,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2.Introducing Native Code
+### 2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -326,7 +326,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP]For details, see [Directly Linking Source Code](/zh-cn/link-source-code.md).
 
-### 3.Introducing RNImageSequence Component to ArkTS
+### 3. Introducing RNImageSequence Component to ArkTS
 
 
 (If the code of the repository is written through CAPI, delete this section.)<br>Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
@@ -355,7 +355,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-### 4.在 Introducing ImageSequencePackage Package to ArkTS
+### 4. Introducing ImageSequencePackage Package to ArkTS
 
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts`，file and add the following code:
@@ -372,7 +372,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5.Running
+### 5. Running
 
 Click the `sync` button in the upper right corner.
 
