@@ -1016,21 +1016,21 @@ The following are currently supported component properties:
 ## Known Issues
 ## Others
 
-- [ ] The readonly and onFinishRating properties of the Rating component cannot take effect, consistent with Android/iOS：[issue#1](https://github.com/react-native-elements/react-native-elements/issues/3736)、[issue#2](https://github.com/react-native-elements/react-native-elements/issues/3718)。
-- [ ] The startImage property of the Airbnb Ratings component cannot take effect, consistent with Android/iOS：[issue#3](https://github.com/react-native-elements/react-native-elements/issues/3718)。
-- [ ] The activeOpacity, button, and other properties of the buttonGroups component cannot take effect, consistent with Android/iOS：[issue#4](https://github.com/react-native-elements/react-native-elements/issues/3938)。
-- [ ] The onLongPress, onpressIn and other properties of the Dialog component cannot take effect, consistent with Android/iOS：[issue#5](https://github.com/react-native-elements/react-native-elements/issues/3931)。
-- [ ] The barStyle, elevated, and other properties of the Header component cannot take effect, consistent with Android and iOS：[issue#6](https://github.com/react-native-elements/react-native-elements/issues/3935)。
-- [ ] The renderError Message property of the Input component cannot take effect, consistent with Android and iOS：[issue#7](https://github.com/react-native-elements/react-native-elements/issues/3933)。
-- [ ] The minSlideWidth property of ListItem.Swipeable component cannot take effect, consistent with Android and iOS：[issue#8](https://github.com/react-native-elements/react-native-elements/issues/3825)。
-- [ ] The right property of ListItem.Title component cannot take effect, consistent with Android and iOS：[issue#9](https://github.com/react-native-elements/react-native-elements/issues/3934)。
-- [ ] The properties such as cancelButtons Props and showCancel of the SearchBar component cannot take effect, consistent with Android and iOS：[issue#10](https://github.com/react-native-elements/react-native-elements/issues/3939)。
-- [ ] The fontFamily, fontWeight, and other properties of the SocialIcon component cannot take effect, consistent with Android and iOS：[issue#11](https://github.com/react-native-elements/react-native-elements/issues/3940)。
-- [ ] The backdropPresableProps property of the SpeedDial component cannot take effect, consistent with Android and iOS：[issue#12](https://github.com/react-native-elements/react-native-elements/issues/3937)。
-- [ ] The containerStyle, density, and other properties of the Tab component cannot take effect, consistent with Android and iOS：[issue#13](https://github.com/react-native-elements/react-native-elements/issues/3941)。
-- [ ] The active, dense, and other properties of the Tab.Item component cannot take effect, consistent with Android and iOS：[issue#14](https://github.com/react-native-elements/react-native-elements/issues/3936)。
-- [ ] The activeOpacity and other properties of Tile components cannot take effect, consistent with Android and iOS：[issue#15](https://github.com/react-native-elements/react-native-elements/issues/3932)。
-- [ ] The closeOnlyOnBackdropPress property of the Tooltip component cannot take effect, consistent with Android and iOS：[issue#16](https://github.com/react-native-elements/react-native-elements/issues/3811)。
+-  The readonly and onFinishRating properties of the Rating component cannot take effect, consistent with Android/iOS：[issue#1](https://github.com/react-native-elements/react-native-elements/issues/3736)、[issue#2](https://github.com/react-native-elements/react-native-elements/issues/3718)。
+-  The startImage property of the Airbnb Ratings component cannot take effect, consistent with Android/iOS：[issue#3](https://github.com/react-native-elements/react-native-elements/issues/3718)。
+-  The activeOpacity, button, and other properties of the buttonGroups component cannot take effect, consistent with Android/iOS：[issue#4](https://github.com/react-native-elements/react-native-elements/issues/3938)。
+-  The onLongPress, onpressIn and other properties of the Dialog component cannot take effect, consistent with Android/iOS：[issue#5](https://github.com/react-native-elements/react-native-elements/issues/3931)。
+-  The barStyle, elevated, and other properties of the Header component cannot take effect, consistent with Android and iOS：[issue#6](https://github.com/react-native-elements/react-native-elements/issues/3935)。
+-  The renderError Message property of the Input component cannot take effect, consistent with Android and iOS：[issue#7](https://github.com/react-native-elements/react-native-elements/issues/3933)。
+-  The minSlideWidth property of ListItem.Swipeable component cannot take effect, consistent with Android and iOS：[issue#8](https://github.com/react-native-elements/react-native-elements/issues/3825)。
+-  The right property of ListItem.Title component cannot take effect, consistent with Android and iOS：[issue#9](https://github.com/react-native-elements/react-native-elements/issues/3934)。
+-  The properties such as cancelButtons Props and showCancel of the SearchBar component cannot take effect, consistent with Android and iOS：[issue#10](https://github.com/react-native-elements/react-native-elements/issues/3939)。
+-  The fontFamily, fontWeight, and other properties of the SocialIcon component cannot take effect, consistent with Android and iOS：[issue#11](https://github.com/react-native-elements/react-native-elements/issues/3940)。
+-  The backdropPresableProps property of the SpeedDial component cannot take effect, consistent with Android and iOS：[issue#12](https://github.com/react-native-elements/react-native-elements/issues/3937)。
+-  The containerStyle, density, and other properties of the Tab component cannot take effect, consistent with Android and iOS：[issue#13](https://github.com/react-native-elements/react-native-elements/issues/3941)。
+-  The active, dense, and other properties of the Tab.Item component cannot take effect, consistent with Android and iOS：[issue#14](https://github.com/react-native-elements/react-native-elements/issues/3936)。
+-  The activeOpacity and other properties of Tile components cannot take effect, consistent with Android and iOS：[issue#15](https://github.com/react-native-elements/react-native-elements/issues/3932)。
+-  The closeOnlyOnBackdropPress property of the Tooltip component cannot take effect, consistent with Android and iOS：[issue#16](https://github.com/react-native-elements/react-native-elements/issues/3811)。
 
 ## License
 
