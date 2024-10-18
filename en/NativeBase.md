@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
 |        startIcon         |           开始图标元素      |        React.element         |    No    |   All    |        Yes        |
 |        endIcon         |           结束图标元素      |        React.element         |    No    |   All    |        Yes        |
 |        isLoadingText         |           正在加载文本      |         String        |    No    |   All    |        Yes        |
-|        spinner         |           是否加载中      |        Boolean         |    No    |   All    |        Yes        |
+|        spinner         |           加载中传入的元素      |        JSX.Element         |    No    |   All    |        Yes        |
 |        isDisabled         |           是否禁用      |        Boolean         |    No    |   All    |        Yes        |
 |        _text_         |          用于为框内的文本提供参数      |        Object         |    No    |   All    |        Yes        |
 |        _stack         |           要传递给按钮内部使用的 HStack 的参数      |        Object         |    No    |   All    |        Yes        |
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
 |        onFocus         |           聚焦时调用      |        () => void         |    No    |   All    |        Yes        |
 |        onBlur         |           失焦时调用      |        () => void         |    No    |   All    |        Yes        |
 |        _hover         |           悬停参数      |        Object         |    No    |   Web    |        No        |
-|        _pressed         |           按下禁用时参数      |        Object         |    No    |   All    |        Yes        |
+|        _pressed         |           按下时参数      |        Object         |    No    |   All    |        Yes        |
 |        _focus         |           获得焦点时参数      |        Object         |    No    |   All    |        Yes        |
 |        _disabled         |           禁用时参数      |        Object         |    No    |   All    |        Yes        |
 |        isDisabled         |           是否禁用     |        Boolean         |    No    |   All    |        Yes        |
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 |        colorScheme         |            主题，可选primary，green，red      |        String         |    No    |   All    |        Yes        |
 |        variant         |           风格，可选link，unstyled，solid，ghost，subtle      |        String         |    No    |   All    |        Yes        |
-|        size         |            按钮大小，可选sm（小尺寸）、md（中等尺寸）、lg（大尺寸）      |        String         |    No    |   All    |        Yes        |
+|        size         |            按钮大小，可选xs（微小尺寸）、sm（小尺寸）、md（中等尺寸）、lg（大尺寸）      |        String         |    No    |   All    |        Yes        |
 |        isDisabled         |           是否禁用    |        Boolean         |    No    |   All    |        Yes        |
 |        icon         |           要使用的图标      |         React.element         |    No    |   All    |        Yes        |
 |        _icon         |           要传递给IconButton内部使用的图标的参数      |        Object        |    No    |   All    |        Yes        |
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
 |        rightElement         |           输入框外部右侧元素      |        React.element        |    No    |   All    |        Yes        |
 |        type         |           类型，可选text，password      |        String        |    No    |   All    |        Yes        |
 |        isFullWidth         |           沾满元素      |        Boolean        |    No    |   All    |        Yes        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)      |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点     |        Any        |    No    |   All    |        Yes        |
 |        _hover         |           要传递给Input内部使用的悬停的参数      |        Object        |    No    |   Web    |        NO        |
 |        _focus         |           要传递给Input内部使用的聚焦的参数      |        Object        |    No    |   All    |        Yes        |
 |        _disabled         |           要传递给Input内部使用的禁用的参数      |        Object        |    No    |   All    |        Yes        |
@@ -307,8 +307,8 @@ const styles = StyleSheet.create({
 |        _invalid         |           无效状态下传递参数      |        Object        |    No    |   All    |        Yes        |
 |        _input         |           传递给InputBase组件参数      |        Object        |    No    |   All    |        Yes        |
 |        _stack         |            要传递给按钮内部使用的 HStack 的参数      |        Object        |    No    |   All    |        Yes        |
-|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
-|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
+|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
+|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
 |        ref         |           节点      |        Any        |    No    |   All    |        Yes        |
 
 **TextArea**: 文本域
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
 |        rightElement         |           输入框外部右侧元素      |        React.element        |    No    |   All    |        Yes        |
 |        type         |           类型，可选text，password      |        String        |    No    |   All    |        Yes        |
 |        isFullWidth         |           沾满元素      |        Boolean        |    No    |   All    |        Yes        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)      |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点     |        Any        |    No    |   All    |        Yes        |
 |        _hover         |           要传递给Input内部使用的悬停的参数      |        Object        |    No    |   Web    |        NO        |
 |        _focus         |           要传递给Input内部使用的聚焦的参数      |        Object        |    No    |   All    |        Yes        |
 |        _disabled         |           要传递给Input内部使用的禁用的参数      |        Object        |    No    |   All    |        Yes        |
@@ -336,8 +336,8 @@ const styles = StyleSheet.create({
 |        _invalid         |           无效状态下传递参数      |        Object        |    No    |   All    |        Yes        |
 |        _input         |           传递给InputBase组件参数      |        Object        |    No    |   All    |        Yes        |
 |        _stack         |            要传递给按钮内部使用的 HStack 的参数      |        Object        |    No    |   All    |        Yes        |
-|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
-|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        String        |    No    |   All    |        Yes        |
+|        focusOutlineColor         |           当输入框获得焦点时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
+|        invalidOutlineColor         |           当输入框中的内容被认为是无效时，该属性指定输入框的轮廓颜色      |        Boolean        |    No    |   All    |        Yes        |
 |        placeholder           |            提示文本      |        String         |    No    |   All    |        Yes        |
 
 **Link**: 超链接
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
 |        onPress         |           按压事件      |          () => void          |    No    |   All    |        Yes        |
 |        isExternal         |           是否直接打开web端      |        String        |    No    |   All    |        Yes        |
 |        _hover         |          悬停参数      |        Object        |    No    |   Web    |        No        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)      |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点      |        Any        |    No    |   All    |        Yes        |
 
 **Radio**: 单选框
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
@@ -364,7 +364,7 @@ const styles = StyleSheet.create({
 |        isFocusVisible         |           焦点是否可见      |        Boolean        |    No    |   All    |        Yes        |
 |        size         |           单选框尺寸lg，md，sm     |        String        |    No    |   All    |        Yes        |
 |        icon         |           接收图标     |         React.element          |    No    |   All    |        Yes        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)     |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点     |        Any        |    No    |   All    |        Yes        |
 |        _stack         |           要传递给单选框内部使用的 HStack 的参数     |        Object        |    No    |   All    |        Yes        |
 |        _disabled         |           当禁用时传递给单选框的参数     |        Object        |    No    |   All    |        Yes        |
 |        _checked         |           当选中时传递给单选框的参数     |        Object        |    No    |   All    |        Yes        |

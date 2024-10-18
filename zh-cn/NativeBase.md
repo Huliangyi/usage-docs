@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
 |        rightElement         |           输入框外部右侧元素      |        React.element        |    No    |   All    |        Yes        |
 |        type         |           类型，可选text，password      |        String        |    No    |   All    |        Yes        |
 |        isFullWidth         |           沾满元素      |        Boolean        |    No    |   All    |        Yes        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)      |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点     |        Any        |    No    |   All    |        Yes        |
 |        _hover         |           要传递给Input内部使用的悬停的参数      |        Object        |    No    |   Web    |        NO        |
 |        _focus         |           要传递给Input内部使用的聚焦的参数      |        Object        |    No    |   All    |        Yes        |
 |        _disabled         |           要传递给Input内部使用的禁用的参数      |        Object        |    No    |   All    |        Yes        |
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
 |        rightElement         |           输入框外部右侧元素      |        React.element        |    No    |   All    |        Yes        |
 |        type         |           类型，可选text，password      |        String        |    No    |   All    |        Yes        |
 |        isFullWidth         |           沾满元素      |        Boolean        |    No    |   All    |        Yes        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)      |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点     |        Any        |    No    |   All    |        Yes        |
 |        _hover         |           要传递给Input内部使用的悬停的参数      |        Object        |    No    |   Web    |        NO        |
 |        _focus         |           要传递给Input内部使用的聚焦的参数      |        Object        |    No    |   All    |        Yes        |
 |        _disabled         |           要传递给Input内部使用的禁用的参数      |        Object        |    No    |   All    |        Yes        |
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
 |        onPress         |           按压事件      |          () => void          |    No    |   All    |        Yes        |
 |        isExternal         |           是否直接打开web端      |        String        |    No    |   All    |        Yes        |
 |        _hover         |          悬停参数      |        Object        |    No    |   Web    |        No        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)      |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点      |        Any        |    No    |   All    |        Yes        |
 
 **Radio**: 单选框
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
@@ -364,7 +364,7 @@ const styles = StyleSheet.create({
 |        isFocusVisible         |           焦点是否可见      |        Boolean        |    No    |   All    |        Yes        |
 |        size         |           单选框尺寸lg，md，sm     |        String        |    No    |   All    |        Yes        |
 |        icon         |           接收图标     |         React.element          |    No    |   All    |        Yes        |
-|        wrapperRef         |           获取节点(鸿蒙中获取不到，用ref可以获取)     |        Any        |    No    |   No    |        No        |
+|        wrapperRef         |           获取节点     |        Any        |    No    |   All    |        Yes        |
 |        _stack         |           要传递给单选框内部使用的 HStack 的参数     |        Object        |    No    |   All    |        Yes        |
 |        _disabled         |           当禁用时传递给单选框的参数     |        Object        |    No    |   All    |        Yes        |
 |        _checked         |           当选中时传递给单选框的参数     |        Object        |    No    |   All    |        Yes        |
