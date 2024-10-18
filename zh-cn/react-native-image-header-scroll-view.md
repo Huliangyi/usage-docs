@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-image-header-scroll-view</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/meliorence/react-native-render-html">
+    <a href="https://github.com/bamlab/react-native-image-header-scroll-view">
         <img src="https://img.shields.io/badge/platforms-ios%20|%20android%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/bamlab/react-native-image-header-scroll-view/blob/master/LICENCE">
