@@ -84,7 +84,7 @@ class CounterStore {
 
 const counterStore = new CounterStore();
 
-// Counter component, connect using @ inject and @ observer
+// Counter component, connect using @inject and @observer
 @inject('counterStore')
 @observer
 class Counter extends React.Component {
