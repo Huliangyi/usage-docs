@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
 |        _description         |            描述样式参数   |       () => void        |    No    |   All    |        Yes        |
 |        accessibilityAnnouncement         |            Toast 打开时屏幕阅读器播报的文本   |       String       |    No    |   Android     |        No        |
 |        accessibilityLiveRegion         |            Toast 打开时屏幕阅读器播报的文本位置   |       String        |    No    |   Android     |        No        |
-|        avoidKeyboard         |         键盘打开，则 Toast 将向上移动相当于键盘高度   |       Boolean        |    No    |   All    |        Yes        |
+|        avoidKeyboard         |         键盘打开，则 Toast 将向上移动相当于键盘高度   |       Boolean        |    No    |   All    |        No        |
 
 **Text**: 文本
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
