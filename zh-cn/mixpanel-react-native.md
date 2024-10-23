@@ -19,7 +19,7 @@
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
-> [!TIP] Replace the content with the path of the .tgz package at the comment sign (#).
+> [!TIP] # 处替换为 tgz 包的路径
 <!-- tabs:start -->
 
 #### **npm**
