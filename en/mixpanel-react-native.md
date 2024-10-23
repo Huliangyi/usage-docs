@@ -19,7 +19,7 @@
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)，并下载适用版本的 tgz 包。
 
 进入到工程目录并输入以下命令：
-
+> [!TIP] Replace the content with the path of the .tgz package at the comment sign (#).
 <!-- tabs:start -->
 
 #### **npm**
@@ -164,66 +164,66 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | ---- | ----------- | ---- |----------| -------- |-------------------|
-| init(): void; | 初始化Mixpanel实例 | function | yes      | ios,android | yes               |
-| setServerURL(serverURL: string): void; | 设置Mixpanel API请求使用的基本URL | function | no       | ios,android | yes               |
-| setLoggingEnabled(loggingEnabled: boolean): void; | 是否开启日志记录 | function | no       | ios,android | yes               |
-| setFlushOnBackground(flushOnBackground: boolean): void; | 当应用程序在iOS上进入后台时,允许启用或禁用Mixpanel是否刷新事件 | function | no       | ios | no                |
-| setUseIpAddressForGeolocation(useIpAddressForGeolocation: boolean): void; | 是否发送ip作为地理定位的依据 | function | no       | ios,android | yes               |
-| setFlushBatchSize(flushBatchSize: number): void; | 设置单个网络请求发送到mixpanel的事件数量 | function | no       | ios,android | yes               |
-| hasOptedOutTracking(): Promise<boolean>; | 获取用户是否选择退出追踪 | function | no       | ios,android | yes               |
-| optInTracking(): void; | 用户已选择跟踪 | function | no       | ios,android | yes               |
-| optOutTracking(): void; | 用户已选择退出跟踪 | function | no       | ios,android | yes               |
-| identify(distinctId: string): Promise<void>; | 将来的track调用都由以下的用户标识关联 | function | no       | ios,android | yes               |
-| alias(alias: string, distinctId: string): void; | 创建一个映射，将新的标识与用户的原始distinct_id关联起来 | function | no       | ios,android | yes               |
-| track(eventName: string, properties?: MixpanelProperties): void; | 发送事件 | function | yes      | ios,android | yes               |
-| getPeople(): People; | 获取People实例 | function | no       | ios,android | yes               |
-| trackWithGroups(eventName: string, properties?: MixpanelProperties, groups?: MixpanelProperties): void; | 追踪特定群体事件 | function | no       | ios,android | no                |
-| setGroup(groupKey: string, groupID: MixpanelType): void; | 设置用户所属的组 | function | no       | ios,android | no                |
-| getGroup(groupKey: string, groupID: MixpanelType): MixpanelGroup; | 获取Group实例 | function | no       | ios,android | yes               |
-| addGroup(groupKey: string, groupID: MixpanelType): void; | 添加组 | function | no       | ios,android | no                |
-| removeGroup(groupKey: string, groupID: MixpanelType): void; | 移除组 | function | no       | ios,android | no                |
-| deleteGroup(groupKey: string, groupID: MixpanelType): void; | 删除组 | function | no       | ios,android | no                |
-| registerSuperProperties(properties: MixpanelProperties): void; | 注册全局属性，这些属性通用于所有用户 | function | no       | ios,android | yes               |
-| registerSuperPropertiesOnce(properties: MixpanelProperties): void; | 注册全局属性，这些属性通用于所有用户，但不会覆盖已有的属性 | function | no       | ios,android | yes               |
-| unregisterSuperProperty(propertyName: string): void; | 删除指定的注册的全局属性 | function | no       | ios,android | yes               |
-| getSuperProperties(): Promise<MixpanelProperties>; | 获取注册的全局属性 | function | no       | ios,android | yes               |
-| clearSuperProperties(): void; | 删除所有注册的全局属性 | function | no       | ios,android | yes               |
-| timeEvent(eventName: string): void; | 发送计时事件 | function | no       | ios,android | yes               |
-| eventElapsedTime(eventName: string): Promise<number>; | 获取指定事件的当前计时 | function | no       | ios,android | yes               |
-| reset(): void; | 重置用户的相关信息 | function | no       | ios,android | yes               |
-| getDistinctId(): Promise<string>; | 获取唯一标识 | function | no       | ios,android | yes               |
-| getDeviceId(): Promise<string>; | 获取设备标识 | function | no       | ios,android | yes               |
-| flush(): void; | 推送所有事件及用户信息到服务器 | function | no       | ios,android | yes               |
+| init(): void; | 初始化Mixpanel实例 | function | yes      | iOS,Android | yes               |
+| setServerURL(serverURL: string): void; | 设置Mixpanel API请求使用的基本URL | function | no       | iOS,Android | yes               |
+| setLoggingEnabled(loggingEnabled: boolean): void; | 是否开启日志记录 | function | no       | iOS,Android | yes               |
+| setFlushOnBackground(flushOnBackground: boolean): void; | 当应用程序在iOS上进入后台时,允许启用或禁用Mixpanel是否刷新事件 | function | no       | iOS | no                |
+| setUseIpAddressForGeolocation(useIpAddressForGeolocation: boolean): void; | 是否发送ip作为地理定位的依据 | function | no       | iOS,Android | yes               |
+| setFlushBatchSize(flushBatchSize: number): void; | 设置单个网络请求发送到mixpanel的事件数量 | function | no       | iOS,Android | yes               |
+| hasOptedOutTracking(): Promise<boolean>; | 获取用户是否选择退出追踪 | function | no       | iOS,Android | yes               |
+| optInTracking(): void; | 用户已选择跟踪 | function | no       | iOS,Android | yes               |
+| optOutTracking(): void; | 用户已选择退出跟踪 | function | no       | iOS,Android | yes               |
+| identify(distinctId: string): Promise<void>; | 将来的track调用都由以下的用户标识关联 | function | no       | iOS,Android | yes               |
+| alias(alias: string, distinctId: string): void; | 创建一个映射，将新的标识与用户的原始distinct_id关联起来 | function | no       | iOS,Android | yes               |
+| track(eventName: string, properties?: MixpanelProperties): void; | 发送事件 | function | yes      | iOS,Android | yes               |
+| getPeople(): People; | 获取People实例 | function | no       | iOS,Android | yes               |
+| trackWithGroups(eventName: string, properties?: MixpanelProperties, groups?: MixpanelProperties): void; | 追踪特定群体事件 | function | no       | iOS,Android | no                |
+| setGroup(groupKey: string, groupID: MixpanelType): void; | 设置用户所属的组 | function | no       | iOS,Android | no                |
+| getGroup(groupKey: string, groupID: MixpanelType): MixpanelGroup; | 获取Group实例 | function | no       | iOS,Android | yes               |
+| addGroup(groupKey: string, groupID: MixpanelType): void; | 添加组 | function | no       | iOS,Android | no                |
+| removeGroup(groupKey: string, groupID: MixpanelType): void; | 移除组 | function | no       | iOS,Android | no                |
+| deleteGroup(groupKey: string, groupID: MixpanelType): void; | 删除组 | function | no       | iOS,Android | no                |
+| registerSuperProperties(properties: MixpanelProperties): void; | 注册全局属性，这些属性通用于所有用户 | function | no       | iOS,Android | yes               |
+| registerSuperPropertiesOnce(properties: MixpanelProperties): void; | 注册全局属性，这些属性通用于所有用户，但不会覆盖已有的属性 | function | no       | iOS,Android | yes               |
+| unregisterSuperProperty(propertyName: string): void; | 删除指定的注册的全局属性 | function | no       | iOS,Android | yes               |
+| getSuperProperties(): Promise<MixpanelProperties>; | 获取注册的全局属性 | function | no       | iOS,Android | yes               |
+| clearSuperProperties(): void; | 删除所有注册的全局属性 | function | no       | iOS,Android | yes               |
+| timeEvent(eventName: string): void; | 发送计时事件 | function | no       | iOS,Android | yes               |
+| eventElapsedTime(eventName: string): Promise<number>; | 获取指定事件的当前计时 | function | no       | iOS,Android | yes               |
+| reset(): void; | 重置用户的相关信息 | function | no       | iOS,Android | yes               |
+| getDistinctId(): Promise<string>; | 获取唯一标识 | function | no       | iOS,Android | yes               |
+| getDeviceId(): Promise<string>; | 获取设备标识 | function | no       | iOS,Android | yes               |
+| flush(): void; | 推送所有事件及用户信息到服务器 | function | no       | iOS,Android | yes               |
 
 
 #### People
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| set(prop: string, to: MixpanelType): void; | 设置用户的属性 | function | no | ios,android | yes |
-| set(properties: MixpanelProperties): void; | 设置用户的属性 | function | no | ios,android | yes |
-| setOnce(prop: string, to: MixpanelType): void; | 设置用户的属性，但不会覆盖已有的属性 | function | no | ios,android | yes |
-| setOnce(properties: MixpanelProperties): void; | 设置用户的属性，但不会覆盖已有的属性 | function | no | ios,android | yes |
-| increment(prop: string, by: number): void; | 增加用户的某个数值属性的值，通常用于计数或累计某个行为的发生次数。 | function | no | ios,android | yes |
-| increment(properties: MixpanelProperties): void; | 增加用户的某个数值属性的值，通常用于计数或累计某个行为的发生次数。 | function | no | ios,android | yes |
-| append(name: string, value: MixpanelType): void; | 添加用户的某个属性的值，将值追加到用户属性中 | function | no | ios,android | yes |
-| union(name: string, value: Array<MixpanelType>): void; | 添加用户的某个属性的值，如果属性已经存在值，则新添加的数据会与现有值合并 | function | no | ios,android | yes |
-| remove(name: string, value: MixpanelType): void; | 删除用户的某个属性的指定值 | function | no | ios,android | yes |
-| unset(name: string): void; | 删除用户的某个属性及属性的值 | function | no | ios,android | yes |
-| trackCharge(charge: number, properties: MixpanelProperties): void; | 追踪用户的交易 | function | no | ios,android | yes |
-| clearCharges(): void; | 永久清除用户的历史交易记录 | function | no | ios,android | yes |
-| deleteUser(): void; | 从人员分析中永久删除用户 | function | no | ios,android | yes |
+| set(prop: string, to: MixpanelType): void; | 设置用户的属性 | function | no | iOS,Android | yes |
+| set(properties: MixpanelProperties): void; | 设置用户的属性 | function | no | iOS,Android | yes |
+| setOnce(prop: string, to: MixpanelType): void; | 设置用户的属性，但不会覆盖已有的属性 | function | no | iOS,Android | yes |
+| setOnce(properties: MixpanelProperties): void; | 设置用户的属性，但不会覆盖已有的属性 | function | no | iOS,Android | yes |
+| increment(prop: string, by: number): void; | 增加用户的某个数值属性的值，通常用于计数或累计某个行为的发生次数。 | function | no | iOS,Android | yes |
+| increment(properties: MixpanelProperties): void; | 增加用户的某个数值属性的值，通常用于计数或累计某个行为的发生次数。 | function | no | iOS,Android | yes |
+| append(name: string, value: MixpanelType): void; | 添加用户的某个属性的值，将值追加到用户属性中 | function | no | iOS,Android | yes |
+| union(name: string, value: Array<MixpanelType>): void; | 添加用户的某个属性的值，如果属性已经存在值，则新添加的数据会与现有值合并 | function | no | iOS,Android | yes |
+| remove(name: string, value: MixpanelType): void; | 删除用户的某个属性的指定值 | function | no | iOS,Android | yes |
+| unset(name: string): void; | 删除用户的某个属性及属性的值 | function | no | iOS,Android | yes |
+| trackCharge(charge: number, properties: MixpanelProperties): void; | 追踪用户的交易 | function | no | iOS,Android | yes |
+| clearCharges(): void; | 永久清除用户的历史交易记录 | function | no | iOS,Android | yes |
+| deleteUser(): void; | 从人员分析中永久删除用户 | function | no | iOS,Android | yes |
 
 
 #### MixpanelGroup
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| set(prop: string, to: MixpanelType): void; | 设置组的属性 | function | no | ios,android | no |
-| setOnce(prop: string, to: MixpanelType): void; | 设置组的属性，但不会覆盖已有的属性 | function | no | ios,android | no |
-| unset(prop: string): void; | 删除组的属性 | function | no | ios,android | no |
-| remove(name: string, value: MixpanelType): void; | 删除组的属性的值，删除指定值 | function | no | ios,android | no |
-| union(name: string, value: MixpanelType): void; | 添加组的属性的值，将值合并到组属性中 | function | no | ios,android | no |
+| set(prop: string, to: MixpanelType): void; | 设置组的属性 | function | no | iOS,Android | no |
+| setOnce(prop: string, to: MixpanelType): void; | 设置组的属性，但不会覆盖已有的属性 | function | no | iOS,Android | no |
+| unset(prop: string): void; | 删除组的属性 | function | no | iOS,Android | no |
+| remove(name: string, value: MixpanelType): void; | 删除组的属性的值，删除指定值 | function | no | iOS,Android | no |
+| union(name: string, value: MixpanelType): void; | 添加组的属性的值，将值合并到组属性中 | function | no | iOS,Android | no |
 
 
 ## 遗留问题
