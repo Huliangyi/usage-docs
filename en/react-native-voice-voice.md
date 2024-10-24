@@ -457,9 +457,9 @@ Check the release version information in the release address of the third-party 
 
 ### Permission Requirements
 
-由于此库涉及语音识别会使用到系统录音功能，使用时需要配置对应的权限，权限需配置在 entry/src/main 目录下 module.json5 和 entry/src/main/resources/base/element 目录下 string.json 文件
+Due to the fact that this library involves speech recognition and will use the system recording function, corresponding permissions need to be configured when using it. The permissions need to be configured in the module.json file in the entry/src/main directory and in the stringjson file in the entry/src/main/resources/base/element directory
 
-打开 `module.json5`，添加：
+open `module.json5`，add：
 
 ```diff
 ...
@@ -478,7 +478,7 @@ Check the release version information in the release address of the third-party 
     ]
 ```
 
-打开 `string.json`，添加权限申请原因：
+open `string.json`，Reason for adding permission request：
 
 ```diff
 ...
