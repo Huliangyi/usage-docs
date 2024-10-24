@@ -308,6 +308,8 @@ export function CountryPickerTest() {
 
 ## 遗留问题
 
+- [ ] 搜索条件没有按照translation属性进行过滤 [issue#5](https://github.com/react-native-oh-library/react-native-country-picker-modal/issues/5) 
+
 ## 其他
 
 ## 开源协议
