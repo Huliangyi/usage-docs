@@ -628,7 +628,7 @@ const styles = StyleSheet.create({
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 |        type         |            类型（可选radio，checkbox）    |   String             |    No    |   All    |        Yes        |
 |        defaultValue         |             默认值    |   String             |    No    |   All    |        Yes        |
-|        _title         |            值    |   String             |    No    |   All    |        Yes        |
+|        value         |            值    |   String             |    No    |   All    |        Yes        |
 |        onChange         |            改变事件    |   () => void             |    No    |   All    |        Yes        |
 
 **Modal**: 弹框
