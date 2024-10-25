@@ -21,20 +21,24 @@
 
 ## Installation and Usage
 
-Go to the project directory and execute the following instruction：
+Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-image-header-scroll-view Releases](https://github.com/react-native-oh-library/react-native-image-header-scroll-view/releases).
+
+Go to the project directory and execute the following instruction:
+
+> [!TIP] Replace the content with the path of the .tgz package at the comment sign (#).
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install react-native-image-header-scroll-view@0.10.3
+npm install @react-native-oh-tpl/react-native-image-header-scroll-view@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-image-header-scroll-view@0.10.3
+yarn add @react-native-oh-tpl/react-native-image-header-scroll-view@file:#
 ```
 
 <!-- tabs:end -->
@@ -252,7 +256,7 @@ This document is verified based on the following versions：
 | `overlayColor`           | Color of the overlay on the header | string | No       | All      | Yes               |
 | `useNativeDriver`           | Use native driver for the animation for performance improvement. A few props are unsupported at the moment if useNativeDriver=true (onScroll, ScrollComponent, renderTouchableFixedForeground) | boolean | No       | All      | Yes               |
 | `headerContainerStyle`           | Optional styles to be passed to the container of the header component | Object | No       | All      | Yes               |
-| `disableHeaderGrow`           | Disable to grow effect on the header | boolean | No       | All      | No              |
+| `disableHeaderGrow`           | Disable to grow effect on the header | boolean | No       | All      | Yes             |
 
 
 #### **Foreground**
@@ -289,7 +293,6 @@ This document is verified based on the following versions：
 | `onTouchBottom`           | Called when the Bottom of the component touch the Top of the ScrollView. (onHide + onBeginDisplayed)  | function | No       | All      | Yes               |
 
 ## Known Issues
-- [ ] disableHeaderGrow 属性在iOS上可以控制下拉放大背景图 ，在harmony上无此效果， 是因为源库的overscrollMode="never"属性导致， issue里面有解决方案 [issue#1](https://github.com/bamlab/react-native-image-header-scroll-view/issues/134 )
 
 ## Others
 -  foregroundExtrapolate属性无法生效，与Android、iOS一致：[issue#2](https://github.com/bamlab/react-native-image-header-scroll-view/issues/132 )。
