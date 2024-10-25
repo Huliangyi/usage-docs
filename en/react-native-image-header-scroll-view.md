@@ -176,7 +176,7 @@ function HeaderImageExample () {
           fadeOutForeground={true} 
           foregroundParallaxRatio={1}
           overlayColor={'blue'} 
-          renderHeader={() => <Image source={'请输入本地图片路径'} style={styles.image} />} 
+          renderHeader={() => <Image source={'Please enter the local image path'} style={styles.image} />} 
           renderFixedForeground={() => (
             <Animated.View
                     style={[styles.navTitleView,{ opacity: fadeAnim}]}  >
