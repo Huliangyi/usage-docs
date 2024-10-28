@@ -1,5 +1,5 @@
 <!-- {% raw %} -->
-> 模板版本：v0.2.0
+> Template version: v0.2.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-lightbox</code> </h1>
@@ -13,13 +13,11 @@
     </a>
 </p>
 
+> [!TIP] [GitHub address](https://github.com/cbbfcd/react-native-lightbox)
 
+## Installation and Usage
 
-> [!TIP] [Github 地址](https://github.com/cbbfcd/react-native-lightbox)
-
-## 安装与使用
-
-进入到工程目录并输入以下命令：
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
@@ -37,7 +35,7 @@ yarn add react-native-lightbox-v2@0.9.0
 
 <!-- tabs:end -->
 
-> [!WARNING] 使用时 import 的库名不变。
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```ts
 import React, { useState } from 'react';
@@ -158,20 +156,18 @@ const styles = StyleSheet.create({
 
 ```
 
+## Constraints
 
-## 约束与限制
+### Compatibility
+This document is verified based on the following versions:
 
-### 兼容性
-本文档内容基于以下版本验证通过：
-
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
 2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 
-## 属性
-> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+## Properties
+> [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
+> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 该库为UI组件库，通过配置属性标签，实现对应的功能。
 
@@ -204,11 +200,11 @@ const styles = StyleSheet.create({
 | **`useNativeDriver`**       | 是否使用本机驱动程序，默认为 `false`| `bool`                                        |no|all                                                                  | yes               |
 | **`springConfig`**          | [`Animated.spring`](https://facebook.github.io/react-native/docs/animations.html) 配置， 默认为 `{ tension: 30, friction: 7 }`。| `object`       |no|all  | yes               |
 
-## 遗留问题
+## Known Issues
 
-## 其他
+## Others
 
-## 开源协议
+## License
 
-本项目基于 [The MIT License (MIT)](https://github.com/cbbfcd/react-native-lightbox/blob/master/LICENSE) ，请自由地享受和参与开源。
+This project is licensed under [The MIT License (MIT)](https://github.com/cbbfcd/react-native-lightbox/blob/master/LICENSE).
 <!-- {% endraw %} -->
