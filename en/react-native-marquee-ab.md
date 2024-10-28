@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-marquee-ab</code> </h1>
@@ -12,12 +12,11 @@
     </a>
 </p>
 
+> [!TIP] [GitHub address](https://github.com/ZhangTaoK/react-native-marquee-ab)
 
-> [!TIP] [Github 地址](https://github.com/ZhangTaoK/react-native-marquee-ab)
+## Installation and Usage
 
-## 安装与使用
-
-进入到工程目录并输入以下命令：
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
@@ -35,9 +34,9 @@ yarn add react-native-marquee-ab@1.2.6
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+The following code shows the basic use scenario of the repository:
 
-> [!WARNING] 使用时 import 的库名不变。
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```jsx
 import React, { Component } from 'react';
@@ -56,9 +55,9 @@ export default class TestPage extends Component {
                 <View style={{ height: 50, backgroundColor: '#FFFFFF', width: '100%' }} />
                 <MarqueeHorizontal
                     textList={[
-                        { label: '1', value: 'item1:一闪一闪亮晶晶，满天都是小星星' },
-                        { label: '2', value: 'item2:两只老虎跑的快' },
-                        { label: '3', value: 'item3:蓝蓝的天上白云飘，白云下面小肥羊儿跑' },
+                        { label: '1', value: 'item1:Twinkle.twinkle little star,the sky is full of little stars' },
+                        { label: '2', value: 'item2:Two tigers run fast' },
+                        { label: '3', value: 'item3:White clouds float in the blue sky, and little fat sheep run under them' },
                     ]}
                     speed={60}
                     width={mWidth}
@@ -77,20 +76,20 @@ export default class TestPage extends Component {
 }
 ```
 
-## 约束与限制
+## Constraints
 
-### 兼容性
+### Compatibility
 
-本文档内容基于以下版本验证通过：
+This document is verified based on the following versions:
 
-1. RNOH: 0.72.29; SDK：HarmonyOS NEXT Developer Beta6; IDE：DevEco Studio 5.0.3.706; ROM：NEXT.0.0.65;
-1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+1. RNOH: 0.72.29; SDK: HarmonyOS NEXT Developer Beta6; IDE: DevEco Studio 5.0.3.706; ROM: NEXT.0.0.65;
+2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 
-## 属性
+## Properties
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 **MarqueeHorizontal props**
 
@@ -133,12 +132,12 @@ export default class TestPage extends Component {
 | value    | 文本显示                         | string   | yes      | iOS/Android | yes               |
 | [object] | 可随意添加数据供自己特殊需求使用 | [object] | no       | iOS/Android | yes               |
 
-## 遗留问题
+## Known Issues
 
 - [ ] MarqueeHorizontal的reverse属性在HarmonyOS上只有第一次修改会触发生效，而原库在iOS上该属性已经失效。未实现HarmonyOS化 问题[issue#58](https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58)
 
-## 其他
+## Others
 
-## 开源协议
+## License
 
-本项目基于 [The MIT License (MIT)](https://choosealicense.com/licenses/mit/) ，请自由地享受和参与开源。
+This project is licensed under [The MIT License (MIT)](https://choosealicense.com/licenses/mit/).
