@@ -1,4 +1,4 @@
-模板版本：v0.2.2
+Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-ui-lib</code> </h1>
@@ -12,18 +12,15 @@
     </a>
 </p>
 
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-ui-lib)
 
+## Installation and Usage
 
+Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases).
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-ui-lib)
+The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly. 
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases)，并下载适用版本的 tgz 包。
-
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-reanimated和 @react-native-oh-tpl/react-native-gesture-handler的原生端代码，如已在 HarmonyOS 工程中引入过这些库，则无需再次引入，可跳过本章节步骤，直接使用。
-
-如未引入请参考[@react-native-oh-tpl/react-native-reanimated文档](/zh-cn/react-native-reanimated.md)和[@react-native-oh-tpl/react-native-gesture-handler文档](/zh-cn/react-native-gesture-handler.md)进行引入。
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated docs](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler docs](/zh-cn/react-native-gesture-handler.md) to add it to your project.
 
 下面是根据使用组件情况按需引入依赖项:
 
@@ -32,9 +29,9 @@
 - [@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker.md) （DateTimePicker 组件）
 - [@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) （ConnectionStatusBar 组件）
 
-进入到工程目录并输入以下命令：
+Go to the project directory and execute the following instruction:
 
-> [!TIP] # 处替换为 tgz 包的路径
+> [!TIP] Replace the content with the path of the .tgz package at the comment sign (#).
 
 <!-- tabs:start -->
 
@@ -52,9 +49,9 @@ yarn add @react-native-oh-tpl/react-native-ui-lib@file:#
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+The following code shows the basic use scenario of the repository:
 
-> [!WARNING] 使用时 import 的库名不变。
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```jsx
 import React, {Component} from 'react';
@@ -115,17 +112,17 @@ class MyScreen extends Component {
 }
 ```
 
-## 使用 Codegen
+## Use Codegen
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/zh-cn/codegen.md).
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
 
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -136,18 +133,15 @@ class MyScreen extends Component {
 }
 ```
 
-### 2.引入原生端代码
+### 2. Introducing Native Code
 
-目前有两种方法：
+Currently, two methods are available:
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+Method 1 (recommended): Use the HAR file.
 
-方法一：通过 har 包引入（推荐）
+> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
-> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
+Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
@@ -156,22 +150,22 @@ class MyScreen extends Component {
   }
 ```
 
-点击右上角的 `sync` 按钮
+Click the `sync` button in the upper right corner.
 
-或者在终端执行：
+Alternatively, run the following instruction on the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-方法二：直接链接源码
+Method 2: Directly link to the source code.
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+> [!TIP] For details, see [Directly Linking Source Code](/zh-cn/link-source-code.md).
 
-### 3.配置 CMakeLists 和引入 UiLibPackage
+### 3. Configuring CMakeLists and Introducing UiLibPackage
 
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
 project(rnapp)
@@ -209,7 +203,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: manual_package_linking_2
 ```
 
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -228,9 +222,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 HighlighterView组件
+### 4. Introducing HighlighterView Component to ArkTS
 
-找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
+Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
 ```diff
   ...
@@ -250,9 +244,9 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-> [!TIP] 本库使用了混合方案，需要添加组件名。（如使用混合方案）
+> [!TIP] If the repository uses a mixed solution, the component name needs to be added.
 
-在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
+Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array.
 
 ```diff
 const arkTsComponentNames: Array<string> = [
@@ -263,9 +257,9 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-### 5.在 ArkTs 侧引入 UiLibPackage
+### 5. Introducing UiLibPackage to ArkTS
 
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
   ...
@@ -279,38 +273,36 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 6.运行
+### 6. Running
 
-点击右上角的 `sync` 按钮
+Click the `sync` button in the upper right corner.
 
-或者在终端执行：
+Alternatively, run the following instruction on the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-然后编译、运行即可。
+Then build and run the code.
 
-## 约束与限制
+## Constraints
 
-### 兼容性
+### Compatibility
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases)
+Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases)
 
+## Components
 
+For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-ui-lib/docs/getting-started/setup)
 
-## 组件
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-详细请查看 [react-native-ui-lib的文档介绍](https://wix.github.io/react-native-ui-lib/docs/getting-started/setup)
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-**Text**：文本组件，该组件扩展了[Text](https://reactnative.dev/docs/text)属性。
+**Text**: 文本组件，该组件扩展了[Text](https://reactnative.dev/docs/text)属性。
 
 | Name            | Description                                                  | Type                                | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ----------------------------------- | -------- | ----------- | ----------------- |
@@ -323,7 +315,7 @@ ohpm install
 | underline       | Whether to add an underline                                  | boolean                             | no       | iOS/Android | yes               |
 | uppercase       | Whether to change the text to uppercase                      | boolean                             | no       | iOS/Android | yes               |
 
-**TouchableOpacity**：触摸反馈透明度组件，该组件扩展了[TouchableOpacity](https://reactnative.dev/docs/touchableopacity)属性。
+**TouchableOpacity**: 触摸反馈透明度组件，该组件扩展了[TouchableOpacity](https://reactnative.dev/docs/touchableopacity)属性。
 
 | Name                  | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -337,7 +329,7 @@ ohpm install
 | throttleTime          | Throttle time in MS for onPress callback                     | number                                                       | no       | iOS/Android | yes               |
 | useNative             | Should use an enhanced native implementation with extra features | boolean                                                      | no       | iOS/Android | yes               |
 
-**View**：容器组件，该组件扩展了[View](https://reactnative.dev/docs/view)属性。
+**View**: 容器组件，该组件扩展了[View](https://reactnative.dev/docs/view)属性。
 
 | Name            | Description                                                  | Type             | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ---------------- | -------- | ----------- | ----------------- |
@@ -350,7 +342,7 @@ ohpm install
 | style           | Custom style                                                 | ViewStyle        | no       | iOS/Android | yes               |
 | useSafeArea     | If true, will render as SafeAreaView                         | boolean          | no       | iOS/Android | yes               |
 
-**ActionBar**：快速操作栏，每个操作都支持按钮组件道具，该组件扩展了[View](https://wix.github.io/react-native-ui-lib/docs/components/basic/View)属性。
+**ActionBar**: 快速操作栏，每个操作都支持按钮组件道具，该组件扩展了[View](https://wix.github.io/react-native-ui-lib/docs/components/basic/View)属性。
 
 | Name            | Description                                                  | Type          | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ------------- | -------- | ----------- | ----------------- |
@@ -362,7 +354,7 @@ ohpm install
 | style           | Component's style                                            | ViewStyle     | no       | iOS/Android | yes               |
 | useSafeArea     | In iOS, use safe area, in case component attached to the bottom | boolean       | no       | iOS/Android | yes               |
 
-**Button**：按钮组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)属性。
+**Button**: 按钮组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)属性。
 
 | Name                     | Description                                                  | Type                                            | Required | Platform    | HarmonyOS Support |
 | :----------------------- | ------------------------------------------------------------ | ----------------------------------------------- | -------- | ----------- | ----------------- |
@@ -396,7 +388,7 @@ ohpm install
 | size                     | Size of the button [large, medium, small, xSmall]            | ButtonSize                                      | no       | iOS/Android | yes               |
 | supportRTL               | whether the icon should flip horizontally on RTL locals      | boolean                                         | no       | iOS/Android | yes               |
 
-**Checkbox**：复选框组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)属性。
+**Checkbox**: 复选框组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)属性。
 
 | Name             | Description                                                  | Type                       | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------ | -------------------------- | -------- | ----------- | ----------------- |
@@ -417,7 +409,7 @@ ohpm install
 | style            | Custom styling for the Checkbox                              | ViewStyle                  | no       | iOS/Android | yes               |
 | value            | The Checkbox value. If true the switch will be turned on. Default value is false | boolean                    | no       | iOS/Android | yes               |
 
-**Chip**：芯片组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)，[View](https://wix.github.io/react-native-ui-lib/docs/components/basic/View)属性。
+**Chip**: 芯片组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)，[View](https://wix.github.io/react-native-ui-lib/docs/components/basic/View)属性。
 
 | Name                  | Description                                                  | Type                                      | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ----------------------------------------- | -------- | ----------- | ----------------- |
@@ -446,7 +438,7 @@ ohpm install
 | useCounter            | Display badge as counter (no background)                     | boolean                                   | no       | iOS/Android | yes               |
 | useSizeAsMinimum      | Uses size as minWidth and minHeight                          | boolean                                   | no       | iOS/Android | yes               |
 
-**RadioButton**：单选按钮组件。
+**RadioButton**: 单选按钮组件。
 
 | Name           | Description                                                  | Type                        | Required | Platform    | HarmonyOS Support |
 | -------------- | ------------------------------------------------------------ | --------------------------- | -------- | ----------- | ----------------- |
@@ -465,14 +457,14 @@ ohpm install
 | size           | The size of the radio button, affect both width & height     | number                      | no       | iOS/Android | yes               |
 | value          | The identifier value of the radio button. must be different than other RadioButtons in the same group | string \| number \| boolean | no       | iOS/Android | yes               |
 
-**RadioGroup**：包裹单选按钮组件，和RadioButton配合使用。
+**RadioGroup**: 包裹单选按钮组件，和RadioButton配合使用。
 
 | Name          | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
 | initialValue  | The initial value of the selected radio button               | string \| number \| boolean                                  | no       | iOS/Android | yes               |
 | onValueChange | Invoked once when value changes, by selecting one of the radio buttons in the group | ((value?: string) => void)\|((value?: number) => void)\|((value?: boolean) => void)\|((value?: any) => void) | no       | iOS/Android | yes               |
 
-**Slider**：滑块组件。
+**Slider**: 滑块组件。
 
 | Name                  | Description                                                  | Type                                 | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ------------------------------------ | -------- | ----------- | ----------------- |
@@ -504,7 +496,7 @@ ohpm install
 | useRange              | If true the Slider will display a second thumb for the min value | boolean                              | no       | iOS/Android | yes               |
 | value                 | Initial value                                                | number                               | no       | iOS/Android | yes               |
 
-**Switch**：开关切换组件。
+**Switch**: 开关切换组件。
 
 | Name          | Description                                                  | Type                     | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | ------------------------ | -------- | ----------- | ----------------- |
@@ -523,7 +515,7 @@ ohpm install
 | value         | The value of the switch. If true the switch will be turned on. Default value is false | boolean                  | no       | iOS/Android | yes               |
 | width         | The Switch width                                             | number                   | no       | iOS/Android | yes               |
 
-**ChipsInput**：芯片输入组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性。
+**ChipsInput**: 芯片输入组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性。
 
 | Name             | Description                                          | Type                                          | Required | Platform    | HarmonyOS Support |
 | ---------------- | ---------------------------------------------------- | --------------------------------------------- | -------- | ----------- | ----------------- |
@@ -532,7 +524,7 @@ ohpm install
 | maxChips         | The maximum chips to allow adding                    | number                                        | no       | iOS/Android | yes               |
 | onChange         | Callback for chips change (adding or removing chip)  | (newChips, changeReason, updatedChip) => void | no       | iOS/Android | yes               |
 
-**ColorPalette**：调色板组件。
+**ColorPalette**: 调色板组件。
 
 | Name            | Description                                                  | Type                                          | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | --------------------------------------------- | -------- | ----------- | ----------------- |
@@ -550,7 +542,7 @@ ohpm install
 | usePagination   | Whether to use pagination when number of colors exceeds the number of rows | boolean                                       | no       | iOS/Android | yes               |
 | value           | The value of the selected swatch                             | string                                        | no       | iOS/Android | yes               |
 
-**ColorPicker**：选色器组件。
+**ColorPicker**: 选色器组件。
 
 | Name                | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -562,7 +554,7 @@ ohpm install
 | testID              | The test id for e2e tests                                    | string                                                       | no       | iOS/Android | yes               |
 | value               | The value of the selected swatch                             | string                                                       | no       | iOS/Android | yes               |
 
-**ColorSwatch**：颜色样板组件。
+**ColorSwatch**: 颜色样板组件。
 
 | Name        | Description                                                  | Type                                          | Required | Platform    | HarmonyOS Support |
 | ----------- | ------------------------------------------------------------ | --------------------------------------------- | -------- | ----------- | ----------------- |
@@ -577,7 +569,7 @@ ohpm install
 | unavailable | Is the initial state is unavailable                          | boolean                                       | no       | iOS/Android | yes               |
 | value       | Must be different than other ColorSwatches in the same group，The identifier value of the ColorSwatch in a ColorSwatch palette | string                                        | no       | iOS/Android | yes               |
 
-**DateTimePicker**：时间选择组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性，依赖[@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker)库。
+**DateTimePicker**: 时间选择组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性，依赖[@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker)库。
 
 | Name                    | Description                                                  | Type                                              | Required | Platform    | HarmonyOS Support |
 | ----------------------- | ------------------------------------------------------------ | ------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -598,14 +590,14 @@ ohpm install
 | timeZoneOffsetInMinutes | iOS only, Allows changing of the timeZone of the date picker. By default it uses the device's time zone | number                                            | no       | iOS         | yes               |
 | value                   | Defaults to device's date and time, The initial value to set the picker to | Date                                              | no       | iOS/Android | yes               |
 
-**MaskedInput**：掩码输入组件，该组件扩展了[TextInput](https://reactnative.dev/docs/textinput)属性。
+**MaskedInput**: 掩码输入组件，该组件扩展了[TextInput](https://reactnative.dev/docs/textinput)属性。
 
 | Name             | Description                                                  | Type               | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------ | ------------------ | -------- | ----------- | ----------------- |
 | containerStyle   | container style for the masked input container               | ViewStyle          | no       | iOS/Android | yes               |
 | renderMaskedText | callback for rendering the custom input out of the value returns from the actual input | React.ReactElement | no       | iOS/Android | yes               |
 
-**NumberInput**：数字输入框组件。
+**NumberInput**: 数字输入框组件。
 
 | Name              | Description                                                  | Type                            | Required | Platform    | HarmonyOS Support |
 | ----------------- | ------------------------------------------------------------ | ------------------------------- | -------- | ----------- | ----------------- |
@@ -620,7 +612,7 @@ ohpm install
 | trailingText      | A trailing text                                              | string                          | no       | iOS/Android | yes               |
 | trailingTextStyle | The style of the trailing text                               | ViewStyle                       | no       | iOS/Android | yes               |
 
-**Picker**：弹窗选择组件。
+**Picker**: 弹窗选择组件。
 
 | Name               | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -649,7 +641,7 @@ ohpm install
 | useWheelPicker     | Use wheel picker instead of a list picker                    | boolean                                                      | no       | iOS/Android | yes               |
 | value              | Picker current value                                         | string \| number                                             | no       | iOS/Android | yes               |
 
-**Picker.Item**：弹窗选择Item组件，配合Picker组件使用。
+**Picker.Item**: 弹窗选择Item组件，配合Picker组件使用。
 
 | Name              | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -664,7 +656,7 @@ ohpm install
 | selectedIconColor | Pass to change the selected icon color                       | ImageSource                                                  | no       | iOS/Android | yes               |
 | value             | Item's value                                                 | string \| number                                             | no       | iOS/Android | yes               |
 
-**SectionsWheelPicker**：滚动选择组件。
+**SectionsWheelPicker**: 滚动选择组件。
 
 | Name                | Description                                         | Type             | Required | Platform    | HarmonyOS Support |
 | ------------------- | --------------------------------------------------- | ---------------- | -------- | ----------- | ----------------- |
@@ -677,7 +669,7 @@ ohpm install
 | testID              | The component test id                               | string           | no       | iOS/Android | yes               |
 | textStyle           | Row text style                                      | TextStyle        | no       | iOS/Android | yes               |
 
-**SegmentedControl**：切换值组件。
+**SegmentedControl**: 切换值组件。
 
 | Name                  | Description                                     | Type                      | Required | Platform    | HarmonyOS Support |
 | --------------------- | ----------------------------------------------- | ------------------------- | -------- | ----------- | ----------------- |
@@ -698,7 +690,7 @@ ohpm install
 | testID                | Component test id                               | string                    | no       | iOS/Android | yes               |
 | throttleTime          | Trailing throttle time of changing index in ms. | number                    | no       | iOS/Android | yes               |
 
-**Stepper**：步进器组件。
+**Stepper**: 步进器组件。
 
 | Name               | Description                                         | Type                                     | Required | Platform    | HarmonyOS Support |
 | ------------------ | --------------------------------------------------- | ---------------------------------------- | -------- | ----------- | ----------------- |
@@ -712,7 +704,7 @@ ohpm install
 | testID             | Test id for component                               | string                                   | no       | iOS/Android | yes               |
 | value              | Stepper value                                       | number                                   | no       | iOS/Android | yes               |
 
-**TextField**：文本域组件，扩展了[TextInput](https://reactnative.dev/docs/textinput)属性。
+**TextField**: 文本域组件，扩展了[TextInput](https://reactnative.dev/docs/textinput)属性。
 
 | Name                      | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -754,7 +746,7 @@ ohpm install
 | validationMessagePosition | The position of the validation message (top/bottom)          | ValidationMessagePosition                                    | no       | iOS/Android | yes               |
 | validationMessageStyle    | Custom style for the validation message                      | TextStyle                                                    | no       | iOS/Android | yes               |
 
-**WheelPicker**：轮式拾取器组件。
+**WheelPicker**: 轮式拾取器组件。
 
 | Name                | Description                                                  | Type                                            | Required | Platform    | HarmonyOS Support |
 | ------------------- | ------------------------------------------------------------ | ----------------------------------------------- | -------- | ----------- | ----------------- |
@@ -775,7 +767,7 @@ ohpm install
 | testID              | test identifier                                              | string                                          | no       | iOS/Android | yes               |
 | textStyle           | Row text custom style                                        | TextStyle                                       | no       | iOS/Android | yes               |
 
-**Incubator.Dialog**：弹出对话框组件。
+**Incubator.Dialog**: 弹出对话框组件。
 
 | Name                  | Description                                                  | Type                          | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ----------------------------- | -------- | ----------- | ----------------- |
@@ -789,7 +781,7 @@ ohpm install
 | testID                | Used to locate this view in end-to-end tests.The container has the original id.Supported inner elements IDs:`${TestID}.modal` - the Modal's id.`${TestID}. overlayFadingBackground` - the fading background id. | string                        | no       | iOS/Android | yes               |
 | visible               | The visibility of the dialog                                 | boolean                       | no       | iOS/Android | yes               |
 
-**Dialog.Header**：弹窗头部组件。
+**Dialog.Header**: 弹窗头部组件。
 
 | Name                  | Description                                                  | Type                 | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | -------------------- | -------- | ----------- | ----------------- |
@@ -808,7 +800,7 @@ ohpm install
 | topAccessory          | Pass to render a top element above the title                 | ReactElement         | no       | iOS/Android | yes               |
 | trailingAccessory     | Pass to render a trailing element                            | ReactElement         | no       | iOS/Android | yes               |
 
-**Incubator.Slider**：滑块组件。
+**Incubator.Slider**: 滑块组件。
 
 | Name                   | Description                                                  | Type                                  | Required | Platform    | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------ | ------------------------------------- | -------- | ----------- | ----------------- |
@@ -843,7 +835,7 @@ ohpm install
 | useRange               | If true the Slider will display a second thumb for the min value | boolean                               | no       | iOS/Android | yes               |
 | value                  | Initial value                                                | number                                | no       | iOS/Android | yes               |
 
-**Incubator.Toast**：非中断式弹窗组件。
+**Incubator.Toast**: 非中断式弹窗组件。
 
 | Name                 | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -871,7 +863,7 @@ ohpm install
 | visible              | Whether to show or hide the toast                            | boolean                                                      | no       | iOS/Android | yes               |
 | zIndex               | Custom zIndex for toast                                      | number                                                       | no       | iOS/Android | yes               |
 
-**Dash**：阔折现组件。
+**Dash**: 阔折现组件。
 
 | Name           | Description                           | Type      | Required | Platform    | HarmonyOS Support |
 | -------------- | ------------------------------------- | --------- | -------- | ----------- | ----------------- |
@@ -883,7 +875,7 @@ ohpm install
 | thickness      | The thickness of the dashes           | number    | no       | iOS/Android | yes               |
 | vertical       | Is the dashed line should be vertical | boolean   | no       | iOS/Android | yes               |
 
-**ExpandableSection**：展开收起组件。
+**ExpandableSection**: 展开收起组件。
 
 | Name          | Description                                              | Type            | Required | Platform    | HarmonyOS Support |
 | ------------- | -------------------------------------------------------- | --------------- | -------- | ----------- | ----------------- |
@@ -894,7 +886,7 @@ ohpm install
 | testID        | testing identifier                                       | string          | no       | iOS/Android | yes               |
 | top           | Should it open above the 'sectionHeader'                 | boolean         | no       | iOS/Android | yes               |
 
-**Fader**：渐变淡入淡出组件。
+**Fader**: 渐变淡入淡出组件。
 
 | Name      | Description                                        | Type                           | Required | Platform    | HarmonyOS Support |
 | --------- | -------------------------------------------------- | ------------------------------ | -------- | ----------- | ----------------- |
@@ -903,7 +895,7 @@ ohpm install
 | tintColor | Change the tint color of the fade view             | string                         | no       | iOS/Android | yes               |
 | visible   | Whether the fader is visible (default is true)     | boolean                        | no       | iOS/Android | yes               |
 
-**Gradient**：渐变色组件。
+**Gradient**: 渐变色组件。
 
 | Name          | Description                       | Type          | Required | Platform    | HarmonyOS Support |
 | ------------- | --------------------------------- | ------------- | -------- | ----------- | ----------------- |
@@ -912,7 +904,7 @@ ohpm install
 | style         | Additional style to the component | ViewStyle     | no       | iOS/Android | yes               |
 | type          | hue \| lightness \| saturation    | GradientTypes | no       | iOS/Android | yes               |
 
-**KeyboardAccessoryView**：键盘附件视图。
+**KeyboardAccessoryView**: 键盘附件视图。
 
 | Name                  | Description                                                  | Type                     | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ------------------------ | -------- | ----------- | ----------------- |
@@ -925,13 +917,13 @@ ohpm install
 | onRequestShowKeyboard | Callback that will be called if KeyboardRegistry.requestShowKeyboard is called. | () => void               | no       | iOS/Android | no                |
 | renderContent         | Content to be rendered above the keyboard                    | () => React.ReactElement | no       | iOS/Android | yes               |
 
-**KeyboardAwareInsetsView**：用于在使用键盘时添加插入，可能会隐藏部分屏幕，该组件扩展了[KeyboardTrackingView](https://wix.github.io/react-native-ui-lib/docs/components/infra/KeyboardTrackingView)属性，此组件仅适用与iOS。
+**KeyboardAwareInsetsView**: 用于在使用键盘时添加插入，可能会隐藏部分屏幕，该组件扩展了[KeyboardTrackingView](https://wix.github.io/react-native-ui-lib/docs/components/infra/KeyboardTrackingView)属性，此组件仅适用与iOS。
 
 | Name                    | Description                                                  | Type      | Required | Platform | HarmonyOS Support |
 | ----------------------- | ------------------------------------------------------------ | --------- | -------- | -------- | ----------------- |
 | KeyboardAwareInsetsView | Used to add an inset when a keyboard is used and might hide part of the screen. | Component | no       | iOS      | no                |
 
-**KeyboardRegistry**：用于注册键盘并在键盘上执行某些操作。
+**KeyboardRegistry**: 用于注册键盘并在键盘上执行某些操作。
 
 | Name                | Description                                                  | Type            | Required | Platform    | HarmonyOS Support |
 | ------------------- | ------------------------------------------------------------ | --------------- | -------- | ----------- | ----------------- |
@@ -945,7 +937,7 @@ ohpm install
 | removeListeners     | Remove a listener for a callback. globalID (string) - ID that includes the componentID and the event name (i.e. if componentID='kb1' globalID='kb1.onItemSelected') | static function | no       | iOS/Android | yes               |
 | requestShowKeyboard | Request to show the keyboard componentID (string) - the ID of the keyboard. | static function | no       | iOS/Android | yes               |
 
-**KeyboardTrackingView**：为该视图及其子视图启用“键盘跟踪”的 UI 组件。通常用于该视图内有 TextField 或 TextInput 的情况，该组件仅适用于iOS。
+**KeyboardTrackingView**: 为该视图及其子视图启用“键盘跟踪”的 UI 组件。通常用于该视图内有 TextField 或 TextInput 的情况，该组件仅适用于iOS。
 
 | Name                                 | Description                                                  | Type      | Required | Platform | HarmonyOS Support |
 | ------------------------------------ | ------------------------------------------------------------ | --------- | -------- | -------- | ----------------- |
@@ -963,7 +955,7 @@ ohpm install
 | useSafeArea                          | Whether or not to handle SafeArea.                           | boolean   | no       | iOS      | no                |
 | usesBottomTabs                       | Whether or not to include bottom tab bar inset.              | boolean   | no       | iOS      | no                |
 
-**Overlay**：带类型覆盖视图，为Image组件属性，扩展了[image](https://reactnative.dev/docs/image)组件。
+**Overlay**: 带类型覆盖视图，为Image组件属性，扩展了[image](https://reactnative.dev/docs/image)组件。
 
 | Name          | Description                                               | Type                                                  | Required | Platform    | HarmonyOS Support |
 | ------------- | --------------------------------------------------------- | ----------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -972,7 +964,7 @@ ohpm install
 | intensity     | The intensity of the gradient.                            | low \|medium \|high                                   | no       | iOS/Android | yes               |
 | type          | The type of overlay to set on top of the image            | vertical \| top  \| bottom \| solid (OverlayTypeType) | no       | iOS/Android | yes               |
 
-**Card**：卡片组件，扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)组件，依赖[@react-native-community/blur](/zh-cn/react-native-community-blur.md)。
+**Card**: 卡片组件，扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)组件，依赖[@react-native-community/blur](/zh-cn/react-native-community-blur.md)。
 
 | Name             | Description                                                  | Type                 | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------ | -------------------- | -------- | ----------- | ----------------- |
@@ -989,7 +981,7 @@ ohpm install
 | selectionOptions | Custom options for styling the selection indication          | CardSelectionOptions | no       | iOS/Android | yes               |
 | width            | Card custom width                                            | number  \| string    | no       | iOS/Android | yes               |
 
-**Card.Image**：Card 组件的内部组件（最好是直接子组件），扩展了[Image](https://wix.github.io/react-native-ui-lib/docs/components/media/Image)组件。
+**Card.Image**: Card 组件的内部组件（最好是直接子组件），扩展了[Image](https://wix.github.io/react-native-ui-lib/docs/components/media/Image)组件。
 
 | Name     | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
 | -------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
@@ -997,7 +989,7 @@ ohpm install
 | position | The Image position which determines the appropriate flex-ness of the image and border radius (for Android) this prop derived automatically from Card parent component if it rendered as a direct child of the Card component | string[] | no       | iOS/Android | yes               |
 | width    | Width                                                        | number   | no       | iOS/Android | yes               |
 
-**Card.Section**：用于在 Card 组件内轻松渲染内容的内部组件，扩展了[View](https://wix.github.io/react-native-ui-lib/docs/components/basic/View)组件。
+**Card.Section**: 用于在 Card 组件内轻松渲染内容的内部组件，扩展了[View](https://wix.github.io/react-native-ui-lib/docs/components/basic/View)组件。
 
 | Name            | Description                                                  | Type                | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ------------------- | -------- | ----------- | ----------------- |
@@ -1010,7 +1002,7 @@ ohpm install
 | leadingIcon     | Image props for a leading icon to render before the text     | ImageProps          | no       | iOS/Android | yes               |
 | trailingIcon    | Image props for a trailing icon to render after the text     | ImageProps          | no       | iOS/Android | yes               |
 
-**Carousel**：轮播组件，扩展了[ScrollView](https://reactnative.dev/docs/scrollview)组件。
+**Carousel**: 轮播组件，扩展了[ScrollView](https://reactnative.dev/docs/scrollview)组件。
 
 | Name                      | Description                                                  | Type                                    | Required | Platform    | HarmonyOS Support |
 | ------------------------- | ------------------------------------------------------------ | --------------------------------------- | -------- | ----------- | ----------------- |
@@ -1036,7 +1028,7 @@ ohpm install
 | pagingEnabled             | Will block multiple pages scroll (will not work with 'pageWidth' prop) | boolean                                 | no       | iOS/Android | yes               |
 | showCounter               | Whether to show a page counter (will not work with 'pageWidth' prop) | boolean                                 | no       | iOS/Android | yes               |
 
-**LoaderScreen**：全屏显示组件，通常用于页面加载loading，扩展了[Activityindicator](https://reactnative.dev/docs/activityindicator)组件。
+**LoaderScreen**: 全屏显示组件，通常用于页面加载loading，扩展了[Activityindicator](https://reactnative.dev/docs/activityindicator)组件。
 
 | Name            | Description                                                  | Type             | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ---------------- | -------- | ----------- | ----------------- |
@@ -1048,7 +1040,7 @@ ohpm install
 | messageStyle    | message style                                                | TextStyle        | no       | iOS/Android | yes               |
 | overlay         | Show the screen as an absolute overlay                       | boolean          | no       | iOS/Android | yes               |
 
-**StackAggregator**：堆栈聚合器组件。
+**StackAggregator**: 堆栈聚合器组件。
 
 | Name                  | Description                                                  | Type                         | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ---------------------------- | -------- | ----------- | ----------------- |
@@ -1063,7 +1055,7 @@ ohpm install
 | onCollapseWillChange  | A callback for collapse state will change (value is future collapsed state) | (changed: boolean) => void   | no       | iOS/Android | yes               |
 | onItemPress           | A callback for item press                                    | (index: number) => void      | no       | iOS/Android | yes               |
 
-**StateScreen**：显示全屏组件。
+**StateScreen**: 显示全屏组件。
 
 | Name        | Description                                                  | Type           | Required | Platform    | HarmonyOS Support |
 | ----------- | ------------------------------------------------------------ | -------------- | -------- | ----------- | ----------------- |
@@ -1073,7 +1065,7 @@ ohpm install
 | testID      | Use to identify the container in tests                       | string         | no       | iOS/Android | yes               |
 | title       | To to show as the title                                      | string         | no       | iOS/Android | yes               |
 
-**Drawer**：抽屉组件，如果您的应用程序与 RNN 配合使用，则您的屏幕必须使用“react-native-gesture-handler”中的gestureHandlerRootHOC 进行包装。请参阅[这里](https://kmagiera.github.io/react-native-gesture-handler/docs/getting-started.html#with-wix-react-native-navigation-https-githubcom-wix-react-native-navigation)。
+**Drawer**: 抽屉组件，如果您的应用程序与 RNN 配合使用，则您的屏幕必须使用“react-native-gesture-handler”中的gestureHandlerRootHOC 进行包装。请参阅[这里](https://kmagiera.github.io/react-native-gesture-handler/docs/getting-started.html#with-wix-react-native-navigation-https-githubcom-wix-react-native-navigation)。
 
 | Name                 | Description                                                  | Type                                                  | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------ | ----------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1102,7 +1094,7 @@ ohpm install
 | testID               | The test id for e2e tests                                    | string                                                | no       | iOS/Android | yes               |
 | useNativeAnimations  | Perform the animation in natively                            | boolean                                               | no       | iOS/Android | yes               |
 
-**GridList**：网格列表组件，扩展了[FlatList](https://reactnative.dev/docs/flatlist)组件。
+**GridList**: 网格列表组件，扩展了[FlatList](https://reactnative.dev/docs/flatlist)组件。
 
 | Name                  | Description                                                  | Type                                | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ----------------------------------- | -------- | ----------- | ----------------- |
@@ -1114,7 +1106,7 @@ ohpm install
 | maxItemWidth          | Allow a responsive item width to the maximum item width      | number                              | no       | iOS/Android | yes               |
 | numColumns            | Number of items to show in a row (ignored when passing maxItemWidth) | number                              | no       | iOS/Android | yes               |
 
-**GridListItem**：单个网格视图/列表项组件。
+**GridListItem**: 单个网格视图/列表项组件。
 
 | Name                      | Description                                                 | Type                               | Required | Platform    | HarmonyOS Support |
 | ------------------------- | ----------------------------------------------------------- | ---------------------------------- | -------- | ----------- | ----------------- |
@@ -1143,7 +1135,7 @@ ohpm install
 | titleLines                | Title content number of lines                               | number                             | no       | iOS/Android | yes               |
 | titleTypography           | Title content typography                                    | string                             | no       | iOS/Android | yes               |
 
-**GridView**：网格视图组件。
+**GridView**: 网格视图组件。
 
 | Name                 | Description                                                  | Type                                            | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------ | ----------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1156,7 +1148,7 @@ ohpm install
 | renderCustomItem     | Pass to render a custom item                                 | (item: GridListItemProps) => React.ReactElement | no       | iOS/Android | yes               |
 | viewWidth            | pass the desired grid view width (will improve loading time) | number                                          | no       | iOS/Android | yes               |
 
-**ListItem**：列表中列表项组件，该组件扩展了[TouchableOpacity](https://reactnative.dev/docs/touchableopacity)属性。
+**ListItem**: 列表中列表项组件，该组件扩展了[TouchableOpacity](https://reactnative.dev/docs/touchableopacity)属性。
 
 | Name             | Description                                | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -1169,7 +1161,7 @@ ohpm install
 | testID           | The test id for e2e tests                  | string                                                       | no       | iOS/Android | yes               |
 | underlayColor    | The inner element pressed backgroundColor  | string                                                       | no       | iOS/Android | yes               |
 
-**ListItem.Part**：用于在 ListItem 内进行布局的子 ListItem 组件。
+**ListItem.Part**: 用于在 ListItem 内进行布局的子 ListItem 组件。
 
 | Name           | Description                                   | Type      | Required | Platform    | HarmonyOS Support |
 | -------------- | --------------------------------------------- | --------- | -------- | ----------- | ----------------- |
@@ -1180,7 +1172,7 @@ ohpm install
 | right          | this part content will be aligned to right    | boolean   | no       | iOS/Android | yes               |
 | row            | this part content direction will be row       | boolean   | no       | iOS/Android | yes               |
 
-**SortableGridList**：可排序网格列表组件，该组件扩展了[GridList](https://wix.github.io/react-native-ui-lib/docs/components/lists/GridList)组件属性。
+**SortableGridList**: 可排序网格列表组件，该组件扩展了[GridList](https://wix.github.io/react-native-ui-lib/docs/components/lists/GridList)组件属性。
 
 | Name          | Description                                                  | Type                                         | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | -------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1189,7 +1181,7 @@ ohpm install
 | onOrderChange | Order change callback                                        | (newData: T[], newOrder: ItemsOrder) => void | no       | iOS/Android | yes               |
 | renderItem    | Custom render item callback                                  | FlatListProps ['renderItem']                 | no       | iOS/Android | yes               |
 
-**SortableList**：可排序列表组件，该组件扩展了[FlatList](https://reactnative.dev/docs/flatlist)组件属性。
+**SortableList**: 可排序列表组件，该组件扩展了[FlatList](https://reactnative.dev/docs/flatlist)组件属性。
 
 | Name          | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -1199,7 +1191,7 @@ ohpm install
 | onOrderChange | A callback to get the new order (or swapped items).          | (data: ItemT[]) => void                                      | no       | iOS/Android | yes               |
 | scale         | Scale the item once dragged.                                 | number                                                       | no       | iOS/Android | yes               |
 
-**Timeline**：时间线组件，该组件扩展了[View](https://reactnative.dev/docs/view)组件属性。
+**Timeline**: 时间线组件，该组件扩展了[View](https://reactnative.dev/docs/view)组件属性。
 
 | Name            | Description                                                  | Type                               | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ---------------------------------- | -------- | ----------- | ----------------- |
@@ -1211,7 +1203,7 @@ ohpm install
 | testID          | The test id for e2e tests                                    | string                             | no       | iOS/Android | yes               |
 | topLine         | The top line props                                           | LineProps                          | no       | iOS/Android | yes               |
 
-**AnimatedImage**：图像加载后以动画淡入的图像组件，该组件扩展了[Image](https://wix.github.io/react-native-ui-lib/docs/components/media/Image)组件属性。
+**AnimatedImage**: 图像加载后以动画淡入的图像组件，该组件扩展了[Image](https://wix.github.io/react-native-ui-lib/docs/components/media/Image)组件属性。
 
 | Name              | Description                                              | Type        | Required | Platform    | HarmonyOS Support |
 | ----------------- | -------------------------------------------------------- | ----------- | -------- | ----------- | ----------------- |
@@ -1219,7 +1211,7 @@ ohpm install
 | containerStyle    | Additional spacing styles for the container              | ViewStyle   | no       | iOS/Android | yes               |
 | loader            | A component to render while the image is loading         | JSX.element | no       | iOS/Android | yes               |
 
-**AnimatedScanner**：该组件扩展了[Animated.View](https://reactnative.dev/docs/animated)组件属性。
+**AnimatedScanner**: 该组件扩展了[Animated.View](https://reactnative.dev/docs/animated)组件属性。
 
 | Name            | Description                                              | Type                         | Required | Platform    | HarmonyOS Support |
 | --------------- | -------------------------------------------------------- | ---------------------------- | -------- | ----------- | ----------------- |
@@ -1232,7 +1224,7 @@ ohpm install
 | progress        | Animated value between 0 and 100                         | number                       | no       | iOS/Android | yes               |
 | testID          | Used as a testing identifier                             | string                       | no       | iOS/Android | yes               |
 
-**Avatar**：头像组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)，[Image](https://wix.github.io/react-native-ui-lib/docs/components/media/Image)组件属性。
+**Avatar**: 头像组件，该组件扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)，[Image](https://wix.github.io/react-native-ui-lib/docs/components/media/Image)组件属性。
 
 | Name             | Description                                                  | Type                                              | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1262,7 +1254,7 @@ ohpm install
 | testID           | Test identifier                                              | string                                            | no       | iOS/Android | yes               |
 | useAutoColors    | Hash the name (or label) to get a color, so each name will have a specific color. Default is false. | boolean                                           | no       | iOS/Android | yes               |
 
-**Icon**：图标组件，该组件扩展了[Image](https://reactnative.dev/docs/image)组件属性。
+**Icon**: 图标组件，该组件扩展了[Image](https://reactnative.dev/docs/image)组件属性。
 
 | Name        | Description                                              | Type              | Required | Platform    | HarmonyOS Support |
 | ----------- | -------------------------------------------------------- | ----------------- | -------- | ----------- | ----------------- |
@@ -1273,7 +1265,7 @@ ohpm install
 | supportRTL  | whether the image should flip horizontally on RTL locals | boolean           | no       | iOS/Android | yes               |
 | tintColor   | The icon tint                                            | string            | no       | iOS/Android | yes               |
 
-**Image**：图片组件，该组件扩展了[Image](https://reactnative.dev/docs/image)组件属性。
+**Image**: 图片组件，该组件扩展了[Image](https://reactnative.dev/docs/image)组件属性。
 
 | Name                   | Description                                                  | Type                                | Required | Platform    | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------ | ----------------------------------- | -------- | ----------- | ----------------- |
@@ -1293,7 +1285,7 @@ ohpm install
 | tintColor              | the asset tint                                               | string                              | no       | iOS/Android | yes               |
 | useBackgroundContainer | Use a container for the Image, this can solve issues on Android when animation needs to be performed on the same view; i.e. animation related crashes on Android. | boolean                             | no       | iOS/Android | yes               |
 
-**Marquee**：滑动文本组件。
+**Marquee**: 滑动文本组件。
 
 | Name           | Description                             | Type               | Required | Platform    | HarmonyOS Support |
 | -------------- | --------------------------------------- | ------------------ | -------- | ----------- | ----------------- |
@@ -1304,13 +1296,13 @@ ohpm install
 | labelStyle     | Marquee label style                     | TextProps['style'] | no       | iOS/Android | yes               |
 | numberOfReps   | Marquee animation number of repetitions | number             | no       | iOS/Android | yes               |
 
-**ProgressiveImage**：带动画的图像组件，该组件扩展了[AnimatedImage](https://wix.github.io/react-native-ui-lib/docs/components/media/AnimatedImage)组件属性。
+**ProgressiveImage**: 带动画的图像组件，该组件扩展了[AnimatedImage](https://wix.github.io/react-native-ui-lib/docs/components/media/AnimatedImage)组件属性。
 
 | Name            | Description                                                  | Type        | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ----------- | -------- | ----------- | ----------------- |
 | thumbnailSource | Small thumbnail source to display while the full-size image is loading | ImageSource | no       | iOS/Android | yes               |
 
-**PageControl**：页面指示器组件。
+**PageControl**: 页面指示器组件。
 
 | Name            | Description                                                  | Type                               | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ---------------------------------- | -------- | ----------- | ----------------- |
@@ -1326,7 +1318,7 @@ ohpm install
 | spacing         | The space between the siblings page indicators               | number                             | no       | iOS/Android | yes               |
 | testID          | Used to identify the pageControl in tests                    | string                             | no       | iOS/Android | yes               |
 
-**TabController**：具有延迟加载机制的选项卡控制器组件，该组件基于react-native-gesture-handler，使用react-native-navigation时，请确保使用gestureHandlerRootHOC包裹屏幕。
+**TabController**: 具有延迟加载机制的选项卡控制器组件，该组件基于react-native-gesture-handler，使用react-native-navigation时，请确保使用gestureHandlerRootHOC包裹屏幕。
 
 | Name              | Description                                                  | Type                                               | Required | Platform    | HarmonyOS Support |
 | ----------------- | ------------------------------------------------------------ | -------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1336,13 +1328,13 @@ ohpm install
 | items             | The list of tab bar items                                    | TabControllerItemProps []                          | no       | iOS/Android | yes               |
 | onChangeIndex     | Callback for when index has change (will not be called on ignored items) | (index: number, prevIndex: number \| null) => void | no       | iOS/Android | yes               |
 
-**TabController.PageCarousel**：TabController 的 PageCarousel 组件，该组件扩展了[ScrollView](https://reactnative.dev/docs/scrollview)组件属性。
+**TabController.PageCarousel**: TabController 的 PageCarousel 组件，该组件扩展了[ScrollView](https://reactnative.dev/docs/scrollview)组件属性。
 
 | Name                       | Description                                                  | Type      | Required | Platform    | HarmonyOS Support |
 | -------------------------- | ------------------------------------------------------------ | --------- | -------- | ----------- | ----------------- |
 | TabController.PageCarousel | TabController's PageCarousel component，You must pass asCarousel flag to TabController and render your TabPages inside a PageCarousel | Component | no       | iOS/Android | yes               |
 
-**TabController.TabBar**：TabController的TabBar组件。
+**TabController.TabBar**: TabController的TabBar组件。
 
 | Name                  | Description                                  | Type      | Required | Platform    | HarmonyOS Support |
 | --------------------- | -------------------------------------------- | --------- | -------- | ----------- | ----------------- |
@@ -1366,7 +1358,7 @@ ohpm install
 | testID                | The component test id                        | string    | no       | iOS/Android | yes               |
 | uppercase             | Whether to change the text to uppercase      | boolean   | no       | iOS/Android | yes               |
 
-**TabController.TabBarItem**：TabController的TabBarItem组件。
+**TabController.TabBarItem**: TabController的TabBarItem组件。
 
 | Name                  | Description                                          | Type                    | Required | Platform    | HarmonyOS Support |
 | --------------------- | ---------------------------------------------------- | ----------------------- | -------- | ----------- | ----------------- |
@@ -1392,7 +1384,7 @@ ohpm install
 | uppercase             | Whether to change the text to uppercase              | boolean                 | no       | iOS/Android | yes               |
 | width                 | A fixed width for the item                           | number                  | no       | iOS/Android | yes               |
 
-**TabController.TabPage**：TabController的TabPage 组件。
+**TabController.TabPage**: TabController的TabPage 组件。
 
 | Name          | Description                                                  | Type              | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | ----------------- | -------- | ----------- | ----------------- |
@@ -1402,7 +1394,7 @@ ohpm install
 | renderLoading | Render a custom loading page when lazy loading               | () => JSX.Element | no       | iOS/Android | yes               |
 | testID        | The component test id                                        | string            | no       | iOS/Android | yes               |
 
-**Wizard**：向导组件。
+**Wizard**: 向导组件。
 
 | Name                 | Description                                                  | Type                    | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------ | ----------------------- | -------- | ----------- | ----------------- |
@@ -1412,7 +1404,7 @@ ohpm install
 | onActiveIndexChanged | Callback that is called when the active step is changed (i.e. a step was clicked on). The new activeIndex will be the input of the callback | (index: number) => void | no       | iOS/Android | yes               |
 | testID               | The component test id                                        | string                  | no       | iOS/Android | yes               |
 
-**Wizard.Step**：向导组件中Step组件。
+**Wizard.Step**: 向导组件中Step组件。
 
 | Name                  | Description                                                  | Type             | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ---------------- | -------- | ----------- | ----------------- |
@@ -1429,7 +1421,7 @@ ohpm install
 | labelStyle            | Additional styles for the label                              | TextStyle        | no       | iOS/Android | yes               |
 | state                 | The state of the step (Wizard.States.X)                      | WizardStepStates | no       | iOS/Android | yes               |
 
-**ActionSheet**：弹窗选择组件。
+**ActionSheet**: 弹窗选择组件。
 
 | Name                   | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
@@ -1451,7 +1443,7 @@ ohpm install
 | useSafeArea            | In iOS, use safe area, in case component attached to the bottom | boolean                                                      | no       | iOS/Android | yes               |
 | visible                | Whether to show the action sheet or not                      | boolean                                                      | no       | iOS/Android | yes               |
 
-**Dialog**：弹窗组件。
+**Dialog**: 弹窗组件。
 
 | Name                   | Description                                                  | Type                        | Required | Platform    | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------ | --------------------------- | -------- | ----------- | ----------------- |
@@ -1469,7 +1461,7 @@ ohpm install
 | visible                | Control visibility of the component                          | boolean                     | no       | iOS/Android | yes               |
 | width                  | Width                                                        | string \| number            | no       | iOS/Android | yes               |
 
-**FeatureHighlight**：功能发现组件，FeatureHighlight 组件必须是 render() 返回的根视图的直接子级，如果要突出显示的元素没有样式属性，请添加 'style={{opacity: 1}}' 以便 Android 操作系统可以检测到它，FeatureHighlight 使用native库，你需要引入它。
+**FeatureHighlight**: 功能发现组件，FeatureHighlight 组件必须是 render() 返回的根视图的直接子级，如果要突出显示的元素没有样式属性，请添加 'style={{opacity: 1}}' 以便 Android 操作系统可以检测到它，FeatureHighlight 使用native库，你需要引入它。
 
 | Name                 | Description                                                  | Type                                      | Required | Platform    | HarmonyOS Support |
 | -------------------- | ------------------------------------------------------------ | ----------------------------------------- | -------- | ----------- | ----------------- |
@@ -1494,7 +1486,7 @@ ohpm install
 | titleStyle           | Title text style                                             | TextStyle                                 | no       | iOS/Android | yes               |
 | visible              | Determines if to present the feature highlight component     | boolean                                   | no       | iOS/Android | yes               |
 
-**FloatingButton**：具有渐变的悬浮按钮。
+**FloatingButton**: 具有渐变的悬浮按钮。
 
 | Name                  | Description                                                  | Type                  | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | --------------------- | -------- | ----------- | ----------------- |
@@ -1509,7 +1501,7 @@ ohpm install
 | visible               | Whether the component is visible                             | boolean               | no       | iOS/Android | yes               |
 | withoutAnimation      | Whether to show/hide the button without animation            | boolean               | no       | iOS/Android | yes               |
 
-**Modal**：模态框组件，该组件扩展了[Modal](https://reactnative.dev/docs/modal)组件属性。
+**Modal**: 模态框组件，该组件扩展了[Modal](https://reactnative.dev/docs/modal)组件属性。
 
 | Name                      | Description                                                  | Type                                   | Required | Platform    | HarmonyOS Support |
 | ------------------------- | ------------------------------------------------------------ | -------------------------------------- | -------- | ----------- | ----------------- |
@@ -1521,7 +1513,7 @@ ohpm install
 | testID                    | The modal's end-to-end test identifier                       | string                                 | no       | iOS/Android | yes               |
 | useGestureHandlerRootView | Android only. Should add a GestureHandlerRootView            | boolean                                | no       | Android     | no                |
 
-**Modal.TopBar**：模态框的TopBar组件。
+**Modal.TopBar**: 模态框的TopBar组件。
 
 | Name              | Description                                                | Type                                   | Required | Platform    | HarmonyOS Support |
 | ----------------- | ---------------------------------------------------------- | -------------------------------------- | -------- | ----------- | ----------------- |
@@ -1542,13 +1534,13 @@ ohpm install
 | title             | Title to display in the center of the top bar              | string                                 | no       | iOS/Android | yes               |
 | titleStyle        | Title custom style                                         | TextStyle                              | no       | iOS/Android | yes               |
 
-**Toast**：非中断式弹窗组件， 请考虑转向我们新的 Toast 实现并使用 Incubator.Toast 代替。
+**Toast**: 非中断式弹窗组件， 请考虑转向我们新的 Toast 实现并使用 Incubator.Toast 代替。
 
 | Name  | Description                    | Type      | Required | Platform    | HarmonyOS Support |
 | ----- | ------------------------------ | --------- | -------- | ----------- | ----------------- |
 | Toast | A customizable Toast component | Component | no       | iOS/Android | yes               |
 
-**Badge**：圆形彩色徽章组件。
+**Badge**: 圆形彩色徽章组件。
 
 | Name                | Description                                                  | Type                       | Required | Platform    | HarmonyOS Support |
 | ------------------- | ------------------------------------------------------------ | -------------------------- | -------- | ----------- | ----------------- |
@@ -1568,7 +1560,7 @@ ohpm install
 | onPress             | Called when the badge is pressed                             | (props: any) => void       | no       | iOS/Android | yes               |
 | size                | Badge's size                                                 | number                     | no       | iOS/Android | yes               |
 
-**ConnectionStatusBar**：顶部栏显示无网络连接状态，该组件依赖[@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) 库。
+**ConnectionStatusBar**: 顶部栏显示无网络连接状态，该组件依赖[@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) 库。
 
 | Name                | Description                                         | Type                                               | Required | Platform    | HarmonyOS Support |
 | ------------------- | --------------------------------------------------- | -------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1577,7 +1569,7 @@ ohpm install
 | onConnectionChange  | Handler to get connection change events propagation | (isConnected: boolean, isInitial: boolean) => void | no       | iOS/Android | yes               |
 | useAbsolutePosition | Use absolute position for the component             | boolean                                            | no       | iOS/Android | yes               |
 
-**ProgressBar**：进度条组件。
+**ProgressBar**: 进度条组件。
 
 | Name          | Description                                              | Type        | Required | Platform    | HarmonyOS Support |
 | ------------- | -------------------------------------------------------- | ----------- | -------- | ----------- | ----------------- |
@@ -1587,7 +1579,7 @@ ohpm install
 | progressColor | Progress color                                           | string      | no       | iOS/Android | yes               |
 | style         | Override container style                                 | ViewStyle   | no       | iOS/Android | yes               |
 
-**SkeletonView**：骨架视图组件，用于内容还未加载临时显示骨架，该组件需要安装[react-native-shimmer-placeholder](/zh-cn/react-native-shimmer-placeholder.md)和[react-native-linear-gradient](/zh-cn/react-native-linear-gradient.md)库。
+**SkeletonView**: 骨架视图组件，用于内容还未加载临时显示骨架，该组件需要安装[react-native-shimmer-placeholder](/zh-cn/react-native-shimmer-placeholder.md)和[react-native-linear-gradient](/zh-cn/react-native-linear-gradient.md)库。
 
 | Name          | Description                                                  | Type                                   | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | -------------------------------------- | -------- | ----------- | ----------------- |
@@ -1609,9 +1601,9 @@ ohpm install
 
 ## API
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 **Color**: 可以进行全局样式预设，通过Color获取预设样式。
 
@@ -1641,13 +1633,13 @@ ohpm install
 | ---------------- | ----------------------- | ----------------------------------- | -------- | ----------- | ----------------- |
 | loadTypographies | Set space size variable | ({ [key: string]: number }) => void | no       | iOS/Android | yes               |
 
-## 遗留问题
+## Known Issues
 
 - [ ] KeyboardTrackingView组件，将输入框子节点保持在键盘上方后点击事件位置异常: [issue#4](https://github.com/react-native-oh-library/react-native-ui-lib/issues/4)
 - [ ]  原生组件KeyboardAccessoryView切换自定义键盘未实现: [issue#3](https://github.com/react-native-oh-library/react-native-ui-lib/issues/3)
 
-## 其他
+## Others
 
-## 开源协议
+## License
 
-本项目基于 [The MIT License (MIT)](https://github.com/wix/react-native-ui-lib/blob/master/LICENSE) ，请自由地享受和参与开源。
+This project is licensed under [The MIT License (MIT)](https://github.com/wix/react-native-ui-lib/blob/master/LICENSE).
