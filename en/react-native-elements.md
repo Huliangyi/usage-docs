@@ -1,4 +1,4 @@
-> Template version：v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-elements</code> </h1>
@@ -13,14 +13,11 @@
     </a>
 </p>
 
-
-
-
-> [!TIP] [Github address](https://github.com/react-native-elements/react-native-elements)
+> [!TIP] [GitHub address](https://github.com/react-native-elements/react-native-elements)
 
 ## Installation and Usage
 
-Go to the project directory and execute the following instruction：
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
@@ -40,7 +37,7 @@ yarn add @rneui/base@4.0.0-rc.7
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository：
+The following code shows the basic use scenario of the repository:
 
 ```tsx
 import React from 'react';
@@ -253,67 +250,83 @@ export default Avatars;
 
 ## Link
 
-The HarmonyOS implementation of this library relies on the native code of @react-native-oh-tpl/react-native-safe-area-context. If the library has already been introduced in the HarmonyOS project, there is no need to introduce it again. You can skip the steps in this chapter and use it directly.
+The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-safe-area-context. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly. 
 
-If not introduced, please refer to [Link section of @react-native-oh-tpl/react-native-safe-area-context  documentation](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-safe-area-context.md#link) for introduction.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-safe-area-context](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-safe-area-context.md#link) to add it to your project.
 
-### Introduce and register font files on the ArkTs side
+### 在 ArkTs 侧引入和注册字体文件
 
-Step 1:
-          Copy the font file to the 'entry/src/main/ets/assets/fonts' directory (if an external font file is used, the *. ttf file needs to be copied over)
+步骤一: 
+    复制字体文件到  `entry/src/main/ets/assets/fonts` 目录下(如使用了外部字体文件，需要将*.ttf文件复制过来)
 
-Step 2:
-         Open 'entry/src/main/ets/pages/Index. ets' and add the following code
+步骤二: 
+    Open the `entry/src/main/ets/pages/Index.ets` file and add the following code:
 
 ```ts
-   //Special note: The familyName of fonts in the FontAwesome series needs to be understood through code logic
-  build() {
-    Column() {
-      if (this.rnohCoreContext && this.shouldShow) {
-        if (this.rnohCoreContext?.isDebugModeEnabled) {
-          RNOHErrorDialog({ ctx: this.rnohCoreContext })
-        }
-        RNApp({
-          rnInstanceConfig: {
-            fontResourceByFontFamily:{
-              "FontAwesome": $rawfile("fonts/FontAwesome.ttf"),
-              "FontAwesome5_Brands": $rawfile("fonts/FontAwesome5_Brands.ttf"),
-              "FontAwesome5_Regular": $rawfile("fonts/FontAwesome5_Regular.ttf"),
-              "FontAwesome5_Solid": $rawfile("fonts/FontAwesome5_Solid.ttf"),
-              "Pacifico-Regular": $rawfile("fonts/Pacifico-Regular.ttf"),
-              "StintUltraCondensed-Regular": $rawfile("fonts/StintUltraCondensed-Regular.ttf") }
-          },
-        })
+    import font from '@ohos.font';
+    //...
+    const fonts: font.FontOptions[] = [
+      {
+        familyName: 'StintUltraCondensed-Regular',
+        familySrc: '/assets/fonts/StintUltraCondensed-Regular.ttf'
+      },
+      {
+        familyName: 'FontAwesome',
+        familySrc: '/assets/fonts/FontAwesome.ttf'
+      },
+      {
+        familyName: 'FontAwesome5_Brands',
+        familySrc: '/assets/fonts/FontAwesome5_Brands.ttf'
+      },
+      {
+        familyName: 'FontAwesome5_Regular',
+        familySrc: '/assets/fonts/FontAwesome5_Regular.ttf'
+      },
+      {
+        familyName: 'FontAwesome5_Solid',
+        familySrc: '/assets/fonts/FontAwesome5_Solid.ttf'
       }
+    ]
+
+    @Entry
+    @Component
+    struct Index {
+        //...
+        aboutToAppear() {
+            //...
+
+            //注册字体文件
+            for (const customFont of fonts) {
+                font.registerFont(customFont)
+            }
+        }
+        //...
     }
-    .height('100%')
-    .width('100%')
-  }
 ```
 
-
+> [!TIP] Demo中字体属于IconFont文件；自定义字体也需要用统一的方法在此注册。
 
 ## Constraints
 
 ### Compatibility
 
-This document is verified based on the following versions：
+This document is verified based on the following versions:
 
-1. RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.300; ROM：3.0.0.22;
-2. RNOH：0.72.29; SDK：HarmonyOS NEXT Developer Beta6; IDE：DevEco Studio 5.0.3.700; ROM：3.0.0.60;
-3. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+1. RNOH: 0.72.26; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.300; ROM: 3.0.0.22;
+1. RNOH: 0.72.29; SDK: HarmonyOS NEXT Developer Beta6; IDE: DevEco Studio 5.0.3.700; ROM: 3.0.0.60;
+2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 
-## Component
+## Components
 
-For details, see [react-native-elements Source Code](https://reactnativeelements.com)
+详细请查看 [react-native-elements的文档介绍](https://reactnativeelements.com)
 
-The following are currently supported component properties:
+以下为目前已支持的组件属性: 
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-**AirbnbRating**：Airbnb style rating component
+**AirbnbRating**: 爱彼迎风格的评级组件
 
 |         Name         |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
@@ -331,7 +344,7 @@ The following are currently supported component properties:
 |  starContainerStyle  |           Style for star containerDefault is none            |      View Style       |    No    |   All    |        Yes        |
 |      starImage       |              Pass in a custom base image source              |        string         |    No    |    No    |        No         |
 
-**Avatar**：A component for rendering avatars, icons, and letters
+**Avatar**: 一个头像、Icon、字母渲染组件
 
 |         Name          |                         Description                          |                        Type                         | Required | Platform | HarmonyOS Support |
 | :-------------------: | :----------------------------------------------------------: | :-------------------------------------------------: | :------: | :------: | :---------------: |
@@ -347,12 +360,14 @@ The following are currently supported component properties:
 |       onPressIn       |       Called when a touch is engaged before `onPress`.       |            GestureResponderEventHandler             |    No    |   All    |        Yes        |
 |      onPressOut       |      Called when a touch is released before `onPress`.       |            GestureResponderEventHandler             |    No    |   All    |        Yes        |
 | overlayContainerStyle |          Style for the view outside image or icon.           |                     Text Style                      |    No    |   All    |        Yes        |
+|    pressableProps     |             PressableProps except click handlers             |                   PressableProps                    |    No    |   All    |        Yes        |
 |        rounded        |                  Makes the avatar circular.                  |                       boolean                       |    No    |   All    |        Yes        |
 |         size          |                     Size of the avatar.                      |     `number`,`small`,`medium`,`large`,`xlarge`      |    No    |   All    |        Yes        |
 |        source         |           Image source to be displayed on avatar.            |                 ImageSourcePropType                 |    No    |   All    |        Yes        |
+|  ImageSourcePropType  |              Renders title in the placeholder.               |                       string                        |    No    |   All    |        Yes        |
 |      titleStyle       |                     Style for the title.                     |                     Text Style                      |    No    |   All    |        Yes        |
 
-**Avatar.Accessory**：The subcomponent of Avatar component, which receives all props of  [Icon](https://reactnativeelements.com/docs/components/icon#props), [Image](https://reactnativeelements.com/docs/components/image#props), [Text](https://reactnative.dev/docs/text#props) 
+**Avatar.Accessory**: Avatar组件的子组件，接收所有 [Icon](https://reactnativeelements.com/docs/components/icon#props), [Image](https://reactnativeelements.com/docs/components/image#props), [Text](https://reactnative.dev/docs/text#props) 的 props
 
 |      Name      |                    Description                    |             Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :-----------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -360,8 +375,9 @@ The following are currently supported component properties:
 |    onPress     |   Called when a single tap gesture is detected.   | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressIn    | Called when a touch is engaged before `onPress`.  | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressOut   | Called when a touch is released before `onPress`. | GestureResponderEventHandler |    No    |   All    |        Yes        |
+| pressableProps |       PressableProps except click handlers        |        PressableProps        |    No    |   All    |        Yes        |
 
-**Badge**：Badge component, typically used to convey numerical values or indicate the status of items to users
+**Badge**: 徽章组件，通常用于向用户传达数值或指示物品的状态
 
 |      Name      |                        Description                        |                  Type                  | Required | Platform | HarmonyOS Support |
 | :------------: | :-------------------------------------------------------: | :------------------------------------: | :------: | :------: | :---------------: |
@@ -372,12 +388,13 @@ The following are currently supported component properties:
 |    onPress     |       Called when a single tap gesture is detected.       |                Function                |    No    |   All    |        Yes        |
 |   onPressIn    |     Called when a touch is engaged before `onPress`.      |      GestureResponderEventHandler      |    No    |   All    |        Yes        |
 |   onPressOut   |     Called when a touch is released before `onPress`.     |      GestureResponderEventHandler      |    No    |   All    |        Yes        |
+| pressableProps |           PressableProps except click handlers            |             PressableProps             |    No    |   All    |        Yes        |
 |     status     |            Determines color of the indicator.             | `primary`,`success`,`warning` ,`error` |    No    |   All    |        Yes        |
 |   textProps    |              Extra props for text component.              |               TextProps                |    No    |   All    |        Yes        |
 |   textStyle    |             Extra styling for icon component.             |               Text Style               |    No    |   All    |        Yes        |
 |     value      |  Text value to be displayed by badge, defaults to empty.  |               ReactNode                |    No    |   All    |        Yes        |
 
-**BottomSheet**： A component that displays content from the bottom of the screen, relying on a third-party library called react-native-safe-area-context 
+**BottomSheet**: 从屏幕底部显示内容的组件，依赖react-native-safe-area-context三方库
 
 |      Name       |                         Description                          |      Type       | Required | Platform | HarmonyOS Support |
 | :-------------: | :----------------------------------------------------------: | :-------------: | :------: | :------: | :---------------: |
@@ -388,7 +405,7 @@ The following are currently supported component properties:
 | onBackdropPress |                 Handler for backdrop press.                  |    Function     |    No    |   All    |        Yes        |
 | scrollViewProps |              Used to add props to Scroll view.               | ScrollViewProps |    No    |   All    |        Yes        |
 
-**Button**：Button component that receives all [TouchableOpacityProps](https://reactnative.dev/docs/touchableopacity#props)  props
+**Button**: 按钮组件，接收所有 [TouchableOpacityProps](https://reactnative.dev/docs/touchableopacity#props) 的 props
 
 |        Name         |                         Description                          |                             Type                             | Required | Platform | HarmonyOS Support |
 | :-----------------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :------: | :------: | :---------------: |
@@ -416,7 +433,7 @@ The following are currently supported component properties:
 |        type         |                       Type of button.                        | `solid`,`clear`,`outline` |    No    |   All    |        Yes        |
 |      uppercase      |                    Uppercase button title                    |                           boolean                            |    No    |   All    |        Yes        |
 
-**ButtonGroup**：Button component
+**ButtonGroup**: 按钮组组件
 
 |           Name            |                         Description                          |                       Type                        | Required | Platform | HarmonyOS Support |
 | :-----------------------: | :----------------------------------------------------------: | :-----------------------------------------------: | :------: | :------: | :---------------: |
@@ -439,6 +456,7 @@ The following are currently supported component properties:
 |         onPressIn         |       Called when a touch is engaged before `onPress`.       |           GestureResponderEventHandler            |    No    |   All    |        Yes        |
 |        onPressOut         |      Called when a touch is released before `onPress`.       |           GestureResponderEventHandler            |    No    |   All    |        Yes        |
 |      onShowUnderlay       |             Function called on showing underlay.             |                     Function                      |    No    |   All    |        Yes        |
+|      pressableProps       |             PressableProps except click handlers             |                  PressableProps                   |    No    |   All    |        Yes        |
 |      selectMultiple       |         Allows the user to select multiple buttons.          |                      boolean                      |    No    |   All    |        Yes        |
 |    selectedButtonStyle    |             Specify styling for selected button.             |                    View Style                     |    No    |   All    |        Yes        |
 |       selectedIndex       |         Current selected index of array of buttons.          |                      number                       |    No    |   All    |        Yes        |
@@ -449,20 +467,20 @@ The following are currently supported component properties:
 |       underlayColor       |        Specify underlayColor for TouchableHighlight.         |                        ng                         |    No    |   No  |        No        |
 |         vertical          |             Display the ButtonGroup vertically.              |                      boolean                      |    No    |   All    |        Yes        |
 
-**Card**：Card component
+**Card**: 卡片组件
 
 |      Name      |      Description       |    Type    | Required | Platform | HarmonyOS Support |
 | :------------: | :--------------------: | :--------: | :------: | :------: | :---------------: |
 | containerStyle | Outer container style. | View Style |    No    |   All    |        Yes        |
 |  wrapperStyle  | Inner container style. | View Style |    No    |   All    |        Yes        |
 
-**Card.Divider**：Card dividing line component, receiving Props from all [Divider](https://reactnativeelements.com/docs/components/divider#props) components 
+**Card.Divider**: 卡片分割线组件，接收所有 [Divider](https://reactnativeelements.com/docs/components/divider#props) 组件的 Props
 
-**Card.FeaturedSubtitle**：Card function subtitle component, receiving Props from all  [Text](https://reactnativeelements.com/docs/components/text#props)  components 
+**Card.FeaturedSubtitle**: 卡片功能字幕组件，接收所有 [Text](https://reactnativeelements.com/docs/components/text#props) 组件的 Props
 
-**Card.FeaturedTitle**：Card function title component, receiving Props from all  [Text](https://reactnativeelements.com/docs/components/text#props)  components
+**Card.FeaturedTitle**: 卡片功能标题组件，接收所有 [Text](https://reactnativeelements.com/docs/components/text#props) 组件的 Props
 
-**Card.Image**：Card image component, receiving Props for all [Image](https://reactnativeelements.com/docs/components/image#props) components 
+**Card.Image**: 卡片图片组件，接收所有 [Image](https://reactnativeelements.com/docs/components/image#props) 组件的 Props
 
 |      Name      |                    Description                    |             Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :-----------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -470,10 +488,11 @@ The following are currently supported component properties:
 |    onPress     |   Called when a single tap gesture is detected.   | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressIn    | Called when a touch is engaged before `onPress`.  | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressOut   | Called when a touch is released before `onPress`. | GestureResponderEventHandler |    No    |   All    |        Yes        |
+| pressableProps |       PressableProps except click handlers        |        PressableProps        |    No    |   All    |        Yes        |
 
-**Card.Title**：Card title component, receiving Props for all  [Text](https://reactnativeelements.com/docs/components/text#props) components
+**Card.Title**: 卡片标题组件，接收所有 [Text](https://reactnativeelements.com/docs/components/text#props) 组件的 Props
 
-**CheckBox**：CheckBox component to receive all [View](https://reactnative.dev/docs/view#props) props 
+**CheckBox**: 选择框组件，接收所有 [CheckBoxIcon](https://reactnativeelements.com/docs/components/checkboxicon#props), [View](https://reactnative.dev/docs/view#props) 的 props.
 
 |        Name        |                   Description                   |                             Type                             | Required | Platform | HarmonyOS Support |
 | :----------------: | :---------------------------------------------: | :----------------------------------------------------------: | :------: | :------: | :---------------: |
@@ -492,13 +511,13 @@ The following are currently supported component properties:
 |     titleProps     | Additional props for the title Text component.  |                          TextProps                           |    No    |   All    |        Yes        |
 |    wrapperStyle    |       Style for the wrapper of checkbox.        |                          View Style                          |    No    |   All    |        Yes        |
 
-**Chip**：Display touch area component, receive all  [Button](https://reactnativeelements.com/docs/components/button#props)  props 
+**Chip**: 显示触摸区组件，接收所有 [Button](https://reactnativeelements.com/docs/components/button#props) 的props
 
 | Name |      Description       |        Type        | Required | Platform | HarmonyOS Support |
 | :--: | :--------------------: | :----------------: | :------: | :------: | :---------------: |
 | type | Outer container style. | `solid`，`outline` |    No    |   All    |        Yes        |
 
-**Dialog**：Dialogue box component , receive all  [Overlay](https://reactnativeelements.com/docs/components/overlay#props)  props  
+**Dialog**: 对话框组件，接收所有 [Overlay](https://reactnativeelements.com/docs/components/overlay#props) 的props
 
 |      Name      |                        Description                        |             Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :-------------------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -507,29 +526,30 @@ The following are currently supported component properties:
 |   onPressIn    |     Called when a touch is engaged before `onPress`.      | GestureResponderEventHandler |    No    |    No    |        No         |
 |   onPressOut   |     Called when a touch is released before `onPress`.     | GestureResponderEventHandler |    No    |    No    |        No         |
 |  overlayStyle  | Add additional styling to the internal Overlay component. |          View Style          |    No    |   All    |        Yes        |
+| pressableProps |                   except click handlers                   |        PressableProps        |    No    |   All    |        Yes        |
 
-**Dialog.Actions**：Define dialog box operation components
-
-|   Name   |                     Description                     |   Type    | Required | Platform | HarmonyOS Support |
-| :------: | :-------------------------------------------------: | :-------: | :------: | :------: | :---------------: |
-| children | Add Enclosed components as an action to the dialog. | ReactNode |    No    |   All    |        Yes        |
-
-**Dialog.Button**：Define dialog box button components , receive all  [Button](https://reactnativeelements.com/docs/components/button#props)  props 
-
-**Dialog.Actions**：Dialog box loading component
+**Dialog.Actions**: 定义对话框操作组件
 
 |   Name   |                     Description                     |   Type    | Required | Platform | HarmonyOS Support |
 | :------: | :-------------------------------------------------: | :-------: | :------: | :------: | :---------------: |
 | children | Add Enclosed components as an action to the dialog. | ReactNode |    No    |   All    |        Yes        |
 
-**Dialog.Loading**：Define dialog box operation components
+**Dialog.Button**: 定义对话框按钮组件，接收所有 [Button](https://reactnativeelements.com/docs/components/button#props) 的props
+
+**Dialog.Actions**: 对话框加载组件
+
+|   Name   |                     Description                     |   Type    | Required | Platform | HarmonyOS Support |
+| :------: | :-------------------------------------------------: | :-------: | :------: | :------: | :---------------: |
+| children | Add Enclosed components as an action to the dialog. | ReactNode |    No    |   All    |        Yes        |
+
+**Dialog.Loading**: 定义对话框操作组件
 
 |     Name     |                     Description                      |          Type          | Required | Platform | HarmonyOS Support |
 | :----------: | :--------------------------------------------------: | :--------------------: | :------: | :------: | :---------------: |
 | loadingProps | Add additional props for ActivityIndicator component | ActivityIndicatorProps |    No    |   All    |        Yes        |
 | loadingStyle |    Add additional styling for loading component.     |       View Style       |    No    |   All    |        Yes        |
 
-**Dialog.Title**：Define dialog box title component
+**Dialog.Title**: 定义对话框标题组件
 
 |    Name    |                 Description                 |    Type    | Required | Platform | HarmonyOS Support |
 | :--------: | :-----------------------------------------: | :--------: | :------: | :------: | :---------------: |
@@ -537,7 +557,7 @@ The following are currently supported component properties:
 | titleProps |  Add additional props for Text component.   | TextProps  |    No    |   All    |        Yes        |
 | titleStyle | Add additional styling for title component. | Text Style |    No    |   All    |        Yes        |
 
-**Divider**：Split line component, receive all   [View](https://reactnative.dev/docs/view#props)   props 
+**Divider**: 分割线组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props.
 
 |      Name      |                      Description                      |            Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :---------------------------------------------------: | :-------------------------: | :------: | :------: | :---------------: |
@@ -550,7 +570,7 @@ The following are currently supported component properties:
 | subHeaderStyle |    Adds style to the subHeader text of the divider    |         Text Style          |    No    |   All    |        Yes        |
 |     width      |                        number                         | Apply width to the divider. |    No    |   All    |        Yes        |
 
-**FAB**：Floating operation button component , receive all  [Button](https://reactnativeelements.com/docs/components/button#props)  props 
+**FAB**: 浮动操作按钮组件，接收所有 [Button](https://reactnativeelements.com/docs/components/button#props) 的props.
 
 |   Name    |                         Description                          |       Type        | Required | Platform | HarmonyOS Support |
 | :-------: | :----------------------------------------------------------: | :---------------: | :------: | :------: | :---------------: |
@@ -561,7 +581,7 @@ The following are currently supported component properties:
 | upperCase |         Transform Extended Label text to uppercase.          |      boolean      |    No    |   All    |        Yes        |
 |  visible  |              Decide the visibility of the FAB.               |      boolean      |    No    |   All    |        Yes        |
 
-**Header**： Floating operation button component ，receive all [View](https://reactnative.dev/docs/view#props)  props 
+**Header**: 浮动操作按钮组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props
 
 |                       Name                        |                         Description                          |                 Type                 | Required | Platform | HarmonyOS Support |
 | :-----------------------------------------------: | :----------------------------------------------------------: | :----------------------------------: | :------: | :------: | :---------------: |
@@ -583,7 +603,7 @@ The following are currently supported component properties:
 |                rightContainerStyle                |       Styling for container around the rightComponent.       |              View Style              |    No    |   All    |        Yes        |
 |                  statusBarProps                   |               Accepts all props for StatusBar.               |            StatusBarProps            |    No    |   All    |        Yes        |
 
-**Icon**：Font icon component ，receive all  [Text](https://reactnative.dev/docs/text#props)  props  
+**Icon**: 字体图标组件，接收所有 [Text](https://reactnative.dev/docs/text#props) 的props.
 
 |      Name      |                         Description                          |             Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :----------------------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -597,6 +617,7 @@ The following are currently supported component properties:
 |    onPress     |        Called when a single tap gesture is detected.         | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressIn    |       Called when a touch is engaged before `onPress`.       | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressOut   |      Called when a touch is released before `onPress`.       | GestureResponderEventHandler |    No    |   All    |        Yes        |
+| pressableProps |             PressableProps except click handlers             |        PressableProps        |    No    |   All    |        Yes        |
 |     raised     |                  Adds box shadow to button.                  |           boolean            |    No    |   All    |        Yes        |
 |    reverse     |                    Reverses color scheme.                    |           boolean            |    No    |   All    |        Yes        |
 |  reverseColor  |                 Specify reverse icon color.                  |            string            |    No    |   All    |        Yes        |
@@ -604,7 +625,7 @@ The following are currently supported component properties:
 |     testID     |                       Test ID of icon.                       |            string            |    No    |   All    |        Yes        |
 |      type      | Type of icon set. [Supported sets here](https://reactnativeelements.com/docs/components/icon#available-icon-sets). |            string            |    No    |   All    |        Yes        |
 
-**Image**：Image component ，receive all  [React Native Image](https://reactnative.dev/docs/image#props)  props  
+**Image**: 图片组件，接收所有 [React Native Image](https://reactnative.dev/docs/image#props) 的props.
 
 |          Name          |                      Description                      |                           Type                            | Required | Platform | HarmonyOS Support |
 | :--------------------: | :---------------------------------------------------: | :-------------------------------------------------------: | :------: | :------: | :---------------: |
@@ -618,10 +639,11 @@ The following are currently supported component properties:
 |       onPressIn        |   Called when a touch is engaged before `onPress`.    |               GestureResponderEventHandler                |    No    |   All    |        Yes        |
 |       onPressOut       |   Called when a touch is released before `onPress`.   |               GestureResponderEventHandler                |    No    |   All    |        Yes        |
 |    placeholderStyle    |   Additional styling for the placeholder container.   |                        View Style                         |    No    |   All    |        Yes        |
+|     pressableProps     |         PressableProps except click handlers          |                      PressableProps                       |    No    |   All    |        Yes        |
 |       transition       |        Perform fade transition on image load.         |                          boolean                          |    No    |   All    |        Yes        |
 |   transitionDuration   |        Perform fade transition on image load.         |                          number                           |    No    |   All    |        Yes        |
 
-**Input**：Form component，receive all   [React Native TextInput](https://reactnative.dev/docs/textinput#props), [View](https://reactnative.dev/docs/view#props) props 
+**Input**: 表单组件，接收所有 [React Native TextInput](https://reactnative.dev/docs/textinput#props), [View](https://reactnative.dev/docs/view#props) 的props.
 
 |          Name           |                         Description                          |      Type       | Required | Platform | HarmonyOS Support |
 | :---------------------: | :----------------------------------------------------------: | :-------------: | :------: | :------: | :---------------: |
@@ -644,7 +666,7 @@ The following are currently supported component properties:
 | rightIconContainerStyle |          styling for right Icon Component container          |   View Style    |    No    |   All    |        Yes        |
 |          shake          |                         Shake method                         |    Function     |    No    |   All    |        Yes        |
 
-**LinearProgress**：Load bar component ，receive all  [View](https://reactnative.dev/docs/view#props)  props 
+**LinearProgress**: 加载条组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props.
 
 |    Name    |                         Description                          |                 Type                 | Required | Platform | HarmonyOS Support |
 | :--------: | :----------------------------------------------------------: | :----------------------------------: | :------: | :------: | :---------------: |
@@ -655,7 +677,7 @@ The following are currently supported component properties:
 |   value    | The value of the progress indicator for the determinate variant. Value between 0 and 1. |                number                |    No    |   All    |        Yes        |
 |  variant   |                       Type of button.                        |    `determinate`，`indeterminate`    |    No    |   All    |        Yes        |
 
-**ListItem**：List rendering component，receive all   [View](https://reactnative.dev/docs/view#props)   props 
+**ListItem**: 列表渲染组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props.
 
 |                          Name                           |                         Description                          |      Type       | Required | Platform | HarmonyOS Support |
 | :-----------------------------------------------------: | :----------------------------------------------------------: | :-------------: | :------: | :------: | :---------------: |
@@ -669,7 +691,7 @@ The following are currently supported component properties:
 |                           pad                           | Adds spacing between the leftComponent, the title component & right component. |     number      |    No    |   All    |        Yes        |
 |                       topDivider                        |           Add divider at the top of the list item.           |     boolean     |    No    |   All    |        Yes        |
 
-**ListItem.Accordion**：List rendering folding component ，receive all  [ListItem](https://reactnativeelements.com/docs/components/listitem#props)  props  
+**ListItem.Accordion**: 列表渲染折叠组件，接收所有 [ListItem](https://reactnativeelements.com/docs/components/listitem#props) 的props.
 
 |    Name    |                         Description                          |              Type              | Required | Platform | HarmonyOS Support |
 | :--------: | :----------------------------------------------------------: | :----------------------------: | :------: | :------: | :---------------: |
@@ -682,17 +704,18 @@ The following are currently supported component properties:
 |   noIcon   |                  Don't show accordion icon.                  |            boolean             |    No    |   All    |        Yes        |
 | noRotation |           Don't rotate when Accordion is expanded.           |            boolean             |    No    |   All    |        Yes        |
 
-**ListItem.ButtonGroup**：List rendering button group component，receive all [ButtonGroup](https://reactnativeelements.com/docs/components/buttongroup#props)  props 
+**ListItem.ButtonGroup**: 列表渲染按钮组组件，接收所有 [ButtonGroup](https://reactnativeelements.com/docs/components/buttongroup#props) 的props.
 
 |      Name      |                    Description                    |             Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :-----------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
 |  onLongPress   |    Called when a long-tap gesture is detected.    | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressIn    | Called when a touch is engaged before `onPress`.  | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressOut   | Called when a touch is released before `onPress`. | GestureResponderEventHandler |    No    |   All    |        Yes        |
+| pressableProps |       PressableProps except click handlers        |        PressableProps        |    No    |   All    |        Yes        |
 
-**ListItem.CheckBox**：List rendering CheckBox component,  receive all  [CheckBox](https://reactnativeelements.com/docs/components/checkbox#props)  props
+**ListItem.CheckBox**: 列表渲染选择框组件，接收所有 [CheckBox](https://reactnativeelements.com/docs/components/checkbox#props) 的props.
 
-**ListItem.Chevron**：List rendering font icon component，receive all  [Icon](https://reactnativeelements.com/docs/components/icon#props)  props
+**ListItem.Chevron**: 列表渲染字体图标组件，接收所有 [Icon](https://reactnativeelements.com/docs/components/icon#props) 的props.
 
 |      Name      |                    Description                    |             Type             | Required | Platform | HarmonyOS Support |
 | :------------: | :-----------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -700,22 +723,23 @@ The following are currently supported component properties:
 |    onPress     |   Called when a single tap gesture is detected.   | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressIn    | Called when a touch is engaged before `onPress`.  | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressOut   | Called when a touch is released before `onPress`. | GestureResponderEventHandler |    No    |   All    |        Yes        |
+| pressableProps |       PressableProps except click handlers        |        PressableProps        |    No    |   All    |        Yes        |
 
-**ListItem.Content**：List rendering content component，receive all  [Text](https://reactnativeelements.com/docs/components/text#props)  props 
-
-| Name  |          Description          |  Type   | Required | Platform | HarmonyOS Support |
-| :---: | :---------------------------: | :-----: | :------: | :------: | :---------------: |
-| right | Start content from the right. | boolean |    No    |   All    |        Yes        |
-
-**ListItem.Input**：List rendering form component，receive all  [Input](https://reactnativeelements.com/docs/components/input#props) props 
-
-**ListItem.Subtitle**：List rendering subtitle component，receive all [Text](https://reactnative.dev/docs/text#props) props  
+**ListItem.Content**: 列表渲染内容组件，接收所有 [Text](https://reactnativeelements.com/docs/components/text#props) 的props.
 
 | Name  |          Description          |  Type   | Required | Platform | HarmonyOS Support |
 | :---: | :---------------------------: | :-----: | :------: | :------: | :---------------: |
 | right | Start content from the right. | boolean |    No    |   All    |        Yes        |
 
-**ListItem.Swipeable**：List rendering slider component,  receive all  [ListItem](https://reactnativeelements.com/docs/components/listitem#props) props 
+**ListItem.Input**: 列表渲染表单组件，接收所有 [Input](https://reactnativeelements.com/docs/components/input#props) 的props.
+
+**ListItem.Subtitle**: 列表渲染字幕组件，接收所有 [Text](https://reactnative.dev/docs/text#props) 的props.
+
+| Name  |          Description          |  Type   | Required | Platform | HarmonyOS Support |
+| :---: | :---------------------------: | :-----: | :------: | :------: | :---------------: |
+| right | Start content from the right. | boolean |    No    |   All    |        Yes        |
+
+**ListItem.Swipeable**: 列表渲染滑动框组件，接收所有 [ListItem](https://reactnativeelements.com/docs/components/listitem#props) 的props.
 
 |     Name      |                 Description                 |                  Type                   | Required | Platform | HarmonyOS Support |
 | :-----------: | :-----------------------------------------: | :-------------------------------------: | :------: | :------: | :---------------: |
@@ -729,13 +753,13 @@ The following are currently supported component properties:
 |  rightStyle   |          Style of right container.          |               View Style                |    No    |   All    |        Yes        |
 |  rightWidth   |       Width of swipe right container.       |                 number                  |    No    |   All    |        Yes        |
 
-**ListItem.Title**：List rendering title component，receive all   [View](https://reactnative.dev/docs/view#props)  props
+**ListItem.Title**: 列表渲染标题组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props
 
 | Name  |   Description    |  Type   | Required | Platform | HarmonyOS Support |
 | :---: | :--------------: | :-----: | :------: | :------: | :---------------: |
 | right | Add right title. | boolean |    No    |    No    |        No         |
 
-**Overlay**：Popup component，receive all [Text](https://reactnativeelements.com/docs/components/text#props) props  
+**Overlay**: 弹窗组件，接收所有 [Text](https://reactnativeelements.com/docs/components/text#props) 的props
 
 |      Name       |                         Description                          |             Type             | Required | Platform | HarmonyOS Support |
 | :-------------: | :----------------------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -748,8 +772,9 @@ The following are currently supported component properties:
 |    onPressIn    |       Called when a touch is engaged before `onPress`.       | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |   onPressOut    |      Called when a touch is released before `onPress`.       | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |  overlayStyle   |                 Style of the actual overlay.                 |          View Style          |    No    |   All    |        Yes        |
+| pressableProps  |             PressableProps except click handlers             |        PressableProps        |    No    |   All    |        Yes        |
 
-**PricingCard**：Price Card component
+**PricingCard**: 价格卡组件
 
 |      Name      |                Description                 |                Type                | Required | Platform | HarmonyOS Support |
 | :------------: | :----------------------------------------: | :--------------------------------: | :------: | :------: | :---------------: |
@@ -765,7 +790,7 @@ The following are currently supported component properties:
 |   titleStyle   |         Specify title text style.          |             Text Style             |    No    |   All    |        Yes        |
 |  wrapperStyle  |      Inner wrapper component styling.      |             View Style             |    No    |   All    |        Yes        |
 
-**Ratings**：Rating  component
+**Ratings**: 评分组件
 
 |         Name          |                         Description                          |         Type          | Required | Platform | HarmonyOS Support |
 | :-------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
@@ -789,7 +814,7 @@ The following are currently supported component properties:
 |       tintColor       |                Color used for the background                 |        string         |    No    |    No    |        No         |
 |         type          |     Graphic used for represent a ratingDefault is 'star'     |        string         |    No    |    No    |        No         |
 
-**SearchBar**：SearchBox component ，receive all  [Input](https://reactnativeelements.com/docs/components/input#props) props 
+**SearchBar**: 搜索框组件，接收所有 [Input](https://reactnativeelements.com/docs/components/input#props) 的 props
 
 |          Name           |              Description               |            Type             | Required | Platform | HarmonyOS Support |
 | :---------------------: | :------------------------------------: | :-------------------------: | :------: | :------: | :---------------: |
@@ -812,7 +837,7 @@ The following are currently supported component properties:
 |       showCancel        |              Show cancel               |           boolean           |    No    |    No    |        No         |
 |       showLoading       |              Show loading              |           boolean           |    No    |   All    |        Yes        |
 
-**Slider**：Slider component
+**Slider**: 滑动条组件
 
 |         Name          |                         Description                          |                       Type                       | Required | Platform | HarmonyOS Support |
 | :-------------------: | :----------------------------------------------------------: | :----------------------------------------------: | :------: | :------: | :---------------: |
@@ -840,7 +865,7 @@ The following are currently supported component properties:
 |      trackStyle       |               The style applied to the track.                |                    View Style                    |    No    |   All    |        Yes        |
 |         value         |                 Initial value of the slider.                 |                      number                      |    No    |   All    |        Yes        |
 
-**Skeleton**：Skeleton screen component，receive all  [View](https://reactnative.dev/docs/view#props) props 
+**Skeleton**: 骨架屏组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props
 
 |          Name           |            Description             |           Type            | Required | Platform | HarmonyOS Support |
 | :---------------------: | :--------------------------------: | :-----------------------: | :------: | :------: | :---------------: |
@@ -851,7 +876,7 @@ The following are currently supported component properties:
 |      skeletonStyle      | Custom style for skeleton gradient |        View Style         |    No    |   All    |        Yes        |
 |          width          |       Width of Skeleton View       |     `string`,`number`     |    No    |   All    |        Yes        |
 
-**SocialIcon**：Social font icon component
+**SocialIcon**: 社交字体图标组件
 
 |          Name          |                         Description                          |             Type             | Required | Platform | HarmonyOS Support |
 | :--------------------: | :----------------------------------------------------------: | :--------------------------: | :------: | :------: | :---------------: |
@@ -872,6 +897,7 @@ The following are currently supported component properties:
 |        onPress         |        Called when a single tap gesture is detected.         | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |       onPressIn        |       Called when a touch is engaged before `onPress`.       | GestureResponderEventHandler |    No    |   All    |        Yes        |
 |       onPressOut       |      Called when a touch is released before `onPress`.       | GestureResponderEventHandler |    No    |   All    |        Yes        |
+|     pressableProps     |             PressableProps except click handlers             |        PressableProps        |    No    |   All    |        Yes        |
 |         raised         |      Raised adds a drop shadow, set to false to remove.      |           boolean            |    No    |    No    |        No         |
 |         small          |         Decides the size of the activity indicator.          |            string            |    No    |    No    |        No         |
 |         style          |                 Adds styling to the button.                  |          View Style          |    No    |   All    |        Yes        |
@@ -879,7 +905,7 @@ The following are currently supported component properties:
 |          type          |                      Social media type.                      |       SocialMediaType        |    No    |   All    |        Yes        |
 |     underlayColor      |                     Add Underlay color.                      |            string            |    No    |    No    |        No         |
 
-**SpeedDial**：Floating Quick Operation Button Component，receive all  [Button](https://reactnativeelements.com/docs/components/button#props), [FAB](https://reactnativeelements.com/docs/components/fab#props) props  
+**SpeedDial**: 浮动快速操作按钮组件，接收所有 [Button](https://reactnativeelements.com/docs/components/button#props), [FAB](https://reactnativeelements.com/docs/components/fab#props)  的props
 
 |          Name          |                       Description                        |       Type       | Required | Platform | HarmonyOS Support |
 | :--------------------: | :------------------------------------------------------: | :--------------: | :------: | :------: | :---------------: |
@@ -893,19 +919,19 @@ The following are currently supported component properties:
 |      overlayColor      |           Add overlay color to the speed dial.           |      string      |    No    |   All    |        Yes        |
 |   transitionDuration   |    The duration for the transition, in milliseconds.     |      number      |    No    |   All    |        Yes        |
 
-**SpeedDial.Action**：Floating quick operation sub button component，receive all [FAB](https://reactnativeelements.com/docs/components/fab#props) props  
+**SpeedDial.Action**: 浮动快速操作子按钮组件，接收所有 [FAB](https://reactnativeelements.com/docs/components/fab#props) 的props
 
 |      Name      |      Description       |  Type   | Required | Platform | HarmonyOS Support |
 | :------------: | :--------------------: | :-----: | :------: | :------: | :---------------: |
 | labelPressable | onPress on Label Press | boolean |    No    |   All    |        Yes        |
 
-**Switch**：Switch component，receive all [View](https://reactnative.dev/docs/view#props) props   
+**Switch**: 滑动开关组件，接收所有 [React Native Switch](https://reactnative.dev/docs/switch.html#props), [View](https://reactnative.dev/docs/view#props) 的props
 
 | Name  |            Description             |  Type  | Required | Platform | HarmonyOS Support |
 | :---: | :--------------------------------: | :----: | :------: | :------: | :---------------: |
 | color | The color of the Switch component. | string |    No    |   All    |        Yes        |
 
-**Tab**：Navigation bar component，receive all  [View](https://reactnative.dev/docs/view#props)  props 
+**Tab**: 导航栏组件，接收所有 [View](https://reactnative.dev/docs/view#props) 的props
 
 |       Name       |               Description                |                     Type                      | Required | Platform | HarmonyOS Support |
 | :--------------: | :--------------------------------------: | :-------------------------------------------: | :------: | :------: | :---------------: |
@@ -921,7 +947,7 @@ The following are currently supported component properties:
 |      value       |       Child position index value.        |                    number                     |    No    |   All    |        Yes        |
 |     variant      |      Define the background Variant.      |             `primary`，`default`              |    No    |   All    |        Yes        |
 
-**Tab.Item**：Navigation bar subcomponent，receive all [Button](https://reactnativeelements.com/docs/components/button#props) props 
+**Tab.Item**: 导航栏子组件，接收所有 [Button](https://reactnativeelements.com/docs/components/button#props) 的props
 
 |        Name        |                   Description                    |                     Type                      | Required | Platform | HarmonyOS Support |
 | :----------------: | :----------------------------------------------: | :-------------------------------------------: | :------: | :------: | :---------------: |
@@ -933,7 +959,7 @@ The following are currently supported component properties:
 |     titleStyle     |          Additional button title style           | `ViewStyle or (active: boolean) => ViewStyle` |    No    |   All    |        Yes        |
 |      variant       |          Define the background Variant.          |             `primary`，`default`              |    No    |    No    |        No         |
 
-**TabView**： TabView content component
+**TabView**: 滑动开关内容组件
 
 |         Name          |                         Description                          |          Type          | Required | Platform | HarmonyOS Support |
 | :-------------------: | :----------------------------------------------------------: | :--------------------: | :------: | :------: | :---------------: |
@@ -949,9 +975,9 @@ The following are currently supported component properties:
 | tabItemContainerStyle |        Styling for TabView.Item Component container.         |       View Style       |    No    |   All    |        Yes        |
 |         value         |                 Child position index value.                  |         number         |    No    |   All    |        Yes        |
 
-**TabView.Item**： TabView content sub component，receive all  [View](https://reactnative.dev/docs/view#props)  props 
+**TabView.Item**: 滑动开关内容子组件，接受所有 [View](https://reactnative.dev/docs/view#props) 的 props
 
-**Text**：Text Content component 
+**Text**: 文本内容组件组件
 
 |  Name   |           Description            |    Type    | Required | Platform | HarmonyOS Support |
 | :-----: | :------------------------------: | :--------: | :------: | :------: | :---------------: |
@@ -965,7 +991,7 @@ The following are currently supported component properties:
 | h4Style |     Styling when h4 is set.      | Text Style |    No    |   All    |        Yes        |
 |  style  | Add additional styling for Text. | Text Style |    No    |   All    |        Yes        |
 
-**Tile**：Card Block component
+**Tile**: 卡片图块组件
 
 |         Name          |                         Description                          |              Type              | Required | Platform | HarmonyOS Support |
 | :-------------------: | :----------------------------------------------------------: | :----------------------------: | :------: | :------: | :---------------: |
@@ -988,7 +1014,7 @@ The following are currently supported component properties:
 |      titleStyle       |                    Styling for the title.                    |           Text Style           |    No    |   All    |        Yes        |
 |         width         |                     Width for the tile.                      |             number             |    No    |   All    |        Yes        |
 
-**Tooltip**：Text prompt component
+**Tooltip**: 文本提示组件
 
 |           Name           |                         Description                          |                           Type                           | Required | Platform | HarmonyOS Support |
 | :----------------------: | :----------------------------------------------------------: | :------------------------------------------------------: | :------: | :------: | :---------------: |
@@ -1015,23 +1041,22 @@ The following are currently supported component properties:
 
 ## Known Issues
 ## Others
-
--  The readonly and onFinishRating properties of the Rating component cannot take effect, consistent with Android/iOS：[issue#1](https://github.com/react-native-elements/react-native-elements/issues/3736)、[issue#2](https://github.com/react-native-elements/react-native-elements/issues/3718)。
--  The startImage property of the Airbnb Ratings component cannot take effect, consistent with Android/iOS：[issue#3](https://github.com/react-native-elements/react-native-elements/issues/3718)。
--  The activeOpacity, button, and other properties of the buttonGroups component cannot take effect, consistent with Android/iOS：[issue#4](https://github.com/react-native-elements/react-native-elements/issues/3938)。
--  The onLongPress, onpressIn and other properties of the Dialog component cannot take effect, consistent with Android/iOS：[issue#5](https://github.com/react-native-elements/react-native-elements/issues/3931)。
--  The barStyle, elevated, and other properties of the Header component cannot take effect, consistent with Android and iOS：[issue#6](https://github.com/react-native-elements/react-native-elements/issues/3935)。
--  The renderError Message property of the Input component cannot take effect, consistent with Android and iOS：[issue#7](https://github.com/react-native-elements/react-native-elements/issues/3933)。
--  The minSlideWidth property of ListItem.Swipeable component cannot take effect, consistent with Android and iOS：[issue#8](https://github.com/react-native-elements/react-native-elements/issues/3825)。
--  The right property of ListItem.Title component cannot take effect, consistent with Android and iOS：[issue#9](https://github.com/react-native-elements/react-native-elements/issues/3934)。
--  The properties such as cancelButtons Props and showCancel of the SearchBar component cannot take effect, consistent with Android and iOS：[issue#10](https://github.com/react-native-elements/react-native-elements/issues/3939)。
--  The fontFamily, fontWeight, and other properties of the SocialIcon component cannot take effect, consistent with Android and iOS：[issue#11](https://github.com/react-native-elements/react-native-elements/issues/3940)。
--  The backdropPresableProps property of the SpeedDial component cannot take effect, consistent with Android and iOS：[issue#12](https://github.com/react-native-elements/react-native-elements/issues/3937)。
--  The containerStyle, density, and other properties of the Tab component cannot take effect, consistent with Android and iOS：[issue#13](https://github.com/react-native-elements/react-native-elements/issues/3941)。
--  The active, dense, and other properties of the Tab.Item component cannot take effect, consistent with Android and iOS：[issue#14](https://github.com/react-native-elements/react-native-elements/issues/3936)。
--  The activeOpacity and other properties of Tile components cannot take effect, consistent with Android and iOS：[issue#15](https://github.com/react-native-elements/react-native-elements/issues/3932)。
--  The closeOnlyOnBackdropPress property of the Tooltip component cannot take effect, consistent with Android and iOS：[issue#16](https://github.com/react-native-elements/react-native-elements/issues/3811)。
+- [ ] Rating组件的readonly、onFinishRating等属性无法生效，与Android/iOS一致: [issue#1](https://github.com/react-native-elements/react-native-elements/issues/3736)、[issue#2](https://github.com/react-native-elements/react-native-elements/issues/3718)。
+- [ ] AirbnbRatings组件的startImage属性无法生效，与Android/iOS一致: [issue#3](https://github.com/react-native-elements/react-native-elements/issues/3718)。
+- [ ] ButtonGroups组件的activeOpacity、button等属性无法生效，与Android/iOS一致: [issue#4](https://github.com/react-native-elements/react-native-elements/issues/3938)。
+- [ ] Dialog组件的onLongPress、onpressIn等属性无法生效，与Android/iOS一致: [issue#5](https://github.com/react-native-elements/react-native-elements/issues/3931)。
+- [ ] Header组件的barStyle、elevated等属性无法生效，与Android、iOS一致: [issue#6](https://github.com/react-native-elements/react-native-elements/issues/3935)。
+- [ ] Input组件的renderErrorMessage属性无法生效，与Android、iOS一致: [issue#7](https://github.com/react-native-elements/react-native-elements/issues/3933)。
+- [ ] ListItem.Swipeable组件的minSlideWidth属性无法生效，与Android、iOS一致: [issue#8](https://github.com/react-native-elements/react-native-elements/issues/3825)。
+- [ ] ListItem.Title组件的right属性无法生效，与Android、iOS一致: [issue#9](https://github.com/react-native-elements/react-native-elements/issues/3934)。
+- [ ] SearchBar组件的cancelButtonProps、showCancel等属性无法生效，与Android、iOS一致: [issue#10](https://github.com/react-native-elements/react-native-elements/issues/3939)。
+- [ ] SocialIcon组件的fontFamily、fontWeight等属性无法生效，与Android、iOS一致: [issue#11](https://github.com/react-native-elements/react-native-elements/issues/3940)。
+- [ ] SpeedDial组件的backdropPressableProps属性无法生效，与Android、iOS一致: [issue#12](https://github.com/react-native-elements/react-native-elements/issues/3937)。
+- [ ] Tab组件的containerStyle、dense等属性无法生效，与Android、iOS一致: [issue#13](https://github.com/react-native-elements/react-native-elements/issues/3941)。
+- [ ] Tab.Item组件的active、dense等属性无法生效，与Android、iOS一致: [issue#14](https://github.com/react-native-elements/react-native-elements/issues/3936)。
+- [ ] Tile组件的activeOpacity等属性无法生效，与Android、iOS一致: [issue#15](https://github.com/react-native-elements/react-native-elements/issues/3932)。
+- [ ] Tooltip组件的closeOnlyOnBackdropPress属性无法生效，与Android、iOS一致: [issue#16](https://github.com/react-native-elements/react-native-elements/issues/3811)。
 
 ## License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/react-native-elements/react-native-elements/blob/next/LICENSE)
+This project is licensed under [The MIT License (MIT)](https://github.com/react-native-elements/react-native-elements/blob/next/LICENSE)，请自由地享受和参与开源。

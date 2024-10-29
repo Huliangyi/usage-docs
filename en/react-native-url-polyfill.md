@@ -1,6 +1,6 @@
 <!-- {% raw %} -->
 
-> 模板版本：v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-url-polyfill</code> </h1>
@@ -15,9 +15,9 @@
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/charpeni/react-native-url-polyfill)
+> [!TIP] [GitHub address](https://github.com/charpeni/react-native-url-polyfill)
 
-## 安装与使用
+## Installation and Usage
 
 <!-- tabs:start -->
 
@@ -35,9 +35,9 @@ yarn add react-native-url-polyfill@2.0.0
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+The following code shows the basic use scenario of the repository:
 
-> [!WARNING] 使用时 import 的库名不变。
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
 import React, { useState } from "react";
@@ -82,7 +82,7 @@ const URLPolyfillDemo = () => {
         </View>
 
         <View>
-          <Text style={styles.text}>Method：append（q,CodeHub）</Text>
+          <Text style={styles.text}>Method: append（q,CodeHub）</Text>
           <Button
             title="append"
             color="#9a73ef"
@@ -92,7 +92,7 @@ const URLPolyfillDemo = () => {
         </View>
 
         <View>
-          <Text style={styles.text}>Method：set（abc,Gitee））</Text>
+          <Text style={styles.text}>Method: set（abc,Gitee））</Text>
           <Button
             title="set"
             color="#9a73ef"
@@ -102,7 +102,7 @@ const URLPolyfillDemo = () => {
         </View>
 
         <View>
-          <Text style={styles.text}>Method：delete（abc,javascript）</Text>
+          <Text style={styles.text}>Method: delete（abc,javascript）</Text>
           <Button
             title="delete"
             color="#9a73ef"
@@ -132,20 +132,20 @@ const styles = StyleSheet.create({
 export default URLPolyfillDemo;
 ```
 
-## 约束与限制
+## Constraints
 
-### 兼容性
+### Compatibility
 
-本文档内容基于以下版本验证通过：
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.27; SDK: HarmonyOS-NEXT-DB1 5.0.0.25; IDE: DevEco Studio 5.0.3.400SP7; ROM: 3.0.0.25;
 2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 
-## 属性
+## Properties
 
-> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+> [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name         | Description                                                  | Type            | Required | Platform    | HarmonyOS Support |
 | ------------ | ------------------------------------------------------------ | --------------- | -------- | ----------- | :---------------- |
@@ -163,11 +163,11 @@ export default URLPolyfillDemo;
 | username     | Gets and sets the username portion of the URL.               | string          | no       | Android/iOS | yes               |
 | size         | The total number of parameter entries on the `URLSearchParams` object. | number          | no       | Android/iOS | yes               |
 
-## 静态方法
+## Static Methods
 
-> [!tip] "Platform"列表示该属性在原三方库上支持的平台。
+> [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name     | Description                                                  | Type                               | Required | Platform    | HarmonyOS Support |
 | -------- | ------------------------------------------------------------ | ---------------------------------- | -------- | ----------- | ----------------- |
@@ -186,15 +186,15 @@ export default URLPolyfillDemo;
 | toString | Returns the search parameters serialized as a string on the `URLSearchParams` object, with characters percent-encoded where necessary . | string                             | no       | Android/iOS | yes               |
 | values   | Returns an ES6 `Iterator` over the values of each name-value pair. | IterableIterator<string>           | no       | Android/iOS | yes               |
 
-## 遗留问题
+## Known Issues
 
-## 其他
+## Others
 
 - [ ] 本库在Harmony、iOS、Android都存在的问题，URLSearchParams对象上size属性无法获取对应参数条目的总数，问题: [issue#472](https://github.com/charpeni/react-native-url-polyfill/issues/472)
 - [ ] 本库在Harmony、iOS、Android都存在的问题，URLSearchParams对象上sort方法按名称对现有的key-value进行排序，排序无效果， 问题: [issue#471](https://github.com/charpeni/react-native-url-polyfill/issues/471)
 
-## 开源协议
+## License
 
-本项目基于[The MIT License](https://github.com/charpeni/react-native-url-polyfill/blob/main/LICENSE) ，请自由地享受和参与开源。
+This project is licensed under[The MIT License](https://github.com/charpeni/react-native-url-polyfill/blob/main/LICENSE).
 
 <!-- {% endraw %} -->
