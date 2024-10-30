@@ -162,7 +162,7 @@ ohpm install
 
 ### 在 ArkTs 侧引入 RNAlipayPackage
 
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+打开 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
 
 ```diff
   ...
