@@ -1,4 +1,3 @@
-# Document Template
 
 > Template version: v0.2.2
 

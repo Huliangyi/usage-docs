@@ -115,7 +115,7 @@ Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually 
 
 Open the harmony directory of the HarmonyOS project in DevEco Studio.
 
-### Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -126,7 +126,7 @@ Open the harmony directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### Introducing Native Code
+### 2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -160,7 +160,7 @@ Method 2: Directly link to the source code.
 > [!TIP] For details, see[Directly Linking Source Code](/en/link-source-code.md)
 
 
-### Introducing RNAlipayPackage Package to ArkTS
+### 3. Introducing RNAlipayPackage Package to ArkTS
 
 Open the entry/src/main/ets/RNPackagesFactory.ts file and add the following code:
 
@@ -176,7 +176,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### Alipay login others config
+### 4. Alipay login others config
 
 Open entry/oh-package.json5 file and add the following dependencies:
 
@@ -209,7 +209,7 @@ Callback handle,open `entry\src\main\ets\entryability\EntryAbility.ets`，add on
   }
 ```
 
-### Running
+### 5. Running
 
 Click the sync button in the upper right corner.
 
