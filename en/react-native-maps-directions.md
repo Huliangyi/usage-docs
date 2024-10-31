@@ -17,6 +17,8 @@
 
 ## Installation and Usage
 
+[!TIP]This library enforces dependencies @react-native-oh-tpl/react-native-maps，Please follow [@react-native-oh-tpl/react-native-maps Link chapter of the document](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-maps.md#link) Prioritize configuration.
+
 Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases).
 
 Go to the project directory and execute the following instruction:
@@ -163,6 +165,10 @@ To use this repository, you need to use the correct React-Native and RNOH versio
 
 Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)
 
+This document is verified based on the following versions:
+
+1. RNOH：0.72.38; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.906; ROM：NEXT.0.0.71;
+
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
@@ -239,7 +245,7 @@ Check the release version information in the release address of the third-party 
 
 ## Others
 
-华为地图 apikey 申请参见[获取 API key](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428)
+- 华为地图 apikey 申请参见[获取 API key](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428) ，其中说明的内容请重点关注。
 
 ## License
 
