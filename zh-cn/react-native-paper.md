@@ -450,6 +450,23 @@ RNOH：0.72.20-CAPI; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5
 |  theme  | theme  |  ThemeProp | Yes      | All      | Yes               |
 |  testID  | theme  |  string | Yes      | All      | Yes               |
 
+**Checkbox.Android**：Checkboxes allow the selection of multiple options from a set. This component follows platform guidelines for Android, but can be used on any platform.
+|  TouchableRipple props  | Extends: ...TouchableRipple props  |  props | Yes      | All      | Yes               |
+|  status (required)  | Status of checkbox.  |  checked \| unchecked \| indeterminate | Yes      | All      | Yes               |
+|  onPress  | Function to execute on press.  |  (e: GestureResponderEvent) => void | Yes      | All      | Yes               |
+|  uncheckedColor  | Custom color for unchecked checkbox.  |  string | Yes      | All      | Yes               |
+|  color  | Custom color for checkbox.  |  string | Yes      | All      | Yes               |
+|  theme  | theme  |  ThemeProp | Yes      | All      | Yes               |
+|  testID  | theme  |  string | Yes      | All      | Yes               |
+
+**Checkbox.IOS**：Checkboxes allow the selection of multiple options from a set. This component follows platform guidelines for Android, but can be used on any platform.
+|  TouchableRipple props  | Extends: ...TouchableRipple props  |  props | Yes      | All      | Yes               |
+|  status (required)  | Status of checkbox.  |  checked \| unchecked \| indeterminate | Yes      | All      | Yes               |
+|  onPress  | Function to execute on press.  |  (e: GestureResponderEvent) => void | Yes      | All      | Yes               |
+|  color  | Custom color for checkbox.  |  string | Yes      | All      | Yes               |
+|  theme  | theme  |  ThemeProp | Yes      | All      | Yes               |
+|  testID  | theme  |  string | Yes      | All      | Yes               |
+
 **Checkbox.Item**：Checkbox.Item allows you to press the whole row (item) instead of only the Checkbox.
 
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -852,6 +869,7 @@ RNOH：0.72.20-CAPI; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5
 |  overlayAccessibilityLabel    | Accessibility label for the overlay. This is read by the screen reader when the user taps outside the menu.  |  string | Yes      | All      | Yes               |
 |  children (required)    | Content of the Menu  |  React.ReactNode | Yes      | All      | Yes               |
 |  style  | style  | StyleProp<ViewStyle>  | Yes      | All      | Yes               |
+|  elevation(Available in v5.x with theme version 3)  | Elevation level of the menu's content. Shadow styles are calculated based on this value.  | MD3Elevation  | Yes      | All      | Yes               |
 |  contentStyle    | Style of menu's inner content.  |  Animated.WithAnimatedValue<StyleProp<ViewStyle>> | Yes      | All      | Yes               |
 |  theme   | theme   | InternalTheme  | Yes      | All      | Yes               |
 |  keyboardShouldPersistTaps    | Inner ScrollView prop  | crollViewProps['keyboardShouldPersistTaps'] | Yes      | All      | Yes               |
@@ -1079,6 +1097,8 @@ RNOH：0.72.20-CAPI; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
 | :-----: | :---------: | :-------------: | -------- | -------- | ----------------- |
 |  text (required)    | Text to show. |  string | Yes      | All      |  Yes      |
+| onLayout    | Function to execute on Layout. |  fuction | Yes      | All      |  Yes      |
+| onPress    | Function to execute on press. |  fuction | Yes      | All      |  Yes      |
 |  accessibilityLabel    | Accessibility label for the affix. This is read by the screen reader when the user taps the affix. |  string | Yes      | All      | Yes      | 
 |  textStyle    | Style that is passed to the Text element. |  StyleProp<TextStyle> | Yes      | All      |  Yes      |
 |  theme    | theme | string | Yes      | All      | Yes               |
