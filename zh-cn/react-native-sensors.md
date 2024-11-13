@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.3.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-sensors</code> </h1>
@@ -12,11 +12,18 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-sensors)
+> [Gitee 仓库](https://gitee.com/openharmony-sig/rntpc_react-native-sensors)
+
+> [Gitee Releases: @react-native-ohos/react-native-sensors ](https://gitee.com/openharmony-sig/rntpc_react-native-sensors/releases)
+
+> [Github 仓库(已废弃)](https://github.com/react-native-oh-library/react-native-sensors)
+
+> [Github Releases(<= 7.2.1-rc.2-0.0.1): @react-native-ohos/react-native-sensors](https://github.com/react-native-oh-library/react-native-sensors/releases)
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-sensors Releases](https://github.com/react-native-oh-library/react-native-sensors/releases)，并下载适用版本的 tgz 包。
+`该第三方库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-sensors`
+
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-sensors@file:#
+npm install @react-native-ohos/react-native-sensors@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-sensors@file:#
+yarn add @react-native-ohos/react-native-sensors@file:#
 ```
 
 <!-- tabs:end -->
@@ -123,7 +130,7 @@ setUpdateIntervalForType(SensorTypes.accelerometer, 100);
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-sensors": "file:../../node_modules/@react-native-oh-tpl/react-native-sensors/harmony/sensors.har"
+    "@react-native-ohos/react-native-sensors": "file:../../node_modules/@react-native-ohos/react-native-sensors/harmony/sensors.har"
   }
 ```
 
@@ -140,13 +147,44 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 SensorsPackage
+### 3.配置 CMakeLists 和引入 SensorsPackage
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-sensors/src/main/cpp" ./sensors)
+# RNOH_END: manual_package_linking_1
+
+# RNOH_BEGIN: manual_package_linking_2
++ target_link_libraries(rnoh_app PUBLIC rnoh_sensors)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "SensorsPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
++     std::make_shared<SensorsPackage>(ctx)
+    };
+}
+```
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
-+ import {SensorsPackage} from '@react-native-oh-tpl/react-native-sensors/ts';
++ import {SensorsPackage} from '@react-native-ohos/react-native-sensors/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -175,7 +213,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-sensors Releases](https://github.com/react-native-oh-library/react-native-sensors/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[[@react-native-ohos/react-native-sensors Releases](https://gitee.com/openharmony-sig/rntpc_react-native-sensors/releases)
 
 本文档内容基于以下版本验证通过：
 
@@ -212,4 +250,4 @@ gyroscope 需要的权限：ohos.permission.GYROSCOPE
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-sensors/react-native-sensors/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://gitee.com/openharmony-sig/rntpc_react-native-sensors/blob/master/LICENSE) ，请自由地享受和参与开源。
