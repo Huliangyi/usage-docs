@@ -16,13 +16,13 @@
 
 ## Installation and Usage
 
-> [!TIP] 需要配套的服务和三方依赖
+> [!TIP] This repository depends on the following libraries, please refer to the corresponding documentation:
 
 | Dependencies                         | Version |
 | ------------------------------------ | ------- |
 | @freakycoder/react-native-bounceable | 1.0.3   |
 
-本库依赖[@freakycoder/react-native-bounceable文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/freakycoder-react-native-bounceable.md)
+This repository depends on the following libraries[@freakycoder/react-native-bounceable documentation](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/freakycoder-react-native-bounceable.md)
 
 #### **npm**
 
