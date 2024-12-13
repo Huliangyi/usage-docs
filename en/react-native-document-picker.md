@@ -467,8 +467,8 @@ option pick 方法的传参选项
 
 ## 6. Known Issues
 
-- [ ] HarmonyOS 端 file picker selectMode 设置选文件夹无效: [issue#1](https://gitee.com/openharmony-sig/rntpc_react-native-document-picker/issues/IBAYAP?from=project-issue)
-- [ ] releaseSecureAccess 选择沙箱路径外文件无法实现， HarmonyOS 暂无此能力接口: [issue#2](https://gitee.com/openharmony-sig/rntpc_react-native-document-picker/issues/IBAYAS?from=project-issue)
+- [ ] HarmonyOS 端 file picker selectMode 设置选文件夹无效: [issue#1](https://github.com/react-native-oh-library/document-picker/issues/1)
+- [ ] releaseSecureAccess 选择沙箱路径外文件无法实现， HarmonyOS 暂无此能力接口: [issue#2](https://github.com/react-native-oh-library/document-picker/issues/2)
 
 ## 7. Others
 

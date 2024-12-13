@@ -412,8 +412,8 @@ ohpm install
 
 ## 6. 遗留问题
 
-- [ ]  HarmonyOS 端file picker selectMode设置选文件夹无效: [issue#1](https://gitee.com/openharmony-sig/rntpc_react-native-document-picker/issues/IBAYAP?from=project-issue) 
-- [ ] releaseSecureAccess选择沙箱路径外文件无法实现， HarmonyOS 暂无此能力接口: [issue#2](https://gitee.com/openharmony-sig/rntpc_react-native-document-picker/issues/IBAYAS?from=project-issue)
+- [ ]  HarmonyOS 端file picker selectMode设置选文件夹无效: [issue#1](https://github.com/react-native-oh-library/document-picker/issues/1) 
+- [ ] releaseSecureAccess选择沙箱路径外文件无法实现， HarmonyOS 暂无此能力接口: [issue#2](https://github.com/react-native-oh-library/document-picker/issues/2)
 
 ## 7. 其他
 - 因权限问题无法读写图库资源，文件管理中从图库选择文件暂不支持。
