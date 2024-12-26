@@ -26,13 +26,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-thumbnail@file:#
+npm install @react-native-oh-tpl/react-native-thumbnail
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-thumbnail@file:#
+yarn add @react-native-oh-tpl/react-native-thumbnail
 ```
 
 <!-- tabs:end -->

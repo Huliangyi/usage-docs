@@ -25,13 +25,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-alipay@file:#
+npm install @react-native-oh-tpl/react-native-alipay
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-alipay@file:#
+yarn add @react-native-oh-tpl/react-native-alipay
 ```
 
 The following code shows the basic use scenario of the repository:
