@@ -29,13 +29,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-user-agent@file:#
+npm install @react-native-oh-tpl/react-native-user-agent
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-user-agent@file:#
+yarn add @react-native-oh-tpl/react-native-user-agent
 ```
 
 <!-- tabs:end -->

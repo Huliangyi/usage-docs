@@ -26,13 +26,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-file-selector@file:#
+npm install @react-native-oh-tpl/react-native-file-selector
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-file-selector@file:#
+yarn add @react-native-oh-tpl/react-native-file-selector
 ```
 
 
