@@ -47,7 +47,7 @@ import { View, Text, StyleSheet, Button } from "react-native";
 import "react-native-get-random-values";
 
 export const GetRandomValues = () => {
-  const [randomValue, setRandomValue] = useState < any > [];
+  const [randomValue, setRandomValue] = useState<any[]>([]);
   const styles = StyleSheet.create({
     container: {
       flex: 1,
