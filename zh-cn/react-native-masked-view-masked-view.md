@@ -1,22 +1,19 @@
-> 模板版本：v0.2.2
-
+> 模板版本：v0.3.0 
 <p align="center">
   <h1 align="center"> <code>@react-native-masked-view/masked-view</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-masked-view/masked-view">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-masked-view/masked-view/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!Tip] [Github 地址](https://github.com/react-native-oh-library/masked-view)
+本项目基于 [@react-native-masked-view/masked-view@0.2.9](https://github.com/react-native-masked-view/masked-view) 开发。
+
+该第三方库的仓库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-sensors`，具体版本所属关系如下：
+
+| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <= 0.2.9@deprecated | @react-native-oh-library/masked-view | [Github(deprecated)](https://github.com/react-native-oh-library/masked-view) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) |
+| > 0.2.9                       | @react-native-ohos/react-native-sensors       | [Gitee](https://github.com/react-native-masked-view/masked-view) | [Gitee Releases](https://github.com/react-native-masked-view/masked-view/releases) |
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/masked-view Releases](https://github.com/react-native-oh-library/masked-view/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +22,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/masked-view
+npm install @react-native-ohos/masked-view
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/masked-view
+yarn add @react-native-ohos/masked-view
 ```
 
 <!-- tabs:end -->
@@ -134,7 +131,7 @@ export default MaskedDemo
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
-    "@react-native-oh-tpl/masked-view": "file:../../node_modules/@react-native-oh-tpl/masked-view/harmony/masked_view.har"
+    "@react-native-ohos/masked-view": "file:../../node_modules/@react-native-ohos/masked-view/harmony/masked_view.har"
   }
 ```
 
@@ -173,7 +170,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/masked-view/src/main/cpp" ./masked-view)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/masked-view/src/main/cpp" ./masked-view)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -229,7 +226,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/masked-view Releases](https://github.com/react-native-oh-library/masked-view/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/masked-view Releases](https://gitee.com/openharmony-sig/rntpc_masked-view/releases)
 
 ## 属性
 
@@ -249,4 +246,4 @@ ohpm install
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-masked-view/masked-view/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://gitee.com/openharmony-sig/rntpc_masked-view/blob/master/LICENSE) ，请自由地享受和参与开源。
