@@ -114,7 +114,9 @@ react-native-harmony：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevE
 
 ## Known Issues
 Details: With the allowFontScaling property, there may be problems with failure, such as text fonts not changing with system fonts.
+
 Cause: The font adjustment capability of the TEXT component is not enabled in this RN version.
+
 Solution: https://wiki.huawei.com/domains/827/wiki/8/WIKI202407184065538, according to the method in this link, modify the app.json and the configuration.json. After the modification, install hap package again.
 
 ## Others
