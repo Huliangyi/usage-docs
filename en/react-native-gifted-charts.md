@@ -279,7 +279,7 @@ For details, see [react-native-gifted-charts](https://github.com/Abhinandan-Kush
 | xAxisLabelsVerticalShift | prop to adjust the vertical position of X axis labels (move X axis labels up or down) | number | no | all | yes
 | labelsExtraHeight | used to display large rotated labels on X-axis (use this only when using the **rotateLabel** prop) | number | no | all | yes
 | secondaryYAxis | displays and controls the properties of the secondary Y axis on the right side | secondaryYAxisType | no | all | yes
-| secondaryData | the secondary data that will be rendered along the secondary Y axis | Array of items | no | all | yes
+| secondaryData | the secondary data that will be rendered along the secondary Y axis | Array of items | no | all | no
 
 **Bar related props**
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
@@ -572,7 +572,7 @@ For details, see [react-native-gifted-charts](https://github.com/Abhinandan-Kush
 | rotateLabel | To rotate the X axis labels (by 60deg) | boolean | no | all | yes
 | hideOrigin | To hide the y Axis label at origin (i.e. 0) | boolean | no | all | yes
 | secondaryYAxis | displays and controls the properties of the secondary Y axis on the right side | secondaryYAxisType | no | all |yes
-| secondaryData | the secondary data that will be rendered along the secondary Y axis | Array of items | no | all |yes
+| secondaryData | the secondary data that will be rendered along the secondary Y axis | Array of items | no | all | yes
 | secondaryLineConfig | properties of the secondary data line (secondaryLineConfigType is described below) | secondaryLineConfigType| no | all |yes
 
 **Line related props**
@@ -688,7 +688,7 @@ For details, see [react-native-gifted-charts](https://github.com/Abhinandan-Kush
 | focusedDataPointHeight | Height of the data points when focused due to press event | number | no | all | yes
 | focusedDataPointColor | Color of the data points when focused due to press event | ColorValue | no | all | yes
 | focusedDataPointRadius | Radius of the data points when focused due to press event | number| no | all | yes
-| focusedCustomDataPoint | Custom data point when focused due to press event| Function| no | all | yes
+| focusedCustomDataPoint | Custom data point when focused due to press event| Function| no | all | no
 | textColor | Color of the dataPointText | ColorValue | no | all | yes
 | textFontSize | Font size of the dataPointText | number | no | all | yes
 | textShiftX | To shift the dataPointText text horizontally | number | no | all | yes
@@ -760,7 +760,7 @@ For details, see [react-native-gifted-charts](https://github.com/Abhinandan-Kush
 | focusedDataPointHeight | Height of the data points when focused due to press | number | no | all | yes
 | focusedDataPointColor | Color of the data points when focused due to press | ColorValue | no | all | yes
 | focusedDataPointRadius | Radius of the data points when focused due to press | number | no | all | yes
-| focusedCustomDataPoint | Custom data point when focused due to press event | Function | no | all | yes
+| focusedCustomDataPoint | Custom data point when focused due to press event | Function | no | all | no
 
 **Props for Area Chart**
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
@@ -1007,7 +1007,7 @@ For details, see [react-native-gifted-charts](https://github.com/Abhinandan-Kush
 
 - [ ] PieChart 设置圆环设置为 3D，中间圆环显示问题，svg 问题。 [issue#7](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/7)
 - [x] BarChart 设置 barBackgroundPattern 显示问题，svg 问题。 [issue#6](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/6)
-- [ ] LineChart 设置 customDataPoint 不显示，svg 问题。 [issue#8](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/8)
+- [ ] LineChart 设置 focusedCustomDataPoint和customDataPoint 不显示，svg 问题。 [issue#8](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/8)
 - [ ] PieChartPro 饼图设置 animated 为 true，动画会卡顿，RN 框架问题。 [issue#9](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/9)
 - [ ] LineChart/BarChart dataPointLabelComponent 不生效,svg 问题。[issue#10](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/10)
 - [ ] LineChart/BarChart dataPointLabelWidth 不生效,svg 问题。[issue#11](https://github.com/react-native-oh-library/react-native-gifted-charts/issues/11)
