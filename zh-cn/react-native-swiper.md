@@ -12,7 +12,6 @@
     </a>
 </p>
 
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-swiper)
 
 ## 安装与使用
