@@ -65,21 +65,21 @@ export function PermissionsExample() {
   return (
     <View style={styles.sectionContainer}>
       <Button
-        title="查询相机权限"
+        title="Query Camera Permissions"
         onPress={async () => {
           let check = await RTNPermissions.check("ohos.permission.CAMERA");
           console.info("RTNPermissions===== check", check);
         }}
       />
       <Button
-        title="设置相机权限"
+        title="Set Camera Permissions"
         onPress={async () => {
           let request = await RTNPermissions.request("ohos.permission.CAMERA");
           console.info("RTNPermissions===== request", request);
         }}
       />
       <Button
-        title={"查询多个权限"}
+        title={"Query Multiple Permissions"}
         onPress={async () => {
           let checkMultiple = await RTNPermissions.checkMultiple(
             permissionNormal
@@ -88,7 +88,7 @@ export function PermissionsExample() {
         }}
       />
       <Button
-        title={"设置多个权限"}
+        title={"Set Multiple Permissions"}
         onPress={async () => {
           let requestMultiple = await RTNPermissions.requestMultiple(
             permissionNormal
@@ -346,7 +346,7 @@ How to set:
 ```
     {
       "name": "reason",
-      "value": "允许应用使用相机。"
+      "value": "Allows an application to use the camera."
     },
 ```
 
@@ -367,7 +367,7 @@ The permissions available to applications vary with the APL. The permission leve
   The permissions of this level are available only to applications of the **system_basic** or **system_core** APL.
 
 ```
-normal权限列表
+normal permission list
     'ohos.permission.APPROXIMATELY_LOCATION',
     'ohos.permission.LOCATION_IN_BACKGROUND'
     'ohos.permission.LOCATION'
@@ -382,7 +382,7 @@ normal权限列表
     'ohos.permission.MEDIA_LOCATION',
     'ohos.permission.ACCESS_BLUETOOTH'
 
-system_basic列表
+system_basic permission list
     'ohos.permission.READ_WHOLE_CALENDAR'
     'ohos.permission.WRITE_WHOLE_CALENDAR'
     'ohos.permission.ANSWER_CALL'
@@ -423,18 +423,18 @@ The permission is granted to the application if the user selects **Always allow*
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                    | Description    | Type           | Required | Platform    | HarmonyOS Support        |
-| ----------------------- | ------------------|----|---------| ----------- | ------------------------ |
-| check                   | 检查单个权限    | Function          | no      | iOS,Android | yes                      |
-| checkNotifications      | 检查通知权限    | Function          | no      | iOS,Android | yes                      |
-| openSettings            | 打开设置页      | Function          | no      | iOS,Android | yes                      |
-| request                 | 设置单个权限    | Function          | no      | iOS,Android | yes                      |
-| requestNotifications    | 设置通知权限    | Function          | no      | iOS,Android | yes                      |
-| checkMultiple           | 检查多个权限    | Function          | no      | Android     | yes                      |
-| requestMultiple         | 设置多个权限    | Function          | no      | Android     | yes                      |
-| checkLocationAccuracy   | 检查设备位置权限  | Function          | no      | iOS         | no(使用 check()查询权限) |
-| requestLocationAccuracy | 请求访问设备位置的权限  | Function          | no      | iOS         | no(使用 request()设置权限) |
-| openPhotoPicker         | 打开图片选择 | Function          | no      | iOS         | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
+| Name                    | Description            | Type     | Required | Platform    | HarmonyOS Support                                            |
+| ----------------------- | ---------------------- | -------- | -------- | ----------- | ------------------------------------------------------------ |
+| check                   | Checks a single permission.          | Function | no       | iOS, Android| yes                                                          |
+| checkNotifications      | Checks the notification permission.          | Function | no       | iOS, Android| yes                                                          |
+| openSettings            | Opens the settings page.            | Function | no       | iOS, Android| yes                                                          |
+| request                 | Sets a single permission.          | Function | no       | iOS, Android| yes                                                          |
+| requestNotifications    | Set the notification permission.          | Function | no       | iOS, Android| yes                                                          |
+| checkMultiple           | Checks multiple permissions.          | Function | no       | Android     | yes                                                          |
+| requestMultiple         | Sets multiple permissions.          | Function | no       | Android     | yes                                                          |
+| checkLocationAccuracy   | Checks the device location permission.      | Function | no       | iOS         | no (Use **check()** to query permissions.)                                    |
+| requestLocationAccuracy | Requests the permission to access the device location.| Function | no       | iOS         | no (Use **request()** to set permissions.)                                  |
+| openPhotoPicker         | Opens the photo picker.          | Function | no       | iOS         | yes (For iOS, the API can be called only when the `PhotoLibrary` permission is `limited`. For HarmonyOS, the API can be directly called without any permission.)|
 
 ## Known Issues
 
