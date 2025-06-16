@@ -45,6 +45,7 @@ The following code shows the basic use scenario of the repository:
 ```js
 import Geolocation from "@react-native-community/geolocation";
 import { Button } from "react-native";
+import React from 'react';
 
 export function GeolocationDemo(): JSX.Element {
   const tap = () => {
