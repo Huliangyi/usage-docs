@@ -40,6 +40,7 @@ yarn add @react-native-oh-tpl/react-native-syan-image-picker
 <!-- tabs:end -->
 
 The following code shows the basic use scenario of the repository:
+Create an imagePicker.js file
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
@@ -52,45 +53,89 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
-  Dimensions
+  Dimensions,
+  Button
 } from 'react-native';
-import SYImagePicker from "react-native-syan-image-picker";
+import SYImagePicker from "@react-native-oh-tpl/react-native-syan-image-picker";
 
-export default class App extends Component<{}> {
- constructor(props) {
+export default class App extends React.Component {
+  constructor(props) {
     super(props);
     this.state = {
       photos: [],
     };
   }
- /**
- * Enable compression. Select a photo to crop and compress, and enable Base64 encoding.
- **/
-SYImagePicker.showImagePicker(
+  /**
+  * Enable compression. Select a photo to crop and compress, and enable Base64 encoding.
+  **/
+  handleOpenImagePicker = () => {
+    SYImagePicker.showImagePicker(
         {
-          /**
-          * Cropping can be enabled only when **imageCount** is set to **1**.
-          **/
-          imageCount: 1, 
-          isCrop: true,
-          quality: 90,
-          compress: true, // Enable compression.
-          enableBase64: false,
-        },
-        (err, photos) => {
-          if (!err) {
-            this.setState({
-              photos,
-            });
-          } else {
-            console.log(err);
-          }
+            isCamera: true,
+            imageCount: 1,
+            quality: 10,
+            compress: true,
+            enableBase64: true,
+            isCrop: true,
+        }, (err, photos) => {
+            if (!err) {
+                this.setState({video: []});
+                this.setState({
+                    photos: photos,
+                });
+                {photos.map((item, index) => {
+                        console.log("rn_syan_image_picker showImagePicker result: ",
+                            "uri:" + item.uri + "-- " +
+                            "width:" + item.width + "-- " +
+                            "height:" + item.height + "-- " +
+                            "type:" + item.type + "-- " +
+                            "size:" + item.size + "-- " +
+                            "original_uri:" + item.original_uri + "-- " +
+                            "base64:" + item.base64 + "-- ");
+                    })
+                }
+            } else {
+                console.log(err);
+            }
         },
     );
-/**
- * Disable compression. Select multiple photos and enable Base64 encoding.
- **/
- handleAsyncSelectPhoto = async () => {
+  };
+  handleOpenImagePicker1 = () => {
+    SYImagePicker.showImagePicker(
+        {
+            isCamera: true,
+            imageCount: 1,
+            quality: 90,
+            compress: true,
+            enableBase64: true,
+            isCrop: true,
+        }, (err, photos) => {
+            if (!err) {
+                this.setState({video: []});
+                this.setState({
+                    photos: photos,
+                });
+                {photos.map((item, index) => {
+                    console.log("rn_syan_image_picker showImagePicker result: ",
+                        "uri:" + item.uri + "-- " +
+                        "width:" + item.width + "-- " +
+                        "height:" + item.height + "-- " +
+                        "type:" + item.type + "-- " +
+                        "size:" + item.size + "-- " +
+                        "original_uri:" + item.original_uri + "-- " +
+                        "base64:" + item.base64 + "-- ");
+                })
+                }
+            } else {
+                console.log(err);
+            }
+        },
+    );
+  };
+  /**
+   * Disable compression. Select multiple photos and enable Base64 encoding.
+   **/
+  handleAsyncSelectPhoto = async () => {
     SYImagePicker.removeAllPhoto()
     try {
       const photos = await SYImagePicker.asyncShowImagePicker({
@@ -106,52 +151,98 @@ SYImagePicker.showImagePicker(
       // Cancel selection. The value of err.message is "Cancelled".
     }
   };
-/**
-* Clear cache.
-**/
-handleDeleteCache = () => {
+  /**
+  * Clear cache.
+  **/
+  handleDeleteCache = () => {
     SYImagePicker.deleteCache();
   };
 
-/**
-* Remove selected photos.
-**/
-handleDeletePhoto = index => {
-  const { selectedPhotos: oldPhotos } = this.state;
-  const selectedPhotos = oldPhotos.filter((photo, photoIndex) => photoIndex !== index);
-  // Update the native photo array.
-  SYImagePicker.removePhotoAtIndex(index);
+  /**
+  * Delete the first image using the index
+  **/
+  handleRemoveAtIndex=()=>{
+    const {photos} = this.state;
+    if(!!photos && photos.length > 0){
+        SYImagePicker.removePhotoAtIndex(0);
+    }
+  };
+
+  /**
+  * Remove all selected photos.
+  **/
+  handleRemoveAll=()=>{
+    SYImagePicker.removeAllPhoto();
+  };
+
+  /**
+  * Take a photo
+  **/
+  handleLaunchCamera = async () => {
+    SYImagePicker.openCamera(
+        {isCrop: true, showCropCircle: true, showCropFrame: false, videoMaximumDuration: 5},
+        (err, photos) => {
+            if (!err) {
+                this.setState({video: []});
+                this.setState({
+                    photos: photos,
+                });
+                {photos.map((item, index) => {
+                        console.log("rn_syan_image_picker handleLaunchCamera result: ",
+                            "uri:" + item.uri + "-- " +
+                            "width:" + item.width + "-- " +
+                            "height:" + item.height + "-- " +
+                            "type:" + item.type + "-- " +
+                            "size:" + item.size + "-- " +
+                            "original_uri:" + item.original_uri + "-- " +
+                            "base64:" + item.base64 + "-- ");
+                    })
+                }
+            }
+        },
+    );
+  };
+
+  /**
+  * Select videos.
+  **/
+  handleOpenVideoPicker = () => {
+    SYImagePicker.openVideoPicker(
+        {allowPickingMultipleVideo: true, videoCount: 10},
+        (err, res) => {
+            if (!err) {
+                this.setState({photos: []});
+                this.setState({
+                    video: res,
+                });
+                {res.map((item, index) => {
+                    console.log("rn_syan_image_picker handleOpenVideoPicker result: ",
+                        "uri:" + item.uri + "-- " +
+                        "width:" + item.width + "-- " +
+                        "height:" + item.height + "-- " +
+                        "type:" + item.type + "--" +
+                        "size:" + item.size + "-- " +
+                        "original_uri:" + item.original_uri + "-- " +
+                        "base64:" + item.base64 + "-- ");
+                })}
+            }
+        },
+    );
+  };
+
+  render() {
+    return (
+      <View>
+         <Button title={'Enable compression(quality=10)'} onPress={this.handleOpenImagePicker}/>
+         <Button title={'Enable compression(quality=90)'} onPress={this.handleOpenImagePicker1}/>
+         <Button title={'Clear cache'} onPress={this.handleDeleteCache}/>
+         <Button title={'Delete the first image using the index'} onPress={this.handleRemoveAtIndex}/>
+         <Button title={'Remove all selected photos'} onPress={this.handleRemoveAll}/>
+         <Button title={'Take a photo'} onPress={this.handleLaunchCamera}/>
+         <Button title={'Select videos'} onPress={this.handleOpenVideoPicker}/>
+      </View>
+    )
   }
-
-/**
-* Remove all selected photos.
-**/
-STImagePicke.removeAllPhoto()
-
-/**
-* Use the camera.
-**/
-SyanImagePicker.openCamera(options, (err, photos) => {
-  if (err) {
-    // Cancel the selection.
-    return;
-  }
-  // The selection is successful. Start to render the photo.
-  // ...
-})
-
-/**
-* Select videos.
-**/
-SyanImagePicker.openVideoPicker(options, (err, videos) => {
-  if (err) {
-    // Cancel the selection.
-    return;
-  }
-  // The selection is successful. Start to process the video.
-  // ...
-})
-
 }
 ```
 
