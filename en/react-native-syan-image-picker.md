@@ -56,7 +56,7 @@ import {
   Dimensions,
   Button
 } from 'react-native';
-import SYImagePicker from "@react-native-oh-tpl/react-native-syan-image-picker";
+import SYImagePicker from "react-native-syan-image-picker";
 
 export default class App extends React.Component {
   constructor(props) {
