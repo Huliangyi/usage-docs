@@ -261,7 +261,7 @@ For more details, see [react-native-MJRefresh](https://github.com/react-native-s
 | onRefresh          | Triggered when refresh | function | No       | IOS      | yes               |yes               |
 | onRefreshIdle      | Triggered when refreshing idle | function | No       | IOS      | yes               |yes               |
 | onReleaseToRefresh | Triggered when refreshing can be released | function | No       | IOS      | yes               |yes               |
-| onPulling          | Triggered when header dropdown process | function | No       | IOS      | yes               |yes               |
+| onPulling          | Triggered when header is pulled down | function | No       | IOS      | yes               |yes               |
 
 ## Static Methods
 
