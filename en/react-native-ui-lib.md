@@ -20,14 +20,14 @@ Find the matching version information in the release address of a third-party li
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated docs](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler docs](/zh-cn/react-native-gesture-handler.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated docs](/en/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler docs](/en/react-native-gesture-handler.md) to add it to your project.
 
 下面是根据使用组件情况按需引入依赖项:
 
-- [@react-native-community/blur](/zh-cn/react-native-community-blur.md) （Card 组件）
+- [@react-native-community/blur](/en/react-native-community-blur.md) （Card 组件）
 
-- [@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker.md) （DateTimePicker 组件）
-- [@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) （ConnectionStatusBar 组件）
+- [@react-native-community/datetimepicker](/en/react-native-community-datetimepicker.md) （DateTimePicker 组件）
+- [@react-native-community/netinfo](/en/react-native-community-netinfo.md) （ConnectionStatusBar 组件）
 
 Go to the project directory and execute the following instruction:
 
@@ -121,7 +121,7 @@ class MyScreen extends Component {
 
 ## Use Codegen
 
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/zh-cn/codegen.md).
+If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
 ## Link
 
@@ -168,7 +168,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/zh-cn/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing UiLibPackage
 
@@ -577,7 +577,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | unavailable | Is the initial state is unavailable                                                                                            | boolean                                       | no       | iOS/Android | yes               |
 | value       | Must be different than other ColorSwatches in the same group，The identifier value of the ColorSwatch in a ColorSwatch palette | string                                        | no       | iOS/Android | yes               |
 
-**DateTimePicker**: 时间选择组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性，依赖[@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker)库。
+**DateTimePicker**: 时间选择组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性，依赖[@react-native-community/datetimepicker](/en/react-native-community-datetimepicker)库。
 
 | Name                    | Description                                                                                                                                                                                                                                                                                                                                                                             | Type                                              | Required | Platform    | HarmonyOS Support |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -972,7 +972,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | intensity     | The intensity of the gradient.                            | low \|medium \|high                                  | no       | iOS/Android | yes               |
 | type          | The type of overlay to set on top of the image            | vertical \| top \| bottom \| solid (OverlayTypeType) | no       | iOS/Android | yes               |
 
-**Card**: 卡片组件，扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)组件，依赖[@react-native-community/blur](/zh-cn/react-native-community-blur.md)。
+**Card**: 卡片组件，扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)组件，依赖[@react-native-community/blur](/en/react-native-community-blur.md)。
 
 | Name             | Description                                                                                             | Type                 | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------------------------------------------------- | -------------------- | -------- | ----------- | ----------------- |
@@ -1568,7 +1568,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | onPress             | Called when the badge is pressed                                                                                                                                                                                                                                                                               | (props: any) => void       | no       | iOS/Android | yes               |
 | size                | Badge's size                                                                                                                                                                                                                                                                                                   | number                     | no       | iOS/Android | yes               |
 
-**ConnectionStatusBar**: 顶部栏显示无网络连接状态，该组件依赖[@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) 库。
+**ConnectionStatusBar**: 顶部栏显示无网络连接状态，该组件依赖[@react-native-community/netinfo](/en/react-native-community-netinfo.md) 库。
 
 | Name                | Description                                         | Type                                               | Required | Platform    | HarmonyOS Support |
 | ------------------- | --------------------------------------------------- | -------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1587,7 +1587,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | progressColor | Progress color                                           | string      | no       | iOS/Android | yes               |
 | style         | Override container style                                 | ViewStyle   | no       | iOS/Android | yes               |
 
-**SkeletonView**: 骨架视图组件，用于内容还未加载临时显示骨架，该组件需要安装[react-native-shimmer-placeholder](/zh-cn/react-native-shimmer-placeholder.md)和[react-native-linear-gradient](/zh-cn/react-native-linear-gradient.md)库。
+**SkeletonView**: 骨架视图组件，用于内容还未加载临时显示骨架，该组件需要安装[react-native-shimmer-placeholder](/en/react-native-shimmer-placeholder.md)和[react-native-linear-gradient](/en/react-native-linear-gradient.md)库。
 
 | Name          | Description                                                                                                                                                                                      | Type                                   | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- | -------- | ----------- | ----------------- |
