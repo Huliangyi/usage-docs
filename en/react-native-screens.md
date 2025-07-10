@@ -12,7 +12,7 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/software-mansion/react-native-screens/releases/tag/3.29.0)
+> [!TIP] [GitHub address](https://github.com/software-mansion/react-native-screens/tree/3.29.0)
 
 ## Installation and Usage
 
