@@ -16,16 +16,37 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 1.1304.1   | 0.72       |
+| 1.1313.0   | 0.77       |
+
 #### **npm**
+
+v1.1304.1
 
 ```bash
 npm install --save react-native-calendars@1.1304.1
 ```
 
+v1.1313.0
+
+```bash
+npm install --save react-native-calendars@1.1313.0
+```
+
 #### **yarn**
+
+v1.1304.1
 
 ```bash
 yarn install --react-native-calendars@1.1304.1
+```
+
+v1.1313.0
+
+```bash
+yarn install --react-native-calendars@1.1313.0
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -201,6 +222,11 @@ export default MySvgComponent;
 | onPressArrowRight                 | Handler which gets executed when press right arrow. It receive a callback to go to the next month | function               | no       | All      | yes               |
 | renderArrow                 | Replace default arrows with custom ones (direction: 'left','right') | function               | no       | All      | yes               |
 | renderHeader              | Replace default title with custom one                             | function               | no       | All      | yes               |
+| firstDay | Determines the first day of the week | function | no | All | yes |
+| displayLoadingIndicator | Shows a loading indicator when data is being fetched or processed | function | no | All | yes |
+| showWeekNumbers | Displays week numbers alongside the calendar | boolean | no | All | yes |
+
+
 
 
 ### CalendarList 
@@ -214,6 +240,7 @@ export default MySvgComponent;
 | calendarWidth                 | Used when calendar scroll is horizontal, (when pagingEnabled = false) | number               | no       | All      | yes               |
 | staticHeader                 | Whether to use a fixed header that doesn't scroll (when horizontal = true) | boolean               | no       | All      | yes               |
 | showScrollIndicator                 | Whether to enable or disable vertical / horizontal scroll indicator | boolean               | no       | All      | yes               |
+| contentContainerStyle | Customizes the style of the CalendarList content container | ViewStyle | no | All | yes |
 
 ### CalendarProvider 
 
@@ -228,8 +255,9 @@ export default MySvgComponent;
 | disabledOpacity                 | The opacity for the disabled today button (0-1) | number               | no       | All      | yes               |
 | onDateChanged            | Handler which gets executed when the date changes                           | function | no       | All      | yes               |
 | onMonthChange            | Handler which gets executed when the month changes changes                           | function | no       | All      | yes               |
+| disableAutoDaySelection | Automatic selection of the initial date when the calendar is initialized | boolean | no | All | yes |
 
-### ExpandableCalendar 
+### ExpandableCalendar A
 
 | Name                     | Description                                                                                                | Type                 | Required | Platform | HarmonyOS Support |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------- | -------- | -------- | ----------------- |
