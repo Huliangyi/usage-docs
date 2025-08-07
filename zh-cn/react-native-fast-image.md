@@ -15,8 +15,15 @@
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-fast-image)
 
 ## 安装与使用
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 8.6.3    |[@react-native-oh-tpl/react-native-fast-image Releases](https://github.com/react-native-oh-library/react-native-fast-image/releases)| 0.72       |
+| 8.6.4    |[@react-native-oh-tpl/react-native-fast-image Releases]()     | 0.77       |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-fast-image Releases](https://github.com/react-native-oh-library/react-native-fast-image/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
+
 
 > [!WARNING] react-native-fast-image组件在运行时会默认开启app.setImangeCacheCount 申请内存，可以通过globalThis.IsSetImageRawDataCacheSize赋值进行关闭，关闭后图片比较多时会影响解码速度，可以通过在业务逻辑自定义app.setImangeCacheCount 内存申请，提高解码速度，[参考连接](https://github.com/react-native-oh-library/react-native-fast-image/blob/sig/harmony/fast_image/src/main/ets/FastImagePackage.ts)。
 
@@ -27,13 +34,21 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-fast-image
+#v8.6.3
+npm install @react-native-oh-tpl/react-native-fast-image@8.6.3
+
+#v8.6.4
+npm install @react-native-oh-tpl/react-native-fast-image@8.6.4
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-fast-image
+#v8.6.3
+yarn add @react-native-oh-tpl/react-native-fast-image@8.6.3
+
+#v8.6.4
+yard add @react-native-oh-tpl/react-native-fast-image@8.6.4
 ```
 
 <!-- tabs:end -->
