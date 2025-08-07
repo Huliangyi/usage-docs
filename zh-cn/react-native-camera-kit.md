@@ -18,23 +18,37 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 14.0.1     | [@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72       |
+| 15.1.0     | [@react-native-ohos/react-native-camera-kit Releases]()      | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
-
 
 <!-- tabs:start -->
 
 ####  npm
 
 ```bash
+# V14.0.1
 npm install @react-native-oh-tpl/react-native-camera-kit
+
+# V15.1.0
+npm install @react-native-ohos/react-native-camera-kit
 ```
 
 #### yarn
 
 ```bash
+# V14.0.1
 yarn add @react-native-oh-tpl/react-native-camera-kit
+
+# V15.1.0
+yarn add @react-native-ohos/react-native-camera-kit
 ```
 
 <!-- tabs:end -->
@@ -191,10 +205,21 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V14.0.1
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-camera-kit": "file:../../node_modules/@react-native-oh-tpl/react-native-camera-kit/harmony/camera_kit.har"
+  }
+```
+
+- V15.1.0
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-camera-kit": "file:../../node_modules/@react-native-ohos/react-native-camera-kit/harmony/camera_kit.har"
   }
 ```
 
@@ -217,7 +242,11 @@ ohpm install
 
 ```diff
   ...
+// V14.0.1
 + import { RTNCameraKitView } from "@react-native-oh-tpl/react-native-camera-kit";
+
+// V15.1.0
++ import { RTNCameraKitView } from "@react-native-ohos/react-native-camera-kit";
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -246,7 +275,11 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 
 ```diff
   ...
+// V14.0.1
 + import { RTNCameraKitPackage } from "@react-native-oh-tpl/react-native-camera-kit/ts";
+
+// V15.1.0
++ import { RTNCameraKitPackage } from "@react-native-ohos/react-native-camera-kit/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -275,7 +308,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 14.0.1     | [@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72       |
+| 15.1.0     | [@react-native-ohos/react-native-camera-kit Releases]()      | 0.77       |
 
 ### 权限要求
 
@@ -398,6 +436,7 @@ ohpm install
 | laserColor  | Color of barcode scanner laser visualization. Default: `red`     | string | no       | All | yes               |
 | frameColor  | Color of barcode scanner frame visualization. Default: `yellow`     | string | no       | All | yes               |
 | onReadCode  | Callback when scanner successfully reads barcode. Returned event contains `codeStringValue`. Default: `null`. Ex: `onReadCode={(event) => console.log(event.nativeEvent.codeStringValue)}     | Function | no       | All | yes               |
+| barcodeFrameSize | Frame size of barcode scanner. Default: `{ width: 300, height: 150 }` | object | no | All | yes |
 
 ## 静态方法
 

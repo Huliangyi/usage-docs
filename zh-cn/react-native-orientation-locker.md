@@ -16,23 +16,37 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-orientation-locker Releases](https://github.com/react-native-oh-library/react-native-orientation-locker/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.7.0      | [@react-native-oh-library/react-native-orientation-locker Releases](https://github.com/react-native-oh-library/react-native-orientation-locker/releases) | 0.72       |
+| 1.7.0      | [@react-native-ohos/react-native-orientation-locker Releases]() | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
-
 
 <!-- tabs:start -->
 
 ####  npm
 
 ```bash
+# V1.7.0
 npm install @react-native-oh-tpl/react-native-orientation-locker
+
+# V1.7.0
+npm install @react-native-ohos/react-native-orientation-locker
 ```
 
 #### yarn
 
 ```bash
+# V1.7.0
 yarn add @react-native-oh-tpl/react-native-orientation-locker
+
+# V1.7.0
+yarn add @react-native-ohos/react-native-orientation-locker
 ```
 
 <!-- tabs:end -->
@@ -241,10 +255,21 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V1.7.0
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-orientation-locker":"file:../../node_modules/@react-native-oh-tpl/react-native-orientation-locker/harmony/orientation_locker.har"
+  }
+```
+
+- V1.7.0
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-orientation-locker":"file:../../node_modules/@react-native-ohos/react-native-orientation-locker/harmony/orientation_locker.har"
   }
 ```
 
@@ -263,10 +288,21 @@ ohpm install
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V1.7.0
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-orientation-locker":"file:../../node_modules/@react-native-oh-tpl/react-native-orientation-locker/harmony/orientation_locker"
+  }
+```
+
+- V1.7.0
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-orientation-locker":"file:../../node_modules/@react-native-ohos/react-native-orientation-locker/harmony/orientation_locker"
   }
 ```
 
@@ -283,7 +319,12 @@ ohpm install --no-link
 
 ```diff
   ...
+// V1.7.0  
 + import { RNOrientationLockerPackage } from '@react-native-oh-tpl/react-native-orientation-locker/ts';
+
+// V1.7.0
++ import { RNOrientationLockerPackage } from '@react-native-ohos/react-native-orientation-locker/ts';
+
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
@@ -311,12 +352,17 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-orientation-locker Releases](https://github.com/react-native-oh-library/react-native-orientation-locker/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.7.0      | [@react-native-oh-library/react-native-orientation-locker Releases](https://github.com/react-native-oh-library/react-native-orientation-locker/releases) | 0.72       |
+| 1.7.0      | [@react-native-ohos/react-native-orientation-locker Releases]() | 0.77       |
 
 本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
-2. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+2. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71; 
 
 ### 权限要求
 由于此库获取加速度传感器的数据，使用时需要配置对应的权限，权限需配置在entry/src/main目录下module.json5 中添加如下权限:
