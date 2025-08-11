@@ -8,10 +8,12 @@
 
 该第三方库的仓库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/push-notification-ios`，具体版本所属关系如下：
 
-| Version                    | Package Name                                      | Repository         | Release                    |
-|----------------------------| ------------------------------------------------- | ------------------ | -------------------------- |
-| <= 1.11.0-0.1.3@deprecated | @react-native-oh-tpl/push-notification-ios | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases) |
-| > 1.11.0                   | @react-native-ohos/push-notification-ios   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_ios) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) |
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+| <= 1.11.0-0.1.3@deprecated | @react-native-oh-tpl/push-notification-ios | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases)| 0.72 |
+|  > 1.11.0                   | @react-native-ohos/push-notification-ios   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_ios) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72/0.77 |
+
+
 
 ## 1. 安装与使用
 
@@ -22,12 +24,20 @@
 #### **npm**
 
 ```bash
+#v1.11.0
+npm install @react-native-oh-tpl/push-notification-ios
+
+#v1.11.1
 npm install @react-native-ohos/push-notification-ios
 ```
 
 #### **yarn**
 
 ```bash
+#v1.11.0
+yarn add @react-native-oh-tpl/push-notification-ios
+
+#v1.11.1
 yarn add @react-native-ohos/push-notification-ios
 ```
 
@@ -195,7 +205,13 @@ export const App = () => {
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+- V1.11.0
+```json
+"dependencies": {
+    "@react-native-ohos/push-notification-ios": "file:../../node_modules/@react-native-oh-tpl/push-notification-ios/harmony/push_notification.har"
+  }
+```
+- V1.11.1
 ```json
 "dependencies": {
     "@react-native-ohos/push-notification-ios": "file:../../node_modules/@react-native-ohos/push-notification-ios/harmony/push_notification.har"
@@ -223,6 +239,10 @@ ohpm install
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 
 # RNOH_BEGIN: manual_package_linking_1
+#V1.11.0
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/push-notification-ios/src/main/cpp" ./push_notification)
+
+#V1.11.1
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/push-notification-ios/src/main/cpp" ./push_notification)
 # RNOH_END: manual_package_linking_1
 
@@ -254,6 +274,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+  //V1.11.0
++ import { PushNotificationPackage } from '@react-native-oh-tpl/push-notification-ios/ts';
+
+  //V1.11.1
 + import { PushNotificationPackage } from '@react-native-ohos/push-notification-ios/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -270,6 +294,10 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ```diff
   ...
+//V1.11.0
++ import { PushNotificationModule } from '@react-native-oh-tpl/push-notification-ios/ts';
+
+//V1.11.1
 + import { PushNotificationModule } from '@react-native-ohos/push-notification-ios/ts';
   ...
 onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
@@ -294,7 +322,11 @@ ohpm install
 
 ### 3.1. 兼容性
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/push-notification-ios Releases](https://gitee.com/openharmony-sig/rntpc_ios/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+| <= 1.11.0-0.1.3@deprecated | @react-native-oh-tpl/push-notification-ios | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases)| 0.72 |
+|  > 1.11.0                   | @react-native-ohos/push-notification-ios   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_ios) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72/0.77 |
 
 ## 4. API
 
