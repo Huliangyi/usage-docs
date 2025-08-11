@@ -17,7 +17,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-image-marker Releases](https://github.com/react-native-oh-library/react-native-image-marker/releases)。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.2.6      | [@react-native-oh-tpl/react-native-image-marker Releases](https://github.com/react-native-oh-library/react-native-image-marker/releases) | 0.72       |
+| 1.2.7-rc.1 | [@react-native-ohos/react-native-image-marker Releases]()    | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -27,14 +34,30 @@
 
 #### **npm**
 
+\# V1.2.6
+
 ```bash
 npm install @react-native-oh-tpl/react-native-image-marker
 ```
 
+\# V1.2.7-rc.1
+
+```
+npm install @react-native-ohos/react-native-image-marker
+```
+
 #### **yarn**
+
+\# V1.2.6
 
 ```bash
 yarn add @react-native-oh-tpl/react-native-image-marker
+```
+
+\# V1.2.7-rc.1
+
+```
+yarn add @react-native-ohos/react-native-image-marker
 ```
 
 <!-- tabs:end -->
@@ -220,10 +243,21 @@ export const ImageMarkerText = () => {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V1.2.6
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-image-marker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-marker/harmony/image_marker.har"
+  }
+```
+
+- V1.2.7-rc.1
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-image-marker": "file:../../node_modules/@react-native-ohos/react-native-image-marker/harmony/image_marker.har"
   }
 ```
 
@@ -246,7 +280,11 @@ ohpm install
 
 ```diff
   ...
+// V1.2.6
 + import {RNImageMarkerPackage} from '@react-native-oh-tpl/react-native-image-marker/ts';
+
+// V1.2.7-rc.1
++ import {RNImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -276,7 +314,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-image-marker Releases](https://github.com/react-native-oh-library/react-native-image-marker/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.2.6      | [@react-native-oh-tpl/react-native-image-marker Releases](https://github.com/react-native-oh-library/react-native-image-marker/releases) | 0.72       |
+| 1.2.7-rc.1 | [@react-native-ohos/react-native-image-marker Releases]()    | 0.77       |
 
 ### 权限要求
 
