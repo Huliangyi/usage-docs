@@ -12,11 +12,18 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-pager-view)
+> [!TIP] [Github 地址](https://gitcode.com/openharmony-sig/rntpc_react-native-pager-view)
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-pager-view Releases](https://github.com/react-native-oh-library/react-native-pager-view/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.2.2      | [@react-native-oh-tpl/react-native-pager-view Releases](https://github.com/react-native-oh-library/react-native-pager-view/releases) | 0.72       |
+| 6.7.1      | [@react-native-ohos/react-native-pager-view Releases]()      | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# V6.2.2
 npm install @react-native-oh-tpl/react-native-pager-view
+
+# V6.7.1
+npm install @react-native-ohos/react-native-pager-view
 ```
 
 #### **yarn**
 
 ```bash
+# V6.2.2
 yarn add @react-native-oh-tpl/react-native-pager-view
+
+# V6.7.1
+yarn add @react-native-ohos/react-native-pager-view
 ```
 
 <!-- tabs:end -->
@@ -48,10 +63,10 @@ import PagerView from "react-native-pager-view";
 const MyPager = () => {
   return (
     <PagerView style={styles.pagerView} initialPage={0}>
-      <View key="1">
+      <View key="1" style={styles.page}>
         <Text>First page</Text>
       </View>
-      <View key="2">
+      <View key="2" style={styles.page}>
         <Text>Second page</Text>
       </View>
     </PagerView>
@@ -62,7 +77,15 @@ const styles = StyleSheet.create({
   pagerView: {
     flex: 1,
   },
+  page: {
+    justifyContent: 'center', 
+    alignItems: 'center',    
+    flex: 1,                 
+  },    
 });
+
+//export default App
+export default MyPager;
 ```
 
 ## Link
@@ -94,11 +117,23 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V6.2.2
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
     "@react-native-oh-tpl/react-native-pager-view": "file:../../node_modules/@react-native-oh-tpl/react-native-pager-view/harmony/pager_view.har"
+  }
+```
+
+- V6.7.1
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-pager-view": "file:../../node_modules/@react-native-ohos/react-native-pager-view/harmony/pager_view.har"
   }
 ```
 
@@ -137,7 +172,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: add_package_subdirectories
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V6.2.2
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-pager-view/src/main/cpp" ./pager_view)
+
+# V6.7.1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-pager-view/src/main/cpp" ./pager_view)
 # RNOH_END: add_package_subdirectories
 
 add_library(rnoh_app SHARED
@@ -149,7 +189,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: link_packages
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_pager_view )
++ target_link_libraries(rnoh_app PUBLIC rnoh_pager_view)
 # RNOH_END: link_packages
 ```
 
@@ -176,7 +216,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+// V6.2.2
 + import { ViewPagerPackage } from '@react-native-oh-tpl/react-native-pager-view/ts';
+  
+// V6.7.1
++ import { ViewPagerPackage } from '@react-native-ohos/react-native-pager-view/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -185,8 +229,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-
-
 
 ### 5.运行
 
@@ -207,7 +249,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-pager-view Releases](https://github.com/react-native-oh-library/react-native-pager-view/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.2.2      | [@react-native-oh-tpl/react-native-pager-view Releases](https://github.com/react-native-oh-library/react-native-pager-view/releases) | 0.72       |
+| 6.7.1      | [@react-native-ohos/react-native-pager-view Releases]()      | 0.77       |
 
 ## 属性
 
