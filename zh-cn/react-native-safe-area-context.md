@@ -12,11 +12,18 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-safe-area-context)
+> [!TIP] [Github 地址](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context)
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.7.4      | [@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) | 0.72       |
+| 5.1.0      | [@react-native-ohos/react-native-safe-area-context Releases]() | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# V4.7.4
 npm install @react-native-oh-tpl/react-native-safe-area-context
+
+# V5.1.0
+npm install @react-native-ohos/react-native-safe-area-context
 ```
 
 #### **yarn**
 
 ```bash
+# V4.7.4
 yarn add @react-native-oh-tpl/react-native-safe-area-context
+
+# V5.1.0
+yarn add @react-native-ohos/react-native-safe-area-context
 ```
 
 <!-- tabs:end -->
@@ -53,7 +68,7 @@ const App = () => {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <SafeAreaView style={{ flex: 1, backgroundColor: "red" }}>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
           <Text>hello</Text>
         </View>
       </SafeAreaView>
@@ -94,11 +109,23 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V4.7.4
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
     "@react-native-oh-tpl/react-native-safe-area-context": "file:../../node_modules/@react-native-oh-tpl/react-native-safe-area-context/harmony/safe_area.har"
+  }
+```
+
+- V5.1.0
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"
   }
 ```
 
@@ -120,7 +147,7 @@ ohpm install
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
-```diff
+​```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -138,7 +165,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V4.7.4
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-context/src/main/cpp" ./safe-area)
+
+# V5.1.0
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-safe-area-context/src/main/cpp" ./safe-area)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -181,8 +214,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-
+// V4.7.4
 + import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-context/ts';
+
+// V5.1.0
++ import {SafeAreaViewPackage} from '@react-native-ohos/react-native-safe-area-context/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -209,7 +245,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.7.4      | [@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) | 0.72       |
+| 5.1.0      | [@react-native-ohos/react-native-safe-area-context Releases]() | 0.77       |
 
 ## 属性
 
@@ -249,7 +290,7 @@ Note that providers should not be inside a View that is animated with Animated o
 | useSafeAreaInsets  | Returns the safe area insets of the nearest provider.         | object   | no       | All      | yes   |
 | useSafeAreaFrame  | Returns the frame of the nearest provider. This can be used as an alternative to the Dimensions module.       | object | no       | All      | yes   |
 | SafeAreaInsetsContext  | React Context with the value of the safe area insets.         | object | no       | All      | yes  |
-| withSafeAreaInsets  | Higher order component that provides safe area insets as the insets prop.         | function | no       | All      | yes   |
+| withSafeAreaInsets  | Higher order component that provides safe area insets as the insets prop.<br/>V4.7.4:<br/> withSafeAreaInsets<T>(<br/>  WrappedComponent: React.ComponentType<T & WithSafeAreaInsetsProps>,<br/>): React.ForwardRefExoticComponent<<br/>  React.PropsWithoutRef<T> & React.RefAttributes<unknown><br/>><br/>V5.1.0:<br/>withSafeAreaInsets<T>(<br/>WrappedComponent: React.ComponentType<<br/>(React.PropsWithoutRef<T> \| T) & WithSafeAreaInsetsProps>,<br/>): React.ForwardRefExoticComponent<<br/>React.PropsWithoutRef<T> & React.RefAttributes<unknown>> | function | no       | All      | yes   |
 | SafeAreaFrameContext  | React Context with the value of the safe area frame.         | object | no       | All      | yes  |
 | initialWindowMetrics  | Insets and frame of the window on initial render. This can be used with the initialMetrics from SafeAreaProvider  | object | no       | All      | yes   |
 

@@ -16,7 +16,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/lottie-react-native Releases](https://github.com/react-native-oh-library/lottie-react-native/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.4.1      | [@react-native-oh-tpl/lottie-react-native Releases](https://github.com/react-native-oh-library/lottie-react-native/releases) | 0.72       |
+| 7.2.2      | [@react-native-ohos/lottie-react-native Releases]()          | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# V6.4.1
 npm install @react-native-oh-tpl/lottie-react-native
+
+# V7.2.2
+npm install @react-native-ohos/lottie-react-native
 ```
 
 #### **yarn**
 
 ```bash
+# V6.4.1
 yarn add @react-native-oh-tpl/lottie-react-native
+
+# V7.2.2
+yarn add @react-native-ohos/lottie-react-native
 ```
 
 <!-- tabs:end -->
@@ -92,10 +107,21 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V6.4.1
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/lottie-react-native": "file:../../node_modules/@react-native-oh-tpl/lottie-react-native/harmony/lottie.har"
+  }
+```
+
+- V7.2.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/lottie-react-native": "file:../../node_modules/@react-native-ohos/lottie-react-native/harmony/lottie.har"
   }
 ```
 
@@ -134,7 +160,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V6.4.1
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/lottie-react-native/src/main/cpp" ./lottie)
+
+# V7.2.2
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/lottie-react-native/src/main/cpp" ./lottie)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -174,7 +206,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+  
+# V6.4.1
 + import {LottieAnimationViewPackage} from '@react-native-oh-tpl/lottie-react-native/ts';
+
+# V7.2.2
++ import {LottieAnimationViewPackage} from '@react-native-ohos/lottie-react-native/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -189,7 +226,11 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ```diff
   ...
+# V6.4.1
 + import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-oh-tpl/lottie-react-native"
+
+# V7.2.2
++ import { LottieAnimationView, LOTTIE_TYPE } from "@react-native-ohos/lottie-react-native"
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -237,7 +278,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/lottie-react-native Releases](https://github.com/react-native-oh-library/lottie-react-native/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.4.1      | [@react-native-oh-tpl/lottie-react-native Releases](https://github.com/react-native-oh-library/lottie-react-native/releases) | 0.72       |
+| 7.2.2      | [@react-native-ohos/lottie-react-native Releases]()          | 0.77       |
 
 ### 权限要求
 
@@ -263,30 +309,31 @@ rawfile 路径：`entry/src/main/resources/rawfile`
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name               | Description                                                                                                                                                                                                                                                                                                                                                    | Type                                        | Default   | Required | Platform              | HarmonyOS Support |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | --------- | -------- | --------------------- |-------------------|
-| source             | Mandatory - The source of animation. Can be referenced as a local asset by a string, or remotely with an object with a uri property, or it can be an actual JS object of an animation, obtained (for example) with something like require('../path/to/animation.json')                                                                                         | string\| AnimationObject \| { uri: string } | None      | Yes      | All                   | Yes               |
-| progress           | A number between 0 and 1. This number represents the normalized progress of the animation. If you update this prop, the animation will correspondingly update to the frame at that progress value. This prop is not required if you are using the imperative API.                                                                                              | number                                      | 0         | No       | iOS, Android, Windows | Yes               |
-| speed              | The speed the animation will progress. Sending a negative value will reverse the animation                                                                                                                                                                                                                                                                     | number                                      | 1         | No       | All                   | Yes               |
-| duration           | The duration of the animation in ms. Takes precedence over speed when set. This only works when source is an actual JS object of an animation.                                                                                                                                                                                                                 | number                                      | undefined | No       | iOS, Android, Windows | Yes               |
-| loop               | A boolean flag indicating whether or not the animation should loop.                                                                                                                                                                                                                                                                                            | boolean                                     | true      | No       | All                   | Yes               |
-| autoPlay           | A boolean flag indicating whether or not the animation should start automatically when mounted. This only affects the imperative API.                                                                                                                                                                                                                          | boolean                                     | false     | No       | All                   | Yes               |
-| resizeMode         | Determines how to resize the animated view when the frame doesn't match the raw image dimensions. Supports cover, contain and center.                                                                                                                                                                                                                          | 'cover'\| 'contain' \| 'center'             | contain   | No       | iOS, Android, Windows | Yes               |
-| style              | Style attributes for the view, as expected in a standard View, aside from border styling                                                                                                                                                                                                                                                                       | StyleProp<ViewStyle>                        | None      | No       | iOS, Android, Windows | Yes               |
-| webStyle           | Style attributes for the view, it uses CSSProperties.                                                                                                                                                                                                                                                                                                          | CSSProperties                               | None      | No       | Web                   | No                |
-| imageAssetsFolder  | Needed for Android and HarmonyOS to work properly with assets, iOS will ignore it.                                                                                                                                                                                                                                                                             | string                                      | None      | No       | Android               | Yes               |
-| useNativeLooping   | Only Windows. When enabled, uses platform-level looping to improve smoothness, but onAnimationLoop will not fire and changing the loop prop will reset playback rather than finishing gracefully.                                                                                                                                                              | boolean                                     | false     | No       | Windows               | No                |
-| onAnimationLoop    | Only Windows and Web. A callback function invoked when the animation loops.                                                                                                                                                                                                                                                                                    | callback                                    | None      | No       | Windows, Web          | No                |
-| onAnimationFinish  | A callback function which will be called when animation is finished. This callback is called with a boolean isCancelled argument, indicating if the animation actually completed playing, or if it was cancelled, for instance by calling play() or reset() while is was still playing. Note that this callback will be called only when loop is set to false. | callback                                    | None      | No       | All                   | Yes               |
-| onAnimationFailure | A callback function which will be called if an error occurs while working with the animation (loading, running, etc). This callback is called with a string error argument, which contains the error message that occured.                                                                                                                                     | callback                                    | None      | No       | All                   | Yes               |
-| onAnimationLoaded  | A callback function which will be called when animation is done loading. This callback is called with no parameters.                                                                                                                                                                                                                                           | callback                                    | None      | No       | All                   | Yes               |
-| renderMode         | a String flag to set whether or not to render with HARDWARE or SOFTWARE acceleration                                                                                                                                                                                                                                                                           | 'AUTOMATIC'\| 'HARDWARE' \| 'SOFTWARE'      | AUTOMATIC | No       | iOS, Android          | No                |
-| cacheComposition   | Only Android and HarmonyOS, a boolean flag indicating whether or not the animation should do caching.                                                                                                                                                                                                                                                          | boolean                                     | true      | No       | Android               | Yes               |
-| colorFilters       | An array of objects denoting layers by KeyPath and a new color filter value (as hex string).                                                                                                                                                                                                                                                                   | Array<ColorFilter>                          | []        | No       | iOS, Android, Windows | Yes               |
-| textFiltersAndroid | Only Android, an array of objects denoting text values to find and replace.                                                                                                                                                                                                                                                                                    | Array<TextFilterAndroid>                    | []        | No       | Android               | No                |
-| textFiltersIOS     | Only iOS, an array of objects denoting text layers by KeyPath and a new string value.                                                                                                                                                                                                                                                                          | Array<TextFilterIOS>                        | []        | No       | iOS                   | No                |
-| hover              | Only Web, a boolean denoting whether to play on mouse hover.                                                                                                                                                                                                                                                                                                   | boolean                                     | false     | No       | Web                   | No                |
-| direction          | Only Web a number from 1 or -1 denoting playing direction.                                                                                                                                                                                                                                                                                                     | 1\| -1                                      | 1         | No       | Web                   | No                |
+| Name                                   | Description                                                  | Type                                        | Default   | Required | Platform              | HarmonyOS Support |
+| -------------------------------------- | ------------------------------------------------------------ | ------------------------------------------- | --------- | -------- | --------------------- | ----------------- |
+| source                                 | Mandatory - The source of animation. Can be referenced as a local asset by a string, or remotely with an object with a uri property, or it can be an actual JS object of an animation, obtained (for example) with something like require('../path/to/animation.json') | string\| AnimationObject \| { uri: string } | None      | Yes      | All                   | Yes               |
+| progress                               | A number between 0 and 1. This number represents the normalized progress of the animation. If you update this prop, the animation will correspondingly update to the frame at that progress value. This prop is not required if you are using the imperative API. | number                                      | 0         | No       | iOS, Android, Windows | Yes               |
+| speed                                  | The speed the animation will progress. Sending a negative value will reverse the animation | number                                      | 1         | No       | All                   | Yes               |
+| duration                               | The duration of the animation in ms. Takes precedence over speed when set. This only works when source is an actual JS object of an animation. | number                                      | undefined | No       | iOS, Android, Windows | Yes               |
+| loop                                   | A boolean flag indicating whether or not the animation should loop. | boolean                                     | true      | No       | All                   | Yes               |
+| autoPlay                               | A boolean flag indicating whether or not the animation should start automatically when mounted. This only affects the imperative API. | boolean                                     | false     | No       | All                   | Yes               |
+| resizeMode                             | Determines how to resize the animated view when the frame doesn't match the raw image dimensions. Supports cover, contain and center. | 'cover'\| 'contain' \| 'center'             | contain   | No       | iOS, Android, Windows | Yes               |
+| style                                  | Style attributes for the view, as expected in a standard View, aside from border styling | StyleProp<ViewStyle>                        | None      | No       | iOS, Android, Windows | Yes               |
+| webStyle                               | Style attributes for the view, it uses CSSProperties.        | CSSProperties                               | None      | No       | Web                   | No                |
+| imageAssetsFolder                      | Needed for Android and HarmonyOS to work properly with assets, iOS will ignore it. | string                                      | None      | No       | Android               | Yes               |
+| useNativeLooping                       | Only Windows. When enabled, uses platform-level looping to improve smoothness, but onAnimationLoop will not fire and changing the loop prop will reset playback rather than finishing gracefully. | boolean                                     | false     | No       | Windows               | No                |
+| onAnimationLoop                        | Only Windows and Web. A callback function invoked when the animation loops. | callback                                    | None      | No       | Windows, Web          | No                |
+| onAnimationFinish                      | A callback function which will be called when animation is finished. This callback is called with a boolean isCancelled argument, indicating if the animation actually completed playing, or if it was cancelled, for instance by calling play() or reset() while is was still playing. Note that this callback will be called only when loop is set to false. | callback                                    | None      | No       | All                   | Yes               |
+| onAnimationFailure                     | A callback function which will be called if an error occurs while working with the animation (loading, running, etc). This callback is called with a string error argument, which contains the error message that occured. | callback                                    | None      | No       | All                   | Yes               |
+| onAnimationLoaded                      | A callback function which will be called when animation is done loading. This callback is called with no parameters. | callback                                    | None      | No       | All                   | Yes               |
+| renderMode                             | a String flag to set whether or not to render with HARDWARE or SOFTWARE acceleration | 'AUTOMATIC'\| 'HARDWARE' \| 'SOFTWARE'      | AUTOMATIC | No       | iOS, Android          | No                |
+| cacheComposition                       | Only Android and HarmonyOS, a boolean flag indicating whether or not the animation should do caching. | boolean                                     | true      | No       | Android               | Yes               |
+| colorFilters                           | An array of objects denoting layers by KeyPath and a new color filter value (as hex string). | Array<ColorFilter>                          | []        | No       | iOS, Android, Windows | Yes               |
+| textFiltersAndroid                     | Only Android, an array of objects denoting text values to find and replace. | Array<TextFilterAndroid>                    | []        | No       | Android               | No                |
+| textFiltersIOS                         | Only iOS, an array of objects denoting text layers by KeyPath and a new string value. | Array<TextFilterIOS>                        | []        | No       | iOS                   | No                |
+| hover                                  | Only Web, a boolean denoting whether to play on mouse hover. | boolean                                     | false     | No       | Web                   | No                |
+| direction                              | Only Web a number from 1 or -1 denoting playing direction.   | 1\| -1                                      | 1         | No       | Web                   | No                |
+| enableSafeModeAndroid<sup>7.2.2+</sup> | A boolean flag to enable safe mode which wraps the draw call with a try catch on Android | props                                       | None      | No       | All                   | No                |
 
 ## 静态方法 (Imperative API)
 
@@ -294,12 +341,12 @@ rawfile 路径：`entry/src/main/resources/rawfile`
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name   | Description                                                                                                                                                                             | Type     | Required | Platform | HarmonyOS Support |
-| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
+| Name   | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
+| ------ | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
 | play   | Play the animation all the way through, at the speed specified as a prop. It can also play a section of the animation (not available on web) when called as play(startFrame, endFrame). | function | No       | All      | Yes               |
-| reset  | Reset the animation back to 0 progress.                                                                                                                                                 | function | No       | All      | Yes               |
-| pause  | Pauses the animation.                                                                                                                                                                   | function | No       | All      | Yes               |
-| resume | Resumes the paused animation.                                                                                                                                                           | function | No       | All      | Yes               |
+| reset  | Reset the animation back to 0 progress.                      | function | No       | All      | Yes               |
+| pause  | Pauses the animation.                                        | function | No       | All      | Yes               |
+| resume | Resumes the paused animation.                                | function | No       | All      | Yes               |
 
 ## 遗留问题
 
@@ -310,4 +357,3 @@ rawfile 路径：`entry/src/main/resources/rawfile`
 ## 开源协议
 
 本项目基于 [Apache License 2.0](https://github.com/lottie-react-native/lottie-react-native/blob/master/LICENSE) ，请自由地享受和参与开源。
-

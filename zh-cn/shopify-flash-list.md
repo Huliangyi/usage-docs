@@ -16,20 +16,35 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/flash-list Releases](https://github.com/react-native-oh-library/flash-list/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.6.3      | [@react-native-oh-tpl/flash-list Releases](https://github.com/react-native-oh-library/flash-list/releases) | 0.72       |
+| 1.8.2      | [@react-native-ohos/flash-list Releases]()                   | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
 ```bash
+# V1.6.3
 npm install @react-native-oh-tpl/flash-list
+
+# V1.8.2
+npm install @react-native-ohos/flash-list
 ```
 
 #### **yarn**
 
 ```bash
+# V1.6.3
 yarn add @react-native-oh-tpl/flash-list
+
+# V1.8.2
+yarn add @react-native-ohos/flash-list
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -73,7 +88,7 @@ const MyList = () => {
 {
   ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "file:./../node_modules/react-native-harmony/harmony/react_native_openharmony.har"
   }
 }
 ```
@@ -91,10 +106,21 @@ const MyList = () => {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V1.6.3
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/flash-list": "file:../../node_modules/@react-native-oh-tpl/flash-list/harmony/flash_list.har"
+  }
+```
+
+- V1.8.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../../node_modules/react-native-harmony/harmony/react_native_openharmony.har",
+    "@react-native-ohos/flash-list": "file:../../node_modules/@react-native-ohos/flash-list/harmony/flash_list.har"
   }
 ```
 
@@ -133,7 +159,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V1.6.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/flash-list/src/main/cpp" ./flash-list)
+
+# V1.8.2
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/flash-list/src/main/cpp" ./flash-list)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -189,7 +221,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/flash-list Releases](https://github.com/react-native-oh-library/flash-list/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.6.3      | [@react-native-oh-tpl/flash-list Releases](https://github.com/react-native-oh-library/flash-list/releases) | 0.72       |
+| 1.8.2      | [@react-native-ohos/flash-list Releases]()                   | 0.77       |
 
 ## 属性
 
@@ -251,6 +288,7 @@ ohpm install
 | scrollToIndex                   | Scroll to a given index.                                                                                                                                      | function | No       | All      | Yes               |
 | scrollToItem                    | Scroll to a given item.                                                                                                                                       | function | No       | All      | Yes              |
 | scrollToOffset                  | Scroll to a specific content pixel offset in the list.                                                                                                        | function | No       | All      | Yes              |
+| recomputeViewableItems<sup>1.8.2</sup> | Retriggers viewability calculations. Useful to imperatively trigger viewability calculations. | function | No | All | Yes |
 
 ## 遗留问题
 
