@@ -6,10 +6,14 @@
 
 本项目基于 [react-native-fs@2.20.0](https://github.com/itinance/react-native-fs/tree/v2.20.0) 开发。
 
-| Version                     | Package Name                         | Repository                                                                       | Release                                                                                            |
-| --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) |
-| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_react-native-fs/releases)                 |
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+| <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72 |
+|  >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.77 |
+
+
+
+
 
 ## 1. 安装与使用
 
@@ -20,12 +24,19 @@
 #### npm
 
 ```bash
+# <= V2.20.0-0.1.14
+npm install @react-native-oh-tpl/react-native-fs
+# >= V2.20.1
 npm install @react-native-ohos/react-native-fs
 ```
 
 #### yarn
 
 ```bash
+# <= V2.20.0-0.1.14
+yarn add @react-native-oh-tpl/react-native-fs
+
+# >= V2.20.1
 yarn add @react-native-ohos/react-native-fs
 ```
 
@@ -173,7 +184,7 @@ ohpm install
 
 ### 2.3. 配置 CMakeLists 和引入 RNFSPackage
 
-> [!TIP] 版本 v2.20.1 及以上需要
+> [!TIP] 版本 V2.20.1 及以上需要
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
