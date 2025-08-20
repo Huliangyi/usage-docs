@@ -16,22 +16,40 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-picker Releases](https://github.com/react-native-oh-library/react-native-picker/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.4.0    | [@react-native-oh-tpl/react-native-picker Releases](https://github.com/react-native-oh-library/react-native-picker/releases)  | 0.72       |
+| 4.4.1    | [@react-native-ohos/react-native-picker Releases]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
+
+
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+# V4.4.0
 npm install @react-native-oh-tpl/react-native-picker
+
+# V4.4.1
+npm install @react-native-ohos/react-native-picker
 ```
 
 #### **yarn**
 
 ```bash
+# V4.4.0
 yarn add @react-native-oh-tpl/react-native-picker
+
+# V4.4.1
+yarn add @react-native-ohos/react-native-picker
 ```
 
 <!-- tabs:end -->
@@ -108,7 +126,15 @@ const MyPicker = () => {
 };
 
 export default MyPicker;
+
+
 ```
+##  使用 Codegen
+
+> [!TIP] V4.4.1 不需要执行 Codegen。
+
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](https://gitee.com/react-native-oh-library/usage-docs/blob/39316eccca7657d77dfdc9e90cfbf64e6a7713f3/zh-cn/codegen.md)。
+
 ## Link
 
 目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
@@ -139,13 +165,20 @@ export default MyPicker;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V4.4.0
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-picker/harmony/picker.har"
   }
 ```
-
+- V4.4.1
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-picker": "file:../../node_modules/@react-native-ohos/react-native-picker/harmony/picker.har"
+  }
+```
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
@@ -181,7 +214,11 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+# V4.4.0
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-picker/src/main/cpp" ./picker)
+
+# V4.4.1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-picker/src/main/cpp" ./picker)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -195,7 +232,11 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
+# V4.4.0
 + target_link_libraries(rnoh_app PUBLIC rnoh_native_picker)
+
+# V4.4.1
++ target_link_libraries(rnoh_app PUBLIC rnoh_picker)
 # RNOH_END: manual_package_linking_2
 ```
 
@@ -221,10 +262,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ### 4.在 ArkTs 侧引入 PickerViewPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
 ```diff
   ...
+  // V4.4.0
 + import { PickerViewPackage } from "@react-native-oh-tpl/react-native-picker/ts"
+  // V4.4.1
++ import { PickerViewPackage } from "@react-native-ohos/react-native-picker/ts"
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -232,7 +275,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-
 ### 5.运行
 
 点击右上角的 `sync` 按钮
@@ -252,7 +294,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-picker Releases](https://github.com/react-native-oh-library/react-native-picker/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.4.0    | [@react-native-oh-tpl/react-native-picker Releases](https://github.com/react-native-oh-library/react-native-picker/releases)  | 0.72       |
+| 4.4.1    | [@react-native-ohos/react-native-picker Releases]()     | 0.77       |
 
 
 ## 属性
