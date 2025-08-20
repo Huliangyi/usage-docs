@@ -24,13 +24,13 @@
 #### **npm**
 
 ```bash
-npm install react-native-gifted-chat@2.4.0
+npm install react-native-gifted-chat@2.8.1
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-gifted-chat@2.4.0
+yarn add react-native-gifted-chat@2.8.1
 ```
 
 <!-- tabs:end -->
