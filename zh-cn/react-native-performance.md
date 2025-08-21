@@ -18,7 +18,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+| 5.1.2-0.0.3 | [@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72       |
+| 5.1.3       | [@react-native-ohos/react-native-performance Releases]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,21 @@
 #### **npm**
 
 ```bash
+#5.1.2-0.0.3
 npm install @react-native-oh-tpl/react-native-performance
+
+#5.1.3
+npm install @react-native-ohos/react-native-performance
 ```
 
 #### **yarn**
 
 ```bash
+#5.1.2-0.0.3
 yarn add @react-native-oh-tpl/react-native-performance
+
+#5.1.3
+yarn add @react-native-ohos/react-native-performance
 ```
 
 <!-- tabs:end -->
@@ -195,6 +210,8 @@ const styles = StyleSheet.create({
 ```
 ## 使用 Codegen
 
+> [!TIP] V5.1.3 不需要执行 Codegen。
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
@@ -227,10 +244,21 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V5.1.2-0.0.3
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-performance": "file:../../node_modules/@react-native-oh-tpl/react-native-performance/harmony/react_native_performance.har"
+  }
+```
+
+- V5.1.3
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-performance": "file:../../node_modules/@react-native-ohos/react-native-performance/harmony/react_native_performance.har"
   }
 ```
 
@@ -253,7 +281,10 @@ ohpm install
 
 ```diff
   ...
+  //5.1.2-0.0.3
 + import {RNPerformancePackage} from '@react-native-oh-tpl/react-native-performance/ts';
+  //5.1.3
++ import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -282,7 +313,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+| 5.1.2-0.0.3 | [@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72       |
+| 5.1.3       | [@react-native-ohos/react-native-performance Releases]()     | 0.77       |
 
 ## Performance
 

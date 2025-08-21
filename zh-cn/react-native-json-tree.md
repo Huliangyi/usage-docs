@@ -19,13 +19,13 @@
 #### **npm**
 
 ```bash
-npm install react-native-json-tree@^1.3.0
+npm install react-native-json-tree@^1.5.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-json-tree@^1.3.0
+yarn add react-native-json-tree@^1.5.0
 ```
 
 <!-- tabs:end -->

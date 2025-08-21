@@ -23,13 +23,13 @@
 #### npm
 
 ```bash
-npm install react-native-linear-gradient-text@1.2.8
+npm install react-native-linear-gradient-text@1.2.12
 ```
 
 #### yarn
 
 ```bash
-yarn add react-native-linear-gradient-text@1.2.8
+yarn add react-native-linear-gradient-text@1.2.12
 ```
 
 <!-- tabs:end -->
