@@ -215,6 +215,7 @@ ohpm install
 | Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
 | ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
 |<= 3.0.0-0.5.0@deprecated | @react-native-oh-tpl/react-native-linear-gradient | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases)  | 0.72 |
+|  > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72 |
 |  > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77 |
 
 ## 4. 属性
