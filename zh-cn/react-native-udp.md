@@ -173,6 +173,10 @@ export default App;
 
 ## 使用 Codegen
 
+> [!TIP]  V4.1.8 不需要执行 Codegen。
+
+
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
