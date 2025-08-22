@@ -10,6 +10,7 @@
 | Version                     | Package Name                         | Repository                                                                       | Release                                                                                            | 支持RN版本 |
 | --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
 | <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72 |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.72 |
 | >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.77 |
 
 
@@ -297,7 +298,8 @@ ohpm install
 | Version                     | Package Name                         | Repository                                                                       | Release                                                                                            | 支持RN版本 |
 | --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
 | <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72 |
-| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.77 |            |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.72 |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.77 |
 
 ## 4. 静态方法
 

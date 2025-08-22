@@ -16,7 +16,12 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+| 三方库版本 | 发布信息                                                     | 支持RN版本 | 
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.8.0     | [@react-native-oh-tpl/react-native-view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) | 0.72       |
+| 3.8.1    | [@react-native-ohos/react-native-view-shot Releases]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +30,21 @@
 #### **npm**
 
 ```bash
+# V3.8.0
 npm install @react-native-oh-tpl/react-native-view-shot
+
+# V3.8.1
+npm install @react-native-ohos/react-native-view-shot
 ```
 
 #### **yarn**
 
 ```bash
+# V3.8.0
 yarn add @react-native-oh-tpl/react-native-view-shot
+
+# V3.8.1
+yarn add @react-native-ohos/react-native-view-shot
 ```
 
 <!-- tabs:end -->
@@ -139,7 +152,7 @@ export function ViewShotDemo() {
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+ - V3.8.0
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -147,7 +160,14 @@ export function ViewShotDemo() {
     "@react-native-oh-tpl/react-native-view-shot": "file:../../node_modules/@react-native-oh-tpl/react-native-view-shot/harmony/view_shot.har"
   }
 ```
+ - V3.8.1
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
+    "@react-native-ohos/react-native-view-shot": "file:../../node_modules/@react-native-ohos/react-native-view-shot/harmony/view_shot.har"
+  }
+```
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
@@ -176,7 +196,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V3.8.0
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-view-shot/src/main/cpp" ./view-shot)
+
+# V3.8.1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-view-shot/src/main/cpp" ./view-shot)
+
 # RNOH_BEGIN: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -212,7 +238,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ### 4.在 ArkTs 侧引入 ViewShotPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
+- V3.8.0
 ```diff
   ...
 + import { ViewShotPackage } from '@react-native-oh-tpl/react-native-view-shot/ts';
@@ -224,6 +250,20 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+
+- V3.8.1
+```diff
+  ...
++ import { ViewShotPackage } from '@react-native-ohos/react-native-view-shot/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new ViewShotPackage(ctx),
+  ];
+}
+```
+
 ### 5.运行
 
 点击右上角的 `sync` 按钮
@@ -243,7 +283,13 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 | 
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.8.0     | [@react-native-oh-tpl/react-native-view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) | 0.72       |
+| 3.8.1    | [@react-native-ohos/react-native-view-shot Releases]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 ## 属性
 
