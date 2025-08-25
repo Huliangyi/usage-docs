@@ -18,7 +18,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-mail Releases](https://github.com/react-native-oh-library/react-native-mail/releases)，并下载适用版本的 tgz 包
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.1.1      | [@react-native-oh-tpl/react-native-mail Releases](https://github.com/react-native-oh-library/react-native-mail/releases) | 0.72       |
+| 6.1.2      | [@react-native-ohos/react-native-mail Releases]()            | 0.77       |
+
+并下载适用版本的 tgz 包
 
 进入到工程目录并输入以下命令：
 
@@ -29,13 +36,21 @@
 #### **npm**
 
 ```bash
+# V6.1.1
 npm install @react-native-oh-tpl/react-native-mail
+
+# V6.1.2
+npm install @react-native-ohos/react-native-mail
 ```
 
 #### **yarn**
 
 ```bash
+# V6.1.1
 yarn add @react-native-oh-tpl/react-native-mail
+
+# V6.1.2
+yarn add @react-native-ohos/react-native-mail
 ```
 
 <!-- tabs:end -->
@@ -141,10 +156,21 @@ export default class App extends Component {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V6.1.1
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-mail": "file:../../node_modules/@react-native-oh-tpl/react-native-mail/harmony/mail.har"
+  }
+```
+
+- V6.1.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-mail": "file:../../node_modules/@react-native-ohos/react-native-mail/harmony/mail.har"
   }
 ```
 
@@ -167,7 +193,11 @@ ohpm install
 
 ```diff
   ...
+// V6.1.1
 + import {RNMailPackage} from '@react-native-oh-tpl/react-native-mail/ts';
+
+// V6.1.2
++ import {RNMailPackage} from '@react-native-ohos/react-native-mail/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -196,7 +226,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-mail Releases](https://github.com/react-native-oh-library/react-native-mail/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.1.1      | [@react-native-oh-tpl/react-native-mail Releases](https://github.com/react-native-oh-library/react-native-mail/releases) | 0.72       |
+| 6.1.2      | [@react-native-ohos/react-native-mail Releases]()            | 0.77       |
 
 ## API
 
