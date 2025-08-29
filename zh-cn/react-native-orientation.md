@@ -16,23 +16,35 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.1.3      | [@react-native-oh-tpl/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72       |
+| 3.1.3      | @react-native-ohos/react-native-webview Releases             | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](https://gitee.com/react-native-oh-library/usage-docs/blob/000c9a56a4c5ed4e8bcc5c8a849ee18bba92a374/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
-
 
 <!-- tabs:start -->
 
 ####  npm
 
 ```bash
+# V3.1.3 0.72
 npm install @react-native-oh-tpl/react-native-orientation
+# V3.1.3 0.77
+npm install @react-native-ohos/react-native-orientation
 ```
 
 #### yarn
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-orientation
+# V3.1.3 0.72
+yarn install @react-native-oh-tpl/react-native-orientation
+# V3.1.3 0.77
+yarn install @react-native-ohos/react-native-orientation
 ```
 
 <!-- tabs:end -->
@@ -206,12 +218,25 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+* V3.1.3  0.72
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-orientation": "file:../../node_modules/@react-native-oh-tpl/react-native-orientation/harmony/rn_orientation.har"
   }
 ```
+
+* V3.1.3 0.77
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-orientation": "file:../../node_modules/@react-native-ohos/react-native-orientation/harmony/rn_orientation.har",
+  }
+```
+
+
 
 点击右上角的 `sync` 按钮
 
@@ -239,7 +264,10 @@ ohpm install --no-link
 
 ```diff
   ...
+  # V3.1.3 0.72
 + import { RNOrientationPackage } from '@react-native-oh-tpl/react-native-orientation/ts';
+  # V3.1.3 0.77
++ import { RNOrientationPackage } from '@react-native-ohos/react-native-orientation/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -268,7 +296,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息:
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.1.3      | [@react-native-oh-tpl/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72       |
+| 3.1.3      | @react-native-ohos/react-native-webview Releases             | 0.77       |
 
 ## API
 
