@@ -25,13 +25,13 @@
 #### **npm**
 
 ```bash
-npm install react-native-lightbox-v2@0.9.0
+npm install react-native-lightbox-v2@0.9.2
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-lightbox-v2@0.9.0
+yarn add react-native-lightbox-v2@0.9.2
 ```
 
 <!-- tabs:end -->
@@ -179,6 +179,7 @@ const styles = StyleSheet.create({
 | **`activeProps`**           | 可选属性，在lightbox模式下应用于内容组件， 可用于应用自定义样式或更高分辨率的图源。  | `object`                                              |no                 |all               | yes               |
 | **`renderHeader(close)`**   | 自定义header，用于替换默认的 X 按钮| `function`                                                            |  no              |all             | yes               |
 | **`renderContent`**         | 自定义lightbox内容，用于替换默认的子内容| `function`                                                                       |no|all                    | yes               |
+| **`renderItem(open)`**      | 自定义lightbox触发元素，而不是默认的触发元素| `function`                                                                       |no|all                    | yes               |
 | **`willClose`**             | lightbox关闭前触发 | `function`                                                                 |no|all                                           | yes               |
 | **`onClose`**               | lightbox关闭时触发| `function`                            |no|all                                               | yes               |
 | **`onOpen`**                |lightbox打开时触发| `function`                           |no|all                                                | yes               |
