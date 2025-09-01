@@ -16,7 +16,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-smartrefreshlayout/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: 
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.6.7-0.2.17|[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-smartrefreshlayout/releases) |0.72|
+|0.6.8|[@react-native-ohos/react-native-smartrefreshlayout Releases]() |0.77|
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -27,13 +33,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 0.6.7-0.2.17
 npm install @react-native-oh-tpl/react-native-smartrefreshlayout
+
+# 0.6.8
+npm install @react-native-ohos/react-native-smartrefreshlayout
 ```
 
 #### **yarn**
 
 ```bash
+# 0.6.7-0.2.17
 yarn add @react-native-oh-tpl/react-native-smartrefreshlayout
+
+# 0.6.8
+yarn add @react-native-ohos/react-native-smartrefreshlayout
 ```
 
 <!-- tabs:end -->
@@ -202,7 +216,7 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-
+- 0.6.7-0.2.17
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -210,7 +224,14 @@ Open `entry/oh-package.json5` file and add the following dependencies:
     "@react-native-oh-tpl/react-native-smartrefreshlayout": "file:../../node_modules/@react-native-oh-tpl/react-native-smartrefreshlayout/harmony/smart_refresh_layout.har"
   }
 ```
+- 0.6.8
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
+    "@react-native-ohos/react-native-smartrefreshlayout": "file:../../node_modules/@react-native-ohos/react-native-smartrefreshlayout/harmony/smart_refresh_layout.har"
+  }
+```
 Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
@@ -246,7 +267,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_END: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+#  0.6.7-0.2.17
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-smartrefreshlayout/src/main/cpp" ./smart-refresh-layout)
+
+# 0.6.8
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-smartrefreshlayout/src/main/cpp" ./smart-refresh-layout)
 # RNOH_END: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -285,7 +311,11 @@ Open the  `entry/src/main/ets/RNPackagesFactory.ts`  file and add the following 
 
 ```diff
   ...
+  // 0.6.7-0.2.17
 + import { SmartRefreshPackage } from '@react-native-oh-tpl/react-native-smartrefreshlayout/ts';
+
+  // 0.6.8
++ import { SmartRefreshPackage } from '@react-native-ohos/react-native-smartrefreshlayout/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -314,8 +344,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-SmartRefreshLayout/releases)
-
+Check the release version information in the release address of the third-party library:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.6.7-0.2.17|[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-smartrefreshlayout/releases) |0.72|
+|0.6.8|[@react-native-ohos/react-native-smartrefreshlayout Releases]() |0.77|
 ## Properties
 
 > [!Tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.

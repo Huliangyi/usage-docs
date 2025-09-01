@@ -18,7 +18,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-scrollable-tab-view Releases](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases). For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.0.0-0.2.1|[@react-native-oh-tpl/react-native-scrollable-tab-view Releases](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases) |0.72|
+|1.0.1|[@react-native-ohos/react-native-scrollable-tab-view Releases]()|0.77|
+ 
+ For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -27,13 +33,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 1.0.0-0.2.1
 npm install @react-native-oh-tpl/react-native-scrollable-tab-view
+
+# 1.0.1
+npm install @react-native-ohos/react-native-scrollable-tab-view
 ```
 
 #### **yarn**
 
 ```bash
+# 1.0.0-0.2.1
 yarn add @react-native-oh-tpl/react-native-scrollable-tab-view
+
+# 1.0.1
+yarn add @react-native-ohos/react-native-scrollable-tab-view
 ```
 
 <!-- tabs:end -->
@@ -82,8 +96,11 @@ If not introduced, please refer to the Link section of the document [@react-nati
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-scrollable-tab-view Releases](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases)
-
+Check the release version information in the release address of the third-party library: 
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.0.0-0.2.1|[@react-native-oh-tpl/react-native-scrollable-tab-view Releases](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases) |0.72|
+|1.0.1|[@react-native-ohos/react-native-scrollable-tab-view Releases]()|0.77|
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.

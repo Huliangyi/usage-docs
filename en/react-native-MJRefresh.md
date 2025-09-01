@@ -17,7 +17,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-library/react-native-MJRefresh Releases](https://github.com/react-native-oh-library/react-native-MJRefresh/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.7.0-0.2.2|[@react-native-oh-library/react-native-MJRefresh Releases](https://github.com/react-native-oh-library/react-native-MJRefresh/releases) |0.72|
+|0.7.1|[@react-native-ohos/react-native-MJRefresh Releases]() |0.77|
+ 
+ For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -28,13 +34,21 @@ Go to the project directory and execute the following instruction:
 #### npm
 
 ```bash
+# 0.7.0-0.2.2
 npm install @react-native-oh-tpl/react-native-mjrefresh
+
+# 0.7.1
+npm install @react-native-ohos/react-native-mjrefresh
 ```
 
 #### yarn
 
 ```bash
+# 0.7.0-0.2.2
 yarn add @react-native-oh-tpl/react-native-mjrefresh
+
+# 0.7.1
+yarn add @react-native-ohos/react-native-mjrefresh
 ```
 
 <!-- tabs:end -->
@@ -149,11 +163,21 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
+- 0.7.0-0.2.2
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
     "@react-native-oh-tpl/react-native-mjrefresh": "file:../../node_modules/@react-native-oh-tpl/react-native-mjrefresh/harmony/mjrefresh.har"
+  }
+```
+
+- 0.7.1
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-mjrefresh": "file:../../node_modules/@react-native-ohos/react-native-mjrefresh/harmony/mjrefresh.har"
   }
 ```
 
@@ -192,7 +216,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 0.7.0-0.2.2
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-mjrefresh/src/main/cpp" ./mjrefresh)
+
+# 0.7.1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-mjrefresh/src/main/cpp" ./mjrefresh)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -246,7 +275,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-library/react-native-MJRefresh Releases](https://github.com/react-native-oh-library/react-native-MJRefresh/releases)
+Check the release version information in the release address of the third-party library: 
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.7.0-0.2.2|[@react-native-oh-library/react-native-MJRefresh Releases](https://github.com/react-native-oh-library/react-native-MJRefresh/releases) |0.72|
+|0.7.1|[@react-native-ohos/react-native-MJRefresh Releases]() |0.77|
 
 ## Properties 
 

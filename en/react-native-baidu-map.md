@@ -16,7 +16,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.0.37-0.0.5-rc.3|[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)|0.72|
+|1.0.38|[@react-native-ohos/react-native-baidu-map Releases]()|0.77|
+ 
+ For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -27,13 +33,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 1.0.37-0.0.5-rc.3
 npm install @react-native-oh-tpl/react-native-baidu-map
+
+# 1.0.38
+npm install @react-native-ohos/react-native-baidu-map
 ```
 
 #### **yarn**
 
 ```bash
+# 1.0.37-0.0.5-rc.3
 yarn add @react-native-oh-tpl/react-native-baidu-map
+
+# 1.0.38
+yarn add @react-native-ohos/react-native-baidu-map
 ```
 
 <!-- tabs:end -->
@@ -183,10 +197,19 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
+- 1.0.37-0.0.5-rc.3
 ```json
 "dependencies": {
 "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 "@react-native-oh-tpl/react-native-baidu-map": "file:../../node_modules/@react-native-oh-tpl/react-native-baidu-map/harmony/baidu_map.har"
+}
+```
+
+- 1.0.38
+```json
+"dependencies": {
+"@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+"@react-native-ohos/react-native-baidu-map": "file:../../node_modules/@react-native-ohos/react-native-baidu-map/harmony/baidu_map.har"
 }
 ```
 
@@ -225,7 +248,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 1.0.37-0.0.5-rc.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-baidu-map/src/main/cpp" ./baidu-map)
+
+# 1.0.38
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-baidu-map/src/main/cpp" ./baidu-map)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -268,7 +296,11 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
+  // 1.0.37-0.0.5-rc.3
 + import {BaiduMapPackage} from '@react-native-oh-tpl/react-native-baidu-map/ts';
+
+  // 1.0.38
++ import {BaiduMapPackage} from '@react-native-ohos/react-native-baidu-map/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -285,6 +317,7 @@ or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
 ```diff
   ...
+  // 1.0.37-0.0.5-rc.3
 + import {
 +  BAIDU_MAP_OVERLAY_CIRCLE_TYPE,
 +  BAIDU_MAP_OVERLAY_MARKER_TYPE,
@@ -299,6 +332,22 @@ or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 +  BaiduMapOverlayMarker,
 +  BaiduMapView
 +} from '@react-native-oh-tpl/react-native-baidu-map';
+
+  // 1.0.38
++ import {
++  BAIDU_MAP_OVERLAY_CIRCLE_TYPE,
++  BAIDU_MAP_OVERLAY_MARKER_TYPE,
++  BAIDU_MAP_OVERLAY_POLYGON_TYPE,
++  BAIDU_MAP_OVERLAY_POLYLINE_TYPE,
++  BAIDU_MAP_OVERLAY_TEXT_TYPE,
++  BAIDU_MAP_VIEW_TYPE,
++  BaiduMapOverlayCircle,
++  BaiduMapOverlayPolygon,
++  BaiduMapOverlayPolyline,
++  BaiduMapOverlayText,
++  BaiduMapOverlayMarker,
++  BaiduMapView
++} from '@react-native-ohos/react-native-baidu-map';
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -381,7 +430,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)
+Check the release version information in the release address of the third-party library:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.0.37-0.0.5-rc.3|[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)|0.72|
+|1.0.38|[@react-native-ohos/react-native-baidu-map Releases]()|0.77|
 
 ### Permission Requirements
 

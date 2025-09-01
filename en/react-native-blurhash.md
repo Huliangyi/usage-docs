@@ -19,7 +19,11 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-blurhash Releases](https://github.com/react-native-oh-library/react-native-blurhash/releases).
+Find the matching version information in the release address of a third-party library and download an applicable .tgz package:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|2.0.3-0.0.7|[@react-native-oh-tpl/react-native-blurhash Releases](https://github.com/react-native-oh-library/react-native-blurhash/releases)|0.72|
+|2.0.4|[@react-native-ohos/react-native-blurhash Releases]()|0.77|
 
 Go to the project directory and execute the following instruction:
 
@@ -30,13 +34,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 2.0.3-0.0.7
 npm install @react-native-oh-tpl/react-native-blurhash
+
+# 2.0.4
+npm install @react-native-ohos/react-native-blurhash
 ```
 
 #### **yarn**
 
 ```bash
+# 2.0.3-0.0.7
 yarn add @react-native-oh-tpl/react-native-blurhash
+
+# 2.0.4
+yarn add @react-native-ohos/react-native-blurhash
 ```
 
 <!-- tabs:end -->
@@ -282,10 +294,19 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
+- 2.0.3-0.0.7
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-blurhash": "file:../../node_modules/@react-native-oh-tpl/react-native-blurhash/harmony/blurhash.har"
+  }
+```
+
+- 2.0.4
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-blurhash": "file:../../node_modules/@react-native-ohos/react-native-blurhash/harmony/blurhash.har"
   }
 ```
 
@@ -324,7 +345,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 2.0.3-0.0.7
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-blurhash/src/main/cpp" ./blurhash)
+
+# 2.0.4
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-blurhash/src/main/cpp" ./blurhash)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -367,7 +393,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
  Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
+// 2.0.3-0.0.7
 + import {BlurhashPackage} from '@react-native-oh-tpl/react-native-blurhash/ts';
+
+// 2.0.4
++ import {BlurhashPackage} from '@react-native-ohos/react-native-blurhash/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -397,7 +427,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-blurhash Releases](https://github.com/react-native-oh-library/react-native-blurhash/releases)
+Check the release version information in the release address of the third-party library: 
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|2.0.3-0.0.7|[@react-native-oh-tpl/react-native-blurhash Releases](https://github.com/react-native-oh-library/react-native-blurhash/releases)|0.72|
+|2.0.4|[@react-native-ohos/react-native-blurhash Releases]()|0.77|
 
 ## Properties
 

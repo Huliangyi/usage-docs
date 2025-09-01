@@ -17,7 +17,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: 
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|3.2.4-0.1.1-rc.5|[@react-native-oh-tpl/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases)|0.72|
+|3.2.5|[@react-native-ohos/react-native-amap3d Releases]()|0.77|
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -28,13 +34,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 3.2.4-0.1.1-rc.5
 npm install @react-native-oh-tpl/react-native-amap3d
+
+# 3.2.5
+npm install @react-native-ohos/react-native-amap3d
 ```
 
 #### **yarn**
 
 ```bash
+# 3.2.4-0.1.1-rc.5
 yarn add @react-native-oh-tpl/react-native-amap3d
+
+# 3.2.5
+yarn add @react-native-ohos/react-native-amap3d
 ```
 
 <!-- tabs:end -->
@@ -186,11 +200,19 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-
+- 3.2.4-0.1.1-rc.5
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-amap3d": "file:../../node_modules/@react-native-oh-tpl/react-native-amap3d/harmony/rn_amap3d.har"
+  }
+```
+
+- 3.2.5
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-amap3d": "file:../../node_modules/@react-native-ohos/react-native-amap3d/harmony/rn_amap3d.har"
   }
 ```
 
@@ -229,7 +251,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 3.2.4-0.1.1-rc.5
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-amap3d/src/main/cpp" ./rn_amap3d)
+
+# 3.2.5
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-amap3d/src/main/cpp" ./rn_amap3d)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -273,6 +300,7 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 
 ```diff
 ...
+// 3.2.4-0.1.1-rc.5
 + import {
 +  A_MAP_CIRCLE_VIEW_TYPE,
 +  A_MAP_MARKER_TYPE,
@@ -285,6 +313,20 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 +  AMapView,
 +  GOADE_MAP_VIEW_TYPE
 +} from '@react-native-oh-tpl/react-native-amap3d';
+
+// 3.2.5
++ import {
++  A_MAP_CIRCLE_VIEW_TYPE,
++  A_MAP_MARKER_TYPE,
++  A_MAP_POLYGON_TYPE,
++  A_MAP_POLYLINE_TYPE,
++  AMapCircle,
++  AMapMarker,
++  AMapPolygon,
++  AMapPolyline,
++  AMapView,
++  GOADE_MAP_VIEW_TYPE
++} from '@react-native-ohos/react-native-amap3d';
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -348,7 +390,11 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff  
   ... 
+  // 3.2.4-0.1.1-rc.5
 + import {AMap3DPackage} from '@react-native-oh-tpl/react-native-amap3d/ts';
+
+  // 3.2.5
++ import {AMap3DPackage} from '@react-native-ohos/react-native-amap3d/ts';
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
@@ -376,7 +422,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases)
+Check the release version information in the release address of the third-party library:
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|3.2.4-0.1.1-rc.5|[@react-native-oh-tpl/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases)|0.72|
+|3.2.5|[@react-native-ohos/react-native-amap3d Releases]()|0.77|
 
 
 ## Properties 

@@ -16,7 +16,13 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|2.1.2-1.0.1|[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases)|0.72|
+|2.1.3|[@react-native-ohos/react-native-quick-base64 Releases]()|0.77|
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +31,21 @@
 #### **npm**
 
 ```bash
+# 2.1.2-1.0.1
 npm install @react-native-oh-tpl/react-native-quick-base64
+
+# 2.1.3
+npm install @react-native-ohos/react-native-quick-base64
 ```
 
 #### **yarn**
 
 ```bash
+# 2.1.2-1.0.1
 yarn add @react-native-oh-tpl/react-native-quick-base64
+
+# 2.1.3
+yarn add @react-native-ohos/react-native-quick-base64
 ```
 
 <!-- tabs:end -->
@@ -43,7 +57,12 @@ yarn add @react-native-oh-tpl/react-native-quick-base64
 ```js
 import React, { useState } from 'react';
 import { Text, View, TextInput, ScrollView, StyleSheet, Button } from 'react-native';
+
+// 2.1.2-1.0.1
 import { byteLength, btoa, atob, toByteArray, fromByteArray, getNative, trimBase64Padding, shim } from '@react-native-oh-tpl/react-native-quick-base64';
+
+// 2.1.3
+import { byteLength, btoa, atob, toByteArray, fromByteArray, getNative, trimBase64Padding, shim } from '@react-native-ohos/react-native-quick-base64';
 
 type FuncBase64ToArrayBuffer = (
   data: string,
@@ -448,12 +467,21 @@ const styles = StyleSheet.create({
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+- 2.1.2-1.0.1
 ```json
  "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
     "@react-native-oh-tpl/react-native-quick-base64": "file:../../node_modules/@react-native-oh-tpl/react-native-quick-base64/harmony/rn_quick_base64.har"
+ }
+```
+
+- 2.1.3
+```json
+ "dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-quick-base64": "file:../../node_modules/@react-native-ohos/react-native-quick-base64/harmony/rn_quick_base64.har"
  }
 ```
 
@@ -492,7 +520,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 2.1.2-1.0.1
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-quick-base64/src/main/cpp" ./rn_quick_base64)
+
+# 2.1.3
++ add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-quick-base64/src/main/cpp" ./rn_quick_base64)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -532,7 +566,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
+  // 2.1.2-1.0.1
 + import { RNQuickBase64Package } from '@react-native-oh-tpl/react-native-quick-base64/ts';
+
+  // 2.1.3
++ import { RNQuickBase64Package } from '@react-native-ohos/react-native-quick-base64/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -561,7 +599,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|2.1.2-1.0.1|[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases)|0.72|
+|2.1.3|[@react-native-ohos/react-native-quick-base64 Releases]()|0.77|
 
 > [!TIP] [官方文档](https://github.com/craftzdog/react-native-quick-base64)
 

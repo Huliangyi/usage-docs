@@ -16,7 +16,13 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-smartrefreshlayout/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.6.7-0.2.17|[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-smartrefreshlayout/releases) |0.72|
+|0.6.8|[@react-native-ohos/react-native-smartrefreshlayout Releases]() |0.77|
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +31,21 @@
 #### **npm**
 
 ```bash
+# 0.6.7-0.2.17
 npm install @react-native-oh-tpl/react-native-smartrefreshlayout
+
+# 0.6.8
+npm install @react-native-ohos/react-native-smartrefreshlayout
 ```
 
 #### **yarn**
 
 ```bash
+# 0.6.7-0.2.17
 yarn add @react-native-oh-tpl/react-native-smartrefreshlayout
+
+# 0.6.8
+yarn add @react-native-ohos/react-native-smartrefreshlayout
 ```
 
 <!-- tabs:end -->
@@ -202,7 +216,7 @@ export default App;
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+- 0.6.7-0.2.17
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -211,6 +225,14 @@ export default App;
   }
 ```
 
+- 0.6.8
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-smartrefreshlayout": "file:../../node_modules/@react-native-ohos/react-native-smartrefreshlayout/harmony/smart_refresh_layout.har"
+  }
+```
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
@@ -246,7 +268,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_END: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+#  0.6.7-0.2.17
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-smartrefreshlayout/src/main/cpp" ./smart-refresh-layout)
+
+# 0.6.8
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-smartrefreshlayout/src/main/cpp" ./smart-refresh-layout)
 # RNOH_END: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -285,8 +312,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+  // 0.6.7-0.2.17
 + import { SmartRefreshPackage } from '@react-native-oh-tpl/react-native-smartrefreshlayout/ts';
 
+  // 0.6.8
++ import { SmartRefreshPackage } from '@react-native-ohos/react-native-smartrefreshlayout/ts';
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
@@ -314,7 +344,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-SmartRefreshLayout/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.6.7-0.2.17|[@react-native-oh-tpl/react-native-smartrefreshlayout Releases](https://github.com/react-native-oh-library/react-native-smartrefreshlayout/releases) |0.72|
+|0.6.8|[@react-native-ohos/react-native-smartrefreshlayout Releases]() |0.77|
 
 ## 属性
 
