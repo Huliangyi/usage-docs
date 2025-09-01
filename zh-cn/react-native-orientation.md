@@ -301,7 +301,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.1.3      | [@react-native-oh-tpl/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72       |
-| 3.1.3      | @react-native-ohos/react-native-webview Releases             | 0.77       |
+| 3.1.3      | @react-native-ohos/react-native-orientation Releases         | 0.77       |
 
 ## API
 
