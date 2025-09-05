@@ -505,7 +505,7 @@ ohpm install
 | laserColor          | Color of barcode scanner laser visualization. Default: `red` | string                | no       | All      | yes               |
 | frameColor          | Color of barcode scanner frame visualization. Default: `yellow` | string                | no       | All      | yes               |
 | onReadCode          | Callback when scanner successfully reads barcode. Returned event contains `codeStringValue`. Default: `null`. Ex: `onReadCode={(event) => console.log(event.nativeEvent.codeStringValue)} | Function              | no       | All      | yes               |
-| barcodeFrameSize    | Frame size of barcode scanner. Default: `{ width: 300, height: 150 }` | object                | no       | All      | yes               |
+| barcodeFrameSize<sup>15.1.1+</sup>    | Frame size of barcode scanner. Default: `{ width: 300, height: 150 }` | object                | no       | All      | yes               |
 
 ## 静态方法
 
