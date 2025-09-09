@@ -22,7 +22,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 1.21.0      | [@react-native-oh-tpl/async-storage Releases](https://github.com/react-native-oh-library/async-storage/releases) | 0.72       |
-| 2.2.0      | [@react-native-ohos/async-storage Releases]()    | 0.77       |
+| 2.2.1     | [@react-native-ohos/async-storage Releases]()    | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -36,7 +36,7 @@
 # V1.21.0
 npm install @react-native-oh-tpl/async-storage
 
-# V2.2.0
+# V2.2.1
 npm install @react-native-ohos/async-storage
 ```
 
@@ -46,7 +46,7 @@ npm install @react-native-ohos/async-storage
 # V1.21.0
 yarn add @react-native-oh-tpl/async-storage
 
-# V2.2.0
+# V2.2.1
 yarn add @react-native-ohos/async-storage
 ```
 
@@ -162,7 +162,7 @@ export default function App() {
   }
 ```
 
-- V2.2.0
+- V2.2.1
 
 ```json
 "dependencies": {
@@ -211,7 +211,7 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # V1.21.0
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/async-storage/src/main/cpp" ./async-storage)
 
-# V2.2.0
+# V2.2.1
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/async-storage/src/main/cpp" ./async-storage)
 
 # RNOH_END: manual_package_linking_1
@@ -258,7 +258,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 # V1.21.0
 + import {AsyncStoragePackage} from '@react-native-oh-tpl/async-storage/ts';
 
-# V2.2.0
+# V2.2.1
 + import {AsyncStoragePackage} from '@react-native-ohos/async-storage/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -292,7 +292,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 1.21.0      | [@react-native-oh-tpl/async-storage Releases](https://github.com/react-native-oh-library/async-storage/releases) | 0.72       |
-| 2.2.0      | [@react-native-ohos/async-storage Releases]()    | 0.77       |
+| 2.2.1     | [@react-native-ohos/async-storage Releases]()    | 0.77       |
 
 ## API
 

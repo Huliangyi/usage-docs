@@ -22,7 +22,7 @@
 | 三方库版本  | 发布信息                                                     | 支持RN版本 |
 | ----------- | ------------------------------------------------------------ | ---------- |
 | 0.2.7 | [@react-native-oh-tpl/react-native-qrcode Releases](https://github.com/react-native-oh-library/react-native-qrcode/releases) | 0.72       |
-| 0.2.7       | @react-native-ohos/react-native-qrcode Releases            | 0.77       |
+| 0.2.8      | @react-native-ohos/react-native-qrcode Releases            | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](https://gitee.com/react-native-oh-library/usage-docs/blob/000c9a56a4c5ed4e8bcc5c8a849ee18bba92a374/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -33,18 +33,18 @@
 #### **npm**
 
 ```bash
-# V0.2.7 0.72
+# V0.2.7
 npm install @react-native-oh-tpl/react-native-qrcode
-# V0.2.7 0.77
+# V0.2.8
 npm install @react-native-ohos/react-native-qrcode
 ```
 
 #### **yarn**
 
 ```bash
-# V0.2.7 0.72
+# V0.2.7 
 yarn install @react-native-oh-tpl/react-native-qrcode
-# V0.2.7 0.77
+# V0.2.8 
 yarn install @react-native-ohos/react-native-qrcode
 ```
 
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 0.2.7      | [@react-native-oh-tpl/react-native-qrcode Releases](https://github.com/react-native-oh-library/react-native-qrcode/releases) | 0.72       |
-| 0.2.7      | @react-native-ohos/react-native-qrcode Releases              | 0.77       |
+| 0.2.8      | @react-native-ohos/react-native-qrcode Releases              | 0.77       |
 
 ## 属性
 

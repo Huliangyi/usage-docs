@@ -21,7 +21,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 7.0.3      | [@react-native-oh-tpl/react-native-image-picker Releases](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72       |
-| 8.2.1      | [@react-native-ohos/react-native-image-picker Releases]()    | 0.77       |
+| 8.2.2      | [@react-native-ohos/react-native-image-picker Releases]()    | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -35,7 +35,7 @@
 # V7.0.3
 npm install @react-native-oh-tpl/react-native-image-picker
 
-# V8.2.1
+# V8.2.2
 npm install @react-native-ohos/react-native-image-picker
 ```
 
@@ -45,7 +45,7 @@ npm install @react-native-ohos/react-native-image-picker
 # V7.0.3
 yarn add @react-native-oh-tpl/react-native-image-picker
 
-# V8.2.1
+# V8.2.2
 yarn add @react-native-ohos/react-native-image-picker
 ```
 
@@ -128,7 +128,7 @@ export default App;
   }
 ```
 
-- V8.2.1
+- V8.2.2
 
 ```json
 "dependencies": {
@@ -177,7 +177,7 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # V7.0.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-image-picker/src/main/cpp" ./image_picker)
 
-# V8.2.1
+# V8.2.2
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-image-picker/src/main/cpp" ./image_picker)
 
 # RNOH_END: manual_package_linking_1
@@ -226,7 +226,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 # V7.0.3
 + import { ImagePickerViewPackage } from '@react-native-oh-tpl/react-native-image-picker/ts';
 
-# V8.2.1
+# V8.2.2
 + import { ImagePickerViewPackage } from '@react-native-ohos/react-native-image-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -261,7 +261,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 7.0.3      | [@react-native-oh-tpl/react-native-image-picker Releases](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72       |
-| 8.2.1      | [@react-native-ohos/react-native-image-picker Releases]()    | 0.77       |
+| 8.2.2      | [@react-native-ohos/react-native-image-picker Releases]()    | 0.77       |
 
 ## 属性
 

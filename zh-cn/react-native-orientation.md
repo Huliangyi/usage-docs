@@ -21,7 +21,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.1.3      | [@react-native-oh-tpl/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72       |
-| 3.1.3      | @react-native-ohos/react-native-orientation Releases         | 0.77       |
+| 3.1.4      | @react-native-ohos/react-native-orientation Releases         | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,18 +32,18 @@
 ####  npm
 
 ```bash
-# V3.1.3 0.72
+# V3.1.3 
 npm install @react-native-oh-tpl/react-native-orientation
-# V3.1.3 0.77
+# V3.1.4
 npm install @react-native-ohos/react-native-orientation
 ```
 
 #### yarn
 
 ```bash
-# V3.1.3 0.72
+# V3.1.3
 yarn install @react-native-oh-tpl/react-native-orientation
-# V3.1.3 0.77
+# V3.1.4
 yarn install @react-native-ohos/react-native-orientation
 ```
 
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-* V3.1.3  0.72
+* V3.1.3 
 
 ```json
 "dependencies": {
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   }
 ```
 
-* V3.1.3 0.77
+* V3.1.4
 
 ```json
 "dependencies": {
@@ -260,7 +260,7 @@ ohpm install --no-link
 
 ### 3.配置 CMakeLists 和引入 RNOrientationPackage
 
-> [!TIP] 版本 `3.1.3 0.77` 及以上需要
+> [!TIP] 版本 `3.1.4` 及以上需要
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -315,9 +315,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-  # V3.1.3 0.72
+  # V3.1.3
 + import { RNOrientationPackage } from '@react-native-oh-tpl/react-native-orientation/ts';
-  # V3.1.3 0.77
+  # V3.1.4
 + import { RNOrientationPackage } from '@react-native-ohos/react-native-orientation/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -352,7 +352,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.1.3      | [@react-native-oh-tpl/react-native-orientation Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72       |
-| 3.1.3      | @react-native-ohos/react-native-orientation Releases         | 0.77       |
+| 3.1.4      | @react-native-ohos/react-native-orientation Releases         | 0.77       |
 
 ## API
 

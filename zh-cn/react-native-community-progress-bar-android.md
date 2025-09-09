@@ -21,7 +21,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 1.0.4      | [@react-native-oh-tpl/progress-bar-android Releases](https://github.com/react-native-oh-library/progress-bar-android/releases) | 0.72       |
-| 1.0.5      | @react-native-ohos/progress-bar-android Releases             | 0.77       |
+| 1.0.6      | @react-native-ohos/progress-bar-android Releases             | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -34,7 +34,7 @@
 ```bash
 # V1.0.4
 yarn add @react-native-oh-tpl/progress-bar-android
-# V1.0.5
+# V1.0.6
 yarn add @react-native-ohos/progress-bar-android
 ```
 
@@ -43,7 +43,7 @@ yarn add @react-native-ohos/progress-bar-android
 ```bash
 # V1.0.4
 npm install @react-native-oh-tpl/progress-bar-android
-# V1.0.5
+# V1.0.6
 npm install @react-native-ohos/progress-bar-android
 ```
 
@@ -106,7 +106,7 @@ export default function ProgressBarExample() {
   }
 ```
 
-* V1.0.5
+* V1.0.6
 
 ```json
 "dependencies": {
@@ -153,7 +153,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # V1.0.4
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/progress-bar-android/src/main/cpp" ./progress-bar-android)
-# V1.0.5
+# V1.0.6
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-bar-android/src/main/cpp" ./progress-bar-android)
 # RNOH_END: manual_package_linking_1
 
@@ -199,7 +199,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   ...
 # V1.0.4
 + import { ProgressBarAndroid, PROGRESS_BAR_TYPE } from "@react-native-oh-tpl/progress-bar-android"
-# V1.0.5
+# V1.0.6
 + import { ProgressBarAndroid, PROGRESS_BAR_TYPE } from "@react-native-ohos/progress-bar-android"
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -253,7 +253,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 1.0.4      | [@react-native-oh-tpl/progress-bar-android Releases](https://github.com/react-native-oh-library/progress-bar-android/releases) | 0.72       |
-| 1.0.5      | @react-native-ohos/progress-bar-android Releases             | 0.77       |
+| 1.0.6      | @react-native-ohos/progress-bar-android Releases             | 0.77       |
 
 ## 属性
 

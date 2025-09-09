@@ -23,7 +23,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 5.2.1      | [@react-native-oh-tpl/react-native-network-info  Releases](https://github.com/react-native-oh-library/react-native-network-info/releases) | 0.72       |
-| 5.2.1      | @react-native-ohos/react-native-network-info  Releases       | 0.77       |
+| 5.2.2      | @react-native-ohos/react-native-network-info  Releases       | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -34,18 +34,18 @@
 #### **npm**
 
 ```bash
-# V5.2.1 0.72
+# V5.2.1 
 npm install @react-native-oh-tpl/react-native-network-info
-# V5.2.1 0.77
+# V5.2.2
 npm install @react-native-ohos/react-native-network-info
 ```
 
 #### **yarn**
 
 ```bash
-# V5.2.1 0.72
+# V5.2.1 
 yarn install @react-native-oh-tpl/react-native-network-info
-# V5.2.1 0.77
+# V5.2.2
 yarn install @react-native-ohos/react-native-network-info
 ```
 
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-* V5.2.1 0.72
+* V5.2.1 
 
 ```json
 "dependencies": {
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
   }
 ```
 
-* V5.2.1 0.77
+* V5.2.2
 
 ```json
 "dependencies": {
@@ -231,7 +231,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNOrientationPackage
 
-> [!TIP] 版本 `5.2.1 0.77` 及以上需要
+> [!TIP] 版本 `5.2.2` 及以上需要
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -286,9 +286,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-  # V5.2.1 0.72
+  # V5.2.1
 +  import { RNNetworkInfoPackage } from '@react-native-oh-tpl/react-native-network-infoo/ts';
-  # V5.2.1 0.77
+  # V5.2.2
 +  import { RNNetworkInfoPackage } from '@react-native-ohos/react-native-network-info/ts';
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -322,7 +322,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 5.2.1      | [@react-native-oh-tpl/react-native-network-info  Releases](https://github.com/react-native-oh-library/react-native-network-info/releases) | 0.72       |
-| 5.2.1      | @react-native-ohos/react-native-network-info  Releases       | 0.77       |
+| 5.2.2      | @react-native-ohos/react-native-network-info  Releases       | 0.77       |
 
 ### 权限要求
 

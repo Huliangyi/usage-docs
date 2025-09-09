@@ -24,7 +24,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.6.1      | [@react-native-oh-library/react-native-randombytes Releases](https://github.com/react-native-oh-library/react-native-randombytes/releases) | 0.72       |
-| 3.6.2      | @react-native-ohos/react-native-randombytes Releases         | 0.77       |
+| 3.6.3      | @react-native-ohos/react-native-randombytes Releases         | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -37,7 +37,7 @@
 ```bash
 V3.6.1
 npm install @react-native-oh-tpl/react-native-randombytes
-V3.6.2
+V3.6.3
 npm install @react-native-ohos/react-native-randombytes
 ```
 
@@ -46,7 +46,7 @@ npm install @react-native-ohos/react-native-randombytes
 ```bash
 V3.6.1
 yarn add @react-native-oh-tpl/react-native-randombytes
-V3.6.2
+V3.6.3
 yarn add @react-native-ohos/react-native-randombytes
 ```
 
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   }
 ```
 
-* V3.6.2
+* V3.6.3
 
 ```json
 "dependencies": {
@@ -179,7 +179,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNMlkitOcrPackage
 
->  [!TIP] 版本 `3.6.2 0.77` 及以上需要
+>  [!TIP] 版本 `3.6.3` 及以上需要
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -244,7 +244,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   ...
   # V3.6.1 
 + import { RandomBytesPackage } from '@react-native-oh-tpl/react-native-randombytes/ts';
-  # V3.6.2
+  # V3.6.3
 + import { RandomBytesPackage } from '@react-native-ohos/react-native-randombytes/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -279,7 +279,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.6.1      | [@react-native-oh-library/react-native-randombytes Releases](https://github.com/react-native-oh-library/react-native-randombytes/releases) | 0.72       |
-| 3.6.2      | @react-native-ohos/react-native-randombytes Releases         | 0.77       |
+| 3.6.3      | @react-native-ohos/react-native-randombytes Releases         | 0.77       |
 
 本文档内容基于以下版本验证通过：
 

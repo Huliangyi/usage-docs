@@ -22,7 +22,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 2.0.0      | [@react-native-oh-tpl/react-native-exit-app Releases](https://github.com/react-native-oh-library/react-native-exit-app/releases) | 0.72       |
-| 2.0.0      | @react-native-ohos/react-native-exit-app Releases Releases   | 0.77       |
+| 2.0.1      | @react-native-ohos/react-native-exit-app Releases Releases   | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,18 +32,18 @@
 #### **npm**
 
 ```bash
-# V2.0.0 0.72
+# V2.0.0 
 npm install @react-native-oh-tpl/react-native-exit-app
-# V2.0.0 0.77
+# V2.0.1 
 npm install @react-native-ohos/react-native-exit-app
 ```
 
 #### **yarn**
 
 ```bash
-# V2.0.0 0.72
+# V2.0.0 
 yarn add @react-native-oh-tpl/react-native-exit-app
-# V2.0.0 0.77
+# V2.0.1 
 yarn add @react-native-ohos/react-native-exit-app
 ```
 
@@ -123,7 +123,7 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-* V2.0.0 0.72
+* V2.0.0 
 
 ```json
 "dependencies": {
@@ -132,7 +132,7 @@ export default App;
   }
 ```
 
-* V2.0.0 0.77
+* V2.0.1 
 
 ```json
 "dependencies": {
@@ -156,7 +156,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNMlkitOcrPackage
 
-[!TIP] 版本 `2.0.0 0.77` 及以上需要
+[!TIP] 版本 `2.0.1 ` 及以上需要
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -202,9 +202,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
   ...
-  # V2.0.0 0.72
+  # V2.0.0 
 +  import { ExitAppPackage } from '@react-native-oh-tpl/react-native-exit-app/ts';
-  # V2.0.0 0.77
+  # V2.0.1 
 +  import { ExitAppPackage } from '@react-native-ohos/react-native-exit-app/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -239,7 +239,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 2.0.0      | [@react-native-oh-tpl/react-native-exit-app Releases](https://github.com/react-native-oh-library/react-native-exit-app/releases) | 0.72       |
-| 2.0.0      | @react-native-ohos/react-native-exit-app Releases Releases   | 0.77       |
+| 2.0.1      | @react-native-ohos/react-native-exit-app Releases Releases   | 0.77       |
 
 ## 静态方法
 

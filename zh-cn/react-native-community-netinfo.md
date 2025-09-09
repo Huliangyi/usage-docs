@@ -21,7 +21,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 11.1.0      | [@react-native-oh-tpl/netinfo Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72       |
-| 11.4.1     | [@react-native-ohos/netinfo Releases]()    | 0.77       |
+| 11.4.2    | [@react-native-ohos/netinfo Releases]()    | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -35,7 +35,7 @@
 # V11.1.0
 npm install @react-native-oh-tpl/netinfo
 
-# V11.4.1
+# V11.4.2
 npm install @react-native-ohos/netinfo
 ```
 
@@ -45,7 +45,7 @@ npm install @react-native-ohos/netinfo
 # V11.1.0
 yarn add @react-native-oh-tpl/netinfo
 
-# V11.4.1
+# V11.4.2
 yarn add @react-native-ohos/netinfo
 ```
 
@@ -125,7 +125,7 @@ export default App;
   }
 ```
 
-- V11.4.1
+- V11.4.2
 
 ```json
 "dependencies": {
@@ -173,7 +173,7 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # V11.1.0
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/netinfo/src/main/cpp" ./netinfo)
 
-# V11.4.1
+# V11.4.2
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/netinfo/src/main/cpp" ./netinfo)
 
 # RNOH_END: manual_package_linking_1
@@ -222,7 +222,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 # V11.1.0
 + import {NetInfoPackage} from '@react-native-oh-tpl/netinfo/ts';
 
-# V11.4.1
+# V11.4.2
 + import {NetInfoPackage} from '@react-native-ohos/netinfo/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -257,7 +257,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 11.1.0      | [@react-native-oh-tpl/netinfo Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72       |
-| 11.4.1     | [@react-native-ohos/netinfo Releases]()    | 0.77       |
+| 11.4.2    | [@react-native-ohos/netinfo Releases]()    | 0.77       |
 
 
 ## 属性

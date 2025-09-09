@@ -21,7 +21,7 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 0.3.0      | [@react-native-oh-tpl/react-native-mlkit-ocr Releases](https://github.com/react-native-oh-library/react-native-mlkit-ocr/releases) | 0.72       |
-| 0.3.0      | @react-native-ohos/react-native-mlkit-ocr Releases           | 0.77       |
+| 0.3.1      | @react-native-ohos/react-native-mlkit-ocr Releases           | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,18 +32,18 @@
 #### **npm**
 
 ```bash
-# V0.3.0 0.72
+# V0.3.0 
 npm install @react-native-oh-tpl/react-native-mlkit-ocr
-# V0.3.0 0.77
+# V0.3.1
 npm install @react-native-ohos/react-native-mlkit-ocr
 ```
 
 #### **yarn**
 
 ```bash
-# V0.3.0 0.72
+# V0.3.0 
 yarn add @react-native-oh-tpl/react-native-mlkit-ocr
-# V0.3.0 0.77
+# V0.3.1
 yarn add @react-native-ohos/react-native-mlkit-ocr
 ```
 
@@ -179,7 +179,7 @@ export const OcrTest = () => {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-* V0.3.0 0.72
+* V0.3.0 
 
 ```json
 "dependencies": {
@@ -188,7 +188,7 @@ export const OcrTest = () => {
   }
 ```
 
-* V0.3.0 0.77
+* V0.3.1
 
 ```json
 "dependencies": {
@@ -232,9 +232,9 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# V0.3.0 0.72
+# V0.3.0 
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-mlkit-ocr/src/main/cpp" ./rn_mlkit_ocr)
-# V0.3.0 0.77
+# V0.3.1
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-mlkit-ocr/src/main/cpp" ./rn_mlkit_ocr)
 # RNOH_END: manual_package_linking_1
 
@@ -275,9 +275,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-# 0.3.0 0.72
+# 0.3.0
 + import { RNMlkitOcrPackage } from '@react-native-oh-tpl/react-native-mlkit-ocr/ts';
-# 0.3.0 0.77
+# 0.3.1
 + import { RNMlkitOcrPackage } from '@react-native-ohos/react-native-mlkit-ocr/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -337,7 +337,7 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 0.3.0      | [@react-native-oh-tpl/react-native-mlkit-ocr Releases](https://github.com/react-native-oh-library/react-native-mlkit-ocr/releases) | 0.72       |
-| 0.3.0      | @react-native-ohos/react-native-mlkit-ocr Releases           | 0.77       |
+| 0.3.1      | @react-native-ohos/react-native-mlkit-ocr Releases           | 0.77       |
 
 ## API
 
