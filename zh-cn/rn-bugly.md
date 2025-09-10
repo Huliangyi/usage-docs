@@ -19,10 +19,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本         | 发布信息                                                     | 支持RN版本 |
-| ------------------ | ------------------------------------------------------------ | ---------- |
-| 1.3.0-beta.3-0.0.1 | [@react-native-oh-tpl/rn-bugly Releases](https://github.com/react-native-oh-library/rn-bugly/releases) | 0.72       |
-| 1.3.0-beta.3-0.0.2 | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
+| 三方库版本   | 发布信息                                                     | 支持RN版本 |
+| ------------ | ------------------------------------------------------------ | ---------- |
+| 1.3.0-beta.3 | [@react-native-oh-tpl/rn-bugly Releases](https://github.com/react-native-oh-library/rn-bugly/releases) | 0.72       |
+| 1.3.0-beta.4 | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -33,20 +33,20 @@
 #### **npm**
 
 ```bash
-#1.3.0-beta.3-0.0.1
+#1.3.0-beta.3
 npm install @react-native-oh-tpl/rn-bugly
 
-#1.3.0-beta.3-0.0.2
+#1.3.0-beta.4
 npm install @react-native-ohos/rn-bugly
 ```
 
 #### **yarn**
 
 ```bash
-#1.3.0-beta.3-0.0.1
+#1.3.0-beta.3
 yarn add @react-native-oh-tpl/rn-bugly
 
-#1.3.0-beta.3-0.0.2
+#1.3.0-beta.4
 yarn add @react-native-ohos/rn-bugly
 ```
 
@@ -141,7 +141,7 @@ export default class BuglyExample extends React.Component {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V1.3.0-beta.3-0.0.1
+- V1.3.0-beta.3
 
 ```json
 "dependencies": {
@@ -150,7 +150,7 @@ export default class BuglyExample extends React.Component {
   }
 ```
 
-- V1.3.0-beta.3-0.0.2
+- V1.3.0-beta.4
 
 ```json
 "dependencies": {
@@ -194,10 +194,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# 1.3.0-beta.3-0.0.1
+# 1.3.0-beta.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/rn-bugly/src/main/cpp" ./bugly)
 
-# 1.3.0-beta.3-0.0.2
+# 1.3.0-beta.4
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/rn-bugly/src/main/cpp" ./bugly)
 # RNOH_END: manual_package_linking_1
 
@@ -241,10 +241,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
- //1.3.0-beta.3-0.0.1
+ //1.3.0-beta.3
 + import {RNBuglyPackage} from '@react-native-oh-tpl/rn-bugly/ts';
 
-  //1.3.0-beta.3-0.0.2
+  //1.3.0-beta.4
 + import {RNBuglyPackage} from '@react-native-ohos/rn-bugly/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -276,10 +276,10 @@ ohpm install
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
 
-| 三方库版本         | 发布信息                                                     | 支持RN版本 |
-| ------------------ | ------------------------------------------------------------ | ---------- |
-| 1.3.0-beta.3-0.0.1 | [@react-native-oh-tpl/rn-bugly Releases](https://github.com/react-native-oh-library/rn-bugly/releases) | 0.72       |
-| 1.3.0-beta.3-0.0.2 | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
+| 三方库版本   | 发布信息                                                     | 支持RN版本 |
+| ------------ | ------------------------------------------------------------ | ---------- |
+| 1.3.0-beta.3 | [@react-native-oh-tpl/rn-bugly Releases](https://github.com/react-native-oh-library/rn-bugly/releases) | 0.72       |
+| 1.3.0-beta.4 | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
 
 ## API
 

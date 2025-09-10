@@ -21,10 +21,10 @@
 请到三方库的 Releases
 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                     | 支持RN版本 |
-| ----------- | ------------------------------------------------------------ | ---------- |
-| 1.0.7-0.0.3 | [@react-native-oh-tpl/react-native-toast Releases](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
-| 1.0.8       | [@react-native-ohos/react-native-toast Releases]()           | 0.77       |
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.0.7      | [@react-native-oh-tpl/react-native-toast Releases](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
+| 1.0.8      | [@react-native-ohos/react-native-toast Releases]()           | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -35,7 +35,7 @@
 #### **npm**
 
 ```bash
-#1.0.7-0.0.3
+#1.0.7
 npm install @react-native-oh-tpl/react-native-toast
 
 #1.0.8
@@ -45,7 +45,7 @@ npm install @react-native-ohos/react-native-toast
 #### **yarn**
 
 ```bash
-#1.0.7-0.0.3
+#1.0.7
 yarn add @react-native-oh-tpl/react-native-toast
 
 #1.0.8
@@ -153,7 +153,7 @@ export default ToastMasterDemo;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V1.0.7-0.0.3
+- V1.0.7
 
 ```json
 "dependencies": {
@@ -167,7 +167,7 @@ export default ToastMasterDemo;
 ```json
 "dependencies": {
 "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-"@react-native-oh-tpl/react-native-toast": "file:../../node_modules/@react-native-ohos/react-native-toast/harmony/rn_toast.har"
+"@react-native-ohos/react-native-toast": "file:../../node_modules/@react-native-ohos/react-native-toast/harmony/rn_toast.har"
 }
 ```
 
@@ -190,7 +190,7 @@ ohpm install
 
 ```diff
   ...
- //1.0.7-0.0.3
+ //1.0.7
 + import {ToastPackage} from '@react-native-oh-tpl/react-native-toast/ts';
  //1.0.8
 + import {ToastPackage} from '@react-native-ohos/react-native-toast/ts';
@@ -204,7 +204,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ### 4.配置 CMakeLists 和引入 ToastPackage
 
-> [!TIP] V1.0.8 需要执行 
+> [!TIP] 若使用的是V 1.0.7 版本，请跳过本章
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -286,10 +286,10 @@ ohpm install
 请到三方库相应的 Releases 发布地址查看 Release
 配套的版本信息：
 
-| 三方库版本  | 发布信息                                                     | 支持RN版本 |
-| ----------- | ------------------------------------------------------------ | ---------- |
-| 1.0.7-0.0.3 | [@react-native-oh-tpl/react-native-toast Releases](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
-| 1.0.8       | [@react-native-ohos/react-native-toast Releases]()           | 0.77       |
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.0.7      | [@react-native-oh-tpl/react-native-toast Releases](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
+| 1.0.8      | [@react-native-ohos/react-native-toast Releases]()           | 0.77       |
 
 
 ## API

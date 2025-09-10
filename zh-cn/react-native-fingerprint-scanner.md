@@ -18,10 +18,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                     | 支持RN版本 |
-| ----------- | ------------------------------------------------------------ | ---------- |
-| 6.0.0-0.0.4 | [@react-native-oh-tpl/react-native-fingerprint-scanner Releases](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) | 0.72       |
-| 6.0.1       | [@react-native-ohos/react-native-fingerprint-scanner Releases]() | 0.77       |
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.0.0      | [@react-native-oh-tpl/react-native-fingerprint-scanner Releases](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) | 0.72       |
+| 6.0.1      | [@react-native-ohos/react-native-fingerprint-scanner Releases]() | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,7 +32,7 @@
 #### **npm**
 
 ```bash
-#6.0.0-0.0.4
+#6.0.0
 npm install @react-native-oh-tpl/react-native-fingerprint-scanner
 
 #6.0.1
@@ -42,7 +42,7 @@ npm install @react-native-ohos/react-native-fingerprint-scanner
 #### **yarn**
 
 ```bash
-#6.0.0-0.0.4
+#6.0.0
 yarn add @react-native-oh-tpl/react-native-fingerprint-scanner
 
 #6.0.1
@@ -134,7 +134,7 @@ export default function App() {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V6.0.0-0.0.4
+- V6.0.0
 
 ```json
 "dependencies": {
@@ -148,7 +148,7 @@ export default function App() {
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-fingerprint-scanner": "file:../../node_modules/@react-native-ohos/react-native-fingerprint-scanner/harmony/fingerprint_scanner.har"
+    "@react-native-ohos/react-native-fingerprint-scanner": "file:../../node_modules/@react-native-ohos/react-native-fingerprint-scanner/harmony/fingerprint_scanner.har"
   }
 ```
 
@@ -172,7 +172,7 @@ ohpm install
 
 ```diff
 ...
-//6.0.0-0.0.4
+//6.0.0
 + import { RNFingerprintScannerPackage } from '@react-native-oh-tpl/react-native-fingerprint-scanner/ts';
 
 //6.0.1
@@ -188,7 +188,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ### 4.配置 CMakeLists 和引入 FingerprintScannerPackage
 
-> [!TIP] V6.0.1 需要执行 
+> [!TIP] 若使用的是V 6.0.0 版本，请跳过本章
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -269,10 +269,10 @@ ohpm install
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
 
-| 三方库版本  | 发布信息                                                     | 支持RN版本 |
-| ----------- | ------------------------------------------------------------ | ---------- |
-| 6.0.0-0.0.4 | [@react-native-oh-tpl/react-native-fingerprint-scanner Releases](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) | 0.72       |
-| 6.0.1       | [@react-native-ohos/react-native-fingerprint-scanner Releases]() | 0.77       |
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.0.0      | [@react-native-oh-tpl/react-native-fingerprint-scanner Releases](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) | 0.72       |
+| 6.0.1      | [@react-native-ohos/react-native-fingerprint-scanner Releases]() | 0.77       |
 
 
 ### 权限要求
