@@ -274,13 +274,13 @@ ohpm install
 | Name                    | Description                                                                                                                                                                      | Type    | Required | Platform        | HarmonyOS Support |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | --------------- | ----------------- |
 | mediaType               | photo or video or mixed(launchCamera on Android does not support 'mixed'). Web only supports 'photo' for now.                                                                    | string  | yes      | iOS Android Web | yes               |
-| restrictMimeTypes       | Array containing the mime-types allowed to be picked. Default is empty (everything).                                                                    |  string  | no       | Android        | yes               |
+| restrictMimeTypes<sup>8.2.2+</sup> | Array containing the mime-types allowed to be picked. Default is empty (everything).                                                                    |  string  | no       | Android        | yes               |
 | maxWidth                | To resize the image.                                                                                                                                                             | number  | no       | iOS Android     | no                |
 | maxHeight               | To resize the image.                                                                                                                                                             | number  | no       | iOS Android     | no                |
 | videoQuality            | low, medium, or high on iOS, low or high on Android.                                                                                                                             | string  | no       | iOS Android     | no                |
 | durationLimit           | Video max duration (in seconds).                                                                                                                                                 | number  | no       | iOS Android     | no                |
 | quality                 | 0 to 1, photos.                                                                                                                                                                  | number  | no       | iOS Android     | no                |
-| conversionQuality       | For conversion from HEIC/HEIF to JPEG, 0 to 1. Default is `0.92` (everything).                                                                    | number  | no       | Android        | no                |
+| conversionQuality<sup>8.2.2+</sup> | For conversion from HEIC/HEIF to JPEG, 0 to 1. Default is `0.92` (everything).                                                                    | number  | no       | Android        | yes             |
 | cameraType              | 'back' or 'front' (May not be supported in few android devices).                                                                                                                 | string  | no       | iOS Android     | yes                |
 | includeBase64           | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                                               | boolean | no       | iOS Android Web | yes                |
 | includeExtra            | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                                            | boolean | no       | iOS Android     | no                |
@@ -322,6 +322,10 @@ ohpm install
 | ------------------ | -------------------------------------- | -------- | -------- | --------------- | ----------------- |
 | launchCamera       | Launch camera to take photo or video.  | function | yes      | iOS Android Web | yes                |
 | launchImageLibrary | Launch gallery to pick image or video. | function | yes      | iOS Android Web | yes               |
+| openCamera<sup>8.2.2+</sup> | Implement the photo-taking function of the webcam on the web. | function | yes | Web | no |
+| stopCamera<sup>8.2.2+</sup> | Used to release resources | function | yes | Web | no |
+
+
 
 ## 遗留问题
 
