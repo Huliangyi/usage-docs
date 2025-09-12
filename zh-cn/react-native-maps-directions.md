@@ -19,20 +19,31 @@
 
 > [!TIP] 该库依赖react-native-maps，可参考[react-native-maps文档](./react-native-maps.md)安装
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)，并下载适用版本的 tgz 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.9.0      | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72       |
+| 1.9.1      | [@react-native-ohos/react-native-maps-directions Releases]() | 0.77       |
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
 ```bash
+#V1.9.0
 npm install @react-native-oh-tpl/react-native-maps-directions
+#V1.9.1
+npm install @react-native-ohos/react-native-maps-directions
 ```
 
 #### **yarn**
 
 ```bash
+#V1.9.0
 yarn add @react-native-oh-tpl/react-native-maps-directions
+#V1.9.1
+yarn add @react-native-ohos/react-native-maps-directions
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -161,7 +172,12 @@ export default MapExample;
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.9.0      | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72       |
+| 1.9.1      | [@react-native-ohos/react-native-maps-directions Releases]() | 0.77       |
 
 ## 属性
 

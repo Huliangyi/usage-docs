@@ -6,10 +6,14 @@
 
 本项目基于 [react-native-fs@2.20.0](https://github.com/itinance/react-native-fs/tree/v2.20.0) 开发。
 
-| Version                     | Package Name                         | Repository                                                                       | Release                                                                                            |
-| --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) |
-| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_react-native-fs/releases)                 |
+
+| Version                     | Package Name                         | Repository                                                                       | Release                                                                                            | 支持RN版本 |
+| --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
+| <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72 |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.72 |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.77 |
+
+
 
 ## 1. 安装与使用
 
@@ -20,12 +24,20 @@
 #### npm
 
 ```bash
+# <= V2.20.0-0.1.14
+npm install @react-native-oh-tpl/react-native-fs
+
+# >= V2.20.1
 npm install @react-native-ohos/react-native-fs
 ```
 
 #### yarn
 
 ```bash
+# <= V2.20.0-0.1.14
+yarn add @react-native-oh-tpl/react-native-fs
+
+# >= V2.20.1
 yarn add @react-native-ohos/react-native-fs
 ```
 
@@ -150,14 +162,20 @@ export default App;
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+ - <= V2.20.0-0.1.14
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-fs": "file:../../node_modules/@react-native-oh-tpl/react-native-fs/harmony/fs.har"
+  }
+```
+ - \>= V2.20.1
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-fs": "file:../../node_modules/@react-native-ohos/react-native-fs/harmony/fs.har"
   }
 ```
-
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
@@ -188,7 +206,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+# <= V2.20.0-0.1.14
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-fs/src/main/cpp" ./fs)
+
+# >= V2.20.1
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fs/src/main/cpp" ./fs)
+
 # RNOH_END: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -225,7 +248,20 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ### 2.4. 在 ArkTs 侧引入 FsPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+ - <= V2.20.0-0.1.14
+```diff
+import type { RNPackageContext, RNPackage } from 'rnoh/ts';
+  ...
++ import { FsPackage } from '@react-native-oh-tpl/react-native-fs/ts';
 
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new FsPackage(ctx)
+  ];
+}
+```
+ - \>= V2.20.1
 ```diff
 import type { RNPackageContext, RNPackage } from 'rnoh/ts';
   ...
@@ -257,7 +293,13 @@ ohpm install
 ### 3.1. 兼容性
 
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-fs Releases](https://gitee.com/openharmony-sig/rntpc_react-native-fs/releases)
+本项目基于 [react-native-fs@2.20.0](https://github.com/itinance/react-native-fs/tree/v2.20.0) 开发。
+
+| Version                     | Package Name                         | Repository                                                                       | Release                                                                                            | 支持RN版本 |
+| --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
+| <= 2.20.0-0.1.14@deprecated | @react-native-oh-tpl/react-native-fs | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fs) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72 |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.72 |
+| >= 2.20.1                   | @react-native-ohos/react-native-fs   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-fs)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)                 | 0.77 |
 
 ## 4. 静态方法
 
