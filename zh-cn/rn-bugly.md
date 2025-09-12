@@ -22,7 +22,7 @@
 | 三方库版本   | 发布信息                                                     | 支持RN版本 |
 | ------------ | ------------------------------------------------------------ | ---------- |
 | 1.3.0-beta.3 | [@react-native-oh-tpl/rn-bugly Releases](https://github.com/react-native-oh-library/rn-bugly/releases) | 0.72       |
-| 1.3.0-beta.4 | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
+| 1.3.1        | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -36,7 +36,7 @@
 #1.3.0-beta.3
 npm install @react-native-oh-tpl/rn-bugly
 
-#1.3.0-beta.4
+#1.3.1
 npm install @react-native-ohos/rn-bugly
 ```
 
@@ -46,7 +46,7 @@ npm install @react-native-ohos/rn-bugly
 #1.3.0-beta.3
 yarn add @react-native-oh-tpl/rn-bugly
 
-#1.3.0-beta.4
+#1.3.1
 yarn add @react-native-ohos/rn-bugly
 ```
 
@@ -150,7 +150,7 @@ export default class BuglyExample extends React.Component {
   }
 ```
 
-- V1.3.0-beta.4
+- V1.3.1
 
 ```json
 "dependencies": {
@@ -197,7 +197,7 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # 1.3.0-beta.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/rn-bugly/src/main/cpp" ./bugly)
 
-# 1.3.0-beta.4
+# 1.3.1
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/rn-bugly/src/main/cpp" ./bugly)
 # RNOH_END: manual_package_linking_1
 
@@ -244,7 +244,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
  //1.3.0-beta.3
 + import {RNBuglyPackage} from '@react-native-oh-tpl/rn-bugly/ts';
 
-  //1.3.0-beta.4
+  //1.3.1
 + import {RNBuglyPackage} from '@react-native-ohos/rn-bugly/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -279,7 +279,7 @@ ohpm install
 | 三方库版本   | 发布信息                                                     | 支持RN版本 |
 | ------------ | ------------------------------------------------------------ | ---------- |
 | 1.3.0-beta.3 | [@react-native-oh-tpl/rn-bugly Releases](https://github.com/react-native-oh-library/rn-bugly/releases) | 0.72       |
-| 1.3.0-beta.4 | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
+| 1.3.1        | [@react-native-ohos/rn-bugly Releases]()                     | 0.77       |
 
 ## API
 
