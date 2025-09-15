@@ -18,7 +18,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-stickyheader Releases](https://github.com/react-native-oh-library/react-native-stickyheader/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.1.3      | [@react-native-oh-tpl/react-native-stickyheader Releases](https://github.com/react-native-oh-library/react-native-stickyheader/releases) | 0.72       |
+| 1.1.4      | [@react-native-ohos/react-native-stickyheader Releases]()    | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,19 @@
 #### **npm**
 
 ```bash
+#v1.1.3
 npm install @react-native-oh-tpl/react-native-stickyheader
+#v1.1.4
+npm install @react-native-ohos/react-native-stickyheader
 ```
 
 #### **yarn**
 
 ```bash
+#v1.1.3
 yarn add @react-native-oh-tpl/react-native-stickyheader
+#v1.1.4
+yarn add @react-native-ohos/react-native-stickyheader
 ```
 
 <!-- tabs:end -->
@@ -144,5 +157,4 @@ export default App;
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/jiasongs/react-native-stickyheader/blob/master/LICENSE) ，请自由地享受和参与开源。
-
 

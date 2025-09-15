@@ -25,13 +25,21 @@
 #### **npm**
 
 ```bash
+# 0.72
 npm install react-native-popup-menu@0.16.1 --save
+
+# 0.77
+npm install react-native-popup-menu@0.18.0 --save
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
 yarn add react-native-popup-menu@0.16.1
+
+# 0.77
+yarn add react-native-popup-menu@0.18.0
 ```
 
 <!-- tabs:end -->
@@ -140,6 +148,7 @@ export const YourComponent = () => (
 | optionsContainerStyle  | Custom styles for options container. Note: this option is deprecated, use customStyles option instead                                                                                        | Style    | No       | IOS/Android | Yes               |
 | renderOptionsContainer | Custom render function for <MenuOptions />. It takes options component as argument and returns component. E.g.: options => <SomeCustomContainer>{options}</SomeCustomContainer> (Deprecated) | Function | No       | IOS/Android | Yes               |
 | customStyles           | Object defining wrapper, touchable and text styles                                                                                                                                           | Object   | No       | IOS/Android | Yes               |
+| testID           | Used for e2e testing to get Touchable element. If disableTouchable=true, it is not available                                                                                                                   | String   | No       | IOS/Android | Yes               |
 
 #### MenuOption
 
@@ -151,7 +160,6 @@ export const YourComponent = () => (
 | disabled         | Indicates if option can be pressed                                                                                                                                                                             | Boolean  | No       | IOS/Android | Yes               |
 | disableTouchable | Disables Touchable wrapper (no on press effect and no onSelect execution) Note: Alternatively you don't have to use MenuOption at all if you want render something "non-selectable" in the menu (e.g. divider) | Boolean  | No       | IOS/Android | Yes               |
 | customStyles     | Object defining wrapper, touchable and text styles                                                                                                                                                             | Object   | No       | IOS/Android | Yes               |
-| testID           | Used for e2e testing to get Touchable element. If disableTouchable=true, it is not available                                                                                                                   | String   | No       | IOS/Android | Yes               |
 | onSelect         | Triggered when option is selected. When event handler returns false, the popup menu remains open. Note: If this event handler is defined, it suppress onSelect handler of <Menu />                             | Function | No       | IOS/Android | Yes               |
 
 ## 遗留问题

@@ -22,13 +22,21 @@
 #### **npm**
 
 ```bash
+#0.72
 npm install --save react-native-signature-canvas@4.7.2
+
+#0.77
+npm install --save react-native-signature-canvas@5.0.1
 ```
 
 #### **yarn**
 
 ```bash
+#0.72
 yarn add react-native-signature-canvas@4.7.2
+
+#0.77
+yarn add react-native-signature-canvas@5.0.1
 ```
 
 <!-- tabs:end -->
@@ -129,47 +137,51 @@ const styles = StyleSheet.create({
 
 
 
-| Name            | Description     | Type                                                                                                                     | Required | Platform | HarmonyOS Support    | 
-| --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ----------- | 
-| autoClear  | should auto clear the signature after clicking the Confirm button  |boolean| no   | iOS/Android       | yes | 
-| backgroundColor            | default is "rgba(255,255,255,0)" (transparent), background color of the canvas |string| no   | iOS/Android       | yes | 
-| bgHeight            | 	height of the background image  |number| no   | iOS/Android       | yes | 
-| bgWidth            |width of the background image |number| no   | iOS/Android       | yes | 
-| bgSrc            |	background image source uri (url) |string| no   | iOS/Android       | yes | 
-| clearText            |clear button text|string| no   | iOS/Android       | yes | 
-| confirmText            |save button text |string| no   | iOS/Android       | yes | 
-| customHtml            |html string that lets you modify things like the layout or elements |(injectedJavaScript: string) => string| no   | iOS/Android       | yes | 
-| dataURL            |default is "", Base64 string, draws saved signature from dataURL. |string| no   | iOS/Android       | yes | 
-| descriptionText            |description text for signature |string| no   | iOS/Android       | yes | 
-| dotSize            |radius of a single dot (not stroke width) |number| no   | iOS/Android       | yes | 
-| imageType            |"image/png" (default), "image/jpeg"、"image/svg+xml", imageType of exported signature|string| no   | iOS/Android       | yes | 
-| minWidth            |minimum width of a line. Defaults to 0.5 |number| no   | iOS/Android       | yes | 
-| maxWidth            |maximum width of a line. Defaults to 2.5 |number| no   | iOS/Android       | yes | 
-| onOK            |callback function after saving non-empty signature|function| no   | iOS/Android       | yes | 
-| onEmpty            |callback function after trying to save an empty signature|function| no   | iOS/Android       | yes | 
-| onClear            |callback function after clearing the signature|function| no   | iOS/Android       | yes | 
-| onGetData            |callback function when getData() is called |function| no   | iOS/Android       | yes | 
-| onBegin            |callback function when a new stroke is started |function| no   | iOS/Android       | yes | 
-| onEnd            |callback function when the stroke has ended |function| no   | iOS/Android       | yes | 
-| onLoadEnd            |callback function when the webview canvas load ended |function| no   | iOS/Android       | yes | 
-| onUndo            |callback function when undo() is called |function| no   | iOS/Android       | yes | 
-| onRedo	            |callback function when redo() is called |function| no   | iOS/Android       | yes | 
-| onDraw            |callback function when drawing is enabled |function| no   | iOS/Android       | yes | 
-| onErase            |callback function when erasing is enabled |function| no   | iOS/Android       | yes | 
-| onChangePenColor            |callback function after changing the pen color|function| no   | iOS/Android       | yes | 
-| onChangePenSize            |callback function after changing the pen size |function| no   | iOS/Android       | yes | 
-| overlayHeight            |height of the overlay image |number| no   | iOS/Android       | yes | 
-| overlayWidth            |width of the overlay image |number| no   | iOS/Android       | yes | 
-| overlaySrc            |overlay image source uri (url) must be .png with a transparent background |string| no   | iOS/Android       | yes | 
-| penColor            |default is "black", color of pen|string| no   | iOS/Android       | yes | 
-| rotated            |rotate signature pad 90 degrees |boolean| no   | iOS/Android       | yes | 
-| style            |style of wrapper view|object| no   | iOS/Android       | yes | 
-| trimWhitespace           |trim image whitespace|boolean| no   | iOS/Android       | yes | 
-| webStyle            |webview style for overwrite default style, all style: https://github.com/YanYuanFE/react-native-signature-canvas/blob/master/h5/css/signature-pad.css |string| no   | iOS/Android       | yes | 
-| androidLayerType            |Sets the android webview layerType |none、software、hardware| no   | Android       | no | 
-| androidHardwareAccelerationDisabled           |androidHardwareAccelerationDisabled for react-native-webview. Default is false |boolean| no   | Android       | no | 
-| showsVerticalScrollIndicator            |Boolean value that determines whether a vertical scroll indicator is shown in the WebView, The default value is true.|boolean| no   | iOS/Android       | no | 
-| nestedScrollEnabled            |enable nested scrolling for use inside of a scrollview|boolean| no   | no      | no | 
+| Name            | Description     | Type                                                                                                                     | Required | Platform | HarmonyOS Support    |
+| --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ----------- |
+| autoClear  | should auto clear the signature after clicking the Confirm button  |boolean| no   | iOS/Android       | yes |
+| backgroundColor            | default is "rgba(255,255,255,0)" (transparent), background color of the canvas |string| no   | iOS/Android       | yes |
+| bgHeight            | 	height of the background image  |number| no   | iOS/Android       | yes |
+| bgWidth            |width of the background image |number| no   | iOS/Android       | yes |
+| bgSrc            |	background image source uri (url) |string| no   | iOS/Android       | yes |
+| clearText            |clear button text|string| no   | iOS/Android       | yes |
+| confirmText            |save button text |string| no   | iOS/Android       | yes |
+| customHtml            |html string that lets you modify things like the layout or elements |(injectedJavaScript: string) => string| no   | iOS/Android       | yes |
+| dataURL            |default is "", Base64 string, draws saved signature from dataURL. |string| no   | iOS/Android       | yes |
+| descriptionText            |description text for signature |string| no   | iOS/Android       | yes |
+| dotSize            |radius of a single dot (not stroke width) |number| no   | iOS/Android       | yes |
+| imageType            |"image/png" (default), "image/jpeg"、"image/svg+xml", imageType of exported signature|string| no   | iOS/Android       | yes |
+| minWidth            |minimum width of a line. Defaults to 0.5 |number| no   | iOS/Android       | yes |
+| maxWidth            |maximum width of a line. Defaults to 2.5 |number| no   | iOS/Android       | yes |
+| minDistance<sup>5.0.1+</sup> |add the next point only if the previous one is farther than x pixels. Defaults to 5 |number| no | iOS/Android | yes |
+| onError<sup>5.0.1+</sup> |callback function when an error occurs |function| no | iOS/Android | no |
+| onOK            |callback function after saving non-empty signature|function| no   | iOS/Android       | yes |
+| onEmpty            |callback function after trying to save an empty signature|function| no   | iOS/Android       | yes |
+| onClear            |callback function after clearing the signature|function| no   | iOS/Android       | yes |
+| onGetData            |callback function when getData() is called |function| no   | iOS/Android       | yes |
+| onBegin            |callback function when a new stroke is started |function| no   | iOS/Android       | yes |
+| onEnd            |callback function when the stroke has ended |function| no   | iOS/Android       | yes |
+| onLoadEnd            |callback function when the webview canvas load ended |function| no   | iOS/Android       | yes |
+| onUndo            |callback function when undo() is called |function| no   | iOS/Android       | yes |
+| onRedo	            |callback function when redo() is called |function| no   | iOS/Android       | yes |
+| onDraw            |callback function when drawing is enabled |function| no   | iOS/Android       | yes |
+| onErase            |callback function when erasing is enabled |function| no   | iOS/Android       | yes |
+| onChangePenColor            |callback function after changing the pen color|function| no   | iOS/Android       | yes |
+| onChangePenSize            |callback function after changing the pen size |function| no   | iOS/Android       | yes |
+| overlayHeight            |height of the overlay image |number| no   | iOS/Android       | yes |
+| overlayWidth            |width of the overlay image |number| no   | iOS/Android       | yes |
+| overlaySrc            |overlay image source uri (url) must be .png with a transparent background |string| no   | iOS/Android       | yes |
+| penColor            |default is "black", color of pen|string| no   | iOS/Android       | yes |
+| rotated            |rotate signature pad 90 degrees |boolean| no   | iOS/Android       | yes |
+| style            |style of wrapper view|object| no   | iOS/Android       | yes |
+| scrollable<sup>5.0.1+</sup> |enable scrolling in the signature pad. Default is false|boolean| no | iOS/Android | yes |
+| trimWhitespace           |trim image whitespace|boolean| no   | iOS/Android       | yes |
+| webStyle            |webview style for overwrite default style, all style: https://github.com/YanYuanFE/react-native-signature-canvas/blob/master/h5/css/signature-pad.css |string| no   | iOS/Android       | yes |
+| androidLayerType            |Sets the android webview layerType |none、software、hardware| no   | Android       | no |
+| androidHardwareAccelerationDisabled           |androidHardwareAccelerationDisabled for react-native-webview. Default is false |boolean| no   | Android       | no |
+| showsVerticalScrollIndicator            |Boolean value that determines whether a vertical scroll indicator is shown in the WebView, The default value is true.|boolean| no   | iOS/Android       | no |
+| nestedScrollEnabled            |enable nested scrolling for use inside of a scrollview|boolean| no   | no      | no |
+| webviewProps<sup>5.0.1+</sup> |Additional props to pass to the underlying WebView|object| no | iOS/Android | partially |
 
 
 
@@ -183,17 +195,18 @@ const styles = StyleSheet.create({
 
 
 
-| Name            | Description     | Type                                                                                                                     | Required | Platform | HarmonyOS Support    | 
-| --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ----------- | 
-| clearSignature  |Clear the current signature  |function| no   | iOS/Android       | yes | 
-| changePenColor  |Change pen color |function| no   | iOS/Android       | yes | 
-| changePenSize |Change pen size  |function| no   | iOS/Android       | yes | 
-| draw  |Enable drawing signature  |function| no   | iOS/Android       | yes | 
-| erase  |Enable erasing signature  |function| no   | iOS/Android       | yes | 
-| getData  |riggers the onGetData callback with a single data JSON string  |function| no   | iOS/Android       | yes | 
-| readSignature  |Reads the current signature on the canvas and triggers either the onOK or onEmpty callbacks  |function| no   | iOS/Android       | yes | 
-| undo  |Undo last stroke  |function| no   | iOS/Android       | yes | 
-| redo  |Redo last stroke |function| no   | iOS/Android       | yes | 
+| Name            | Description     | Type                                                                                                                     | Required | Platform | HarmonyOS Support    |
+| --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | ----------- |
+| clearSignature  |Clear the current signature  |function| no   | iOS/Android       | yes |
+| changePenColor  |Change pen color |function| no   | iOS/Android       | yes |
+| changePenSize |Change pen size  |function| no   | iOS/Android       | yes |
+| draw  |Enable drawing signature  |function| no   | iOS/Android       | yes |
+| erase  |Enable erasing signature  |function| no   | iOS/Android       | yes |
+| getData  |riggers the onGetData callback with a single data JSON string  |function| no   | iOS/Android       | yes |
+| readSignature  |Reads the current signature on the canvas and triggers either the onOK or onEmpty callbacks  |function| no   | iOS/Android       | yes |
+| undo  |Undo last stroke  |function| no   | iOS/Android       | yes |
+| redo  |Redo last stroke |function| no   | iOS/Android       | yes |
+| fromData<sup>5.0.1+</sup> |Load signature data |function| no | no | no |
 
 
 
@@ -202,9 +215,9 @@ const styles = StyleSheet.create({
 
 ## 其他
 
- 1、minDistance属性版本问题: 此属性在4.7.3版本生效，npm包最新版本为4.7.2，如需使用，请从[Github](https://github.com/YanYuanFE/react-native-signature-canvas)下载最新代码使用；
+ 1、nestedScrollEnabled属性在 iOS,Android 不生效，harmonyOS与其表现一致；[issue#363](https://github.com/YanYuanFE/react-native-signature-canvas/issues/363)
 
- 2、nestedScrollEnabled属性在 iOS,Android 不生效，harmonyOS与其表现一致；[issue#363](https://github.com/YanYuanFE/react-native-signature-canvas/issues/363)
+ 2、fromData方法在 iOS,Android 不生效，harmonyOS与其表现一致；[issue#386](https://github.com/YanYuanFE/react-native-signature-canvas/issues/386)
 
 
 ## 开源协议
