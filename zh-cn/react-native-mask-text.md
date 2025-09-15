@@ -23,13 +23,13 @@
 #### **npm**
 
 ```bash
-npm install react-native-mask-text@0.14.2
+npm install react-native-mask-text@0.15.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-mask-text@0.14.2
+yarn add react-native-mask-text@0.15.0
 ```
 
 <!-- tabs:end -->
