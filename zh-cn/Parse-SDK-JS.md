@@ -35,13 +35,19 @@ Parse JS SDK 兼容以下版本的 Parse Server，Parse Server服务端搭建可
 #### **npm**
 
 ```bash
+#0.72
 npm install parse@5.3.0
+#0.77
+npm install parse@6.1.1
 ```
 
 #### **yarn**
 
 ```bash
+#0.72
 yarn add parse@5.3.0
+#0.77
+yarn add parse@6.1.1
 ```
 
 <!-- tabs:end -->
@@ -226,7 +232,7 @@ export default ParseExample;
 
 | Name            | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
-| initialize      | 初始化 Parse SDK，设置应用程序的 ID 和密钥。通常在应用程序的入口处调用。 | (applicationId: string, javaScriptKey?: string, masterKey?: string) => void | yes      | iOS/Android | yes               |
+| initialize      | 初始化 Parse SDK，设置应用程序的 ID 和密钥。通常在应用程序的入口处调用。 | (applicationId: string, javaScriptKey: string, masterKey?: string, maintenanceKey<sup>6.1.1+</sup> ?: string) => void | yes      | iOS/Android | yes               |
 | setAsyncStorage | 设置 Parse SDK 使用的 AsyncStorage 实例，用于存储会话令牌等信息。 | (storage:AsyncStorage) => void                               | yes      | iOS/Android | yes               |
 
 **Parse.ACL**：访问权限对象。
