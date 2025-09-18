@@ -8,10 +8,14 @@
 
 该第三方库的仓库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/toolbar-android`，具体版本所属关系如下：
 
-| Version         | Package Name                                      | Repository         | Release                    |
-|-----------------| ------------------------------------------------- | ------------------ | -------------------------- |
-| <= 0.2.1-0.0.4  | @react-native-oh-tpl/toolbar-android | [Github(deprecated)](https://github.com/react-native-oh-library/toolbar-android) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases) |
-| >= 0.2.2        | @react-native-ohos/toolbar-android   | [Gitee](https://gitee.com/openharmony-sig/rntpc_toolbar-android) | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_toolbar-android/releases) |
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+|<= 0.2.1-0.0.4  | @react-native-oh-tpl/toolbar-android | [Github(deprecated)](https://github.com/react-native-oh-library/toolbar-android) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases)  | 0.72 |
+|  >= 0.2.2                  |  @react-native-ohos/toolbar-android   | [Gitee](https://gitee.com/openharmony-sig/rntpc_toolbar-android) | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.72 |
+|  >= 0.2.2                  |  @react-native-ohos/toolbar-android   | [Gitee](https://gitee.com/openharmony-sig/rntpc_toolbar-android) | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.77 |
+
+
+
 
 ## 1.安装与使用
 
@@ -22,12 +26,20 @@
 #### npm
 
 ```bash
+# <= V0.2.1-0.0.4
+npm install @react-native-oh-tpl/toolbar-android
+
+# >= 0.2.2
 npm install @react-native-ohos/toolbar-android
 ```
 
 #### yarn
 
 ```bash
+# <= V0.2.1-0.0.4
+yarn add @react-native-oh-tpl/toolbar-android
+
+# >= 0.2.2
 yarn add @react-native-ohos/toolbar-android
 ```
 
@@ -149,7 +161,14 @@ export default App;
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
+- <= V0.2.1-0.0.4
+```json
+"dependencies": {
+    "@react-native-oh-tpl/toolbar-android": "file:../../node_modules/@react-native-oh-tpl/toolbar-android/harmony/toolbar_android.har"
+  }
+```
 
+- \>= 0.2.2
 ```json
 "dependencies": {
     "@react-native-ohos/toolbar-android": "file:../../node_modules/@react-native-ohos/toolbar-android/harmony/toolbar_android.har"
@@ -189,6 +208,11 @@ add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+#<= V0.2.1-0.0.4
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/toolbar-android/src/main/cpp" ./toolbar-android)
+
+# >= 0.2.2
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/toolbar-android/src/main/cpp" ./toolbar-android)
 # RNOH_END: manual_package_linking_1
 
@@ -226,7 +250,21 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 > [!TIP] 版本 v0.2.22 及以上需要
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+- <= V0.2.1-0.0.4
+```diff
+  ...
++ import {ToolbarAndroidPackage} from '@react-native-oh-tpl/toolbar-android/src/main/ets/ToolbarAndroidPackage';
 
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
++   return [new ToolbarAndroidPackage(ctx)];
+  ];
+}
+
+```
+
+
+- \>= 0.2.2
 ```diff
   ...
 + import {ToolbarAndroidPackage} from '@react-native-ohos/toolbar-android/src/main/ets/ToolbarAndroidPackage';
@@ -242,7 +280,27 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ### 2.5.在 ArkTs 侧引入 RNCToolbarAndroid 组件
 
 找到 **function buildCustomRNComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
+- <= V0.2.1-0.0.4
+```diff
+  ...
++ import { RNCToolbarAndroid} from '@react-native-oh-tpl/toolbar-android/src/main/ets/RNCToolbarAndroid'
 
+  @Builder
+  function buildCustomRNComponent(ctx: ComponentBuilderContext) {
+    ...
++   if (ctx.componentName === RNCToolbarAndroid.NAME) {
++     RNCToolbarAndroid({
++      ctx: ctx.rnComponentContext,
++      tag: ctx.tag
++     })
++   }
+    ...
+  }
+  ...
+```
+
+
+- \>= 0.2.2
 ```diff
   ...
 + import { RNCToolbarAndroid} from '@react-native-ohos/toolbar-android/src/main/ets/RNCToolbarAndroid'
@@ -291,7 +349,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/toolbar-android Releases](https://gitee.com/openharmony-sig/rntpc_toolbar-android/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+|<= 0.2.1-0.0.4  | @react-native-oh-tpl/toolbar-android | [Github(deprecated)](https://github.com/react-native-oh-library/toolbar-android) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases)  | 0.72 |
+|  >= 0.2.2                  |  @react-native-ohos/toolbar-android   | [Gitee](https://gitee.com/openharmony-sig/rntpc_toolbar-android) | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.72 |
+|  >= 0.2.2                  |  @react-native-ohos/toolbar-android   | [Gitee](https://gitee.com/openharmony-sig/rntpc_toolbar-android) | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.77 |
 
 ## 4.属性
 

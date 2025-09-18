@@ -18,7 +18,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-intersection-observer Releases](https://github.com/react-native-oh-library/react-native-intersection-observer/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息:
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.0  | [@react-native-oh-tpl/react-native-intersection-observer Releases](https://github.com/react-native-oh-library/react-native-intersection-observer/releases) | 0.72       |
+| 2.0.1   | [@react-native-ohos/react-native-intersection-observer Releases]()     | 0.77       |
+
+
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,21 @@
 #### **npm**
 
 ```bash
+# V2.0.0 
 npm install @react-native-oh-tpl/react-native-intersection-observer
+
+# V2.0.1 
+npm install @react-native-ohos/react-native-intersection-observer
 ```
 
 #### **yarn**
 
 ```bash
+# V2.0.0 
 yarn add @react-native-oh-tpl/react-native-intersection-observer
+
+# V2.0.1
+yarn add @react-native-ohos/react-native-intersection-observer
 ```
 
 <!-- tabs:end -->
@@ -77,11 +92,12 @@ export default App;
 ## 约束与限制
 
 #### 兼容性
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
-在下述版本验证通过：
-
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.0  | [@react-native-oh-tpl/react-native-intersection-observer Releases](https://github.com/react-native-oh-library/react-native-intersection-observer/releases) | 0.72       |
+| 2.0.1   | [@react-native-ohos/react-native-intersection-observer Releases]()     | 0.77       |
 
 ## 属性
 
