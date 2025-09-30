@@ -389,7 +389,7 @@ Check the release version information in the release address of the third-party 
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | mapType  | Map type         | int  | yes | iOS      | yes |
 | initialCameraPosition  | Initial state         | CameraPosition  | yes | iOS      | yes |
-| myLocationEnabled  | Whether to display the current positioning         | boolean  | yes | iOS      | no |
+| myLocationEnabled  | Whether to display the current positioning         | boolean  | yes | iOS      | yes |
 | indoorViewEnabled  | Whether to display an indoor map         | boolean  | yes | iOS      | no |
 | buildingsEnabled  | Whether or not to display 3D buildings         | boolean  | yes | iOS      | no |
 | labelsEnabled  | Whether to display the label         | boolean  | yes | iOS      | yes |
@@ -499,17 +499,11 @@ Check the release version information in the release address of the third-party 
 ### MapView
 - [ ] indoorViewEnabled: Amap SDK is not supported: [issue#6](https://github.com/react-native-oh-library/react-native-amap3d/issues/6)
 - [ ] buildingsEnabled: Amap SDK is not supported: [issue#33](https://github.com/react-native-oh-library/react-native-amap3d/issues/33)
-- [ ] myLocationEnabled: Amap SDK is not supported: [issue#29](https://github.com/react-native-oh-library/react-native-amap3d/issues/29)
 - [ ] distanceFilter: Amap SDK is not supported: [issue#11](https://github.com/react-native-oh-library/react-native-amap3d/issues/11)
-- [ ] anchor: Amap SDK is not supported: [issue#34](https://github.com/react-native-oh-library/react-native-amap3d/issues/34)
-- [ ] centerOffset: Amap SDK is not supported: [issue#35](https://github.com/react-native-oh-library/react-native-amap3d/issues/35)
 - [ ] headingFilter: Amap SDK is not supported: [issue#12](https://github.com/react-native-oh-library/react-native-amap3d/issues/12)
 - [ ] geodesic: Amap SDK is not supported: [issue#36](https://github.com/react-native-oh-library/react-native-amap3d/issues/36)
 - [ ] onCameraIdle: Amap SDK is not supported: [issue#15](https://github.com/react-native-oh-library/react-native-amap3d/issues/15)
-- [ ] onLocation: Amap SDK is not supported: [issue#10](https://github.com/react-native-oh-library/react-native-amap3d/issues/10)
-- [ ] onCallback: Amap SDK has partial support: [issue#21](https://github.com/react-native-oh-library/react-native-amap3d/issues/21)
-- [ ] call: Does not support in hramony: [issue#5](https://github.com/react-native-oh-library/react-native-amap3d/issues/5)
-
+- [ ] onCallback: Amap SDK has partial support: [issue#21](https://github.com/react-native-oh-library/react-native-amap3d/issues/21) 
 ### Marker
 - [ ] The marker custom width is adaptive: [issue#64](https://github.com/react-native-oh-library/react-native-amap3d/issues/64)
 ### Cluster
