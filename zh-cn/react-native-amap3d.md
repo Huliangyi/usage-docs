@@ -391,7 +391,7 @@ ohpm install
 | ---- | ----------- | ---- | -------- |-----------|-------------------|
 | mapType  | 地图类型         | int  | yes | iOS       | yes               |
 | initialCameraPosition  | 初始状态         | CameraPosition  | yes | iOS       | yes               |
-| myLocationEnabled  | 是否显示当前定位         | boolean  | yes | iOS       | no                |
+| myLocationEnabled  | 是否显示当前定位         | boolean  | yes | iOS       | yes                |
 | indoorViewEnabled  | 是否显示室内地图         | boolean  | yes | iOS       | no                |
 | buildingsEnabled  | 是否显示3D建筑         | boolean  | yes | iOS       | no                |
 | labelsEnabled  | 是否显示标注         | boolean  | yes | iOS       | yes               |
@@ -502,7 +502,6 @@ ohpm install
 ### MapView
 - [ ] indoorViewEnabled：高德SDK暂不支持: [issue#6](https://github.com/react-native-oh-library/react-native-amap3d/issues/6)
 - [ ] buildingsEnabled：高德SDK暂不支持: [issue#33](https://github.com/react-native-oh-library/react-native-amap3d/issues/33)
-- [ ] myLocationEnabled：高德SDK暂不支持: [issue#29](https://github.com/react-native-oh-library/react-native-amap3d/issues/29)
 - [ ] distanceFilter：高德SDK暂不支持: [issue#11](https://github.com/react-native-oh-library/react-native-amap3d/issues/11)
 - [ ] anchor:高德SDK暂不支持: [issue#34](https://github.com/react-native-oh-library/react-native-amap3d/issues/34)
 - [ ] centerOffset:高德SDK暂不支持: [issue#35](https://github.com/react-native-oh-library/react-native-amap3d/issues/35)
