@@ -166,7 +166,6 @@ This document is verified based on the following versions:
 |     **reviews**  |   Labels to show when each value is tapped e.g. If the first star is tapped, then value in index 0 will be used as the label  |                         string                           |    No    | iOS/Android |        Yes        |
 |     **count**  |   Total number of ratings to display  |                         number                           |    No    | iOS/Android |        Yes        |
 |     **selectedColor**  |   Pass in a custom fill-color for the rating icon  |                         string                           |    No    | iOS/Android |        Yes        |
-|     **unSelectedColor**  |   Pass in a custom not fill-color for the rating icon  |                         string                           |    No    | iOS/Android |        Yes        |
 |     **reviewColor**  |   Pass in a custom text color for the review text  |                         string                           |    No    | iOS/Android |        Yes        |
 |     **size**  |   The size of each rating image (optional)  |                         number                           |    No    | iOS/Android |        Yes        |
 |     **reviewSize**  |   Pass in a custom font size for the review text  |                         number                           |    No    | iOS/Android |        Yes        |
@@ -176,7 +175,6 @@ This document is verified based on the following versions:
 |     **starContainerStyle**  |   Custom styles applied to the star container  |                         object                            |    No    | iOS/Android |        Yes        |
 |     **ratingContainerStyle**  |   Custom styles applied to the rating container  |                         object                            |    No    | iOS/Android |        Yes        |
 |     **starImage**  |   Pass in a custom base image source (optional)  |                         string                           |    No    | iOS/Android |        Yes        |
-|     **starStyle**  |   Custom styles applied to the star (optional)  |                         object                           |    No    | iOS/Android |        Yes        |
 
 ## Known Issues
 
