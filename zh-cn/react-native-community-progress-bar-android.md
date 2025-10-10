@@ -66,7 +66,7 @@ export default function ProgressBarExample() {
   ...
 + "overrides": {
 +  "@rnoh/react-native-openharmony" : "./react_native_openharmony"
-+  "@ohos/materialprogressbar": "2.0.3-rc.0"    
++  "@ohos/materialprogressbar": "2.1.3"    
 +  }
 }
 ```
