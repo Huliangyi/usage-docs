@@ -18,7 +18,13 @@
 
 ## 安装与使用
 
-请到三方库的地址查看配套的版本信息：[@react-native-oh-tpl/react-native-pull/releases](https://github.com/react-native-oh-library/react-native-pull/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.4  |[@react-native-oh-tpl/react-native-pull/releases](https://github.com/react-native-oh-library/react-native-pull/releases)| 0.72       |
+| 2.0.3    |[@react-native-ohos/react-native-pull/releases]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +33,21 @@
 #### **npm**
 
 ```bash
+# V2.0.4
 npm install @react-native-oh-tpl/react-native-pull
+
+# V2.0.3
+npm install @react-native-ohos/react-native-pull
 ```
 
 #### **yarn**
 
 ```bash
+# V2.0.4
 yarn add @react-native-oh-tpl/react-native-pull
+
+# V2.0.3
+yarn add @react-native-ohos/react-native-pull
 ```
 
 <!-- tabs:end -->
@@ -454,7 +468,13 @@ export default PullListDemo;
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-pull/releases](https://github.com/react-native-oh-library/react-native-pull/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.4  |[@react-native-oh-tpl/react-native-pull/releases](https://github.com/react-native-oh-library/react-native-pull/releases)| 0.72       |
+| 2.0.3    |[@react-native-ohos/react-native-pull/releases]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 ## 属性
 

@@ -14,13 +14,18 @@
 
 
 
-
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-drax)
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-drax Releases](https://github.com/react-native-oh-library/react-native-drax/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.10.3     | [@react-native-oh-tpl/react-native-drax Releases](https://github.com/react-native-oh-library/react-native-drax/releases) | 0.72       |
+| 0.11.1     | [@react-native-ohos/react-native-drax Releases]()            | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -29,13 +34,21 @@
 #### **npm**
 
 ```bash
+# V0.10.3
 npm install @react-native-oh-tpl/react-native-drax
+
+# V0.11.1
+npm install @react-native-ohos/react-native-drax
 ```
 
 #### **yarn**
 
 ```bash
+# V0.10.3
 yarn add @react-native-oh-tpl/react-native-drax
+
+# V0.11.1
+yarn add @react-native-ohos/react-native-drax
 ```
 
 <!-- tabs:end -->
@@ -129,7 +142,12 @@ const styles = StyleSheet.create({
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-drax Releases](https://github.com/react-native-oh-library/react-native-drax/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.10.3     | [@react-native-oh-tpl/react-native-drax Releases](https://github.com/react-native-oh-library/react-native-drax/releases) | 0.72       |
+| 0.11.1     | [@react-native-ohos/react-native-drax Releases]()            | 0.77       |
 
 ## 属性
 
@@ -198,22 +216,46 @@ const styles = StyleSheet.create({
 
 ### DraxList
 
-|           Name           |                         Description                          |   Type   | Required |  Platform   | HarmonyOS Support |
-| :----------------------: | :----------------------------------------------------------: | :------: | :------: | :---------: | :---------------: |
-|           data           |            Data source of the DraxList component             |  array   |    no    | iOS/Android |        Yes        |
-|      flatListStyle       |      Sets the style of the internal FlatList component       |  object  |    no    | iOS/Android |        Yes        |
-|        itemStyles        | Sets the style of an item in the internal FlatList component |  object  |    no    | iOS/Android |        Yes        |
-|    renderItemContent     |  Method for Rendering Item Items in the DraxList Component   | function |    no    | iOS/Android |        Yes        |
-|  renderItemHoverContent  | Method of Rendering Item Snapshots in the DraxList Component | function |    no    | iOS/Android |        Yes        |
-|     onItemDragStart      | Callback is executed when an item in the DraxList component starts to be dragged | function |    no    | iOS/Android |        Yes        |
-| onItemDragPositionChange | Callback is executed when the position of an item in the DraxList component changes | function |    no    | iOS/Android |        Yes        |
-|      onItemDragEnd       | Callback when the drag of an item in the DraxList component ends | function |    no    | iOS/Android |        Yes        |
-|      onItemReorder       | Callback for recording the moving index position of an item  | function |    no    | iOS/Android |        Yes        |
-|       reorderable        |           Sets whether to enable automatic sorting           | boolean  |    no    | iOS/Android |        Yes        |
-|    viewPropsExtractor    |     Props can be returned based on the data of each item     | function |    no    | iOS/Android |        Yes        |
-|         onScroll         |                Sliding event callback method                 | function |    no    | iOS/Android |        Yes        |
-|      itemsDraggable      | Indicates whether items in the FlatList component can be dragged | boolean  |    no    | iOS/Android |        Yes        |
-| lockItemDragsToMainAxis  | Indicates whether to lock the drag direction of items in the FlatList component to the main axis direction | boolean  |    no    | iOS/Android |        Yes        |
+|                      Name                      |                         Description                          |   Type   | Required |  Platform   | HarmonyOS Support |
+| :--------------------------------------------: | :----------------------------------------------------------: | :------: | :------: | :---------: | :---------------: |
+|                      data                      |            Data source of the DraxList component             |  array   |   yes    | iOS/Android |        Yes        |
+|          flatListStyle<sup>废弃</sup>          |      Sets the style of the internal FlatList component       |  object  |    no    | iOS/Android |        Yes        |
+|           itemStyles<sup>废弃</sup>            | Sets the style of an item in the internal FlatList component |  object  |    no    | iOS/Android |        Yes        |
+|        renderItemContent<sup>废弃</sup>        |  Method for Rendering Item Items in the DraxList Component   | function |    no    | iOS/Android |        Yes        |
+|     renderItemHoverContent<sup>废弃</sup>      | Method of Rendering Item Snapshots in the DraxList Component | function |    no    | iOS/Android |        Yes        |
+|       viewPropsExtractor<sup>废弃</sup>        |     Props can be returned based on the data of each item     | function |    no    | iOS/Android |        Yes        |
+|            onScroll<sup>废弃</sup>             |                Sliding event callback method                 | function |    no    | iOS/Android |        Yes        |
+|         itemsDraggable<sup>废弃</sup>          | Indicates whether items in the FlatList component can be dragged | boolean  |    no    | iOS/Android |        Yes        |
+| monitoringExternalDragStyle <sup>0.11.1+</sup> | Style props to apply to the parent DraxView when monitoring an External item drag |  object  |    no    | iOS/Android |        Yes        |
+|                onItemDragStart                 | Callback handler for when a list item reorder drag action begins | function |    no    | iOS/Android |        Yes        |
+|            onItemDragPositionChange            | Callback handler for when a list item position (index) changes during a reorder drag | function |    no    | iOS/Android |        Yes        |
+|                 onItemDragEnd                  | Callback handler for when a list item reorder drag action ends | function |    no    | iOS/Android |        Yes        |
+|                 onItemReorder                  | Callback handler for when a list item is moved within the list, reordering the list | function |    no    | iOS/Android |        Yes        |
+|                  reorderable                   | Can the list be reordered by dragging items? Defaults to true if onItemReorder is set | boolean  |    no    | iOS/Android |        Yes        |
+|            lockItemDragsToMainAxis             |       If true, lock item drags to the list's main axis       | boolean  |    no    | iOS/Android |        Yes        |
+|                 longPressDelay                 | Time in milliseconds view needs to be pressed before drag starts |  number  |    no    | iOS/Android |        Yes        |
+|          renderItem<sup>0.11.1+</sup>          | A function that renders each item in the DraxList. This extends React Native's standard `FlatList` renderItem with additional Drax-specific capabilities by providing drag-and-drop related props to each list item. | function |   yes    | iOS/Android |        Yes        |
+|     parentDraxViewProps<sup>0.11.1+</sup>      | Props to apply to the parent DraxView that's wrapping the FlatList |  object  |    no    | iOS/Android |        Yes        |
+|         centerShift<sup>0.11.1+</sup>          | When true, items will shift based on their centers instead of edges | boolean  |    no    | iOS/Android |        Yes        |
+
+### DraxListItem<sup>0.11.1+</sup>
+
+|          Name           | Description                                                  |   Type   | Required |  Platform   | HarmonyOS Support |
+| :---------------------: | ------------------------------------------------------------ | :------: | :------: | :---------: | :---------------: |
+|          index          | Current render index of the item in the list                 |  number  |   yes    | iOS/Android |        Yes        |
+|          item           | The data item being rendered                                 |    T     |   yes    | iOS/Android |        Yes        |
+|      originalIndex      | The original index of the item before any reordering occurred |  number  |   yes    | iOS/Android |        Yes        |
+|       horizontal        | Whether the list is laid out horizontally                    | boolean  |   yes    | iOS/Android |        Yes        |
+| lockItemDragsToMainAxis | Whether drag movements are constrained to the main axis of the list | boolean  |   yes    | iOS/Android |        Yes        |
+|       draggedItem       | Reanimated shared value tracking the currently dragged item index |  object  |   yes    | iOS/Android |        Yes        |
+|        shiftsRef        | Shared value tracking position shifts during drag operations |  object  |   yes    | iOS/Android |        Yes        |
+|   itemMeasurementsRef   | Mutable ref storing measurements of all list items           |  object  |   yes    | iOS/Android |        Yes        |
+| prevItemMeasurementsRef | Mutable ref storing previous measurements of list items      |  object  |   yes    | iOS/Android |        Yes        |
+|    resetDraggedItem     | Function to reset the dragged item state                     | function |   yes    | iOS/Android |        Yes        |
+|      keyExtractor       | Optional function to extract unique keys from items          | function |   yes    | iOS/Android |        Yes        |
+|    previousShiftsRef    | Shared value tracking previous position shifts               |  object  |   yes    | iOS/Android |        Yes        |
+|    registrationsRef     | Mutable ref storing view registration data                   |  object  |   yes    | iOS/Android |        Yes        |
+|          data           | The complete data array used by the DraxList                 |  array   |   yes    | iOS/Android |        Yes        |
 
 ## 遗留问题
 
