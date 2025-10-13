@@ -349,7 +349,7 @@ ohpm install
 | ---------------- | ------------------------------------------ |--------------------------------- | ------ | -------- | -------- |
 | detectFromUri(uri)| 传入网络图片地址 | Function  |Yes| All      | Yes      |
 | detectFromFile(path) | 传入本地图片地址 | Function |Yes| All      | Yes      |
-
+> [!TIP]  [HTTP错误码-错误码-Network Kit（网络服务）-网络-系统 - 华为HarmonyOS开发者](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/errorcode-net-http#section2300023-向磁盘应用程序写入接收数据失败) 本地图片的内存不能超过5MB
 
 ## 遗留问题
 
