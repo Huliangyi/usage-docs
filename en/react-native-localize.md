@@ -33,13 +33,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-localize
+npm install @react-native-ohos/react-native-localize
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-localize
+yarn add @react-native-ohos/react-native-localize
 ```
 
 <!-- tabs:end -->
