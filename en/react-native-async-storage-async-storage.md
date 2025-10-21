@@ -14,6 +14,13 @@
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/async-storage)
 
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/async-storage`, After introducing the new version of the third-party library, The version correspondence details are as follows:
+
+| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <= 1.21.0-0.2.2@deprecated | @react-native-oh-tpl/async-storage | [Github(deprecated)](https://github.com/react-native-oh-library/async-storage) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) |
+| >= 1.21.1                        | @react-native-ohos/async-storage       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_async-storage) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) |
+
 ## Installation and Usage
 
 Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/async-storage Releases](https://github.com/react-native-oh-library/async-storage/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
@@ -27,13 +34,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/async-storage
+npm install @react-native-ohos/async-storage
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/async-storage
+yarn add @react-native-ohos/async-storage
 ```
 
 <!-- tabs:end -->
@@ -111,7 +118,10 @@ export default function App() {
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+Version >= @react-native-ohos/async-storage@1.21.1 now supports Autolink without requiring manual configuration.
+Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Currently, Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
