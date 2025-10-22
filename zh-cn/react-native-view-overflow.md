@@ -17,7 +17,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-view-overflow Releases](https://github.com/react-native-oh-library/react-native-view-overflow/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+| 0.0.5 | [@react-native-oh-tpl/react-native-view-overflow Releases](https://github.com/react-native-oh-library/react-native-view-overflow/releases) | 0.72       |
+| 0.0.6   | [@react-native-ohos/react-native-view-overflow Releases]()   | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -26,13 +33,21 @@
 #### **npm**
 
 ```bash
+# V0.0.5
 npm install @react-native-oh-tpl/react-native-view-overflow
+
+# V0.0.6
+npm install @react-native-ohos/react-native-view-overflow
 ```
 
 #### **yarn**
 
 ```bash
+# V0.0.5
 yarn add @react-native-oh-tpl/react-native-view-overflow
+
+# V0.0.6
+yarn add @react-native-ohos/react-native-view-overflow
 ```
 
 <!-- tabs:end -->
@@ -70,7 +85,12 @@ export function ViewOverflowDemo() {
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[react-native-view-overflow Releases](https://github.com/react-native-oh-library/react-native-view-overflow/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+| 0.0.5 | [@react-native-oh-tpl/react-native-view-overflow Releases](https://github.com/react-native-oh-library/react-native-view-overflow/releases) | 0.72       |
+| 0.0.6   | [@react-native-ohos/react-native-view-overflow Releases]()   | 0.77       |
 
 ## 属性
 [!TIP] 该库作为容器组件使用同View组件，可以让子控件溢出到父布局之外展示的效果；使用公共属性即可，不涉及私有属性及api方法。

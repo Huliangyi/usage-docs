@@ -16,27 +16,42 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-inappbrowser-reborn Releases](https://github.com/react-native-oh-library/react-native-inappbrowser/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+| 3.7.0 | [@react-native-oh-tpl/react-native-inappbrowser-reborn Releases](https://github.com/react-native-oh-library/react-native-inappbrowser/releases) | 0.72       |
+| 3.7.1   | [@react-native-ohos/react-native-inappbrowser-reborn Releases]() | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
-```
+```bash
+# V3.7.0
 npm install @react-native-oh-tpl/react-native-inappbrowser-reborn
+
+# V3.7.1
+npm install @react-native-ohos/react-native-inappbrowser-reborn
 ```
 
 #### **yarn**
 
-```
+```bash
+# V3.7.0
 yarn add @react-native-oh-tpl/react-native-inappbrowser-reborn
+
+# V3.7.1
+yarn add @react-native-ohos/react-native-inappbrowser-reborn
 ```
 
 下面的代码展示了这个库的基本使用场景：
 
 > [!TIP] 使用时 import 的库名不变。
 
-```
+```tsx
 import React, {useState } from 'react';
 import {  StyleSheet, Text, Button ,ScrollView,View,StatusBarStyle,} from 'react-native';
 import {InAppBrowser} from 'react-native-inappbrowser-reborn'
@@ -257,6 +272,8 @@ export const tryDeepLinking = async () => {
 
 ## 使用 Codegen
 
+> [!TIP] V3.7.1 不需要执行Codegen
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
@@ -265,7 +282,7 @@ export const tryDeepLinking = async () => {
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 harmony
 
-```
+```json
 在工程根目录的 oh-package.json 添加 overrides字段
 {
   ...
@@ -279,7 +296,7 @@ export const tryDeepLinking = async () => {
 
 **1.在 entry/src/main/ets/entryability 下创建 BrowserManagerAbility.ets**
 
-```
+```ts
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
@@ -327,7 +344,7 @@ export default class BrowserManagerAbility extends UIAbility {
 
 **2.在 entry/src/main/module.json5注册BrowserManagerAbility**
 
-```
+```json
 "abilities":[{
     "name": "BrowserManagerAbility",
     "srcEntry": "./ets/entryability/BrowserManagerAbility.ets",
@@ -343,8 +360,12 @@ export default class BrowserManagerAbility extends UIAbility {
 
 **3.在 entry/src/main/ets/pages 下创建 BrowserManagerPage.ets**
 
-```
+```ts
+// V3.7.0
 import { BrowserPage } from '@react-native-oh-tpl/react-native-inappbrowser-reborn/Index'
+
+// V3.7.1
+import { BrowserPage } from '@react-native-ohos/react-native-inappbrowser-reborn/Index'
 
 @Entry
 @Component
@@ -364,7 +385,7 @@ struct ChromeTabsManagerPage {
 
 **4.在 entry/src/main/resources/base/profile/main_pages.json 添加配置**
 
-```
+```json
 {
  "src": [
   "pages/Index",
@@ -375,8 +396,12 @@ struct ChromeTabsManagerPage {
 
 **5.如果需要预热应用内浏览器客户端，使其启动速度显著加快，可以将以下内容添加到BrowserManagerAbility**
 
-```
+```ts
+// V3.7.0
 import { RNInAppBrowserModule } from '@react-native-oh-tpl/react-native-inappbrowser-reborn/ts';
+
+// V3.7.1
+import { RNInAppBrowserModule } from '@react-native-ohos/react-native-inappbrowser-reborn/ts';
 
 export default class BrowserManagerAbility extends UIAbility {
 
@@ -400,10 +425,21 @@ export default class BrowserManagerAbility extends UIAbility {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-```
+- V3.7.0
+
+```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-inappbrowser-reborn": "file:../../node_modules/@react-native-oh-tpl/react-native-inappbrowser-reborn/harmony/inappbrowser.har"
+  }
+```
+
+- V3.7.1
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-inappbrowser-reborn": "file:../../node_modules/@react-native-ohos/react-native-inappbrowser-reborn/harmony/inappbrowser.har"
   }
 ```
 
@@ -411,7 +447,7 @@ export default class BrowserManagerAbility extends UIAbility {
 
 或者在终端执行：
 
-```
+```bash
 cd entry
 ohpm install
 ```
@@ -420,13 +456,79 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RNInAppBrowserPackage
+
+### 3.配置CMakeLists 和引入 InappbrowserRebornPackage
+
+> [!TIP] 若使用的是 3.7.0 版本，请跳过本章
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```cmake
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-inappbrowser-reborn/src/main/cpp" ./inappbrowser-reborn)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_inappbrowser_reborn)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```c++
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "InappbrowserRebornPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<InappbrowserRebornPackage>(ctx)
+    };
+}
+```
+
+### 4.在 ArkTs 侧引入 RNInAppBrowserPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
+// V3.7.0
 + import { RNInAppBrowserPackage } from '@react-native-oh-tpl/react-native-inappbrowser-reborn/ts';
+
+// V3.7.1
++ import { RNInAppBrowserPackage } from '@react-native-ohos/react-native-inappbrowser-reborn/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -436,13 +538,13 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.运行
+### 5.运行
 
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
 
-```
+```bash
 cd entry
 ohpm install
 ```
@@ -455,7 +557,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-inappbrowser-reborn Releases](https://github.com/react-native-oh-library/react-native-inappbrowser/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+| 3.7.0 | [@react-native-oh-tpl/react-native-inappbrowser-reborn Releases](https://github.com/react-native-oh-library/react-native-inappbrowser/releases) | 0.72       |
+| 3.7.1   | [@react-native-ohos/react-native-inappbrowser-reborn Releases]() | 0.77       |
 
 ## API
 
