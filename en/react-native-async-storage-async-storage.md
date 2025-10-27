@@ -118,7 +118,7 @@ export default function App() {
 
 ## Link
 
-Version >= @react-native-ohos/async-storage@1.21.1 now supports Autolink without requiring manual configuration.
+Version >= @react-native-ohos/async-storage@1.21.1 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
 Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 Currently, Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.

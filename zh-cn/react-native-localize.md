@@ -126,7 +126,7 @@ Version > @react-native-ohos/react-native-localize@3.1.0，已适配codegen-lib�
 
 ## Link
 
-Version > @react-native-ohos/react-native-localize@3.1.0，已支持 Autolink，无需手动配置。
+Version > @react-native-ohos/react-native-localize@3.1.0，已支持 Autolink，无需手动配置，目前只支持72框架。
 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 Version <= @react-native-oh-tpl/react-native-localize@3.1.0-0.0.1@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。

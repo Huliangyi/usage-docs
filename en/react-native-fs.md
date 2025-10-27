@@ -117,7 +117,7 @@ export default App;
 ```
 
 ## 2. Manual Link
-Version >= @react-native-ohos/react-native-fs@2.20.2 now supports Autolink without requiring manual configuration.
+Version >= @react-native-ohos/react-native-fs@2.20.2 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
 Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 Currently, Version < @react-native-ohos/react-native-fs@2.20.2，Version <= @react-native-oh-tpl/react-native-fs@2.20.0-0.1.14@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.

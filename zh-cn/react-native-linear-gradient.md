@@ -90,7 +90,7 @@ var styles = StyleSheet.create({
 
 ## 2. Manual Link
 
-Version >= @react-native-ohos/react-native-linear-gradient@3.0.2，已支持 Autolink，无需手动配置。
+Version >= @react-native-ohos/react-native-linear-gradient@3.0.2，已支持 Autolink，无需手动配置，目前只支持72框架。
 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 Version < @react-native-ohos/react-native-linear-gradient@3.0.2，Version <= @react-native-oh-tpl/react-native-linear-gradient@3.0.0-0.5.0@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
