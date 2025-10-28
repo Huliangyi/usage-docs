@@ -16,7 +16,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-mlkit-ocr Releases](https://github.com/react-native-oh-library/react-native-mlkit-ocr/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.3.0      | [@react-native-oh-tpl/react-native-mlkit-ocr Releases](https://github.com/react-native-oh-library/react-native-mlkit-ocr/releases) | 0.72       |
+| 0.3.1      | @react-native-ohos/react-native-mlkit-ocr Releases           | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,19 @@
 #### **npm**
 
 ```bash
+# V0.3.0 
 npm install @react-native-oh-tpl/react-native-mlkit-ocr
+# V0.3.1
+npm install @react-native-ohos/react-native-mlkit-ocr
 ```
 
 #### **yarn**
 
 ```bash
+# V0.3.0 
 yarn add @react-native-oh-tpl/react-native-mlkit-ocr
+# V0.3.1
+yarn add @react-native-ohos/react-native-mlkit-ocr
 ```
 
 <!-- tabs:end -->
@@ -166,11 +179,21 @@ export const OcrTest = () => {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+* V0.3.0 
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
     "@react-native-oh-tpl/react-native-mlkit-ocr": "file:../../node_modules/@react-native-oh-tpl/react-native-mlkit-ocr/harmony/rn_mlkit_ocr.har"
+  }
+```
+
+* V0.3.1
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-mlkit-ocr": "file:../../node_modules/@react-native-ohos/react-native-mlkit-ocr/harmony/rn_mlkit_ocr.har"
   }
 ```
 
@@ -209,7 +232,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+# V0.3.0 
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-mlkit-ocr/src/main/cpp" ./rn_mlkit_ocr)
+# V0.3.1
++ add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-mlkit-ocr/src/main/cpp" ./rn_mlkit_ocr)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -249,7 +275,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
+# 0.3.0
 + import { RNMlkitOcrPackage } from '@react-native-oh-tpl/react-native-mlkit-ocr/ts';
+# 0.3.1
++ import { RNMlkitOcrPackage } from '@react-native-ohos/react-native-mlkit-ocr/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -303,9 +332,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-mlkit-ocr Releases](https://github.com/react-native-oh-library/react-native-mlkit-ocr/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息:
 
-
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.3.0      | [@react-native-oh-tpl/react-native-mlkit-ocr Releases](https://github.com/react-native-oh-library/react-native-mlkit-ocr/releases) | 0.72       |
+| 0.3.1      | @react-native-ohos/react-native-mlkit-ocr Releases           | 0.77       |
 
 ## API
 
@@ -317,7 +349,7 @@ ohpm install
 | ---------------- | ------------------------------------------ |--------------------------------- | ------ | -------- | -------- |
 | detectFromUri(uri)| 传入网络图片地址 | Function  |Yes| All      | Yes      |
 | detectFromFile(path) | 传入本地图片地址 | Function |Yes| All      | Yes      |
-
+> [!TIP]  [HTTP错误码-错误码-Network Kit（网络服务）-网络-系统 - 华为HarmonyOS开发者](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/errorcode-net-http#section2300023-向磁盘应用程序写入接收数据失败) 本地图片的内存不能超过5MB
 
 ## 遗留问题
 
