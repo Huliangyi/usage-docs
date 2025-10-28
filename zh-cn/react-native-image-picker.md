@@ -16,7 +16,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-image-picker Releases](https://github.com/react-native-oh-library/react-native-image-picker/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 7.0.3      | [@react-native-oh-tpl/react-native-image-picker Releases](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72       |
+| 8.2.2      | [@react-native-ohos/react-native-image-picker Releases]()    | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# V7.0.3
 npm install @react-native-oh-tpl/react-native-image-picker
+
+# V8.2.2
+npm install @react-native-ohos/react-native-image-picker
 ```
 
 #### **yarn**
 
 ```bash
+# V7.0.3
 yarn add @react-native-oh-tpl/react-native-image-picker
+
+# V8.2.2
+yarn add @react-native-ohos/react-native-image-picker
 ```
 
 <!-- tabs:end -->
@@ -103,11 +118,23 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V7.0.3
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
     "@react-native-oh-tpl/react-native-image-picker": "file:../../node_modules/@react-native-oh-tpl/react-native-image-picker/harmony/image_picker.har"
+  }
+```
+
+- V8.2.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-image-picker": "file:../../node_modules/@react-native-ohos/react-native-image-picker/harmony/image_picker.har"
   }
 ```
 
@@ -146,7 +173,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V7.0.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-image-picker/src/main/cpp" ./image_picker)
+
+# V8.2.2
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-image-picker/src/main/cpp" ./image_picker)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -189,7 +222,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+
+# V7.0.3
 + import { ImagePickerViewPackage } from '@react-native-oh-tpl/react-native-image-picker/ts';
+
+# V8.2.2
++ import { ImagePickerViewPackage } from '@react-native-ohos/react-native-image-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -218,7 +256,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-image-picker Releases](https://github.com/react-native-oh-library/react-native-image-picker/releases)
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 7.0.3      | [@react-native-oh-tpl/react-native-image-picker Releases](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72       |
+| 8.2.2      | [@react-native-ohos/react-native-image-picker Releases]()    | 0.77       |
 
 ## 属性
 
@@ -231,11 +274,13 @@ ohpm install
 | Name                    | Description                                                                                                                                                                      | Type    | Required | Platform        | HarmonyOS Support |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | --------------- | ----------------- |
 | mediaType               | photo or video or mixed(launchCamera on Android does not support 'mixed'). Web only supports 'photo' for now.                                                                    | string  | yes      | iOS Android Web | yes               |
+| restrictMimeTypes<sup>8.2.2+</sup> | Array containing the mime-types allowed to be picked. Default is empty (everything).                                                                    |  string  | no       | Android        | yes               |
 | maxWidth                | To resize the image.                                                                                                                                                             | number  | no       | iOS Android     | no                |
 | maxHeight               | To resize the image.                                                                                                                                                             | number  | no       | iOS Android     | no                |
 | videoQuality            | low, medium, or high on iOS, low or high on Android.                                                                                                                             | string  | no       | iOS Android     | no                |
 | durationLimit           | Video max duration (in seconds).                                                                                                                                                 | number  | no       | iOS Android     | no                |
 | quality                 | 0 to 1, photos.                                                                                                                                                                  | number  | no       | iOS Android     | no                |
+| conversionQuality<sup>8.2.2+</sup> | For conversion from HEIC/HEIF to JPEG, 0 to 1. Default is `0.92` (everything).                                                                    | number  | no       | Android        | yes             |
 | cameraType              | 'back' or 'front' (May not be supported in few android devices).                                                                                                                 | string  | no       | iOS Android     | yes                |
 | includeBase64           | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                                               | boolean | no       | iOS Android Web | yes                |
 | includeExtra            | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                                            | boolean | no       | iOS Android     | no                |
@@ -277,6 +322,10 @@ ohpm install
 | ------------------ | -------------------------------------- | -------- | -------- | --------------- | ----------------- |
 | launchCamera       | Launch camera to take photo or video.  | function | yes      | iOS Android Web | yes                |
 | launchImageLibrary | Launch gallery to pick image or video. | function | yes      | iOS Android Web | yes               |
+| openCamera<sup>8.2.2+</sup> | Implement the photo-taking function of the webcam on the web. | function | yes | Web | no |
+| stopCamera<sup>8.2.2+</sup> | Used to release resources | function | yes | Web | no |
+
+
 
 ## 遗留问题
 
