@@ -129,6 +129,10 @@ export default App;
 ```
 
 ## 2. Manual Link
+Version >= @react-native-ohos/react-native-fs@2.20.2，已支持 Autolink，无需手动配置。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version < @react-native-ohos/react-native-fs@2.20.2，Version <= @react-native-oh-tpl/react-native-fs@2.20.0-0.1.14@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 此步骤为手动配置原生依赖项的指导。
 
