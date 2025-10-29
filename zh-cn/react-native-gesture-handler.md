@@ -15,6 +15,7 @@
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-harmony-gesture-handler)
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-gesture-handler`，具体版本所属关系如下：
+
 | Version                        | Package Name                                  | Repository                                                   | Release                                                      |
 | ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | <= 2.14.17@deprecated | @react-native-oh-tpl/react-native-gesture-handler | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler/releases) |
