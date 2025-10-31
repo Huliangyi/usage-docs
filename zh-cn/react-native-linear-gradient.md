@@ -6,12 +6,15 @@
 
 本项目基于 [react-native-linear-gradient@3.0.0-alpha.1](https://github.com/react-native-linear-gradient/react-native-linear-gradient) 开发。
 
-该第三方库的仓库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-linear-gradient`，具体版本所属关系如下：
+该第三方库的仓库已迁移至 gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-linear-gradient`，具体版本所属关系如下：
 
-| Version                   | Package Name                                      | Repository         | Release                    |
-| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- |
-| <= 3.0.0-0.5.0@deprecated | @react-native-oh-tpl/react-native-linear-gradient | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) |
-| > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) |
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+|<= 3.0.0-0.5.0@deprecated | @react-native-oh-tpl/react-native-linear-gradient | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases)  | 0.72 |
+|  > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72 |
+|  > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77 |
+
+
 
 ## 1. 安装与使用
 
@@ -22,12 +25,20 @@
 #### **npm**
 
 ```bash
+# <= V3.0.0
+npm install @react-native-oh-tpl/react-native-linear-gradient
+
+# > V3.0.0
 npm install @react-native-ohos/react-native-linear-gradient
 ```
 
 #### **yarn**
 
 ```bash
+# <= V3.0.0
+yarn add @react-native-oh-tpl/react-native-linear-gradient
+
+# > V3.0.0
 yarn add @react-native-ohos/react-native-linear-gradient
 ```
 
@@ -127,7 +138,15 @@ Version < @react-native-ohos/react-native-linear-gradient@3.0.2，Version <= @re
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
+-  \<=V3.0.0
+```json
+"dependencies": {
+    "@react-native-oh-tpl/react-native-linear-gradient": "file:../../node_modules/@react-native-oh-tpl/react-native-linear-gradient/harmony/linear_gradient.har"
+  }
+```
 
+
+-  \>V3.0.0
 ```json
 "dependencies": {
     "@react-native-ohos/react-native-linear-gradient": "file:../../node_modules/@react-native-ohos/react-native-linear-gradient/harmony/linear_gradient.har"
@@ -197,7 +216,12 @@ ohpm install
 
 ### 3.1 兼容性
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-linear-gradient Releases](https://gitee.com/openharmony-sig/rntpc_react-native-linear-gradient/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| Version                   | Package Name                                      | Repository         | Release                    | Version for RN      |
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | ------------------------- |
+|<= 3.0.0-0.5.0@deprecated | @react-native-oh-tpl/react-native-linear-gradient | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases)  | 0.72 |
+|  > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72 |
+|  > 3.0.0                   | @react-native-ohos/react-native-linear-gradient   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77 |
 
 ## 4. 属性
 
@@ -221,4 +245,4 @@ ohpm install
 
 ## 6. 开源协议
 
-本项目基于 [The MIT License (MIT)](https://gitee.com/openharmony-sig/rntpc_react-native-linear-gradient/blob/master/LICENSE)，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://Gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/blob/master/LICENSE)，请自由地享受和参与开源。
