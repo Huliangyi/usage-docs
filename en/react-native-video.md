@@ -44,7 +44,7 @@ The following code shows the basic use scenario of the repository:
 
 ```js
 import React, { useState, useRef } from "react";
-import { View, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { Button, View, ScrollView, StyleSheet, Switch, Text, TextInput } from "react-native";
 import RNCVideo from "react-native-video";
 
 function RNCVideoDemo() {
@@ -69,6 +69,8 @@ function RNCVideoDemo() {
   const [onVideoBuffer, setOnVideoBuffer] = useState("onVideoBuffer");
   const [onPlaybackStalled, setOnPlaybackStalled] = useState("onPlaybackStalled");
   const [onPlaybackResume, setOnPlaybackResume] = useState("onPlaybackResume");
+  const [pictureInPicture, setPictureInPicture] = useState(false);
+  const [enterPictureInPictureOnLeave, setEnterPictureInPictureOnLeave] = useState(false);
 
   const videoRef = React.useRef<typeof RNCVideo>();
 
@@ -121,6 +123,36 @@ function RNCVideoDemo() {
         <Text style={styles.label}>{onPlaybackStalled}</Text>
         <Text style={styles.label}>{onPlaybackResume}</Text>
         <Text style={styles.title}>update source </Text>
+        <View
+          style={{
+            flexDirection: "row",
+            width: '100%',
+            height: 40,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <Text>whether to automatically enable Picture-in-Picture when the app returns to the home screen：</Text>
+          <Switch
+            trackColor={{ false: "#767577", true: "#81b0ff" }}
+            thumbColor={enterPictureInPictureOnLeave ? "#f5dd4b" : "#f4f3f4"}
+            ios_backgroundColor="#3e3e3e"
+            onValueChange={setEnterPictureInPictureOnLeave}
+            value={enterPictureInPictureOnLeave}
+          />
+        </View>
+        <Button
+          title="open Picture-in-Picture"
+          onPress={()=>{
+            !pictureInPicture && setPictureInPicture(true);
+          }}
+        />
+        <Button
+          title="close Picture-in-Picture"
+          onPress={()=>{
+            pictureInPicture && setPictureInPicture(false);
+          }}
+        />
         <View
           style={{
             flexDirection: "row",
@@ -270,6 +302,12 @@ function RNCVideoDemo() {
           paused={paused}
           controls={controls}
           muted={muted}
+          pictureInPicture={pictureInPicture}
+          enterPictureInPictureOnLeave={enterPictureInPictureOnLeave}
+          onPictureInPictureStatusChanged={(e)=>{
+            console.log('onPictureInPictureStatusChanged:',e);
+            pictureInPicture !== e.isActive && setPictureInPicture(e.isActive || false)
+          }}
           resizeMode={resizeMode}
           repeat={repeat}
           volume={1}

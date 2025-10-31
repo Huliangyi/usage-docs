@@ -47,7 +47,7 @@ yarn add @react-native-oh-tpl/react-native-video
 
 ```js
 import React, { useState, useRef } from "react";
-import { View, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { Button, View, ScrollView, StyleSheet, Switch, Text, TextInput } from "react-native";
 import RNCVideo from "react-native-video";
 
 // V6.13.0
@@ -81,6 +81,8 @@ function RNCVideoDemo() {
   const [onPlaybackStateChanged, setPlaybackStateChanged] = useState("onPlaybackStateChanged");
    
   const [onPlaybackResume, setOnPlaybackResume] = useState("onPlaybackResume");
+  const [pictureInPicture, setPictureInPicture] = useState(false);
+  const [enterPictureInPictureOnLeave, setEnterPictureInPictureOnLeave] = useState(false);
 
   const videoRef = React.useRef<typeof RNCVideo>();
 
@@ -136,6 +138,36 @@ function RNCVideoDemo() {
 
         <Text style={styles.label}>{onPlaybackResume}</Text>
         <Text style={styles.title}>update source </Text>
+        <View
+          style={{
+            flexDirection: "row",
+            width: '100%',
+            height: 40,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <Text>应用返回桌面时是否自动启动画中画：</Text>
+          <Switch
+            trackColor={{ false: "#767577", true: "#81b0ff" }}
+            thumbColor={enterPictureInPictureOnLeave ? "#f5dd4b" : "#f4f3f4"}
+            ios_backgroundColor="#3e3e3e"
+            onValueChange={setEnterPictureInPictureOnLeave}
+            value={enterPictureInPictureOnLeave}
+          />
+        </View>
+        <Button
+          title="开启画中画"
+          onPress={()=>{
+            !pictureInPicture && setPictureInPicture(true);
+          }}
+        />
+        <Button
+          title="关闭画中画"
+          onPress={()=>{
+            pictureInPicture && setPictureInPicture(false);
+          }}
+        />
         <View
           style={{
             flexDirection: "row",
@@ -284,6 +316,12 @@ function RNCVideoDemo() {
           source={{ uri: uri, isNetwork: true }}
           paused={paused}
           muted={muted}
+          pictureInPicture={pictureInPicture}
+          enterPictureInPictureOnLeave={enterPictureInPictureOnLeave}
+          onPictureInPictureStatusChanged={(e)=>{
+            console.log('onPictureInPictureStatusChanged:',e);
+            pictureInPicture !== e.isActive && setPictureInPicture(e.isActive || false)
+          }}
           resizeMode={resizeMode}
           controls={controls}
           repeat={repeat}
