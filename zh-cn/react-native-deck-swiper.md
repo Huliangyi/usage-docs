@@ -12,7 +12,7 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/alexbrillant/react-native-deck-swiper)
+> [!TIP] [Github 地址](https://github.com/webraptor/react-native-deck-swiper)
 
 ## 安装与使用
 
@@ -21,13 +21,21 @@
 #### **npm**
 
 ```bash
+#0.72
 npm install react-native-deck-swiper@2.0.17
+
+#0.77
+npm install react-native-deck-swiper@2.0.19
 ```
 
 #### **yarn**
 
 ```bash
+#0.72
 yarn add react-native-deck-swiper@2.0.17
+
+#0.77
+yarn add react-native-deck-swiper@2.0.19
 ```
 
 <!-- tabs:end -->
