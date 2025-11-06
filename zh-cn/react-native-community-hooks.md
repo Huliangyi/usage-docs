@@ -140,25 +140,25 @@ const styles = StyleSheet.create({
 
 | Name           | Description                   | Type | Required | Platform    | HarmonyOS Support |
 |----------------|-------------------------------| -- | -------- | ----------- | ----------------- |
-| useAccessibilityInfo    | Check whether some configurations of the device are enabled.See useAccessibilityInfo Api | Function | False       | Android / iOS | Yes           |
-| useAppState    | Tells you whether the application is in the foreground or background | Function | False       | Android / iOS | Yes           |
-| useBackHandler  | Used to listen for the back button event on the device. You can call your own function to handle the back behavior. | Function | False       | Android / iOS | Yes               |
-| useImageDimensions  | Used to listen for the back button event on the device. You can call your own function to handle the back behavior. | Function | False       | Android / iOS | Yes     |
-| useKeyboard  | Return whether the keyboard is invoked and the keyboard width and height. | Function | False       | Android / iOS | Yes       |
-| useInteractionManager  | Schedule some of the more time-consuming tasks for after all the interactions or animations have been completed. | Function | False       | Android / iOS | Yes       |
-| useDeviceOrientation  | Check whether the device is in landscape or portrait mode. | Function | False       | Android / iOS | Yes       |
-| useLayout  | Returns the x-axis and y-axis coordinates of an element and the width and height of the element. | Function | False       | Android / iOS | Yes       |
-| useRefresh  | pull down to refresh. | Function | False       | Android / iOS | Yes       |
+| useAccessibilityInfo    | 检查设备的某些配置是否已启用。请参阅 useAccessibilityInfo Api | Function | False       | Android / iOS | Yes           |
+| useAppState    | 告知您应用程序是处于前台还是后台 | Function | False       | Android / iOS | Yes           |
+| useBackHandler  | 用于监听设备上的返回按钮事件。您可以调用自己的函数来处理返回行为。 | Function | False       | Android / iOS | Yes               |
+| useImageDimensions  | 用于监听设备上的返回按钮事件。您可以调用自己的函数来处理返回行为。 | Function | False       | Android / iOS | Yes     |
+| useKeyboard  | 返回键盘是否被调用以及键盘的宽度和高度。 | Function | False       | Android / iOS | Yes       |
+| useInteractionManager  | 在所有交互或动画完成后，安排一些比较耗时的任务。 | Function | False       | Android / iOS | Yes       |
+| useDeviceOrientation  | 检查设备是处于横向模式还是纵向模式。 | Function | False       | Android / iOS | Yes       |
+| useLayout  | 返回元素的x轴和y轴坐标以及元素的宽度和高度。 | Function | False       | Android / iOS | Yes       |
+| useRefresh  | 下拉刷新。 | Function | False       | Android / iOS | Yes       |
 
 useAccessibilityInfo 方法返回值
 | Name           | Description                   | Platform    | HarmonyOS Support |
 |----------------|-------------------------------| -------- | ----------------- |
-| isBoldTextEnabled  | whether bold text is enabled | iOS | Yes        |
-| isScreenReaderEnabled    | Whether the Screen Reading Function Is Enabled | Android / iOS | Yes   |
-| isGrayscaleEnabled  | Whether grayscale mode is enabled | iOS | No        |
-| isInvertColorsEnabled  | Whether color inversion is enabled | iOS | No        |
-| isReduceMotionEnabled  | Whether reduction animation is enabled | Android / iOS | No        |
-| isReduceTransparencyEnabled  | Whether reduce transparency is enabled | iOS | No        |
+| isBoldTextEnabled  | 粗体文本是否启用 | iOS | Yes        |
+| isScreenReaderEnabled    | 屏幕阅读功能是否已启用 | Android / iOS | Yes   |
+| isGrayscaleEnabled  | 灰度模式是否启用 | iOS | No        |
+| isInvertColorsEnabled  | 颜色反转是否启用 | iOS | No        |
+| isReduceMotionEnabled  | 是否启用减少动画 | Android / iOS | No        |
+| isReduceTransparencyEnabled  | 是否启用减少透明度 | iOS | No        |
 
 ## 遗留问题
 
