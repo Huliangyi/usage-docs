@@ -116,6 +116,9 @@ export default function RNEPDemo() {
 | eventActions              | Custom charts events.                                                                                        | Object   | All         | N        | Yes               |
 | fontFamilies              | Custom font families.                                                                                        | Array    | Android/ios | N        | No                |
 | enableParseStringFunction | If enabled, function are parse as strings                                                                    | Boolean  | All         | N        | Yes               |
+| getInstance               | Gets the specified instance                                                                                  | Function | All         | N        | Yes               |
+| setNewOption              | Modify the legend configuration                                                                              | Function | All         | N        | Yes               |
+| dispatchAction            | Manual triggering of events                                                                                  | Function  | All         | N        | Yes               |
 
 ## 遗留问题
 
