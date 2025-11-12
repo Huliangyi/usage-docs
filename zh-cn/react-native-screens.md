@@ -12,7 +12,7 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/software-mansion/react-native-screens/tree/3.29.0)
+> [!TIP] [Github 地址](https://github.com/software-mansion/react-native-screens/tree/4.13.1)
 
 ## 安装与使用
 
@@ -23,19 +23,36 @@
 #### **npm**
 
 ```bash
+#0.72
 npm install @react-navigation/native
 npm install @react-native-oh-tpl/stack
 npm install @react-native-oh-tpl/react-native-safe-area-context
 npm install react-native-screens@3.29.0
+
+
+#0.77
+npm install @react-navigation/native
+npm install @react-native-oh-tpl/stack
+npm install @react-native-oh-tpl/react-native-safe-area-context
+npm install react-native-screens@4.13.1
+
 ```
 
 #### **yarn**
 
 ```bash
+#0.72
 yarn add @react-navigation/native
 yarn add @react-native-oh-tpl/stack
 yarn add @react-native-oh-tpl/react-native-safe-area-context
 yarn add react-native-screens@3.29.0
+
+
+#0.77
+yarn add @react-navigation/native
+yarn add @react-native-oh-tpl/stack
+yarn add @react-native-oh-tpl/react-native-safe-area-context
+yarn add react-native-screens@4.13.1
 ```
 
 <!-- tabs:end -->
@@ -135,7 +152,9 @@ enableScreens(false);
 | Name                                                      | Description                                                                           | Type     | Required | Platform    | HarmonyOS Support |
 |-----------------------------------------------------------|---------------------------------------------------------------------------------------|----------|----------|-------------|-------------------|
 | enableScreens                                             | 支持原生及其 React Native View                                                              | function | No       | iOS Android | Yes               |
+| screensEnabled                                             | 检查是否启用了原生屏幕功能                                                     | function | No       | iOS Android | Yes               |
 | enableFreeze                                              | 对 react-freeze 的支持，使用 ReactSuspense 机制来防止 React 组件树的部分渲染                              | function | No       | iOS Android | Yes               |
+| freezeEnabled                                              |     检查是否启用了冻结(Freeze)功能                         | function | No       | iOS Android | Yes               |
 | createNativeStackNavigator                                | 提供屏幕切换的能力                                                                             | function | No       | iOS Android | NO                |
 | NativeStackNavigationProp                                 | 切换页面属性的封装                                                                             | object   | No       | iOS Android | Yes               |
 | NativeStackNavigationOptions                              | 导航栏属性设置封装                                                                             | object   | No       | iOS Android | NO                |
@@ -187,6 +206,7 @@ enableScreens(false);
 | onOpen                           | 展示搜索       | function | No       | iOS Android |   Yes |
 | headerIconColor                  | 图标颜色       | property | No       | iOS Android |   Yes |
 | shouldShowHintSearchIcon         | 是否隐藏搜索图标       | property | No       | iOS Android |   Yes |
+
 
 ## 遗留问题
 
