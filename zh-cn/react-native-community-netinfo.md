@@ -24,6 +24,14 @@
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/netinfo Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 11.1.0      | [@react-native-oh-tpl/netinfo Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72       |
+| 11.4.2    | [@react-native-ohos/netinfo Releases]()    | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -32,12 +40,20 @@
 #### **npm**
 
 ```bash
+# V11.1.0
+npm install @react-native-oh-tpl/netinfo
+
+# V11.4.2
 npm install @react-native-ohos/netinfo
 ```
 
 #### **yarn**
 
 ```bash
+# V11.1.0
+yarn add @react-native-oh-tpl/netinfo
+
+# V11.4.2
 yarn add @react-native-ohos/netinfo
 ```
 
@@ -111,6 +127,17 @@ Version <= @react-native-oh-tpl/netinfo@11.1.0-0.0.8@deprecated 暂不支持 Aut
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V11.1.0
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/netinfo": "file:../../node_modules/@react-native-ohos/netinfo/harmony/netinfo.har"
+  }
+```
+
+- V11.4.2
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -153,7 +180,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V11.1.0
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/netinfo/src/main/cpp" ./netinfo)
+
+# V11.4.2
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/netinfo/src/main/cpp" ./netinfo)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -196,6 +229,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+
+# V11.1.0
++ import {NetInfoPackage} from '@react-native-oh-tpl/netinfo/ts';
+
+# V11.4.2
 + import {NetInfoPackage} from '@react-native-ohos/netinfo/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -226,6 +264,12 @@ ohpm install
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
 请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/netinfo Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases)
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 11.1.0      | [@react-native-oh-tpl/netinfo Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72       |
+| 11.4.2    | [@react-native-ohos/netinfo Releases]()    | 0.77       |
 
 
 ## 属性
@@ -263,8 +307,8 @@ ohpm install
 | Name                  | Description                                                                                                                                                                                                                                                                                                                                                | Type             | Required | Platform    | HarmonyOS Support |
 |-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|----------|-------------|-------------------|
 | `type`                | The type of the current connection.                                                                                                                                                                                                                                                                                                                        | NetInfoStateType | yes      | iOS Android | yes               |
-| `isConnected`         | If there is an active network connection.<br/>Defaults to null on most platforms for unknown networks.<br/>Note: Web browsers report network type unknown for many otherwise valid networks (https://caniuse.com/netinfo),<br/>so isConnected may be true or false and represent a real connection status even for unknown network types in certain cases. | boolean, null    | yes      | iOS Android | yes               |
-| `isInternetReachable` | If the internet is reachable with the currently active network connection.<br/>If unknown defaults to null                                                                                                                                                                                                                                                 | boolean, null    | yes      | iOS Android | yes               |
+| `isConnected`<sup>11.4.2+</sup>         | If there is an active network connection.<br/>Defaults to null on most platforms for unknown networks.<br/>Note: Web browsers report network type unknown for many otherwise valid networks (https://caniuse.com/netinfo),<br/>so isConnected may be true or false and represent a real connection status even for unknown network types in certain cases.   <br/>> 11.1.0 :连接时:isConnected:true;断开时:isConnected:false                                             <br/>11.4.2 : 不论连接还是断开：isConnected:boolean | boolean, null    | yes      | iOS Android | yes               |
+| `isInternetReachable`<sup>11.4.2+</sup> | If the internet is reachable with the currently active network connection.<br/>If unknown defaults to null <br/>> 11.1.0 :连接时:isConnected:true;断开时:isInternetReachable:false                                             <br/>11.4.2 : 不论连接还是断开：isInternetReachable:boolean | boolean, null    | yes      | iOS Android | yes               |
 | `isWifiEnabled`       | (Android only) Whether the device's WiFi is ON or OFF.                                                                                                                                                                                                                                                                                                     | boolean          | yes      | iOS Android | yes               |
 | `details`             | The value depends on the type value. See below.                                                                                                                                                                                                                                                                                                            | object           | yes      | iOS Android | yes               |
 
