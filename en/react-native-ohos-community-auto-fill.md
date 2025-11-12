@@ -30,13 +30,13 @@ Go to the project directory and execute the following instructions:
 - **npm**
 
   ```bash
-  npm install @react-native-ohos-community/auto-fill
+  npm install @react-native-ohos/auto-fill
   ```
 
 - **yarn**
 
   ```bash
-  yarn add @react-native-ohos-community/auto-fill
+  yarn add @react-native-ohos/auto-fill
   ```
 
 ## Description

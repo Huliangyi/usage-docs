@@ -28,11 +28,11 @@ auto-fill 基于 HarmonyOS [autoFillManager](https://developer.huawei.com/consum
 
 - **npm**
   ```bash
-  npm install @react-native-ohos-community/auto-fill
+  npm install @react-native-ohos/auto-fill
   ```
 - **yarn**
   ```bash
-  yarn add @react-native-ohos-community/auto-fill
+  yarn add @react-native-ohos/auto-fill
   ```
 
 ## 使用说明
