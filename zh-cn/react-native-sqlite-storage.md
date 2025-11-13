@@ -17,14 +17,7 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 6.0.1      | [@react-native-oh-tpl/react-native-sqlite-storage Releases](https://github.com/react-native-oh-library/react-native-sqlite-storage/releases) | 0.72       |
-| 6.0.2      | [@react-native-ohos/react-native-sqlite-storage Releases]()  | 0.77       |
-
- 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-sqlite-storage Releases](https://github.com/react-native-oh-library/react-native-sqlite-storage/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -33,21 +26,13 @@
 #### **npm**
 
 ```bash
-#6.0.1
 npm install @react-native-oh-tpl/react-native-sqlite-storage
-
-#6.0.2
-npm install @react-native-ohos/react-native-sqlite-storage
 ```
 
 #### **yarn**
 
 ```bash
-#6.0.1
 yarn add @react-native-oh-tpl/react-native-sqlite-storage
-
-#6.0.2
-yarn add @react-native-ohos/react-native-sqlite-storage
 ```
 
 下面的代码展示了这个库的基本使用场景：
