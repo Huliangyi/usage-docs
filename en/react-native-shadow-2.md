@@ -17,6 +17,11 @@
 
 ## Installation and Usage
 
+| Library Version | Supported RN Version |
+| :--- | :--- |
+| 7.0.8 | 0.72 |
+| 7.1.1 | 0.77 |
+
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
@@ -24,13 +29,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# V7.0.8
 npm install react-native-shadow-2@7.0.8
+
+# V7.1.1
+npm install react-native-shadow-2@7.1.1
 ```
 
 #### **yarn**
 
 ```bash
+# V7.0.8
 yarn add react-native-shadow-2@7.0.8
+
+# V7.1.1
+yarn add react-native-shadow-2@7.1.1
 ```
 
 <!-- tabs:end -->
