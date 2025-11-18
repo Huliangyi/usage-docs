@@ -24,12 +24,14 @@
 #### **npm**
 
 ```bash
+#0.72、#0.77
 npm install --save react-native-marquee-ab@1.2.6
 ```
 
 #### **yarn**
 
 ```bash
+#0.72、#0.77
 yarn add react-native-marquee-ab@1.2.6
 ```
 
@@ -135,7 +137,7 @@ export default class TestPage extends Component {
 
 ## 遗留问题
 
-- [ ] MarqueeHorizontal的reverse属性在HarmonyOS上只有第一次修改会触发生效，而原库在iOS上该属性已经失效。未实现HarmonyOS化 问题[issue#58](https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58)
+- [ ] MarqueeHorizontal的reverse属性在HarmonyOS上无效，而原库在iOS上该属性已经失效。未实现HarmonyOS化 问题[issue#58](https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58)
 
 ## 其他
 
