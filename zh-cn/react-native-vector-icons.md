@@ -17,6 +17,11 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 10.0.3     | 0.72       |
+| 10.2.0     | 0.77       |
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -24,13 +29,21 @@
 #### **npm**
 
 ```bash
+# V10.0.3
 npm install react-native-vector-icons@10.0.3
+
+# V10.2.0
+npm install react-native-vector-icons@10.2.0
 ```
 
 #### **yarn**
 
 ```bash
+# V10.0.3
 yarn add react-native-vector-icons@10.0.3
+
+# V10.2.0
+yarn add react-native-vector-icons@10.2.0
 ```
 
 <!-- tabs:end -->
