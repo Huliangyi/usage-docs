@@ -23,12 +23,14 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+#0.72、#0.77
 npm install @kafudev/react-native-vconsole@0.1.11
 ```
 
 #### **yarn**
 
 ```bash
+#0.72、#0.77
 yarn add @kafudev/react-native-vconsole@0.1.11
 ```
 

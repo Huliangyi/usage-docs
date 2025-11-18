@@ -23,12 +23,14 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+#0.72、#0.77
 npm install --save react-native-marquee-ab@1.2.6
 ```
 
 #### **yarn**
 
 ```bash
+#0.72、#0.77
 yarn add react-native-marquee-ab@1.2.6
 ```
 
@@ -139,7 +141,7 @@ This document is verified based on the following versions:
 
 ## Known Issues
 
-- [ ] The reverse property of MarqueeHorizontal takes effect only when it is modified for the first time in HarmonyOS. However, this property in the original third-party library is invalid in iOS and not compatible. [issue#58](https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58).
+- [ ] The reverse property of MarqueeHorizontal has no effect in HarmonyOS. However, this property in the original third-party library is invalid in iOS and not compatible. [issue#58](https://github.com/ZhangTaoK/react-native-marquee-ab/issues/58).
 
 ## Others
 
