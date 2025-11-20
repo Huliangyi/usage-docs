@@ -16,15 +16,16 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-create-thumbnail)
 
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-create-thumbnail`，具体版本所属关系如下：
+
+| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <= 2.0.0-0.0.4@deprecated | @react-native-oh-tpl/react-native-create-thumbnail | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-create-thumbnail) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-create-thumbnail/releases) |
+| >= 2.0.1                        | @react-native-ohos/react-native-create-thumbnail       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-create-thumbnail) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-create-thumbnail/releases) |
+
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.0.0      | [@react-native-oh-tpl/react-native-create-thumbnail Releases](https://github.com/react-native-oh-library/react-native-create-thumbnail/releases) | 0.72       |
-| 2.0.2      | [@react-native-ohos/react-native-create-thumbnail Releases]() | 0.77       |
-
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-create-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-create-thumbnail/releases) 。
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
@@ -34,20 +35,12 @@
 #### **npm**
 
 ```bash
-# V2.0.0
-npm install @react-native-oh-tpl/react-native-create-thumbnail
-
-# V2.0.2
 npm install @react-native-ohos/react-native-create-thumbnail
 ```
 
 #### **yarn**
 
 ```bash
-# V2.0.0
-yarn add @react-native-oh-tpl/react-native-create-thumbnail
-
-# V2.0.2
 yarn add @react-native-ohos/react-native-create-thumbnail
 ```
 
@@ -157,7 +150,11 @@ const styles = StyleSheet.create({
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/react-native-create-thumbnail@2.0.1，已支持 Autolink，无需手动配置，目前只支持72框架。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+0.72分支从RNOH 0.72.94版本（对应 @react-native-oh/react-native-harmony-cli 版本是0.0.40）开始可使用完整的 Autolinking 功能。
+
+Version <= @react-native-oh-tpl/react-native-create-thumbnail@2.0.0-0.04@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -190,7 +187,7 @@ const styles = StyleSheet.create({
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-create-thumbnail": "file:../../node_modules/@react-native-oh-tpl/react-native-create-thumbnail/harmony/createThumbnail.har"
+    "@react-native-ohos/react-native-create-thumbnail": "file:../../node_modules/@react-native-ohos/react-native-create-thumbnail/harmony/createThumbnail.har"
   }
 ```
 
@@ -223,7 +220,7 @@ ohpm install
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-create-thumbnail": "file:../../node_modules/@react-native-oh-tpl/react-native-create-thumbnail/harmony/createThumbnail"
+    "@react-native-ohos/react-native-create-thumbnail": "file:../../node_modules/@react-native-ohos/react-native-create-thumbnail/harmony/createThumbnail"
   }
 ```
 
@@ -310,10 +307,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-// V2.0.0
-+ import { CreateThumbnailPackage } from '@react-native-oh-tpl/react-native-create-thumbnail/ts';
-
-// V2.0.2
 + import { CreateThumbnailPackage } from '@react-native-ohos/react-native-create-thumbnail/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -347,7 +340,7 @@ ohpm install
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 2.0.0      | [@react-native-oh-tpl/react-native-create-thumbnail Releases](https://github.com/react-native-oh-library/react-native-create-thumbnail/releases) | 0.72       |
+| 2.0.0      | [@react-native-ohos/react-native-create-thumbnail Releases](https://github.com/react-native-oh-library/react-native-create-thumbnail/releases) | 0.72       |
 | 2.0.2      | [@react-native-ohos/react-native-create-thumbnail Releases]() | 0.77       |
 
 ## API

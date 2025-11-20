@@ -9,7 +9,7 @@ This project is based on [react-native-image-crop-picker@0.40.3](https://github.
 | Version                     | Package Name                         | Repository                                                                       | Release                                                                                            |
 | --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | <= 0.40.3-0.0.14@deprecated | @react-native-oh-tpl/react-native-image-crop-picker | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) |
-| >= 0.40.4                   | @react-native-ohos/react-native-image-crop-picker   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-image-crop-picker)                 | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                 |
+| >= 0.40.4                   | @react-native-ohos/react-native-image-crop-picker   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                 |
 
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-image-crop-picker)
@@ -788,6 +788,9 @@ export default ImageCropPickDemo;
 ```
 
 ## 2. Manual Link
+Version >= @react-native-ohos/react-native-image-crop-picker@0.40.5 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version < @react-native-ohos/react-native-image-crop-picker@0.40.5，Version <= @react-native-oh-tpl/react-native-image-crop-picker@0.40.3-0.0.14@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
 
 This step provides guidance for manually configuring native dependencies.
 
@@ -1028,7 +1031,7 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-image-crop-picker Releases ](https://gitee.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)
+Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-image-crop-picker Releases ](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)
 
 ## 4. API
 

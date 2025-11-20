@@ -16,9 +16,16 @@
 
 > [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-camera-kit)
 
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-camera-kit`, After introducing the new version of the third-party library, The version correspondence details are as follows:
+
+| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <= 14.0.1 | @react-native-oh-tpl/react-native-camera-kit | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-camera-kit) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-camera-kit/releases) |
+| >= 14.0.2             | @react-native-ohos/react-native-camera-kit       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit)             | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)             |
+
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases). For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases). For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -28,13 +35,13 @@ Go to the project directory and execute the following instruction:
 ####  npm
 
 ```bash
-npm install @react-native-oh-tpl/react-native-camera-kit
+npm install @react-native-ohos/react-native-camera-kit
 ```
 
 #### yarn
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-camera-kit
+yarn add @react-native-ohos/react-native-camera-kit
 ```
 
 <!-- tabs:end -->
@@ -161,11 +168,15 @@ const styles = StyleSheet.create({
 ```
 ## Use Codegen
 
+Version >= @react-native-ohos/react-native-camera-kit@14.0.2, compatible with codegen-lib for generating bridge code.
+
 If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+Version >= @react-native-ohos/react-native-camera-kit@14.0.2 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version <= @react-native-oh-tpl/react-native-camera-kit@14.0.1 does not support AutoLink. Therefore, you need to manually configure the linking.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -194,7 +205,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-camera-kit": "file:../../node_modules/@react-native-oh-tpl/react-native-camera-kit/harmony/camera_kit.har"
+    "@react-native-ohos/react-native-camera-kit": "file:../../node_modules/@react-native-ohos/react-native-camera-kit/harmony/camera_kit.har"
   }
 ```
 
@@ -217,7 +228,7 @@ Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
   ...
-+ import { RTNCameraKitView } from "@react-native-oh-tpl/react-native-camera-kit";
++ import { RTNCameraKitView } from "@react-native-ohos/react-native-camera-kit";
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -250,7 +261,7 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-+ import { RTNCameraKitPackage } from "@react-native-oh-tpl/react-native-camera-kit/ts";
++ import { RTNCameraKitPackage } from "@react-native-ohos/react-native-camera-kit/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -279,7 +290,7 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases)
+Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)
 
 ### Permission Requirements
 

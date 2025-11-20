@@ -9,7 +9,7 @@
 | Version                     | Package Name                         | Repository                                                                       | Release                                                                                            |
 | --------------------------- | ------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | <= 0.40.3-0.0.14@deprecated | @react-native-oh-tpl/react-native-image-crop-picker | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) |
-| >= 0.40.4                   | @react-native-ohos/react-native-image-crop-picker   | [Gitee](https://gitee.com/openharmony-sig/rntpc_react-native-image-crop-picker)                 | [Gitee Releases](https://gitee.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                 |
+| >= 0.40.4                   | @react-native-ohos/react-native-image-crop-picker   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker)                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                 |
 
 ## 1.安装与使用
 
@@ -786,6 +786,10 @@ export default ImageCropPickDemo;
 ```
 
 ## 2. Manual Link
+Version >= @react-native-ohos/react-native-image-crop-picker@0.40.5，已支持 Autolink，无需手动配置，目前只支持72框架。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version < @react-native-ohos/react-native-image-crop-picker@0.40.5，Version <= @react-native-oh-tpl/react-native-image-crop-picker@0.40.3-0.0.14@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -1031,7 +1035,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-image-crop-picker Releases ](https://gitee.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-image-crop-picker Releases ](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)
 
 ## 4. API
 

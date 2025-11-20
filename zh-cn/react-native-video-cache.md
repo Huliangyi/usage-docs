@@ -19,9 +19,16 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-video-cache)
 
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-video-cache`，具体版本所属关系如下：
+
+| Version               | Package Name                                     | Repository                                                                               | Release                                                                                                    |
+| --------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| <= 2.7.4 | @react-native-oh-tpl/react-native-video-cache | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache/releases) |
+| >= 2.7.5  | @react-native-ohos/react-native-video-cache   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache)             | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)             |
+
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-video-cache Releases](https://github.com/react-native-oh-library/react-native-video-cache/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -32,13 +39,13 @@
 ####  npm
 
 ```bash
-npm install @react-native-oh-tpl/react-native-video-cache
+npm install @react-native-ohos/react-native-video-cache
 ```
 
 #### yarn
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-video-cache
+yarn add @react-native-ohos/react-native-video-cache
 ```
 
 <!-- tabs:end -->
@@ -92,7 +99,9 @@ const styles = StyleSheet.create({
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/react-native-video-cache@2.7.5，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version <= @react-native-oh-tpl/react-native-video-cache@2.7.4 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -123,7 +132,7 @@ const styles = StyleSheet.create({
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/rnoh-video-cache": "file:../../node_modules/@react-native-oh-tpl/react-native-video-cache/harmony/react_native_video_cache.har"
+    "@react-native-ohos/rnoh-video-cache": "file:../../node_modules/@react-native-ohos/react-native-video-cache/harmony/react_native_video_cache.har"
   }
 ```
 
@@ -145,7 +154,7 @@ ohpm install
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/rnoh-video-cache": "file:../../node_modules/@react-native-oh-tpl/react-native-video-cache/harmony/react_native_video_cache"
+    "@react-native-ohos/rnoh-video-cache": "file:../../node_modules/@react-native-ohos/react-native-video-cache/harmony/react_native_video_cache"
   }
 ```
 
@@ -162,7 +171,7 @@ ohpm install --no-link
 
 ```diff
   ...
-+   import { RNVideoCachePackage } from '@react-native-oh-tpl/rnoh-video-cache/ts';
++   import { RNVideoCachePackage } from '@react-native-ohos/rnoh-video-cache/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -191,7 +200,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-video-cache Releases](https://github.com/react-native-oh-library/react-native-video-cache/releases)。
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)。
 
 本文档内容基于以下版本验证通过：
 1. RNOH: 0.72.20-CAPI; SDK: HarmonyOS NEXT Developer Beta1(full sdk); IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;

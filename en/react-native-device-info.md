@@ -14,9 +14,16 @@
 
 > [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-device-info)
 
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-device-info`, After introducing the new version of the third-party library, The version correspondence details are as follows:
+
+| Version | Package Name | Repository | Release |
+| --- | --- | --- | --- |
+| <= 11.1.0-0.0.8@deprecated | @react-native-oh-tpl/react-native-device-info | [Github (deprecated)](https://github.com/react-native-oh-library/react-native-device-info) | [Github Releases (deprecated)](https://github.com/react-native-oh-library/react-native-device-info/releases) |
+| >= 11.1.1 | @react-native-ohos/react-native-device-info | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases) |
+
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-device-info Releases](https://github.com/react-native-oh-library/react-native-device-info/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases). For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -27,13 +34,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-device-info
+npm install @react-native-ohos/react-native-device-info
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-device-info
+yarn add @react-native-ohos/react-native-device-info
 ```
 
 <!-- tabs:end -->
@@ -154,11 +161,16 @@ export default App;
 ```
 ## Use Codegen
 
+Version >= @react-native-ohos/react-native-device-info@11.1.1, compatible with codegen-lib for generating bridge code.
+
 This repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+Version >= @react-native-ohos/react-native-device-info@11.1.1 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
+Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Currently, Version <= @react-native-oh-tpl/react-native-device-info@11.1.0-0.0.8@deprecated does not support Autolink. Therefore, you need to manually configure the linking.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -187,7 +199,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-device-info": "file:../../node_modules/@react-native-oh-tpl/react-native-device-info/harmony/device_info.har"
+    "@react-native-ohos/react-native-device-info": "file:../../node_modules/@react-native-ohos/react-native-device-info/harmony/device_info.har"
   }
 ```
 
@@ -211,7 +223,7 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-+ import {RNDeviceInfoPackage} from '@react-native-oh-tpl/react-native-device-info/ts';
++ import {RNDeviceInfoPackage} from '@react-native-ohos/react-native-device-info/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -240,7 +252,7 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/react-native-device-info Releases](https://github.com/react-native-oh-library/react-native-device-info/releases)
+Check the release version information here: [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)
 
 
 ### Permission Requirements

@@ -20,7 +20,8 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.6.10     | [@react-native-oh-tpl/react-native-audio-recorder-player Releases](https://github.com/react-native-oh-library/react-native-audio-recorder-player/releases) | 0.72       |
-| 3.6.14      | [@react-native-ohos/react-native-audio-recorder-player Releases]()     | 0.77       |
+| 3.6.11      | [@react-native-ohos/react-native-audio-recorder-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-recorder-player/releases)     | 0.72       |
+| 3.6.14      | [@react-native-ohos/react-native-audio-recorder-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-recorder-player/releases)     | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,7 +33,7 @@
 # V3.6.10
 npm install @react-native-oh-tpl/react-native-audio-recorder-player
 
-# V3.6.14
+# V3.6.11
 npm install @react-native-ohos/react-native-audio-recorder-player
 ```
 
@@ -42,7 +43,7 @@ npm install @react-native-ohos/react-native-audio-recorder-player
 # V3.6.10
 yarn add @react-native-oh-tpl/react-native-audio-recorder-player
 
-# V3.6.14
+# V3.6.11
 yarn add @react-native-ohos/react-native-audio-recorder-player
 ```
 
@@ -525,7 +526,10 @@ export default Page;
 ```
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version > @react-native-ohos/react-native-audio-recorder-player@3.6.11，已支持 Autolink，无需手动配置，目前只支持72框架。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version <= @react-native-oh-tpl/react-native-audio-recorder-player@3.6.10-0.0.2@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -561,7 +565,7 @@ export default Page;
   }
 ```
 
-+ V3.6.14
++ V3.6.11
 
 ```json
 "dependencies": {
@@ -608,7 +612,7 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # V3.6.10
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-audio-recorder-player/src/main/cpp" ./audio_recorder_player)
 
-# V3.6.14
+# V3.6.11
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-audio-recorder-player/src/main/cpp" ./audio_recorder_player)
 
 # RNOH_END: manual_package_linking_1
@@ -653,7 +657,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 // V3.6.10
 + import {RNAudioRecorderPlayerPackage} from '@react-native-oh-tpl/react-native-audio-recorder-player/ts';
 
-// V3.6.14
+// V3.6.11
 + import {RNAudioRecorderPlayerPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -685,7 +689,9 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.6.10     | [@react-native-oh-tpl/react-native-audio-recorder-player Releases](https://github.com/react-native-oh-library/react-native-audio-recorder-player/releases) | 0.72       |
-| 3.6.14      | [@react-native-ohos/react-native-audio-recorder-player Releases]()     | 0.77       |
+| 3.6.11      | [@react-native-ohos/react-native-audio-recorder-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-recorder-player/releases)     | 0.72       |
+| 3.6.14      | [@react-native-ohos/react-native-audio-recorder-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-recorder-player/releases)     | 0.77       |
+
 
 ### 权限要求
 

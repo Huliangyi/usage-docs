@@ -21,7 +21,8 @@
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.2.4      | [@react-native-oh-tpl/voice Releases](https://github.com/react-native-oh-library/voice/releases) | 0.72       |
-| 3.2.5      | [@react-native-ohos/voice Releases]()                        | 0.77       |
+| 3.2.5      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.72       |
+| 3.3.0      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -380,7 +381,10 @@ export default VoiceTest;
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/voice@3.2.5，已支持 Autolink，无需手动配置，目前只支持72框架。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version <= @react-native-oh-tpl/voice@3.2.4-0.0.5@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -544,7 +548,8 @@ ohpm install
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.2.4      | [@react-native-oh-tpl/voice Releases](https://github.com/react-native-oh-library/voice/releases) | 0.72       |
-| 3.2.5      | [@react-native-ohos/voice Releases]()                        | 0.77       |
+| 3.2.5      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.72       |
+| 3.3.0      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.77       |
 
 ### 权限要求
 由于此库涉及语音识别会使用到系统录音功能，使用时需要配置对应的权限，权限需配置在entry/src/main目录下module.json5和entry/src/main/resources/base/element目录下string.json文件
@@ -624,7 +629,7 @@ ohpm install
 - [ ] 原库支持多种区域和语言，HarmonyOS侧暂只支持中文 问题: [issue#3](https://github.com/react-native-oh-library/voice/issues/3)
 
 ## 其他
-- removeAllListeners方法未生效，与iOS效果一致。问题:  [issue#491]((https://github.com/react-native-voice/voice/issues/491)
+- removeAllListeners方法未生效，与iOS效果一致。问题:  [issue#491](https://github.com/react-native-voice/voice/issues/491)
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-voice/voice/blob/master/LICENSE) ，请自由地享受和参与开源。
