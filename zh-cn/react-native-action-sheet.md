@@ -17,6 +17,14 @@
 
 ## 安装与使用
 
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.0.1  | [@expo/react-native-action-sheet](https://github.com/expo/react-native-action-sheet) | 0.72       |
+| 4.1.1   | [@expo/react-native-action-sheet](https://github.com/expo/react-native-action-sheet)     | 0.77       |
+
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
 进入到工程目录并输入以下命令：
 
 
@@ -25,13 +33,21 @@
 #### **npm**
 
 ```bash
+# 0.72 
 npm install @expo/react-native-action-sheet@4.0.1
+
+# 0.72 
+npm install @expo/react-native-action-sheet@4.1.1
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72 
 yarn add @expo/react-native-action-sheet@4.0.1
+
+# 0.77 
+yarn add @expo/react-native-action-sheet@4.1.1
 ```
 
 <!-- tabs:end -->
