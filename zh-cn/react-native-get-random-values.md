@@ -15,17 +15,17 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-get-random-values)
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-get-random-values`，具体版本所属关系如下：
-
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 1.11.0-0.0.1@deprecated | @react-native-oh-tpl/react-native-get-random-values | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-get-random-values) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-get-random-values/releases) |
-| >= 1.11.1                        | @react-native-ohos/react-native-get-random-values       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases) |
-
-
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-get-random-values](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.11.0      | [@react-native-oh-tpl/react-native-get-random-values Releases](https://github.com/react-native-oh-library/react-native-get-random-values/releases) | 0.72       |
+| 1.11.1      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.72       |
+| 1.12.0      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -171,6 +171,14 @@ ohpm install
 ## 约束与限制
 
 ### 兼容性
+
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.11.0      | [@react-native-oh-tpl/react-native-get-random-values Releases](https://github.com/react-native-oh-library/react-native-get-random-values/releases) | 0.72       |
+| 1.11.1      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.72       |
+| 1.12.0      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.77       |
 
 本文档内容基于以下版本验证通过：
 

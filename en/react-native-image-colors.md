@@ -34,20 +34,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V2.4.0
-npm install @react-native-oh-tpl/react-native-image-colors
-
-# V2.4.1
 npm install @react-native-ohos/react-native-image-colors
 ```
 
 #### **yarn**
 
 ```bash
-# V2.4.0
-yarn add @react-native-oh-tpl/react-native-image-colors
-
-# V2.4.1
 yarn add @react-native-ohos/react-native-image-colors
 ```
 
@@ -247,17 +239,6 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-- V2.4.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-image-colors": "file:../../node_modules/@react-native-oh-tpl/react-native-image-colors/harmony/image_colors.har"
-  }
-```
-
-- V2.4.1
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -345,10 +326,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-// V2.4.0
-+ import { RNImageColorsPackage } from "@react-native-oh-tpl/react-native-image-colors/ts";
-
-// V2.4.1
 + import { RNImageColorsPackage } from "@react-native-ohos/react-native-image-colors/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

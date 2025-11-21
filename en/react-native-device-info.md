@@ -14,16 +14,17 @@
 
 > [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-device-info)
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-device-info`, After introducing the new version of the third-party library, The version correspondence details are as follows:
-
-| Version | Package Name | Repository | Release |
-| --- | --- | --- | --- |
-| <= 11.1.0-0.0.8@deprecated | @react-native-oh-tpl/react-native-device-info | [Github (deprecated)](https://github.com/react-native-oh-library/react-native-device-info) | [Github Releases (deprecated)](https://github.com/react-native-oh-library/react-native-device-info/releases) |
-| >= 11.1.1 | @react-native-ohos/react-native-device-info | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases) |
-
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases). For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please refer to the Releases page of the third-party library for the corresponding version information
+
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+|--------| ------------------------------------------------------------ | ---------- |
+| 11.1.0 | [@react-native-oh-tpl/react-native-device-info Releases](https://github.com/react-native-oh-library/react-native-device-info/releases) | 0.72       |
+| 11.1.1 | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.72       |
+| 14.0.5  | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.77       |
+
+For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -252,8 +253,13 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information here: [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)
+Please refer to the Releases page of the third-party library for the corresponding version information
 
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+|--------| ------------------------------------------------------------ | ---------- |
+| 11.1.0 | [@react-native-oh-tpl/react-native-device-info Releases](https://github.com/react-native-oh-library/react-native-device-info/releases) | 0.72       |
+| 11.1.1 | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.72       |
+| 14.0.5  | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.77       |
 
 ### Permission Requirements
 

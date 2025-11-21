@@ -34,20 +34,12 @@
 #### **npm**
 
 ```bash
-# V2.4.0
-npm install @react-native-oh-tpl/react-native-image-colors
-
-# V2.4.1
 npm install @react-native-ohos/react-native-image-colors
 ```
 
 #### **yarn**
 
 ```bash
-# V2.4.0
-yarn add @react-native-oh-tpl/react-native-image-colors
-
-# V2.4.1
 yarn add @react-native-ohos/react-native-image-colors
 ```
 
@@ -250,17 +242,6 @@ Version <= @react-native-oh-tpl/react-native-image-colors@2.4.0 暂不支持 Aut
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V2.4.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-image-colors": "file:../../node_modules/@react-native-oh-tpl/react-native-image-colors/harmony/image_colors.har"
-  }
-```
-
-- V2.4.1
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -350,10 +331,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-// V2.4.0
-+ import { RNImageColorsPackage } from "@react-native-oh-tpl/react-native-image-colors/ts";
-
-// V2.4.1
 + import { RNImageColorsPackage } from "@react-native-ohos/react-native-image-colors/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

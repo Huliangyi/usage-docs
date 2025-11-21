@@ -30,20 +30,12 @@
 #### **npm**
 
 ```bash
-# V3.6.10
-npm install @react-native-oh-tpl/react-native-audio-recorder-player
-
-# V3.6.11
 npm install @react-native-ohos/react-native-audio-recorder-player
 ```
 
 #### **yarn**
 
 ```bash
-# V3.6.10
-yarn add @react-native-oh-tpl/react-native-audio-recorder-player
-
-# V3.6.11
 yarn add @react-native-ohos/react-native-audio-recorder-player
 ```
 
@@ -555,17 +547,6 @@ Version <= @react-native-oh-tpl/react-native-audio-recorder-player@3.6.10-0.0.2@
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-+ V3.6.10
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
-    "@react-native-oh-tpl/react-native-audio-recorder-player": "file:../../node_modules/@react-native-oh-tpl/react-native-audio-recorder-player/harmony/audio_recorder_player.har"
-  }
-```
-
-+ V3.6.11
 
 ```json
 "dependencies": {
@@ -608,11 +589,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-
-# V3.6.10
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-audio-recorder-player/src/main/cpp" ./audio_recorder_player)
-
-# V3.6.11
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-audio-recorder-player/src/main/cpp" ./audio_recorder_player)
 
 # RNOH_END: manual_package_linking_1
@@ -654,10 +630,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-// V3.6.10
-+ import {RNAudioRecorderPlayerPackage} from '@react-native-oh-tpl/react-native-audio-recorder-player/ts';
-
-// V3.6.11
 + import {RNAudioRecorderPlayerPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

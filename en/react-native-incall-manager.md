@@ -17,15 +17,17 @@
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-incall-manager)
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-incall-manager`, After introducing the new version of the third-party library, The version correspondence details are as follows:
-
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 4.2.0-0.0.4@deprecated | @react-native-oh-tpl/react-native-incall-manager | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-incall-manager) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-incall-manager/releases) |
-| >= 4.2.1                        | @react-native-ohos/react-native-incall-manager       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases) |
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases).
+Please refer to the Releases page of the third-party library for the corresponding version information:
+
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.2.0      | [@react-native-oh-tpl/react-native-incall-manager Releases](https://github.com/react-native-oh-library/react-native-incall-manager/releases) | 0.72       |
+| 4.2.1      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.72       |
+| 4.2.2      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.77       |
+
+For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -635,7 +637,13 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)
+Please refer to the Releases page of the third-party library for the corresponding version information:
+
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.2.0      | [@react-native-oh-tpl/react-native-incall-manager Releases](https://github.com/react-native-oh-library/react-native-incall-manager/releases) | 0.72       |
+| 4.2.1      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.72       |
+| 4.2.2      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.77       |
 
 ### Permission Requirements
 

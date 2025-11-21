@@ -15,16 +15,17 @@
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-get-random-values)
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-get-random-values`, After introducing the new version of the third-party library, The version correspondence details are as follows:
-
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 1.11.0-0.0.1@deprecated | @react-native-oh-tpl/react-native-get-random-values | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-get-random-values) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-get-random-values/releases) |
-| >= 1.11.1                        | @react-native-ohos/react-native-get-random-values       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases) |
-
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library：[@react-native-ohos/react-native-get-random-values](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please refer to the Releases page of the third-party library for the corresponding version information:
+
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.11.0      | [@react-native-oh-tpl/react-native-get-random-values Releases](https://github.com/react-native-oh-library/react-native-get-random-values/releases) | 0.72       |
+| 1.11.1      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.72       |
+| 1.12.0      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.77       |
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -169,6 +170,14 @@ Then build and run the code.
 ## Constraints
 
 ### Compatibility
+
+Please refer to the Releases page of the third-party library for the corresponding version information:
+
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.11.0      | [@react-native-oh-tpl/react-native-get-random-values Releases](https://github.com/react-native-oh-library/react-native-get-random-values/releases) | 0.72       |
+| 1.11.1      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.72       |
+| 1.12.0      | [@react-native-ohos/react-native-get-random-values Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-get-random-values/releases)                        | 0.77       |
 
 This document is verified based on the following versions:
 

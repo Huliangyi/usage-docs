@@ -32,20 +32,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V3.6.10
-npm install @react-native-oh-tpl/react-native-audio-recorder-player
-
-# V3.6.11
 npm install @react-native-ohos/react-native-audio-recorder-player
 ```
 
 #### **yarn**
 
 ```bash
-# V3.6.10
-yarn add @react-native-oh-tpl/react-native-audio-recorder-player
-
-# V3.6.11
 yarn add @react-native-ohos/react-native-audio-recorder-player
 ```
 
@@ -555,15 +547,6 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-+ V3.6.10
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
-    "@react-native-oh-tpl/react-native-audio-recorder-player": "file:../../node_modules/@react-native-oh-tpl/react-native-audio-recorder-player/harmony/audio_recorder_player.har"
-  }
-```
 
 + V3.6.11
 
@@ -610,10 +593,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# V3.6.10
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-audio-recorder-player/src/main/cpp" ./audio_recorder_player)
-
-# V3.6.11
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-audio-recorder-player/src/main/cpp" ./audio_recorder_player)
 # RNOH_END: manual_package_linking_1
 
@@ -656,10 +635,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
-// V3.6.10
-+ import {RNAudioRecorderPlayerPackage} from '@react-native-oh-tpl/react-native-audio-recorder-player/ts';
-
-// V3.6.11
 + import {RNAudioRecorderPlayerPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

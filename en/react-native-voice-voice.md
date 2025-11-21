@@ -32,20 +32,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V3.2.4
-npm install @react-native-oh-tpl/voice
-
-# V3.2.5
 npm install @react-native-ohos/voice
 ```
 
 #### **yarn**
 
 ```bash
-# V3.2.4
-yarn add @react-native-oh-tpl/voice
-
-# V3.2.5
 yarn add @react-native-ohos/voice
 ```
 
@@ -381,7 +373,7 @@ export default VoiceTest;
 
 ## Use Codegen
 
-> [!TIP] V3.2.5 no need to execute Codegen
+> [!TIP] Version >= 3.2.5 no need to execute Codegen
 
 If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
@@ -414,17 +406,6 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-
-- V3.2.4
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/voice": "file:../../node_modules/@react-native-oh-tpl/voice/harmony/voice.har"
-  }
-```
-
-- V3.2.5
 
 ```json
 "dependencies": {
@@ -513,10 +494,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
 ...
-// V3.2.4
-+  import { RNVoicePackage } from '@react-native-oh-tpl/voice/ts'
-
-// V3.2.5
 +  import { RNVoicePackage } from '@react-native-ohos/voice/ts'
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -527,7 +504,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Running
+### 5. Running
 
 Click the `sync` button in the upper right corner.
 
