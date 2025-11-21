@@ -17,6 +17,13 @@
 
 ## Installation and Usage
 
+| Version | Releases info                                                     | Support RN version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.0.1  | [@expo/react-native-action-sheet](https://github.com/expo/react-native-action-sheet) | 0.72       |
+| 4.1.1   | [@expo/react-native-action-sheet](https://github.com/expo/react-native-action-sheet)     | 0.77       |
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+
 Go to the project directory and execute the following instruction:
 
 
@@ -25,13 +32,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 0.72 
 npm install @expo/react-native-action-sheet@4.0.1
+
+# 0.72 
+npm install @expo/react-native-action-sheet@4.1.1
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72 
 yarn add @expo/react-native-action-sheet@4.0.1
+
+# 0.77 
+yarn add @expo/react-native-action-sheet@4.1.1
 ```
 
 <!-- tabs:end -->
