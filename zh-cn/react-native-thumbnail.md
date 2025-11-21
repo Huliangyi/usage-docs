@@ -13,9 +13,16 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-thumbnail)
 
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-thumbnail`，具体版本所属关系如下：
+
+| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| <= 1.1.3-0.0.1@deprecated | @react-native-oh-tpl/react-native-thumbnail | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-thumbnail) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-thumbnail/releases) |
+| >= 1.1.4                       | @react-native-ohos/react-native-thumbnail       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-thumbnail) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-thumbnail/releases) |
+
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-thumbnail Releases](https://github.com/react-native-oh-library/react-native-thumbnail/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-thumbnail/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -24,13 +31,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-thumbnail
+npm install @react-native-ohos/react-native-thumbnail
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-thumbnail
+yarn add @react-native-ohos/react-native-thumbnail
 ```
 
 <!-- tabs:end -->
@@ -38,7 +45,7 @@ yarn add @react-native-oh-tpl/react-native-thumbnail
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。<br/>
-> [!TIP] 本示例依赖 react-native-image-picker 库，参照[@react-native-oh-tpl/react-native-image-picker 文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-picker.md)进行引入。
+> [!TIP] 本示例依赖 react-native-image-picker 库，参照[@react-native-ohos/react-native-image-picker 文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-picker.md)进行引入。
 ```js
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
@@ -154,11 +161,16 @@ const styles = StyleSheet.create({
 
 ## 使用 Codegen
 
+Version >= @react-native-ohos/react-native-thumbnail@1.1.4，已适配codegen-lib生成桥接代码。
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/react-native-thumbnail@1.1.4，已支持 Autolink，无需手动配置，目前只支持72框架。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version <= @react-native-oh-tpl/react-native-thumbnail@1.1.3-0.0.1@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -189,7 +201,7 @@ const styles = StyleSheet.create({
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-thumbnail": "file:../../node_modules/@react-native-oh-tpl/react-native-thumbnail/harmony/thumbnail.har"
+    "@react-native-ohos/react-native-thumbnail": "file:../../node_modules/@react-native-ohos/react-native-thumbnail/harmony/thumbnail.har"
   }
 ```
 
@@ -212,7 +224,7 @@ ohpm install
 
 ```diff
 import { RNPackageContext, RNPackage } from '@rnoh/react-native-openharmony/ts';
-+import { RNThumbnailPackage } from '@react-native-oh-tpl/react-native-thumbnail/ts';
++import { RNThumbnailPackage } from '@react-native-ohos/react-native-thumbnail/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -240,7 +252,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[react-native-thumbnail Releases](https://github.com/react-native-oh-library/react-native-thumbnail/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[react-native-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-thumbnail/releases)
 
 ## API
 

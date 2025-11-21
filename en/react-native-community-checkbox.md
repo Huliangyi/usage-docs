@@ -7,7 +7,7 @@
 This project is based on [@react-native-community/checkbox](https://github.com/react-native-checkbox/react-native-checkbox).
 
 
-This third-party library has been migrated to Gitee and is now available for direct download from npm, the new package name is:`@react-native-ohos/checkbox`, The version correspondence details are as follows:
+This third-party library has been migrated to GitCode and is now available for direct download from npm, the new package name is:`@react-native-ohos/checkbox`, The version correspondence details are as follows:
 
 | Version                   | Package Name                                      | Repository         | Release                    |
 | ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- |
@@ -65,7 +65,9 @@ export default function CheckBoxExample() {
 
 ## 2. Manual Link
 
-This step provides guidance for manually configuring native dependencies.
+Version >= @react-native-ohos/checkbox@0.5.17 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Version <= @react-native-oh-tpl/checkbox@0.5.16 does not support AutoLink. Therefore, you need to manually configure the linking.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -236,7 +238,7 @@ Then build and run the code.
 
 ### 3.1. Compatibility
 
-Check the release version information in the release address of the third-party library: [@react-native-ohos/checkbox Releases](https://gitee.com/openharmony-sig/rntpc_react-native-checkbox/releases)
+Check the release version information in the release address of the third-party library: [@react-native-ohos/checkbox Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-checkbox/releases)
 
 ## 4. Properties
 
