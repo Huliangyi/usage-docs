@@ -16,14 +16,15 @@
 
 ## Installation and Usage
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-http-bridge`, After introducing the new version of the third-party library, The version correspondence details are as follows:
+Please refer to the Releases page of the third-party library for the corresponding version information
 
-| Version                   | Package Name                                   | Repository                                                   | Release                                                      |
-|---------------------------|------------------------------------------------| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 0.6.1 | @react-native-oh-tpl/react-native-http-bridge  | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-http-bridge) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-http-bridge/releases) |
-| >= 0.6.2 | @react-native-ohos/react-native-http-bridge    | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases) |
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+|-------| ------------------------------------------------------------ | ---------- |
+| 0.6.1 | [@react-native-oh-tpl/react-native-http-bridge Releases](https://github.com/react-native-oh-library/react-native-http-bridge/releases) | 0.72       |
+| 0.6.2 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.72       |
+| 0.7.0 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.77       |
 
-Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -239,7 +240,13 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)
+Please refer to the Releases page of the third-party library for the corresponding version information
+
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
+|-------| ------------------------------------------------------------ | ---------- |
+| 0.6.1 | [@react-native-oh-tpl/react-native-http-bridge Releases](https://github.com/react-native-oh-library/react-native-http-bridge/releases) | 0.72       |
+| 0.6.2 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.72       |
+| 0.7.0 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.77       |
 
 ###  Permission Requirements
 

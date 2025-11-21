@@ -35,20 +35,12 @@
 ####  npm
 
 ```bash
-# V2.3.0
-npm install @react-native-oh-tpl/react-native-apple-authentication
-
-# V2.3.1
 npm install @react-native-ohos/react-native-apple-authentication
 ```
 
 #### yarn
 
 ```bash
-# V2.3.0
-yarn add @react-native-oh-tpl/react-native-apple-authentication
-
-# V2.3.1
 yarn add @react-native-ohos/react-native-apple-authentication
 ```
 
@@ -130,17 +122,6 @@ Version <= @react-native-oh-tpl/react-native-apple-authentication@2.3.0-0.0.1@de
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
-- V2.3.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-apple-authentication": "file:../../node_modules/@react-native-oh-tpl/react-native-apple-authentication/harmony/react-native-apple-authentication.har"
-  }
-```
-
-- V2.3.1
 
 ```json
 "dependencies": {
@@ -233,10 +214,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-// V2.3.0
-+ import { RNAppleAuthPackage } from '@react-native-oh-tpl/react-native-apple-authentication';
-
-// V2.3.1
 + import { RNAppleAuthPackage } from '@react-native-ohos/react-native-apple-authentication';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

@@ -35,20 +35,12 @@
 #### **npm**
 
 ```bash
-#5.1.2
-npm install @react-native-oh-tpl/react-native-performance
-
-#5.1.3
 npm install @react-native-ohos/react-native-performance
 ```
 
 #### **yarn**
 
 ```bash
-#5.1.2
-yarn add @react-native-oh-tpl/react-native-performance
-
-#5.1.3
 yarn add @react-native-ohos/react-native-performance
 ```
 
@@ -248,17 +240,6 @@ Version <= @react-native-oh-tpl/react-native-performance@5.1.2-0.0.3@deprecated 
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V5.1.2
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-performance": "file:../../node_modules/@react-native-oh-tpl/react-native-performance/harmony/react_native_performance.har"
-  }
-```
-
-- V5.1.3
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -285,9 +266,6 @@ ohpm install
 
 ```diff
   ...
-  //5.1.2
-+ import {RNPerformancePackage} from '@react-native-oh-tpl/react-native-performance/ts';
-  //5.1.3
 + import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

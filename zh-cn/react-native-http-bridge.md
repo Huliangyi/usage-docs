@@ -16,14 +16,15 @@
 
 ## 安装与使用
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-http-bridge，具体版本所属关系如下：
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| Version                   | Package Name                                   | Repository                                                   | Release                                                      |
-|---------------------------|------------------------------------------------| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 0.6.1 | @react-native-oh-tpl/react-native-http-bridge  | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-http-bridge) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-http-bridge/releases) |
-| >= 0.6.2 | @react-native-ohos/react-native-http-bridge    | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases) |
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+|-------| ------------------------------------------------------------ | ---------- |
+| 0.6.1 | [@react-native-oh-tpl/react-native-http-bridge Releases](https://github.com/react-native-oh-library/react-native-http-bridge/releases) | 0.72       |
+| 0.6.2 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.72       |
+| 0.7.0 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.77       |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：@react-native-ohos/react-native-http-bridge Releases。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -239,7 +240,13 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+|-------| ------------------------------------------------------------ | ---------- |
+| 0.6.1 | [@react-native-oh-tpl/react-native-http-bridge Releases](https://github.com/react-native-oh-library/react-native-http-bridge/releases) | 0.72       |
+| 0.6.2 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.72       |
+| 0.7.0 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.77       |
 
 ###  权限要求
 

@@ -33,20 +33,12 @@
 #### **npm**
 
 ```bash
-#6.0.0
-npm install @react-native-oh-tpl/react-native-fingerprint-scanner
-
-#6.0.1
 npm install @react-native-ohos/react-native-fingerprint-scanner
 ```
 
 #### **yarn**
 
 ```bash
-#6.0.0
-yarn add @react-native-oh-tpl/react-native-fingerprint-scanner
-
-#6.0.1
 yarn add @react-native-ohos/react-native-fingerprint-scanner
 ```
 
@@ -138,17 +130,6 @@ Version <= @react-native-oh-tpl/react-native-fingerprint-scanner@6.0.0 暂不支
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V6.0.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-fingerprint-scanner": "file:../../node_modules/@react-native-oh-tpl/react-native-fingerprint-scanner/harmony/fingerprint_scanner.har"
-  }
-```
-
-- V6.0.1
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -174,10 +155,6 @@ ohpm install
 
 ```diff
 ...
-//6.0.0
-+ import { RNFingerprintScannerPackage } from '@react-native-oh-tpl/react-native-fingerprint-scanner/ts';
-
-//6.0.1
 + import { RNFingerprintScannerPackage } from '@react-native-ohos/react-native-fingerprint-scanner/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

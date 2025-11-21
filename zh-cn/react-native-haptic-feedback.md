@@ -32,20 +32,12 @@
 #### **npm**
 
 ```bash
-# V2.2.1
-npm install @react-native-oh-tpl/react-native-haptic-feedback
-
-# V2.2.2
 npm install @react-native-ohos/react-native-haptic-feedback
 ```
 
 #### **yarn**
 
 ```bash
-# V2.2.1
-yarn add @react-native-oh-tpl/react-native-haptic-feedback
-
-# V2.2.2
 yarn add @react-native-ohos/react-native-haptic-feedback
 ```
 
@@ -170,17 +162,6 @@ Version <= @react-native-oh-tpl/react-native-haptic-feedback@2.2.1 暂不支持 
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V2.2.1
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-haptic-feedback": "file:../../node_modules/@react-native-oh-tpl/react-native-haptic-feedback/harmony/haptic_feedback.har"
-  }
-```
-
-- V2.2.2
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -268,10 +249,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
 ...
-// V2.2.1
-+  import { RNHapticFeedbackPackage } from '@react-native-oh-tpl/react-native-haptic-feedback/ts'
-
-// V2.2.2
 +  import { RNHapticFeedbackPackage } from '@react-native-ohos/react-native-haptic-feedback/ts'
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

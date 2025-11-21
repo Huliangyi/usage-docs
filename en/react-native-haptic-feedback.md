@@ -32,20 +32,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V2.2.1
-npm install @react-native-oh-tpl/react-native-haptic-feedback
-
-# V2.2.2
 npm install @react-native-ohos/react-native-haptic-feedback
 ```
 
 #### **yarn**
 
 ```bash
-# V2.2.1
-yarn add @react-native-oh-tpl/react-native-haptic-feedback
-
-# V2.2.2
 yarn add @react-native-ohos/react-native-haptic-feedback
 ```
 
@@ -167,17 +159,6 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-- V2.2.1
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-haptic-feedback": "file:../../node_modules/@react-native-oh-tpl/react-native-haptic-feedback/harmony/haptic_feedback.har"
-  }
-```
-
-- V2.2.2
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -265,10 +246,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
 ...
-// V2.2.1
-+  import { RNHapticFeedbackPackage } from '@react-native-oh-tpl/react-native-haptic-feedback/ts'
-
-// V2.2.2
 +  import { RNHapticFeedbackPackage } from '@react-native-ohos/react-native-haptic-feedback/ts'
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

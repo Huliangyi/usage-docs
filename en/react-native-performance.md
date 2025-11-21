@@ -36,20 +36,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-#5.1.2
-npm install @react-native-oh-tpl/react-native-performance
-
-#5.1.3
 npm install @react-native-ohos/react-native-performance
 ```
 
 #### **yarn**
 
 ```bash
-#5.1.2
-yarn add @react-native-oh-tpl/react-native-performance
-
-#5.1.3
 yarn add @react-native-ohos/react-native-performance
 ```
 
@@ -251,17 +243,6 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-- V5.1.2
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-performance": "file:../../node_modules/@react-native-oh-tpl/react-native-performance/harmony/react_native_performance.har"
-  }
-```
-
-- V5.1.3
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -288,9 +269,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-  //5.1.2
-+ import {RNPerformancePackage} from '@react-native-oh-tpl/react-native-performance/ts';
-  //5.1.3
 + import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

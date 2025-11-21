@@ -34,20 +34,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-#1.0.7
-npm install @react-native-oh-tpl/react-native-toast
-
-#1.0.8
 npm install @react-native-ohos/react-native-toast
 ```
 
 #### **yarn**
 
 ```bash
-#1.0.7
-yarn add @react-native-oh-tpl/react-native-toast
-
-#1.0.8
 yarn add @react-native-ohos/react-native-toast
 ```
 
@@ -152,17 +144,6 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-- V1.0.7
-
-```json
-"dependencies": {
-"@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-"@react-native-oh-tpl/react-native-toast": "file:../../node_modules/@react-native-oh-tpl/react-native-toast/harmony/rn_toast.har"
-}
-```
-
-- V1.0.8
-
 ```json
 "dependencies": {
 "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -189,9 +170,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
- //1.0.7
-+ import {ToastPackage} from '@react-native-oh-tpl/react-native-toast/ts';
- //1.0.8
 + import {ToastPackage} from '@react-native-ohos/react-native-toast/ts';
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [

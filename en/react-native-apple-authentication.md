@@ -35,20 +35,12 @@ Go to the project directory and execute the following instruction:
 #### npm
 
 ```bash
-# V2.3.0
-npm install @react-native-oh-tpl/react-native-apple-authentication
-
-# V2.3.1
 npm install @react-native-ohos/react-native-apple-authentication
 ```
 
 #### yarn
 
 ```bash
-# V2.3.0
-yarn add @react-native-oh-tpl/react-native-apple-authentication
-
-# V2.3.1
 yarn add @react-native-ohos/react-native-apple-authentication
 ```
 
@@ -131,17 +123,6 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-
-- V2.3.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-apple-authentication": "file:../../node_modules/@react-native-oh-tpl/react-native-apple-authentication/harmony/react-native-apple-authentication.har"
-  }
-```
-
-- V2.3.1
 
 ```json
 "dependencies": {
@@ -234,10 +215,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-// V2.3.0
-+ import { RNAppleAuthPackage } from '@react-native-oh-tpl/react-native-apple-authentication';
-
-// V2.3.1
 + import { RNAppleAuthPackage } from '@react-native-ohos/react-native-apple-authentication';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
