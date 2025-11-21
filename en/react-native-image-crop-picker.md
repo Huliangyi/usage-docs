@@ -843,7 +843,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 2.3 Configuring CMakeLists and Introducing RNFSPackage
+### 2.3 Configuring CMakeLists and Introducing ImageCropPickerPackage
 
 > [!TIP] Required for version `0.40.4` and above
 
@@ -895,7 +895,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4. Introducing FsPackage to ArkTS
+### 2.4. Introducing ImageCropPickerPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -964,18 +964,19 @@ export default class ImageEditAbility extends UIAbility {
 
 **(2)Register ImageEditAbility in entry/src/main/module.json5.**
 
-```
-"abilities":[{
-        "name": "ImageEditAbility",
-        "srcEntry": "./ets/entryability/ImageEditAbility.ets",
-        "description": "$string:EntryAbility_desc",
-        "icon": "$media:icon",
-        "startWindowIcon": "$media:startIcon",
-        "startWindowBackground": "$color:start_window_background",
-        "removeMissionAfterTerminate": true,
+```diff
+"abilities":[
+    ...
++    {
++        "name": "ImageEditAbility",
++        "srcEntry": "./ets/entryability/ImageEditAbility.ets",
++        "description": "$string:EntryAbility_desc",
++        "icon": "$media:icon",
++        "startWindowIcon": "$media:startIcon",
++        "startWindowBackground": "$color:start_window_background",
++        "removeMissionAfterTerminate": true,
++ }
 
-}
-...
 ]
 
 ```

@@ -278,7 +278,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3.Configure CMakeLists and import VoicePackage
+### 3. Configure CMakeLists and import ImageColorsPackage
 
 > [!TIP] If using version 2.4.0, please skip this chapter
 
@@ -339,7 +339,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNVoicePackage to ArkTS
+### 4. Introducing RNImageColorsPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
