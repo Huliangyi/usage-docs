@@ -23,7 +23,11 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-sound Releases](https://github.com/react-native-oh-library/react-native-sound/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.11.2   |[@react-native-oh-tpl/react-native-sound Releases](https://github.com/react-native-oh-library/react-native-sound/releases)| 0.72       |
+| 0.12.0    |[@react-native-ohos/react-native-sound Releases]()     | 0.77       |
 
 进入到工程目录并输入以下命令：
 
@@ -32,12 +36,20 @@
 #### npm
 
 ```bash
+# V0.11.2
+npm install @react-native-oh-tpl/react-native-sound
+
+# V0.12.0 
 npm install @react-native-ohos/react-native-sound
 ```
 
 #### yarn
 
 ```bash
+# V0.11.2
+yarn add @react-native-oh-tpl/react-native-sound
+
+# V0.12.0 
 yarn add @react-native-ohos/react-native-sound
 ```
 
@@ -160,6 +172,12 @@ const styles = StyleSheet.create({
 export default SoundDemo;
 ```
 
+##  使用 Codegen
+
+> [!TIP] V0.12.0 不需要执行 Codegen。
+
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](https://gitee.com/react-native-oh-library/usage-docs/blob/39316eccca7657d77dfdc9e90cfbf64e6a7713f3/zh-cn/codegen.md)。
+
 ## Link
 
 Version >= @react-native-ohos/react-native-sound@0.11.3，已支持 Autolink，无需手动配置，目前只支持72框架。
@@ -193,6 +211,16 @@ Version <= @react-native-oh-tpl/react-native-sound@0.11.2-0.0.13@deprecated 暂�
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V0.11.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-sound": "file:../../node_modules/@react-native-ohos/react-native-sound/harmony/sound.har"
+  }
+```
+
+- V0.12.0
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -235,7 +263,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V0.11.2
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-sound/src/main/cpp" ./sound)
+
+# V0.12.0
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-sound/src/main/cpp" ./sound)
+
 # RNOH_BEGIN: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -271,7 +305,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ### 4.在 ArkTs 侧引入 SoundPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
+- V0.11.2
 ```diff
   ...
 + import { SoundPackage } from '@react-native-ohos/react-native-sound/ts';
@@ -283,7 +317,18 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+- V0.12.0
+```diff
+  ...
++ import { SoundPackage } from '@react-native-ohos/react-native-sound/ts';
 
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new SoundPackage(ctx)
+  ];
+}
+```
 ### 5.运行
 
 点击右上角的 `sync` 按钮
@@ -303,7 +348,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-sound Releases](https://github.com/react-native-oh-library/react-native-sound/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.11.2   |[@react-native-oh-tpl/react-native-sound Releases](https://github.com/react-native-oh-library/react-native-sound/releases)| 0.72       |
+| 0.12.0    |[@react-native-ohos/react-native-sound Releases]()     | 0.77       |
 
 ## 静态方法
 

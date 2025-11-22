@@ -18,7 +18,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[https://github.com/react-native-oh-library/rn-tourguide Releases](https://github.com/react-native-oh-library/rn-tourguide/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.3.0      | [https://github.com/react-native-oh-library/rn-tourguide Releases](https://github.com/react-native-oh-library/rn-tourguide/releases) | 0.72       |
+| 3.3.3      | [@react-native-ohos/rn-tourguide Releases]()                 | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,21 @@
 #### **npm**
 
 ```bash
+# V3.3.0
 npm install @react-native-oh-tpl/rn-tourguide
+
+# V3.3.3
+npm install @react-native-ohos/rn-tourguide
 ```
 
 #### **yarn**
 
 ```bash
+# V3.3.0
 yarn add @react-native-oh-tpl/rn-tourguide
+
+# V3.3.3
+yarn add @react-native-ohos/rn-tourguide
 ```
 
 <!-- tabs:end -->

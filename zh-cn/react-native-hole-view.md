@@ -18,24 +18,37 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-hole-view Releases](https://github.com/react-native-oh-library/react-native-hole-view/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.0.0      | [@react-native-oh-library/react-native-hole-view Releases](https://github.com/react-native-oh-library/react-native-hole-view/releases) | 0.72       |
+| 3.0.2      | [@react-native-ohos/react-native-hole-view Releases]()       | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
-
-
 
 <!-- tabs:start -->
 
 ####  npm
 
 ```bash
+# V3.0.0
 npm install @react-native-oh-tpl/react-native-hole-view
+
+# V3.0.2
+npm install @react-native-ohos/react-native-hole-view
 ```
 
 #### yarn
 
 ```bash
+# V3.0.0
 yarn add @react-native-oh-tpl/react-native-hole-view
+
+# V3.0.2
+yarn add @react-native-ohos/react-native-hole-view
 ```
 
 <!-- tabs:end -->
@@ -168,10 +181,21 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V3.0.0
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-hole-view": "file:../../node_modules/@react-native-oh-tpl/react-native-hole-view/harmony/rnoh_holeview.har"
+  }
+```
+
+- V3.0.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-hole-view": "file:../../node_modules/@react-native-ohos/react-native-hole-view/harmony/rnoh_holeview.har"
   }
 ```
 
@@ -210,7 +234,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+// V3.0.0
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-hole-view/src/main/cpp" ./rnohkeys)
+
+// V3.0.2
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-hole-view/src/main/cpp" ./rnohkeys)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -266,9 +295,14 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-hole-view Releases](https://github.com/react-native-oh-library/react-native-hole-view/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
 
-   
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 3.0.0      | [@react-native-oh-library/react-native-hole-view Releases](https://github.com/react-native-oh-library/react-native-hole-view/releases) | 0.72       |
+| 3.0.2      | [@react-native-ohos/react-native-hole-view Releases]()       | 0.77       |
+
+
 ## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
