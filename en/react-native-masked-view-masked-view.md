@@ -20,7 +20,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 0.2.10      | [@react-native-oh-tpl/masked-view Releases](https://github.com/react-native-oh-library/masked-view/releases) | 0.72       |
+| 0.2.10@deprecated      | [@react-native-oh-tpl/masked-view Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72       |
 | 0.2.11      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.72       |
 | 0.3.3      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.77       |
 
@@ -115,7 +115,7 @@ export default MaskedDemo
 Version >= @react-native-ohos/masked-view@0.2.11 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
 Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Currently, Version <= @react-native-oh-tpl/masked-view@0.2.10@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
+This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -243,7 +243,7 @@ To use this repository, you need to use the correct React-Native and RNOH versio
 Please refer to the Releases page of the third-party library for the corresponding version information
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 0.2.10      | [@react-native-oh-tpl/masked-view Releases](https://github.com/react-native-oh-library/masked-view/releases) | 0.72       |
+| 0.2.10@deprecated      | [@react-native-oh-tpl/masked-view Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72       |
 | 0.2.11      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.72       |
 | 0.3.3      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.77       |
 

@@ -20,7 +20,7 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 3.2.4      | [@react-native-oh-tpl/voice Releases](https://github.com/react-native-oh-library/voice/releases) | 0.72       |
+| 3.2.4@deprecated      | [@react-native-oh-tpl/voice Releases(deprecated)](https://github.com/react-native-oh-library/voice/releases) | 0.72       |
 | 3.2.5      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.72       |
 | 3.3.0      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.77       |
 
@@ -376,7 +376,7 @@ export default VoiceTest;
 Version >= @react-native-ohos/voice@3.2.5，已支持 Autolink，无需手动配置，目前只支持72框架。
 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Version <= @react-native-oh-tpl/voice@3.2.4-0.0.5@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -524,7 +524,7 @@ ohpm install
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 3.2.4      | [@react-native-oh-tpl/voice Releases](https://github.com/react-native-oh-library/voice/releases) | 0.72       |
+| 3.2.4@deprecated      | [@react-native-oh-tpl/voice Releases(deprecated)](https://github.com/react-native-oh-library/voice/releases) | 0.72       |
 | 3.2.5      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.72       |
 | 3.3.0      | [@react-native-ohos/voice Releases](https://gitcode.com/openharmony-sig/rntpc_voice/releases)                        | 0.77       |
 

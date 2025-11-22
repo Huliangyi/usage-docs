@@ -12,7 +12,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 |--------| ------------------------------------------------------------ | ---------- |
-| 0.40.4 | [@react-native-oh-tpl/react-native-image-crop-picker Releases](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72       |
+| 0.40.4@deprecated | [@react-native-oh-tpl/react-native-image-crop-picker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72       |
 | 0.40.5 | [@react-native-ohos/react-native-image-crop-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                        | 0.72       |
 | 0.50.2  | [@react-native-ohos/react-native-image-crop-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                        | 0.77       |
 
@@ -790,9 +790,8 @@ export default ImageCropPickDemo;
 ```
 
 ## 2. Manual Link
-Version >= @react-native-ohos/react-native-image-crop-picker@0.40.5 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Version < @react-native-ohos/react-native-image-crop-picker@0.40.5，Version <= @react-native-oh-tpl/react-native-image-crop-picker@0.40.3-0.0.14@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
+Version >= @react-native-ohos/react-native-image-crop-picker@0.40.5 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 This step provides guidance for manually configuring native dependencies.
 
@@ -966,7 +965,7 @@ export default class ImageEditAbility extends UIAbility {
 
 **(2)Register ImageEditAbility in entry/src/main/module.json5.**
 
-```diff
+```
 "abilities":[
     ...
 +    {
@@ -1038,7 +1037,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 |--------| ------------------------------------------------------------ | ---------- |
-| 0.40.4 | [@react-native-oh-tpl/react-native-image-crop-picker Releases](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72       |
+| 0.40.4@deprecated | [@react-native-oh-tpl/react-native-image-crop-picker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72       |
 | 0.40.5 | [@react-native-ohos/react-native-image-crop-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                        | 0.72       |
 | 0.50.2  | [@react-native-ohos/react-native-image-crop-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                        | 0.77       |
 

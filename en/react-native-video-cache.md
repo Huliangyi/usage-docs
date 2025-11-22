@@ -13,7 +13,7 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-video-cache)            |
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-video-cache)
 
 ## Installation and Usage
 
@@ -21,7 +21,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 2.7.4      | [@react-native-oh-tpl/react-native-video-cache Releases](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72       |
+| 2.7.4@deprecated      | [@react-native-oh-tpl/react-native-video-cache Releases(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72       |
 | 2.7.5      | [@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)                        | 0.72       |
 | 2.8.0      | [@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)                        | 0.77       |
 
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
 
 Version >= @react-native-ohos/react-native-video-cache@2.7.5 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Version <= @react-native-oh-tpl/react-native-video-cache@2.7.4 does not support AutoLink. Therefore, you need to manually configure the linking.
+This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -200,7 +200,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 2.7.4      | [@react-native-oh-tpl/react-native-video-cache Releases](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72       |
+| 2.7.4@deprecated      | [@react-native-oh-tpl/react-native-video-cache Releases(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72       |
 | 2.7.5      | [@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)                        | 0.72       |
 | 2.8.0      | [@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)                        | 0.77       |
 
