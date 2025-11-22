@@ -27,13 +27,19 @@
 #### **npm**
 
 ```bash
+#0.72
 npm install --save react-native-bouncy-checkbox@4.0.1
+#0.77
+npm install --save react-native-bouncy-checkbox@4.1.2
 ```
 
 #### **yarn**
 
 ```bash
-yarn install --save react-native-bouncy-checkbox@4.0.1
+#0.72
+yarn add react-native-bouncy-checkbox@4.0.1
+#0.77
+yarn add react-native-bouncy-checkbox@4.1.2
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -109,32 +115,33 @@ const styles = StyleSheet.create({
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 
-| Name                 | Description                                                  | Type      | Required | Platform | HarmonyOS Support |
-| :------------------- | ------------------------------------------------------------ | --------- | -------- | -------- | ----------------- |
-| isChecked            | if you want to control check state yourself, you can use `isChecked` prop now! | boolean   | no       | All      | yes               |
-| onPress              | set your own onPress functionality after the bounce effect, callback receives the next `isChecked` boolean if disableBuiltInState is false | function  | no       | All      | yes               |
-| onLongPress          | set your own onLongPress functionality after the bounce effect, callback receives the next `isChecked` boolean if disableBuiltInState is false | function  | no       | All      | yes               |
-| text                 | set the checkbox's text                                      | string    | no       | All      | yes               |
-| textComponent        | set the checkbox's text by a React Component                 | component | no       | All      | yes               |
-| disableText          | if you want to use checkbox without text, you can enable it  | boolean   | no       | All      | yes               |
-| size                 | size of `width` and `height` of the checkbox                 | number    | no       | All      | yes               |
-| style                | set/override the container style                             | style     | no       | All      | yes               |
-| textStyle            | set/override the text style                                  | style     | no       | All      | yes               |
-| iconStyle            | set/override the outer icon container style                  | style     | no       | All      | yes               |
-| innerIconStyle       | set/override the inner icon container style                  | style     | no       | All      | yes               |
-| fillColor            | change the checkbox's filled color                           | color     | no       | All      | yes               |
-| unfillColor          | change the checkbox's un-filled color when it's not checked  | color     | no       | All      | yes               |
-| iconComponent        | set your own icon component                                  | component | no       | All      | yes               |
-| checkIconImageSource | set your own check icon image                                | image     | no       | All      | yes               |
-| textContainerStyle   | set/override the text container style                        | ViewStyle | no       | All      | yes               |
-| ImageComponent       | set your own Image component instead of RN's default Image   | component | no       | All      | yes               |
-| TouchableComponent   | set/override the main TouchableOpacity component with any Touchable Component like Pressable | component | no       | All      | yes               |
-| bounceEffectIn       | change the bounce effect when press in                       | number    | no       | All      | yes               |
-| bounceEffectOut      | change the bounce effect when press out                      | number    | no       | All      | yes               |
-| bounceVelocityIn     | change the bounce velocity when press in                     | number    | no       | All      | yes               |
-| bounceVelocityOut    | change the bounce velocity when press out                    | number    | no       | All      | yes               |
-| bouncinessIn         | change the bounciness when press in                          | number    | no       | All      | yes               |
-| bouncinessOut        | change the bounciness when press out                         | number    | no       | All      | yes               |
+| Name                                            | Description                                                  | Type      | Required | Platform | HarmonyOS Support |
+| :---------------------------------------------- | ------------------------------------------------------------ | --------- | -------- | -------- | ----------------- |
+| isChecked                                       | if you want to control check state yourself, you can use `isChecked` prop now! | boolean   | no       | All      | yes               |
+| onPress                                         | set your own onPress functionality after the bounce effect, callback receives the next `isChecked` boolean if disableBuiltInState is false | function  | no       | All      | yes               |
+| onLongPress                                     | set your own onLongPress functionality after the bounce effect, callback receives the next `isChecked` boolean if disableBuiltInState is false | function  | no       | All      | yes               |
+| text                                            | set the checkbox's text                                      | string    | no       | All      | yes               |
+| textComponent                                   | set the checkbox's text by a React Component                 | component | no       | All      | yes               |
+| disableText                                     | if you want to use checkbox without text, you can enable it  | boolean   | no       | All      | yes               |
+| useBuiltInState<sup>deprecated form 4.1.2</sup> | to fully control the checkbox itself outside with your own state, just set to `false` and send your state value to `isChecked` prop | boolean   | no       | All      | yes               |
+| size                                            | size of `width` and `height` of the checkbox                 | number    | no       | All      | yes               |
+| style                                           | set/override the container style                             | style     | no       | All      | yes               |
+| textStyle                                       | set/override the text style                                  | style     | no       | All      | yes               |
+| iconStyle                                       | set/override the outer icon container style                  | style     | no       | All      | yes               |
+| innerIconStyle                                  | set/override the inner icon container style                  | style     | no       | All      | yes               |
+| fillColor                                       | change the checkbox's filled color                           | color     | no       | All      | yes               |
+| unfillColor                                     | change the checkbox's un-filled color when it's not checked  | color     | no       | All      | yes               |
+| iconComponent                                   | set your own icon component                                  | component | no       | All      | yes               |
+| checkIconImageSource                            | set your own check icon image                                | image     | no       | All      | yes               |
+| textContainerStyle                              | set/override the text container style                        | ViewStyle | no       | All      | yes               |
+| ImageComponent                                  | set your own Image component instead of RN's default Image   | component | no       | All      | yes               |
+| TouchableComponent                              | set/override the main TouchableOpacity component with any Touchable Component like Pressable | component | no       | All      | yes               |
+| bounceEffectIn                                  | change the bounce effect when press in                       | number    | no       | All      | yes               |
+| bounceEffectOut                                 | change the bounce effect when press out                      | number    | no       | All      | yes               |
+| bounceVelocityIn                                | change the bounce velocity when press in                     | number    | no       | All      | yes               |
+| bounceVelocityOut                               | change the bounce velocity when press out                    | number    | no       | All      | yes               |
+| bouncinessIn                                    | change the bounciness when press in                          | number    | no       | All      | yes               |
+| bouncinessOut                                   | change the bounciness when press out                         | number    | no       | All      | yes               |
 
 ### 
 

@@ -16,7 +16,14 @@
 
 ## 安装与使用
 
-1、请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-barcode-builder](https://github.com/react-native-oh-library/react-native-barcode-builder/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN0.77 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.0      | [@react-native-oh-tpl/react-native-barcode-builder](https://github.com/react-native-oh-library/react-native-barcode-builder/releases) | 0.72       |
+| 2.0.1      | [@react-native-ohos/react-native-barcode-builder](https://gitcode.com/openharmony-sig/rntpc_react-native-barcode-builder)          | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# V2.0.0
 npm install @react-native-oh-tpl/react-native-barcode-builder
+
+# V2.0.1
+npm install @react-native-ohos/react-native-barcode-builder
 ```
 
 #### **yarn**
 
 ```bash
+# V2.0.0
 yarn add @react-native-oh-tpl/react-native-barcode-builder
+
+# V2.0.1
+yarn add @react-native-ohos/react-native-barcode-builder
 ```
 
 <!-- tabs:end -->
@@ -74,9 +89,9 @@ export const BarcodeBuilderExample = () => {
 
 ## Link
 
-本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库鸿蒙侧实现依赖@react-native-ohos/react-native-svg 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-svg 文档](/zh-cn/react-native-svg-capi.md)进行引入
+如未引入请参照[@react-native-ohos/react-native-svg 文档](/zh-cn/react-native-svg-capi.md)进行引入
 
 ## 约束与限制
 
@@ -84,7 +99,12 @@ export const BarcodeBuilderExample = () => {
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-barcode-builder](https://github.com/react-native-oh-library/react-native-barcode-builder)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.0      | [@react-native-oh-tpl/react-native-barcode-builder](https://github.com/react-native-oh-library/react-native-barcode-builder) | 0.72       |
+| 2.0.1      | [@react-native-ohos/react-native-barcode-builder](https://gitcode.com/openharmony-sig/rntpc_react-native-barcode-builder)          | 0.77       |
 
 ## 属性
 
