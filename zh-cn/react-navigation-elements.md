@@ -4,20 +4,26 @@
   <h1 align="center"> <code>@react-navigation/elements</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/6.x/packages/elements">
+    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/elements">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/6.x/packages/elements/LICENSE">
+    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/elements/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/elements)
 
-
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/elements Releases](https://github.com/react-native-oh-library/react-navigation/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.3.21     | [@react-native-oh-tpl/elements Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
+| 2.3.8      | [@react-native-ohos/elements Releases]()                     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -26,13 +32,21 @@
 #### **npm**
 
 ```bash
+# V1.3.21
 npm install @react-native-oh-tpl/elements
+
+# V2.3.8
+npm install @react-native-ohos/elements
 ```
 
 #### **yarn**
 
 ```bash
+# V1.3.21
 yarn add @react-native-oh-tpl/elements
+
+# V2.3.8
+yarn add @react-native-ohos/elements
 ```
 
 <!-- tabs:end -->
@@ -82,7 +96,12 @@ export default NavigationElements;
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases?q=elements&expanded=true)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.3.21     | [@react-native-oh-tpl/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases?q=elements&expanded=true) | 0.72       |
+| 2.3.8      | [@react-native-ohos/react-navigation Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/elements)             | 0.77       |
 
 ## 属性
 
@@ -95,7 +114,7 @@ export default NavigationElements;
 **Header Props**
 | Name                           | Description                                                                                                                | Type                | Required | Platform | HarmonyOS Support |
 |--------------------------------|----------------------------------------------------------------------------------------------------------------------------|---------------------|----------|----------|-------------------|
-| headerTitle                    | String or a function that returns a React Element to be used by the header.                                                |              string       | no       | all      | yes               |
+| headerTitle                    | String or a function that returns a React Element to be used by the header.                                                |              string       | no       | all      | yes               |
 | headerTitleAlign               | How to align the header title                                                                                              | 'left'&#124;'center' | no       | all      | yes               |
 | headerTitleAllowFontScaling    | Whether header title font should scale to respect Text Size accessibility settings.                                        | boolean             | no       | all      | yes               |
 | headerLeft                     | Function which returns a React Element to display on the left side of the header.                                          | function            | no       | all      | yes               |
@@ -103,16 +122,20 @@ export default NavigationElements;
 | headerShadowVisible            | Whether to hide the elevation shadow (Android) or the bottom border (iOS) on the header.                                   | boolean             | no       | all      | yes               |
 | headerStyle                    | Style object for the header. You can specify a custom background color here                                                | object              | no       | all      | yes               |
 | headerTitleStyle               | Style object for the title component                                                                                       | object              | no       | all      | yes               |
-| headerLeftContainerStyle       | Customize the style for the container of the headerLeft component, for example to add padding.                             | object              | no       | all      | yes               |
-| headerRightContainerStyle      | Customize the style for the container of the headerRight component, for example to add padding.                            | object              | no       | all      | yes               |
-| headerTitleContainerStyle      | Customize the style for the container of the headerTitle component, for example to add padding.                            | object              | no       | all      | yes               |
-| headerBackgroundContainerStyle | Style object for the container of the headerBackground element.                                                            | object              | no       | all      | yes               |
+| headerLeftContainerStyle       | Customize the style for the container of the headerLeft component, for example to add padding.                             | object              | no       | all      | yes               |
+| headerRightContainerStyle      | Customize the style for the container of the headerRight component, for example to add padding.                            | object              | no       | all      | yes               |
+| headerTitleContainerStyle      | Customize the style for the container of the headerTitle component, for example to add padding.                            | object              | no       | all      | yes               |
+| headerBackgroundContainerStyle | Style object for the container of the headerBackground element.                                                            | object              | no       | all      | yes               |
 | headerTintColor                | Tint color for the header                                                                                                  | string              | no       | all      | yes               |
 | headerPressColor               | Color for material ripple (Android >= 5.0 only)                                                                            | string              | no       | Android  | no                |
 | headerPressOpacity             | Press opacity for the buttons in header (Android < 5.0, and iOS)                                                           | number              | no       | all      | yes               |
-| headerTransparent              | Defaults to false. If true, the header will not have a background unless you explicitly provide it with headerBackground.  | boolean             | no       | all      | yes               |
-| headerBackground               | Function which returns a React Element to render as the background of the header.                                          | function            | no       | all      | yes               |
+| headerTransparent              | Defaults to false. If true, the header will not have a background unless you explicitly provide it with headerBackground.  | boolean             | no       | all      | yes               |
+| headerBackground               | Function which returns a React Element to render as the background of the header.                                          | function            | no       | all      | yes               |
 | headerStatusBarHeight          | Extra padding to add at the top of header to account for translucent status bar.                                           | number              | no       | all      | yes               |
+| headerSearchBarOptions<sup>2.3.8+</sup> | Options for the search bar in the header. | object | no | all | yes |
+| HeaderButton<sup>2.3.8+</sup> | A component used to show a button in header. | function | no | all | yes |
+| Button<sup>2.3.8+</sup> | A component that renders a button. | function | no | all | yes |
+| Label<sup>2.3.8+</sup> | The Label component is used to render small text | function | no | all | yes |
 
 
 **Header Components Props**
@@ -120,22 +143,22 @@ export default NavigationElements;
 | Name               | Description                                                                                                                  | Type     | Required | Platform | HarmonyOS Support |
 |--------------------|------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
 | HeaderBackground   | A component containing the styles used in the background of the header, such as the background color and shadow.             | function | no       | all      | yes               |
-| HeaderTitle        | A component used to show the title text in header. It's the default for headerTitle. It accepts the same props as a Text.    | function | no       | all      | yes               |
-| HeaderBackButton   | A component used to show the back button header. It's the default for headerLeft in the stack navigator.                     | function | no       | all      | yes               |
-| MissingIcon        | A component that renders a missing icon symbol. It can be used as a fallback for icons to show that there's a missing icon.  | function | no       | all      | yes               |
-| PlatformPressable  | A component which provides an abstraction on top of Pressable to handle platform differences.                                | function | no       | all      | yes               |
-| ResourceSavingView | A component which aids in improving performance for inactive screens by utilizing removeClippedSubviews.                     | function | no       | all      | yes               |
+| HeaderTitle        | A component used to show the title text in header. It's the default for headerTitle. It accepts the same props as a Text.    | function | no       | all      | yes               |
+| HeaderBackButton   | A component used to show the back button header. It's the default for headerLeft in the stack navigator.                     | function | no       | all      | yes               |
+| MissingIcon        | A component that renders a missing icon symbol. It can be used as a fallback for icons to show that there's a missing icon.  | function | no       | all      | yes               |
+| PlatformPressable  | A component which provides an abstraction on top of Pressable to handle platform differences.                                | function | no       | all      | yes               |
+| ResourceSavingView | A component which aids in improving performance for inactive screens by utilizing removeClippedSubviews.                     | function | no       | all      | yes               |
 
 **Utilities**
 | Name                   | Description                                                                                                       | Type     | Required | Platform | HarmonyOS Support |
 |------------------------|-------------------------------------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
-| SafeAreaProviderCompat | A wrapper over the SafeAreaProvider component from `react-native-safe-area-context which includes initial values. | function | no       | all      | yes               |
+| SafeAreaProviderCompat | A wrapper over the SafeAreaProvider component from `react-native-safe-area-context which includes initial values. | function | no       | all      | yes               |
 | HeaderBackContext      | React context that can be used to get the back title of the parent screen.                                        | function | no       | all      | yes               |
 | HeaderShownContext     | React context that can be used to check if a header is visible in a parent screen.                                | function | no       | all      | yes               |
 | HeaderHeightContext    | React context that can be used to get the height of the nearest visible header in a parent screen.                | function | no       | all      | yes               |
 | useHeaderHeight        | Hook that returns the height of the nearest visible header in the parent screen.                                  | function | no       | all      | yes               |
 | getDefaultHeaderHeight | Helper that returns the default header height.                                                                    | function | no       | all      | yes               |
-| getHeaderTitle         | Helper that returns the title text to use in header.                                                              | function | no       | all      | yes               |    
+| getHeaderTitle         | Helper that returns the title text to use in header.                                                              | function | no       | all      | yes               |
 
 
 ## 遗留问题
@@ -150,4 +173,4 @@ export default NavigationElements;
   
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-navigation/react-navigation/blob/6.x/packages/elements/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/react-navigation/react-navigation/blob/main/packages/elements/LICENSE) ，请自由地享受和参与开源。

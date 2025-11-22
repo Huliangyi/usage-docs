@@ -4,10 +4,10 @@
   <h1 align="center"> <code>@react-navigation/elements</code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/6.x/packages/elements">
+    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/elements">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/6.x/packages/elements/LICENSE">
+    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/elements/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
@@ -17,7 +17,14 @@
 
 ## 安装与使用
 
-Find the matching version information in the release address of a third-party library：[@react-native-oh-tpl/elements Releases](https://github.com/react-native-oh-library/react-navigation/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please visit the Release release address of the third-party library to view the corresponding version information:
+|Third party library version | Release information | Support RN version|
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.3.21     | [@react-native-oh-tpl/elements Releases]( https://github.com/react-native-oh-library/react-navigation/releases ) | 0.72       |
+| 2.3.8      | [@react-native-ohos/elements Releases]()                     | 0.77       |
+
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,20 @@ Find the matching version information in the release address of a third-party li
 #### **npm**
 
 ```bash
+# V1.3.21
 npm install @react-native-oh-tpl/elements
+
+# V2.3.8
+npm install @react-native-ohos/elements
 ```
 
 #### **yarn**
 
 ```bash
 yarn add @react-native-oh-tpl/elements
+
+# V2.3.8
+yarn add @react-native-ohos/elements
 ```
 
 <!-- tabs:end -->
@@ -83,7 +97,11 @@ export default NavigationElements;
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases?q=elements&expanded=true)
+Please visit the Release release address of the third-party library to view the corresponding version information:
+|Third party library version | Release information | Support RN version|
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.3.21     | [@react-native-oh-tpl/elements Releases]( https://github.com/react-native-oh-library/react-navigation/releases ) | 0.72       |
+| 2.3.8      | [@react-native-ohos/elements Releases]()                     | 0.77       |
 
 ## 属性
 
@@ -114,7 +132,10 @@ export default NavigationElements;
 | headerTransparent              | Defaults to false. If true, the header will not have a background unless you explicitly provide it with headerBackground.  | boolean             | no       | all      | yes               |
 | headerBackground               | Function which returns a React Element to render as the background of the header.                                          | function            | no       | all      | yes               |
 | headerStatusBarHeight          | Extra padding to add at the top of header to account for translucent status bar.                                           | number              | no       | all      | yes               |
-
+| headerSearchBarOptions<sup>2.3.8+</sup> | Options for the search bar in the header. | object | no | all | yes |
+| HeaderButton<sup>2.3.8+</sup> | A component used to show a button in header. | function | no | all | yes |
+| Button<sup>2.3.8+</sup> | A component that renders a button. | function | no | all | yes |
+| Label<sup>2.3.8+</sup> | The Label component is used to render small text | function | no | all | yes |
 
 **Header Components Props**
 
