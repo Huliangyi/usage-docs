@@ -132,6 +132,7 @@ const styles = StyleSheet.create({
 打开 `entry/oh-package.json5`，添加以下依赖
 
 - V0.1.2
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -140,12 +141,14 @@ const styles = StyleSheet.create({
 ```
 
 - V0.1.3
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-textinput-maxlength-fixed": "file:../../node_modules/@react-native-ohos/react-native-textinput-maxlength-fixed/harmony/textinput_maxlength_fixed.har"
   }
 ```
+
 点击右上角的 `sync` 按钮
 
 方法二：直接链接源码
@@ -173,6 +176,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+
 ## 约束与限制
 
 ### 兼容性

@@ -17,6 +17,12 @@
 
 ## Installation and Usage
 
+| Version                 | Support RN version                 |
+| ------------------------- | -------------------------- |
+| 2.8.1               |  0.72/0.77 |
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+
 > [!TIP] Need matching services and third-party dependencies.
 
 react-native-video-controls depends on the follow third-party library:

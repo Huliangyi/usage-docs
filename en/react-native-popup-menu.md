@@ -18,6 +18,13 @@
 
 ## Installation and Usage
 
+| Version                 | Support RN version                 |
+| ------------------------- | -------------------------- |
+| 0.16.1               |  0.72 |
+| 0.18.0               |  0.77 |
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
@@ -25,13 +32,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 0.72
 npm install react-native-popup-menu@0.16.1 --save
+
+# 0.77
+npm install react-native-popup-menu@0.18.0 --save
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
 yarn add react-native-popup-menu@0.16.1
+
+# 0.77
+yarn add react-native-popup-menu@0.18.0
 ```
 
 <!-- tabs:end -->
