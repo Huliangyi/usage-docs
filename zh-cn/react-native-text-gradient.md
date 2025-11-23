@@ -17,8 +17,12 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.1.7-0.0.4 | [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) | 0.72       |
+| 0.2.0 | [@react-native-ohos/react-native-text-gradient Releases]()           | 0.77       |
 
 进入到工程目录并输入以下命令：
 
@@ -260,10 +264,8 @@ ohpm install
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 0.1.7 | [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) | 0.72       |
-| 0.1.7 | [@react-native-ohos/react-native-text-gradient Releases]()           | 0.77       |
+1. RNOH: 0.72.33; SDK: Openharmony 5.0.0.71(API Version 12 Release); IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+2. RNOH: 0.77.1;SDK:HarmonyOS  5.1.1.208 (API Version 19 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 6.0.0.112 SP12;
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -275,12 +277,12 @@ ohpm install
 
 | Name            |                                                                           Description                                                               |  Type  | Required | Platform     | HarmonyOS Support  |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------| ------ | -------- | -------------| ------------------ |
-| start           | Coordinates declare the position that the gradient starts at, as a fraction of the overall size of the gradient, starting from the top left corner. | number |   no    | iOS/Android  |       yes          |
-| end             | Same as start, but for the end of the gradient.                                                                                                     | number |   no    | iOS/Android  |       yes          |
-| loactions       | An optional array of numbers defining the location of each gradient color stop, mapping to the color with the same index in prop.                   | number[]  |   no    | iOS/Android  |       yes          |
-| colors          | An array of at least two color values that represent gradient colors.                                                                               | string   |   yes    | iOS/Android  |       yes          |
-| useViewFrame    | Optional. If true gradient will be calculated for text view background frame rather than text frame.                                                | boolean  |   no    | iOS/Android  |       no          |
-| useGlobalCache  |  accessing or managing a cache that is available globally throughout the application.                                                               | boolean  |   no    | iOS  |       no         |
+| start           | 渐变起始点的坐标位置，以整个渐变区域左上角为原点 | number |   no    | iOS/Android  |       yes          |
+| end             | 渐变结束点的坐标位置                             | number |   no    | iOS/Android  |       yes          |
+| loactions       | 数组定义每个渐变色点的位置，映射到prop中索引相同的颜色                   | number[]  |   no    | iOS/Android  |       yes          |
+| colors          | 一个至少包含两个颜色值的数组，代表渐变色       | string   |   yes    | iOS/Android  |       yes          |
+| useViewFrame    | 如果为真，将计算文本视图背景框而不是文本框的渐变     | boolean  |   no    | iOS/Android  |       no          |
+| useGlobalCache  | 访问或管理在整个应用程序中全局可用的缓存    | boolean  |   no    | iOS  |       no         |
 
 
 ## 遗留问题

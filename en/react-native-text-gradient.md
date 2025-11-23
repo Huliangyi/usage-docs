@@ -17,12 +17,12 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
 
 | version | Releases info                                        | Support RN version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 0.1.7 | [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) | 0.72       |
-| 0.1.7 | [@react-native-ohos/react-native-text-gradient Releases]()           | 0.77       |
+| 0.1.7-0.0.4 | [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) | 0.72       |
+| 0.2.0 | [@react-native-ohos/react-native-text-gradient Releases]()           | 0.77       |
 
 Go to the project directory and execute the following instruction:
 
@@ -258,7 +258,10 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases)
+Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
+
+1. RNOH: 0.72.33; SDK: Openharmony 5.0.0.71(API Version 12 Release); IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+2. RNOH: 0.77.1;SDK:HarmonyOS  5.1.1.208 (API Version 19 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 6.0.0.112 SP12;
 
 
 ## Properties
@@ -274,7 +277,7 @@ Check the release version information in the release address of the third-party 
 | loactions       | An optional array of numbers defining the location of each gradient color stop, mapping to the color with the same index in prop.                   | number[]  |   no    | iOS/Android  |       yes          |
 | colors          | An array of at least two color values that represent gradient colors.                                                                               | string   |   yes    | iOS/Android  |       yes          |
 | useViewFrame    | Optional. If true gradient will be calculated for text view background frame rather than text frame.                                                | boolean  |   no    | iOS/Android  |       no          |
-| useGlobalCache  |  accessing or managing a cache that is available globally throughout the application.                                                               | boolean  |   no    | iOS  |       no         |
+| useGlobalCache  | accessing or managing a cache that is available globally throughout the application.                                                               | boolean  |   no    | iOS  |       no         |
 
 
 ## Known Issues
