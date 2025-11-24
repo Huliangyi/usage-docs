@@ -18,6 +18,13 @@
 
 ## 安装与使用
 
+| 三方库版本                 | 支持RN版本                 |
+| ------------------------- | -------------------------- |
+| 0.16.1               |  0.72 |
+| 0.18.0               |  0.77 |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# 0.72
 npm install react-native-popup-menu@0.16.1 --save
+
+# 0.77
+npm install react-native-popup-menu@0.18.0 --save
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
 yarn add react-native-popup-menu@0.16.1
+
+# 0.77
+yarn add react-native-popup-menu@0.18.0
 ```
 
 <!-- tabs:end -->
