@@ -14,6 +14,19 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-swiper)
 
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 | 
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.6.0     | [@react-native-oh-tpl/react-native-swiper Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72       |
+| 1.6.1    | [@react-native-ohos/react-native-swiper]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
+进入到工程目录并输入以下命令：
+
+
+
 ## 安装与使用
 
 <!-- tabs:start -->
@@ -21,13 +34,21 @@
 #### **npm**
 
 ```bash
+# V1.6.0 
 npm i @react-native-oh-tpl/react-native-swiper --save
+
+# V1.6.1 
+npm i @react-native-ohos/react-native-swiper --save
 ```
 
 #### **yarn**
 
 ```bash
+# V1.6.0 
 yarn add @react-native-oh-tpl/react-native-swiper
+
+# V1.6.1 
+yarn add @react-native-ohos/react-native-swiper
 ```
 
 <!-- tabs:end -->
@@ -92,10 +113,15 @@ AppRegistry.registerComponent("myproject", () => SwiperComponent);
 
 ### 兼容性
 
-在以下版本验证通过
 
-1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本 | 发布信息                                                     | 支持RN版本 | 
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.6.0     | [@react-native-oh-tpl/react-native-swiper Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72       |
+| 1.6.1    | [@react-native-ohos/react-native-swiper]()     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
 
 ## 属性
 
