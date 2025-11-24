@@ -145,7 +145,16 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-file-selector Releases](https://github.com/react-native-oh-library/react-native-file-selector/releases)
+Check the release version information in the release address of the third-party library: 
+ 
+| Third-Party Version | Release Information                                                     | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.0.2      | [@react-native-oh-tpl/react-native-file-selector Releases](https://github.com/react-native-oh-library/react-native-file-selector/releases) | 0.72       |
+| 1.0.3      | [@react-native-ohos/react-native-file-selector Releases]() | 0.77       |
+
+This document is verified based on the following versions:
+1. RNOH£º0.72.96; SDK£ºHarmonyOS 5.1.1 Release SDK; IDE£ºDevEco Studio 5.1.1.840; ROM£º6.0.0;
+2. RNOH£º0.77.18; SDK£ºHarmonyOS 5.1.1 Release SDK; IDE£ºDevEco Studio 5.1.1.840; ROM£º6.0.0;
 
 ## Properties
 
