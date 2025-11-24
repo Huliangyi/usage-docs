@@ -19,6 +19,10 @@
 
 Go to the project directory and execute the following instruction:
 
+| Third-Party Version |  Supported RN Version |
+| ---------- | ---------- |
+| 3.5.1      | 0.72 /  0.77  |
+
 <!-- tabs:start -->
 
 #### **npm**
@@ -79,8 +83,13 @@ export function ReactNativeRootToastExample() {
 
 This document is verified based on the following versions:
 
-1. RNOH: 0.72.20-CAPI; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+| Third-Party Version |  Supported RN Version |
+| ---------- | ---------- |
+| 3.5.1      | 0.72 /  0.77  |
+
+1. RNOH: 0.72.20-CAPI; SDK:HarmonyOS NEXT Developer Beta1; IDE:DevEco Studio 5.0.3.200; ROM:3.0.0.18;
+2. RNOH:0.72.33; SDK:OpenHarmony 5.0.0.71(API Version 12 Release); IDE:DevEco Studio 5.0.3.900; ROM:NEXT.0.0.71;
+3. RNOH:0.77.18; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
 
 ## Properties
 

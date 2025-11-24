@@ -16,7 +16,14 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-simple-toast Releases](https://github.com/react-native-oh-library/react-native-simple-toast/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please check the corresponding version information at the third-party library's Releases page:
+
+| Third-Party Version | Release Information                                                     | Supported RN Version |
+| ------------------- | ----------------------------------------------------------------------- | -------------------- |
+| 3.3.1               | [@react-native-oh-tpl/react-native-simple-toast Releases](https://github.com/react-native-oh-library/react-native-simple-toast/releases) | 0.72 |
+| 3.4.0               | [@react-native-ohos/react-native-simple-toast Releases]()   | 0.77 |
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -25,13 +32,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# V3.3.1
 npm install @react-native-oh-tpl/react-native-simple-toast
+
+# V3.4.0
+npm install @react-native-ohos/react-native-simple-toast
 ```
 
 #### **yarn**
 
 ```bash
+# V3.3.1
 yarn add @react-native-oh-tpl/react-native-simple-toast
+
+# V3.4.0
+yarn add @react-native-ohos/react-native-simple-toast
 ```
 
 <!-- tabs:end -->
@@ -176,7 +191,14 @@ To use this repository, you need to use the correct React-Native and RNOH versio
 
 This document is verified based on the following versions:
 
-1. RNOH：0.72.23; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.19
+| Third-Party Version | Release Information                                                     | Supported RN Version |
+| ------------------- | ----------------------------------------------------------------------- | -------------------- |
+| 3.3.1               | [@react-native-oh-tpl/react-native-simple-toast Releases](https://github.com/react-native-oh-library/react-native-simple-toast/releases) | 0.72 |
+| 3.4.0               | [@react-native-ohos/react-native-simple-toast Releases]()   | 0.77 |
+
+1. RNOH:0.72.23; SDK:HarmonyOS NEXT Developer Beta1; IDE:DevEco Studio 5.0.3.200; ROM:3.0.0.19
+2. RNOH:0.77.18; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
+3. RNOH:0.72.96; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
 
 ## API
 
