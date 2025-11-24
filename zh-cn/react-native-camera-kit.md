@@ -18,23 +18,37 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 14.0.1     | [@react-native-oh-tpl/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72       |
+| 15.1.1     | [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)      | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
-
 
 <!-- tabs:start -->
 
 ####  npm
 
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/react-native-camera-kit
+
+# 0.77
+npm install @react-native-ohos/react-native-camera-kit
 ```
 
 #### yarn
 
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/react-native-camera-kit
+
+# 0.77
+yarn add @react-native-ohos/react-native-camera-kit
 ```
 
 <!-- tabs:end -->
@@ -159,9 +173,13 @@ const styles = StyleSheet.create({
 
 
 ```
+
 ## 使用 Codegen
 
+> [!TIP] 0.77 不需要执行Codegen
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+
 
 ## Link
 
@@ -193,10 +211,21 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- 0.72
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-camera-kit": "file:../../node_modules/@react-native-oh-tpl/react-native-camera-kit/harmony/camera_kit.har"
+  }
+```
+
+- 0.77
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-camera-kit": "file:../../node_modules/@react-native-ohos/react-native-camera-kit/harmony/camera_kit.har"
   }
 ```
 
@@ -213,13 +242,80 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RTNCameraKitView 组件
+
+### 3.配置CMakeLists 和引入 CameraKitPackage
+
+> [!TIP] 若使用的是 14.0.1 版本，请跳过本章
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```cmake
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-camera-kit/src/main/cpp" ./camera-kit)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_camera_kit)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```c++
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "CameraKitPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<CameraKitPackage>(ctx)
+    };
+}
+```
+
+
+### 4.在 ArkTs 侧引入 RTNCameraKitView 组件
 
 找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
   ...
+// 0.72
 + import { RTNCameraKitView } from "@react-native-oh-tpl/react-native-camera-kit";
+
+// 0.77
++ import { RTNCameraKitView } from "@react-native-ohos/react-native-camera-kit";
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -242,13 +338,17 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   ...
 ```
 
-### 4.在 ArkTs 侧引入 RTNCameraKitPackage
+### 5.在 ArkTs 侧引入 RTNCameraKitPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
+// 0.72
 + import { RTNCameraKitPackage } from "@react-native-oh-tpl/react-native-camera-kit/ts";
+
+// 0.77
++ import { RTNCameraKitPackage } from "@react-native-ohos/react-native-camera-kit/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -277,7 +377,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 14.0.1     | [@react-native-oh-tpl/react-native-camera-kit Releases](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72       |
+| 15.1.1     | [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)      | 0.77       |
 
 ### 权限要求
 
@@ -355,59 +460,60 @@ ohpm install
 
 **Camera**：相机组件
 
-| Name            | Description          | Type     | Required | Platform    | HarmonyOS Support |
-|-----------------|----------------------|----------|----------|-------------|-------------------|
-| ref | Reference on the camera view     | Ref | no       | All | yes               |
-| style | Style to apply on the camera view | StyleProp\<ViewStyle> | no       | All | yes               |
-| flashMode  | Camera flash mode. Default: `auto` | 'on'`/`'off'`/`'auto' | no       | All | yes               |
-| focusMode  | Camera focus mode. Default: on     | 'on'`/`'off' | no       | All | yes               |
-| zoomMode  | Enable the pinch to zoom gesture. Default: on     | 'on'`/`'off' | no       | All | yes               |
-| zoom  | Control the zoom. Default: 1.0     | Number | no       | All | yes               |
-| maxZoom  | Maximum zoom allowed (but not beyond what camera allows). Default: undefined (camera default max)     | Number | no       | All | yes               |
-| onZoom  | Callback when user makes a pinch gesture, regardless of what the zoom prop was set to. Returned event contains zoom. Ex: onZoom={(e) => console.log(e.nativeEvent.zoom)}.     | Function | no       | All | yes               |
-| torchMode  | Toggle flash light when camera is active. Default: off     | 'on'`/`'off' | no       | All | yes               |
-| cameraType  | Choose what camera to use. Default: `CameraType. | 'front'/'back' | no       | All | yes               |
-| onOrientationChange  | Callback when physical device orientation changes. Returned event contains orientation. Ex: onOrientationChange={(event) => console.log(event.nativeEvent.orientation)}. Use import { Orientation } from 'react-native-camera-kit'; if (event.nativeEvent.orientation === Orientation.PORTRAIT) { ... } to understand the new value     | Function | no       | iOS | yes               |
-| onError  | Android only. Callback when camera fails to initialize. Ex: onError={(e) => console.log(e.nativeEvent.errorMessage)}.     | Function | no       | Android | yes               |
-| shutterPhotoSound  |Android only. Enable or disable the shutter sound when capturing a photo. Default: `true`     | Boolean | no       | Android | yes   
-| ratioOverlay  | Show a guiding overlay in the camera preview for the selected ratio. Does not crop image as of v9.0. Example: '16:9'     | String | no       | iOS | yes               |
-| ratioOverlayColor  | Any color with alpha. Default: '#ffffff77'     | String | no       | All | yes               |
-| resetFocusTimeout  | Dismiss tap to focus after this many milliseconds. Default 0 (disabled). Example: 5000 is 5 seconds.     | Number | no       | All | yes               |
-| resetFocusWhenMotionDetected	  | Dismiss tap to focus when focus area content changes. Native iOS feature, see documentation: https://developer.apple.com/documentation/avfoundation/avcapturedevice/1624644-subjectareachangemonitoringenabl?language=objc). Default true.     | Boolean | no       | iOS | no             |
-| resizeMode  | Determines the scaling and cropping behavior of content within the view. cover (resizeAspectFill on iOS) scales the content to fill the view completely, potentially cropping content if its aspect ratio differs from the view. contain (resizeAspect on iOS) scales the content to fit within the view's bounds without cropping, ensuring all content is visible but may introduce letterboxing. Default behavior depends on the specific use case.     | 'cover' / 'contain' | no       | iOS | no             |
-| onCaptureButtonPressIn  | Callback when iPhone capture button is pressed in. Ex: onCaptureButtonPressIn={() => console.log("volume button pressed in")}    | Function | no       | iOS | yes          |
-| onCaptureButtonPressOut  | Callback when iPhone capture button is released. Ex: onCaptureButtonPressOut={() => console.log("volume button released")}     | Function | no       | iOS | no             |
+| Name                         | Description                                                  | Type                  | Required | Platform | HarmonyOS Support |
+| ---------------------------- | ------------------------------------------------------------ | --------------------- | -------- | -------- | ----------------- |
+| ref                          | 相机视图的引用                                               | Ref                   | no       | All      | yes               |
+| style                        | 应用于相机视图的样式                                         | StyleProp\<ViewStyle> | no       | All      | yes               |
+| flashMode                    | 相机闪光灯模式。默认值：FlashMode.FLASH_MODE_CLOSE          | FlashMode.FLASH_MODE_CLOSE / FlashMode.FLASH_MODE_OPEN / FlashMode.FLASH_MODE_AUTO / FlashMode.FLASH_MODE_ALWAYS_OPEN  | no       | All      | yes               |
+| focusMode                    | 相机对焦模式。默认值：FOCUS_MODE_AUTO                        | FOCUS_MODE_CONTINUOUS_AUTO / FOCUS_MODE_AUTO / FOCUS_MODE_LOCKED / FocusMode.FOCUS_MODE_MANUAL     | no       | All      | yes               |
+| zoomMode                     | 启用捏合缩放手势。默认值：on                                 | 'on' / 'off'          | no       | All      | yes               |
+| zoom                         | 控制缩放。默认值：1.0                                         | Number                | no       | All      | yes               |
+| maxZoom                      | 允许的最大缩放比例（但不超过相机允许的范围）。默认值：undefined（相机默认最大值） | Number                | no       | All      | yes               |
+| onZoom                       | 当用户进行捏合手势时的回调，无论zoom属性设置如何。返回的事件包含zoom值。例如：onZoom={(e) => console.log(e.nativeEvent.zoom)}。 | Function              | no       | All      | yes               |
+| torchMode                    | 相机激活时切换闪光灯。默认值：off                            | 'on'`/`'off'          | no       | All      | yes               |
+| cameraType                   | 选择要使用的相机。默认值：`CameraType.                        | 'front'/'back'        | no       | All      | yes               |
+| onOrientationChange          | 当物理设备方向改变时的回调。返回的事件包含方向信息。例如：onOrientationChange={(event) => console.log(event.nativeEvent.orientation)}。使用import { Orientation } from 'react-native-camera-kit'; if (event.nativeEvent.orientation === Orientation.PORTRAIT) { ... }来理解新值 | Function              | no       | iOS      | yes               |
+| onError                      | 仅Android。相机初始化失败时的回调。例如：onError={(e) => console.log(e.nativeEvent.errorMessage)}。 | Function              | no       | Android  | yes               |
+| shutterPhotoSound            | 仅Android。拍摄照片时启用或禁用快门声音。默认值：`true`        | Boolean               | no       | Android  | yes               |
+| ratioOverlay                 | 在相机预览中显示所选比例的引导覆盖层。从v9.0版本开始不会裁剪图像。例如：'16:9' | String                | no       | iOS      | yes               |
+| ratioOverlayColor            | 任何带透明度的颜色。默认值：'#ffffff77'                      | String                | no       | All      | yes               |
+| resetFocusTimeout            | 在多少毫秒后取消点击对焦。默认值0（禁用）。例如：5000表示5秒。 | Number                | no       | All      | yes               |
+| resetFocusWhenMotionDetected | 当对焦区域内容变化时取消点击对焦。iOS原生功能，参见文档：https://developer.apple.com/documentation/avfoundation/avcapturedevice/1624644-subjectareachangemonitoringenabl?language=objc）。默认值true。 | Boolean               | no       | iOS      | no                |
+| resizeMode                   | 确定视图内容的缩放和裁剪行为。cover（iOS上的resizeAspectFill）将内容缩放到完全填充视图，可能会裁剪内容（如果其宽高比与视图不同）。contain（iOS上的resizeAspect）将内容缩放到适合视图边界而不裁剪，确保所有内容可见但可能会引入黑边。默认行为取决于特定用例。 | 'cover' / 'contain'   | no       | iOS      | no                |
+| onCaptureButtonPressIn       | iPhone拍摄按钮按下时的回调。例如：onCaptureButtonPressIn={() => console.log("volume button pressed in")} | Function              | no       | iOS      | yes               |
+| onCaptureButtonPressOut      | iPhone拍摄按钮释放时的回调。例如：onCaptureButtonPressOut={() => console.log("volume button released")} | Function              | no       | iOS      | no                |
 
 **ScanCode**：扫码组件
 
-| Name            | Description          | Type     | Required | Platform    | HarmonyOS Support |
-|-----------------|----------------------|----------|----------|-------------|-------------------|
-| ref | Reference on the camera view     | Ref | no       | All      | yes               |
-| style | Style to apply on the camera view | StyleProp\<ViewStyle> | no       | All | yes               |
-| flashMode  | Get secret value     | 'on'`/`'off'`/`'auto' | no       | All | yes          |
-| zoomMode  | Enable the pinch to zoom gesture. Default: on     | 'on'`/`'off' | no       | All | yes               |
-| zoom  | Control the zoom. Default: 1.0     | Number | no       | All | yes               |
-| maxZoom  | Maximum zoom allowed (but not beyond what camera allows). Default: undefined (camera default max)     | Number | no       | All | yes               |
-| onZoom  | Callback when user makes a pinch gesture, regardless of what the zoom prop was set to. Returned event contains zoom. Ex: onZoom={(e) => console.log(e.nativeEvent.zoom)}.     | Function | no       | All | yes               |
-| torchMode  | Toggle flash light when camera is active. Default: off     | 'on'`/`'off' | no       | All | yes               |
-| cameraType                   | Choose what camera to use. Default: `CameraType.             | 'front'/'back'        | no       | All | no                |
-| onOrientationChange  | Callback when physical device orientation changes. Returned event contains orientation. Ex: onOrientationChange={(event) => console.log(event.nativeEvent.orientation)}. Use import { Orientation } from 'react-native-camera-kit'; if (event.nativeEvent.orientation === Orientation.PORTRAIT) { ... } to understand the new value     | Function | no       | iOS | no             |
-| onError  | Android only. Callback when camera fails to initialize. Ex: onError={(e) => console.log(e.nativeEvent.errorMessage)}.     | Function | no       | Android | yes               |
-| resetFocusTimeout  | Dismiss tap to focus after this many milliseconds. Default 0 (disabled). Example: 5000 is 5 seconds.     | Number | no       | All | yes               |
-| scanThrottleDelay  | Duration between scan detection in milliseconds. Default 2000 (2s) if you need to dynamically set this value, you need to add the key parameter to force refresh this component     | Number | no       | All | yes              |
-| scanBarcode  | Enable barcode scanner. Default: `false`     | boolean | no       | All | yes               |
-| showFrame  | Show frame in barcode scanner. Default: `false`     | boolean | no       | All | yes               |
-| laserColor  | Color of barcode scanner laser visualization. Default: `red`     | string | no       | All | yes               |
-| frameColor  | Color of barcode scanner frame visualization. Default: `yellow`     | string | no       | All | yes               |
-| onReadCode  | Callback when scanner successfully reads barcode. Returned event contains `codeStringValue`. Default: `null`. Ex: `onReadCode={(event) => console.log(event.nativeEvent.codeStringValue)}     | Function | no       | All | yes               |
+| Name                | Description                                                  | Type                  | Required | Platform | HarmonyOS Support |
+| ------------------- | ------------------------------------------------------------ | --------------------- | -------- | -------- | ----------------- |
+| ref                 | 相机视图的引用                                               | Ref                   | no       | All      | yes               |
+| style               | 应用于相机视图的样式                                         | StyleProp\<ViewStyle> | no       | All      | yes               |
+| flashMode           | 获取秘密值                                                   | FlashMode.FLASH_MODE_CLOSE / FlashMode.FLASH_MODE_ALWAYS_OPEN | no       | All      | yes               |
+| zoomMode            | 启用捏合缩放手势。默认值：on                                 | 'on'`/`'off'          | no       | All      | yes               |
+| zoom                | 控制缩放。默认值：1.0                                         | Number                | no       | All      | yes               |
+| maxZoom             | 允许的最大缩放比例（但不超过相机允许的范围）。默认值：undefined（相机默认最大值） | Number                | no       | All      | yes               |
+| onZoom              | 当用户进行捏合手势时的回调，无论zoom属性设置如何。返回的事件包含zoom值。例如：onZoom={(e) => console.log(e.nativeEvent.zoom)}。 | Function              | no       | All      | yes               |
+| torchMode           | 相机激活时切换闪光灯。默认值：off                            | 'on'`/`'off'          | no       | All      | yes               |
+| cameraType          | 选择要使用的相机。默认值：`CameraType.                        | 'front'/'back'        | no       | All      | no                |
+| onOrientationChange | 当物理设备方向改变时的回调。返回的事件包含方向信息。例如：onOrientationChange={(event) => console.log(event.nativeEvent.orientation)}。使用import { Orientation } from 'react-native-camera-kit'; if (event.nativeEvent.orientation === Orientation.PORTRAIT) { ... }来理解新值 | Function              | no       | iOS      | no                |
+| onError             | 仅Android。相机初始化失败时的回调。例如：onError={(e) => console.log(e.nativeEvent.errorMessage)}。 | Function              | no       | Android  | yes               |
+| resetFocusTimeout   | 在多少毫秒后取消点击对焦。默认值0（禁用）。例如：5000表示5秒。 | Number                | no       | All      | yes               |
+| scanThrottleDelay   | 扫描检测之间的持续时间（毫秒）。默认值2000（2秒）              | Number                | no       | All      | yes               |
+| scanBarcode         | 启用条形码扫描器。默认值：`false`                             | boolean               | no       | All      | yes               |
+| showFrame           | 在条形码扫描器中显示框。默认值：`false`                        | boolean               | no       | All      | yes               |
+| laserColor          | 条形码扫描器激光可视化的颜色。默认值：`red`                    | string                | no       | All      | yes               |
+| frameColor          | 条形码扫描器框可视化的颜色。默认值：`yellow`                   | string                | no       | All      | yes               |
+| onReadCode          | 扫描器成功读取条形码时的回调。返回的事件包含`codeStringValue`。默认值：`null`。例如：`onReadCode={(event) => console.log(event.nativeEvent.codeStringValue)} | Function              | no       | All      | yes               |
+| barcodeFrameSize<sup>15.1.1+</sup>    | 条形码扫描器的框大小。默认值：`{ width: 300, height: 150 }`    | object                | no       | All      | yes               |
 
 ## 静态方法
 
-| Name  | Description         | Type       | Required | Platform | HarmonyOS Support |
-| ----- | ------------------- | ---------- | -------- | -------- | ----------------- |
-| capture  | Capture image as JPEG.  | Promise<CaptureData> | No       | All      | Yes               |
-| requestDeviceCameraAuthorization  | `AVAuthorizationStatusAuthorized` returns `true` otherwise, returns `false` | Promise<boolean> | No       | All      | Yes               |
-| checkDeviceCameraAuthorizationStatus  | `AVAuthorizationStatusAuthorized` returns `true` otherwise, returns `false` | Promise<boolean> | All      | Yes               |Yes|
+| Name                                 | Description                                                  | Type                 | Required | Platform | HarmonyOS Support |
+| ------------------------------------ | ------------------------------------------------------------ | -------------------- | -------- | -------- | ----------------- |
+| capture                              | 以JPEG格式捕获图像。                                          | Promise<CaptureData> | No       | All      | Yes               |
+| requestDeviceCameraAuthorization     | 如果是`AVAuthorizationStatusAuthorized`则返回`true`，否则返回`false` | Promise<boolean>     | No       | All      | Yes               |
+| checkDeviceCameraAuthorizationStatus | 如果是`AVAuthorizationStatusAuthorized`则返回`true`，否则返回`false` | Promise<boolean>     | All      | Yes      | Yes               |
 
 
 ## 遗留问题
