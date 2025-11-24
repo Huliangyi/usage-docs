@@ -166,7 +166,9 @@ export default App;
 
 This document is verified based on the following versions:
 
-RNOH：0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
+1. RNOH：0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
+
+2. RNOH: 0.77.18; SDK：HarmonyOS 5.0.0 Release(API Version 12 Release); IDE：DevEco Studio 5.1.1.830; ROM：5.0.0.150 SP8
 
 ## Properties
 

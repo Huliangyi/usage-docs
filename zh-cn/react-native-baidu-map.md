@@ -16,7 +16,13 @@
 
 ## 安装与使用
 
-请到三方库的 Releases发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases发布地址查看配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.0.37-0.0.5-rc.3|[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)|0.72|
+|1.0.38|[@react-native-ohos/react-native-baidu-map Releases]()|0.77|
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +31,21 @@
 #### **npm**
 
 ```bash
+# 1.0.37-0.0.5-rc.3
 npm install @react-native-oh-tpl/react-native-baidu-map
+
+# 1.0.38
+npm install @react-native-ohos/react-native-baidu-map
 ```
 
 #### **yarn**
 
 ```bash
+# 1.0.37-0.0.5-rc.3
 yarn add @react-native-oh-tpl/react-native-baidu-map
+
+# 1.0.38
+yarn add @react-native-ohos/react-native-baidu-map
 ```
 
 <!-- tabs:end -->
@@ -182,11 +196,19 @@ export default App;
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+- 1.0.37-0.0.5-rc.3
 ```json
 "dependencies": {
 "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 "@react-native-oh-tpl/react-native-baidu-map": "file:../../node_modules/@react-native-oh-tpl/react-native-baidu-map/harmony/baidu_map.har"
+}
+```
+
+- 1.0.38
+```json
+"dependencies": {
+"@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+"@react-native-ohos/react-native-baidu-map": "file:../../node_modules/@react-native-ohos/react-native-baidu-map/harmony/baidu_map.har"
 }
 ```
 
@@ -225,7 +247,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 1.0.37-0.0.5-rc.3
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-baidu-map/src/main/cpp" ./baidu-map)
+
+# 1.0.38
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-baidu-map/src/main/cpp" ./baidu-map)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -268,7 +295,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+  // 1.0.37-0.0.5-rc.3
 + import {BaiduMapPackage} from '@react-native-oh-tpl/react-native-baidu-map/ts';
+
+  // 1.0.38
++ import {BaiduMapPackage} from '@react-native-ohos/react-native-baidu-map/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -285,6 +316,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ```diff
   ...
+  // 1.0.37-0.0.5-rc.3
 + import {
 +  BAIDU_MAP_OVERLAY_CIRCLE_TYPE,
 +  BAIDU_MAP_OVERLAY_MARKER_TYPE,
@@ -299,6 +331,22 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 +  BaiduMapOverlayMarker,
 +  BaiduMapView
 +} from '@react-native-oh-tpl/react-native-baidu-map';
+
+  // 1.0.38
++ import {
++  BAIDU_MAP_OVERLAY_CIRCLE_TYPE,
++  BAIDU_MAP_OVERLAY_MARKER_TYPE,
++  BAIDU_MAP_OVERLAY_POLYGON_TYPE,
++  BAIDU_MAP_OVERLAY_POLYLINE_TYPE,
++  BAIDU_MAP_OVERLAY_TEXT_TYPE,
++  BAIDU_MAP_VIEW_TYPE,
++  BaiduMapOverlayCircle,
++  BaiduMapOverlayPolygon,
++  BaiduMapOverlayPolyline,
++  BaiduMapOverlayText,
++  BaiduMapOverlayMarker,
++  BaiduMapView
++} from '@react-native-ohos/react-native-baidu-map';
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -382,7 +430,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release配套的版本信息：[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)
+请到三方库相应的 Releases 发布地址查看 Release配套的版本信息：
+
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.0.37-0.0.5-rc.3|[@react-native-oh-tpl/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)|0.72|
+|1.0.38|[@react-native-ohos/react-native-baidu-map Releases]()|0.77|
 
 ### 权限要求
 

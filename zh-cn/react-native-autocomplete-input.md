@@ -158,6 +158,8 @@ export default App;
 
 2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 
+3. RNOH: 0.77.18; SDK：HarmonyOS 5.0.0 Release(API Version 12 Release); IDE：DevEco Studio 5.1.1.830; ROM：5.0.0.150 SP8
+
 ## 属性
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 

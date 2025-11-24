@@ -20,7 +20,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library：[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library：
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.5.1-0.0.2|[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases)|0.72|
+|1.5.2|[@react-native-ohos/react-native-spinkit Releases]()|0.77|
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -30,13 +36,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 1.5.1-0.0.2
 npm install @react-native-oh-tpl/react-native-spinkit
+
+# 1.5.2
+npm install @react-native-ohos/react-native-spinkit
 ```
 
 #### **yarn**
 
 ```bash
+# 1.5.1-0.0.2
 yarn add @react-native-oh-tpl/react-native-spinkit
+
+# 1.5.2
+yarn add @react-native-ohos/react-native-spinkit
 ```
 
 <!-- tabs:end -->
@@ -97,10 +111,18 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
+- 1.5.1-0.0.2
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-spinkit": "file:../../node_modules/@react-native-oh-tpl/react-native-spinkit/harmony/spinKit.har"
+  }
+```
+- 1.5.2
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-spinkit": "file:../../node_modules/@react-native-ohos/react-native-spinkit/harmony/spinKit.har"
   }
 ```
 
@@ -124,7 +146,11 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 
 ```diff
   ...
+  // 1.5.1-0.0.2
 + import { SpinKitView } from "@react-native-oh-tpl/react-native-spinkit"
+
+  // 1.5.2
++ import { SpinKitView } from "@react-native-ohos/react-native-spinkit"
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -157,7 +183,11 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
+  // 1.5.1-0.0.2
 + import { RNSpinKitPackage } from '@react-native-oh-tpl/react-native-spinkit/ts';
+
+  // 1.5.2
++ import { RNSpinKitPackage } from '@react-native-ohos/react-native-spinkit/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -186,7 +216,11 @@ Then build and run the code.
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases)
+Check the release version information in the release address of the third-party library: 
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.5.1-0.0.2|[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases)|0.72|
+|1.5.2|[@react-native-ohos/react-native-spinkit Releases]()|0.77|
 
 ## Properties
 

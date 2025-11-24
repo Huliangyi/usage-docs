@@ -20,7 +20,13 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.5.1-0.0.2|[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases)|0.72|
+|1.5.2|[@react-native-ohos/react-native-spinkit Releases]()|0.77|
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -29,13 +35,21 @@
 #### **npm**
 
 ```bash
+# 1.5.1-0.0.2
 npm install @react-native-oh-tpl/react-native-spinkit
+
+# 1.5.2
+npm install @react-native-ohos/react-native-spinkit
 ```
 
 #### **yarn**
 
 ```bash
+# 1.5.1-0.0.2
 yarn add @react-native-oh-tpl/react-native-spinkit
+
+# 1.5.2
+yarn add @react-native-ohos/react-native-spinkit
 ```
 
 <!-- tabs:end -->
@@ -96,14 +110,20 @@ export default SpinKit;
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
+- 1.5.1-0.0.2
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-spinkit": "file:../../node_modules/@react-native-oh-tpl/react-native-spinkit/harmony/spinKit.har"
   }
 ```
-
+- 1.5.2
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-spinkit": "file:../../node_modules/@react-native-ohos/react-native-spinkit/harmony/spinKit.har"
+  }
+```
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
@@ -124,7 +144,11 @@ ohpm install
 
 ```diff
   ...
+  // 1.5.1-0.0.2
 + import { SpinKitView } from "@react-native-oh-tpl/react-native-spinkit"
+
+  // 1.5.2
++ import { SpinKitView } from "@react-native-ohos/react-native-spinkit"
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
@@ -157,7 +181,11 @@ const arkTsComponentNames: Array<string> = [
 
 ```diff
   ...
+  // 1.5.1-0.0.2
 + import { RNSpinKitPackage } from '@react-native-oh-tpl/react-native-spinkit/ts';
+
+  // 1.5.2
++ import { RNSpinKitPackage } from '@react-native-ohos/react-native-spinkit/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -186,7 +214,11 @@ ohpm install
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|1.5.1-0.0.2|[@react-native-oh-tpl/react-native-spinkit Releases](https://github.com/react-native-oh-library/react-native-spinkit/releases)|0.72|
+|1.5.2|[@react-native-ohos/react-native-spinkit Releases]()|0.77|
 
 ## 属性
 

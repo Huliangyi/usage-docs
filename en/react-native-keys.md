@@ -16,7 +16,14 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: 
+
+| Library Version | Release Information | Supported RN Version |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.7.10-0.0.2|[@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases)|0.72|
+|0.7.11|[@react-native-ohos/react-native-keys Releases]()|0.77|
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -27,13 +34,21 @@ Go to the project directory and execute the following instruction:
 #### npm
 
 ```bash
+# 0.7.10-0.0.2
 npm install @react-native-oh-tpl/react-native-keys
+
+# 0.7.11
+npm install @react-native-ohos/react-native-keys
 ```
 
 #### yarn
 
 ```bash
+# 0.7.10-0.0.2
 yarn add @react-native-oh-tpl/react-native-keys
+
+# 0.7.11
+yarn add @react-native-ohos/react-native-keys
 ```
 
 <!-- tabs:end -->
@@ -99,10 +114,19 @@ Method 1 (recommended): Use the HAR file. (Recommended)
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
+- 0.7.10-0.0.2
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-keys": "file:../../node_modules/@react-native-oh-tpl/react-native-keys/harmony/rnoh_keys.har"
+  }
+```
+
+- 0.7.11
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-keys": "file:../../node_modules/@react-native-ohos/react-native-keys/harmony/rnoh_keys.har"
   }
 ```
 
@@ -141,7 +165,12 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# 0.7.10-0.0.2
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-keys/src/main/cpp" ./rnohkeys)
+
+# 0.7.11
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-keys/src/main/cpp" ./rnohkeys)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -184,7 +213,11 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
+  // 0.7.10-0.0.2
 + import { RNKeysPackage } from '@react-native-oh-tpl/react-native-keys';
+
+  // 0.7.11
++ import { RNKeysPackage } from '@react-native-ohos/react-native-keys';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -223,7 +256,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases)
+Check the release version information in the release address of the third-party library: 
+| 三方库版本  | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|0.7.10-0.0.2|[@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases)|0.72|
+|0.7.11|[@react-native-ohos/react-native-keys Releases]()|0.77|
 
 ## API
 
