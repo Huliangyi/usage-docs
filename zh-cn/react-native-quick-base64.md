@@ -16,7 +16,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|2.1.2-1.0.1|[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases)|0.72|
+|2.1.3|[@react-native-ohos/react-native-quick-base64 Releases]()|0.77|
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +32,21 @@
 #### **npm**
 
 ```bash
+# 2.1.2-1.0.1
 npm install @react-native-oh-tpl/react-native-quick-base64
+
+# 2.1.3
+npm install @react-native-ohos/react-native-quick-base64
 ```
 
 #### **yarn**
 
 ```bash
+# 2.1.2-1.0.1
 yarn add @react-native-oh-tpl/react-native-quick-base64
+
+# 2.1.3
+yarn add @react-native-ohos/react-native-quick-base64
 ```
 
 <!-- tabs:end -->
@@ -43,7 +58,12 @@ yarn add @react-native-oh-tpl/react-native-quick-base64
 ```js
 import React, { useState } from 'react';
 import { Text, View, TextInput, ScrollView, StyleSheet, Button } from 'react-native';
+
+// 2.1.2-1.0.1
 import { byteLength, btoa, atob, toByteArray, fromByteArray, getNative, trimBase64Padding, shim } from '@react-native-oh-tpl/react-native-quick-base64';
+
+// 2.1.3
+import { byteLength, btoa, atob, toByteArray, fromByteArray, getNative, trimBase64Padding, shim } from '@react-native-ohos/react-native-quick-base64';
 
 type FuncBase64ToArrayBuffer = (
   data: string,
@@ -449,11 +469,21 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- 2.1.2-1.0.1
 ```json
  "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
     "@react-native-oh-tpl/react-native-quick-base64": "file:../../node_modules/@react-native-oh-tpl/react-native-quick-base64/harmony/rn_quick_base64.har"
+ }
+```
+
+- 2.1.3
+```json
+ "dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+
+    "@react-native-ohos/react-native-quick-base64": "file:../../node_modules/@react-native-ohos/react-native-quick-base64/harmony/rn_quick_base64.har"
  }
 ```
 
@@ -532,7 +562,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
+  // 2.1.2-1.0.1
 + import { RNQuickBase64Package } from '@react-native-oh-tpl/react-native-quick-base64/ts';
+
+  // 2.1.3
++ import { RNQuickBase64Package } from '@react-native-ohos/react-native-quick-base64/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -561,7 +595,17 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ----------- | ------------------------------------------------------------ | ---------- |
+|2.1.2-1.0.1|[@react-native-oh-tpl/react-native-quick-base64 Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases)|0.72|
+|2.1.3|[@react-native-ohos/react-native-quick-base64 Releases]()|0.77|
+
+在以下版本验证通过：
+
+1. RNOH：0.72.96; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
 
 > [!TIP] [官方文档](https://github.com/craftzdog/react-native-quick-base64)
 
@@ -574,14 +618,14 @@ ohpm install
 
 | NAME         | Description                                                             | TYPE | Required | Platform | HarmonyOS Support |
 | ---------------- | --------------------------------------------------------------------------- | ------ | ------ | -------- | -------- |
-| btoa            | Encodes a string in base64.                                               | Function | no | All      | yes      |
-| atob | Decodes a base64 encoded string. | Function | no | All      | yes      |
-| toByteArray | Takes a base64 string and returns a byte array. Optional `removeLinebreaks` removes all `\n` characters. | Function | no | All      | yes      |
-| byteLength | Takes a base64 string and returns length of byte array. | Function | no | All      | yes      |
-| fromByteArray | Takes a byte array and returns a base64 string. Optional `urlSafe` flag `true` will use [the URL-safe dictionary](https://github.com/craftzdog/react-native-quick-base64/blob/9d02dfd02599ca104d2ed6c1e2d938ddd9d6cd15/cpp/base64.h#L75). | Function | no | All      | yes      |
-| shim | Adds `btoa` and `atob` functions to `global`. | Function | no | All      | yes      |
-| trimBase64Padding | Trims the `=` padding character(s) off of the end of a base64 encoded string. Also, for base64url encoded strings, it will trim off the trailing `.` character(s). | Function | no | All      | yes      |
-| getNative | Obtain the native base64ToArrayBuffer and base64FromArrayBuffer functions. | Function | no | All      | yes      |
+| btoa | 将字符串编码为 base64 格式。 | Function | no | All | yes |
+| atob | 解码一个 base64 编码的字符串。 | Function | no | All | yes |
+| toByteArray | 接收一个 base64 字符串并返回一个字节数组。可选参数 `removeLinebreaks` 用于移除所有 `\n` 字符。 | Function | no | All | yes |
+| byteLength | 接收一个 base64 字符串并返回其字节数组的长度。 | Function | no | All | yes |
+| fromByteArray | 接收一个字节数组并返回一个 base64 字符串。可选参数 `urlSafe` 设为 `true` 时，将使用 [URL 安全的字符集](https://github.com/craftzdog/react-native-quick-base64/blob/9d02dfd02599ca104d2ed6c1e2d938ddd9d6cd15/cpp/base64.h#L75)。 | Function | no | All | yes |
+| shim | 将 `btoa` 和 `atob` 函数添加到 `global` 全局对象中。 | Function | no | All | yes |
+| trimBase64Padding | 去除 base64 编码字符串末尾的 `=` 填充字符。同时，对于 base64url 编码的字符串，它也会去除末尾的 `.` 字符。 | Function | no | All | yes |
+| getNative | 获取原生的 base64ToArrayBuffer 和 base64FromArrayBuffer 函数。 | Function | no | All | yes |
 
 ## 遗留问题
 
