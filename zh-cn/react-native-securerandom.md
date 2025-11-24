@@ -23,7 +23,7 @@
 | ------------- | ------------------------------------------------------------ | ---------- |
 | 1.0.1@deprecated  | [@react-native-oh-tpl/react-native-securerandom Releases(deprecated)](https://github.com/react-native-oh-library/react-native-securerandom/releases) | 0.72       |
 | 1.0.2             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.72       |
-| 1.0.2             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.77       |
+| 1.1.0             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -189,7 +189,7 @@ ohpm install
 | ------------- | ------------------------------------------------------------ | ---------- |
 | 1.0.1@deprecated  | [@react-native-oh-tpl/react-native-securerandom Releases(deprecated)](https://github.com/react-native-oh-library/react-native-securerandom/releases) | 0.72       |
 | 1.0.2             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.72       |
-| 1.0.2             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.77       |
+| 1.1.0             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.77       |
 
 
 ## API
