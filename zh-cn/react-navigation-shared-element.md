@@ -24,15 +24,25 @@
 #### **npm**
 
 ```bash
-npm install react-navigation-shared-element@3.1.2 
+#0.72
+npm install react-navigation-shared-element@3.1.2
+npm install react-native-shared-element@0.8.9
+
+#0.77
+npm install react-navigation-shared-element@3.1.3 
 npm install react-native-shared-element@0.8.9
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-navigation-shared-element@3.1.2 
-yarn add react-native-shared-element@0.8.9 
+#0.72
+yarn add react-navigation-shared-element@3.1.2
+yarn add react-native-shared-element@0.8.9
+
+#0.77
+yarn add react-navigation-shared-element@3.1.3
+yarn add react-native-shared-element@0.8.9
 ```
 
 <!-- tabs:end -->
