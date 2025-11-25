@@ -12,7 +12,11 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/wcandillon/react-native-redash/tree/v18.1.3)
+> [!TIP] [GitHub address](https://github.com/wcandillon/react-native-redash/tree/v18.1.3)
+
+| Version |  Support RN version|
+| ---------- |---------- |
+| 18.1.3 | 0.72/0.77 |
 
 ## 安装与使用
 

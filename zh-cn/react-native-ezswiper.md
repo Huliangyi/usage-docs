@@ -13,6 +13,9 @@
 </p>
 
 > [!Tip] [Github 地址](https://github.com/easyui/react-native-ezswiper)
+| Version |  Support RN version|
+| ---------- |---------- |
+| 1.3.0 | 0.72/0.77 |
 
 ## 安装与使用
 

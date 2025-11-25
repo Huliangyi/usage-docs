@@ -14,17 +14,20 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/rn-tourguide)
+This project is based on [rn-tourguide](https://github.com/react-native-oh-library/rn-tourguide).
+
+This third-party library has been migrated to Gitee and is now available for direct download from npm, the new package name is:`@react-native-ohos/checkbox`, The version correspondence details are as follows:
+
+| Version                   | Package Name                                      | Repository         | Release                    |Support RN version|
+| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- |-------------------|
+| 1.0.2-0.0.1  | @react-native-oh-tpl/react-native-localization-settings | [Github](https://github.com/react-native-oh-library/react-native-localization-settings) | [Github Releases](https://github.com/react-native-oh-library/react-native-localization-settings/releases) |0.72       |
+| 1.2.0     | @react-native-ohos/react-native-localization-settings   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-localization-settings) | [GitCode Releases]() |0.77       |
+
+
+
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library：[https://github.com/react-native-oh-library/rn-tourguide Releases](https://github.com/react-native-oh-library/rn-tourguide/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
-
-
-
-<!-- tabs:start -->
 
 #### **npm**
 
