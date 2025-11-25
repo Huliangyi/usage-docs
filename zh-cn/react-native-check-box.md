@@ -17,6 +17,9 @@
 ## 安装与使用
 
 进入到工程目录并输入以下命令：
+| 三方库版本 | 发布信息 | 支持RN版本 |
+| :--- | :--- | :--- |
+| 2.1.7 | [react-native-check-box Releases](https://github.com/crazycodeboy/react-native-check-box/releases) | 0.72/0.77 |
 
 <!-- tabs:start -->
 
@@ -79,6 +82,7 @@ const styles = StyleSheet.create({
 
 1. RNOH：0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE：DevEco Studio 5.0.3.400; ROM：3.0.0.25;
 2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+3. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
 
 ## 属性
 
