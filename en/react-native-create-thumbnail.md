@@ -26,26 +26,26 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 2.0.1 | [@react-native-ohos/react-native-create-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-create-thumbnail/releases)                        | 0.72       |
 | 2.1.0 | [@react-native-ohos/react-native-create-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-create-thumbnail/releases)                        | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
-
-| Version | Post Information                                                     | Supports RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.0.0      | [@react-native-oh-tpl/react-native-create-thumbnail Releases](https://github.com/react-native-oh-library/react-native-create-thumbnail/releases) | 0.72       |
-| 2.1.0      | [@react-native-ohos/react-native-create-thumbnail Releases]() | 0.77       |
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+# V2.0.0
+npm install @react-native-oh-tpl/react-native-create-thumbnail
+
+# V2.1.0
 npm install @react-native-ohos/react-native-create-thumbnail
 ```
 
 #### **yarn**
 
 ```bash
+# V2.0.0
+yarn add @react-native-oh-tpl/react-native-create-thumbnail
+
+# V2.1.0
 yarn add @react-native-ohos/react-native-create-thumbnail
 ```
 

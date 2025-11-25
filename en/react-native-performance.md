@@ -25,15 +25,6 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 5.1.3      | [@react-native-ohos/react-native-performance Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases)     | 0.72       |
 | 5.2.0      | [@react-native-ohos/react-native-performance Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases)     | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
-
-| Third-party library version | Post Information                                                     | Supports RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 5.1.2      | [@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72       |
-| 5.2.0      | [@react-native-ohos/react-native-performance Releases]()     | 0.77       |
-
 <!-- tabs:start -->
 
 #### **npm**

@@ -13,7 +13,7 @@
 > [!TIP] [Github 地址](https://github.com/vydimitrov/react-countdown-circle-timer)
 
 ## 安装与使用
-请到三方库的 Releases 发布地址查看配套的版本信息：
+Please check the corresponding version information at the Releases page of the third-party library:
 
 | 三方库版本| 支持RN版本 |
 | ---------- | ---------- |

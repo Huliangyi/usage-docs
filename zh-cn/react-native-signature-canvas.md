@@ -15,11 +15,6 @@
 
 > [!TIP] [Github 地址](https://github.com/YanYuanFE/react-native-signature-canvas)
 
-| Version                   |  Version for RN      |
-| --------------------- | --------------------  |
-| 0.72                        |  0.72                       |
-| 0.77                        |  0.77                       |
-
 
 ## 安装与使用
 
