@@ -116,8 +116,11 @@ react-native-harmony：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevE
 
 
 ## 遗留问题
+详情：操作allowFontScaling属性，可能会存在失效的问题，例如文本字体不跟随系统字体的修改而变化。
 
- 无
+原因：该RN版本未开启TEXT组件字体的放大和缩小能力。
+
+解决办法：https://wiki.huawei.com/domains/827/wiki/8/WIKI202407184065538 ，按照此链接里的方法，修改app.json文件和新增configuration.json文件，修改后重新打hap包进行安装。
 
 ## 其他
 
