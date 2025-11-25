@@ -27,13 +27,22 @@ Please visit the Release release address of the third-party library to view the 
 #### **npm**
 
 ```bash
+
+# V1.0.2-0.0.1 for RN0.72
 npm install @react-native-oh-tpl/react-native-credit-card-input
+
+# V1.2.0  for RN0.77
+npm install @react-native-ohos/react-native-credit-card-input
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-credit-card-input
+# V1.0.2-0.0.1 for RN0.72
+yarn install@react-native-oh-tpl/react-native-credit-card-input
+
+# V1.2.0  for RN0.77
+yarn install @react-native-ohos/react-native-credit-card-input
 ```
 
 <!-- tabs:end -->
@@ -124,6 +133,7 @@ export default class Example extends Component {
 This document is verified based on the following versions:
 
 1.RNOH: 0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release; IDE: DevEco Studio 5.1.1.830; ROM：NEXT 5.1.0.150; 
 
 ## Properties
 
