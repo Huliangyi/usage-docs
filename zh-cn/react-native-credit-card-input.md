@@ -30,31 +30,21 @@
 
 ```bash
 
-# V 0.4.1 for RN0.72
+# 0.72
 npm install @react-native-oh-tpl/react-native-credit-card-input
 
-# V1.0.1   for RN0.77
+# 0.77
 npm install @react-native-ohos/react-native-credit-card-input
 ```
 
 #### **yarn**
 
 ```bash
-# V 0.4.1 for RN0.72
-yarn install@react-native-oh-tpl/react-native-credit-card-input
+# 0.72
+yarn install @react-native-oh-tpl/react-native-credit-card-input
 
-# V1.0.1  for RN0.77
+# 0.77
 yarn install @react-native-ohos/react-native-credit-card-input
-```
-
-#### **yarn**
-
-```bash
-# V0.4.1
-yarn add @react-native-oh-tpl/react-native-credit-card-input
-
-# V1.0.1
-yarn add @react-native-ohos/react-native-credit-card-input
 ```
 
 <!-- tabs:end -->
