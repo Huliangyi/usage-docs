@@ -3,20 +3,15 @@
 <p align="center">
   <h1 align="center"> <code>react-native-view-shot</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/gre/react-native-view-shot">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-        <a href="https://github.com/gre/react-native-view-shot/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-view-shot)
+Please visit the Release release address of the third-party library to view the corresponding version information:
+
+| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
+| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
+| 3.8.0 | @react-native-oh-tpl/react-native-view-shot  | [Github](https://github.com/react-native-oh-library/react-native-view-shot) | [Github Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) | 0.72  |
+| 3.9.0 | @react-native-ohos/react-native-view-shot  | [Github](https://github.com/react-native-oh-library/react-native-view-shot) | [Github Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) | 0.77  |
 
 ## Installation and Usage
-
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -27,13 +22,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/react-native-view-shot
+
+#0.77
+npm install @react-native-ohos/react-native-view-shot
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/react-native-view-shot
+
+#0.77
+yarn add @react-native-ohos/react-native-view-shot
 ```
 
 <!-- tabs:end -->
@@ -241,9 +244,9 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases)
+This document is verified based on the following versions:
+1. RNOH：0.72.31; SDK：HarmonyOS NEXT Developer Beta6 SDK; IDE: DevEco Studio: 5.0.3.810; ROM：3.0.0.66;
+2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
 ## Properties
 
@@ -259,7 +262,8 @@ Check the release version information in the release address of the third-party 
 | options | view shot configuration. | object                         | no       | Android, iOS | partially     |
 | children | the actual content to rasterize. | ReactNode | no | Android, iOS | yes |
 
-#### options属性详情
+
+#### options Property Details
 
 | Name                     | Description                                                  | Type                                 | Required | Platform     | HarmonyOS Support |
 | ------------------------ | ------------------------------------------------------------ | ------------------------------------ | -------- | ------------ | ----------------- |
@@ -285,9 +289,9 @@ Check the release version information in the release address of the third-party 
 
 ## Known Issues
 
-- [x] HarmonyOS 资源释放接口验证未通过 [issues#2](https://github.com/react-native-oh-library/react-native-view-shot/issues/2)。
-- [ ] 被截图组件需要设置背景色，否则截图效果全黑 [issues#3](https://github.com/react-native-oh-library/react-native-view-shot/issues/3)。
-- [ ] 截图配置项 snapshotContentContainer 与 useRenderInContext 暂未实现 [issues#34](https://github.com/react-native-oh-library/react-native-view-shot/issues/34)。
+- [x] HarmonyOS resource release interface verification failed [issues#2](https://github.com/react-native-oh-library/react-native-view-shot/issues/2)。
+- [ ] The component to be screenshots needs to set the background color, otherwise the screenshot effect is all black [issues#3](https://github.com/react-native-oh-library/react-native-view-shot/issues/3)。
+- [ ] The screenshot configuration item snapshotContentContainer and useRenderInContext are not implemented yet [issues#34](https://github.com/react-native-oh-library/react-native-view-shot/issues/34)。
 
 ## Others
 
