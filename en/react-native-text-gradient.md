@@ -21,7 +21,7 @@ Please go to the corresponding Release release address of the third-party librar
 
 | version | Releases info                                        | Support RN version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 0.1.7-0.0.4 | [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) | 0.72       |
+| 0.1.7 | [@react-native-oh-tpl/react-native-text-gradient Releases](https://github.com/react-native-oh-library/react-native-text-gradient/releases) | 0.72       |
 | 0.2.0 | [@react-native-ohos/react-native-text-gradient Releases]()           | 0.77       |
 
 Go to the project directory and execute the following instruction:
