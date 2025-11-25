@@ -22,10 +22,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.7.6      | [@react-native-oh-library/react-native-system-setting Releases](https://github.com/react-native-oh-library/react-native-system-setting/releases) | 0.72       |
-| 1.7.6      | [@react-native-oh-library/react-native-system-setting Releases]() | 0.77       |
+| 三方库版本 | 发布信息                                                                                                                                         | 支持RN版本 |
+| ---------- |----------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| 1.7.6      | [@react-native-oh-tpl/react-native-system-setting Releases](https://github.com/react-native-oh-library/react-native-system-setting/releases) | 0.72       |
+| 1.7.6      | [@react-native-ohos/react-native-system-setting Releases]()                                                                                  | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -358,41 +358,41 @@ ohpm install
 
 详情请见[react-native-system-setting](https://github.com/c19354837/react-native-system-setting/tree/master)
 
-| Name                        | Description                                                  | Type                     | Required | Platform    | HarmonyOS Support |
-| --------------------------- | ------------------------------------------------------------ | ------------------------ | -------- | ----------- | ----------------- |
-| getVolume                   | Get the system volume.                                       | (type:string) => Promise | No       | iOS/Android | yes               |
-| setVolume                   | Set the system volume by specified value, from 0 to 1. 0 for mute, and 1 is max volume. | (val:float, config:object) => void | No       | iOS/Android | no                |
-| addVolumeListener           | Listen the volume changing, and it will return the listener. | callback                 | No       | iOS/Android | yes               |
-| removeVolumeListener        | Remove listener when it no longer needed.                    | listener                 | No       | iOS/Android | no                |
-| getBrightness               | Get the system brightness.                                   | () => Promise            | No       | iOS/Android | no                |
-| setBrightness               | Set the system brightness by specified value, from 0 to 1. 0 for brightless, and 1 is max. | (val:float) => Promise   | No       | iOS/Android | no                |
-| setBrightnessForce          | In Android, if the screen mode is auto, SystemSetting.setBrightness() will not work. You can call this to change the screen mode to MANUAL first. | (val:float) => Promise   | No       | Android     | no                |
-| setAppBrightness            | For Android and Harmony, `setBrightness()` or `setBrightnessForce()` will change the system's brightness, while this just changes the app's brightness, and it has no permission trouble. | (val:float) => boolean   | No       | Android     | yes               |
-| getAppBrightness            | Get the app brightness, and it will returns system brightness if you haven't call `setAppBrightness(val)` yet. (iOS allways returns system brightness) | () => Promise            | No       | Android     | yes               |
-| getScreenMode               | (Only for Android, iOS and Harmony will return -1). Get the screen mode, 0 is manual, while 1 is automatic. | () => Promise            | No       | Android     | no                |
-| setScreenMode               | (Only for Android, iOS and Harmony cannot change it). Change the screen mode, 0 is manual, while 1 is automatic. | (mode:int) => Promise    | No       | Android     | no                |
-| grantWriteSettingPermission | open app setting page. It's user-friendly when you need some permission. Normally, you can call it if `setScreenMode()`, `setBrightness()` or `setBrightnessForce()` return false | callback                 | No       | iOS/Android | no                |
-| saveBrightness              | It will save current brightness and screen mode.             | callback                 | No       | iOS/Android | yes               |
-| restoreBrightness           | Restore brightness and screen mode back to saveBrightness(). While iOS only restore the brightness, Android will restore both, Harmony will restore the app's rightness. | () => Promise            | No       | iOS/Android | yes               |
-| isWifiEnabled               | Get wifi state, true if wifi is on.                          | () => Promise            | No       | iOS/Android | yes               |
-| switchWifi                  | It will open **Wifi Setting Page**, and you can change it by yourself. When come back to the app, the `complete` will be call. | (complete) => void       | No       | iOS/Android | yes               |
-| switchWifiSilence           | It will open wifi if the wifi is off, and close wifi when the wifi is on now. When it has done, the `complete` will be call. | (complete) => void       | No       | Android     | no                |
-| addWifiListener             | Listen the wifi state changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| isLocationEnabled           | Get location state, true if location is on.                  | () => Promise            | No       | iOS/Android | yes               |
-| switchLocation              | It will open **System Location Setting Page**, and you can change it by yourself. When come back to the app, the `complete` will be call. | (complete) => void       | No       | iOS/Android | yes               |
-| addLocationListener         | Listen the location state changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| getLocationMode             | Get current location mode code: `0` - 'off', `1` - 'gps', `2` - 'network', `3` - 'gps & network'. (Android only) | () => Promise            | No       | Android     | no                |
-| addLocationModeListener     | Listen the location mode changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| isBluetoothEnabled          | Get bluetooth state, true if bluetooth is on.                | () => Promise            | No       | iOS/Android | yes               |
-| switchBluetooth             | It will open **System Bluetooth Setting Page**, and you can change it by yourself. When come back to the app, the `complete` will be call. | (complete) => void       | No       | iOS/Android | yes               |
-| switchBluetoothSilence      | It will open bluetooth if the bluetooth is off, and close bluetooth when the bluetooth is on now. When it has done, the `complete` will be call. In android, it's done programmatically. | (complete) => void       | No       | Android     | yes               |
-| addBluetoothListener        | Listen the bluetooth state changing, and it will return the listener. | (callback) => Promise    | No       | iOS/Android | yes               |
-| isAirplaneEnabled           | Get airplane state, true if airplane is on.                  | () => Promise            | No       | iOS/Android | no                |
-| switchAirplane              | It will open **System Setting Page**, and you can change it by yourself. | (complete) => void       | No       | iOS/Android | yes               |
-| addAirplaneListener         | Listen the airplane state changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| setAppStore                 | `true` means that you'll submit your app to App Store,`false` means that your app will not upload to App Store, and you can use any APIs at will. | (isAppStore:bool) => void| No       | iOS         | no                |
-| removeListener              | you can use this to remove the listener which return by `add*Listener(callback)` | (listener) => void       | No       | iOS/Android | yes               |
-| openAppSystemSettings       | open app's setting page                                      | callback                 | No       | iOS/Android | yes               |
+| Name                        | Description                                                                                                 | Type                     | Required | Platform    | HarmonyOS Support |
+| --------------------------- |-------------------------------------------------------------------------------------------------------------| ------------------------ | -------- | ----------- | ----------------- |
+| getVolume                   | 获取系统音量 。                                                                                                    | (type:string) => Promise | No       | iOS/Android | yes               |
+| setVolume                   | 按指定值设置系统卷，从0到1。0表示静音，1表示最大音量 。                                                                              | (val:float, config:object) => void | No       | iOS/Android | no                |
+| addVolumeListener           | 监听音量变化，它会返回给监听者 。                                                                                           | callback                 | No       | iOS/Android | yes               |
+| removeVolumeListener        | 不再需要时移除监听器 。                                                                                                | listener                 | No       | iOS/Android | no                |
+| getBrightness               | 获取系统亮度 。                                                                                                    | () => Promise            | No       | iOS/Android | no                |
+| setBrightness               | 按指定值设置系统亮度，从0到1。0表示无光，1表示最大值 。                                                                              | (val:float) => Promise   | No       | iOS/Android | no                |
+| setBrightnessForce          | 在安卓系统中，若屏幕模式处于自动状态，SystemSetting.setBrightness() 将不会生效。你可以先调用此方法将屏幕模式切换为手动模式 。                              | (val:float) => Promise   | No       | Android     | no                |
+| setAppBrightness            | 对于安卓和鸿蒙系统，`setBrightness()` 或 `setBrightnessForce()` 会改变系统亮度，而这里的方法仅改变应用亮度，且无需权限申请 。                        | (val:float) => boolean   | No       | Android     | yes               |
+| getAppBrightness            | 获取应用亮度，若未调用过 `setAppBrightness(val)` 则返回系统亮度（iOS始终返回系统亮度 。                                                  | () => Promise            | No       | Android     | yes               |
+| getScreenMode               | 仅限安卓，iOS和鸿蒙返回-1）获取屏幕模式，0代表手动模式，1代表自动模式 。                                                                    | () => Promise            | No       | Android     | no                |
+| setScreenMode               | （仅限安卓，iOS和鸿蒙无法修改）切换屏幕模式，0代表手动模式，1代表自动模式 。                                                                   | (mode:int) => Promise    | No       | Android     | no                |
+| grantWriteSettingPermission | 打开应用设置页面。当需要某些权限时，这个操作很人性化。通常当 `setScreenMode()`, `setBrightness()` 或 `setBrightnessForce()` 返回false时可以调用 。 | callback                 | No       | iOS/Android | no                |
+| saveBrightness              | 保存当前亮度和屏幕模式 。                                                                                               | callback                 | No       | iOS/Android | yes               |
+| restoreBrightness           | 将亮度和屏幕模式恢复至 saveBrightness() 保存的状态。iOS仅恢复亮度，安卓两者都恢复，鸿蒙恢复应用亮度 。                                              | () => Promise            | No       | iOS/Android | yes               |
+| isWifiEnabled               | 获取WiFi状态，开启返回true 。                                                                                         | () => Promise            | No       | iOS/Android | yes               |
+| switchWifi                  | 打开WiFi设置页面，用户可自行修改。返回应用时会调用 `complete` 回调 。                                                                 | (complete) => void       | No       | iOS/Android | yes               |
+| switchWifiSilence           | 切换WiFi状态（开启时关闭，关闭时开启）。操作完成后会调用 `complete` 回调 。                                                              | (complete) => void       | No       | Android     | no                |
+| addWifiListener             | 监听WiFi状态变化，返回监听器（仅安卓）。                                                                                      | (callback) => Promise    | No       | Android     | no                |
+| isLocationEnabled           | 获取定位服务状态，开启返回true 。                                                                                         | () => Promise            | No       | iOS/Android | yes               |
+| switchLocation              | 打开系统定位设置页面，用户可自行修改。返回应用时会调用 `complete` 回调 。                                                                 | (complete) => void       | No       | iOS/Android | yes               |
+| addLocationListener         | 监听定位状态变化，返回监听器（仅安卓）。                                                                                        | (callback) => Promise    | No       | Android     | no                |
+| getLocationMode             | 获取当前定位模式代码：`0`-关闭 `1`-GPS `2`-网络 `3`-GPS和网络（仅安卓）。                                                           | () => Promise            | No       | Android     | no                |
+| addLocationModeListener     | 监听定位模式变化，返回监听器（仅安卓）。                                                                                        | (callback) => Promise    | No       | Android     | no                |
+| isBluetoothEnabled          | 获取蓝牙状态，开启返回true 。                                                                                           | () => Promise            | No       | iOS/Android | yes               |
+| switchBluetooth             | 打开系统蓝牙设置页面，用户可自行修改。返回应用时会调用 `complete` 回调 。                                                                 | (complete) => void       | No       | iOS/Android | yes               |
+| switchBluetoothSilence      | I切换蓝牙状态（开启时关闭，关闭时开启）。操作完成后会调用 `complete` 回调。在安卓中，此操作通过编程方式完成 。                                              | (complete) => void       | No       | Android     | yes               |
+| addBluetoothListener        | 监听蓝牙状态变化，返回监听器 。                                                                                            | (callback) => Promise    | No       | iOS/Android | yes               |
+| isAirplaneEnabled           | 获取飞行模式状态，开启返回true 。                                                                                         | () => Promise            | No       | iOS/Android | no                |
+| switchAirplane              | 打开系统设置页面，用户可自行修改 。                                                                                          | (complete) => void       | No       | iOS/Android | yes               |
+| addAirplaneListener         | 监听飞行模式状态变化，返回监听器（仅安卓）。                                                                                      | (callback) => Promise    | No       | Android     | no                |
+| setAppStore                 | `true` 表示应用将提交到App Store，`false` 表示应用不会上架，可以随意使用任何API 。                                                     | (isAppStore:bool) => void| No       | iOS         | no                |
+| removeListener              | 可使用此方法移除由 `add*Listener(callback)` 返回的监听器 。                                                                 | (listener) => void       | No       | iOS/Android | yes               |
+| openAppSystemSettings       | 打开应用设置页面 。                                                                                                  | callback                 | No       | iOS/Android | yes               |
 
 ## 其他
 

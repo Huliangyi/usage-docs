@@ -18,8 +18,6 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 1.15.0     | [@react-native-oh-tpl/react-native-email-link Releases](https://github.com/react-native-oh-library/react-native-email-link/releases) | 0.72       |
@@ -335,37 +333,38 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+
 | Name              | Description                                                                                            | Type     | Required | Platform | HarmonyOS Support |
 | ----------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| `openInbox`       | Directly open the inbox of the default mail client on your device.                                     | function | No       | All      | yes               |
-| `openComposer`    | Used to open a new email authoring interface that allows users to create emails directly from the app. | function | No       | All      | yes               |
-| `getEmailClients` | Get a list of all supported mail client applications installed on the device.                          | function | No       | All      | yes               |
+| `openInbox`       | 直接打开设备上默认邮件客户端的收件箱                                     | function | No       | All      | yes               |
+| `openComposer`    | 用于打开一个新的电子邮件创作界面，允许用户直接从应用程序创建电子邮件 | function | No       | All      | yes               |
+| `getEmailClients` | 获取设备上安装的所有受支持的邮件客户端应用程序的列表。                          | function | No       | All      | yes               |
 
 **openInbox 方法参数**
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | ------------------------------ | ----------------------------------------------------------------------------------------- | ---------------- | -------- | -------- | ----------------- |
-| `title` | Text for the top of the ActionSheet or Intent | string | no | All | no |
-| `message` | Subtext under the title on the ActionSheet | string | no | iOS | no |
-| `cancelLabel` | Text for last button of the ActionSheet | string | no | iOS | no |
-| `removeText` | If true, not text will be show above the ActionSheet or Intent. Default value is false | boolean | no | All | no |
-| `defaultEmailLabel` | Text for first button of the ActionSheet | function | no | iOS | no |
-| `newTask` | If true, the email Intent will be started in a new Android task. Else, the Intent will be launched in the current task | boolean | no | Android | no |
+| `title` | 操作表或意图顶部的文本 | string | no | All | no |
+| `message` | 行动表标题下的子文本 | string | no | iOS | no |
+| `cancelLabel` | 操作表最后一个按钮的文本| string | no | iOS | no |
+| `removeText` | 如果为真，则不会在操作表或意图上方显示文本。默认值为false | boolean | no | All | no |
+| `defaultEmailLabel` | 操作表第一个按钮的文本 | function | no | iOS | no |
+| `newTask` | 如果为真，电子邮件Intent将在新的Android任务中启动。否则，Intent将在当前任务中启动 | boolean | no | Android | no |
 
 **openComposer 方法参数**
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | ------------------------------ | ----------------------------------------------------------------------------------------- | ---------------- | -------- | -------- | ----------------- |
-| `app` | App to open the composer with| string | no | All | yes |
-| `title` | Text for the top of the ActionSheet or Intent | string | no | All | no |
-| `message` | Subtext under the title on the ActionSheet | string | no | iOS | no |
-| `cancelLabel` | Text for last button of the ActionSheet | string | no | iOS | no |
-| `removeText` | If true, not text will be show above the ActionSheet or Intent. Default value is false | boolean | no | All | no |
-| `defaultEmailLabel` | Text for first button of the ActionSheet | function | no | iOS | no |
-| `to` | Recipient's email address | string | no | All | yes |
-| `cc` | Email's cc | string | no | All | yes |
-| `bcc` | Email's bcc | string | no | All | yes |
-| `subject` | Email's subject | string | no | All | yes |
-| `body` | Email's body | string | no | All | yes |
-| `encodeBody` | Apply encodeURIComponent to the email's body | boolean | no | All | yes |
+| `app` | 打开的应用程序| string | no | All | yes |
+| `title` | 操作表或意图顶部的文本 | string | no | All | no |
+| `message` | 行动表标题下的子文本 | string | no | iOS | no |
+| `cancelLabel` | 操作表最后一个按钮的文本 | string | no | iOS | no |
+| `removeText` | 如果为真，则不会在操作表或意图上方显示文本。默认值为false | boolean | no | All | no |
+| `defaultEmailLabel` | 操作表第一个按钮的文本 | function | no | iOS | no |
+| `to` | 收件人的电子邮件地址 | string | no | All | yes |
+| `cc` | 电子邮件抄送 | string | no | All | yes |
+| `bcc` | 电子邮件密送 | string | no | All | yes |
+| `subject` | 电子邮件主题| string | no | All | yes |
+| `body` | 电子邮件正文 | string | no | All | yes |
+| `encodeBody` | 将encodeURIComponent应用于电子邮件正文 | boolean | no | All | yes |
 
 ## 遗留问题
 

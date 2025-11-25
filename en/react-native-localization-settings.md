@@ -17,7 +17,14 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-localization-settings Releases](https://github.com/react-native-oh-library/react-native-localization-settings/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
+|Third party library version | Release information | Support RN version|
+| ---------- |--------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| 1.0.2-0.0.1     | [@react-native-oh-tpl/react-native-localization-settings]( https://github.com/react-native-oh-library/react-native-localization-settings/releases ) | 0.72       |
+| 1.2.0     | [@react-native-ohos/react-native-localization-settings]()   | 0.77       |
+
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -200,7 +207,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-localization-settings Releases](https://github.com/react-native-oh-tpl/react-native-localization-settings/releases)
+Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
+|Third party library version | Release information | Support RN version|
+| ---------- |--------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| 1.0.2-0.0.1     | [@react-native-oh-tpl/react-native-localization-settings]( https://github.com/react-native-oh-library/react-native-localization-settings/releases ) | 0.72       |
+| 1.2.0     | [@react-native-ohos/react-native-localization-settings]()  |0.77       |
 
 ## Static Methods
 
