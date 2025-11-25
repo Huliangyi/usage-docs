@@ -14,14 +14,15 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-progress)
 
+| 三方库版本 |   包 名  |   仓库地址  | 发布信息 | 支持RN版本 |
+| -------- | -------- | --------- |---------|----------|
+| 5.0.1    | @react-native-oh-tpl/react-native-progress |[Github](https://github.com/react-native-oh-library/react-native-progress) | [Github Releases](https://github.com/react-native-oh-library/react-native-progress/releases) | 0.72       |
+| 5.1.0    | @react-native-ohos/react-native-progress |[GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-progress) |[GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.77   |
+
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases)。
 
-| 三方库版本 | 发布信息                   | RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 5.0.1    | [@react-native-oh-tpl/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases) | 0.72       |
-| 5.1.0     | [@react-native-ohos/react-native-progress Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.77  
 
 
 进入到工程目录并输入以下命令：
@@ -44,7 +45,7 @@ npm install @react-native-ohos/react-native-progress
 # V0.72
 yarn install @react-native-oh-tpl/react-native-progress
 
-#V0.77
+# V0.77
 yarn install @react-native-ohos/react-native-progress
 ```
 

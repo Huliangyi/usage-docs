@@ -14,14 +14,15 @@
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-progress)
 
+| Version | Package Name | Repository  | Release  | Support RN version |
+| ------- | ------------ | ----------- |----------|--------------------|
+| 5.0.1    | @react-native-oh-tpl/react-native-progress |[Github](https://github.com/react-native-oh-library/react-native-progress) | [Github Releases](https://github.com/react-native-oh-library/react-native-progress) | 0.72       |
+| 5.1.0    | @react-native-ohos/react-native-progress |[GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-progress) |[GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/releases) | 0.77   |
+
 ## Installation and Usage
 
 Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases). 
 
-| Version | Releases info                   | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 5.0.1    | [@react-native-oh-tpl/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases) | 0.72       |
-| 5.1.0    | [@react-native-ohos/react-native-progress Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.77  
 
 Go to the project directory and execute the following instruction:
 

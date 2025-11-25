@@ -14,14 +14,14 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-sticky-parallax-header)
 
+| 三方库版本 |   包 名  |   仓库地址  | 发布信息 | 支持RN版本 |
+| -------- | -------- | --------- |---------|----------|
+| 1.1.1  | @react-native-oh-tpl/react-native-sticky-parallax-header | [Github](https://github.com/react-native-oh-library/react-native-sticky-parallax-header)| [GitHub Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases) | 0.72       |
+| 1.2.0    | @react-native-ohos/react-native-sticky-parallax-header | [Github ](https://github.com/react-native-oh-library/react-native-sticky-parallax-header)|[GitHub Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases) | 0.77 | 
+
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-sticky-parallax-header Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases)。
-
-| 三方库版本 | 发布信息                   | RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.1.1  | [@react-native-oh-tpl/react-native-sticky-parallax-header Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases) | 0.72       |
-| 1.2.0    | [@react-native-ohos/react-native-sticky-parallax-header Releases]() | 0.77 | 
 
 
 进入到工程目录并输入以下命令：
@@ -36,7 +36,7 @@
 # 0.72
 npm install @react-native-oh-tpl/react-native-sticky-parallax-header
 
-#0.77
+# 0.77
 npm install @react-native-ohos/react-native-sticky-parallax-header
 ```
 
@@ -46,7 +46,7 @@ npm install @react-native-ohos/react-native-sticky-parallax-header
 # 0.72
 yarn install @react-native-oh-tpl/react-native-sticky-parallax-header
 
-#0.77
+# 0.77
 yarn install @react-native-ohos/react-native-sticky-parallax-header
 ```
 

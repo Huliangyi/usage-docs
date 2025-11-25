@@ -12,16 +12,17 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-sticky-parallax-header)
+> [!TIP] [GitHub address](https://github.com/netguru/sticky-parallax-header)
+
+| Version | Package Name | Repository  | Release  | Support RN version |
+| ------- | ------------ | ----------- |----------|--------------------|
+| 1.1.1  | @react-native-oh-tpl/react-native-sticky-parallax-header | [Github](https://github.com/react-native-oh-library/react-native-sticky-parallax-header)| [GitHub Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases) | 0.72       |
+| 1.2.0    | @react-native-ohos/react-native-sticky-parallax-header | [Github ](https://github.com/react-native-oh-library/react-native-sticky-parallax-header)|[GitHub Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases) | 0.77 | 
+
 
 ## Installation and Usage
 
 Please go to the Releases address of the third-party library to view the corresponding version information：[@react-native-oh-tpl/react-native-sticky-parallax-header Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases).
-
-| version | Releases info                                        | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.1.1  | [@react-native-oh-tpl/react-native-sticky-parallax-header Releases](https://github.com/react-native-oh-library/react-native-sticky-parallax-header/releases) | 0.72       |
-| 1.2.0    | [@react-native-ohos/react-native-sticky-parallax-header Releases]() | 0.77 | 
 
 Go to the project directory and execute the following instruction:
 
