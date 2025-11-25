@@ -20,20 +20,33 @@ Find the matching version information in the release address of a third-party li
 
 Go to the project directory and execute the following instruction:
 
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
+| Third-party library version | Post Information                                                     | Supports RN version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.0.3      | [@react-native-oh-tpl/react-native-cardview Releases](https://github.com/react-native-oh-library/react-native-cardview/releases) | 0.72       |
+| 2.1.0     | [@react-native-ohos/react-native-cardviewReleases]()         | 0.77       |
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+#2.0.3
 npm install @react-native-oh-tpl/react-native-cardview
+
+#2.0.4
+npm install @react-native-ohos/react-native-cardview
 ```
 
 #### **yarn**
 
 ```bash
+#2.0.3
 yarn add @react-native-oh-tpl/react-native-cardview
+
+#2.0.4
+yarn add @react-native-ohos/react-native-cardview
 ```
 
 <!-- tabs:end -->
@@ -235,9 +248,8 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Check the release version information in the release address of the third-party library: [react-native-oh-tpl/react-native-cardview Releases](https://github.com/react-native-oh-library/react-native-cardview/releases)
+1. RNOH：0.72.33; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## Properties 
 

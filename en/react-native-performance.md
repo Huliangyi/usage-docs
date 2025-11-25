@@ -21,20 +21,31 @@ Find the matching version information in the release address of a third-party li
 
 Go to the project directory and execute the following instruction:
 
-
+| Third-party library version | Post Information                                                     | Supports RN version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 5.1.2      | [@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72       |
+| 5.2.0      | [@react-native-ohos/react-native-performance Releases]()     | 0.77       |
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+#5.1.2
 npm install @react-native-oh-tpl/react-native-performance
+
+#5.1.3
+npm install @react-native-ohos/react-native-performance
 ```
 
 #### **yarn**
 
 ```bash
+#5.1.2
 yarn add @react-native-oh-tpl/react-native-performance
+
+#5.1.3
+yarn add @react-native-ohos/react-native-performance
 ```
 
 <!-- tabs:end -->
@@ -282,10 +293,10 @@ Then build and run the code.
 ## Constraints
 
 ### Compatibility
+The content of this document has been validated based on the following version:
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-performance Releases](https://github.com/react-native-oh-library/react-native-performance/releases)
+1. RNOH：0.72.33; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## Performance
 

@@ -14,6 +14,12 @@ Template version: v0.2.2
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-ui-lib)
 
+| Version | Post Information                                                     | Supports RN version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 7.29.1     | [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases) | 0.72       |
+| 7.43.1     | [@react-native-ohos/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases) | 0.77       |
+
+
 ## Installation and Usage
 
 Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
@@ -36,13 +42,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# V7.29.1
 npm install @react-native-oh-tpl/react-native-ui-lib
+
+# V7.43.1
+npm install @react-native-ohos/react-native-ui-lib
 ```
 
 #### **yarn**
 
 ```bash
+# V7.29.1
 yarn add @react-native-oh-tpl/react-native-ui-lib
+
+# V7.43.1
+yarn add @react-native-ohos/react-native-ui-lib
 ```
 
 <!-- tabs:end -->
@@ -298,9 +312,10 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+The content of this document has been validated based on the following version:
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases)
+1. RNOH：0.72.33; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## Components
 
