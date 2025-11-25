@@ -238,9 +238,21 @@ To ensure the project relies on the same version of the RN SDK, you need to add 
 For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
+
+#0.72
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    "@rnoh/react-native-openharmony": "0.72.96" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+  }
+}
+
+
+#0.77
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "0.77.18" // ohpm version
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }

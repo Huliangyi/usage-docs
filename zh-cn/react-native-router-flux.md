@@ -23,7 +23,7 @@
 
 ### 0.77
 本库实现依赖@react-native-ohos/react-native-reanimated、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-safe-area-context、
-@react-native-oh-tpl/react-native-pager-view、@react-native-oh-tpl/react-native-tab-view的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+@react-native-ohos/react-native-pager-view、@react-native-ohos/react-native-tab-view的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 如未引入请参照[@react-native-ohos/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-ohos/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-ohos/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)、
 [@react-native-ohos/react-native-pager-view 文档](/zh-cn/react-native-pager-view.md)、[@react-native-ohos/react-native-tab-view 文档](/zh-cn/react-native-tab-view.md)进行引入
 
@@ -245,9 +245,19 @@ export default App;
 关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
+
+#0.72
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    "@rnoh/react-native-openharmony": "0.72.96" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+  }
+}
+#0.77
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "0.77.18" // ohpm 在线版本
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
