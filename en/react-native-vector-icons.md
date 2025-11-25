@@ -17,6 +17,11 @@
 
 ## Installation and Usage
 
+| Library Version | Supported RN Version |
+| :--- | :--- |
+| 10.0.3 | 0.72 |
+| 10.2.0 | 0.77 |
+
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
@@ -24,13 +29,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# V10.0.3
 npm install react-native-vector-icons@10.0.3
+
+# V10.2.0
+npm install react-native-vector-icons@10.2.0
 ```
 
 #### **yarn**
 
 ```bash
+# V10.0.3
 yarn add react-native-vector-icons@10.0.3
+
+# V10.2.0
+yarn add react-native-vector-icons@10.2.0
 ```
 
 <!-- tabs:end -->
