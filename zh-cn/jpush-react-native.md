@@ -1,19 +1,23 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>jpush-react-native</code> </h1>
 </p>
+<p align="center">
+    <a href="https://github.com/jpush/jpush-react-native">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/jpush/jpush-react-native/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-本项目基于 [jpush-react-native@3.1.1](https://github.com/react-native-oh-library/jpush-react-native) 开发。
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |------------|
-| 3.1.1 | @react-native-oh-library/jpush-react-native Releases | [Github(deprecated)](https://github.com/react-native-oh-library/jpush-react-native/releases) | [Github Releases](https://github.com/react-native-oh-library/jpush-react-native/releases) | 0.72       |
-| 3.2.0                        | @react-native-ohos/jpush-react-native Releases | [GitCode](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native) | [GitCode Releases](https://gitcode.com/openharmony-sig/jpush-react-native/releases) | 0.77       |
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/jpush-react-native)
 
 
 ## 安装与使用
+
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/jpush-react-native Releases](https://github.com/react-native-oh-library/jpush-react-native/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 <!-- tabs:start -->
@@ -21,21 +25,13 @@
 #### **npm**
 
 ```bash
-# 0.72
 npm install @react-native-oh-tpl/jpush-react-native
-
-# 0.77
-npm install @react-native-ohos/jpush-react-native
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
 yarn add @react-native-oh-tpl/jpush-react-native
-
-# 0.77
-yarn add @react-native-ohos/jpush-react-native
 ```
 <!-- tabs:end -->
 
@@ -85,8 +81,6 @@ export default App;
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/codegen.md)。
 
-**注意：** V3.1.8及以上不需要codegen。
-
 ## Link
 
 目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
@@ -118,22 +112,13 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V0.72
-
 ```json
+
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/jpush-react-native": "file:../../node_modules/@react-native-oh-tpl/jpush-react-native/harmony/jpush_react_native.har"
 }
-```
 
-- V0.77
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/jpush-react-native": "file:../../node_modules/@react-native-ohos/jpush-react-native/harmony/jpush_react_native.har"
-}
 ```
 
 点击右上角的 `sync` 按钮
@@ -149,63 +134,13 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3. 配置 CMakeLists 和引入 RNJPushPackage
 
-> V3.2.0  需要配置 CMakeLists 和引入 RNJPushPackage。
-
-```diff
-...
-
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_END: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/jpush-react-native/src/main/cpp" ./jPushModule)
-# RNOH_END: manual_package_linking_1
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_jPushModule)
-# RNOH_BEGIN: manual_package_linking_2
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-+ #include "JPushModulePackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-+        std::make_shared<JPushModulePackage>(ctx)
-}
-```
-
-### 4. 在 ArkTs 侧引入 RNJPushPackage
+### 3. 在 ArkTs 侧引入 RNJPushPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，由于引入的是ets文件，请将RNPackagesFactory.ts文件名后缀  ts 修改为 ets，添加：
 
 ```diff
-// V0.72
 + import {RNJPushPackage} from  "@react-native-oh-tpl/jpush-react-native/ts";
-
-// V0.77
-+ import {RNJPushPackage} from  "@react-native-ohos/jpush-react-native/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -215,7 +150,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5. 运行
+### 4. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -235,8 +170,7 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-1. RNOH: 0.72.33; SDK: Openharmony 5.0.0.71(API Version 12 Release); IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-2. RNOH:0.77.1;SDK:HarmonyOS  5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/jpush-react-native Releases](https://github.com/react-native-oh-library/jpush-react-native/releases)
 
 ## 静态方法
 
@@ -297,11 +231,9 @@ ohpm install
 |  setSmartPushEnable(enable:boolean):void |   是否开启智能推送   |function   | no | iOS,Android     | no |
 |  setGeofenceEnable(enable:boolean):void |   是否开启地理围栏   |function   | no |Android     | no |
 |  setCollectControl(enable:boolean):void |   是否开启集中控制   |function   | no | iOS、Android     | no |
-| setDataInsightsEnable()<sup>3.1.8+</sup> | 设置应用数据洞察 |function | no | Android      | no |
 
 ## 遗留问题
 - [ ] setProperties、deleteProperties、cleanProperties、pageEnterTo、pageLeave、initCrashHandler、setMaxGeofenceNumber、deleteGeofence、addNotificationListener、addInappMessageListener，setCollectControl、setSmartPushEnable这些方法在极光推送harmonyOS-SDK中暂未支持[issue#1](https://github.com/react-native-oh-library/jpush-react-native/issues/1)
-- [ ] V3.1.8及以上部分属性未实现 HarmonyOS 化 [issue#1](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/issues/1)
 
 ## 其他
 
