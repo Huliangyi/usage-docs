@@ -13,6 +13,9 @@
 </p>
 
 > [!TIP] [GitHub address](https://github.com/wcandillon/react-native-redash/tree/v18.1.3)
+| Version |  Support RN version|
+| ---------- |---------- |
+| 18.1.3 | 0.72/0.77 |
 
 ## Installation and Usage
 
