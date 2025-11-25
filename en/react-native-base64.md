@@ -1,16 +1,18 @@
-> Template version: v0.3.0
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>react-native-base64</code> </h1>
 </p>
+<p align="center">
+    <a href="https://github.com/eranbo/react-native-base64">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/eranbo/react-native-base64/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
-
-| Version | RN Version |
-| ---------- | ---------- |
-| 0.2.1     | 0.72       |
-| 0.2.2    | 0.77       |
-
+> [!TIP] [GitHub address](https://github.com/eranbo/react-native-base64/tree/0.2.1)
 
 ## Installation and Usage
 
@@ -21,21 +23,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# v0.2.1
-npm install react-native-base64@0.2.1
-
-# v0.2.2
-npm install react-native-base64@0.2.2
+npm i react-native-base64@0.2.1
 ```
 
 #### **yarn**
 
 ```bash
-# v0.2.1
 yarn add react-native-base64@0.2.1
-
-# v0.2.2
-yarn add react-native-base64@0.2.2
 ```
 
 <!-- tabs:end -->
@@ -115,7 +109,7 @@ This document is verified based on the following versions:
 
 1. RNOH: 0.72.29; SDK：HarmonyOS-Next-DB1 5.0.0.61; IDE：DevEco Studio 5.0.3.706; ROM：5.0.0.61;
 2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-3. RNOH：0.77.1; SDK:HarmonyOS  5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+
 ## Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.

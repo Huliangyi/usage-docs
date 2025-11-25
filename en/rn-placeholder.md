@@ -1,15 +1,18 @@
-> Template version: v0.3.0
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>rn-placeholder</code> </h1>
 </p>
+<p align="center">
+    <a href="https://github.com/mfrachet/rn-placeholder">
+        <img src="https://img.shields.io/badge/platforms-ios%20|%20android%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/mfrachet/rn-placeholder/blob/master/LICENSE.md">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
-
-| Version  | Support RN version  |
-| ----------| ---------- |
-| 3.0.4     | 0.72       |
-| 3.0.3     | 0.77       |
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/rn-placeholder)
 
 ## Installation and Usage
 
@@ -20,21 +23,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# v0.72 
-npm install rn-placeholder@3.0.4 --legacy-peer-deps
-
-# v 0.77
 npm install rn-placeholder@3.0.3 --legacy-peer-deps
 ```
 
 #### **yarn**
 
 ```bash
-# v 0.72 
-yarn add  rn-placeholder@3.0.4 --legacy-peer-deps
-
-# v 0.77 
-yarn add  rn-placeholder@3.0.3 --legacy-peer-deps
+yarn add rn-placeholder@3.0.3 --legacy-peer-deps
 ```
 
 <!-- tabs:end -->
@@ -72,7 +67,6 @@ export default App;
 This document is verified based on the following versions:
 
 1. RNOH：0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.29(SP1) ; IDE：DevEco Studio 5.0.3.400; ROM：3.0.0.25;
-2. RNOH: 0.77.1;SDK:HarmonyOS  5.1.1.208 (API Version 19 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 6.0.0.112 SP12;
 
 ## Properties
 
