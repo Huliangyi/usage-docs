@@ -15,12 +15,12 @@ Please visit the Releases page of the third-party library to check the correspon
 
 ## 1. install and use
 ### 0.72
-The implementation of this library depends on the native  code from @react-native-oh-tpl/react-native-reanimated and @react-native-oh-tpl/react-native-gesture-handler and @react-native-oh-tpl/react-native-safe-area-context. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md) and [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md) and [@react-native-oh-tpl/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)  to add it to your project.
+The implementation of this library depends on the native  code from @react-native-oh-tpl/react-native-reanimated and @react-native-oh-tpl/react-native-gesture-handler and @react-native-oh-tpl/react-native-safe-area-context and @react-native-oh-tpl/react-native-pager-view and @react-native-oh-tpl/react-native-tab-view. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated](/en/react-native-reanimated.md) and [@react-native-oh-tpl/react-native-gesture-handler](/en/react-native-gesture-handler.md) and [@react-native-oh-tpl/react-native-safe-area-context](/en/react-native-safe-area-context.md) and [@react-native-oh-tpl/react-native-pager-view](/en/react-native-pager-view.md)  and [@react-native-oh-tpl/react-native-tab-view](/en/react-native-tab-view.md)  to add it to your project.
 
 ### 0.77
-The implementation of this library depends on the native  code from @react-native-ohos/react-native-reanimated and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-safe-area-context. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
-If it is not included, follow the guide provided in [@react-native-ohos/react-native-reanimated](/zh-cn/react-native-reanimated.md) and [@react-native-ohos/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md) and [@react-native-ohos/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)  to add it to your project.
+The implementation of this library depends on the native  code from @react-native-ohos/react-native-reanimated and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-safe-area-context  and @react-native-ohos/react-native-pager-view and @react-native-ohos/react-native-tab-view. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
+If it is not included, follow the guide provided in [@react-native-ohos/react-native-reanimated](/en/react-native-reanimated.md) and [@react-native-ohos/react-native-gesture-handler](/en/react-native-gesture-handler.md) and [@react-native-ohos/react-native-safe-area-context](/en/react-native-safe-area-context.md)  and [@react-native-ohos/react-native-pager-view](/en/react-native-pager-view.md) and [@react-native-ohos/react-native-tab-view](/en/react-native-tab-view.md)  to add it to your project.
 
 into project and input command：
 
@@ -35,11 +35,20 @@ npm install @react-navigation/drawer@^6.7.2
 npm install @react-navigation/bottom-tabs@^6.6.1
 npm install @react-navigation/stack@6.3.0
 
+npm install @react-native-oh-tpl/react-native-pager-view@6.2.3-0.2.8
+npm install @react-native-oh-tpl/react-native-tab-view@3.5.2-0.1.3
+npm install @react-native-oh-tpl/react-native-gesture-handler@^2.14.1-2.14.15
+npm install @react-native-oh-tpl/react-native-reanimated@^3.6.4-rc.1
+
 # 0.77
-npm install react-native-screens@4.8.1
+npm install react-native-screens@3.29.0
 npm install @react-navigation/drawer@^7.1.17
 npm install @react-navigation/bottom-tabs@^7.1.0
 npm install @react-navigation/stack@7.2.10
+npm install @react-native-ohos/react-native-pager-view@6.7.2-rc.2
+npm install @react-native-ohos/react-native-tab-view@4.0.11-rc.1
+npm install @react-native-ohos/react-native-gesture-handler@2.23.2-rc.1
+npm install @react-native-ohos/react-native-reanimated@3.18.1-rc.1
 ```
 
 #### **yarn**
@@ -48,16 +57,24 @@ npm install @react-navigation/stack@7.2.10
 yarn add @react-native-ohos/react-native-router-flux
 
 # 0.72
-yarn add @react-native-oh-tpl/react-native-screens@^3.34.0-rc.1
+yarn add react-native-screens@3.34.0
 yarn add @react-navigation/drawer@^6.7.2
 yarn add @react-navigation/bottom-tabs@^6.6.1
 yarn add @react-navigation/stack@6.3.0
+yarn add @react-native-oh-tpl/react-native-pager-view@6.2.3-0.2.8
+yarn add @react-native-oh-tpl/react-native-tab-view@3.5.2-0.1.3
+yarn add @react-native-oh-tpl/react-native-gesture-handler@^2.14.1-2.14.15
+yarn add @react-native-oh-tpl/react-native-reanimated@^3.6.4-rc.1
 
 # 0.77
-yarn add @react-native-ohos/react-native-screens@4.8.1-rc.4
+yarn add react-native-screens@3.29.0
 yarn add @react-navigation/drawer@^7.1.17
 yarn add @react-navigation/bottom-tabs@^7.1.0
 yarn add @react-navigation/stack@7.2.10
+yarn add @react-native-ohos/react-native-pager-view@6.7.2-rc.2
+yarn add @react-native-ohos/react-native-tab-view@4.0.11-rc.1
+yarn add @react-native-ohos/react-native-gesture-handler@2.23.2-rc.1
+yarn add @react-native-ohos/react-native-reanimated@3.18.1-rc.1
 ```
 
 The following code shows the basic use scenario of the repository:
@@ -354,7 +371,7 @@ Defines the configuration options for the drawer menu component.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | drawerImage | Drawer button image | Image | no | iOS/Android | yes |
-| drawerIcon | Drawer button icon, can be a React element or component | function| element | no | iOS/Android | yes |
+| drawerIcon | Drawer button icon, can be a React element or component | element | no | iOS/Android | yes |
 | drawerPosition | Drawer position | string | no | iOS/Android | yes |
 
 ### 5. Stack 

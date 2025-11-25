@@ -15,13 +15,17 @@
 
 ## 1. 安装与使用
 ### 0.72
-本库实现依赖@react-native-oh-tpl/react-native-reanimated、 @react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-safe-area-context的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-如未引入请参照[@react-native-oh-tpl/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)进行引入
+本库实现依赖@react-native-oh-tpl/react-native-reanimated、 @react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-safe-area-context、
+@react-native-oh-tpl/react-native-pager-view、@react-native-oh-tpl/react-native-tab-view
+的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+如未引入请参照[@react-native-oh-tpl/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)、[@react-native-oh-tpl/react-native-pager-view文档](/zh-cn/react-native-pager-view.md)、[@react-native-oh-tpl/react-native-tab-view文档](/zh-cn/react-native-tab-view.md)进行引入
 
 
 ### 0.77
-本库实现依赖@react-native-ohos/react-native-reanimated、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-safe-area-context的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-如未引入请参照[@react-native-ohos/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-ohos/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-ohos/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)进行引入
+本库实现依赖@react-native-ohos/react-native-reanimated、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-safe-area-context、
+@react-native-oh-tpl/react-native-pager-view、@react-native-oh-tpl/react-native-tab-view的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+如未引入请参照[@react-native-ohos/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-ohos/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-ohos/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)、
+[@react-native-ohos/react-native-pager-view 文档](/zh-cn/react-native-pager-view.md)、[@react-native-ohos/react-native-tab-view 文档](/zh-cn/react-native-tab-view.md)进行引入
 
 进入到工程目录并输入以下命令：
 
@@ -35,12 +39,21 @@ npm install react-native-screens@3.34.0
 npm install @react-navigation/drawer@^6.7.2
 npm install @react-navigation/bottom-tabs@^6.6.1
 npm install @react-navigation/stack@6.3.0
+npm install @react-native-oh-tpl/react-native-pager-view@6.2.3-0.2.8
+npm install @react-native-oh-tpl/react-native-tab-view@3.5.2-0.1.3
+npm install @react-native-oh-tpl/react-native-gesture-handler@^2.14.1-2.14.15
+npm install @react-native-oh-tpl/react-native-reanimated@^3.6.4-rc.1
+
 
 # 0.77
-npm install react-native-screens@4.8.1
+npm install react-native-screens@3.29.0
 npm install @react-navigation/drawer@^7.1.17
 npm install @react-navigation/bottom-tabs@^7.1.0
 npm install @react-navigation/stack@7.2.10
+npm install @react-native-ohos/react-native-pager-view@6.7.2-rc.2
+npm install @react-native-ohos/react-native-tab-view@4.0.11-rc.1
+npm install @react-native-ohos/react-native-gesture-handler@2.23.2-rc.1
+npm install @react-native-ohos/react-native-reanimated@3.18.1-rc.1
 ```
 
 #### **yarn**
@@ -49,16 +62,25 @@ npm install @react-navigation/stack@7.2.10
 yarn add @react-native-ohos/react-native-router-flux
 
 # 0.72
-yarn add @react-native-oh-tpl/react-native-screens@^3.34.0-rc.1
+yarn add react-native-screens@3.34.0
 yarn add @react-navigation/drawer@^6.7.2
 yarn add @react-navigation/bottom-tabs@^6.6.1
 yarn add @react-navigation/stack@6.3.0
+yarn add @react-native-oh-tpl/react-native-pager-view@6.2.3-0.2.8
+yarn add @react-native-oh-tpl/react-native-tab-view@3.5.2-0.1.3
+yarn add @react-native-oh-tpl/react-native-gesture-handler@^2.14.1-2.14.15
+yarn add @react-native-oh-tpl/react-native-reanimated@^3.6.4-rc.1
+
 
 # 0.77
-yarn add @react-native-ohos/react-native-screens@4.8.1-rc.4
+yarn add react-native-screens@3.29.0
 yarn add @react-navigation/drawer@^7.1.17
 yarn add @react-navigation/bottom-tabs@^7.1.0
 yarn add @react-navigation/stack@7.2.10
+yarn add @react-native-ohos/react-native-pager-view@6.7.2-rc.2
+yarn add @react-native-ohos/react-native-tab-view@4.0.11-rc.1
+yarn add @react-native-ohos/react-native-gesture-handler@2.23.2-rc.1
+yarn add @react-native-ohos/react-native-reanimated@3.18.1-rc.1
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -356,7 +378,7 @@ Router 管理整个应用的页面导航和转场效果。
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | drawerImage | 抽屉按钮图片 | Image | no | iOS/Android | yes |
-| drawerIcon | 抽屉按钮图标，可以是React元素或组件 | element\| element | no | iOS/Android | yes |
+| drawerIcon | 抽屉按钮图标，可以是React元素或组件 | element | no | iOS/Android | yes |
 | drawerPosition | 抽屉位置 | string | no | iOS/Android | yes |
 
 ### 5. Stack - 栈组件
