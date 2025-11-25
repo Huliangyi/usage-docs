@@ -36,8 +36,8 @@
 #### **npm**
 
 ```bash
-# V2.0.0
-npm install @react-native-oh-tpl/react-native-create-thumbnail
+# V2.0.1
+npm install @react-native-ohos/react-native-create-thumbnail
 
 # V2.1.0
 npm install @react-native-ohos/react-native-create-thumbnail
@@ -46,8 +46,8 @@ npm install @react-native-ohos/react-native-create-thumbnail
 #### **yarn**
 
 ```bash
-# V2.0.0
-yarn add @react-native-oh-tpl/react-native-create-thumbnail
+# V2.0.1
+yarn add @react-native-ohos/react-native-create-thumbnail
 
 # V2.1.0
 yarn add @react-native-ohos/react-native-create-thumbnail
