@@ -1,18 +1,23 @@
-> Template version: v0.3.0
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>jpush-react-native</code> </h1>
 </p>
+<p align="center">
+    <a href="https://github.com/jpush/jpush-react-native">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/jpush/jpush-react-native/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-This project is based on [jpush-react-native@3.1.1](https://github.com/react-native-oh-library/jpush-react-native).
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/jpush-react-native)
 
-Please go to the corresponding Release release address of the third-party library to view the version information of the Release package:
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |------------|
-| 3.1.1 | @react-native-oh-library/jpush-react-native Releases | [Github(deprecated)](https://github.com/react-native-oh-library/jpush-react-native/releases) | [Github Releases](https://github.com/react-native-oh-library/jpush-react-native/releases) | 0.72       |
-| 3.2.0                        | @react-native-ohos/jpush-react-native Releases | [GitCode](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native) | [GitCode Releases](https://gitcode.com/openharmony-sig/jpush-react-native/releases) | 0.77       |
 
 ## Installation and Usage
+
+Find the matching version information in the release address of a third-party library：[@react-native-oh-tpl/jpush-react-native Releases](https://github.com/react-native-oh-library/jpush-react-native/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -21,21 +26,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# 0.72
 npm install @react-native-oh-tpl/jpush-react-native
-
-# 0.77
-npm install @react-native-ohos/jpush-react-native
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
 yarn add @react-native-oh-tpl/jpush-react-native
-
-# 0.77
-yarn add @react-native-ohos/jpush-react-native
 ```
 <!-- tabs:end -->
 
@@ -85,8 +82,6 @@ export default App;
 
 If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
-**Note:** V3.1.8 and above do not require codegen.
-
 ## Link
 
 Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
@@ -114,23 +109,13 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-- V0.72
-
 ```json
+
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/jpush-react-native": "file:../../node_modules/@react-native-oh-tpl/jpush-react-native/harmony/jpush_react_native.har"
 }
 
-```
-
-- V0.77
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/jpush-react-native": "file:../../node_modules/@react-native-ohos/jpush-react-native/harmony/jpush_react_native.har"
-}
 ```
 
 Click the `sync` button in the upper right corner.
@@ -147,54 +132,7 @@ Method 2: Directly link to the source code.
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 
-### 3. Configure CMakeLists and import RNJPushPackage
-
-> V3.2.0 requires configuring CMakeLists and importing RNJPushPackage.
-
-```diff
-...
-
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_END: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/jpush-react-native/src/main/cpp" ./jPushModule)
-# RNOH_END: manual_package_linking_1
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_jPushModule)
-# RNOH_BEGIN: manual_package_linking_2
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp`，and add：
-
-```diff
-#include "RNOH/PackageProvider.h"
-+ #include "JPushModulePackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-+        std::make_shared<JPushModulePackage>(ctx)
-}
-```
-
-### 4. Introducing RNJPushPackage to ArkTS
+### 3. Introducing RNJPushPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -209,7 +147,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5. Running
+### 4. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -229,9 +167,7 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: 
-1. RNOH: 0.72.33; SDK: Openharmony 5.0.0.71(API Version 12 Release); IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-2. RNOH:0.77.1;SDK:HarmonyOS  5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/jpush-react-native Releases](https://github.com/react-native-oh-library/jpush-react-native/releases)
 
 ## Static Methods
 
@@ -292,10 +228,10 @@ Check the release version information in the release address of the third-party 
 |  setSmartPushEnable(enable:boolean):void |   Enable or disable intelligent push.   |function   | no | iOS,Android     | no |
 |  setGeofenceEnable(enable:boolean):void |   Enable or disable geofencing.   |function   | no |Android     | no |
 |  setCollectControl(enable:boolean):void |   Enable or disable centralized control.   |function   | no | iOS、Android     | no |
-| setDataInsightsEnable()<sup>3.1.8+</sup> | Set up Application Data Insights |function | no | Android      | no |
+
 ## Known Issues
 - [ ] setProperties、deleteProperties、cleanProperties、pageEnterTo、pageLeave、initCrashHandler、setMaxGeofenceNumber、deleteGeofence、addNotificationListener、addInappMessageListener，setCollectControl、setSmartPushEnable These methods are currently not supported in the Aurora Push HarmonyOS SDK[issue#1](https://github.com/react-native-oh-library/jpush-react-native/issues/1)
-- [ ] V3.1.8 and above some properties have not been adapted for HarmonyOS [issue#1](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/issues/1)
+
 ## Others
 
 
