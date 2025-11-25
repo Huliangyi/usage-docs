@@ -17,6 +17,11 @@
 
 ## Installation and Usage
 
+| Version | Post Information                                                      | Supports RN version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 4.7.2      | [https://github.com/YanYuanFE/react-native-signature-canvas Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases) | 0.72       |
+| 5.0.1      | [https://github.com/YanYuanFE/react-native-signature-canvas Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases) | 0.77       |
+
 <!-- tabs:start -->
 
 #### **npm**

@@ -33,7 +33,7 @@
 #2.0.3
 npm install @react-native-oh-tpl/react-native-cardview
 
-#2.0.4
+#2.1.0
 npm install @react-native-ohos/react-native-cardview
 ```
 
@@ -43,7 +43,7 @@ npm install @react-native-ohos/react-native-cardview
 #2.0.3
 yarn add @react-native-oh-tpl/react-native-cardview
 
-#2.0.4
+#2.1.0
 yarn add @react-native-ohos/react-native-cardview
 ```
 

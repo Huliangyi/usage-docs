@@ -34,7 +34,7 @@ Go to the project directory and execute the following instruction:
 ```bash
 #v5.3.0
 npm install @react-native-oh-tpl/react-native-svg-charts
-#v5.3.1
+#v5.4.0
 npm install @react-native-ohos/react-native-svg-charts
 ```
 
@@ -43,7 +43,7 @@ npm install @react-native-ohos/react-native-svg-charts
 ```bash
 #v5.3.0
 yarn add  @react-native-oh-tpl/react-native-svg-charts
-#v5.3.1
+#v5.4.0
 yarn add  @react-native-ohos/react-native-svg-charts
 ```
 
