@@ -24,13 +24,13 @@
 #### **npm**
 
 ```bash
-npm install react-native-crypto@2.2.0
+npm install react-native-crypto@2.2.1
 ```
 
 #### **yarn**
 
 ```bash
-yarn add react-native-crypto@2.2.0
+yarn add react-native-crypto@2.2.1
 ```
 <!-- tabs:end -->
 
