@@ -1150,6 +1150,7 @@ export default class BasicTagExample extends React.Component {
 - Tooltip 组件气泡位置异常展示，与 Android/IOS 一致[issue#1376](https://github.com/ant-design/ant-design-mobile-rn/issues/1376)。
 - Radio 组件的 defaultCheck 属性无法正常生效，与 Android/IOS 一致[issue#1380](https://github.com/ant-design/ant-design-mobile-rn/issues/1380)。
 - Picker 组件的 defaultValue 属性无法正常生效，与 Android/IOS 一致[issue#1381](https://github.com/ant-design/ant-design-mobile-rn/issues/1381)。
+- Tooltip.Menu Action不支持disabled属性和onPress方法，与 Android/IOS 一致[issues#1461](https://github.com/ant-design/ant-design-mobile-rn/issues/1461)。
 
 ## 开源协议
 
