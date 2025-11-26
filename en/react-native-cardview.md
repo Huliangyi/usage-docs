@@ -32,20 +32,20 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-#2.0.3
+#0.72
 npm install @react-native-oh-tpl/react-native-cardview
 
-#2.0.4
+#0.77
 npm install @react-native-ohos/react-native-cardview
 ```
 
 #### **yarn**
 
 ```bash
-#2.0.3
+#0.72
 yarn add @react-native-oh-tpl/react-native-cardview
 
-#2.0.4
+#0.77
 yarn add @react-native-ohos/react-native-cardview
 ```
 

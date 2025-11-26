@@ -42,20 +42,20 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V7.29.1
+# 0.72
 npm install @react-native-oh-tpl/react-native-ui-lib
 
-# V7.43.1
+# 0.77
 npm install @react-native-ohos/react-native-ui-lib
 ```
 
 #### **yarn**
 
 ```bash
-# V7.29.1
+# 0.72
 yarn add @react-native-oh-tpl/react-native-ui-lib
 
-# V7.43.1
+# 0.77
 yarn add @react-native-ohos/react-native-ui-lib
 ```
 

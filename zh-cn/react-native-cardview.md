@@ -30,20 +30,20 @@
 #### **npm**
 
 ```bash
-#2.0.3
+#0.72
 npm install @react-native-oh-tpl/react-native-cardview
 
-#2.1.0
+#0.77
 npm install @react-native-ohos/react-native-cardview
 ```
 
 #### **yarn**
 
 ```bash
-#2.0.3
+#0.72
 yarn add @react-native-oh-tpl/react-native-cardview
 
-#2.1.0
+#0.77
 yarn add @react-native-ohos/react-native-cardview
 ```
 
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V2.0.3
+- 0.72
 
 ```json
 "dependencies": {
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   }
 ```
 
-- V2.0.4
+- 0.77
 
 ```json
 "dependencies": {
@@ -205,10 +205,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# 2.0.3
+# 0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-cardview/src/main/cpp" ./card-view)
 
-# 2.0.4
+# 0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-cardview/src/main/cpp" ./card-view)
 
 # RNOH_END: manual_package_linking_1

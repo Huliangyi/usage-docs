@@ -46,20 +46,20 @@
 #### **npm**
 
 ```bash
-# V7.29.1
+# 0.72
 npm install @react-native-oh-tpl/react-native-ui-lib
 
-# V7.43.1
+# 0.77
 npm install @react-native-ohos/react-native-ui-lib
 ```
 
 #### **yarn**
 
 ```bash
-# V7.29.1
+# 0.72
 yarn add @react-native-oh-tpl/react-native-ui-lib
 
-# V7.43.1
+# 0.77
 yarn add @react-native-ohos/react-native-ui-lib
 ```
 
@@ -164,7 +164,7 @@ class MyScreen extends Component {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V7.29.1
+- 0.72
 
 ```json
 "dependencies": {
@@ -173,7 +173,7 @@ class MyScreen extends Component {
   }
 ```
 
-- V7.43.1
+- 0.77
 
 ```json
 "dependencies": {
@@ -219,10 +219,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 
-# V7.29.1
+# 0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-ui-lib/src/main/cpp" ./ui-lib)
 
-# V7.43.1
+# 0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-ui-lib/src/main/cpp" ./ui-lib)
 
 # RNOH_END: manual_package_linking_1
@@ -267,10 +267,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-// V7.29.1
+// 0.72
 + import { HighlighterView } from "@react-native-oh-tpl/react-native-ui-lib";
 
-// V7.43.1
+// 0.77
 + import { HighlighterView } from "@react-native-ohos/react-native-ui-lib";
 
 @Builder
@@ -306,10 +306,10 @@ const arkTsComponentNames: Array<string> = [
 
 ```diff
   ...
-// V7.29.1
+// 0.72
 + import { UiLibPackage } from '@react-native-oh-tpl/react-native-ui-lib/ts';
 
-// V7.43.1
+// 0.77
 + import { UiLibPackage } from '@react-native-ohos/react-native-ui-lib/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
