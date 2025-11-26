@@ -32,20 +32,12 @@ Please refer to the Releases page of the third-party library for the correspondi
 #### **npm**
 
 ```bash
-# V2.0.1
-npm install @react-native-oh/react-native-create-thumbnail
-
-# V2.1.0
 npm install @react-native-ohos/react-native-create-thumbnail
 ```
 
 #### **yarn**
 
 ```bash
-# V2.0.1
-yarn add @react-native-oh/react-native-create-thumbnail
-
-# V2.1.0
 yarn add @react-native-ohos/react-native-create-thumbnail
 ```
 
