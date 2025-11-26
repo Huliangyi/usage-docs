@@ -20,7 +20,7 @@
 | 三方库版本 | 包名                                                    | 仓库地址 | 发布(Release) | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |  ---------- |  ---------- |
 | 1.1.8 | @react-native-oh-tpl/react-native-clippathview | [Github](https://github.com/react-native-oh-library/react-native-clippath/tree/capi)|[Github Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)|0.72       |
-| 1.1.9 | @react-native-ohos/react-native-clippathview           | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/tree/br_rnoh0.77) |[Gitcode Releases]() | 0.77       |
+| 1.2.0 | @react-native-ohos/react-native-clippathview           | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/tree/br_rnoh0.77) |[Gitcode Releases]() | 0.77       |
 
 ## 安装与使用
 
@@ -127,7 +127,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 
 ### 3.配置 CMakeLists 和引入 ClipPathViewPackage

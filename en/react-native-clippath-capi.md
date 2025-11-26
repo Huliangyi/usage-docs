@@ -19,7 +19,7 @@ The repository of this third-party library has been migrated to Gitcode and supp
 | Version | Package Name                                                    | Repository | Release | Support RN version |
 | ---------- | ------------------------------------------------------------ | ---------- |  ---------- |  ---------- |
 | 1.1.8 | @react-native-oh-tpl/react-native-clippathview | [Github](https://github.com/react-native-oh-library/react-native-clippath/tree/capi)|[Github Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)|0.72       |
-| 1.1.9 | @react-native-ohos/react-native-clippathview           | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/tree/br_rnoh0.77) |[Gitcode Releases]() | 0.77       |
+| 1.2.0 | @react-native-ohos/react-native-clippathview           | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/tree/br_rnoh0.77) |[Gitcode Releases]() | 0.77       |
 
 ## Installation and Usage
 
@@ -125,7 +125,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 
 ### 3. Configuring CMakeLists and Introducing ClipPathViewPackage
