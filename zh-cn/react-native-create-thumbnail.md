@@ -36,20 +36,12 @@
 #### **npm**
 
 ```bash
-# V2.0.1
-npm install @react-native-ohos/react-native-create-thumbnail
-
-# V2.1.0
 npm install @react-native-ohos/react-native-create-thumbnail
 ```
 
 #### **yarn**
 
 ```bash
-# V2.0.1
-yarn add @react-native-ohos/react-native-create-thumbnail
-
-# V2.1.0
 yarn add @react-native-ohos/react-native-create-thumbnail
 ```
 
@@ -190,16 +182,6 @@ Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_nati
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V2.0.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-create-thumbnail": "file:../../node_modules/@react-native-ohos/react-native-create-thumbnail/harmony/createThumbnail.har"
-  }
-```
-
-- V2.0.2
 
 ```json
 "dependencies": {
@@ -223,8 +205,6 @@ ohpm install
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V2.0.0
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -232,14 +212,6 @@ ohpm install
   }
 ```
 
-- V2.0.2
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-create-thumbnail": "file:../../node_modules/@react-native-ohos/react-native-create-thumbnail/harmony/createThumbnail"
-  }
-```
 
 打开终端，执行：
 
