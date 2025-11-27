@@ -182,7 +182,23 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 4. Configuring CMakeLists and Adding FileuploadPackage
+### 3.在 ArkTs 侧引入 FileUpLoadPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+  ...
++ import {FileUpLoadPackage} from '@react-native-ohos/react-native-fileupload/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new FileUpLoadPackage(ctx)
+  ];
+}
+```
+
+### 4.配置 CMakeLists 和引入 FileuploadPackage
 
 > [!TIP] This step is required for V0.77.
 

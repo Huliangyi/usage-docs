@@ -182,6 +182,22 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
+### 3. Importing FileUpLoadPackage on the ArkTS Side
+
+Open `entry/src/main/ets/RNPackagesFactory.ts` and add the following code:
+
+```diff
+  ...
++ import {FileUpLoadPackage} from '@react-native-ohos/react-native-fileupload/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new FileUpLoadPackage(ctx)
+  ];
+}
+```
+
 ### 4. Configuring CMakeLists and Adding FileuploadPackage
 
 > [!TIP] This step is required for V0.77.
