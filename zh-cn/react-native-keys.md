@@ -17,8 +17,14 @@
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-keys)
 
 ## 安装与使用
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 0.7.11      | [@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases) | 0.72       |
+|  0.8.0    | [@react-native-ohos/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases)      | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -29,13 +35,21 @@
 ####  npm
 
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/react-native-keys
+
+# 0.77
+npm install @react-native-ohos/react-native-keys
 ```
 
 #### yarn
 
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/react-native-keys
+
+# 0.77
+yarn add @react-native-ohos/react-native-keys
 ```
 
 <!-- tabs:end -->
@@ -44,7 +58,7 @@ yarn add @react-native-oh-tpl/react-native-keys
 
 >[!WARNING] 使用时 import 的库名不变。
 
-1. Create a new file keys.development.json in the root of your React Native app and add Envs in secure object for protected envs variables and add Envs in public for public usage this:
+1. 在 React Native 应用的根目录下创建一个名为 `keys.development.json` 的新文件，并在 secure 对象中添加需要保护的环境变量，在 public 对象中添加可供公开使用的环境变量，具体如下：
  
 ```json
 {
@@ -62,7 +76,7 @@ yarn add @react-native-oh-tpl/react-native-keys
 
 ```
 
-2. Use Public Keys & Secure Keys
+2. 使用公共密钥和安全密钥
 
 ``` js
 import Keys from 'react-native-keys';
@@ -106,10 +120,20 @@ Keys.secureFor('SECRET_KEY');
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+v0.7.11
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-keys": "file:../../node_modules/@react-native-oh-tpl/react-native-keys/harmony/rnoh_keys.har"
+  }
+```
+v0.8.0
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-keys": "file:../../node_modules/@react-native-ohos/react-native-keys/harmony/rnoh_keys.har"
   }
 ```
 
@@ -148,7 +172,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+// v0.77.11
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-keys/src/main/cpp" ./rnohkeys)
+// v0.8.0
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-keys/src/main/cpp" ./rnohkeys)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -191,7 +218,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+  // v0.7.11
 + import { RNKeysPackage } from '@react-native-oh-tpl/react-native-keys';
+  // v0.7.11
++ import { RNKeysPackage } from '@react-native-ohos/react-native-keys';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -230,7 +260,10 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-keys Releases](https://github.com/react-native-oh-library/react-native-keys/releases)
+在以下版本验证通过：
+
+1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
 
    
 ## API
@@ -242,9 +275,9 @@ ohpm install
 
 | Name            | Description          | Type     | Required | Platform    | HarmonyOS Support |
 |-----------------|----------------------|----------|----------|-------------|-------------------|
-| Keys attributes | Get public value     | object   | no       | iOS/Android | yes               |
-| Keys.publicKeys | Get all public value | function | no       | iOS/Android | yes               |
-| Keys.secureFor  | Get secret value     | function | no       | iOS/Android | yes               |
+| Keys attributes | 获取公共值           | object   | No       | iOS/Android | Yes               |
+| Keys.publicKeys | 获取所有公共值       | function | No       | iOS/Android | Yes               |
+| Keys.secureFor  | 获取密钥值           | function | No       | iOS/Android | Yes               |
 
 
 ## 遗留问题
