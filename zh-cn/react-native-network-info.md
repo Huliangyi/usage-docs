@@ -327,16 +327,17 @@ ohpm install
 
 > [!TIP]"HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-Name | Description | Type | Required | Platform | HarmonyOS   Support
--- | -- | -- | -- | -- | --
-getSSID | Get   SSID | Function | no | All | yes
-getBSSID | Get   BSSID | Function | no | All | yes
-getBroadcast | Get   Broadcast | Function | no | All | yes
-getIPAddress | Get   Local IP | Function | no | All | yes
-getIPV4Address | Get   IPv4 IP (priority: WiFi first, cellular second) | Function | no | All | yes
-getSubnet | Get   Subnet | Function | no | All | yes
-getGatewayIPAddress | Get   Default Gateway IP | Function | no | All | yes
-getFrequency | Get   frequency | Function | no | Android | yes
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| -- | -- | -- | -- | -- | -- |
+getSSID | 获取 SSID | function | no | All | yes |
+getBSSID | 获取 BSSID | function | no | All | yes |
+getBroadcast | 获取广播地址 | function | no | All | yes |
+getIPAddress | 获取本地 IP 地址 | function | no | All | yes |
+getIPV4Address | 获取 IPv4 IP 地址（优先 WiFi，其次蜂窝网络） | function | no | All | yes |
+getSubnet | 获取子网掩码 | function | no | All | yes |
+getGatewayIPAddress | 获取默认网关 IP 地址 | function | no | All | yes |
+getFrequency | 获取频率 | function | no | Android | yes | 
+getSignalStrength | 获取信号强度 | function | no | Android | yes |  
 
 ## 遗留问题
 

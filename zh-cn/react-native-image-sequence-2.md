@@ -302,7 +302,7 @@ Version >= @react-native-ohos/react-native-image-sequence-2@0.9.2，已支持 Au
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }

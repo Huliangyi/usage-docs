@@ -496,27 +496,27 @@ ohpm install
 
 | Name           | Description                                                  | Type     | Platform | Required    | HarmonyOS Support |
 | -------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| appendFile     | Append content to a file.                                    | Function | No       | iOS/Android | Yes               |
-| concatFiles    | Append a file to another file. Returns number of bytes written. | Function | No       | iOS/Android | Yes               |
-| cp             | Copy a file.                                                 | Function | No       | iOS/Android | Yes               |
-| cpAsset        | Copy a bundled asset file.                                   | Function | No       | iOS/Android | Yes               |
-| cpExternal     | Copy a file to an externally controlled location.            | Function | No       | iOS/Android | Yes               |
-| df             | Check device available space.                                | Function | No       | iOS/Android | Yes               |
-| exists         | Check if a path exists.                                      | Function | No       | iOS/Android | Yes               |
-| fetch          | Save a network request to a file.                            | Function | No       | iOS/Android | Yes               |
-| getAppGroupDir | Get the directory for your app group (iOS & MacOS only).     | Function | No       | iOS         | No                |
-| hash           | Hash the file content.                                       | Function | No       | iOS/Android | Yes               |
-| isDir          | Check if a path is a directory.                              | Function | No       | iOS/Android | Yes               |
-| ls             | List files in a directory.                                   | Function | No       | iOS/Android | Yes               |
-| mkdir          | Make a new directory.                                        | Function | No       | iOS/Android | Yes               |
-| mv             | Move a file.                                                 | Function | No       | iOS/Android | Yes               |
-| readFile       | Read the content of a file.                                  | Function | No       | iOS/Android | Yes               |
-| readFileChunk  | Read a chunk of the content of a file, starting from byte at offset, reading for length bytes. | Function | No       | iOS/Android | Yes               |
-| stat           | Read file metadata.                                          | Function | No       | iOS/Android | Yes               |
-| statDir        | Read metadata of all files in a directory.                   | Function | No       | iOS/Android | Yes               |
-| unlink         | Delete a file.                                               | Function | No       | iOS/Android | Yes               |
-| unzip          | Extract a zip archive.                                       | Function | No       | iOS/Android | Yes               |
-| writeFile      | Write content to a file.                                     | Function | No       | iOS/Android | Yes               |
+| appendFile     | 向文件追加内容                                               | Function | No       | iOS/Android | Yes               |
+| concatFiles    | 将一个文件追加到另一个文件，返回写入的字节数                 | Function | No       | iOS/Android | Yes               |
+| cp             | 复制文件                                                     | Function | No       | iOS/Android | Yes               |
+| cpAsset        | 复制捆绑的资源文件                                           | Function | No       | iOS/Android | Yes               |
+| cpExternal     | 将文件复制到外部控制的位置                                   | Function | No       | iOS/Android | Yes               |
+| df             | 检查设备可用空间                                             | Function | No       | iOS/Android | Yes               |
+| exists         | 检查路径是否存在                                             | Function | No       | iOS/Android | Yes               |
+| fetch          | 将网络请求保存到文件                                         | Function | No       | iOS/Android | Yes               |
+| getAppGroupDir | 获取应用组目录（仅限 iOS 和 MacOS）                          | Function | No       | iOS         | No                |
+| hash           | 对文件内容进行哈希计算                                       | Function | No       | iOS/Android | Yes               |
+| isDir          | 检查路径是否为目录                                           | Function | No       | iOS/Android | Yes               |
+| ls             | 列出目录中的文件                                             | Function | No       | iOS/Android | Yes               |
+| mkdir          | 创建新目录                                                   | Function | No       | iOS/Android | Yes               |
+| mv             | 移动文件                                                     | Function | No       | iOS/Android | Yes               |
+| readFile       | 读取文件内容                                                 | Function | No       | iOS/Android | Yes               |
+| readFileChunk  | 读取文件的一部分内容，从偏移量字节开始，读取指定长度的字节  | Function | No       | iOS/Android | Yes               |
+| stat           | 读取文件元数据                                               | Function | No       | iOS/Android | Yes               |
+| statDir        | 读取目录中所有文件的元数据                                   | Function | No       | iOS/Android | Yes               |
+| unlink         | 删除文件                                                     | Function | No       | iOS/Android | Yes               |
+| unzip          | 解压 ZIP 压缩包                                              | Function | No       | iOS/Android | Yes               |
+| writeFile      | 将内容写入文件                                               | Function | No       | iOS/Android | Yes               |
 
 ## 遗留问题
 

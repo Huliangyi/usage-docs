@@ -138,7 +138,7 @@ Open entry/oh-package.json5 file and add the following dependencies:
   }
 ```
 
-Click the sync button in the upper right corner.
+Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 

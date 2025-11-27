@@ -159,7 +159,7 @@ Method 2: Directly link to the source code.
 
 ### 3.Configuring CMakeLists and Introducing RNThemeControlPackage
 
-> [!TIP] V6.1.0 requires configuring CMakeLists and introducing RNThemeControlPackage.
+> [!TIP] V6.1.1 requires configuring CMakeLists and introducing RNThemeControlPackage.
 
 Open `entry/src/main/cpp/CMakeLists.txt`， and add:
 
@@ -258,7 +258,7 @@ export default class MyAbilityStage extends AbilityStage {
 Open the `entry/src/main/ets/abilityStage/MyAbilityStage.ets` file and add the following code:
 
 ```diff
-+ import {RNAbility} from 'rnoh';
++ import {RNAbility} from '@rnoh/react-native-openharmony';
 + import Want from '@ohos.app.ability.Want';
 + import { RNThemeControlModule } from '@react-native-ohos/react-native-theme-control';
     .....

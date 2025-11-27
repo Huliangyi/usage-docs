@@ -290,9 +290,9 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 | 描述 | 类型 | 是否必填 | 平台 | HarmonyOS 支持  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| upload | File upload  | void  | yes | iOS/Android  | yes     |
+| upload | 文件上传  | void  | yes | iOS/Android  | yes     |
 
 ## 遗留问题
 

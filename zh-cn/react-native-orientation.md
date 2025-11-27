@@ -237,7 +237,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+> 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 打开终端，执行：
 

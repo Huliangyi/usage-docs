@@ -255,17 +255,17 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| systemName  | System Name | string  | no | All | yes |
-| systemVersion  | System Version | string  | no | All | yes |
-| applicationName  | Application Name | string  | no | All | yes |
-| applicationVersion  | Application Version | string  | no | All | yes |
-| buildNumber  | Build Number | string  | no | All | yes |
-| darwinVersion  | Darwin Version | string  | no | iOS | no |
-| cfnetworkVersion  | Cfnetwork Version | string  | no | iOS | no |
-| modelName  | Model Name | string  | no | iOS | no |
-| deviceName  | Device Name | string  | no | iOS | no |
+| systemName  | 系统名称 | string  | no | All | yes |
+| systemVersion  | 系统版本 | string  | no | All | yes |
+| applicationName  | 应用名称 | string  | no | All | yes |
+| applicationVersion  | 应用版本 | string  | no | All | yes |
+| buildNumber  | 构建编号 | string  | no | All | yes |
+| darwinVersion  | Darwin 版本 | string  | no | iOS | no |
+| cfnetworkVersion  | Cfnetwork 版本 | string  | no | iOS | no |
+| modelName  | 型号名称 | string  | no | iOS | no |
+| deviceName  | 设备名称 | string  | no | iOS | no |
 
-## API
+## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -273,8 +273,8 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| getUserAgent | Get user agent synchronously | string | no | All | yes |
-| getWebViewUserAgent | Get user agent asynchronously  | Promise | no | All | yes |
+| getUserAgent | 同步获取用户代理 | string | no | All | yes |
+| getWebViewUserAgent | 异步获取用户代理 | Promise | no | All | yes |
 
 ## 遗留问题
 
