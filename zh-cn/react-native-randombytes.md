@@ -38,13 +38,21 @@
 ####  npm
 
 ```bash
-npm install @react-native-ohos/react-native-randombytes
+# 0.72
+npm install @react-native-ohos/react-native-randombytes@3.6.2
+
+# 0.77
+npm install @react-native-ohos/react-native-randombytes@3.6.3
 ```
 
 #### yarn
 
 ```bash
-yarn add @react-native-ohos/react-native-randombytes
+# 0.72
+yarn add @react-native-ohos/react-native-randombytes@3.6.2
+
+# 0.77
+yarn add @react-native-ohos/react-native-randombytes@3.6.3
 ```
 
 <!-- tabs:end -->
@@ -213,6 +221,7 @@ ohpm install
 
 本文档内容基于以下版本验证通过：
 1. RNOH: 0.72.20-CAPI; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## API
 
@@ -224,8 +233,8 @@ ohpm install
 
 | Name           | Description                   | Type | Required | Platform    | HarmonyOS Support |
 |----------------|-------------------------------| -- | -------- | ----------- | ----------------- |
-| randombytes    | generate secure random numbers. | function | No       | IOS/Android | yes               |
-| seedSJCL       | Add entropy to the pools.       | function | No       | IOS/Android | yes               |
+| randombytes    | 生成安全的随机数 | function | No       | IOS/Android | yes               |
+| seedSJCL       | 向池子中添加熵       | function | No       | IOS/Android | yes               |
 
 
 ## 其他

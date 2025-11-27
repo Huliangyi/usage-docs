@@ -38,13 +38,21 @@ Go to the project directory and execute the following instruction:
 ####  npm
 
 ```bash
-npm install @react-native-ohos/react-native-randombytes
+# 0.72
+npm install @react-native-ohos/react-native-randombytes@3.6.2
+
+# 0.77
+npm install @react-native-ohos/react-native-randombytes@3.6.3
 ```
 
 #### yarn
 
 ```bash
-yarn add @react-native-ohos/react-native-randombytes
+# 0.72
+yarn add @react-native-ohos/react-native-randombytes@3.6.2
+
+# 0.77
+yarn add @react-native-ohos/react-native-randombytes@3.6.3
 ```
 
 <!-- tabs:end -->
@@ -208,6 +216,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 This document is verified based on the following versions:
 1. RNOH: 0.72.20-CAPI; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## API
 
