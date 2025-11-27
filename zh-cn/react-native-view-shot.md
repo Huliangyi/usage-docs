@@ -3,20 +3,15 @@
 <p align="center">
   <h1 align="center"> <code>react-native-view-shot</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/gre/react-native-view-shot">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-        <a href="https://github.com/gre/react-native-view-shot/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-view-shot)
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
+| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
+| 3.8.0 | @react-native-oh-tpl/react-native-view-shot  | [Github](https://github.com/react-native-oh-library/react-native-view-shot) | [Github Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) | 0.72  |
+| 3.9.0 | @react-native-ohos/react-native-view-shot  | [Github](https://github.com/react-native-oh-library/react-native-view-shot) | [Github Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) | 0.77  |
 
 ## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +20,21 @@
 #### **npm**
 
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/react-native-view-shot
+
+#0.77
+npm install @react-native-ohos/react-native-view-shot
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/react-native-view-shot
+
+#0.77
+yarn add @react-native-ohos/react-native-view-shot
 ```
 
 <!-- tabs:end -->
@@ -241,9 +244,9 @@ ohpm install
 
 ### 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/view-shot Releases](https://github.com/react-native-oh-library/react-native-view-shot/releases)
+本文档内容基于以下版本验证通过：
+1. RNOH：0.72.31; SDK：HarmonyOS NEXT Developer Beta6 SDK; IDE: DevEco Studio: 5.0.3.810; ROM：3.0.0.66;
+2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
 ## 属性
 
@@ -263,13 +266,13 @@ ohpm install
 
 | Name                     | Description                                                  | Type                                 | Required | Platform     | HarmonyOS Support |
 | ------------------------ | ------------------------------------------------------------ | ------------------------------------ | -------- | ------------ | ----------------- |
-| fileName                 | the file name of the file. Must be at least 3 characters long. | string                               | no       | Android, iOS | yes               |
-| width / height           | the width and height of the final image (resized from the View bound. don't provide it if you want the original pixel size). | number                               | no       | Android, iOS | yes               |
-| quality                  | the quality. 0.0 - 1.0 (default). (only available on lossy formats like jpg) | number                               | no       | Android, iOS | yes               |
-| format                   | either png or jpg. Defaults to png.                          | string                               | no       | Android, iOS | yes               |
-| result                   | the method you want to use to save the snapshot, one of:<br/>"tmpfile" (default): save to a temporary file (that will only exist for as long as the app is running).<br/>"base64": encode as base64 and returns the raw string. Use only with small images as this may result of lags (the string is sent over the bridge). N.B. This is not a data uri, use data-uri instead.<br/>"data-uri": same as base64 but also includes the Data URI scheme header. | ( 'tmpfile' \|'base64' \|'data-uri') | no       | Android, iOS | yes               |
-| snapshotContentContainer | if true and when view is a ScrollView, the "content container" height will be evaluated instead of the container height. | boolean                              | no       | Android, iOS | no                |
-| useRenderInContext       | change the iOS snapshot strategy to use method renderInContext instead of drawViewHierarchyInRect which may help for some use cases. | boolean                              | no       | Android, iOS | no                |
+| fileName                 | 文件的名称。必须至少包含3个字符。 | string                               | no       | Android, iOS | yes               |
+| width / height           | 最终图像的宽度和高度（从视图边界调整大小。如果需要原始像素大小，请不要提供此参数）。 | number                               | no       | Android, iOS | yes               |
+| quality                  | 质量。0.0 - 1.0（默认值）。（仅在jpg等有损格式中可用） | number                               | no       | Android, iOS | yes               |
+| format                   | png或jpg格式。默认为png。                          | string                               | no       | Android, iOS | yes               |
+| result                   | 保存快照的方法，可选值：<br/>"tmpfile"（默认）：保存到临时文件（应用程序运行期间存在）。<br/>"base64"：编码为base64并返回原始字符串。仅适用于小图像，因为这可能导致延迟（字符串通过桥接发送）。注意：这不是数据URI，请改用data-uri。<br/>"data-uri"：与base64相同，但还包括数据URI方案头。 | ( 'tmpfile' \|'base64' \|'data-uri') | no       | Android, iOS | yes               |
+| snapshotContentContainer | 如果为true且视图为ScrollView，则会评估"内容容器"的高度而不是容器高度。 | boolean                              | no       | Android, iOS | no                |
+| useRenderInContext       | 更改iOS快照策略，使用renderInContext方法代替drawViewHierarchyInRect，这可能有助于某些用例。 | boolean                              | no       | Android, iOS | no                |
 
 ## API
 

@@ -6,12 +6,14 @@
 
 本项目基于 [react-native-audio@4.2.2](https://github.com/jsierles/react-native-audio/tree/v4.2.2) 开发。
 
-该第三方库的仓库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-audio`，具体版本所属关系如下：
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 4.2.2@deprecated | @react-native-oh-library/react-native-audio  | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-audio) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-audio/releases) |
-| > 4.2.2                        | @react-native-ohos/react-native-audio | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-audio) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/releases) |
+| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
+| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |------------|
+| <= 4.2.2@deprecated | @react-native-oh-library/react-native-audio  | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-audio) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-audio/releases) | 0.72       |
+| 4.2.3 | @react-native-ohos/react-native-audio  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-audio) | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/releases) | 0.72       |
+| 4.3.0                        | @react-native-ohos/react-native-audio | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-audio) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/releases) | 0.77       |
+
 
 ## 安装与使用
 
@@ -307,7 +309,9 @@ ohpm install
 
 ### 3.1 兼容性
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-audio Releases](https://gitee.com/openharmony-sig/rntpc_react-native-audio/releases)
+本文档内容基于以下版本验证通过：
+1. RNOH：0.72.33; SDK：HarmonyOS NEXT Beta1 SDK; IDE: DevEco Studio: 5.0.3.805; ROM：NEXT.0.0.71;
+2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
 ## 4. API
 
@@ -317,13 +321,13 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| requestAuthorization  | Request microphone permission  | function  | no | Android/IOS | yes |
-| checkAuthorizationStatus  | Check authorization status  | function  | no | Android/IOS | yes |
-| prepareRecordingAtPath  | Initialize recording instance parameters  | function  | no | Android/IOS | yes |
-| startRecording  | start recording   | function  | no | Android/IOS | yes |
-| pauseRecording  | Pause recording  | function  | no | Android/IOS | yes |
-| resumeRecording  | Resume recording  | function  | no | Android/IOS | yes |
-| stopRecording  | stop recording   | function  | no | Android/IOS | yes |
+| requestAuthorization  | 请求麦克风权限  | function  | no | Android/IOS | yes |
+| checkAuthorizationStatus  | 检查授权状态  | function  | no | Android/IOS | yes |
+| prepareRecordingAtPath  | 初始化录制实例参数  | function  | no | Android/IOS | yes |
+| startRecording  | 开始录制   | function  | no | Android/IOS | yes |
+| pauseRecording  | 暂停录制  | function  | no | Android/IOS | yes |
+| resumeRecording  | 恢复录制  | function  | no | Android/IOS | yes |
+| stopRecording  | 停止录制   | function  | no | Android/IOS | yes |
 
 ## 5. 遗留问题
 
