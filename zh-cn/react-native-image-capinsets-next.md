@@ -328,8 +328,8 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| source  | Image source data         | [ImageSource](https://reactnative.cn/docs/next/image#imagesource)  | yes | All      | yes |
-| capInsets  | When the image is scaled, the size of the corners specified by the capInsets is fixed without scaling, while the rest of the middle and sides are stretched. This is useful for making variable-size rounded button shadows and other resources         | [Rect](https://reactnative.cn/docs/next/rect)   | no | All      | yes |
+| source  | 图像源数据         | [ImageSource](https://reactnative.cn/docs/next/image#imagesource)  | yes | All      | yes |
+| capInsets  | 当图像被缩放时，由capInsets指定的角部尺寸固定不变而不进行缩放，而中间和边缘的其余部分会被拉伸。这对于制作可变尺寸的圆角按钮阴影和其他资源非常有用         | [Rect](https://reactnative.cn/docs/next/rect)   | no | All      | yes |
 
 ## 其他
 
