@@ -159,7 +159,7 @@ Method 2: Directly link to the source code.
 
 ### 3.Configuring CMakeLists and Introducing RNThemeControlPackage
 
-> [!TIP] V6.1.1 requires configuring CMakeLists and introducing RNThemeControlPackage.
+> [!TIP] V6.0.2 requires configuring CMakeLists and introducing RNThemeControlPackage.
 
 Open `entry/src/main/cpp/CMakeLists.txt`， and add:
 
@@ -319,14 +319,16 @@ To use this repository, you need to use the correct React-Native and RNOH versio
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| `SystemBars`          | Setting the System Status Bar                                | Components | No       | IOS/Android | Yes               |
-| `NavigationBar`       | Setting the Navigation Bar                                   | Components | No       | Android     | No                |
-| `AppBackground`       | Sets the background color of the UIApplication window (iOS) or the current Activity (Android). | Components | No       | IOS/Android | Yes               |
-| `setNavbarAppearance` | Set the appearance of the navigation bar imperatively        | Function   | No       | Android     | No                |
-| `setAppBackground`    | Set background color                                         | Function   | No       | IOS/Android | Yes               |
-| `setThemePreference`  | Set the theme                                                | Function   | No       | IOS/Android | Yes               |
-| `getThemePreference`  | Get Subject                                                  | Function   | No       | IOS/Android | Yes               |
-| `useThemePreference`  | A React hook that returns the current theme preference, which might be dark, light (if you have set the theme before by calling setAppearance) or system. | Function   | No       | IOS/Android | Yes               |
+| Name                | Description                                                                                                                                               | Type       | Required | Platform    | HarmonyOS Support |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------- | ----------- | ----------------- |
+| SystemBars          | Setting the System Status Bar                                                                                                                             | Components | No       | IOS/Android | Yes               |
+| NavigationBar       | Setting the Navigation Bar                                                                                                                                | Components | No       | Android     | No                |
+| AppBackground       | Sets the background color of the UIApplication window (iOS) or the current Activity (Android).                                                            | Components | No       | IOS/Android | Yes               |
+| setNavbarAppearance | Set the appearance of the navigation bar imperatively                                                                                                     | Function   | No       | Android     | No                |
+| setAppBackground    | Set background color                                                                                                                                      | Function   | No       | IOS/Android | Yes               |
+| setThemePreference  | Set the theme                                                                                                                                             | Function   | No       | IOS/Android | Yes               |
+| getThemePreference  | Get Subject                                                                                                                                               | Function   | No       | IOS/Android | Yes               |
+| useThemePreference  | A React hook that returns the current theme preference, which might be dark, light (if you have set the theme before by calling setAppearance) or system. | Function   | No       | IOS/Android | Yes               |
 
 ## Known Issues
 

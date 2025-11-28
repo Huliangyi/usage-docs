@@ -163,7 +163,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNThemeControlPackage
 
-> [!TIP] V6.1.1 需要配置 CMakeLists 和引入 RNThemeControlPackage。
+> [!TIP] V6.0.2 需要配置 CMakeLists 和引入 RNThemeControlPackage。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
