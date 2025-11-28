@@ -25,7 +25,7 @@
 |-------| ------------------------------------------------------------ | ---------- |
 | 3.6.1@deprecated | [@react-native-oh-tpl/react-native-randombytes Releases(deprecated)](https://github.com/react-native-oh-library/react-native-randombytes/releases) | 0.72       |
 | 3.6.2 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.72       |
-| 3.6.3 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.77       |
+| 3.7.0 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -38,21 +38,13 @@
 ####  npm
 
 ```bash
-# 0.72
-npm install @react-native-ohos/react-native-randombytes@3.6.2
-
-# 0.77
-npm install @react-native-ohos/react-native-randombytes@3.6.3
+npm install @react-native-ohos/react-native-randombytes
 ```
 
 #### yarn
 
 ```bash
-# 0.72
-yarn add @react-native-ohos/react-native-randombytes@3.6.2
-
-# 0.77
-yarn add @react-native-ohos/react-native-randombytes@3.6.3
+yarn add @react-native-ohos/react-native-randombytes
 ```
 
 <!-- tabs:end -->
@@ -208,16 +200,6 @@ ohpm install
 ## 约束与限制
 
 ### 兼容性
-
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-|-------| ------------------------------------------------------------ | ---------- |
-| 3.6.1@deprecated | [@react-native-oh-tpl/react-native-randombytes Releases(deprecated)](https://github.com/react-native-oh-library/react-native-randombytes/releases) | 0.72       |
-| 3.6.2 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.72       |
-| 3.6.3 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.77       |
 
 本文档内容基于以下版本验证通过：
 1. RNOH: 0.72.20-CAPI; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
