@@ -20,8 +20,9 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 3.1.0      | [@react-native-oh-tpl/react-native-file-access Releases](https://github.com/react-native-oh-library/react-native-file-access/releases) | 0.72       |
-| 3.1.2      | [@react-native-ohos/react-native-file-access Releases]()     | 0.77       |
+| 3.1.1@deprecated   | [@react-native-oh-tpl/react-native-file-access Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-access/releases) | 0.72       |
+| 3.1.2              | [@react-native-ohos/react-native-file-access Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-access/releases)     | 0.72       |
+| 3.2.0              | [@react-native-ohos/react-native-file-access Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-access/releases)     | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,20 +33,12 @@
 #### **npm**
 
 ```bash
-# V3.1.0
-npm install @react-native-oh-tpl/react-native-file-access
-
-# V3.1.2
 npm install @react-native-ohos/react-native-file-access
 ```
 
 #### **yarn**
 
 ```bash
-# V3.1.0
-yarn add @react-native-oh-tpl/react-native-file-access
-
-# V3.1.2
 yarn add @react-native-ohos/react-native-file-access
 ```
 
@@ -264,8 +257,8 @@ function FileAccessDemo() {
           <Text style={{ flex: 1 }}>FileAccess.df()</Text>
           <Button title="运行" color="#841584" onPress={df}></Button>
         </View>
-        <Text>可用空间：{freeSize ? (freeSize / (1024 * 1024 * 1024)).toFixed(2) : ''}GB</Text>
-        <Text>总空间：{totalSize ? (totalSize / (1024 * 1024 * 1024)).toFixed(2) : ''}GB</Text>
+        <Text>可用空间：{freeSize ? (freeSize / (1000 * 1000 * 1000)).toFixed(2) : ''}GB</Text>
+        <Text>总空间：{totalSize ? (totalSize / (1000 * 1000 * 1000)).toFixed(2) : ''}GB</Text>
       </View>
       <View style={{ height: 'auto', backgroundColor: "#FFF", marginTop: 6 }}>
         <View style={styles.baseArea}>
@@ -331,13 +324,15 @@ export default FileAccessDemo
 
 ## 使用 Codegen 
 
-> [!] V3.1.2 不需要执行 Codegen。
+Version >= @react-native-ohos/react-native-file-access@3.1.2，已适配codegen-lib生成桥接代码。
 
 本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen 文档](/zh-cn/codegen.md)。
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/react-native-file-access@3.1.2，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -364,17 +359,6 @@ export default FileAccessDemo
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
-- V3.1.0
-
-```json
-"dependencies": {
-     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-     "@react-native-oh-tpl/react-native-file-access": "file:../../node_modules/@react-native-oh-tpl/react-native-file-access/harmony/file_access.har"
-  }
-```
-
-- V3.1.2
 
 ```json
 "dependencies": {
@@ -468,10 +452,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-# V3.1.0
-+ import { RNFileAccessPackage } from '@react-native-oh-tpl/react-native-file-access/ts';
-
-# V3.1.2
 + import { RNFileAccessPackage } from '@react-native-ohos/react-native-file-access/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -501,12 +481,10 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+在以下版本验证通过：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 3.1.0      | [@react-native-oh-tpl/react-native-file-access Releases](https://github.com/react-native-oh-library/react-native-file-access/releases) | 0.72       |
-| 3.1.2      | [@react-native-ohos/react-native-file-access Releases]()     | 0.77       |
+1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## API
 
@@ -518,27 +496,27 @@ ohpm install
 
 | Name           | Description                                                  | Type     | Platform | Required    | HarmonyOS Support |
 | -------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| appendFile     | Append content to a file.                                    | Function | No       | iOS/Android | Yes               |
-| concatFiles    | Append a file to another file. Returns number of bytes written. | Function | No       | iOS/Android | Yes               |
-| cp             | Copy a file.                                                 | Function | No       | iOS/Android | Yes               |
-| cpAsset        | Copy a bundled asset file.                                   | Function | No       | iOS/Android | Yes               |
-| cpExternal     | Copy a file to an externally controlled location.            | Function | No       | iOS/Android | Yes               |
-| df             | Check device available space.                                | Function | No       | iOS/Android | Yes               |
-| exists         | Check if a path exists.                                      | Function | No       | iOS/Android | Yes               |
-| fetch          | Save a network request to a file.                            | Function | No       | iOS/Android | Yes               |
-| getAppGroupDir | Get the directory for your app group (iOS & MacOS only).     | Function | No       | iOS         | No                |
-| hash           | Hash the file content.                                       | Function | No       | iOS/Android | Yes               |
-| isDir          | Check if a path is a directory.                              | Function | No       | iOS/Android | Yes               |
-| ls             | List files in a directory.                                   | Function | No       | iOS/Android | Yes               |
-| mkdir          | Make a new directory.                                        | Function | No       | iOS/Android | Yes               |
-| mv             | Move a file.                                                 | Function | No       | iOS/Android | Yes               |
-| readFile       | Read the content of a file.                                  | Function | No       | iOS/Android | Yes               |
-| readFileChunk  | Read a chunk of the content of a file, starting from byte at offset, reading for length bytes. | Function | No       | iOS/Android | Yes               |
-| stat           | Read file metadata.                                          | Function | No       | iOS/Android | Yes               |
-| statDir        | Read metadata of all files in a directory.                   | Function | No       | iOS/Android | Yes               |
-| unlink         | Delete a file.                                               | Function | No       | iOS/Android | Yes               |
-| unzip          | Extract a zip archive.                                       | Function | No       | iOS/Android | Yes               |
-| writeFile      | Write content to a file.                                     | Function | No       | iOS/Android | Yes               |
+| appendFile     | 向文件追加内容                                               | Function | No       | iOS/Android | Yes               |
+| concatFiles    | 将一个文件追加到另一个文件，返回写入的字节数                 | Function | No       | iOS/Android | Yes               |
+| cp             | 复制文件                                                     | Function | No       | iOS/Android | Yes               |
+| cpAsset        | 复制捆绑的资源文件                                           | Function | No       | iOS/Android | Yes               |
+| cpExternal     | 将文件复制到外部控制的位置                                   | Function | No       | iOS/Android | Yes               |
+| df             | 检查设备可用空间                                             | Function | No       | iOS/Android | Yes               |
+| exists         | 检查路径是否存在                                             | Function | No       | iOS/Android | Yes               |
+| fetch          | 将网络请求保存到文件                                         | Function | No       | iOS/Android | Yes               |
+| getAppGroupDir | 获取应用组目录（仅限 iOS 和 MacOS）                          | Function | No       | iOS         | No                |
+| hash           | 对文件内容进行哈希计算                                       | Function | No       | iOS/Android | Yes               |
+| isDir          | 检查路径是否为目录                                           | Function | No       | iOS/Android | Yes               |
+| ls             | 列出目录中的文件                                             | Function | No       | iOS/Android | Yes               |
+| mkdir          | 创建新目录                                                   | Function | No       | iOS/Android | Yes               |
+| mv             | 移动文件                                                     | Function | No       | iOS/Android | Yes               |
+| readFile       | 读取文件内容                                                 | Function | No       | iOS/Android | Yes               |
+| readFileChunk  | 读取文件的一部分内容，从偏移量字节开始，读取指定长度的字节  | Function | No       | iOS/Android | Yes               |
+| stat           | 读取文件元数据                                               | Function | No       | iOS/Android | Yes               |
+| statDir        | 读取目录中所有文件的元数据                                   | Function | No       | iOS/Android | Yes               |
+| unlink         | 删除文件                                                     | Function | No       | iOS/Android | Yes               |
+| unzip          | 解压 ZIP 压缩包                                              | Function | No       | iOS/Android | Yes               |
+| writeFile      | 将内容写入文件                                               | Function | No       | iOS/Android | Yes               |
 
 ## 遗留问题
 

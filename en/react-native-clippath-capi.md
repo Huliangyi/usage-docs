@@ -18,11 +18,11 @@ The repository of this third-party library has been migrated to Gitcode and supp
 
 | Version | Package Name                                                    | Repository | Release | Support RN version |
 | ---------- | ------------------------------------------------------------ | ---------- |  ---------- |  ---------- |
-| 1.1.8 | @react-native-oh-tpl/react-native-clippathview | [Github](https://github.com/react-native-oh-library/react-native-clippath/tree/capi)|[Github Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)|0.72       |
+| 1.1.8@deprecated | @react-native-oh-tpl/react-native-clippathview | [Github](https://github.com/react-native-oh-library/react-native-clippath/tree/capi)|[Github Releases](https://github.com/react-native-oh-library/react-native-clippath/releases)|0.72       |
+| 1.9.0 | @react-native-ohos/react-native-clippathview           | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/tree/br_rnoh0.77) |[Gitcode Releases]() | 0.77       |
 | 1.2.0 | @react-native-ohos/react-native-clippathview           | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/tree/br_rnoh0.77) |[Gitcode Releases]() | 0.77       |
 
 ## Installation and Usage
-
 
 Go to the project directory and execute the following instruction:
 
@@ -31,6 +31,7 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+
 # 0.72
 npm install @react-native-oh-tpl/react-native-clippathview
 
@@ -41,6 +42,7 @@ npm install @react-native-ohos/react-native-clippathview
 #### **yarn**
 
 ```bash
+
 # 0.72
 yarn add @react-native-oh-tpl/react-native-clippathview
 
@@ -77,7 +79,9 @@ export default function index() {
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+Version >= @react-native-ohos/react-native-clippathview@1.1.9 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -96,6 +100,8 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 Currently, two methods are available:
 
+- Use the HAR file.
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -143,10 +149,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_END: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# 0.72
++ # 0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-clippathview/src/main/cpp" ./clippath)
 
-# 0.77
++ # 0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-clippathview/src/main/cpp" ./clippath)
 # RNOH_END: manual_package_linking_1
 
@@ -217,10 +223,11 @@ Then build and run the code.
 
 ### Compatibility
 
-The content of this document has been verified based on the following version：
+The following combinations have been verified:
 
-1、RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); IDE: DevEco Studio 5.1.1.830; ROM: 6.0.0.112 SP12;  
-2、RNOH: 0.77.18; SDK: HarmonyOS-5.1.1.208(API19); IDE: DevEco Studio 5.1.1.830; ROM: 6.0.0.112 SP12;
+1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); IDE: DevEco Studio 5.1.1.830; ROM: 6.0.0.112 SP12; 
+2. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+3. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## Properties 
 

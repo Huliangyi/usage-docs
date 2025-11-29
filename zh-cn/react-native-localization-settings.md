@@ -17,7 +17,15 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-localization-settings Releases](https://github.com/react-native-oh-library/react-native-localization-settings/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.0.2@deprecated     | [@react-native-oh-tpl/react-native-localization-settings Releases(deprecated)](https://github.com/react-native-oh-library/react-native-localization-settings/releases) | 0.72       |
+| 1.0.3      | [@react-native-ohos/react-native-localization-settings Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-localization-settings/releases) | 0.72       |
+| 1.2.1      | [@react-native-ohos/react-native-localization-settings Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-localization-settings/releases) | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -26,13 +34,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-localization-settings
+npm install @react-native-ohos/react-native-localization-settings
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-localization-settings
+yarn add @react-native-ohos/react-native-localization-settings
 ```
 
 <!-- tabs:end -->
@@ -117,11 +125,15 @@ const styles = StyleSheet.create({
 
 ## 使用 Codegen
 
+Version >= @react-native-ohos/react-native-localization-settings@1.0.3，已适配codegen-lib生成桥接代码。
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/react-native-localization-settings@1.0.3，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -152,7 +164,7 @@ const styles = StyleSheet.create({
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-localization-settings": "file:../../node_modules/@react-native-oh-tpl/react-native-localization-settings/harmony/localization_settings.har"
+    "@react-native-ohos/react-native-localization-settings": "file:../../node_modules/@react-native-ohos/react-native-localization-settings/harmony/localization_settings.har"
   }
 ```
 
@@ -175,7 +187,7 @@ ohpm install
 
 ```diff
   ...
-+ import {RNLocalizationSettingsPackage} from '@react-native-oh-tpl/react-native-localization-settings/ts';
++ import {RNLocalizationSettingsPackage} from '@react-native-ohos/react-native-localization-settings/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -204,7 +216,8 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-localization-settings Releases](https://github.com/react-native-oh-tpl/react-native-localization-settings/releases)
+1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## 静态方法
 
@@ -214,11 +227,11 @@ ohpm install
 
 > [!TIP] 在设置改变语言之前，确保手机系统添加相应语言
 
-| Name                       | Description                           | Type     | Required | Platform    | HarmonyOS Support |
-| -------------------------- | ------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| I18nLanguageDetectorModule | i18next language detector             | function | no       | iOS/Android | yes               |
-| getLanguage()              | Function to get current language.     | function | no       | iOS/Android | yes               |
-| setLanguage()              | Function to set the current language. | function | no       | iOS/Android | yes               |
+| Name                       | Description | Type     | Required | Platform    | HarmonyOS Support |
+| -------------------------- |-------------| -------- | -------- | ----------- | ----------------- |
+| I18nLanguageDetectorModule | i18next语言检测器 | function | no       | iOS/Android | yes               |
+| getLanguage()              | 获取当前语言      | function | no       | iOS/Android | yes               |
+| setLanguage()              | 设置当前语言      | function | no       | iOS/Android | yes               |
 
 ## 遗留问题
 

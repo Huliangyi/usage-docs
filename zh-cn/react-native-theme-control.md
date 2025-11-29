@@ -20,8 +20,9 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 6.0.1      | [@react-native-oh-tpl/react-native-theme-control/Releases](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-theme-control%2Freleases) | 0.72       |
-| 6.1.0      | [@react-native-ohos/react-native-theme-control/Releases]()   | 0.77       |
+| 6.0.1@deprecated     | [@react-native-oh-tpl/react-native-theme-control Releases(deprecated)](https://github.com/react-native-oh-library/react-native-theme-control/releases) | 0.72       |
+| 6.0.2      | [@react-native-ohos/react-native-theme-control Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-theme-control/releases) | 0.72       |
+| 6.1.1      | [@react-native-ohos/react-native-theme-control Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-theme-control/releases) | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,20 +33,12 @@
 #### **npm**
 
 ```bash
-# V6.0.1
-npm install @react-native-oh-tpl/react-native-theme-control
-
-# V6.1.0
 npm install @react-native-ohos/react-native-theme-control
 ```
 
 #### **yarn**
 
 ```bash
-# V6.0.1
-yarn add @react-native-oh-tpl/react-native-theme-control
-
-# V6.1.0
 yarn add @react-native-ohos/react-native-theme-control
 ```
 
@@ -112,13 +105,15 @@ export function SimpleScreen() {
 
 ## 使用 Codegen
 
-> [!TIP] V6.1.0 不需要执行 Codegen。
+Version >= @react-native-ohos/react-native-theme-control@6.0.2，已适配codegen-lib生成桥接代码。
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/react-native-theme-control@6.0.2，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -146,17 +141,6 @@ export function SimpleScreen() {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- V6.0.1
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-theme-control": "file:../../node_modules/@react-native-oh-tpl/react-native-theme-control/harmony/themecontrol.har"
-  }
-```
-
-- V6.1.0
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -179,7 +163,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNThemeControlPackage
 
-> [!TIP] V6.1.0 需要配置 CMakeLists 和引入 RNThemeControlPackage。
+> [!TIP] V6.0.2 需要配置 CMakeLists 和引入 RNThemeControlPackage。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -236,10 +220,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-// V6.0.1
-+ import { RNThemeControlPackage } from '@react-native-oh-tpl/react-native-theme-control/ts'
-
-// V6.1.0
 + import { RNThemeControlPackage } from '@react-native-ohos/react-native-theme-control/ts'
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -250,7 +230,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5.在 entry/src/main/ets/abilityStage 新建 MyAbilityStage.ets
+### 5.在 `entry/src/main/ets/abilityStage` 新建 `MyAbilityStage.ets`
 
 打开 `entry/src/main/ets/abilityStage/MyAbilityStage.ets`，添加：
 
@@ -284,12 +264,8 @@ export default class MyAbilityStage extends AbilityStage {
 ```diff
 + import {RNAbility} from '@rnoh/react-native-openharmony';
 + import Want from '@ohos.app.ability.Want';
-// V6.0.1
-+ import { RNThemeControlModule } from '@react-native-oh-tpl/react-native-theme-control';
-
-// V6.1.0
 + import { RNThemeControlModule } from '@react-native-ohos/react-native-theme-control';
-
+    .....
 +  export default class EntryAbility extends RNAbility {
 +    onCreate(want: Want): void {
 +    super.onCreate(want);
@@ -338,12 +314,8 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 6.0.1      | [@react-native-oh-tpl/react-native-theme-control/Releases](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-theme-control%2Freleases) | 0.72       |
-| 6.1.0      | [@react-native-ohos/react-native-theme-control/Releases]()   | 0.77       |
+1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 
 ## API
 
@@ -353,14 +325,14 @@ ohpm install
 
 | Name                  | Description                                                  | Type       | Required | Platform    | HarmonyOS Support |
 | --------------------- | ------------------------------------------------------------ | ---------- | -------- | ----------- | ----------------- |
-| `SystemBars`          | Setting the System Status Bar                                | Components | No       | IOS/Android | Yes               |
-| `NavigationBar`       | Setting the Navigation Bar                                   | Components | No       | Android     | No                |
-| `AppBackground`       | Sets the background color of the UIApplication window (iOS) or the current Activity (Android). | Components | No       | IOS/Android | Yes               |
-| `setNavbarAppearance` | Set the appearance of the navigation bar imperatively        | Function   | No       | Android     | No                |
-| `setAppBackground`    | Set background color                                         | Function   | No       | IOS/Android | Yes               |
-| `setThemePreference`  | Set the theme                                                | Function   | No       | IOS/Android | Yes               |
-| `getThemePreference`  | Get Subject                                                  | Function   | No       | IOS/Android | Yes               |
-| `useThemePreference`  | A React hook that returns the current theme preference, which might be dark, light (if you have set the theme before by calling setAppearance) or system. | Function   | No       | IOS/Android | Yes               |
+| `SystemBars`          | 设置系统状态栏                                               | Components | No       | IOS/Android | Yes               |
+| `NavigationBar`       | 设置导航栏                                                   | Components | No       | Android     | No                |
+| `AppBackground`       | 设置 UIApplication 窗口（iOS）或当前 Activity（Android）的背景色 | Components | No       | IOS/Android | Yes               |
+| `setNavbarAppearance` | 主动设置导航栏的外观                                         | Function   | No       | Android     | No                |
+| `setAppBackground`    | 设置背景颜色                                                 | Function   | No       | IOS/Android | Yes               |
+| `setThemePreference`  | 设置主题                                                     | Function   | No       | IOS/Android | Yes               |
+| `getThemePreference`  | 获取主题                                                     | Function   | No       | IOS/Android | Yes               |
+| `useThemePreference`  | 一个 React 钩子，返回当前的主题偏好，可能是暗色、亮色（如果您之前调用 setAppearance 设置过主题）或系统默认 | Function   | No       | IOS/Android | Yes               |
 
 ## 遗留问题
 
