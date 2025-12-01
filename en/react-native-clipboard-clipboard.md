@@ -16,24 +16,30 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/clipboard Releases](https://github.com/react-native-oh-library/clipboard/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Please refer to the Releases page of the third-party library for the corresponding version information
+
+| Third-party Library Version | Release Information       | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.13.2@deprecated     | [@react-native-oh-tpl/clipboard Releases(deprecated)](https://github.com/react-native-oh-library/clipboard/releases) | 0.72       |
+| 1.13.3                | [@react-native-ohos/clipboard Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.72       |
+| 1.16.3                | [@react-native-ohos/clipboard Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.77       |
+
+For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/clipboard
+npm install @react-native-ohos/clipboard
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/clipboard
+yarn add @react-native-ohos/clipboard
 ```
 
 <!-- tabs:end -->
@@ -74,6 +80,55 @@ const App = () => {
 export default App;
 ```
 
+**For RN0.77**
+
+```js
+import React, { useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import Clipboard from "@react-native-clipboard/clipboard";
+
+const App = () => {
+  const [copiedText, setCopiedText] = useState("");
+
+  const copyToClipboard = () => {
+    Clipboard.setString("hello world");
+  };
+
+  const fetchCopiedText = async () => {
+    const text = await Clipboard.getString();
+    setCopiedText(text);
+  };
+
+  return (
+    <View style={styles.container}>
+      <TouchableOpacity onPress={copyToClipboard}>
+        <Text>Click here to copy to Clipboard</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={fetchCopiedText}>
+        <Text>View copied text</Text>
+      </TouchableOpacity>
+
+      <Text style={styles.copiedText}>{copiedText}</Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
+  copiedText: {
+    marginTop: 20,
+    fontSize: 18,
+  },
+};
+
+export default App;
+```
+
 ## Link
 
 Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
@@ -95,9 +150,12 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 Currently, two methods are available:
 
+1. Introduce via har package (this method will be deprecated after the IDE improves related functions, currently the preferred method);
+2. Directly link to the source code.
+
 Method 1 (recommended): Use the HAR file.
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+> [!TIP] The har package is located in the [harmony] folder in the third-party library installation path.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
@@ -105,7 +163,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
-    "@react-native-oh-tpl/clipboard": "file:../../node_modules/@react-native-oh-tpl/clipboard/harmony/clipboard.har"
+    "@react-native-ohos/clipboard": "file:../../node_modules/@react-native-ohos/clipboard/harmony/clipboard.har"
   }
 ```
 
@@ -144,7 +202,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/clipboard/src/main/cpp" ./clipboard)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/clipboard/src/main/cpp" ./clipboard)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -188,7 +246,7 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 ```diff
 import type {RNPackageContext, RNPackage} from 'rnoh/ts';
 import {SamplePackage} from 'rnoh-sample-package/ts';
-+ import {ClipboardPackage} from '@react-native-oh-tpl/clipboard/ts';
++ import {ClipboardPackage} from '@react-native-ohos/clipboard/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -218,13 +276,17 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/clipboard Releases](https://github.com/react-native-oh-library/clipboard/releases)
+The following combinations have been verified:
+
+1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+
 
 ### Permission Requirements
 
-> [!TIP] "ohos.permission.READ_PASTEBOARD"权限等级为<B>system_basic</B>，授权方式为<B>user_grant</B>，[使用 ACL 签名的配置指导](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
+> [!TIP] The "ohos.permission.READ_PASTEBOARD" permission level is <B>system_basic</B>, and the authorization method is <B>user_grant</B>. [Configuration Guide for Using ACL Signature](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
 
-1. Include applicable permissions in the module.json5 file within the entry directory.
+#### Add permissions in the module.json5 file under the entry directory
 
 ```diff
 ...
@@ -242,9 +304,9 @@ Check the release version information in the release address of the third-party 
 ]
 ```
 
-2. Apply the reasons for applicable permission in the entry directory.
+#### Add the reason for requesting clipboard permissions under the entry directory
 
-Open the `entry/src/main/resources/base/element/string.json` file and add the following code:
+Open `entry/src/main/resources/base/element/string.json` and add the following code:
 
 ```diff
 ...
