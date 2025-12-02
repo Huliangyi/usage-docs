@@ -21,8 +21,8 @@ Please refer to the Releases page of the third-party library for the correspondi
 | Third-party Library Version | Release Information       | Supported RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 3.1.1@deprecated  | [@react-native-oh-tpl/jpush-react-native Releases(deprecated)](https://github.com/react-native-oh-library/jpush-react-native/releases) | 0.72       |
-| 3.1.2             | [@react-native-ohos/react-native-print Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.72       |
-| 3.2.0             | [@react-native-ohos/react-native-print Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.77       |
+| 3.1.2             | [@react-native-ohos/jpush-react-native Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.72       |
+| 3.2.0             | [@react-native-ohos/jpush-react-native Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.77       |
 
 For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 

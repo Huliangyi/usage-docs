@@ -5,7 +5,7 @@
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-progress-view/progress-view) 
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/progress-view) 
 
 ## 安装与使用
 

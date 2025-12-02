@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-background-timer</code> </h1>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/ocetnik/react-native-background-timer)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-background-timer)
 
 ## 1. 安装与使用
 

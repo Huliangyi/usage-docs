@@ -22,8 +22,8 @@
 | 三方库版本  | 发布信息                                                  | 支持RN版本 |
 |--------| ------------------------------------------------------------ | ---------- |
 | 3.1.1@deprecated  | [@react-native-oh-tpl/jpush-react-native Releases(deprecated)](https://github.com/react-native-oh-library/jpush-react-native/releases) | 0.72       |
-| 3.1.2             | [@react-native-ohos/react-native-print Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.72       |
-| 3.2.0             | [@react-native-ohos/react-native-print Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.77       |
+| 3.1.2             | [@react-native-ohos/jpush-react-native Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.72       |
+| 3.2.0             | [@react-native-ohos/jpush-react-native Releases](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/releases)   | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 

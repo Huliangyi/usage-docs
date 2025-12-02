@@ -4,7 +4,7 @@
   <h1 align="center"> <code>@react-native-community/progress-view</code> </h1>
 </p>
 
-> [!TIP] [Github address](https://github.com/react-native-progress-view/progress-view) 
+> [!TIP] [Github address](https://github.com/react-native-oh-library/progress-view) 
 
 
 ## Installation and Usage
