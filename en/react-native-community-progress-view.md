@@ -256,7 +256,7 @@ Verified successfully in the following versions:
 
 ## 5. Known Issues
 
-- [ ] 原库部分接口在 HarmonyOS 中没有对应属性及接口处理相关逻辑，问题: [issue#1](https://github.com/react-native-oh-library/progress-view/issues/5)
+- [ ] Some interfaces in the original library do not have corresponding properties and interface processing logic in HarmonyOS. Problem: [issue#1](https://github.com/react-native-oh-library/progress-view/issues/5)
 
 ## 6. Others
 

@@ -246,13 +246,13 @@ ohpm install
 
 | Name                | Description                                | Type   | Required | Platform | HarmonyOS Support |
 | ------------------- | ------------------------------------------ | ------ | -------- | -------- | ----------------- |
-| `progress`          | The progress value (between 0 and 1).      | number | No       | All      | Yes               |
-| `progressTintColor` | The tint color of the progress bar itself. | string | No       | All      | Yes               |
-| `trackTintColor`    | The tint color of the progress bar track.  | string | No       | All      | Yes               |
-| `progressImage`     | A stretchable image to display as the progress bar.      | Image.propTypes.source | No       | All      | No               |
-| `trackImage` | A stretchable image to display behind the progress bar. Network images only work on Windows.| Image.propTypes.source | No       | All      | No               |
-| `progressViewStyle`    | The progress bar style. Network images only work on Windows.  | enum('default', 'bar') | No       | All      | No               |
-| `isIndeterminate`    | Turns progress bar into an indeterminate progress bar.  | bool | No       | Windows      | Partially               |
+| `progress`          | 进度值（在0和1之间）。      | number | No       | All      | Yes               |
+| `progressTintColor` | 进度条本身的着色。 | string | No       | All      | Yes               |
+| `trackTintColor`    | 进度条轨道的着色。  | string | No       | All      | Yes               |
+| `progressImage`     | 作为进度条显示的可拉伸图像。      | Image.propTypes.source | No       | All      | No               |
+| `trackImage` | 显示在进度条后面的可拉伸图像。仅网络图像在Windows上有效。| Image.propTypes.source | No       | All      | No               |
+| `progressViewStyle`    | 进度条样式。仅网络图像在Windows上有效。  | enum('default', 'bar') | No       | All      | No               |
+| `isIndeterminate`    | 将进度条转换为不定期进度条。  | bool | No       | Windows      | Partially               |
 
 ## 5. 遗留问题
 
