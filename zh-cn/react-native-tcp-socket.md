@@ -20,8 +20,9 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 6.2.0      | [@react-native-oh-tpl/react-native-tcp-socket Releases](https://github.com/react-native-oh-library/react-native-tcp-socket/releases) | 0.72       |
-| 6.3.1      | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases)      | 0.77       |
+| 6.2.0 | [@react-native-oh-tpl/react-native-tcp-socket Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tcp-socket/releases) | 0.72 |
+| 6.2.1 | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.72 |
+| 6.3.1 | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.77 |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -32,20 +33,12 @@
 #### **npm**
 
 ```bash
-# V0.72
-npm install @react-native-oh-tpl/react-native-tcp-socket
-
-# V0.77
 npm install @react-native-ohos/react-native-tcp-socket
 ```
 
 #### **yarn**
 
 ```bash
-# V0.72
-yarn add @react-native-oh-tpl/react-native-tcp-socket
-
-# V0.77
 yarn add @react-native-ohos/react-native-tcp-socket
 ```
 
@@ -582,13 +575,13 @@ const styles = StyleSheet.create({
 
 ## 使用 Codegen
 
-> [!TIP] V6.3.1 不需要执行Codegen
+> [!TIP] Version >= @react-native-ohos/react-native-tcp-socket@6.2.1，已适配codegen-lib生成桥接代码
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -615,17 +608,6 @@ const styles = StyleSheet.create({
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
-- V6.2.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony" : "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-tcp-socket": "file:../../node_modules/@react-native-oh-tpl/react-native-tcp-socket/harmony/tcp_socket.har"
-  }
-```
-
-- V6.3.1
 
 ```JSON
 "dependencies": {
@@ -715,10 +697,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-// v6.2.0
-+ import {TcpSocketPackage} from '@react-native-oh-tpl/react-native-tcp-socket/ts';
-
-// v6.3.1
 + import {TcpSocketPackage} from '@react-native-ohos/react-native-tcp-socket/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

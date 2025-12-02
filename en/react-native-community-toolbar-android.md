@@ -8,10 +8,10 @@ This project is based on [@react-native-toolbar-android/toolbar-android@v0.2.1](
 
 The third-party library repository has been migrated to Gitee and supports direct download from npm. The new package name is: `@react-native-ohos/toolbar-android`. The specific version relationships are as follows:
 
-| Third-party Version | Release Information | Supported RN Version |
-|-----------------| ------------------------------------------------- | ------------------ | 
-| <= 0.2.1  | [@react-native-oh-tpl/toolbar-android Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases) | 0.72
-| >= 0.2.2        | [@react-native-ohos/toolbar-android Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.77 
+| Version | Package Name | Repository | Release | Supported RN Version |
+|-----------------|-----|--------|----------------------------------- | ------------------ | 
+| 0.2.1  | @react-native-oh-tpl/toolbar-android| [Github(deprecated)](https://github.com/react-native-oh-library/toolbar-android)| [@react-native-oh-tpl/toolbar-android Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases) | 0.72
+| 0.2.2  | @react-native-ohos/toolbar-android | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/tree/master)| [@react-native-ohos/toolbar-android Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.72/0.77 
 
 ## 1. Installation & Usage
 
@@ -22,18 +22,12 @@ Navigate to your project directory and run the following command:
 #### **npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/toolbar-android
-# 0.77
 npm install @react-native-ohos/toolbar-android
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/toolbar-android
-# 0.77
 yarn add @react-native-ohos/toolbar-android
 ```
 

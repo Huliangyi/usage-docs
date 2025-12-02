@@ -15,6 +15,7 @@
 > [!TIP] [Github Address](https://github.com/gluestack/react-native-aria/tree/main)
 
 ## Installation & Usage
+> [!TIP] This library is no longer maintained. If you encounter missing modules when running the project after executing the general package command, you need to uninstall the old packages and add `--legacy-peer-deps` to the command, then download the package files again.
 
 Please check the corresponding version information in the third-party library's Releases:
 
@@ -29,13 +30,13 @@ Navigate to your project directory and run the following command:
 #### **yarn**
 
 ```bash
-yarn add react-native-aria@0.2.3
+yarn add react-native-aria@0.2.4
 ```
 
 #### **npm**
 
 ```bash
-npm install react-native-aria@0.2.3
+npm install react-native-aria@0.2.4
 ```
 
 In addition to the main package, we also provide some separate packages, such as: @react-native-aria/button

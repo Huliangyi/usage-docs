@@ -37,7 +37,7 @@ npm install @react-native-ohos/react-native-ffmpeg-kit
 
 ```bash
 #0.72
-yarn add @react-native-ohos/react-native-ffmpeg-kit
+yarn add @react-native-oh-tpl/react-native-ffmpeg-kit
 #0.77
 yarn add @react-native-ohos/react-native-ffmpeg-kit
 ```

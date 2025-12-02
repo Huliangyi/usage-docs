@@ -20,7 +20,8 @@ Please check the corresponding version information in the third-party library's 
 
 | Third-party Version | Release Information | Supported RN Version |
 | ------------------- | ------------------- | -------------------- |
-| 6.2.0 | [@react-native-oh-tpl/react-native-tcp-socket Releases](https://github.com/react-native-oh-library/react-native-tcp-socket/releases) | 0.72 |
+| 6.2.0 | [@react-native-oh-tpl/react-native-tcp-socket Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tcp-socket/releases) | 0.72 |
+| 6.2.1 | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.72 |
 | 6.3.1 | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.77 |
 
 For older versions not published to npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
@@ -32,9 +33,6 @@ Navigate to your project directory and run the following command:
 #### **npm**
 
 ```bash
-# V0.72
-npm install @react-native-oh-tpl/react-native-tcp-socket
-
 # V0.77
 npm install @react-native-ohos/react-native-tcp-socket
 ```
@@ -42,10 +40,6 @@ npm install @react-native-ohos/react-native-tcp-socket
 #### **yarn**
 
 ```bash
-# V0.72
-yarn add @react-native-oh-tpl/react-native-tcp-socket
-
-# V0.77
 yarn add @react-native-ohos/react-native-tcp-socket
 ```
 
@@ -582,13 +576,13 @@ const styles = StyleSheet.create({
 
 ## Using Codegen
 
-> [!TIP] V6.3.1 does not require executing Codegen
+> [!TIP] Version >= @react-native-ohos/react-native-tcp-socket@6.2.1, compatible with codegen-lib for generating bridge code.
 
 This library has been adapted for `Codegen`. Before use, you need to actively execute the command to generate the third-party library bridging code. Please refer to the [Codegen Usage Documentation](/zh-cn/codegen.md) for details.
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink, so the Link step requires manual configuration.
+This step provides guidance for manually configuring native dependencies.
 
 First, you need to open the HarmonyOS project `harmony` within your project using DevEco Studio.
 
@@ -615,17 +609,6 @@ Method 1: Import via har package (Recommended)
 > [!TIP] The har package is located in the `harmony` folder of the installed third-party library path.
 
 Open `entry/oh-package.json5` and add the following dependencies:
-
-- V6.2.0
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony" : "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-tcp-socket": "file:../../node_modules/@react-native-oh-tpl/react-native-tcp-socket/harmony/tcp_socket.har"
-  }
-```
-
-- V6.3.1
 
 ```JSON
 "dependencies": {
@@ -714,10 +697,6 @@ Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
 ```diff
   ...
-// v6.2.0
-+ import {TcpSocketPackage} from '@react-native-oh-tpl/react-native-tcp-socket/ts';
-
-// v6.3.1
 + import {TcpSocketPackage} from '@react-native-ohos/react-native-tcp-socket/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

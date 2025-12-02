@@ -15,6 +15,7 @@
 > [!TIP] [Github 地址](https://github.com/gluestack/react-native-aria/tree/main)
 
 ## 安装与使用
+> [!TIP] 该库已经不再维护，如果执行总包命令，项目运行缺失模块，就需要卸载旧包，在命令后增加--legacy-peer-deps，然后再次下载包文件
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
@@ -29,7 +30,7 @@
 #### **yarn**
 
 ```bash
-yarn add react-native-aria@0.2.3
+yarn add react-native-aria@0.2.4
 ```
 
 <!-- tabs:end -->
@@ -37,7 +38,7 @@ yarn add react-native-aria@0.2.3
 #### **npm**
 
 ```bash
-npm install react-native-aria@0.2.3
+npm install react-native-aria@0.2.4
 ```
 
 <!-- tabs:end -->

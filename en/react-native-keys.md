@@ -115,7 +115,7 @@ Method 1: Import via har package (Recommended)
 
 Open `entry/oh-package.json5` and add the following dependencies:
 
-v0.7.11
+v0.72
 
 ```json
 "dependencies": {
@@ -124,7 +124,7 @@ v0.7.11
   }
 ```
 
-v0.8.0
+v0.77
 
 ```json
 "dependencies": {
@@ -168,9 +168,9 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-// v0.77.11
+# v0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-keys/src/main/cpp" ./rnohkeys)
-// v0.8.0
+# v0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-keys/src/main/cpp" ./rnohkeys)
 # RNOH_END: manual_package_linking_1
 
@@ -214,9 +214,9 @@ Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
 ```typescript
   ...
-  // v0.7.11
+  // v0.72
 + import { RNKeysPackage } from '@react-native-oh-tpl/react-native-keys';
-  // v0.8.0
+  // v0.77
 + import { RNKeysPackage } from '@react-native-ohos/react-native-keys';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

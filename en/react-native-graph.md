@@ -115,12 +115,12 @@ const styles = StyleSheet.create({
 
 ## Link
 
-The HarmonyOS implementation of this library depends on the native code of @react-native-oh-tpl/react-native-reanimated, @react-native-oh-tpl/react-native-gesture-handler, and @react-native-oh-tpl/react-native-skia. If these libraries have already been introduced in your HarmonyOS project, you do not need to introduce them again and can skip this section to start using directly.
+The HarmonyOS implementation of this library depends on the native code of react-native-reanimated, react-native-gesture-handler, and react-native-skia. If these libraries have already been introduced in your HarmonyOS project, you do not need to introduce them again and can skip this section to start using directly.
 
 If not introduced, please refer to:
-- [@react-native-oh-tpl/react-native-reanimated Documentation](/zh-cn/react-native-reanimated.md)
-- [@react-native-oh-tpl/react-native-gesture-handler Documentation](/zh-cn/react-native-gesture-handler.md)  
-- [@react-native-oh-tpl/react-native-skia Documentation](/zh-cn/react-native-skia.md)
+- [react-native-reanimated Documentation](/zh-cn/react-native-reanimated.md)
+- [react-native-gesture-handler Documentation](/zh-cn/react-native-gesture-handler.md)  
+- [react-native-skia Documentation](/zh-cn/react-native-skia.md)
 
 ## Constraints and Limitations
 

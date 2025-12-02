@@ -116,9 +116,9 @@ const styles = StyleSheet.create({
 ```
 ## Link
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-reanimated , @react-native-oh-tpl/react-native-gesture-handler , @react-native-oh-tpl/react-native-skia 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖react-native-reanimated , react-native-gesture-handler , react-native-skia 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-reanimated文档](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-skia文档](/zh-cn/react-native-skia.md)、进行引入
+如未引入请参照[react-native-reanimated文档](/zh-cn/react-native-reanimated.md)、[react-native-gesture-handler文档](/zh-cn/react-native-gesture-handler.md)、[react-native-skia文档](/zh-cn/react-native-skia.md)、进行引入
 ## 约束与限制
 
 ### 兼容性

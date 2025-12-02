@@ -120,7 +120,7 @@ Keys.secureFor('SECRET_KEY');
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-v0.7.11
+v0.72
 
 ```json
 "dependencies": {
@@ -128,7 +128,7 @@ v0.7.11
     "@react-native-oh-tpl/react-native-keys": "file:../../node_modules/@react-native-oh-tpl/react-native-keys/harmony/rnoh_keys.har"
   }
 ```
-v0.8.0
+v0.72
 
 ```json
 "dependencies": {
@@ -218,9 +218,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-  // v0.7.11
+  // v0.72
 + import { RNKeysPackage } from '@react-native-oh-tpl/react-native-keys';
-  // v0.7.11
+  // v0.77
 + import { RNKeysPackage } from '@react-native-ohos/react-native-keys';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
