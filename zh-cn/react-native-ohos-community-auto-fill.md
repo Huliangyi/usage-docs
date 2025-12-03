@@ -53,7 +53,7 @@ auto-fill 基于 HarmonyOS [autoFillManager](https://developer.huawei.com/consum
 ```tsx
 import React, { useState } from 'react';
 import { View, TextInput, Button, StyleSheet } from 'react-native';
-import AutoFill from '@react-native-ohos/auto-fill/auto-fill';
+import AutoFill from '@react-native-ohos/auto-fill';
 
 const MyFormComponent = () => {
   const [fullName, setFullName] = useState('');

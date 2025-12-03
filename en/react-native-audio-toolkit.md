@@ -50,9 +50,9 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-> [!TIP] # The demo uses third-party libraries: [@react-native-ohos/react-native-slider](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-slider.md)
+> [!TIP] # The demo uses third-party libraries: [@react-native-oh-tpl/react-native-slider](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-slider.md)
 
-> [!TIP] # The demo uses third-party library permissions: [@react-native-ohos/react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-permissions.md)
+> [!TIP] # The demo uses third-party library permissions: [@react-native-oh-tpl/react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-permissions.md)
 
 ```tsx
 import React, { Component } from "react";
@@ -66,7 +66,7 @@ import {
   View,
   ScrollView,
 } from "react-native";
-import Slider from "@react-native-ohos/react-native-slider";
+import Slider from "@react-native-oh-tpl/react-native-slider";
 import {
   Player,
   Recorder,
@@ -74,7 +74,7 @@ import {
 } from "@react-native-community/audio-toolkit";
 import RTNPermissions, {
   RESULTS,
-} from "@react-native-ohos/react-native-permissions";
+} from "@react-native-oh-tpl/react-native-permissions";
 
 const filename = "test.mp4";
 

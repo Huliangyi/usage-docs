@@ -49,16 +49,16 @@ yarn add @react-native-ohos/audio-toolkit
 
 > [!WARNING] 使用时 import 的库名不变。
 
-> [!TIP] # demo使用了三方库[@react-native-ohos/react-native-slider](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-slider.md)
+> [!TIP] # demo使用了三方库[@react-native-oh-tpl/react-native-slider](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-slider.md)
 
-> [!TIP] # demo使用了权限三方库[@react-native-ohos/react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-permissions.md)
+> [!TIP] # demo使用了权限三方库[@react-native-oh-tpl/react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-permissions.md)
 
 ```tsx
 import React, { Component } from 'react';
 import { Button, PermissionsAndroid, Platform, StyleSheet, Switch, Text, View, ScrollView } from 'react-native';
-import Slider from '@react-native-ohos/react-native-slider';
+import Slider from '@react-native-oh-tpl/react-native-slider';
 import { Player, Recorder, MediaStates } from '@react-native-community/audio-toolkit';
-import RTNPermissions, {RESULTS} from "@react-native-ohos/react-native-permissions";
+import RTNPermissions, {RESULTS} from "@react-native-oh-tpl/react-native-permissions";
 
 const filename = 'test.mp4';
 
