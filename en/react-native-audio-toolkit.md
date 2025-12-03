@@ -507,7 +507,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 4.配置 CMakeLists 和引入 AudioToolkitPackage
+### 4. Configuring CMakeLists and Introducing  AudioToolkitPackage
 
 > V2.0.4 requires configuring CMakeLists and importing AudioToolkitPackage
 
