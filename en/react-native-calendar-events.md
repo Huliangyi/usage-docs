@@ -243,15 +243,16 @@ export default CalendarDemo;
 
 ## Use Codegen
 
-Version >= @react-native-ohos/react-native-calendar-events@2.2.1，已适配codegen-lib生成桥接代码。
+Version >= @react-native-ohos/react-native-calendar-events@2.2.1， compatible with codegen-lib for generating bridge code.
 
 This repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
 ## Link
 
-Version >= @react-native-ohos/react-native-calendar-events@2.2.1，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-calendar-events@2.2.1，now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
+Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-此步骤为手动配置原生依赖项的指导。
+This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
