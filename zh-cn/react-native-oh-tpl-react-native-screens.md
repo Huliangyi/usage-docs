@@ -45,14 +45,24 @@
 #### **npm**
 
 ```bash
-npm install @react-native-ohos/react-native-screens
+# 0.72
+npm install @react-native-oh-tpl/react-native-screens@3.34.1-X.X.X
+npm install @react-navigation/native-stack@6.9.13
+
+# 0.77
+npm install @react-native-ohos/react-native-screens@4.8.1-X.X.X
 npm install @react-navigation/native-stack@7.2.0
 ```
 
 #### **yarn**
 
 ```bash
-yarn install @react-native-ohos/react-native-screens
+# 0.72
+yarn install @react-native-oh-tpl/react-native-screens@3.34.1-X.X.X
+yarn install @react-navigation/native-stack@6.9.13
+
+# 0.77
+yarn install @react-native-ohos/react-native-screens@4.8.1-X.X.X
 yarn install @react-navigation/native-stack@7.2.0
 ```
 
