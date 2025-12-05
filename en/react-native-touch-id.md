@@ -14,17 +14,18 @@
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-touch-id)
 
+
+The repository for this third-party library has been migrated to Gitcode, and it now supports direct download from npm. The new package name is: `@react-native-ohos/react-native-touch-id`. The specific version relationships are as follows:
+
+| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
+| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
+| <= 4.4.1-0.0.3@deprecated  | @react-native-oh-tpl/react-native-touch-id | [Github](https://github.com/react-native-oh-library/react-native-touch-id) | [Github Releases](https://github.com/react-native-oh-library/react-native-touch-id/releases) | 0.72 |
+| 4.4.1 | @react-native-ohos/react-native-touch-id   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id) | [GitCode Releases]() | 0.72 |
+| 4.5.0 | @react-native-ohos/react-native-touch-id   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id) | [GitCode Releases]() | 0.77 |
+
 ## Installation and Usage
 
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-|-------| ------------------------------------------------------------ | ---------- |
-| 4.4.1@deprecated | [@react-native-oh-tpl/react-native-touch-id Releases(deprecated)](https://github.com/react-native-oh-library/react-native-touch-id/releases) | 0.72       |
-| 4.4.2 | [@react-native-ohos/react-native-touch-id Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases)                        | 0.72       |
-| 4.5.0 | [@react-native-ohos/react-native-touch-id Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases)                        | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -141,8 +142,68 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
+### 3. Configuring CMakeLists and Introducing TouchIdPackage
 
-### 3. Introducing TouchIdPackage to ArkTS
+> If you are using version <= 4.4.1-0.0.3, please skip this chapter.
+
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-touch-id/src/main/cpp" ./touch_id)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_touch_id)
+# RNOH_END: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "TouchIdPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<TouchIdPackage>(ctx)
+    };
+}
+```
+
+### 4. Introducing TouchIdPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -158,7 +219,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Running
+### 5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -178,13 +239,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+Verified in the following versions.
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-|-------| ------------------------------------------------------------ | ---------- |
-| 4.4.1@deprecated | [@react-native-oh-tpl/react-native-touch-id Releases(deprecated)](https://github.com/react-native-oh-library/react-native-touch-id/releases) | 0.72       |
-| 4.4.2 | [@react-native-ohos/react-native-touch-id Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases)                        | 0.72       |
-| 4.5.0 | [@react-native-ohos/react-native-touch-id Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases)                        | 0.77       |
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### Permission Requirements
 
@@ -212,6 +271,27 @@ In your `module.json5`
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | isSupported  | Whether touchid is supported | function  | yes | ios/andriod      | yes |
 | authenticate  | Verify touchid | function  | yes | ios/andriod      | yes |
+## API Parameters Introduction
+### authenticate(reason?: string, config?: AuthenticateConfig);
+* **reason**: A string providing a clear reason for requesting authentication
+* **config**: A configuration object for more detailed dialog settings
+  * **AuthenticateConfig**:
+	| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+	| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+	| title  | **Android only** - Title of the confirmation dialog | string  | no | ios/android      | yes |
+	| imageColor  | **Android only** - Color of the fingerprint image | string  | no | ios/android      | no |
+	| imageErrorColor  | **Android only** - Color of the fingerprint image after a failed attempt | string  | no | ios/android      | no |
+	| sensorDescription  | **Android only** - Text displayed next to the fingerprint image | string  | no | ios/android      | no |
+	| sensorErrorDescription  | **Android only** - Text displayed next to the fingerprint image after a failed attempt | string  | no | ios/android      | no |
+	| cancelText  | **Android only** - Cancel button text | string  | no | ios/android      | yes |
+	| fallbackLabel  | **iOS only** - By default shows "Show Password" label. If set to empty string, the label will be invisible | string  | no | ios/android      | no |
+	| passcodeFallback  | **iOS only** - Defaults to false. If set to true, will allow fallback to passcode | boolean  | no | ios/android      | no |
+### isSupported(config?: IsSupportedConfig): `Promise<BiometryType>`;
+* **config** - Returns a `Promise` that rejects if TouchID is not supported. On iOS, resolves to a `biometryType` string with value `FaceID` or `TouchID`
+ * **IsSupportedConfig**:
+ 	| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+	| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+    | unifiedErrors| Returns unified error messages | boolean | no | ios/android      | yes |
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
@@ -222,21 +302,24 @@ In your `module.json5`
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| Touch ID Error  | Permission verification failed | string  | no | harmonry      | yes |
-| Touch ID Error  | Incorrect parameters | string  | no | harmonry      | yes |
-| Touch ID Error  | Authentication failed  | string  | no | harmonry  | yes |
-| Touch ID Error  | The operation is canceled   | string  | no | harmonry  | yes |
-| Touch ID Error  | The operation is time-out | string  | no | harmonry  | yes |
-| Touch ID Error  | The authentication type is not supported   | string | no | harmonry  | yes |
-| Touch ID Error  | The authentication trust level is not supported | string  | no | harmonry      | yes |
-| Touch ID Error  | The authentication task is busy | string  | no | harmonry      | yes |
-| Touch ID Error  | The authenticator is locked  | string  | no | harmonry  | yes |
-| Touch ID Error  | General operation error   | string  | no | harmonry  | no |
-| Touch ID Error  | The authentication type is not supported | string  | no | harmonry  | yes |
-| Touch ID Error  | The type of credential has not been enrolled   | string | no | harmonry  | yes |
-| Touch ID Error  | The authentication is canceled from widget's navigation button   | string | no | harmonry  | yes |
-| Touch ID Error  | Indicates that current authentication failed because of PIN expired   | string | no | harmonry  | yes |
+| 201  | Permission verification failed | string  | no | harmonry      | yes |
+| 401  | Incorrect parameters | string  | no | harmonry      | no |
+| 12500001  | Authentication failed  | string  | no | harmonry  | yes |
+| 12500002  | General operation error   | string  | no | harmonry  | no |
+| 12500003  | The operation is canceled   | string  | no | harmonry  | yes |
+| 12500004  | The operation is time-out | string  | no | harmonry  | no |
+| 12500005  | The authentication type is not supported   | string | no | harmonry  | no |
+| 12500006  | The authentication trust level is not supported | string  | no | harmonry      | no |
+| 12500007  | The authentication task is busy | string  | no | harmonry      | no |
+| 12500009  | The authenticator is locked  | string  | no | harmonry  | yes |
+| 12500010  | The type of credential has not been enrolled   | string | no | harmonry  | yes |
+| 12500011  | The authentication is canceled from widget's navigation button   | string | no | harmonry  | yes |
+| 12500013  | Indicates that current authentication failed because of PIN expired   | string | no | harmonry  | no |
+
 ## Known Issues
+
+- [ ] The config parameter is partially supported.[issue#13](https://github.com/react-native-oh-library/react-native-touch-id/issues/13)
+- [ ] Error is partially supported.[issue#12](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/issues/12)
 
 ## Others
 
