@@ -12,23 +12,21 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-cookies/tree/sig)
+> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-cookies)
 
 ## Installation and Usage
 
 Please refer to the Releases page of the third-party library for the corresponding version information
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 6.2.1@deprecated | [@react-native-oh-tpl/cookies Releases(deprecated)](https://github.com/react-native-oh-library/react-native-cookies/releases) | 0.72       |
-| 6.2.2            | [@react-native-ohos/cookies Releases](https://gitcode.com/openharmony-sig/rntpc_cookies/releases) | 0.72       |
-| 6.3.0            | [@react-native-ohos/cookies Releases](https://gitcode.com/openharmony-sig/rntpc_cookies/releases) | 0.77       |
+| Third-party Library Version | Release Information                                                                                                           | Supported RN Version |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| <= 6.2.1-0.0.8@deprecated   | [@react-native-oh-tpl/cookies Releases(deprecated)](https://github.com/react-native-oh-library/react-native-cookies/releases) | 0.72                 |
+| 6.2.2                       | [@react-native-ohos/cookies Releases](https://gitcode.com/openharmony-sig/rntpc_cookies/releases)                             | 0.72                 |
+| 6.3.0                       | [@react-native-ohos/cookies Releases](https://gitcode.com/openharmony-sig/rntpc_cookies/releases)                             | 0.77                 |
 
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -40,7 +38,7 @@ npm install @react-native-ohos/cookies
 
 #### **yarn**
 
-```
+```bash
 yarn add @react-native-ohos/cookies
 ```
 
@@ -81,7 +79,9 @@ export interface Cookies {
 
 export default function CookiesPage() {
   const httpUrl = "https://www.baidu.com";
-  const [result, setResult] = useState("Touch the button to perform the operation.");
+  const [result, setResult] = useState(
+    "Touch the button to perform the operation."
+  );
   const webViewRef = useRef(null);
   return (
     <View style={styles.container}>
@@ -145,7 +145,7 @@ export default function CookiesPage() {
         }}
       >
         <Text>clearByName()【Delete cookies by name.】</Text>
-      </TouchableOpacity>   
+      </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.button}
@@ -216,7 +216,6 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 Currently, two methods are available:
 
-
 Method 1 (recommended): Use the HAR file.
 
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
@@ -245,7 +244,7 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing CookiesPackage
 
-> V6.2.2 requires configuring CMakeLists and importing CookiesPackage
+> If you are using version <= 6.2.1-0.0.8, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -331,13 +330,13 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this library, you need to use the correct React-Native and RNOH versions. Additionally, you need to use the matching DevEco Studio and phone ROM.
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Verified successfully in the following versions:
+Verified in the following versions.
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 5.1.0.150 (API Version 12); IDE: DevEco Studio 5.1.1.830; ROM: 5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## Static Methods
 
@@ -345,17 +344,17 @@ Verified successfully in the following versions:
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                 | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| -------------------- | --------------------------------------------- | ---------|----------| ------------|-------------------|
-| clearAll             |  Clear all cookies                            |function  |     NO   |iOS,Android  | yes               |
-| get                  |  Get cookies based on url                     |function  |     NO   | iOS,Android | yes               |
-| set                  |  Set cookie based on url                      |function  |     NO   | iOS,Android | yes               |
-| clearByName          |  Delete cookies by name                       |function  |     NO   | iOS         | yes               |
-| flush                |  Refresh cookies                              |function  |     NO   | Android     | no                |
-| removeSessionCookies |  Clear session cookies                        |function  |     NO   | iOS,Android | yes               |
-| getAll               |  Get all cookies                              |function  |     NO   | iOS         | no                |
-| setFromResponse      |  Set cookies from a response header           |function  |     NO   | iOS         | no                |
-| getFromResponse      |  Get cookies from a response header           |function  |     NO   | iOS         | no                |
+| Name                 | Description                        | Type     | Required | Platform    | HarmonyOS Support |
+| -------------------- | ---------------------------------- | -------- | -------- | ----------- | ----------------- |
+| clearAll             | Clear all cookies                  | function | NO       | iOS,Android | yes               |
+| get                  | Get cookies based on url           | function | NO       | iOS,Android | yes               |
+| set                  | Set cookie based on url            | function | NO       | iOS,Android | yes               |
+| clearByName          | Delete cookies by name             | function | NO       | iOS         | yes               |
+| flush                | Refresh cookies                    | function | NO       | Android     | no                |
+| removeSessionCookies | Clear session cookies              | function | NO       | iOS,Android | yes               |
+| getAll               | Get all cookies                    | function | NO       | iOS         | no                |
+| setFromResponse      | Set cookies from a response header | function | NO       | iOS         | no                |
+| getFromResponse      | Get cookies from a response header | function | NO       | iOS         | no                |
 
 ## Known Issues
 

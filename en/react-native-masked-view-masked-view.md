@@ -18,17 +18,15 @@
 
 Please refer to the Releases page of the third-party library for the corresponding version information:
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 0.2.10@deprecated      | [@react-native-oh-tpl/masked-view Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72       |
-| 0.2.11      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.72       |
-| 0.3.3      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.77       |
+| Third-party Library Version | Release Information                                                                                                      | Supported RN Version |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| <= 0.2.9-0.2.2@deprecated   | [@react-native-oh-tpl/masked-view Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72                 |
+| 0.2.11                      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                | 0.72                 |
+| 0.3.3                       | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                | 0.77                 |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -55,63 +53,63 @@ The following code shows the basic use scenario of the repository:
 > [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
-import { StyleSheet, Text, View } from 'react-native';
-import MaskedView from '@react-native-masked-view/masked-view';
+import { StyleSheet, Text, View } from "react-native";
+import MaskedView from "@react-native-masked-view/masked-view";
 
 const MaskedDemo = () => {
-    return (
-        <MaskedView
-            style={styles.maskedView}
-            maskElement={
-                <View style={styles.maskElementView}>
-                    <Text style={styles.maskElementText}>Basic Mask</Text>
-                </View>
-            }
-        > 
-        <View style={{ width:'100%', height: 40, backgroundColor: '#fe4b83' }} />
-        <View style={{ width:'100%', height: 40, backgroundColor: '#F5DD90' }} />
-        </MaskedView>
-    )
-}
+  return (
+    <MaskedView
+      style={styles.maskedView}
+      maskElement={
+        <View style={styles.maskElementView}>
+          <Text style={styles.maskElementText}>Basic Mask</Text>
+        </View>
+      }
+    >
+      <View style={{ width: "100%", height: 40, backgroundColor: "#fe4b83" }} />
+      <View style={{ width: "100%", height: 40, backgroundColor: "#F5DD90" }} />
+    </MaskedView>
+  );
+};
 
 const styles = StyleSheet.create({
-    maskedView: {
-        width:'100%',
-        height:'40%'
-    },
-    maskElementView: {
-        backgroundColor: 'transparent',
-        alignItems: 'center',
-        width:'100%',
-        height:'100%',
-        justifyContent: 'center',
-    },
-    maskElementText: {
-        color: Colors.black,
-        width:'100%',
-        height:60,
-        fontSize: 50,
-        fontWeight: 'bold',
-    },
-    textView: {
-        fontSize: 20,
-        alignItems: 'center',
-        width:'100%',
-        height:40,
-        flexDirection: 'row',
-        justifyContent: 'center',
-    },
-    text: {
-        color: Colors.darkChestnut,
-        fontSize: 8,
-        width:'100%',
-        height:40,
-        fontVariant: ['small-caps'],
-        fontWeight: 'bold',
-    },
+  maskedView: {
+    width: "100%",
+    height: "40%",
+  },
+  maskElementView: {
+    backgroundColor: "transparent",
+    alignItems: "center",
+    width: "100%",
+    height: "100%",
+    justifyContent: "center",
+  },
+  maskElementText: {
+    color: Colors.black,
+    width: "100%",
+    height: 60,
+    fontSize: 50,
+    fontWeight: "bold",
+  },
+  textView: {
+    fontSize: 20,
+    alignItems: "center",
+    width: "100%",
+    height: 40,
+    flexDirection: "row",
+    justifyContent: "center",
+  },
+  text: {
+    color: Colors.darkChestnut,
+    fontSize: 8,
+    width: "100%",
+    height: 40,
+    fontVariant: ["small-caps"],
+    fontWeight: "bold",
+  },
 });
 
-export default MaskedDemo
+export default MaskedDemo;
 ```
 
 ## Link
@@ -137,7 +135,6 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 ### 2. Introducing Native Code
 
 Currently, two methods are available:
-
 
 Method 1 (recommended): Use the HAR file.
 
@@ -167,6 +164,8 @@ Method 2: Directly link to the source code.
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing MaskedPackage
+
+> If you are using version <= 0.2.9-0.2.2, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -225,7 +224,22 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Running
+### 4. Introducing MaskedPackage to ArkTS
+
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+```diff
++ import {MaskedPackage} from '@react-native-ohos/masked-view/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new MaskedPackage(ctx)
+  ];
+}
+```
+
+### 5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -244,17 +258,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Please refer to the Releases page of the third-party library for the corresponding version information
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 0.2.10@deprecated      | [@react-native-oh-tpl/masked-view Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72       |
-| 0.2.11      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.72       |
-| 0.3.3      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.77       |
+Verified in the following versions.
 
-The content of this document has been verified based on the following versions:
-
-1. RNOH: 0.72.98; SDK: HarmonyOS-5.0.0(API12); IDE: DevEco Studio 5.0.3.906; ROM: NEXT.0.0.71;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## Properties
 
@@ -268,7 +276,6 @@ The content of this document has been verified based on the following versions:
 | `androidRenderingMode` | 安卓渲染模式 | software, hardware | no       | android  | no                |
 
 ## Known Issues
-
 
 ## Others
 

@@ -18,13 +18,13 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 8.6.3-0.4.17@deprecated  | [@react-native-oh-tpl/react-native-fast-image Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fast-image/releases) | 0.72       |
-| 8.6.4             | [@react-native-ohos/react-native-fast-image Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)   | 0.72       |
-| 8.7.0             | [@react-native-ohos/react-native-fast-image Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)   | 0.77       |
+| 三方库版本                 | 发布信息                                                                                                                                         | 支持 RN 版本 |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| <= 8.6.3-0.4.17@deprecated | [@react-native-oh-tpl/react-native-fast-image Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fast-image/releases) | 0.72         |
+| 8.6.4                      | [@react-native-ohos/react-native-fast-image Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)                | 0.72         |
+| 8.7.0                      | [@react-native-ohos/react-native-fast-image Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)                | 0.77         |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
 
 ## Link
 
-Version >= @react-native-ohos/react-native-fast-image@8.6.4，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-fast-image@8.6.4，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -161,7 +161,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 FastImagePackage
 
-> V8.6.4 需要配置 CMakeLists 和引入 FastImagePackage
+> 若使用的是 <= 8.6.3-0.4.17 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -261,27 +261,26 @@ ohpm install
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-
 ## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                           | Description                                                                               | Type             | Required | Platform | HarmonyOS Support |
-| ------------------------------ | ----------------------------------------------------------------------------------------- | ---------------- | -------- | -------- | ----------------- |
-| `source.uri`                   | Source for the remote image to load.                                                      | string           | yes      | All      | yes               |
-| `source.headers?`              | Headers to load the image with. e.g. { Authorization: 'someAuthToken' }.                  | object           | yes      | All      | yes               |
-| `source.priority?`             | loading url priority                                                                      | enum             | no       | All      | no                |
-| `source.cache?`                | setting loading url cache mode                                                            | enum             | no       | All      | no                |
-| `defaultSource?`               | An asset loaded with require(...).                                                        | number           | yes      | All      | yes               |
-| `resizeMode?`                  | loading image for scale mode                                                              | enum             | yes      | All      | yes               |
-| `onLoadStart`                  | Called when the image starts to load.                                                     | function         | yes      | All      | yes               |
-| `onProgress`                   | Called when the image is loading.                                                         | function         | yes      | All      | yes               |
-| `onLoad`                       | Called on a successful image fetch. Called with the width and height of the loaded image. | function         | yes      | All      | yes               |
-| `onError`                      | Called on an image fetching error.                                                        | function         | yes      | All      | yes               |
-| `onLoadEnd`                    | Called when the image finishes loading, whether it was successful or an error.            | function         | yes      | All      | yes               |
-| `tintColor?`                   | If supplied, changes the color of all the non-transparent pixels to the given color.      | number \| string | yes      | All      | yes               |
+| Name               | Description                                                                               | Type             | Required | Platform | HarmonyOS Support |
+| ------------------ | ----------------------------------------------------------------------------------------- | ---------------- | -------- | -------- | ----------------- |
+| `source.uri`       | Source for the remote image to load.                                                      | string           | yes      | All      | yes               |
+| `source.headers?`  | Headers to load the image with. e.g. { Authorization: 'someAuthToken' }.                  | object           | yes      | All      | yes               |
+| `source.priority?` | loading url priority                                                                      | enum             | no       | All      | no                |
+| `source.cache?`    | setting loading url cache mode                                                            | enum             | no       | All      | no                |
+| `defaultSource?`   | An asset loaded with require(...).                                                        | number           | yes      | All      | yes               |
+| `resizeMode?`      | loading image for scale mode                                                              | enum             | yes      | All      | yes               |
+| `onLoadStart`      | Called when the image starts to load.                                                     | function         | yes      | All      | yes               |
+| `onProgress`       | Called when the image is loading.                                                         | function         | yes      | All      | yes               |
+| `onLoad`           | Called on a successful image fetch. Called with the width and height of the loaded image. | function         | yes      | All      | yes               |
+| `onError`          | Called on an image fetching error.                                                        | function         | yes      | All      | yes               |
+| `onLoadEnd`        | Called when the image finishes loading, whether it was successful or an error.            | function         | yes      | All      | yes               |
+| `tintColor?`       | If supplied, changes the color of all the non-transparent pixels to the given color.      | number \| string | yes      | All      | yes               |
 
 ## 静态方法
 
@@ -289,20 +288,19 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                                              | Description                                | Type     | Required | Platform | HarmonyOS Support |
-| ------------------------------------------------- | ------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| `FastImage.preload`          | Preload images to display later. e.g.      | function | no       | All      | yes                |
-| `FastImage.clearMemoryCache` | Clear all images from memory cache.        | function | no       | All      | yes                |
-| `FastImage.clearDiskCache`   | Clear all images from disk cache. priority | function | no       | All      | yes                |
+| Name                         | Description                                | Type     | Required | Platform | HarmonyOS Support |
+| ---------------------------- | ------------------------------------------ | -------- | -------- | -------- | ----------------- |
+| `FastImage.preload`          | Preload images to display later. e.g.      | function | no       | All      | yes               |
+| `FastImage.clearMemoryCache` | Clear all images from memory cache.        | function | no       | All      | yes               |
+| `FastImage.clearDiskCache`   | Clear all images from disk cache. priority | function | no       | All      | yes               |
 
 ## 遗留问题
 
-- [ ] 不支持属性 source.cache.  [issue#57](https://github.com/react-native-oh-library/react-native-fast-image/issues/57)
-- [ ] 不支持属性 source.priority.  [issue#56](https://github.com/react-native-oh-library/react-native-fast-image/issues/56)
+- [ ] 不支持属性 source.cache. [issue#57](https://github.com/react-native-oh-library/react-native-fast-image/issues/57)
+- [ ] 不支持属性 source.priority. [issue#56](https://github.com/react-native-oh-library/react-native-fast-image/issues/56)
 
 ## 其他
 
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/DylanVann/react-native-fast-image/blob/main/LICENSE) ，请自由地享受和参与开源。
-

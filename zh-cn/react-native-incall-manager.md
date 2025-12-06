@@ -15,24 +15,21 @@
     </a>
 </p>
 
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-incall-manager)
 
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 4.2.0@deprecated      | [@react-native-oh-tpl/react-native-incall-manager Releases(deprecated)](https://github.com/react-native-oh-library/react-native-incall-manager/releases) | 0.72       |
-| 4.2.1      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.72       |
-| 4.2.2      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.77       |
+| 三方库版本                | 发布信息                                                                                                                                                 | 支持 RN 版本 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| <= 4.2.0-0.0.4@deprecated | [@react-native-oh-tpl/react-native-incall-manager Releases(deprecated)](https://github.com/react-native-oh-library/react-native-incall-manager/releases) | 0.72         |
+| 4.2.1                     | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                | 0.72         |
+| 4.2.2                     | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                | 0.77         |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
-
-
 
 <!-- tabs:start -->
 
@@ -51,16 +48,16 @@ yarn add @react-native-ohos/react-native-incall-manager
 <!-- tabs:end -->
 
 **关于音频文件放置**
-> [!WARNING] 由于HarmonyOS暂不支持普通应用获取系统铃声，需要手动导入音频文件.
-将音频文件至HarmonyOS 工程 `harmony`，entry/src/main/resources/rawfile文件夹下，音频文件命名如下：
-incallmanager_busytone.mp3  
-incallmanager_ringback.mp3  
-incallmanager_ringtone.mp3 
+
+> [!WARNING] 由于 HarmonyOS 暂不支持普通应用获取系统铃声，需要手动导入音频文件.
+> 将音频文件至 HarmonyOS 工程 `harmony`，entry/src/main/resources/rawfile 文件夹下，音频文件命名如下：
+> incallmanager_busytone.mp3  
+> incallmanager_ringback.mp3  
+> incallmanager_ringtone.mp3
 
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
-
 
 ```js
 
@@ -495,10 +492,11 @@ export default function InCallManagerExample() {
 
 
 ```
+
 ## Link
 
-Version > @react-native-ohos/react-native-incall-manager@4.2.1，已支持 Autolink，无需手动配置，目前只支持72框架。
-Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version > @react-native-ohos/react-native-incall-manager@4.2.1，已支持 Autolink，无需手动配置，目前只支持 72 框架。
+Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -550,6 +548,8 @@ ohpm install
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 ### 3.配置 CMakeLists 和引入 RNInCallManagerPackage
+
+> 若使用的是 <= 4.2.0-0.0.4 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -635,25 +635,24 @@ ohpm install
 然后编译、运行即可。
 
 ## 约束与限制
-### 兼容性
 
+### 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+在以下版本验证通过：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 4.2.0@deprecated      | [@react-native-oh-tpl/react-native-incall-manager Releases(deprecated)](https://github.com/react-native-oh-library/react-native-incall-manager/releases) | 0.72       |
-| 4.2.1      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.72       |
-| 4.2.2      | [@react-native-ohos/react-native-incall-manager Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-incall-manager/releases)                        | 0.77       |
-
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### 应用权限申请
+
 > [!TIP] "ohos.permission.RUNNING_LOCK"，"ohos.permission.KEEP_BACKGROUND_RUNNING"权限等级为<B>normal</B>,授权方式为<B>system_grant</B>
 > "ohos.permission.MICROPHONE"权限等级为<B>normal</B>，授权方式为<B>user_grant</B>，[使用 ACL 签名的配置指导](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
 
-#### 在 entry 目录下的module.json5中添加权限
+#### 在 entry 目录下的 module.json5 中添加权限
+
 在 `YourProject/entry/src/main/module.json5`补上配置
 
 ```diff
@@ -671,7 +670,7 @@ ohpm install
 +       "reason": "$string:Access_micphone",
 +       "usedScene": {"when": "inuse"}
 +     },
-+     { "name": "ohos.permission.KEEP_BACKGROUND_RUNNING"，  
++     { "name": "ohos.permission.KEEP_BACKGROUND_RUNNING"，
 +       "usedScene": {
 +          "when": "always"
 +        }
@@ -680,6 +679,7 @@ ohpm install
   }
 }
 ```
+
 在 `YourProject/entry/src/main/resources/base/element/string.json`补上配置
 
 #### 在 entry 目录下添加申请权限的原因
@@ -698,38 +698,36 @@ ohpm install
 }
 ```
 
-
-
 ## 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| vibrate  | set vibrate true / false         | boolean  | no | all      | yes |
-| start  | start incall manager.ringback accept non-empty string or it won't play default: \{media:'audio', auto: true, ringback: ''\}         | (setup?: \{auto?: boolean;media?: "video" \| "audio";ringback?: string;\}) => void | no | all      | yes |
-| stop  | stop incall manager,busytone accept non-empty string or it won't play,default: \{busytone: ''\}         | (setup?: \{ busytone?: string \}) => void  | no | all      | partially |
-| turnScreenOn  | force turn screen on         | () => void  | no | Android      | yes |
-| turnScreenOff  | turn screen off         | () => void  | no | Android      | yes |
-| setKeepScreenOn  | set KeepScreenOn flag = true or false,default: false         | (enable: boolean) => void  | no | all      | yes |
-| setSpeakerphoneOn  | toggle speaker ON/OFF once. but not force,default: false         | (enable: boolean) => void  | no | all      | no |
-| setForceSpeakerphoneOn  | true -> force speaker on,false -> force speaker off,null -> use default behavior according to media type,default: null         | (flag: boolean) => void  | no | all      | no |
-| setMicrophoneMute  | mute/unmute micophone,default: false,p.s. if you use webrtc, you can just use track.enabled = false to mute         | (enable: boolean) => void  | no | Android      | no |
-| getAudioUri  | get audio Uri path. this would be useful when you want to pass Uri into another module.         | (audioType: string, fileType: string) => Promise<string \| null>  | no | all      | yes |
-| startRingtone  | play ringtone.ringtone: 'DEFAULT' or 'BUNDLE',vibrate_pattern: same as RN, but does not support repeat,ios_category: ios only, if you want to use specific audio category,seconds: android only, specify how long do you want to play rather than play once nor repeat. in sec.         | (ringtone: string,vibrate_pattern: number \| number\[],ios_category: string,seconds: number) => void  | no | all      | partially |
-| stopRingtone  | stop play ringtone if previous started via         | () => void  | no | all      | yes |
-| startRingback  | play ringback.,ringback: '_DEFAULT_' or '_DTMF_'         | (ringback: string) => void;  | no | all      | partially |
-| stopRingback  | stop play ringback if previous started via start()         | () => void  | no | all      | yes |
-| stopProximitySensor  | stop ProximitySensor          | () => void  | no | all      | yes |
-| startProximitySensor  | start proximitySensor          | () => void  | no | all      | yes |
-| pokeScreen  | poke screen          | (timeout: number) => void  | no | Android      | no |
-| chooseAudioRoute  | choose audio route          | (route: string) => Promise<any>  | no | Android      | no |
-| requestAudioFocus  | request audio focus          | () => Promise<any>  | no | Android      | no |
-| abandonAudioFocus  | abandon audio focus          | () => Promise<any>  | no | Android      | no |
-| setFlashOn  | set flash light on/off          | (enable: boolean, brightness: number) => void  | no | iOS      | yes |
-| getIsWiredHeadsetPluggedIn  | return wired headset plugged in state          | () => Promise<\{ isWiredHeadsetPluggedIn: boolean \}>  | no | all      | yes |
+| Name                       | Description                                                                                                                                                                                                                                                                     | Type                                                                                                 | Required | Platform | HarmonyOS Support |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| vibrate                    | set vibrate true / false                                                                                                                                                                                                                                                        | boolean                                                                                              | no       | all      | yes               |
+| start                      | start incall manager.ringback accept non-empty string or it won't play default: \{media:'audio', auto: true, ringback: ''\}                                                                                                                                                     | (setup?: \{auto?: boolean;media?: "video" \| "audio";ringback?: string;\}) => void                   | no       | all      | yes               |
+| stop                       | stop incall manager,busytone accept non-empty string or it won't play,default: \{busytone: ''\}                                                                                                                                                                                 | (setup?: \{ busytone?: string \}) => void                                                            | no       | all      | partially         |
+| turnScreenOn               | force turn screen on                                                                                                                                                                                                                                                            | () => void                                                                                           | no       | Android  | yes               |
+| turnScreenOff              | turn screen off                                                                                                                                                                                                                                                                 | () => void                                                                                           | no       | Android  | yes               |
+| setKeepScreenOn            | set KeepScreenOn flag = true or false,default: false                                                                                                                                                                                                                            | (enable: boolean) => void                                                                            | no       | all      | yes               |
+| setSpeakerphoneOn          | toggle speaker ON/OFF once. but not force,default: false                                                                                                                                                                                                                        | (enable: boolean) => void                                                                            | no       | all      | no                |
+| setForceSpeakerphoneOn     | true -> force speaker on,false -> force speaker off,null -> use default behavior according to media type,default: null                                                                                                                                                          | (flag: boolean) => void                                                                              | no       | all      | no                |
+| setMicrophoneMute          | mute/unmute micophone,default: false,p.s. if you use webrtc, you can just use track.enabled = false to mute                                                                                                                                                                     | (enable: boolean) => void                                                                            | no       | Android  | no                |
+| getAudioUri                | get audio Uri path. this would be useful when you want to pass Uri into another module.                                                                                                                                                                                         | (audioType: string, fileType: string) => Promise<string \| null>                                     | no       | all      | yes               |
+| startRingtone              | play ringtone.ringtone: 'DEFAULT' or 'BUNDLE',vibrate_pattern: same as RN, but does not support repeat,ios_category: ios only, if you want to use specific audio category,seconds: android only, specify how long do you want to play rather than play once nor repeat. in sec. | (ringtone: string,vibrate_pattern: number \| number\[],ios_category: string,seconds: number) => void | no       | all      | partially         |
+| stopRingtone               | stop play ringtone if previous started via                                                                                                                                                                                                                                      | () => void                                                                                           | no       | all      | yes               |
+| startRingback              | play ringback.,ringback: '_DEFAULT_' or '_DTMF_'                                                                                                                                                                                                                                | (ringback: string) => void;                                                                          | no       | all      | partially         |
+| stopRingback               | stop play ringback if previous started via start()                                                                                                                                                                                                                              | () => void                                                                                           | no       | all      | yes               |
+| stopProximitySensor        | stop ProximitySensor                                                                                                                                                                                                                                                            | () => void                                                                                           | no       | all      | yes               |
+| startProximitySensor       | start proximitySensor                                                                                                                                                                                                                                                           | () => void                                                                                           | no       | all      | yes               |
+| pokeScreen                 | poke screen                                                                                                                                                                                                                                                                     | (timeout: number) => void                                                                            | no       | Android  | no                |
+| chooseAudioRoute           | choose audio route                                                                                                                                                                                                                                                              | (route: string) => Promise<any>                                                                      | no       | Android  | no                |
+| requestAudioFocus          | request audio focus                                                                                                                                                                                                                                                             | () => Promise<any>                                                                                   | no       | Android  | no                |
+| abandonAudioFocus          | abandon audio focus                                                                                                                                                                                                                                                             | () => Promise<any>                                                                                   | no       | Android  | no                |
+| setFlashOn                 | set flash light on/off                                                                                                                                                                                                                                                          | (enable: boolean, brightness: number) => void                                                        | no       | iOS      | yes               |
+| getIsWiredHeadsetPluggedIn | return wired headset plugged in state                                                                                                                                                                                                                                           | () => Promise<\{ isWiredHeadsetPluggedIn: boolean \}>                                                | no       | all      | yes               |
 
 ### Event(事件监听)
 
@@ -737,22 +735,21 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| Proximity  | proximity sensor detected changes.         | (data: \{'isNear': boolean\}) => void  | no | all      | yes |
-| WiredHeadset  | fire when wired headset plug/unplug         | (data: \{'isPlugged': boolean, 'hasMic': boolean, 'deviceName': string \}) => void  | no | all      | yes |
-| NoisyAudio  | a hint for applications that audio is about to become 'noisy' due to a change in audio outputs.          | () => void  | no | Android      | yes |
-| MediaButton  | when external device controler pressed button         | (data: \{'eventText': string, 'eventCode': number \}) => void  | no | Android      | no |
-| onAudioFocusChange  | Called on the listener to notify it the audio focus for this listener has been changed.         | (data: \{'eventText': string, 'eventCode': number }) => void  | no | Android      | yes |
-
+| Name               | Description                                                                                     | Type                                                                               | Required | Platform | HarmonyOS Support |
+| ------------------ | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| Proximity          | proximity sensor detected changes.                                                              | (data: \{'isNear': boolean\}) => void                                              | no       | all      | yes               |
+| WiredHeadset       | fire when wired headset plug/unplug                                                             | (data: \{'isPlugged': boolean, 'hasMic': boolean, 'deviceName': string \}) => void | no       | all      | yes               |
+| NoisyAudio         | a hint for applications that audio is about to become 'noisy' due to a change in audio outputs. | () => void                                                                         | no       | Android  | yes               |
+| MediaButton        | when external device controler pressed button                                                   | (data: \{'eventText': string, 'eventCode': number \}) => void                      | no       | Android  | no                |
+| onAudioFocusChange | Called on the listener to notify it the audio focus for this listener has been changed.         | (data: \{'eventText': string, 'eventCode': number }) => void                       | no       | Android  | yes               |
 
 ## 遗留问题
 
-- [ ] 打开关闭麦克风静音setMicrophoneMute，未实现 HarmonyOS化 问题: [issue#1](https://github.com/react-native-oh-library/react-native-incall-manager/issues/1)
-- [ ] 播放获取系统铃声，未实现 HarmonyOS化  问题: [issue#2](https://github.com/react-native-oh-library/react-native-incall-manager/issues/2)
-- [ ] 手动切换输出设备扬声器与听筒切换setSpeakerphoneOn、setForceSpeakerphoneOn，未实现 HarmonyOS化  问题: [issue#3](https://github.com/react-native-oh-library/react-native-incall-manager/issues/3)
-- [ ] 手动切换音频输入输出设备chooseAudioRoute，未实现 HarmonyOS化  问题: [issue#4](https://github.com/react-native-oh-library/react-native-incall-manager/issues/4)
-- [ ] 监听MediaButton事件，未实现 HarmonyOS化  问题: [issue#18](https://github.com/react-native-oh-library/react-native-incall-manager/issues/18)
+- [ ] 打开关闭麦克风静音 setMicrophoneMute，未实现 HarmonyOS 化 问题: [issue#1](https://github.com/react-native-oh-library/react-native-incall-manager/issues/1)
+- [ ] 播放获取系统铃声，未实现 HarmonyOS 化 问题: [issue#2](https://github.com/react-native-oh-library/react-native-incall-manager/issues/2)
+- [ ] 手动切换输出设备扬声器与听筒切换 setSpeakerphoneOn、setForceSpeakerphoneOn，未实现 HarmonyOS 化 问题: [issue#3](https://github.com/react-native-oh-library/react-native-incall-manager/issues/3)
+- [ ] 手动切换音频输入输出设备 chooseAudioRoute，未实现 HarmonyOS 化 问题: [issue#4](https://github.com/react-native-oh-library/react-native-incall-manager/issues/4)
+- [ ] 监听 MediaButton 事件，未实现 HarmonyOS 化 问题: [issue#18](https://github.com/react-native-oh-library/react-native-incall-manager/issues/18)
 
 ## 其他
 

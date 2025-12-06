@@ -12,23 +12,21 @@
     </a>
 </p>
 
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-exit-app)
 
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.0.0@deprecated  | [@react-native-oh-tpl/react-native-exit-app Releases(deprecated)](https://github.com/react-native-oh-library/react-native-exit-app/releases) | 0.72       |
-| 2.0.1             | [@react-native-ohos/react-native-exit-app Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-exit-app/releases) | 0.72       |
-| 2.1.0             | [@react-native-ohos/react-native-exit-app Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-exit-app/releases) | 0.77       |
+| 三方库版本                | 发布信息                                                                                                                                     | 支持 RN 版本 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| <= 2.0.0-0.0.1@deprecated | [@react-native-oh-tpl/react-native-exit-app Releases(deprecated)](https://github.com/react-native-oh-library/react-native-exit-app/releases) | 0.72         |
+| 2.0.1                     | [@react-native-ohos/react-native-exit-app Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-exit-app/releases)                | 0.72         |
+| 2.1.0                     | [@react-native-ohos/react-native-exit-app Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-exit-app/releases)                | 0.77         |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
-
 
 #### **npm**
 
@@ -42,13 +40,12 @@ npm install @react-native-ohos/react-native-exit-app
 yarn add @react-native-ohos/react-native-exit-app
 ```
 
-
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
-import React from 'react';
+import React from "react";
 import {
   SafeAreaView,
   ScrollView,
@@ -58,41 +55,39 @@ import {
   useColorScheme,
   View,
   Button,
-} from 'react-native';
-import  RNExitApp  from "react-native-exit-app"
-import { Colors } from 'react-native/Libraries/NewAppScreen';
+} from "react-native";
+import RNExitApp from "react-native-exit-app";
+import { Colors } from "react-native/Libraries/NewAppScreen";
 function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+  const isDarkMode = useColorScheme() === "dark";
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
   };
   return (
     <SafeAreaView>
-    <StatusBar barStyle={"dark-content"} />
-    <Button
-    title="exitApp"
-    onPress={ () => {
-      RNExitApp.exitApp()
-    }}
-  />
-  </SafeAreaView>
+      <StatusBar barStyle={"dark-content"} />
+      <Button
+        title="exitApp"
+        onPress={() => {
+          RNExitApp.exitApp();
+        }}
+      />
+    </SafeAreaView>
   );
 }
 
 export default App;
-
-
 ```
 
 ## 使用 Codegen
 
-Version >= @react-native-ohos/react-native-exit-app@2.0.1，已适配codegen-lib生成桥接代码。
+Version >= @react-native-ohos/react-native-exit-app@2.0.1，已适配 codegen-lib 生成桥接代码。
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-Version >= @react-native-ohos/react-native-exit-app@2.0.1，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-exit-app@2.0.1，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -144,7 +139,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 ExitAppPackage
 
-> V2.0.1  需要配置 CMakeLists 和引入 ExitAppPackage
+> 若使用的是 <= 2.0.0-0.0.1 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -186,7 +181,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
-```
+```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
@@ -208,7 +203,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-  ...  
+  ...
 +  import { ExitAppPackage } from '@react-native-ohos/react-native-exit-app/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -240,9 +235,9 @@ ohpm install
 
 在以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 5.1.0.150 (API Version 12); IDE: DevEco Studio 5.1.1.830; ROM: 5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## 静态方法
 
@@ -250,9 +245,9 @@ ohpm install
 
 > [!TIP]"HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-Name | Description | Type | Required | Platform | HarmonyOS   Support
--- | -- | -- | -- | -- | --
-exitApp | 关闭/退出APP | Function | no | iOS/Android | yes
+| Name    | Description   | Type     | Required | Platform    | HarmonyOS Support |
+| ------- | ------------- | -------- | -------- | ----------- | ----------------- |
+| exitApp | 关闭/退出 APP | Function | no       | iOS/Android | yes               |
 
 ## 遗留问题
 

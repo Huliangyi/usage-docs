@@ -13,29 +13,25 @@
     </a>
 </p>
 
-
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-randombytes)
 
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-|-------| ------------------------------------------------------------ | ---------- |
-| 3.6.1@deprecated | [@react-native-oh-tpl/react-native-randombytes Releases(deprecated)](https://github.com/react-native-oh-library/react-native-randombytes/releases) | 0.72       |
-| 3.6.2 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.72       |
-| 3.7.0 | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                        | 0.77       |
+| 三方库版本                | 发布信息                                                                                                                                           | 支持 RN 版本 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| <= 3.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-randombytes Releases(deprecated)](https://github.com/react-native-oh-library/react-native-randombytes/releases) | 0.72         |
+| 3.6.2                     | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                | 0.72         |
+| 3.7.0                     | [@react-native-ohos/react-native-randombytes Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes/releases)                | 0.77         |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
 
-
-
 <!-- tabs:start -->
 
-####  npm
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-randombytes
@@ -51,80 +47,95 @@ yarn add @react-native-ohos/react-native-randombytes
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
-
 import React, { useState } from "react";
-import { Text, TouchableOpacity, View, TextInput, StyleSheet } from 'react-native';
-import { randomBytes } from 'react-native-randombytes';
+import {
+  Text,
+  TouchableOpacity,
+  View,
+  TextInput,
+  StyleSheet,
+} from "react-native";
+import { randomBytes } from "react-native-randombytes";
 
 export default function randomBytesDemo(): JSX.Element {
+  const [bytesString, setBytesString] = useState("");
+  const [size, setSize] = useState("30");
 
-    const [bytesString, setBytesString] = useState('');
-    const [size, setSize] = useState('30');
+  // 调用原生 randomBytes, 传入一个回调函数
+  const nativeRandom = () => {
+    randomBytes(Number(size), (err: any, bytes: any) => {
+      setBytesString(JSON.stringify(bytes));
+      console.log(err);
+    });
+  };
 
-    // 调用原生 randomBytes, 传入一个回调函数
-    const nativeRandom = () => {
-        randomBytes(Number(size), (err: any, bytes: any) => {
-            setBytesString(JSON.stringify(bytes))
-            console.log(err);       
-        })
-    }
+  // 不传回调函数，调用js randomBytes
+  const jsRandom = () => {
+    const bytes = randomBytes(Number(size));
+    setBytesString(JSON.stringify(bytes));
+  };
 
-    // 不传回调函数，调用js randomBytes 
-    const jsRandom = () => {
-        const bytes = randomBytes(Number(size))
-        setBytesString(JSON.stringify(bytes))
-    }
+  return (
+    <View>
+      <Text>{bytesString}</Text>
 
-    return <View>
-        <Text>
-            {bytesString}
-        </Text>
-
-        <TextInput style={styles.TextInput} value={size} onChangeText={(s) => {
-            setSize(s);
-        }}></TextInput>
-        <TouchableOpacity onPress={nativeRandom} style={styles.btn}>
-        <Text
-          style={styles.btnText}>
-          Native RandomBytes
-        </Text>
+      <TextInput
+        style={styles.TextInput}
+        value={size}
+        onChangeText={(s) => {
+          setSize(s);
+        }}
+      ></TextInput>
+      <TouchableOpacity onPress={nativeRandom} style={styles.btn}>
+        <Text style={styles.btnText}>Native RandomBytes</Text>
       </TouchableOpacity>
       <TouchableOpacity onPress={jsRandom} style={styles.btn}>
-        <Text
-          style={styles.btnText}>
-          RandomBytes
-        </Text>
+        <Text style={styles.btnText}>RandomBytes</Text>
       </TouchableOpacity>
     </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  TextInput: { height: 40, borderColor: '#ccc', borderWidth: 1, borderRadius: 4, width: '90%' },
-  btn: { borderRadius: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: 10, margin: 10, backgroundColor: 'blue' },
-  btnText: { fontWeight: 'bold', color: '#fff', fontSize: 20 }
+  TextInput: {
+    height: 40,
+    borderColor: "#ccc",
+    borderWidth: 1,
+    borderRadius: 4,
+    width: "90%",
+  },
+  btn: {
+    borderRadius: 10,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    margin: 10,
+    backgroundColor: "blue",
+  },
+  btnText: { fontWeight: "bold", color: "#fff", fontSize: 20 },
 });
-
 ```
 
 ## 使用 Codegen（如本库已适配了 Codegen ）
 
-Version >= @react-native-ohos/react-native-randombytes@3.6.2，已适配codegen-lib生成桥接代码。
+Version >= @react-native-ohos/react-native-randombytes@3.6.2，已适配 codegen-lib 生成桥接代码。
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-Version >= @react-native-ohos/react-native-randombytes@3.6.2，已支持 Autolink，无需手动配置，目前只支持72框架。
-Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-randombytes@3.6.2，已支持 Autolink，无需手动配置，目前只支持 72 框架。
+Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides字段
+### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -168,7 +179,69 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RandomBytesPackage
+### 3.配置 CMakeLists 和引入 RandomBytesPackage
+
+> 若使用的是 <= 3.6.1-0.0.4 版本，请跳过本章。
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-randombytes/src/main/cpp" ./random_bytes)
+
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_randombytes)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "RandomBytesPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<RandomBytesPackage>(ctx)
+    };
+}
+```
+
+### 4.在 ArkTs 侧引入 RandomBytesPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -184,7 +257,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.运行
+### 5.运行
 
 点击右上角的 `sync` 按钮
 
@@ -201,9 +274,13 @@ ohpm install
 
 ### 兼容性
 
-本文档内容基于以下版本验证通过：
-1. RNOH: 0.72.20-CAPI; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+在以下版本验证通过：
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## API
 
@@ -213,15 +290,13 @@ ohpm install
 
 详情请见[react-native-randombytes](https://gitcode.com/openharmony-sig/rntpc_react-native-randombytes)
 
-| Name           | Description                   | Type | Required | Platform    | HarmonyOS Support |
-|----------------|-------------------------------| -- | -------- | ----------- | ----------------- |
-| randombytes    | 生成安全的随机数 | function | No       | IOS/Android | yes               |
-| seedSJCL       | 向池子中添加熵       | function | No       | IOS/Android | yes               |
-
+| Name        | Description      | Type     | Required | Platform    | HarmonyOS Support |
+| ----------- | ---------------- | -------- | -------- | ----------- | ----------------- |
+| randombytes | 生成安全的随机数 | function | No       | IOS/Android | yes               |
+| seedSJCL    | 向池子中添加熵   | function | No       | IOS/Android | yes               |
 
 ## 其他
 
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/mvayngrib/react-native-randombytes/blob/master/LICENSE) ，请自由地享受和参与开源。
-
