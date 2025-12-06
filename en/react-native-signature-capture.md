@@ -13,29 +13,25 @@
     </a>
 </p>
 
-
-
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-signature-capture)
 
 ## Installation and Usage
 
 Please refer to the Releases page of the third-party library for the corresponding version information
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 0.4.12@deprecated     | [@react-native-oh-tpl/react-native-signature-capture Releases(deprecated)](https://github.com/react-native-oh-library/react-native-signature-capture/releases) | 0.72       |
-| 0.4.13                | [@react-native-ohos/react-native-signature-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-signature-capture/releases) | 0.72       |
-| 0.5.0                 | [@react-native-ohos/react-native-signature-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-signature-capture/releases) | 0.77       |
+| Third-party Library Version | Release Information                                                                                                                                            | Supported RN Version |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| <= 0.4.12@deprecated        | [@react-native-oh-tpl/react-native-signature-capture Releases(deprecated)](https://github.com/react-native-oh-library/react-native-signature-capture/releases) | 0.72                 |
+| 0.4.13                      | [@react-native-ohos/react-native-signature-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-signature-capture/releases)                | 0.72                 |
+| 0.5.0                       | [@react-native-ohos/react-native-signature-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-signature-capture/releases)                | 0.77                 |
 
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
-
-
 <!-- tabs:start -->
 
-####  npm
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-signature-capture
@@ -51,94 +47,99 @@ yarn add @react-native-ohos/react-native-signature-capture
 
 The following code shows the basic use scenario of the repository:
 
->[!WARNING] The name of the imported repository remains unchanged.
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```tsx
-var React = require('react');
-var ReactNative = require('react-native');
+var React = require("react");
+var ReactNative = require("react-native");
 
-var {Component} = React;
+var { Component } = React;
 
-var {
-    AppRegistry,
-    StyleSheet,
-    Text,
-    View, TouchableHighlight
-} = ReactNative;
+var { AppRegistry, StyleSheet, Text, View, TouchableHighlight } = ReactNative;
 
-import SignatureCapture from 'react-native-signature-capture';
+import SignatureCapture from "react-native-signature-capture";
 
 class RNSignatureExample extends Component {
-    render() {
-        return (
-            <View style={{ flex: 1, flexDirection: "column" }}>
-                <Text style={{alignItems:"center",justifyContent:"center"}}>Signature Capture Extended </Text>
-                <SignatureCapture
-                    style={[{flex:1},styles.signature]}
-                    ref="sign"
-                    onSaveEvent={this._onSaveEvent}
-                    onDragEvent={this._onDragEvent}
-                    saveImageFileInExtStorage={false}
-                    showNativeButtons={false}
-                    showTitleLabel={false}
-                    backgroundColor="#ff00ff"
-                    strokeColor="#ffffff"
-                    minStrokeWidth={4}
-                    maxStrokeWidth={4}
-                    viewMode={"portrait"}/>
+  render() {
+    return (
+      <View style={{ flex: 1, flexDirection: "column" }}>
+        <Text style={{ alignItems: "center", justifyContent: "center" }}>
+          Signature Capture Extended{" "}
+        </Text>
+        <SignatureCapture
+          style={[{ flex: 1 }, styles.signature]}
+          ref="sign"
+          onSaveEvent={this._onSaveEvent}
+          onDragEvent={this._onDragEvent}
+          saveImageFileInExtStorage={false}
+          showNativeButtons={false}
+          showTitleLabel={false}
+          backgroundColor="#ff00ff"
+          strokeColor="#ffffff"
+          minStrokeWidth={4}
+          maxStrokeWidth={4}
+          viewMode={"portrait"}
+        />
 
-                <View style={{ flex: 1, flexDirection: "row" }}>
-                    <TouchableHighlight style={styles.buttonStyle}
-                        onPress={() => { this.saveSign() } } >
-                        <Text>Save</Text>
-                    </TouchableHighlight>
+        <View style={{ flex: 1, flexDirection: "row" }}>
+          <TouchableHighlight
+            style={styles.buttonStyle}
+            onPress={() => {
+              this.saveSign();
+            }}
+          >
+            <Text>Save</Text>
+          </TouchableHighlight>
 
-                    <TouchableHighlight style={styles.buttonStyle}
-                        onPress={() => { this.resetSign() } } >
-                        <Text>Reset</Text>
-                    </TouchableHighlight>
+          <TouchableHighlight
+            style={styles.buttonStyle}
+            onPress={() => {
+              this.resetSign();
+            }}
+          >
+            <Text>Reset</Text>
+          </TouchableHighlight>
+        </View>
+      </View>
+    );
+  }
 
-                </View>
+  saveSign() {
+    this.refs["sign"].saveImage();
+  }
 
-            </View>
-        );
-    }
+  resetSign() {
+    this.refs["sign"].resetImage();
+  }
 
-    saveSign() {
-        this.refs["sign"].saveImage();
-    }
-
-    resetSign() {
-        this.refs["sign"].resetImage();
-    }
-
-    _onSaveEvent(result) {
-        //result.encoded - for the base64 encoded png
-        //result.pathName - for the file path name
-        console.log(result);
-    }
-    _onDragEvent() {
-         // This callback will be called when the user enters signature
-        console.log("dragged");
-    }
+  _onSaveEvent(result) {
+    //result.encoded - for the base64 encoded png
+    //result.pathName - for the file path name
+    console.log(result);
+  }
+  _onDragEvent() {
+    // This callback will be called when the user enters signature
+    console.log("dragged");
+  }
 }
 
 const styles = StyleSheet.create({
-    signature: {
-        flex: 1,
-        borderColor: '#000033',
-        borderWidth: 1,
-    },
-    buttonStyle: {
-        flex: 1, justifyContent: "center", alignItems: "center", height: 50,
-        backgroundColor: "#eeeeee",
-        margin: 10
-    }
+  signature: {
+    flex: 1,
+    borderColor: "#000033",
+    borderWidth: 1,
+  },
+  buttonStyle: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    height: 50,
+    backgroundColor: "#eeeeee",
+    margin: 10,
+  },
 });
 
-AppRegistry.registerComponent('RNSignatureExample', () => RNSignatureExample);
-
-
+AppRegistry.registerComponent("RNSignatureExample", () => RNSignatureExample);
 ```
 
 ## Use Codegen
@@ -171,8 +172,6 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 Currently, two methods are available:
 
- 
-
 Method 1 (recommended): Use the HAR file.
 
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
@@ -201,10 +200,11 @@ Method 2: Directly link to the source code.
 
 ### 3. Configure CMakeLists and import RNBackgroundFetchPackage
 
+> If you are using version <= 0.4.12, please skip this chapter.
+
 open `entry/src/main/cpp/CMakeLists.txt`，add：
 
 ```diff
-
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -222,10 +222,8 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-signature-capture/src/main/cpp" ./rnoh_signature_capture)
 
-# V0.4.11 for RN0.77
-+ set(REACT_NATIVE_SIGNATURE_CAPTURE_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@react-native-ohos/react-native-signature-capture/src/main/cpp")
-+ include_directories(${REACT_NATIVE_SIGNATURE_CAPTURE_CPP_DIR})
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -239,6 +237,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_signature_capture)
 # RNOH_END: manual_package_linking_2
 ```
 
@@ -281,7 +280,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-> [!TIP] If the repository uses a mixed solution, the component name needs to be added.  
+> [!TIP] If the repository uses a mixed solution, the component name needs to be added.
 
 Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array.
 
@@ -329,23 +328,23 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-The following combinations have been verified:
+Verified in the following versions.
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-   
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-
 | Name                                                              | Description                                                                                                                                                                     | Type                      | Required | Platform    | HarmonyOS Support |
-|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|----------|-------------|-------------------|
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------- | ----------- | ----------------- |
 | showBorder                                                        | If this props is made to false, it will hide the dashed border.                                                                                                                 | boolean                   | no       | iOS         | yes               |
 | showNativeButtons                                                 | If this props is made to true, it will display the native buttons "Save" and "Reset"..                                                                                          | boolean                   | no       | iOS/Android | yes               |
-| showTitleLabel                                                    | If this props is made to true, it will display the "x_ _ _ _ _ _ _ _ _ _ _" placeholder indicating where to sign.                                                               | boolean                   | no       | iOS         | yes               |
+| showTitleLabel                                                    | If this props is made to true, it will display the "x\_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_" placeholder indicating where to sign.                                                    | boolean                   | no       | iOS         | yes               |
 | viewMode                                                          | "portrait" or "landscape" change the screen orientation based on boolean value                                                                                                  | "portrait" \| "landscape" | no       | iOS/Android | yes               |
 | maxSize                                                           | sets the max size of the image maintains aspect ratio, default is 500                                                                                                           | number                    | no       | iOS/Android | yes               |
 | minStrokeWidth                                                    | sets the min stroke line width                                                                                                                                                  | number                    | no       | Android     | yes               |
@@ -362,12 +361,10 @@ The following combinations have been verified:
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-
 | Name       | Description                                                                                         | Type     | Required | Platform    | HarmonyOS Support |
-|------------|-----------------------------------------------------------------------------------------------------|----------|----------|-------------|-------------------|
+| ---------- | --------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | saveImage  | when called it will save the image and returns the base 64 encoded string on onSaveEvent() callback | function | no       | iOS/Android | yes               |
 | resetImage | when called it will clear the image on the canvas                                                   | function | no       | iOS/Android | yes               |
-
 
 ## Known Issues
 
@@ -376,4 +373,3 @@ The following combinations have been verified:
 ## License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/RepairShopr/react-native-signature-capture/blob/master/LICENSE).
-

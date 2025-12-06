@@ -19,12 +19,12 @@
 Please refer to the Releases page of the third-party library for the corresponding version information
 
 | Third-party Library Version | Release Information                                                                                                                          | Supported RN Version |
-|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| 2.0.3@deprecated            | [@react-native-oh-tpl/react-native-cardview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-cardview/releases) | 0.72       |
-| 2.0.4                       | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                | 0.72       |
-| 2.1.0                       | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                | 0.77       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| <= 2.0.3-0.0.2@deprecated   | [@react-native-oh-tpl/react-native-cardview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-cardview/releases) | 0.72                 |
+| 2.0.4                       | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                | 0.72                 |
+| 2.1.0                       | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                | 0.77                 |
 
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -49,72 +49,71 @@ The following code shows the basic use scenario of the repository:
 > [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
-import React, { Component } from 'react';
-import { StyleSheet, Text, View, SafeAreaView } from 'react-native';
-import CardView from 'react-native-cardview';
+import React, { Component } from "react";
+import { StyleSheet, Text, View, SafeAreaView } from "react-native";
+import CardView from "react-native-cardview";
 
 export default class Example3 extends Component {
   render() {
     return (
-        <CardView
-          cardElevation={3}
-          cardMaxElevation={3}
-          cornerRadius={3}
+      <CardView
+        cardElevation={3}
+        cardMaxElevation={3}
+        cornerRadius={3}
+        style={{
+          height: 60,
+          justifyContent: "center",
+          alignItems: "center",
+          margin: 20,
+          backgroundColor: "#ffffff",
+        }}
+      >
+        <View
           style={{
-            height: 60,
-            justifyContent: 'center',
-            alignItems: 'center',
-            margin: 20,
-            backgroundColor: '#ffffff'
+            flex: 1,
+            justifyContent: "flex-end",
+            backgroundColor: "red",
           }}
         >
-          <View
+          <Text
             style={{
-              flex: 1,
-              justifyContent: 'flex-end',
-              backgroundColor: 'red'
+              color: "#000000",
+              fontSize: 12,
+              backgroundColor: "pink",
+              textAlign: "center",
             }}
           >
-            <Text
-              style={{
-                color: '#000000',
-                fontSize: 12,
-                backgroundColor: 'pink',
-                textAlign: 'center'
-              }}
-            >
-              Helloo
-            </Text>
-          </View>
-        </CardView>
+            Helloo
+          </Text>
+        </View>
+      </CardView>
     );
   }
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
+    flex: 1,
   },
   card: {
-    backgroundColor: 'white',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'center',
+    backgroundColor: "white",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
     flex: 1,
-    margin: 10
+    margin: 10,
   },
   text: {
-    textAlign: 'center',
+    textAlign: "center",
     margin: 10,
-    height: 75
+    height: 75,
   },
   instructions: {
-    textAlign: 'center',
-    color: '#333333',
-    marginBottom: 5
-  }
+    textAlign: "center",
+    color: "#333333",
+    marginBottom: 5,
+  },
 });
-
 ```
 
 ## Link
@@ -171,6 +170,8 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing CardViewPackage
 
+> If you are using version <= 2.0.3-0.0.2, please skip this chapter.
+
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
@@ -191,7 +192,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-cardview/src/main/cpp" ./card-view)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-cardview/src/main/cpp" ./card_view)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -228,7 +229,22 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Running
+### 4. Introducing CardViewPackage to ArkTS
+
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+```diff
++ import {CardViewPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new CardViewPackage(ctx)
+  ];
+}
+```
+
+### 5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -247,26 +263,27 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-The following combinations have been verified:
+Verified in the following versions.
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Properties 
+## Properties
 
-  cardview is compatible with all properties of [React Native Text](https://reactnative.dev/docs/text).
+cardview is compatible with all properties of [React Native Text](https://reactnative.dev/docs/text).
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| cornerRadius       | An attribute to set the elevation of the card.                                          | number | No       | iOS/Android      | yes               |
-| cardElevation       | An attribute to support shadow on pre-lollipop device in android.                 | number | No       | iOS/Android      | yes               |
-| cardMaxElevation    | An attribute to set the radius of the card.                                               | number | No       | Android      | yes               |
-| useCompatPadding     | CardView adds additional padding to draw shadows on platforms before Lollipop.         | boolean | No       | Android       | no                |
-| cornerOverlap        | On pre-Lollipop platforms, CardView does not clip the bounds of the Card for the rounded corners. | boolean | No   | Android   | no               |
+| Name             | Description                                                                                       | Type    | Required | Platform    | HarmonyOS Support |
+| ---------------- | ------------------------------------------------------------------------------------------------- | ------- | -------- | ----------- | ----------------- |
+| cornerRadius     | An attribute to set the elevation of the card.                                                    | number  | No       | iOS/Android | yes               |
+| cardElevation    | An attribute to support shadow on pre-lollipop device in android.                                 | number  | No       | iOS/Android | yes               |
+| cardMaxElevation | An attribute to set the radius of the card.                                                       | number  | No       | Android     | yes               |
+| useCompatPadding | CardView adds additional padding to draw shadows on platforms before Lollipop.                    | boolean | No       | Android     | no                |
+| cornerOverlap    | On pre-Lollipop platforms, CardView does not clip the bounds of the Card for the rounded corners. | boolean | No       | Android     | no                |
 
 ## Known Issues
 

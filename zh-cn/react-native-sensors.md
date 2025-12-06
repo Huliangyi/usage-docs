@@ -4,17 +4,19 @@
   <h1 align="center"> <code>react-native-sensors</code> </h1>
 </p>
 
-本项目基于 [react-native-sensors@7.2.1-rc.2](https://github.com/react-native-sensors/react-native-sensors/tree/v7.2.1-rc.2) 开发。
-
-该第三方库的仓库已迁移至 Gitee，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-sensors`，具体版本所属关系如下：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 7.2.1@deprecated     | [@react-native-oh-library/react-native-sensors Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sensors/releases) | 0.72       |
-| 7.2.3      | [@react-native-ohos/react-native-sensors Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases) | 0.72       |
-| 7.3.7      | [@react-native-ohos/react-native-sensors Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases) | 0.77       |
+> [!TIP] [Github 地址](https://github.com/react-native-sensors/react-native-sensors)
 
 ## 1. 安装与使用
+
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本          | 发布信息                                                                                                                                       | 支持 RN 版本 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| <= 7.2.1@deprecated | [@react-native-oh-library/react-native-sensors Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sensors/releases) | 0.72         |
+| 7.2.3               | [@react-native-ohos/react-native-sensors Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases)                    | 0.72         |
+| 7.3.7               | [@react-native-ohos/react-native-sensors Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases)                    | 0.77         |
+
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -42,103 +44,166 @@ yarn add @react-native-ohos/react-native-sensors
 import React from "react";
 import { Alert } from "react-native";
 import { Subscription } from "rxjs";
-import { Button, View, Text, TextInput, StyleSheet } from 'react-native';
-import { accelerometer, gyroscope, magnetometer, barometer, orientation, gravity, setUpdateIntervalForType, setLogLevelForType } from 'react-native-sensors';
+import { Button, View, Text, TextInput, StyleSheet } from "react-native";
+import {
+  accelerometer,
+  gyroscope,
+  magnetometer,
+  barometer,
+  orientation,
+  gravity,
+  setUpdateIntervalForType,
+  setLogLevelForType,
+} from "react-native-sensors";
 export const App = () => {
-    const [value, setValue] = React.useState('15');
-    const [sensors, setSensorsValue] = React.useState('');
-    const [IsProintLog, setIsProintLog] = React.useState(true);
-    const setInterVal = () => {
-        if(!sensors) return
-        if (IsProintLog) {
-            setUpdateIntervalForType(sensors, value);
-            setIsProintLog(false)
-            let sensorsSubscription: Subscription;
-            switch (sensors) {
-                case 'accelerometer':
-                    sensorsSubscription = accelerometer.subscribe();
-                    break;
-                case 'gyroscope':
-                    sensorsSubscription = gyroscope.subscribe();
-                    break;
-                case 'magnetometer':
-                    sensorsSubscription = magnetometer.subscribe();
-                    break;
-                case 'barometer':
-                    sensorsSubscription = barometer.subscribe();
-                    break;
-                case 'orientation':
-                    sensorsSubscription = orientation.subscribe();
-                    break;
-                case 'gravity':
-                    sensorsSubscription = gravity.subscribe();
-                    break;
-                default:
-            }
-            const timer = setTimeout(() => {
-                sensorsSubscription.unsubscribe();
-                clearTimeout(timer)
-                setIsProintLog(true)
-            }, 5000);
-        }
+  const [value, setValue] = React.useState("15");
+  const [sensors, setSensorsValue] = React.useState("");
+  const [IsProintLog, setIsProintLog] = React.useState(true);
+  const setInterVal = () => {
+    if (!sensors) return;
+    if (IsProintLog) {
+      setUpdateIntervalForType(sensors, value);
+      setIsProintLog(false);
+      let sensorsSubscription: Subscription;
+      switch (sensors) {
+        case "accelerometer":
+          sensorsSubscription = accelerometer.subscribe();
+          break;
+        case "gyroscope":
+          sensorsSubscription = gyroscope.subscribe();
+          break;
+        case "magnetometer":
+          sensorsSubscription = magnetometer.subscribe();
+          break;
+        case "barometer":
+          sensorsSubscription = barometer.subscribe();
+          break;
+        case "orientation":
+          sensorsSubscription = orientation.subscribe();
+          break;
+        case "gravity":
+          sensorsSubscription = gravity.subscribe();
+          break;
+        default:
+      }
+      const timer = setTimeout(() => {
+        sensorsSubscription.unsubscribe();
+        clearTimeout(timer);
+        setIsProintLog(true);
+      }, 5000);
     }
-    const setLogLevel0 = () => {
-        setLogLevelForType(sensors, 0)
+  };
+  const setLogLevel0 = () => {
+    setLogLevelForType(sensors, 0);
+  };
+  const setLogLevel1 = () => {
+    setLogLevelForType(sensors, 1);
+  };
+  const setLogLevel2 = () => {
+    setLogLevelForType(sensors, 2);
+  };
+  const handleChangeText = (text: string) => {
+    if (!text) {
+      Alert.alert("请输入间隔时间，且不能为空！");
+      return;
     }
-    const setLogLevel1 = () => {
-        setLogLevelForType(sensors, 1)
-    }
-    const setLogLevel2 = () => {
-        setLogLevelForType(sensors, 2)
-    }
-    const handleChangeText = (text:string) => {
-        if (!text) {
-            Alert.alert('请输入间隔时间，且不能为空！');
-            return
-        }
-        const numericValue = text.replace(/[^0-9]/g, "");
-        setValue(numericValue);
-    }
-    const styles = StyleSheet.create({
-        divider: {
-            height: 1,
-            backgroundColor: '#CCCCCC',
-            marginVertical: 5,
-        }
-    })
-    return (
-        <View>
-            <Text>操作流程：1、输入间隔时间。2、选择传感器类型。3、选择输出日志级别。4、点击日志打印按钮。请保证设备支持</Text>
-            <View style={styles.divider}></View>
-            <Text>setUpdateIntervalForType设置数据采集频率</Text>
-            <TextInput style={{ height: 40, borderColor: 'gray', borderWidth: 1 }} keyboardType="numeric" onChangeText={handleChangeText} value={value} placeholder="单位为ms"></TextInput>
-            <Button onPress={() => { setSensorsValue('accelerometer') }} title="accelerometer"></Button>
-            <View style={styles.divider}></View>
-            <Button onPress={() => { setSensorsValue('gyroscope') }} title="gyroscope"></Button>
-            <View style={styles.divider}></View>
-            <Button onPress={() => { setSensorsValue('magnetometer') }} title="magnetometer"></Button>
-            <View style={styles.divider}></View>
-            <Button onPress={() => { setSensorsValue('barometer') }} title="barometer"></Button>
-            <View style={styles.divider}></View>
-            <Button onPress={() => { setSensorsValue('orientation') }} title="orientation"></Button>
-            <View style={styles.divider}></View>
-            <Button onPress={() => { setSensorsValue('gravity') }} title="gravity"></Button>
-            <View style={styles.divider}></View>
-            <View style={{ display: 'flex', justifyContent: 'space-around', flexDirection: 'row' }}>
-                <View style={{ width: '25%', flex: 1 }}><Button onPress={setLogLevel0} title="设置LogLevel等级为0"></Button></View>
-                <View style={{ width: '25%', flex: 1 }}><Button onPress={setLogLevel1} title="设置LogLevel等级为1"></Button></View>
-                <View style={{ width: '25%', flex: 1 }}><Button onPress={setLogLevel2} title="设置LogLevel等级为2"></Button></View>
-            </View>
-            <Button disabled={!IsProintLog} onPress={setInterVal} title="setUpdateIntervalForType 日志打印"></Button>
+    const numericValue = text.replace(/[^0-9]/g, "");
+    setValue(numericValue);
+  };
+  const styles = StyleSheet.create({
+    divider: {
+      height: 1,
+      backgroundColor: "#CCCCCC",
+      marginVertical: 5,
+    },
+  });
+  return (
+    <View>
+      <Text>
+        操作流程：1、输入间隔时间。2、选择传感器类型。3、选择输出日志级别。4、点击日志打印按钮。请保证设备支持
+      </Text>
+      <View style={styles.divider}></View>
+      <Text>setUpdateIntervalForType设置数据采集频率</Text>
+      <TextInput
+        style={{ height: 40, borderColor: "gray", borderWidth: 1 }}
+        keyboardType="numeric"
+        onChangeText={handleChangeText}
+        value={value}
+        placeholder="单位为ms"
+      ></TextInput>
+      <Button
+        onPress={() => {
+          setSensorsValue("accelerometer");
+        }}
+        title="accelerometer"
+      ></Button>
+      <View style={styles.divider}></View>
+      <Button
+        onPress={() => {
+          setSensorsValue("gyroscope");
+        }}
+        title="gyroscope"
+      ></Button>
+      <View style={styles.divider}></View>
+      <Button
+        onPress={() => {
+          setSensorsValue("magnetometer");
+        }}
+        title="magnetometer"
+      ></Button>
+      <View style={styles.divider}></View>
+      <Button
+        onPress={() => {
+          setSensorsValue("barometer");
+        }}
+        title="barometer"
+      ></Button>
+      <View style={styles.divider}></View>
+      <Button
+        onPress={() => {
+          setSensorsValue("orientation");
+        }}
+        title="orientation"
+      ></Button>
+      <View style={styles.divider}></View>
+      <Button
+        onPress={() => {
+          setSensorsValue("gravity");
+        }}
+        title="gravity"
+      ></Button>
+      <View style={styles.divider}></View>
+      <View
+        style={{
+          display: "flex",
+          justifyContent: "space-around",
+          flexDirection: "row",
+        }}
+      >
+        <View style={{ width: "25%", flex: 1 }}>
+          <Button onPress={setLogLevel0} title="设置LogLevel等级为0"></Button>
         </View>
-    )
-}
+        <View style={{ width: "25%", flex: 1 }}>
+          <Button onPress={setLogLevel1} title="设置LogLevel等级为1"></Button>
+        </View>
+        <View style={{ width: "25%", flex: 1 }}>
+          <Button onPress={setLogLevel2} title="设置LogLevel等级为2"></Button>
+        </View>
+      </View>
+      <Button
+        disabled={!IsProintLog}
+        onPress={setInterVal}
+        title="setUpdateIntervalForType 日志打印"
+      ></Button>
+    </View>
+  );
+};
 export default App;
 ```
 
 ## 2. Manual Link
 
-Version >= @react-native-ohos/react-native-sensors@7.2.3，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-sensors@7.2.3，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -195,18 +260,42 @@ ohpm install
 
 ### 2.3 配置 CMakeLists 和引入 SensorsPackage
 
- > **[!TIP] 版本 7.2.2 及以上需要.**
+> 若使用的是 <= 7.2.1 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-sensors/src/main/cpp" ./sensors)
 # RNOH_END: manual_package_linking_1
 
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
 # RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_sensors)
 # RNOH_END: manual_package_linking_2
 ```
@@ -227,6 +316,8 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+
+### 在 ArkTs 侧引入 SensorsPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -261,8 +352,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+在以下版本验证通过：
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### 3.2 权限要求
 
@@ -278,16 +372,16 @@ gyroscope 需要的权限：ohos.permission.GYROSCOPE
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                     | Description  | Type       | Required | Platform    | HarmonyOS Support |
-| ------------------------ | ------------ | ---------- | -------- | ----------- | ----------------- |
-| accelerometer            | accelerometer     | Observable | no       | ios/Android | yes               |
-| gyroscope                | gyroscope       | Observable | no       | ios/Android | yes               |
-| magnetometer             | magnetometer       | Observable | no       | ios/Android | yes               |
-| barometer                | barometer       | Observable | no       | ios/Android | yes               |
-| orientation              | orientation         | Observable | no       | ios/Android | yes               |
-| gravity                  | gravity         | Observable | no       | ios/Android | yes               |
-| setUpdateIntervalForType | setUpdateIntervalForType     | function   | no       | ios/Android | yes               |
-| setLogLevelForType       | setLogLevelForType | function   | no       | ios/Android | yes               |
+| Name                     | Description              | Type       | Required | Platform    | HarmonyOS Support |
+| ------------------------ | ------------------------ | ---------- | -------- | ----------- | ----------------- |
+| accelerometer            | accelerometer            | Observable | no       | ios/Android | yes               |
+| gyroscope                | gyroscope                | Observable | no       | ios/Android | yes               |
+| magnetometer             | magnetometer             | Observable | no       | ios/Android | yes               |
+| barometer                | barometer                | Observable | no       | ios/Android | yes               |
+| orientation              | orientation              | Observable | no       | ios/Android | yes               |
+| gravity                  | gravity                  | Observable | no       | ios/Android | yes               |
+| setUpdateIntervalForType | setUpdateIntervalForType | function   | no       | ios/Android | yes               |
+| setLogLevelForType       | setLogLevelForType       | function   | no       | ios/Android | yes               |
 
 ## 5. 遗留问题
 

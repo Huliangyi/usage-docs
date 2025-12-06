@@ -16,11 +16,11 @@
 
 Please refer to the Releases page of the third-party library for the corresponding version information:
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 4.1.2@deprecated      | [@react-native-oh-tpl/react-native-track-player Releases(deprecated)](https://github.com/react-native-oh-library/react-native-track-player/releases) | 0.72       |
-| 4.1.3       | [@react-native-ohos/react-native-track-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-track-player/releases)                        | 0.72       |
-| 4.2.0      | [@react-native-ohos/react-native-track-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-track-player/releases)                        | 0.77       |
+| Third-party Library Version | Release Information                                                                                                                                  | Supported RN Version |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| <= 4.1.2@deprecated         | [@react-native-oh-tpl/react-native-track-player Releases(deprecated)](https://github.com/react-native-oh-library/react-native-track-player/releases) | 0.72                 |
+| 4.1.3                       | [@react-native-ohos/react-native-track-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-track-player/releases)                | 0.72                 |
+| 4.2.0                       | [@react-native-ohos/react-native-track-player Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-track-player/releases)                | 0.77                 |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -182,13 +182,13 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/zh-cn/link-source-code.md).
 
-### 3.Configure CMakeLists and Introduce TrackPlayerPackage
+### 3.Configure CMakeLists and Introduce RNTrackPlayerPackage
 
-> [!TIP] If you are using version 4.1.2, please skip this chapter.
+> If you are using version <= 4.1.2, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add:
 
-```cmake
+```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -206,7 +206,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-track-player/src/main/cpp" ./track-player)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-track-player/src/main/cpp" ./track_player)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -230,7 +230,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add：
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "TrackPlayerPackage.h"
++ #include "RNTrackPlayerPackage.h"
 
 using namespace rnoh;
 
@@ -238,7 +238,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<TrackPlayerPackage>(ctx)
++       std::make_shared<RNTrackPlayerPackage>(ctx)
     };
 }
 ```
@@ -276,10 +276,13 @@ Then build and run the code.
 
 ### Compatibility
 
-This document is verified based on the following versions:
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+Verified in the following versions.
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### Permission Requirements
 
@@ -350,14 +353,14 @@ Open the `entry/src/main/module.json5` file and add the following code:
 | getTrack                 | Gets a track object from the queue.                                                                                                                                       | promise | no       | Android/iOS | yes               |
 | getQueue                 | Gets the whole queue.                                                                                                                                                     | promise | no       | Android/iOS | yes               |
 | getActiveTrackIndex      | Gets the index of the active track in the queue or undefined if there is no current track.                                                                                | promise | no       | Android/iOS | yes               |
-| getCurrentTrack      | Gets the index of the active track in the queue or undefined if there is no current track.(Recommend using getActiveTrackIndex() to obtain.) | promise | no       | Android/iOS | yes               |
+| getCurrentTrack          | Gets the index of the active track in the queue or undefined if there is no current track.(Recommend using getActiveTrackIndex() to obtain.)                              | promise | no       | Android/iOS | yes               |
 | getActiveTrack           | Gets the active track or undefined if there is no current track.                                                                                                          | promise | no       | Android/iOS | yes               |
 | getDuration              | Gets the duration of the current track in seconds.                                                                                                                        | promise | no       | Android/iOS | yes               |
-| getBufferedPosition      | Gets the buffered position of the current track in seconds.                                                                                                               | promise | no       | Android/iOS | no               |
+| getBufferedPosition      | Gets the buffered position of the current track in seconds.                                                                                                               | promise | no       | Android/iOS | no                |
 | getPosition              | Gets the playback position of the current track in seconds.                                                                                                               | promise | no       | Android/iOS | yes               |
 | getProgress              | Gets information on the progress of the currently active track, including its current playback position in seconds, buffered position in seconds and duration in seconds. | promise | no       | Android/iOS | yes               |
 | getPlaybackState         | Gets the playback state of the player.                                                                                                                                    | promise | no       | Android/iOS | partially         |
-| getState         | Gets the playback state of the player. (Recommend using getPlaybackState() to obtain playback status.)                       | promise | no       | Android/iOS | partially         |
+| getState                 | Gets the playback state of the player. (Recommend using getPlaybackState() to obtain playback status.)                                                                    | promise | no       | Android/iOS | partially         |
 | getRepeatMode            | Gets the queue repeat mode.                                                                                                                                               | promise | no       | Android/iOS | yes               |
 | retry                    | Retries the current item when the playback state is `State.Error`.                                                                                                        | promise | no       | Android/iOS | yes               |
 

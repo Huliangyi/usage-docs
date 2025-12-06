@@ -20,12 +20,12 @@
 Please refer to the Releases page of the third-party library for the corresponding version information
 
 | Third-party Library Version | Release Information                                                                                                                        | Supported RN Version |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| 0.0.27@deprecated           | [@react-native-oh-tpl/react-native-restart Releases(deprecated)](https://github.com/react-native-oh-library/react-native-restart/releases) | 0.72       |
-| 0.0.28                      | [@react-native-ohos/react-native-restart Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-restart/releases)                | 0.72       |
-| 0.1.0                       | [@react-native-ohos/react-native-restart Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-restart/releases)                | 0.77       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| <=0.0.27-0.0.3@deprecated   | [@react-native-oh-tpl/react-native-restart Releases(deprecated)](https://github.com/react-native-oh-library/react-native-restart/releases) | 0.72                 |
+| 0.0.28                      | [@react-native-ohos/react-native-restart Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-restart/releases)                | 0.72                 |
+| 0.1.0                       | [@react-native-ohos/react-native-restart Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-restart/releases)                | 0.77                 |
 
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -50,9 +50,9 @@ The following code shows the basic use scenario of the repository:
 > [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
-import React from 'react';
-import {Text, View, StyleSheet} from 'react-native';
-import RNRestart from 'react-native-restart';
+import React from "react";
+import { Text, View, StyleSheet } from "react-native";
+import RNRestart from "react-native-restart";
 
 export default function RestartDemo() {
   return (
@@ -77,12 +77,11 @@ const styles = StyleSheet.create({
   button: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    backgroundColor: 'hsl(193, 95%, 68%)',
+    backgroundColor: "hsl(193, 95%, 68%)",
     borderWidth: 2,
-    borderColor: 'hsl(193, 95%, 30%)',
+    borderColor: "hsl(193, 95%, 30%)",
   },
 });
-
 ```
 
 ## Use Codegen
@@ -98,6 +97,7 @@ Version >= @react-native-ohos/react-native-restart@0.0.28 now supports Autolink 
 This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+
 ### 1.Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
@@ -142,13 +142,13 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configure CMakeLists and import BootSplashPackage
+### 3. Configure CMakeLists and import RNRestartPackage
 
-> V0.0.28 requires the configuration of CMakeLists and the introduction of RestartPackage.
+> If you are using version <= 0.0.27-0.0.3, please skip this chapter.
 
 Open the `entry/src/main/cpp/CMakeLists.txt` file and add the following code:
 
-```cmake
+```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -190,7 +190,7 @@ Open the `entry/src/main/cpp/PackageProvider.cpp`，file and add the following c
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RestartPackage.h"
++ #include "RNRestartPackage.h"
 
 using namespace rnoh;
 
@@ -198,7 +198,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<RestartPackage>(ctx)
++       std::make_shared<RNRestartPackage>(ctx)
     };
 }
 ```
@@ -214,7 +214,7 @@ import { SamplePackage } from "rnoh-sample-package/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-      new SamplePackage(ctx), 
+      new SamplePackage(ctx),
 +     new RNRestartPackage(ctx)
   ];
 }
@@ -226,10 +226,11 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-The following combinations have been verified:
+Verified in the following versions.
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## Static Methods
 
@@ -242,6 +243,7 @@ The following combinations have been verified:
 | restart   | restart your react native project | Function | no       | All      | yes               |
 | Restart   | restart your react native project | Function | no       | All      | yes               |
 | getReason | get the cause of the last restart | Function | no       | All      | yes               |
+
 ## Known Issues
 
 ## Others

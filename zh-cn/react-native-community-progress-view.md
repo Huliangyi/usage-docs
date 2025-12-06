@@ -4,20 +4,19 @@
   <h1 align="center"> <code>@react-native-community/progress-view</code> </h1>
 </p>
 
-
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/progress-view) 
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/progress-view)
 
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| 1.4.2@deprecated  | [@react-native-oh-tpl/progress-view Releases(deprecated)](https://github.com/react-native-oh-library/progress-view/releases) | 0.72       |
-| 1.4.3             | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)   | 0.72       |
-| 1.5.0             | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)   | 0.77       |
+| 三方库版本                | 发布信息                                                                                                                     | 支持 RN 版本 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| <= 1.4.2-0.0.8@deprecated | [@react-native-oh-tpl/progress-view Releases(deprecated)](https://github.com/react-native-oh-library/progress-view/releases) | 0.72         |
+| 1.4.3                     | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)                | 0.72         |
+| 1.5.0                     | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)                | 0.77         |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -51,13 +50,13 @@ export default function ProgressViewExample() {
       trackTintColor="blue"
       progress={0.7}
     />
-  )
+  );
 }
 ```
 
 ## 2. Manual Link
 
-Version >= @react-native-ohos/progress-view@1.4.3，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/progress-view@1.4.3，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -114,7 +113,7 @@ ohpm install
 
 ### 2.3 配置 CMakeLists 和引入 ProgressViewPackage
 
-> V1.4.3 需要配置 CMakeLists 和引入 ProgressViewPackage
+> 若使用的是 <= 1.4.2-0.0.8 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -129,7 +128,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress-view)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress_view)
 # RNOH_BEGIN: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -172,7 +171,7 @@ import { SampleView, SAMPLE_VIEW_TYPE, PropsDisplayer } from "rnoh-sample-packag
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-  ...  
+  ...
 + if (ctx.componentName === PROGRESS_VIEW_TYPE) {
 +   RNCProgressView({
 +     ctx: ctx.rnComponentContext,
@@ -197,23 +196,22 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
- > **[!TIP] 版本 1.4.3 及以上需要.**
+### 2.4 在 ArkTs 侧引入 ProgressViewPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-  ...
 + import { ProgressViewPackage } from "@react-native-ohos/progress-view/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+   new ProgressViewPackage(ctx), 
++   new ProgressViewPackage(ctx),
   ];
 }
 ```
 
-### 2.4 运行
+### 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -234,9 +232,9 @@ ohpm install
 
 在以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 5.1.0.150 (API Version 12); IDE: DevEco Studio 5.1.1.830; ROM: 5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## 4. 属性
 
@@ -244,15 +242,15 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                | Description                                | Type   | Required | Platform | HarmonyOS Support |
-| ------------------- | ------------------------------------------ | ------ | -------- | -------- | ----------------- |
-| `progress`          | 进度值（在0和1之间）。      | number | No       | All      | Yes               |
-| `progressTintColor` | 进度条本身的着色。 | string | No       | All      | Yes               |
-| `trackTintColor`    | 进度条轨道的着色。  | string | No       | All      | Yes               |
-| `progressImage`     | 作为进度条显示的可拉伸图像。      | Image.propTypes.source | No       | All      | No               |
-| `trackImage` | 显示在进度条后面的可拉伸图像。仅网络图像在Windows上有效。| Image.propTypes.source | No       | All      | No               |
-| `progressViewStyle`    | 进度条样式。仅网络图像在Windows上有效。  | enum('default', 'bar') | No       | All      | No               |
-| `isIndeterminate`    | 将进度条转换为不定期进度条。  | bool | No       | Windows      | Partially               |
+| Name                | Description                                                 | Type                   | Required | Platform | HarmonyOS Support |
+| ------------------- | ----------------------------------------------------------- | ---------------------- | -------- | -------- | ----------------- |
+| `progress`          | 进度值（在 0 和 1 之间）。                                  | number                 | No       | All      | Yes               |
+| `progressTintColor` | 进度条本身的着色。                                          | string                 | No       | All      | Yes               |
+| `trackTintColor`    | 进度条轨道的着色。                                          | string                 | No       | All      | Yes               |
+| `progressImage`     | 作为进度条显示的可拉伸图像。                                | Image.propTypes.source | No       | All      | No                |
+| `trackImage`        | 显示在进度条后面的可拉伸图像。仅网络图像在 Windows 上有效。 | Image.propTypes.source | No       | All      | No                |
+| `progressViewStyle` | 进度条样式。仅网络图像在 Windows 上有效。                   | enum('default', 'bar') | No       | All      | No                |
+| `isIndeterminate`   | 将进度条转换为不定期进度条。                                | bool                   | No       | Windows  | Partially         |
 
 ## 5. 遗留问题
 
@@ -263,4 +261,3 @@ ohpm install
 ## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://gitee.com/openharmony-sig/rntpc_progress-view/blob/master/LICENSE) ，请自由地享受和参与开源。
-

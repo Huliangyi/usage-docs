@@ -20,16 +20,14 @@
 Please refer to the Releases page of the third-party library for the corresponding version information
 
 | Third-party Library Version | Release Information                                                                                                                              | Supported RN Version |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| 6.1.1@deprecated            | [@react-native-oh-tpl/react-native-bootsplash Releases(deprecated)](https://github.com/react-native-oh-library/react-native-bootsplash/releases) | 0.72       |
-| 6.1.2                       | [@react-native-ohos/react-native-bootsplash Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bootsplash/releases)                | 0.72       |
-| 6.3.5                       | [@react-native-ohos/react-native-bootsplash Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bootsplash/releases)                | 0.77       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| <= 6.1.1-0.0.3@deprecated   | [@react-native-oh-tpl/react-native-bootsplash Releases(deprecated)](https://github.com/react-native-oh-library/react-native-bootsplash/releases) | 0.72                 |
+| 6.1.2                       | [@react-native-ohos/react-native-bootsplash Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bootsplash/releases)                | 0.72                 |
+| 6.3.5                       | [@react-native-ohos/react-native-bootsplash Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bootsplash/releases)                | 0.77                 |
 
-For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -321,9 +319,9 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configure CMakeLists and import BootSplashPackage
+### 3. Configure CMakeLists and import RNBootSplashPackage
 
-> V6.1.2 requires the configuration of CMakeLists and the introduction of BootSplashPackage.
+> If you are using version <= 6.1.1-0.0.3, please skip this chapter.
 
 Open the `entry/src/main/cpp/CMakeLists.txt` file and add the following code:
 
@@ -347,7 +345,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 
-+ add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-bootsplash/src/main/cpp" ./bootsplash)
++ add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-bootsplash/src/main/cpp" ./boot_splash)
 
 # RNOH_END: manual_package_linking_1
 
@@ -362,7 +360,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_boot_splash)
++ target_link_libraries(rnoh_app PUBLIC rnoh_bootsplash)
 # RNOH_END: manual_package_linking_2
 ```
 
@@ -371,14 +369,14 @@ Open the `entry/src/main/cpp/PackageProvider.cpp`，file and add the following c
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
-+ #include "BootsplashPackage.h"
++ #include "RNBootSplashPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<BootSplashPackage>(ctx)
++     std::make_shared<RNBootSplashPackage>(ctx)
     };
 }
 ```
@@ -418,10 +416,11 @@ Then build and run the code.
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-The following combinations have been verified:
+Verified in the following versions.
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## API
 
@@ -429,11 +428,11 @@ The following combinations have been verified:
 
 > [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name             | Description                                                  | Type     | Required | Platform     | HarmonyOS Support |
-| ---------------- | ------------------------------------------------------------ | -------- | -------- | ------------ | ----------------- |
-| hide             | Hide the splash screen.                                      | function | no       | Android/iOS| yes               |
-| isVisible        | Return the current visibility status of the native splash screen. | function | no       | Android/iOS| yes               |
-| useHideAnimation | A hook to easily create a custom hide animation by animating all splash screen elements using Animated, react-native-reanimated or else (similar as the video on top of this documentation). | function | no       | Android/iOS| yes               |
+| Name             | Description                                                                                                                                                                                  | Type     | Required | Platform    | HarmonyOS Support |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| hide             | Hide the splash screen.                                                                                                                                                                      | function | no       | Android/iOS | yes               |
+| isVisible        | Return the current visibility status of the native splash screen.                                                                                                                            | function | no       | Android/iOS | yes               |
+| useHideAnimation | A hook to easily create a custom hide animation by animating all splash screen elements using Animated, react-native-reanimated or else (similar as the video on top of this documentation). | function | no       | Android/iOS | yes               |
 
 ### hide
 
@@ -451,17 +450,17 @@ type hide = (config?: { fade?: boolean }) => Promise<void>;
 useHideAnimation(config: {UseHideAnimationConfig}) => {container: ContainerProps;logo: LogoProps;brand: BrandProps;};
 ```
 
-| Name                     | Description                                                  | Type               | Required | Platform    | HarmonyOS Support |
-| ------------------------ | ------------------------------------------------------------ | ------------------ | -------- | ----------- | ----------------- |
+| Name                     | Description                                                   | Type               | Required | Platform    | HarmonyOS Support |
+| ------------------------ | ------------------------------------------------------------- | ------------------ | -------- | ----------- | ----------------- |
 | ready                    | a boolean flag to delay the animate execution (default: true) | boolean            | No       | iOS/Android | partially         |
-| manifest                 | the manifest file is generated in your assets directory      | Manifest           | Yes      | iOS/Android | partially         |
-| logo                     | logo image in animation                                      | ImageRequireSource | No       | iOS/Android | partially         |
-| darkLogo                 | logo image in animation in dark mode                         | ImageRequireSource | No       | iOS/Android | partially         |
-| brand                    | brand image in animation                                     | ImageRequireSource | No       | iOS/Android | partially         |
-| darkBrand                | brand image in animation in dark mode                        | ImageRequireSource | No       | iOS/Android | partially         |
-| statusBarTranslucent     | sets whether the status bar is transparent                   | boolean            | No       | iOS/Android | No                |
-| navigationBarTranslucent | sets whether the navigation bar is transparent               | boolean            | No       | iOS/Android | No                |
-| animate                  | custom hide animation                                        | function           | Yes      | iOS/Android | partially         |
+| manifest                 | the manifest file is generated in your assets directory       | Manifest           | Yes      | iOS/Android | partially         |
+| logo                     | logo image in animation                                       | ImageRequireSource | No       | iOS/Android | partially         |
+| darkLogo                 | logo image in animation in dark mode                          | ImageRequireSource | No       | iOS/Android | partially         |
+| brand                    | brand image in animation                                      | ImageRequireSource | No       | iOS/Android | partially         |
+| darkBrand                | brand image in animation in dark mode                         | ImageRequireSource | No       | iOS/Android | partially         |
+| statusBarTranslucent     | sets whether the status bar is transparent                    | boolean            | No       | iOS/Android | No                |
+| navigationBarTranslucent | sets whether the navigation bar is transparent                | boolean            | No       | iOS/Android | No                |
+| animate                  | custom hide animation                                         | function           | Yes      | iOS/Android | partially         |
 
 ## Known Issues
 
