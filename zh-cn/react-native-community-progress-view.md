@@ -5,19 +5,19 @@
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/progress-view) 
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/progress-view)
 
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| 1.4.2@deprecated  | [@react-native-oh-tpl/progress-view Releases(deprecated)](https://github.com/react-native-oh-library/progress-view/releases) | 0.72       |
-| 1.4.3             | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)   | 0.72       |
-| 1.5.0             | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)   | 0.77       |
+| 三方库版本                | 发布信息                                                                                                                     | 支持 RN 版本 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| <= 1.4.2-0.0.8@deprecated | [@react-native-oh-tpl/progress-view Releases(deprecated)](https://github.com/react-native-oh-library/progress-view/releases) | 0.72         |
+| 1.4.3                     | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)                | 0.72         |
+| 1.5.0                     | [@react-native-ohos/progress-view Releases](https://gitcode.com/openharmony-sig/rntpc_progress-view/releases)                | 0.77         |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 进入到工程目录并输入以下命令：
 
@@ -57,7 +57,7 @@ export default function ProgressViewExample() {
 
 ## 2. Manual Link
 
-Version >= @react-native-ohos/progress-view@1.4.3，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/progress-view@1.4.3，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -114,7 +114,7 @@ ohpm install
 
 ### 2.3 配置 CMakeLists 和引入 ProgressViewPackage
 
-> V1.4.3 需要配置 CMakeLists 和引入 ProgressViewPackage
+> 若使用的是 <= 1.4.2-0.0.8 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -129,7 +129,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress-view)
++ + add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress-view)
 # RNOH_BEGIN: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -172,7 +172,7 @@ import { SampleView, SAMPLE_VIEW_TYPE, PropsDisplayer } from "rnoh-sample-packag
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-  ...  
+  ...
 + if (ctx.componentName === PROGRESS_VIEW_TYPE) {
 +   RNCProgressView({
 +     ctx: ctx.rnComponentContext,
@@ -197,23 +197,22 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
- > **[!TIP] 版本 1.4.3 及以上需要.**
+### 2.4 在 ArkTs 侧引入 ProgressViewPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-  ...
 + import { ProgressViewPackage } from "@react-native-ohos/progress-view/ts";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+   new ProgressViewPackage(ctx), 
++   new ProgressViewPackage(ctx),
   ];
 }
 ```
 
-### 2.4 运行
+### 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -234,9 +233,9 @@ ohpm install
 
 在以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 5.1.0.150 (API Version 12); IDE: DevEco Studio 5.1.1.830; ROM: 5.1.0.150;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 5.0.0.71(API Version 12 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 5.1.0.150;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## 4. 属性
 
