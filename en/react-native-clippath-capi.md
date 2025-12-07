@@ -20,9 +20,9 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Third-party Library Version | Release Information                                                                                                                              | Supported RN Version |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
-| <= 1.1.8-0.1.6@deprecated   | [@react-native-oh-tpl/react-native-clippathview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-clippath/releases) | 0.72                 |
-| 3.6.11                      | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.72                 |
-| 3.6.14                      | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.77                 |
+| <= 1.1.8-0.2.2@deprecated   | [@react-native-oh-tpl/react-native-clippathview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-clippath/releases) | 0.72                 |
+| 1.1.9                      | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.72                 |
+| 1.2.0                      | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.77                 |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -33,12 +33,22 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+
+# 0.72
+npm install @react-native-oh-tpl/react-native-clippathview
+
+# 0.77
 npm install @react-native-ohos/react-native-clippathview
 ```
 
 #### **yarn**
 
 ```bash
+
+# 0.72
+yarn add @react-native-oh-tpl/react-native-clippathview
+
+# 0.77
 yarn add @react-native-ohos/react-native-clippathview
 ```
 
@@ -71,7 +81,7 @@ export default function index() {
 
 ## Link
 
-Version >= @react-native-ohos/react-native-clippathview@3.6.11 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-clippathview@1.1.9 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 This step provides guidance for manually configuring native dependencies.
 
@@ -124,7 +134,7 @@ For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing ClipPathViewPackage
 
-> If you are using version <= 1.1.8-0.1.6, please skip this chapter.
+> If you are using version <= 1.1.8-0.2.2, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -213,41 +223,41 @@ Verified in the following versions.
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Properties
+## Properties 
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                 | Description                                                                                                                                                                                             | Type              | Required | Platform    | HarmonyOS Support |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | -------- | ----------- | ----------------- |
-| svgKey               | Unique key.                                                                                                                                                                                             | string            | No       | Web         | No                |
-| d                    | Path shape defined by a series of commands (SVG path data).                                                                                                                                             | string            | No       | iOS/Android | Yes               |
-| viewBox              | Defines the position and dimensions in user space.                                                                                                                                                      | Array<Number>(4)  | No       | iOS/Android | Yes               |
-| align                | **align** of the **preserveAspectRatio** property.                                                                                                                                                      | string            | No       | iOS/Android | Yes               |
-| aspect               | **meetOrSlice** of the **preserveAspectRatio** property.                                                                                                                                                | meet/slice/none   | No       | iOS/Android | Yes               |
-| fillRule             | Path fill rule.                                                                                                                                                                                         | nonzero/evenodd   | No       | iOS/Android | Yes               |
-| strokeWidth          | Path stroke width.                                                                                                                                                                                      | number            | No       | iOS/Android | Yes               |
-| strokeCap            | Shape of the ends of open paths.                                                                                                                                                                        | butt/round/square | No       | iOS/Android | Yes               |
-| strokeJoin           | Shape used at corners of paths.                                                                                                                                                                         | bevel/miter/round | No       | iOS/Android | Yes               |
-| strokeMiter          | Miter length when **strokeJoin** is **miter**.                                                                                                                                                          | number            | No       | iOS/Android | Yes               |
-| strokeStart          | Percentage of the starting point of the **CAShapeLayer** stroke to the total path on iOS. The default value is **0**.                                                                                   | number            | No       | iOS/Android | Yes               |
-| strokeEnd            | Percentage of the ending point of the **CAShapeLayer** stroke to the total path on iOS. The default value is **1**. If the value is less than or equal to that of **strokeStart**, no content is drawn. | number            | No       | iOS/Android | Yes               |
-| translateZ           | Sets the positioning layer depth (similar to index).                                                                                                                                                    | number            | No       | iOS/Android | Yes               |
-| transX               | Horizontal translation in a 2D plane.                                                                                                                                                                   | number            | No       | iOS/Android | Yes               |
-| transY               | Vertical translation in a 2D plane.                                                                                                                                                                     | number            | No       | iOS/Android | Yes               |
-| transPercentageValue | Whether **transX** and **transY** use percentage values.                                                                                                                                                | boolean           | No       | iOS/Android | Yes               |
-| rot                  | Rotation of an element around a specific point.                                                                                                                                                         | number            | No       | iOS/Android | Yes               |
-| rotOx                | Horizontal position of the rotation origin.                                                                                                                                                             | number            | No       | iOS/Android | Yes               |
-| rotOy                | Vertical position of the rotation origin.                                                                                                                                                               | number            | No       | iOS/Android | Yes               |
-| rotPercentageValue   | Whether **rotOx** and **rotOy** use percentage values.                                                                                                                                                  | boolean           | No       | iOS/Android | Yes               |
-| sc                   | Uniform scaling of an element.                                                                                                                                                                          | number            | No       | iOS/Android | Yes               |
-| scX                  | X-axis scaling.                                                                                                                                                                                         | number            | No       | iOS/Android | Yes               |
-| scY                  | Y-axis scaling.                                                                                                                                                                                         | number            | No       | iOS/Android | Yes               |
-| scO                  | Scaling origin point.                                                                                                                                                                                   | number            | No       | iOS/Android | Yes               |
-| scOx                 | Horizontal position of the scaling origin.                                                                                                                                                              | number            | No       | iOS/Android | Yes               |
-| scOy                 | Vertical position of the scaling origin.                                                                                                                                                                | number            | No       | iOS/Android | Yes               |
-| scPercentageValue    | Whether **scO**, **scOx**, and **scOy** use percentage values.                                                                                                                                          | boolean           | No       | iOS/Android | Yes               |
+| Name                 | Description                                                  | Type              | Required | Platform    | HarmonyOS Support |
+| -------------------- | ------------------------------------------------------------ | ----------------- | -------- | ----------- | ----------------- |
+| svgKey               | Unique key.                                                    | string            | No       | Web         | No                |
+| d                    | Path shape defined by a series of commands (SVG path data).                       | string            | No       | iOS/Android | Yes               |
+| viewBox              | Defines the position and dimensions in user space.                                  | Array<Number>(4)  | No       | iOS/Android | Yes               |
+| align                | **align** of the **preserveAspectRatio** property.                            | string            | No       | iOS/Android | Yes               |
+| aspect               | **meetOrSlice** of the **preserveAspectRatio** property.                      | meet/slice/none   | No       | iOS/Android | Yes               |
+| fillRule             | Path fill rule.                                            | nonzero/evenodd   | No       | iOS/Android | Yes               |
+| strokeWidth          | Path stroke width.                                                | number            | No       | iOS/Android | Yes               |
+| strokeCap            | Shape of the ends of open paths.                                          | butt/round/square | No       | iOS/Android | Yes               |
+| strokeJoin           | Shape used at corners of paths.                                        | bevel/miter/round | No       | iOS/Android | Yes               |
+| strokeMiter          | Miter length when **strokeJoin** is **miter**.                         | number            | No       | iOS/Android | Yes               |
+| strokeStart          | Percentage of the starting point of the **CAShapeLayer** stroke to the total path on iOS. The default value is **0**.| number            | No       | iOS/Android | Yes               |
+| strokeEnd            | Percentage of the ending point of the **CAShapeLayer** stroke to the total path on iOS. The default value is **1**. If the value is less than or equal to that of **strokeStart**, no content is drawn.| number            | No       | iOS/Android | Yes               |
+| translateZ           | Sets the positioning layer depth (similar to index).                                  | number            | No       | iOS/Android | Yes               |
+| transX               | Horizontal translation in a 2D plane.                                | number            | No       | iOS/Android | Yes               |
+| transY               | Vertical translation in a 2D plane.                                | number            | No       | iOS/Android | Yes               |
+| transPercentageValue | Whether **transX** and **transY** use percentage values.                                   | boolean           | No       | iOS/Android | Yes               |
+| rot                  | Rotation of an element around a specific point.                                        | number            | No       | iOS/Android | Yes               |
+| rotOx                | Horizontal position of the rotation origin.                                          | number            | No       | iOS/Android | Yes               |
+| rotOy                | Vertical position of the rotation origin.                                          | number            | No       | iOS/Android | Yes               |
+| rotPercentageValue   | Whether **rotOx** and **rotOy** use percentage values.                                     | boolean           | No       | iOS/Android | Yes               |
+| sc                   | Uniform scaling of an element.                                              | number            | No       | iOS/Android | Yes               |
+| scX                  | X-axis scaling.                                                    | number            | No       | iOS/Android | Yes               |
+| scY                  | Y-axis scaling.                                                    | number            | No       | iOS/Android | Yes               |
+| scO                  | Scaling origin point.                                              | number            | No       | iOS/Android | Yes               |
+| scOx                 | Horizontal position of the scaling origin.                                          | number            | No       | iOS/Android | Yes               |
+| scOy                 | Vertical position of the scaling origin.                                          | number            | No       | iOS/Android | Yes               |
+| scPercentageValue    | Whether **scO**, **scOx**, and **scOy** use percentage values.                                  | boolean           | No       | iOS/Android | Yes               |
 
 ## Known Issues
 

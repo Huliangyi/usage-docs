@@ -182,7 +182,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/zh-cn/link-source-code.md).
 
-### 3.Configure CMakeLists and Introduce RNTrackPlayerPackage
+### 3.Configure CMakeLists and Introduce TrackPlayerPackage
 
 > If you are using version <= 4.1.2, please skip this chapter.
 
@@ -206,7 +206,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-track-player/src/main/cpp" ./track_player)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-track-player/src/main/cpp" ./track-player)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -230,7 +230,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add：
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNTrackPlayerPackage.h"
++ #include "TrackPlayerPackage.h"
 
 using namespace rnoh;
 
@@ -238,7 +238,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<RNTrackPlayerPackage>(ctx)
++       std::make_shared<TrackPlayerPackage>(ctx)
     };
 }
 ```

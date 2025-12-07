@@ -142,7 +142,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 RNRestartPackage
+### 3.配置 CMakeLists 和引入 RestartPackage
 
 > 若使用的是 <= 0.0.27-0.0.3 版本，请跳过本章。
 
@@ -190,7 +190,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNRestartPackage.h"
++ #include "RestartPackage.h"
 
 using namespace rnoh;
 
@@ -198,7 +198,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<RNRestartPackage>(ctx)
++       std::make_shared<RestartPackage>(ctx)
     };
 }
 ```

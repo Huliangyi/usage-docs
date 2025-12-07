@@ -20,6 +20,8 @@ For older versions not published on npm, please refer to the [Installation Guide
 
 Go to the project directory and execute the following instruction:
 
+
+
 <!-- tabs:start -->
 
 #### **npm**
@@ -50,7 +52,7 @@ export default function ProgressViewExample() {
       trackTintColor="blue"
       progress={0.7}
     />
-  );
+  )
 }
 ```
 
@@ -126,7 +128,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress_view)
++ + add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress-view)
 # RNOH_BEGIN: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -240,15 +242,15 @@ Verified in the following versions.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                | Description                                                                                  | Type                   | Required | Platform | HarmonyOS Support |
-| ------------------- | -------------------------------------------------------------------------------------------- | ---------------------- | -------- | -------- | ----------------- |
-| `progress`          | The progress value (between 0 and 1).                                                        | number                 | No       | All      | Yes               |
-| `progressTintColor` | The tint color of the progress bar itself.                                                   | string                 | No       | All      | Yes               |
-| `trackTintColor`    | The tint color of the progress bar track.                                                    | string                 | No       | All      | Yes               |
-| `progressImage`     | A stretchable image to display as the progress bar.                                          | Image.propTypes.source | No       | All      | No                |
-| `trackImage`        | A stretchable image to display behind the progress bar. Network images only work on Windows. | Image.propTypes.source | No       | All      | No                |
-| `progressViewStyle` | The progress bar style. Network images only work on Windows.                                 | enum('default', 'bar') | No       | All      | No                |
-| `isIndeterminate`   | Turns progress bar into an indeterminate progress bar.                                       | bool                   | No       | Windows  | Partially         |
+| Name                | Description                                | Type   | Required | Platform | HarmonyOS Support |
+| ------------------- | ------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| `progress`          | The progress value (between 0 and 1).      | number | No       | All      | Yes               |
+| `progressTintColor` | The tint color of the progress bar itself. | string | No       | All      | Yes               |
+| `trackTintColor`    | The tint color of the progress bar track.  | string | No       | All      | Yes               |
+| `progressImage`     | A stretchable image to display as the progress bar.      | Image.propTypes.source | No       | All      | No               |
+| `trackImage` | A stretchable image to display behind the progress bar. Network images only work on Windows.| Image.propTypes.source | No       | All      | No               |
+| `progressViewStyle`    | The progress bar style. Network images only work on Windows.  | enum('default', 'bar') | No       | All      | No               |
+| `isIndeterminate`    | Turns progress bar into an indeterminate progress bar.  | bool | No       | Windows      | Partially               |
 
 ## 5. Known Issues
 

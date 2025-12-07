@@ -18,13 +18,13 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本                | 发布信息                                                                                                                                     | 支持 RN 版本 |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| <= 2.0.3-0.0.2@deprecated | [@react-native-oh-tpl/react-native-cardview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-cardview/releases) | 0.72         |
-| 2.0.4                     | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                | 0.72         |
-| 2.1.0                     | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                | 0.77         |
+| 三方库版本         | 发布信息                                                                                                                                        | 支持RN版本 |
+|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| <= 2.0.3-0.0.2@deprecated | [@react-native-oh-tpl/react-native-cardview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-cardview/releases)  | 0.72       |
+| 2.0.4            | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                 | 0.72       |
+| 2.1.0            | [@react-native-ohos/react-native-cardview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-cardview/releases)                 | 0.77       |
 
-对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -49,71 +49,72 @@ yarn add @react-native-ohos/react-native-cardview
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
-import React, { Component } from "react";
-import { StyleSheet, Text, View, SafeAreaView } from "react-native";
-import CardView from "react-native-cardview";
+import React, { Component } from 'react';
+import { StyleSheet, Text, View, SafeAreaView } from 'react-native';
+import CardView from 'react-native-cardview';
 
 export default class Example3 extends Component {
   render() {
     return (
-      <CardView
-        cardElevation={3}
-        cardMaxElevation={3}
-        cornerRadius={3}
-        style={{
-          height: 60,
-          justifyContent: "center",
-          alignItems: "center",
-          margin: 20,
-          backgroundColor: "#ffffff",
-        }}
-      >
-        <View
+        <CardView
+          cardElevation={3}
+          cardMaxElevation={3}
+          cornerRadius={3}
           style={{
-            flex: 1,
-            justifyContent: "flex-end",
-            backgroundColor: "red",
+            height: 60,
+            justifyContent: 'center',
+            alignItems: 'center',
+            margin: 20,
+            backgroundColor: '#ffffff'
           }}
         >
-          <Text
+          <View
             style={{
-              color: "#000000",
-              fontSize: 12,
-              backgroundColor: "pink",
-              textAlign: "center",
+              flex: 1,
+              justifyContent: 'flex-end',
+              backgroundColor: 'red'
             }}
           >
-            Helloo
-          </Text>
-        </View>
-      </CardView>
+            <Text
+              style={{
+                color: '#000000',
+                fontSize: 12,
+                backgroundColor: 'pink',
+                textAlign: 'center'
+              }}
+            >
+              Helloo
+            </Text>
+          </View>
+        </CardView>
     );
   }
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flex: 1
   },
   card: {
-    backgroundColor: "white",
-    alignItems: "center",
-    justifyContent: "center",
-    alignSelf: "center",
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
     flex: 1,
-    margin: 10,
+    margin: 10
   },
   text: {
-    textAlign: "center",
+    textAlign: 'center',
     margin: 10,
-    height: 75,
+    height: 75
   },
   instructions: {
-    textAlign: "center",
-    color: "#333333",
-    marginBottom: 5,
-  },
+    textAlign: 'center',
+    color: '#333333',
+    marginBottom: 5
+  }
 });
+
 ```
 
 ## Link
@@ -192,7 +193,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-cardview/src/main/cpp" ./card_view)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-cardview/src/main/cpp" ./card-view)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -271,23 +272,23 @@ ohpm install
 
 ## 属性
 
-cardview 组件接收所有[React Native Text](https://reactnative.dev/docs/text)组件的 Props。
+  cardview组件接收所有[React Native Text](https://reactnative.dev/docs/text)组件的Props。
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| 名称             | 描述                                                            | 类型    | 是否必需 | 支持的平台  | 是否支持 HarmonyOS |
-| ---------------- | --------------------------------------------------------------- | ------- | -------- | ----------- | ------------------ |
-| cornerRadius     | 用于设置卡片高度的属性。                                        | number  | No       | iOS/Android | yes                |
-| cardElevation    | 用于在 Android 预 Lollipop 设备上支持阴影的属性                 | number  | No       | iOS/Android | yes                |
-| cardMaxElevation | 用于设置卡片半径的属性。                                        | number  | No       | Android     | yes                |
-| useCompatPadding | CardView 在 Lollipop 之前的平台上会增加额外的内边距以绘制阴影。 | boolean | No       | Android     | no                 |
-| cornerOverlap    | 在 Lollipop 之前的平台上，CardView 不会裁剪卡片圆角的边界。     | boolean | No       | Android     | no                 |
+| 名称 | 描述 | 类型 | 是否必需 | 支持的平台 | 是否支持HarmonyOS  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| cornerRadius       | 用于设置卡片高度的属性。                                          | number | No       | iOS/Android      | yes               |
+| cardElevation       | 用于在 Android 预 Lollipop 设备上支持阴影的属性                 | number | No       | iOS/Android      | yes               |
+| cardMaxElevation    | 用于设置卡片半径的属性。                                           | number | No       | Android      | yes               |
+| useCompatPadding     | CardView 在 Lollipop 之前的平台上会增加额外的内边距以绘制阴影。         | boolean | No       | Android       | no                |
+| cornerOverlap        | 在 Lollipop 之前的平台上，CardView 不会裁剪卡片圆角的边界。 | boolean | No   | Android   | no               |
 
 ## 遗留问题
 
-- [ ] cornerRadius 和 cardElevation 属性同时调用的时会导致阴影不显示: [#issues14](https://github.com/react-native-oh-library/react-native-cardview/issues/14)
+- [ ] cornerRadius和cardElevation属性同时调用的时会导致阴影不显示: [#issues14](https://github.com/react-native-oh-library/react-native-cardview/issues/14)
 
 ## 其他
 

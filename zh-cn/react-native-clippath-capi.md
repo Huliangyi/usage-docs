@@ -19,9 +19,9 @@
 
 | 三方库版本                | 发布信息                                                                                                                                         | 支持 RN 版本 |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| <= 1.1.8-0.1.6@deprecated | [@react-native-oh-tpl/react-native-clippathview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-clippath/releases) | 0.72         |
-| 3.6.11                    | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.72         |
-| 3.6.14                    | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.77         |
+| <= 1.1.8-0.2.2@deprecated | [@react-native-oh-tpl/react-native-clippathview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-clippath/releases) | 0.72         |
+| 1.1.9                    | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.72         |
+| 1.2.0                    | [@react-native-ohos/react-native-clippathview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-clippath/releases)                | 0.77         |
 
 对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
@@ -30,14 +30,21 @@
 <!-- tabs:start -->
 
 #### **npm**
-
 ```bash
+# 0.72
+npm install @react-native-oh-tpl/react-native-clippathview
+
+# 0.77
 npm install @react-native-ohos/react-native-clippathview
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
+yarn add @react-native-oh-tpl/react-native-clippathview
+
+# 0.77
 yarn add @react-native-ohos/react-native-clippathview
 ```
 
@@ -70,7 +77,7 @@ export default function index() {
 
 ## Link
 
-Version >= @react-native-ohos/react-native-clippathview@3.6.11，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-clippathview@1.1.9，已支持 Autolink，无需手动配置，目前只支持 72 框架。 Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 
@@ -123,7 +130,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 ClipPathViewPackage
 
-> 若使用的是 <= 1.1.8-0.1.6 版本，请跳过本章。
+> 若使用的是 <= 1.1.8-0.2.2 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -220,18 +227,18 @@ ohpm install
 
 | Name                 | Description                                                                                                    | Type              | Required | Platform    | HarmonyOS Support |
 | -------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------- | -------- | ----------- | ----------------- |
-| svgKey               | 唯一 key                                                                                                       | string            | No       | Web         | No                |
+| svgKey               | 唯一 key                                                                                                       | string            | No       | Web | No               |
 | d                    | 形状由一系列命令定义（svg path data）                                                                          | string            | No       | iOS/Android | Yes               |
 | viewBox              | 定义用户空间中的位置和维度                                                                                     | Array<Number>(4)  | No       | iOS/Android | Yes               |
-| align                | preserveAspectRatio 属性的 align                                                                               | string            | No       | iOS/Android | Yes               |
-| aspect               | preserveAspectRatio 属性的 meetOrSlice                                                                         | meet/slice/none   | No       | iOS/Android | Yes               |
-| fillRule             | 路径内部填充规则                                                                                               | nonzero/evenodd   | No       | iOS/Android | Yes               |
+| align                | preserveAspectRatio 属性的 align                                                                               | string            | No       | iOS/Android | Yes                |
+| aspect               | preserveAspectRatio 属性的 meetOrSlice                                                                         | meet/slice/none   | No       | iOS/Android | Yes                |
+| fillRule             | 路径内部填充规则                                                                                               | nonzero/evenodd   | No       | iOS/Android | Yes                |
 | strokeWidth          | 路径描边宽度                                                                                                   | number            | No       | iOS/Android | Yes               |
 | strokeCap            | 开放路径两端的形状                                                                                             | butt/round/square | No       | iOS/Android | Yes               |
 | strokeJoin           | 路径转角处使用的形状                                                                                           | bevel/miter/round | No       | iOS/Android | Yes               |
 | strokeMiter          | strokeJoin 值是 miter，设置夹角延伸                                                                            | number            | No       | iOS/Android | Yes               |
-| strokeStart          | iOS CAShapeLayer 描线开始的地方占总路径的百分比。默认值是 0。                                                  | number            | No       | iOS/Android | Yes               |
-| strokeEnd            | iOS CAShapeLayer 表示绘制结束的地方站总路径的百分比。默认值是 1，如果小于等于 strokeStart 则绘制不出任何内容。 | number            | No       | iOS/Android | Yes               |
+| strokeStart          | iOS CAShapeLayer 描线开始的地方占总路径的百分比。默认值是 0。                                                  | number            | No       | iOS/Android | Yes                |
+| strokeEnd            | iOS CAShapeLayer 表示绘制结束的地方站总路径的百分比。默认值是 1，如果小于等于 strokeStart 则绘制不出任何内容。 | number            | No       | iOS/Android | Yes                |
 | translateZ           | 设置定位层级，相当于 index                                                                                     | number            | No       | iOS/Android | Yes               |
 | transX               | 在二维平面上水平方向移动元素                                                                                   | number            | No       | iOS/Android | Yes               |
 | transY               | 在二维平面上垂直方向移动元素                                                                                   | number            | No       | iOS/Android | Yes               |

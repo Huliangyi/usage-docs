@@ -142,7 +142,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configure CMakeLists and import RNRestartPackage
+### 3. Configure CMakeLists and import RestartPackage
 
 > If you are using version <= 0.0.27-0.0.3, please skip this chapter.
 
@@ -190,7 +190,7 @@ Open the `entry/src/main/cpp/PackageProvider.cpp`，file and add the following c
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNRestartPackage.h"
++ #include "RestartPackage.h"
 
 using namespace rnoh;
 
@@ -198,7 +198,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<RNRestartPackage>(ctx)
++       std::make_shared<RestartPackage>(ctx)
     };
 }
 ```

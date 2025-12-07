@@ -4,6 +4,7 @@
   <h1 align="center"> <code>@react-native-community/progress-view</code> </h1>
 </p>
 
+
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/progress-view)
 
 ## 安装与使用
@@ -50,7 +51,7 @@ export default function ProgressViewExample() {
       trackTintColor="blue"
       progress={0.7}
     />
-  );
+  )
 }
 ```
 
@@ -128,7 +129,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress_view)
++ + add_subdirectory("${OH_MODULES}/@react-native-ohos/progress-view/src/main/cpp" ./progress-view)
 # RNOH_BEGIN: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -242,15 +243,15 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                | Description                                                 | Type                   | Required | Platform | HarmonyOS Support |
-| ------------------- | ----------------------------------------------------------- | ---------------------- | -------- | -------- | ----------------- |
-| `progress`          | 进度值（在 0 和 1 之间）。                                  | number                 | No       | All      | Yes               |
-| `progressTintColor` | 进度条本身的着色。                                          | string                 | No       | All      | Yes               |
-| `trackTintColor`    | 进度条轨道的着色。                                          | string                 | No       | All      | Yes               |
-| `progressImage`     | 作为进度条显示的可拉伸图像。                                | Image.propTypes.source | No       | All      | No                |
-| `trackImage`        | 显示在进度条后面的可拉伸图像。仅网络图像在 Windows 上有效。 | Image.propTypes.source | No       | All      | No                |
-| `progressViewStyle` | 进度条样式。仅网络图像在 Windows 上有效。                   | enum('default', 'bar') | No       | All      | No                |
-| `isIndeterminate`   | 将进度条转换为不定期进度条。                                | bool                   | No       | Windows  | Partially         |
+| Name                | Description                                | Type   | Required | Platform | HarmonyOS Support |
+| ------------------- | ------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| `progress`          | 进度值（在0和1之间）。      | number | No       | All      | Yes               |
+| `progressTintColor` | 进度条本身的着色。 | string | No       | All      | Yes               |
+| `trackTintColor`    | 进度条轨道的着色。  | string | No       | All      | Yes               |
+| `progressImage`     | 作为进度条显示的可拉伸图像。      | Image.propTypes.source | No       | All      | No               |
+| `trackImage` | 显示在进度条后面的可拉伸图像。仅网络图像在Windows上有效。| Image.propTypes.source | No       | All      | No               |
+| `progressViewStyle`    | 进度条样式。仅网络图像在Windows上有效。  | enum('default', 'bar') | No       | All      | No               |
+| `isIndeterminate`    | 将进度条转换为不定期进度条。  | bool | No       | Windows      | Partially               |
 
 ## 5. 遗留问题
 
@@ -261,3 +262,4 @@ ohpm install
 ## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://gitee.com/openharmony-sig/rntpc_progress-view/blob/master/LICENSE) ，请自由地享受和参与开源。
+

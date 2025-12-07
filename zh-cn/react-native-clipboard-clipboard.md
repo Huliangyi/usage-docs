@@ -81,8 +81,8 @@ export default App;
 **For RN0.77**
 
 ```js
-import React, { useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Clipboard from "@react-native-clipboard/clipboard";
 
 const App = () => {
@@ -288,7 +288,7 @@ ohpm install
 
 > [!TIP] "ohos.permission.READ_PASTEBOARD"权限等级为<B>system_basic</B>，授权方式为<B>user_grant</B>，[使用 ACL 签名的配置指导](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
 
-#### 在 entry 目录下的 module.json5 中添加权限
+#### 在 entry 目录下的module.json5中添加权限
 
 打开 `entry/src/main/module.json5`，添加：
 
@@ -330,21 +330,21 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name        | Description                                                                                                                                                       | Type     | Required | Platform    | HarmonyOS Support |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| getString   | 获取字符串类型的内容，该方法返回一个 Promise，因此可以使用以下代码获取剪贴板内容                                                                                  | function | NO       | iOS,Android | yes               |
-| setString   | 设置字符串类型的内容，可以使用以下代码设置剪贴板内容                                                                                                              | function | NO       | iOS,Android | yes               |
-| hasString   | 返回剪贴板是否有内容或为空                                                                                                                                        | function | NO       | iOS,Android | yes               |
-| getImage    | 获取 base64 字符串类型的图像内容，该方法返回一个 Promise，因此可以使用以下代码获取剪贴板内容（仅限 ANDROID）                                                      | function | NO       | Android     | no                |
-| getStrings  | （仅限 iOS）获取字符串数组类型的内容，该方法返回一个 Promise，因此可以使用以下代码获取剪贴板内容                                                                  | function | NO       | iOS         | yes               |
-| setStrings  | （仅限 iOS）设置字符串数组类型的内容，可以使用以下代码设置剪贴板内容                                                                                              | function | NO       | iOS         | yes               |
-| hasNumber   | （仅限 iOS 14+）返回剪贴板是否包含数字(UIPasteboardDetectionPatternNumber)内容。可以在不触发 iOS 14+的粘贴板通知的情况下检查剪贴板中是否有数字内容                | function | NO       | iOS         | yes               |
-| hasImage    | 返回剪贴板是否有图像                                                                                                                                              | function | NO       | iOS         | yes               |
-| hasUrl      | （仅限 iOS）返回剪贴板是否包含 URL 内容。可以在不触发 iOS 14+的粘贴板通知的情况下检查剪贴板中是否有 URL 内容                                                      | function | NO       | iOS         | yes               |
-| hasWebUrl   | （仅限 iOS 14+）返回剪贴板是否包含 WebURL(UIPasteboardDetectionPatternProbableWebURL)内容。可以在不触发 iOS 14+的粘贴板通知的情况下检查剪贴板中是否有 WebURL 内容 | function | NO       | iOS         | yes               |
-| setImage    | 设置图像类型的内容（base64 字符串）                                                                                                                               | function | NO       | iOS         | yes               |
-| getImageJPG | 获取 JPG 图像的 base64 字符串                                                                                                                                     | function | NO       | iOS         | yes               |
-| getImagePNG | 获取 PNG 图像的 base64 字符串                                                                                                                                     | function | NO       | iOS         | yes               |
+| Name        | Description               | Type     | Required | Platform    | HarmonyOS Support |
+| ----------- | ------------------------- | -------- | -------- | ----------- | ----------------- |
+| getString   | 获取字符串类型的内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容 | function | NO       | iOS,Android | yes               |
+| setString   | 设置字符串类型的内容，可以使用以下代码设置剪贴板内容          | function | NO       | iOS,Android | yes               |
+| hasString   | 返回剪贴板是否有内容或为空                          | function | NO       | iOS,Android | yes               |
+| getImage    | 获取base64字符串类型的图像内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容（仅限ANDROID） | function | NO       | Android     | no                |
+| getStrings  | （仅限iOS）获取字符串数组类型的内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容 | function | NO       | iOS        | yes                |
+| setStrings  | （仅限iOS）设置字符串数组类型的内容，可以使用以下代码设置剪贴板内容   | function | NO       | iOS        | yes                |
+| hasNumber   | （仅限iOS 14+）返回剪贴板是否包含数字(UIPasteboardDetectionPatternNumber)内容。可以在不触发iOS 14+的粘贴板通知的情况下检查剪贴板中是否有数字内容 | function | NO       | iOS        | yes               |
+| hasImage    | 返回剪贴板是否有图像                              | function | NO       | iOS        | yes               |
+| hasUrl      | （仅限iOS）返回剪贴板是否包含URL内容。可以在不触发iOS 14+的粘贴板通知的情况下检查剪贴板中是否有URL内容 | function | NO       | iOS        | yes                |
+| hasWebUrl   | （仅限iOS 14+）返回剪贴板是否包含WebURL(UIPasteboardDetectionPatternProbableWebURL)内容。可以在不触发iOS 14+的粘贴板通知的情况下检查剪贴板中是否有WebURL内容 | function | NO       | iOS        | yes               |
+| setImage    | 设置图像类型的内容（base64字符串）                     | function | NO       | iOS        | yes               |
+| getImageJPG | 获取JPG图像的base64字符串                        | function | NO       | iOS        | yes               |
+| getImagePNG | 获取PNG图像的base64字符串                        | function | NO       | iOS        | yes               |
 
 ## 遗留问题
 
