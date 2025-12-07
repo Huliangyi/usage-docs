@@ -17,8 +17,8 @@
 请到三方库的 Releases 发布地址查看配套的版本信息：
 | Version          | Package Name                                                 | Repository | Release | RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- | ---------- | ---------- |
-| 6.0.0@deprecated      | @react-native-oh-tpl/react-native-fingerprint-scanner Releases | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) |[Github(Releases)](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases)  | 0.72 |
-| 6.0.1      | @react-native-ohos/react-native-fingerprint-scanner Releases  | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner)       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner/releases) | 0.72 |
+| 6.0.0@deprecated      | [@react-native-oh-tpl/react-native-fingerprint-scanner Releases](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases) |[Github(Releases)](https://github.com/react-native-oh-library/react-native-fingerprint-scanner/releases)  | 0.72 |
+| 6.0.1      | [@react-native-ohos/react-native-fingerprint-scanner Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner/releases)  | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner)       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner/releases) | 0.72 |
 | 6.1.0      | [@react-native-ohos/react-native-fingerprint-scanner Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner/releases)    |   [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner)     | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-fingerprint-scanner/releases) | 0.77 |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
