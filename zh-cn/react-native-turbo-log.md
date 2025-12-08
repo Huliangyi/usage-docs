@@ -257,7 +257,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-turbo-log/src/main/cpp" ./turbo-log)
++ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-turbo-log/src/main/cpp" ./rhon-turbo-log)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp") # this line is needed by codegen v1
@@ -270,7 +270,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_gesture_handler)
-+ target_link_libraries(rnoh_app PUBLIC turbo_log)
++ target_link_libraries(rnoh_app PUBLIC rnoh_turbo_log)
 # RNOH_END: manual_package_linking_2
 
 ```
