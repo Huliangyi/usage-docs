@@ -190,7 +190,135 @@ const styles = StyleSheet.create({
 
 export default AppDemo;
 ```
+```
+```
+## Using Codegen
+Version >= @react-native-ohos/react-native-secure-key-store@14.0.2, which has been adapted to codegen-lib to generate bridge code.
 
+This library has been adapted to Codegen. Before using it, you need to actively execute the generation of third-party library bridge code. For details, please refer to the Codegen Usage Documentation.
+
+## Link
+Version >= @react-native-ohos/react-native-secure-key-store@14.0.2, which supports Autolink and no manual configuration is required. Currently, only the 72 framework is supported. Autolink framework guide document: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/en/Autolinking.md
+This step is a guide for manually configuring native dependencies.
+First, you need to open the HarmonyOS project harmony in the project using DevEco Studio.
+
+### Add overrides field to oh-package.json in the project root directory
+
+```json
+{
+  ...
+  "overrides": {
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+  ...
+}
+```
+
+There are currently two methods:
+
+Import via har package (this method will be deprecated after the IDE improves related functions, and it is the preferred method currently);
+Link source code directly.
+
+Method 1: Import via har package (recommended)
+
+> [!TIP] The HAR package can be found in the harmony subfolder of the third-party library's installation directory.
+
+Open the entry/oh-package.json5 file and append the following dependencies:
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-turbo-log": "file:../../node_modules/@@react-native-ohos/react-native-secure-key-store/harmony/secure_key_store.har"
+  }
+```
+
+Click the sync button at the top right corner.
+
+Or run this command in the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method 2: Link the source code directly
+
+> [!TIP] For direct source code linking, refer to [Direct Source Code Linking Instructions](/zh-cn/link-source-code.md)
+
+
+### 4.Configure CMakeLists and import turbo_log
+
+open entry/src/main/cpp/CMakeLists.txt，add：
+
+```diff
+include(FetchContent)
+# BOOST
+set(BOOST_ENABLE_CMAKE On)
+FetchContent_Declare(
+ Boost
+ URL /7277/boost-1.82.0.tar.xz
+ OVERRIDE_FIND_PACKAGE)
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
+set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../oh_modules/@rnoh/react-native-openharmony/src/main/cpp")
+set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-secure-key-store/src/main/cpp" ./secure_key_store)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp") # this line is needed by codegen v1
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_gesture_handler)
++ target_link_libraries(rnoh_app PUBLIC rnoh_secure_key_store)
+# RNOH_END: manual_package_linking_2
+
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "RTNSecureKeyStorePackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<RTNSecureKeyStorePackage>(ctx),
+    };
+}
+```
+
+### 5.Run
+
+Click the sync button in the upper right corner.
+
+Alternatively, execute the following command in the terminal:
 ## Constraints
 
 ### Compatibility
