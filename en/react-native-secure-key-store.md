@@ -226,18 +226,13 @@ Raw Data → AES-256-GCM Encryption → Base64 Encoding → Preferences Storage
 
 ## API
 
+| Name                    | Description                                  | Type     | Required | Platform    | HarmonyOS Support |
+| ----------------------- | -------------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| RNSecureKeyStore.set    | Securely stores the key-value pair.          | function | yes      | iOS/Android | yes               |
+| RNSecureKeyStore.get    | Retrieves the value for the given key.       | function | yes      | iOS/Android | yes               |
+| RNSecureKeyStore.remove | Removes the key-value pair.                  | function | yes      | iOS/Android | yes               |
+
 ```typescript
-import RNSecureKeyStore, { ACCESSIBLE } from 'react-native-secure-key-store';
-
-// Store
-await RNSecureKeyStore.set('key', 'value');
-
-// Read
-const value = await RNSecureKeyStore.get('key');
-
-// Remove
-await RNSecureKeyStore.remove('key');
-
 ```
 
 ## Platform Differences
