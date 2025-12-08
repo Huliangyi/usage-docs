@@ -11,9 +11,9 @@
 | 0.6.0      |                        | 0.72       |
 | 0.6.0     |                     | 0.77       |
 
-## 安装与使用
+> [!TIP] [Github 地址](https://github.com/mattermost/react-native-turbo-log)
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+## 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -23,13 +23,13 @@
 ####  npm
 
 ```bash
-npm install @mattermost/react-native-turbo-log
+npm install @react-native-ohos/react-native-turbo-log
 ```
 
 #### yarn
 
 ```bash
-yarn add @mattermost/react-native-turbo-log
+yarn add @react-native-ohos/react-native-turbo-log
 ```
 
 <!-- tabs:end -->
@@ -40,7 +40,7 @@ yarn add @mattermost/react-native-turbo-log
 ### turbo_log example
 ``` js
 import { StyleSheet, Text, View, Image, TouchableOpacity, Alert } from 'react-native';
-import TurboLogger, { LogLevel } from "@mattermost/react-native-turbo-log";
+import TurboLogger, { LogLevel } from "@react-native-ohos/react-native-turbo-log";
 import { useState, useEffect } from "react"
 
 
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
 ```
 ## 使用 Codegen
 
-Version >= @react-native-ohos/react-native-turbo-log@14.0.2，已适配codegen-lib生成桥接代码。
+Version >= @react-native-ohos/react-native-turbo-log@0.6.0，已适配codegen-lib生成桥接代码。
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
@@ -208,7 +208,7 @@ Version >= @react-native-ohos/react-native-turbo-log@14.0.2，已支持 Autolink
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-turbo-log": "file:../../node_modules/@mattermost/react-native-turbo-log/harmony/turbo_log.har"
+    "@react-native-ohos/react-native-turbo-log": "file:../../node_modules/@react-native-ohos/react-native-turbo-log/harmony/turbo_log.har"
   }
 ```
 
@@ -256,8 +256,8 @@ add_compile_definitions(WITH_HITRACE_SYSTRACE)
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-turbo-log/src/main/cpp" ./rhon-turbo-log)
+add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-turbo-log/src/main/cpp" ./rhon-turbo-log)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp") # this line is needed by codegen v1

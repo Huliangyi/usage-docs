@@ -11,18 +11,18 @@ Please refer to the Releases page of the third-party library for the matching ve
 | 0.6.0                       |                     | 0.72                 |
 | 0.6.0                       |                     | 0.77                 |
 
-<!-- tabs:start -->
+> [!TIP] [Github 地址](https://github.com/mattermost/react-native-turbo-log)
 
 ####  npm
 
 ```bash
-npm install @mattermost/react-native-turbo-log
+npm install @@react-native-ohos/react-native-turbo-log
 ```
 
 #### yarn
 
 ```bash
-yarn add @mattermost/react-native-turbo-log
+yarn add @@react-native-ohos/react-native-turbo-log
 ```
 
 <!-- tabs:end -->
@@ -33,7 +33,7 @@ The following code demonstrates the basic usage scenarios of this library:
 ### turbo_log example
 ``` js
 import { StyleSheet, Text, View, Image, TouchableOpacity, Alert } from 'react-native';
-import TurboLogger, { LogLevel } from "@mattermost/react-native-turbo-log";
+import TurboLogger, { LogLevel } from "@react-native-ohos/react-native-turbo-log";
 import { useState, useEffect } from "react"
 
 
@@ -195,7 +195,7 @@ Open the entry/oh-package.json5 file and append the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-turbo-log": "file:../../node_modules/@mattermost/react-native-turbo-log/harmony/turbo_log.har"
+    "@react-native-ohos/react-native-turbo-log": "file:../../node_modules/@@react-native-ohos/react-native-turbo-log/harmony/turbo_log.har"
   }
 ```
 
@@ -243,8 +243,8 @@ add_compile_definitions(WITH_HITRACE_SYSTRACE)
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-turbo-log/src/main/cpp" ./rnoh-turbo-log)
+add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-gesture-handler/src/main/cpp" ./gesture-handler)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-turbo-log/src/main/cpp" ./rnoh-turbo-log)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp") # this line is needed by codegen v1
@@ -333,4 +333,4 @@ The content of this document has been verified based on the following versions�
 
 ## Open Source License
 
-This project is based on [The MIT License (MIT)](https://github.com/mattermost/react-native-turbo-log/blob/master/LICENSE) ，Feel free to enjoy and contribute to the open source project。
+This project is based on [The MIT License (MIT)](https://github.com/@react-native-ohos/react-native-turbo-log/blob/master/LICENSE) ，Feel free to enjoy and contribute to the open source project。
