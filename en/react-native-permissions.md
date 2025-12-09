@@ -443,7 +443,7 @@ The permission is granted to the application if the user selects **Always allow*
 | Name                    | Description            | Type     | Required | Platform    | HarmonyOS Support                                            |
 | ----------------------- | ---------------------- | -------- | -------- | ----------- | ------------------------------------------------------------ |
 | check                   | Checks a single permission.          | Function | no       | iOS, Android| yes                                                          |
-| checkNotifications      | Checks the notification permission.          | Function | no       | iOS, Android| yes                                                          |
+| checkNotifications      | Checks the notification permission.          | Function | no       | iOS, Android| yes (In return values below API 20, 'settings' is empty. API 20 added a method that can return non-empty 'settings', including permissions for sound and vibration notifications.) |
 | openSettings            | Opens the settings page.            | Function | no       | iOS, Android| yes                                                          |
 | request                 | Sets a single permission.          | Function | no       | iOS, Android| yes                                                          |
 | requestNotifications    | Set the notification permission.          | Function | no       | iOS, Android| yes                                                          |

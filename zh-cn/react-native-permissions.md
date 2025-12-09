@@ -448,7 +448,7 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 | Name                    | Description    | Type           | Required | Platform    | HarmonyOS Support        |
 | ----------------------- | ------------------|----|---------| ----------- | ------------------------ |
 | check                   | 检查单个权限    | Function          | no      | iOS,Android | yes                      |
-| checkNotifications      | 检查通知权限    | Function          | no      | iOS,Android | yes                      |
+| checkNotifications      | 检查通知权限    | Function          | no      | iOS,Android | yes(API20以下的返回值中settings为空，API20新增了方法可返回非空settings，包含响铃与振动通知权限) |
 | openSettings            | 打开设置页      | Function          | no      | iOS,Android | yes                      |
 | request                 | 设置单个权限    | Function          | no      | iOS,Android | yes                      |
 | requestNotifications    | 设置通知权限    | Function          | no      | iOS,Android | yes                      |
