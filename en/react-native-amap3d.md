@@ -21,9 +21,9 @@ Find the matching version information in the release address of a third-party li
 
 | Third-party Library Version | Release Information                                                                                                                 | Supported RN Version |
 |----------------------------| ----------------------------------------------------------- | ---------- |
-| <= 3.2.5@deprecated  | [@react-native-oh-tpl/react-native-custom-keyboard Releases(deprecated)](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.72       |
-| 3.2.6                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap3d/releases) | 0.72       |
-| 3.3.0                       | [@react-native-ohos/react-native-custom-keyboard Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.77       |
+| <= 3.2.5@deprecated  | [@react-native-oh-tpl/react-native-amap3d Releases(deprecated)](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.72       |
+| 3.2.6                     | [@react-native-ohos/react-native-amap3d Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap3d/releases) | 0.72       |
+| 3.3.0                       | [@react-native-ohos/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
