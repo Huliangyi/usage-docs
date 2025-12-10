@@ -18,10 +18,10 @@
 The repository of this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-custom-keyboard. The specific version ownership relationship is as follows:
 
 | Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
-|----------------------------| ------------------------------------------------------------ | ---------- |
-| <=  1.0.3-0.0.2@deprecated | [@react-native-oh-tpl/react-native-custom-keyboard Releases(deprecated)](https://github.com/react-native-oh-library/react-native-custom-keyboard/releases) | 0.72       |
-| 1.0.4                      | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.72       |
-| 1.1.0                      | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.77       |
+|---------------------------| ------------------------------------------------------------ | ---------- |
+| <= 1.0.3-0.0.2@deprecated | [@react-native-oh-tpl/react-native-custom-keyboard Releases(deprecated)](https://github.com/react-native-oh-library/react-native-custom-keyboard/releases) | 0.72       |
+| 1.0.4                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.72       |
+| 1.1.0                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.77       |
 
 
 ## Installation and Usage
@@ -217,6 +217,8 @@ Method 2: Directly link to the source code.
 For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 ### 3.Configuring CMakeLists and Introducing RNCustomKeyboardPackage Package
+
+If you are using version <= 1.0.3-0.0.2, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
