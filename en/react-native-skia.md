@@ -150,7 +150,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 
 
-# RN0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-skia/src/main/cpp" ./skia)
 
 # RNOH_END: manual_package_linking_1
@@ -196,7 +195,6 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 ```diff
   ...
 
-// RN0.77
 + import { RNCSkiaDomView, SKIA_DOM_VIEW_TYPE } from '@react-native-ohos/react-native-skia';
 
 @Builder
@@ -233,7 +231,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 ```diff
   ...
 
-// RN0.77
 + import {RNSkiaPackage} from '@react-native-ohos/react-native-skia/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
