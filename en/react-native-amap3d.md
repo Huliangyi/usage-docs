@@ -218,10 +218,11 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing MapViewPackge
 
+If you are using version <=  3.2.5, please skip this chapter.
+
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
-```
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -257,12 +258,12 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_amap3d)
 # RNOH_END: manual_package_linking_2
+
 ```
 
 Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
-```
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
@@ -277,9 +278,8 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 +       std::make_shared<MapViewPackage>(ctx)
     };
 }
+
 ```
-
-
 ### 4. Introducing react-native-amap3d Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
@@ -301,7 +301,7 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-...
+
 +    if (ctx.componentName === GOADE_MAP_VIEW_TYPE) {
 +      AMapView({
 +        ctx: ctx.rnComponentContext,
@@ -332,9 +332,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 +        tag: ctx.tag,
 +      })
 +    }
-...
 }
-...
 ```
 
 > [!TIP] If the repository uses a mixed solution, the component name needs to be added.  

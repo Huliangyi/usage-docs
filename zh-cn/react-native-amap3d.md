@@ -222,6 +222,8 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 MapViewPackge
 
+> 若使用的是 <= 3.2.6 版本，请跳过本章。
+
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff

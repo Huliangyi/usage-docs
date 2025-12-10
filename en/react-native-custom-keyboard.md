@@ -238,10 +238,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# V1.0.3 for RN0.72
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-custom-keyboard/src/main/cpp" ./custom-keyboard)
 
-# V1.1.0 for RN0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-custom-keyboard/src/main/cpp" ./custom-keyboard)
 # RNOH_END: manual_package_linking_1
 
@@ -286,12 +283,8 @@ Open `entry/src/main/ets/RNPackagesFactory.ts` and add the following code:
 ```diff
   ...
 import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
-// V1.0.3 for RN0.72
-+import {RNCustomKeyboardPackage}  from '@react-native-ohos/react-native-custom-keyboard/ts';
 
-// V1.1.0 for RN0.77
 +import {RNCustomKeyboardPackage}  from '@react-native-ohos/react-native-custom-keyboard/ts';
-
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [

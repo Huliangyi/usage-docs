@@ -130,7 +130,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing RNDeviceInfoPackage
+### 3.Configuring CMakeLists and Introducing RNBarsPackage
 
 > If you are using version <=  2.4.3-0.0.3, please skip this chapter.
 
