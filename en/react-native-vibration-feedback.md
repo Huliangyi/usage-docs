@@ -48,38 +48,37 @@ The following code shows the basic use scenario of the repository:
 ```js
 import React from "react";
 import { View, Button} from "react-native";
-import {TestCase, Tester, TestSuite} from "@rnoh/testerino"
 import RNVibrationFeedback from 'react-native-vibration-feedback';
 
 const App = (props) => {
 
   return (
-    <Tester style={{flex: 1 , marginTop: 30}}>
-      <TestSuite name='vibration-feedback'>
+    <View style={{flex: 1 , marginTop: 30}}>
+      <View name='vibration-feedback'>
           <View style={{ margin: 50, flexDirection: "column", justifyContent: "space-between" }}>
             <View>
-              <TestCase itShould={"Peek"}>
+              <View itShould={"Peek"}>
                 <Button
                 title="Peek"
                 onPress={() => RNVibrationFeedback.vibrateWith(1519)}
                 />
-              </TestCase>
-              <TestCase itShould={"Pop"}>
+              </View>
+              <View itShould={"Pop"}>
                 <Button
                 title="Pop"
                 onPress={() => RNVibrationFeedback.vibrateWith(1520)}
                 />
-              </TestCase>
-              <TestCase itShould={"Nope"}>
+              </View>
+              <View itShould={"Nope"}>
                 <Button
                 title="Nope"
                 onPress={() => RNVibrationFeedback.vibrateWith(1521)}
                 />
-              </TestCase>
+              </View>
             </View>
           </View>
-      </TestSuite>  
-    </Tester>
+      </View>  
+    </View>
   );
 };
 
