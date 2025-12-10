@@ -153,7 +153,7 @@ Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_nati
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-picker": "file:../../node_modules/@react-native-ohos/react-native-picker/harmony/picker.har"
+    "@react-native-ohos/react-native-picker": "file:../../node_modules/@react-native-ohos/react-native-picker/harmony/picker.har"
   }
 ```
 点击右上角的 `sync` 按钮
@@ -193,10 +193,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# 0.72
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-picker/src/main/cpp" ./picker)
-
-# 0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-picker/src/main/cpp" ./picker)
 # RNOH_END: manual_package_linking_1
 
@@ -239,9 +235,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 ```diff
   ...
-  // 0.72
-+ import { PickerViewPackage } from "@react-native-oh-tpl/react-native-picker/ts"
-  // 0.77
 + import { PickerViewPackage } from "@react-native-ohos/react-native-picker/ts"
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
