@@ -82,6 +82,10 @@ export default function OpSqliteExample() {
 
             const res = await db.execute('SELECT sqlite_version();');
             
+            // V8.0.2
+            const version = res.rows?._array[0]['sqlite_version()'];
+            
+            // V14.0.1
             const version = res.rows[0]['sqlite_version()'];
             
             setSqliteVersion(version);

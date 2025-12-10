@@ -22,7 +22,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | ---------- | ------------------------------------------------------------ | ---------- |
 |<= 1.0.2-0.0.3@deprecated | [@react-native-oh-tpl/react-native-file-selector Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-selector/releases) | 0.72       |
 | 1.0.3 | [@react-native-ohos/react-native-file-selector Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases)                        | 0.72       |
-| 1.1.0 | [@react-native-ohos/react-native-file-selector Releases](hhttps://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases)                        | 0.77       |
+| 1.1.0 | [@react-native-ohos/react-native-file-selector Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases)                        | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
