@@ -292,3 +292,13 @@ auto-fill exposes only the **autoSave** API, which is used to save the current f
 ## License
 
 This project is licensed under [Apache License 2.0](https://github.com/react-native-oh-library/auto-fill/blob/sig/LICENSE).
+
+## Legacy issue
+The following three attributes can save information to Phone Settings - Privacy & Security - Smart Fill - History Forms, but they cannot automatically fill into text input controls. Currently, this issue also exists in the native functionality of HarmonyOS.
+```js
+{
+    "addressCity": CITY_ADDRESS,  // City
+    "addressState": PROVINCE_ADDRESS, // Province
+    "countryName": COUNTRY_ADDRESS, // Country
+}
+```

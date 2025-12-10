@@ -285,3 +285,15 @@ auto-fill 仅暴露一个 autoSave 接口，用于保存当前表单信息
 ## 开源协议
 
 本项目基于 [Apache License 2.0](https://github.com/react-native-oh-library/auto-fill/blob/sig/LICENSE) ，请自由地享受和参与开源。
+
+## 遗留问题
+以下三个属性可以将信息保存到手机设置-隐私安全-智能填充-历史表单中，但是无法自动填充到textinput控件中，目前在HarmonyOS原生功能也有这个问题
+```js
+// key 值为 RN 侧 textContentType 值,
+// value 值为 HarmonyOS 侧 ContentType 值
+{
+    "addressCity": CITY_ADDRESS,  // 市
+    "addressState": PROVINCE_ADDRESS, // 省
+    "countryName": COUNTRY_ADDRESS, // 国家
+}
+```
