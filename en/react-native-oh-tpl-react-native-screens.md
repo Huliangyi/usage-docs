@@ -58,12 +58,12 @@ npm install @react-navigation/native-stack@7.2.0
 
 ```bash
 # 0.72
-yarn install @react-native-ohos/react-native-screens@3.34.1-X.X.X
-yarn install @react-navigation/native-stack@6.9.13
+yarn add @react-native-ohos/react-native-screens@3.34.1-X.X.X
+yarn add @react-navigation/native-stack@6.9.13
 
 # 0.77
-yarn install @react-native-ohos/react-native-screens@4.8.1-X.X.X
-yarn install @react-navigation/native-stack@7.2.0
+yarn add @react-native-ohos/react-native-screens@4.8.1-X.X.X
+yarn add @react-navigation/native-stack@7.2.0
 ```
 
 The following code shows the basic use scenario of the repository:
