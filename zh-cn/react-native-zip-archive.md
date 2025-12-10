@@ -487,7 +487,7 @@ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 
-# 0.77
+
 + set(ZIP_ARCHIVE_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@react-native-ohos/react-native-zip-archive/src/main/cpp")
 
 set(LOG_VERBOSITY_LEVEL 1)
@@ -514,7 +514,7 @@ add_library(rnoh_app SHARED
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
 
-# 0.77
+
 + target_include_directories(rnoh_app PUBLIC ${ZIP_ARCHIVE_CPP_DIR})
 
 target_link_libraries(rnoh_app PUBLIC rnoh)
