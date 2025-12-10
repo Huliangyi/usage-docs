@@ -102,7 +102,7 @@ export const MDatetimepicker = () => {
 
 ## Link
 
-Version >= @react-native-ohos/datetimepicker@8.4.3 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/datetimepicker@7.6.3 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 This step provides guidance for manually configuring native dependencies.
 
@@ -137,6 +137,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
     "@react-native-ohos/datetimepicker": "file:../../node_modules/@react-native-ohos/datetimepicker/harmony/datetimepicker.har"
 }
+```
 
 Click the `sync` button in the upper right corner.
 
