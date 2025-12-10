@@ -6,15 +6,17 @@
 
 > [!Tip] [Github 地址](https://github.com/react-native-oh-library/react-native-image-crop-picker)
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-image-crop-picker`，具体版本所属关系如下：
+## 1.安装与使用
+
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
 | 三方库版本  | 发布信息                                                     | 支持RN版本 |
 |--------| ------------------------------------------------------------ | ---------- |
-| 0.40.4@deprecated | [@react-native-oh-tpl/react-native-image-crop-picker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72       |
+| <= 0.40.3-0.0.14@deprecated | [@react-native-oh-tpl/react-native-image-crop-picker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72       |
 | 0.40.5 | [@react-native-ohos/react-native-image-crop-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                        | 0.72       |
 | 0.50.2  | [@react-native-ohos/react-native-image-crop-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases)                        | 0.77       |
 
-## 1.安装与使用
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -64,6 +66,7 @@ const ImageCropPickDemo = () => {
   const [writeTempFile, setTempFile] = React.useState(true);
   const [includeBase64, setBase64] = React.useState(false);
   const [freeStyleCropEnabled, setFreeStyleCropEnabled] = React.useState(false);
+  const [cropperCircleOverlay, setCropperCircleOverlay] = React.useState(false);
   const [forceJpg, setForceJpg] = React.useState(false);
   const [showsSelectedCount, setShowsSelectedCount] = React.useState(true);
   const [selectedButton, setSelectedButton] = React.useState('any');
@@ -540,6 +543,16 @@ const ImageCropPickDemo = () => {
           </View>
 
           <View style={styles.TextInputBox}>
+
+            <Text style={styles.inputLable}>cropperCircleOverlay :</Text>
+            <Button
+              title={`${cropperCircleOverlay}`}
+              onPress={() => cropperCircleOverlay ? setCropperCircleOverlay(false) : setCropperCircleOverlay(true)}
+            />
+
+          </View>
+
+          <View style={styles.TextInputBox}>
             <Text style={styles.inputLable}>compressImageQuality:</Text>
             <TextInput
               style={styles.numberInput}
@@ -665,6 +678,7 @@ const ImageCropPickDemo = () => {
                   freeStyleCropEnabled: freeStyleCropEnabledCropper,
                   compressImageQuality: imageQualityCropper,
                   forceJpg: forceJpgCropper,
+                  cropperCircleOverlay: cropperCircleOverlay,
                   cropperToolbarTitle: cropperTitle,
                   cropperChooseText: chooseText,
                   cropperChooseColor: chooseColor,
@@ -789,6 +803,9 @@ export default ImageCropPickDemo;
 
 ## 2. Manual Link
 
+Version >= @react-native-ohos/react-native-image-crop-picker@0.40.5，已支持 Autolink，无需手动配置（仍需手动配置的内容已在对应标题处标记），目前只支持72框架。
+Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
 此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
@@ -844,7 +861,7 @@ ohpm install
 
 ### 2.3. 配置 CMakeLists 和引入 ImageCropPickerPackage
 
-> [!TIP] 版本 `0.77` 及以上需要
+> 若使用的是 <= 0.40.3-0.0.14 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -910,9 +927,72 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 2.5. 配置Entry
+### 2.5. 配置Entry(该模块始终需要手动配置)
 
-**(1)在 entry/src/main/ets/entryability 下创建 ImageEditAbility.ets**
+**(1)在 entry/src/main/ets/entryability 下修改 EntryAbility.ets**
+
+```diff
+import {RNAbility} from '@rnoh/react-native-openharmony';
+import { AbilityConstant, Want } from '@kit.AbilityKit';
+import window from '@ohos.window';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+const DOMAIN = 0x0000;
+
+export default class EntryAbility extends RNAbility {
+
+  onCreate(want: Want) {
+    super.onCreate(want)
+  }
+
+  getPagePath() {
+    return 'pages/Index';
+  }
+
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    // Main window is created, set main page for this ability
+    hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
+
+    windowStage.loadContent('pages/Index', (err) => {
+
++      let windowClass: window.Window = windowStage.getMainWindowSync()
++      let isLayoutFullScreen = true
++      windowClass.setWindowLayoutFullScreen(isLayoutFullScreen).then(() => {
++        console.info('Succeeded in setting the window layout to full-screen mode.')
++      }).catch((err: BusinessError) => {
++       console.error(`Failed to set the window layout to full-screen mode. Code is ${err.code}, message is ${err.message}`)
++      })
+
++      let type = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
++      let avoidArea = windowClass.getWindowAvoidArea(type);
++      let bottomRectHeight = avoidArea.bottomRect.height; // 获取到导航区域的高度
++      AppStorage.setOrCreate('bottomRectHeight', bottomRectHeight);
+
++      type = window.AvoidAreaType.TYPE_SYSTEM;
++      avoidArea = windowClass.getWindowAvoidArea(type);
++      let topRectHeight = avoidArea.topRect.height; // 获取状态栏区域高度
++      AppStorage.setOrCreate('topRectHeight', topRectHeight);
+
++      windowClass.on('avoidAreaChange', (data) => {
++        if (data.type === window.AvoidAreaType.TYPE_SYSTEM) {
++          let topRectHeight = data.area.topRect.height;
++          AppStorage.setOrCreate('topRectHeight', topRectHeight);
++        } else if (data.type == window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR) {
++          let bottomRectHeight = data.area.bottomRect.height;
++          AppStorage.setOrCreate('bottomRectHeight', bottomRectHeight);
++        }
++      });
+
+      if (err.code) {
+        hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
+        return;
+      }
+      hilog.info(DOMAIN, 'testTag', 'Succeeded in loading the content.');
+    });
+ }
+}
+```
+
+**(2)在 entry/src/main/ets/entryability 下创建 ImageEditAbility.ets**
 
 ```
 import UIAbility from '@ohos.app.ability.UIAbility'
@@ -961,7 +1041,7 @@ export default class ImageEditAbility extends UIAbility {
 }
 ```
 
-**(2)在 entry/src/main/module.json5 注册 ImageEditAbility**
+**(3)在 entry/src/main/module.json5 注册 ImageEditAbility**
 
 ```
 "abilities":[
@@ -980,28 +1060,45 @@ export default class ImageEditAbility extends UIAbility {
 
 ```
 
-**(3)在 entry/src/main/ets/pages 下创建 ImageEdit.ets**
+**(4)在 entry/src/main/ets/pages 下创建 ImageEdit.ets**
 
 ```
 import { ImageEditInfo } from '@react-native-ohos/react-native-image-crop-picker';
-
+import { CircleImageInfo } from '@react-native-ohos/react-native-image-crop-picker';
 @Entry
 @Component
 struct ImageEdit {
+  @State cropperCircleOverlay: boolean = false;
+  @StorageProp('bottomRectHeight')
+  bottomRectHeight: number = 0;
+  @StorageProp('topRectHeight')
+  topRectHeight: number = 0;
 
- build() {
-  Row(){
-   Column(){
-    ImageEditInfo();
-   }
-   .width('100%')
+  aboutToAppear(): void {
+    this.cropperCircleOverlay = AppStorage.Get('cropperCircleOverlay') || false
   }
-  .height('100%')
- }
+
+  build() {
+    Row() {
+      Column() {
+        if(!this.cropperCircleOverlay){
+          ImageEditInfo()
+        } else {
+          CircleImageInfo()
+        }
+      }
+      .width('100%')
+      .padding({
+        top: this.getUIContext().px2vp(this.topRectHeight),
+        bottom: this.getUIContext().px2vp(this.bottomRectHeight)
+      })
+    }
+    .height('100%')
+  }
 }
 ```
 
-**(4)在 entry/src/main/resources/base/profile/main_pages.json 添加配置**
+**(5)在 entry/src/main/resources/base/profile/main_pages.json 添加配置**
 
 ```
 {
@@ -1029,11 +1126,13 @@ ohpm install
 
 ### 3.1. 兼容性
 
-在下述版本验证通过：
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+在以下版本验证通过：
 
-RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release SDK；IDE：DevEco Studio  6.0.0.868; ROM：6.0.0.112; 
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## 4. API
 
@@ -1073,7 +1172,7 @@ RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release SDK；IDE：DevEco Studio  6.0.0.8
 | cropperToolbarWidgetColor (Android only)  | string (default `darker orange`)                             | 裁剪图片时，指定工具栏文本和按钮的颜色。                     | no       | Android  | no                |
 | freeStyleCropEnabled                      | bool (default false)                                         | 允许用户自定义裁剪区域的矩形范围                             | no       | All      | yes               |
 | cropperToolbarTitle                       | string (default `Edit Photo`)                                | 裁剪图片时，指定工具栏的标题。                               | no       | All      | yes               |
-| cropperCircleOverlay                      | bool (default false)                                         | 启用或禁用圆形裁剪遮罩。                                     | no       | All      | no                |
+| cropperCircleOverlay                      | bool (default false)                                         | 启用或禁用圆形裁剪遮罩。                                     | no       | All      | yes                |
 | disableCropperColorSetters (Android only) | bool (default false)                                         | 裁剪图片时，禁用裁剪库的颜色设置功能。                       | no       | Android  | no                |
 | minFiles (iOS only)                       | number (default 1)                                           | 启用 `multiple` 选项时，最少选择的文件数量                   | no       | iOS      | no                |
 | maxFiles (iOS only)                       | number (default 5)                                           | 启用 `multiple` 选项时，最多选择的文件数量                   | no       | iOS      | yes               |

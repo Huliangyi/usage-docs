@@ -20,7 +20,7 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 7.0.7@deprecated     | [@react-native-oh-tpl/react-native-contacts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-contacts/releases) | 0.72       |
+| <= 7.0.7-0.0.3@deprecated     | [@react-native-oh-tpl/react-native-contacts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-contacts/releases) | 0.72       |
 | 7.0.8      | [@react-native-ohos/react-native-contacts Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/releases) | 0.72       |
 | 8.0.7      | [@react-native-ohos/react-native-contacts Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/releases) | 0.77       |
 
@@ -407,6 +407,67 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 +   new ContactsPackage(ctx)];
 }
 ```
+### 配置 CMakeLists 和引入 ContactsPackage
+
+> 若使用的是 <= 7.0.7-0.0.3 版本，请跳过本章。
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-contacts/src/main/cpp" ./
+contacts)
+
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_contacts)
+# RNOH_END: manual_package_linking_2
+```
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "ContactsPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<ContactsPackage>(ctx)
+    };
+}
+```
 
 ### 4.运行
 
@@ -569,6 +630,9 @@ ohpm install
 - [ ] viewExistingContact：查看界面只有姓名和电话信息，需要联系人应用补齐所有属性[issue#1](https://github.com/react-native-oh-library/react-native-contacts/issues/1)
 - [ ] editExistingContact：没有单独的只支持编辑电话号码的页面，目前同编辑页面[issue#1](https://github.com/react-native-oh-library/react-native-contacts/issues/1)
 - [ ] writePhotoToPath：系统联系人应用不支持[issue#1](https://github.com/react-native-oh-library/react-native-contacts/issues/1)
+- [ ] openExistingContact：打开现有联系人的编辑模式目前没有提供相关接口，现状是按照查看方式打开。如果现有联系人不存在返回空白页[issue#9](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/issues/9)
+- [ ] viewExistingContact：如果现有联系人不存在返回空白页[issue#9](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/issues/9)
+- [ ] state(州)，department(部门)，isStarred(重点联系人标记)三个字段目前不支持[issue#9](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/issues/9)
 
 ## 其他
 
