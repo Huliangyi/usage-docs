@@ -33,6 +33,11 @@
 #### **npm**
 
 ```bash
+# 0.72
+npm install react-native-reanimated@3.6.0
+npm install @react-native-ohos/react-native-reanimated
+
+# 0.77
 npm install react-native-reanimated@3.18.0
 npm install @react-native-ohos/react-native-reanimated
 ```
@@ -40,6 +45,11 @@ npm install @react-native-ohos/react-native-reanimated
 #### **yarn**
 
 ```bash
+# 0.72
+yarn add react-native-reanimated@3.6.0
+yarn add @react-native-ohos/react-native-reanimated
+
+# 0.77
 yarn add react-native-reanimated@3.18.0
 yarn add @react-native-ohos/react-native-reanimated
 ```
