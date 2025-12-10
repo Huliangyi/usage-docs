@@ -16,15 +16,14 @@
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-skia)
 
 
-
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| <=  1.3.8@deprecated      | [@react-native-oh-tpl/react-native-skia Releases(deprecated)](https://github.com/react-native-oh-library/react-native-skia/releases) | 0.72       |
-| 1.3.9      | [@react-native-ohos/react-native-skia Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-skia/releases)                        | 0.72       |
+| <= 1.3.8@deprecated      | [@react-native-oh-tpl/react-native-skia Releases(deprecated)](https://github.com/react-native-oh-library/react-native-skia/releases) | 0.72       |
+|  1.3.9      | [@react-native-ohos/react-native-skia Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-skia/releases)                        | 0.72       |
 | 1.4.0     | [@react-native-ohos/react-native-skia Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-skia/releases)                        | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。

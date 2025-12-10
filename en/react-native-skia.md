@@ -19,10 +19,10 @@ Template version: v0.2.2
 
 Please refer to the Releases page of the third-party library for the corresponding version information:
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | Version for RN |
+| Third-party Library Version | Release Information                                                     | Supported RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| <=  1.3.8@deprecated      | [@react-native-oh-tpl/react-native-skia Releases(deprecated)](https://github.com/react-native-oh-library/react-native-skia/releases) | 0.72       |
-| 1.3.9      | [@react-native-ohos/react-native-skia Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-skia/releases)                        | 0.72       |
+| <= 1.3.8@deprecated      | [@react-native-oh-tpl/react-native-skia Releases(deprecated)](https://github.com/react-native-oh-library/react-native-skia/releases) | 0.72       |
+|  1.3.9      | [@react-native-ohos/react-native-skia Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-skia/releases)                        | 0.72       |
 | 1.4.0     | [@react-native-ohos/react-native-skia Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-skia/releases)                        | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
