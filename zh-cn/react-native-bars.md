@@ -16,9 +16,7 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-bars)
 
-
 ## 安装与使用
-
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
@@ -29,6 +27,7 @@
 | 2.5.0                     | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bars/releases) | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->

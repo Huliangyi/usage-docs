@@ -13,7 +13,7 @@
     </a>
 </p>
 
-This project is based on [react-native-amap3d](https://github.com/qiuxiang/react-native-amap3d).
+> [!TIP] [Github address](https://github.com/qiuxiang/react-native-amap3d)
 
 ## Installation and Usage
 
@@ -28,7 +28,6 @@ Find the matching version information in the release address of a third-party li
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
 
 <!-- tabs:start -->
 

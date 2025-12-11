@@ -14,7 +14,7 @@
     </a>
 </p>
 
-本项目基于 [react-native-amap3d](https://github.com/qiuxiang/react-native-amap3d) 开发。
+> [!TIP] [Github address](https://github.com/qiuxiang/react-native-amap3d)
 
 ## 安装与使用
 
@@ -27,7 +27,6 @@
 | 3.3.0                     | [@react-native-ohos/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
-进入到工程目录并输入以下命令：
 
 进入到工程目录并输入以下命令：
 
@@ -222,7 +221,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 MapViewPackge
 
-> 若使用的是 <= 3.2.6 版本，请跳过本章。
+> 若使用的是 <= 3.2.5 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 

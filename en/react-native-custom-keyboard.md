@@ -15,6 +15,8 @@
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-custom-keyboard)
 
+## Installation and Usage
+
 The repository of this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-custom-keyboard. The specific version ownership relationship is as follows:
 
 | Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
@@ -23,11 +25,9 @@ The repository of this third-party library has been migrated to Gitcode and supp
 | 1.0.4                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.72       |
 | 1.1.0                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.77       |
 
-
-## Installation and Usage
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
 
 #### **npm**
 

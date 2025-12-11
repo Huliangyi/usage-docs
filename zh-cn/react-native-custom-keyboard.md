@@ -15,6 +15,8 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-custom-keyboard)
 
+## 安装与使用
+
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
 | 三方库版本                     | 发布信息                                                     | 支持RN版本 |
@@ -23,9 +25,7 @@
 | 1.0.4                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.72       |
 | 1.1.0                     | [@react-native-ohos/react-native-custom-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-custom-keyboard/releases) | 0.77       |
 
-
-## 安装与使用
-
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
