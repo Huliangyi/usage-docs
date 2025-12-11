@@ -24,8 +24,8 @@
 
 | 三方库版本            | 发布信息                                                     | 支持RN版本 |
 |------------------| ------------------------------------------------------------ | ---------- |
-| <= 4.3.14-0.0.1  | [@react-native-oh-tpl/react-native-bars Releases(deprecated)](https://github.com/react-native-oh-library/react-native-callkeep/releases) | 0.72       |
-| 4.3.15           | [@react-native-ohos/react-native-bars Releases](https://github.com/react-native-oh-library/react-native-callkeep/releases)               | 0.72       |
+| <= 4.3.14-0.0.1  | [@react-native-oh-tpl/react-native-callkeep Releases(deprecated)](https://github.com/react-native-oh-library/react-native-callkeep/releases) | 0.72       |
+| 4.3.15           | [@react-native-ohos/react-native-callkeep Releases](https://github.com/react-native-oh-library/react-native-callkeep/releases)               | 0.72       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 

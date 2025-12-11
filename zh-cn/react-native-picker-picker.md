@@ -20,9 +20,9 @@
 
 | 三方库版本                     | 发布信息                                                     | 支持RN版本                                                                                                                    |
 |---------------------------| ------------------------------------------------------------ |---------------------------------------------------------------------------------------------------------------------------|
-| <= 2.6.3 | [@react-native-oh-tpl/react-native-bars Releases(deprecated)](https://github.com/react-native-oh-library/picker/releases) | 0.72       |
-| 2.6.4    | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.72       |
-| 2.11.2   | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.77       |
+| <= 2.6.3 | [@react-native-oh-tpl/picker Releases(deprecated)](https://github.com/react-native-oh-library/picker/releases) | 0.72       |
+| 2.6.4    | [@react-native-ohos/picker Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.72       |
+| 2.11.2   | [@react-native-ohos/picker Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
