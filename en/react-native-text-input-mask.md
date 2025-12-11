@@ -18,11 +18,11 @@
 
 Find the matching version information in the release address of a third-party library:
 
-| Version | Package Name                                                  | Repository | Release | Support RN version |
-|----------------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 3.1.5-0.0.7 | @react-native-oh-tpl/react-native-text-input-mask | [Github](https://github.com/react-native-oh-library/react-native-text-input-mask)|[Github Releases](https://github.com/react-native-oh-library/react-native-text-input-mask/releases)| 0.72   |
-| 3.1.6          | @react-native-ohos/react-native-text-input-mask         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases) |[Gitcode Releases]() | 0.72   |
-| 3.2.0          | @react-native-ohos/react-native-text-input-mask         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases) |[Gitcode Releases]() | 0.77   |
+| Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| <= 3.1.5-0.0.7 | @react-native-oh-tpl/react-native-text-input-mask | [@react-native-oh-tpl/react-native-text-input-mask Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-input-mask/releases) | 0.72       |
+| 3.1.6          | @react-native-ohos/react-native-text-input-mask         | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)                | 0.72       |
+| 3.2.0          | @react-native-ohos/react-native-text-input-mask    |  [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)               | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -202,7 +202,7 @@ For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing RNTextInputMaskPackage
 
-If you are using version <=  3.1.5-0.0.7, please skip this chapter.
+> If you are using version <=  3.1.5-0.0.7, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 

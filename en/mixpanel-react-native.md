@@ -18,11 +18,12 @@
 
 Find the matching version information in the release address of a third-party library:
 
-| Version | Package Name                                                  | Repository | Release | Support RN version |
-|----------------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 3.0.5-0.1.1 | @react-native-oh-tpl/mixpanel-react-native | [Github](https://github.com/react-native-oh-library/mixpanel-react-native)|[Github Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)| 0.72   |
-| 3.0.6          | @react-native-ohos/mixpanel-react-native         | [Github](https://github.com/react-native-oh-library/mixpanel-react-native/releases) |[Github Releases]() | 0.72   |
-| 3.2.0          | @react-native-ohos/mixpanel-react-native         | [Github](https://github.com/react-native-oh-library/mixpanel-react-native/releases) |[Github Releases]() | 0.77   |
+| Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| <= 3.0.5-0.1.1 | @react-native-oh-tpl/mixpanel-react-native | [@react-native-oh-tpl/mixpanel-react-native Releases(deprecated)](https://github.com/react-native-oh-library/mixpanel-react-native/releases) | 0.72       |
+| 3.0.6          | @react-native-ohos/mixpanel-react-native         | [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)                | 0.72       |
+| 3.2.0          | @react-native-ohos/mixpanel-react-native    |  [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)               | 0.77       |
+
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -129,7 +130,7 @@ Method 2: Directly link to the source code.
 
 ### 3.Configuring CMakeLists and Introducing UnistylesPackage
 
-If you are using version <=  3.0.5-0.1.1, please skip this chapter.
+> If you are using version <=  3.0.5-0.1.1, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 

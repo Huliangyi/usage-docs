@@ -14,16 +14,16 @@
 
 
 > [!TIP] [Gitcode 地址](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask)
-> 
-> ## 安装与使用
+
+## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本          | 包名                                                    | 仓库地址 | 发布(Release) | 支持RN版本 |
-|----------------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 3.1.5-0.0.7 | @react-native-oh-tpl/react-native-text-input-mask | [Github](https://github.com/react-native-oh-library/react-native-text-input-mask)|[Github Releases](https://github.com/react-native-oh-library/react-native-text-input-mask/releases)| 0.72   |
-| 3.1.6          | @react-native-ohos/react-native-text-input-mask         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases) |[Gitcode Releases]() | 0.72   |
-| 3.2.0          | @react-native-ohos/react-native-text-input-mask         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases) |[Gitcode Releases]() | 0.77   |
+| 三方库版本                    | 发布信息                                                     | 支持RN版本                                                                                                                               |
+|---------------------------| ------------------------------------------------------------ | ----------                                                                                                                           |
+| <= 3.1.5-0.0.7 | @react-native-oh-tpl/react-native-text-input-mask | [@react-native-oh-tpl/react-native-text-input-mask Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-input-mask/releases) | 0.72       |
+| 3.1.6          | @react-native-ohos/react-native-text-input-mask         | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)                | 0.72       |
+| 3.2.0          | @react-native-ohos/react-native-text-input-mask    |  [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)               | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
 ## Link
 
 
-Version >= @react-native-oh-tpl/react-native-text-input-mask@3.1.6，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-text-input-mask@3.1.6，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 此步骤为手动配置原生依赖项的指导。
 

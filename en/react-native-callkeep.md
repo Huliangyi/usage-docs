@@ -22,10 +22,10 @@
 
 Find the matching version information in the release address of a third-party library:
 
-| Third-party Library Version | Release Information                                                                                                             | Supported RN Version |
-|----------------------------| ----------------------------------------------------------- | ---------- |
-| <= 4.3.14-0.0.1 | @react-native-oh-tpl/react-native-callkeep | [Github](https://github.com/react-native-oh-library/react-native-callkeep)|[Github Releases](https://github.com/react-native-oh-library/react-native-callkeep/releases)| 0.72 |
-| 4.3.15-rc.1          | @react-native-ohos/react-native-callkeep         | [Github](https://github.com/react-native-oh-library/react-native-callkeep/releases) |[Github Releases]() | 0.72 |
+| Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| <= 4.3.14-0.0.1 | @react-native-oh-tpl/react-native-callkeep |  [@react-native-oh-tpl/react-native-bars Releases(deprecated)](https://github.com/react-native-oh-library/react-native-callkeep/releases) | 0.72       |
+| 4.3.15         | @react-native-ohos/react-native-callkeep         | [@react-native-ohos/react-native-bars Releases](https://github.com/react-native-oh-library/react-native-callkeep/releases)                | 0.72       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -49,8 +49,6 @@ yarn add @react-native-ohos/react-native-callkeep
 The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
-> [!WARNING] The token value used in the code needs to be obtained from the project settings on the[ Mixpanel website](https://mixpanel.com),After an event is sent, you can view the corresponding data in the project analytics on the[ Mixpanel website](https://mixpanel.com)
-
 
 ```js
 import React, { useState, useEffect } from 'react';
@@ -156,7 +154,7 @@ Method 2: Directly link to the source code.
 
 ### 3.Configuring CMakeLists and Introducing RNCallKeepPackage
 
-If you are using version <= 4.3.14-0.0.1, please skip this chapter.
+> If you are using version <= 4.3.14-0.0.1, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -246,14 +244,11 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 
+## 静态方法
 
-## API
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-#### Mixpanel
+> [!TIP] "HarmonyOS Support"列为 YES 表示 HarmonyOS 平台支持该属性；NO 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | :------: | :------: | :----------------: |
@@ -298,13 +293,14 @@ Verified in the following versions.
 | checkPhoneAccountEnabled()     | Checks if the user has set a default phone account and it's enabled | RNCallKeep.checkPhoneAccountEnabled()                        |    NO    | Android  |        NO         |
 | isConnectionServiceAvailable() | Check if the device support ConnectionService                | RNCallKeep.isConnectionServiceAvailable() |    NO    | Android  |        NO         |
 
-## Known Issues
-- [ ] Some interfaces have not been developed yet: [issue#5](https://github.com/react-native-oh-library/mixpanel-react-native/issues/5)
+## 遗留问题
+
+- [ ]   react-native-callkeep 部分方法未实现 HarmonyOS 化： [issue#2](https://github.com/react-native-oh-library/react-native-callkeep/issues/2)。
 
 
 
-## Others
+## 其他
 
-## License
+## 开源协议
 
-This project is licensed under [Apache License2.0](https://github.com/mixpanel/mixpanel-react-native/blob/master/LICENSE.md).
+本项目基于 [The ISC License (ISC)](https://github.com/react-native-webrtc/react-native-callkeep/blob/master/LICENSE) ，请自由地享受和参与开源。

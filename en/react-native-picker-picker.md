@@ -18,11 +18,11 @@
 
 Find the matching version information in the release address of a third-party library:
 
-| Version | Package Name                                                  | Repository | Release | Support RN version |
-|----------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 2.6.3 | @react-native-oh-tpl/picker | [Github](https://github.com/react-native-oh-library/picker)|[Github Releases](https://github.com/react-native-oh-library/picker/releases)| 0.72   |
-| 2.6.4    | @react-native-ohos/picker         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_picker/releases) |[Gitcode Releases]() | 0.72   |
-| 2.11.2   | @react-native-ohos/picker         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_picker/releases) |[Gitcode Releases]() | 0.77   |
+| Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
+|---------------------------| ------------------------------------------------------------ |---------------------------------------------------------------------------------------------------------------------------|
+| <= 2.6.3 | @react-native-oh-tpl/picker | [@react-native-oh-tpl/react-native-bars Releases(deprecated)](https://github.com/react-native-oh-library/picker/releases) | 0.72       |
+| 2.6.4    | @react-native-ohos/picker | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.72       |
+| 2.11.2   | @react-native-ohos/picker         | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -125,7 +125,7 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing PickerPackge
 
-If you are using version <= 2.6.3, please skip this chapter.
+> If you are using version <= 2.6.3, please skip this chapter.
 
 Open the `entry/src/main/cpp/CMakeLists.txt`, add the following code:
 

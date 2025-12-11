@@ -18,11 +18,11 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本          | 包名                                                    | 仓库地址 | 发布(Release) | 支持RN版本 |
-|----------------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 3.0.5-0.1.1 | @react-native-oh-tpl/mixpanel-react-native | [Github](https://github.com/react-native-oh-library/mixpanel-react-native)|[Github Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)| 0.72   |
-| 3.0.6          | @react-native-ohos/mixpanel-react-native         | [Github](https://github.com/react-native-oh-library/mixpanel-react-native/releases) |[Github Releases]() | 0.72   |
-| 3.2.0          | @react-native-ohos/mixpanel-react-native         | [Github](https://github.com/react-native-oh-library/mixpanel-react-native/releases) |[Github Releases]() | 0.77   |
+| 三方库版本                     | 发布信息                                                     | 支持RN版本 |
+|---------------------------| ------------------------------------------------------------ | ---------- |
+| <= 3.0.5-0.1.1 | @react-native-oh-tpl/mixpanel-react-native | [@react-native-oh-tpl/mixpanel-react-native Releases(deprecated)](https://github.com/react-native-oh-library/mixpanel-react-native/releases) | 0.72       |
+| 3.0.6          | @react-native-ohos/mixpanel-react-native         | [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)                | 0.72       |
+| 3.2.0          | @react-native-ohos/mixpanel-react-native    |  [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)               | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -133,7 +133,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 MixpanelPackage
 
-若使用的是 <= 3.0.5-0.1.1 版本，请跳过本章。
+> 若使用的是 <= 3.0.5-0.1.1 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 

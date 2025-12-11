@@ -22,10 +22,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本          | 包名                                                    | 仓库地址 | 发布(Release) | 支持RN版本 |
-|----------------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 4.3.14-0.0.1 | @react-native-oh-tpl/react-native-callkeep | [Github](https://github.com/react-native-oh-library/react-native-callkeep)|[Github Releases](https://github.com/react-native-oh-library/react-native-callkeep/releases)| 0.72   |
-| 4.3.15-rc.1          | @react-native-ohos/react-native-callkeep         | [Github](https://github.com/react-native-oh-library/react-native-callkeep/releases) |[Github Releases]() | 0.72   |
+| 三方库版本                     | 发布信息                                                     | 支持RN版本 |
+|---------------------------| ------------------------------------------------------------ | ---------- |
+| <= 4.3.14-0.0.1 | @react-native-oh-tpl/react-native-callkeep |  [@react-native-oh-tpl/react-native-bars Releases(deprecated)](https://github.com/react-native-oh-library/react-native-callkeep/releases) | 0.72       |
+| 4.3.15         | @react-native-ohos/react-native-callkeep         | [@react-native-ohos/react-native-bars Releases](https://github.com/react-native-oh-library/react-native-callkeep/releases)                | 0.72       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -158,7 +158,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNCallKeepPackage
 
-若使用的是 <= 4.3.14-0.0.1 版本，请跳过本章。
+> 若使用的是 <= 4.3.14-0.0.1 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 

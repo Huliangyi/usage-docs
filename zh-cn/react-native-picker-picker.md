@@ -18,12 +18,11 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本    | 包名                                                    | 仓库地址 | 发布(Release) | 支持RN版本 |
-|----------| ------------------------------------------------------------ | ---------- |  ---------- |--------|
-| <= 2.6.3 | @react-native-oh-tpl/picker | [Github](https://github.com/react-native-oh-library/picker)|[Github Releases](https://github.com/react-native-oh-library/picker/releases)| 0.72   |
-| 2.6.4    | @react-native-ohos/picker         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_picker/releases) |[Gitcode Releases]() | 0.72   |
-| 2.11.2   | @react-native-ohos/picker         | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_picker/releases) |[Gitcode Releases]() | 0.77   |
-
+| 三方库版本                     | 发布信息                                                     | 支持RN版本                                                                                                                    |
+|---------------------------| ------------------------------------------------------------ |---------------------------------------------------------------------------------------------------------------------------|
+| <= 2.6.3 | @react-native-oh-tpl/picker | [@react-native-oh-tpl/react-native-bars Releases(deprecated)](https://github.com/react-native-oh-library/picker/releases) | 0.72       |
+| 2.6.4    | @react-native-ohos/picker | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.72       |
+| 2.11.2   | @react-native-ohos/picker         | [@react-native-ohos/react-native-bars Releases](https://gitcode.com/openharmony-sig/rntpc_picker/releases)                | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -132,7 +131,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 PickerPackge
 
-若使用的是 <=  2.6.3 版本，请跳过本章。
+> 若使用的是 <=  2.6.3 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
