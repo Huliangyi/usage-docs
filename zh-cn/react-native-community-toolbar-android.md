@@ -4,7 +4,7 @@
   <h1 align="center"> <code>@react-native-community/toolbar-android</code> </h1>
 </p>
 
-本项目基于 [@react-native-toolbar-android/toolbar-android@v0.2.1](https://github.com/react-native-oh-library/toolbar-android) 开发。
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/toolbar-android)
 
 ## 安装与使用
 
