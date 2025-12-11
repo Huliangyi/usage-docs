@@ -13,7 +13,7 @@
 </p>
 
 
-> [!TIP] [Gitcode 地址](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-text-input-mask)
 
 ## 安装与使用
 
@@ -21,9 +21,9 @@
 
 | 三方库版本                    | 发布信息                                                     | 支持RN版本                                                                                                                               |
 |---------------------------| ------------------------------------------------------------ | ----------                                                                                                                           |
-| <= 3.1.5-0.0.7 | @react-native-oh-tpl/react-native-text-input-mask | [@react-native-oh-tpl/react-native-text-input-mask Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-input-mask/releases) | 0.72       |
-| 3.1.6          | @react-native-ohos/react-native-text-input-mask         | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)                | 0.72       |
-| 3.2.0          | @react-native-ohos/react-native-text-input-mask    |  [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)               | 0.77       |
+| <= 3.1.5-0.0.7 | [@react-native-oh-tpl/react-native-text-input-mask Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-input-mask/releases) | 0.72       |
+| 3.1.6          | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)               | 0.72       |
+| 3.2.0          | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)               | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 

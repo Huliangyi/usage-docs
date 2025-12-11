@@ -18,11 +18,11 @@
 
 Find the matching version information in the release address of a third-party library:
 
-| Third-party Library Version | Release Information                                                                                                                  | Supported RN Version |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <= 3.1.5-0.0.7 | @react-native-oh-tpl/react-native-text-input-mask | [@react-native-oh-tpl/react-native-text-input-mask Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-input-mask/releases) | 0.72       |
-| 3.1.6          | @react-native-ohos/react-native-text-input-mask         | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)                | 0.72       |
-| 3.2.0          | @react-native-ohos/react-native-text-input-mask    |  [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)               | 0.77       |
+| Third-party Library Version | Release Information                                                                                                                                        | Supported RN Version |
+|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
+| <= 3.1.5-0.0.7 | [@react-native-oh-tpl/react-native-text-input-mask Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-input-mask/releases) | 0.72       |
+| 3.1.6          | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)                | 0.72       |
+| 3.2.0          | [@react-native-ohos/react-native-text-input-mask Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-input-mask/releases)                | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 

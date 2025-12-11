@@ -18,11 +18,11 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本                     | 发布信息                                                     | 支持RN版本 |
-|---------------------------| ------------------------------------------------------------ | ---------- |
-| <= 3.0.5-0.1.1 | @react-native-oh-tpl/mixpanel-react-native | [@react-native-oh-tpl/mixpanel-react-native Releases(deprecated)](https://github.com/react-native-oh-library/mixpanel-react-native/releases) | 0.72       |
-| 3.0.6          | @react-native-ohos/mixpanel-react-native         | [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)                | 0.72       |
-| 3.2.0          | @react-native-ohos/mixpanel-react-native    |  [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)               | 0.77       |
+| 三方库版本           | 发布信息                                                     | 支持RN版本 |
+|-----------------| ------------------------------------------------------------ | ---------- |
+| <= 3.0.5-0.1.1  | [@react-native-oh-tpl/mixpanel-react-native Releases(deprecated)](https://github.com/react-native-oh-library/mixpanel-react-native/releases) | 0.72       |
+| 3.0.6           | [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)                | 0.72       |
+| 3.2.0           |  [@react-native-ohos/mixpanel-react-native Releases](https://github.com/react-native-oh-library/mixpanel-react-native/releases)               | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
