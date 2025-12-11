@@ -21,7 +21,7 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
+| 三方库版本 | 发布信息                | 支持RN版本 |
 |-------| ------------------------------------------------------------ | ---------- |
 | <= 2.0.3-0.0.7@deprecated | [@react-native-oh-tpl/react-native-blurhash Releases(deprecated)](https://github.com/react-native-oh-library/react-native-blurhash/releases) | 0.72       |
 | 2.0.4 | [@react-native-ohos/react-native-blurhash Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blurhash/releases)                        | 0.72       |
