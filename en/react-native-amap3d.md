@@ -217,7 +217,7 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing MapViewPackge
 
-If you are using version <=  3.2.5, please skip this chapter.
+> If you are using version <=  3.2.5, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 

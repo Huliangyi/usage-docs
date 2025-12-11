@@ -218,7 +218,7 @@ For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
 ### 3.Configuring CMakeLists and Introducing RNCustomKeyboardPackage Package
 
-If you are using version <= 1.0.3-0.0.2, please skip this chapter.
+> If you are using version <= 1.0.3-0.0.2, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 

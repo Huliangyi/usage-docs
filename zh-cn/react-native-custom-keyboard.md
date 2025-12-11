@@ -219,7 +219,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 RNCustomKeyboardPackage
 
-若使用的是 <= 1.0.3-0.0.2 版本，请跳过本章。
+> 若使用的是 <= 1.0.3-0.0.2 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
