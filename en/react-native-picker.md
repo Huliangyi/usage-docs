@@ -234,9 +234,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-  // 0.72
-+ import { PickerViewPackage } from "@react-native-oh-tpl/react-native-picker/ts"
-  // 0.77
 + import { PickerViewPackage } from "@react-native-ohos/react-native-picker/ts"
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
