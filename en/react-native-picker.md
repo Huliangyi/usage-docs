@@ -120,7 +120,7 @@ export default MyPicker;
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~4.4.0                               |  No                   |  0.77                |
 | ~4.3.10                              |  Yes                  |  0.72                |

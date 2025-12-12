@@ -122,7 +122,7 @@ If this repository has been adapted to `Codegen`, generate the bridge code of th
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~0.12.0                               |  No                   |  0.77                |
 | ~0.11.1                              |  Yes                  |  0.72                |

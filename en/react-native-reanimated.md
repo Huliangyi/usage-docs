@@ -122,7 +122,7 @@ export default function App() {
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~3.18.1                               |  No                   |  0.77                |
 | ~3.6.5                              |  Yes                  |  0.72                |

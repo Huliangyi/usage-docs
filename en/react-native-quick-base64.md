@@ -387,7 +387,7 @@ const styles = StyleSheet.create({
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~2.2.0                               |  No                   |  0.77                |
 | ~2.1.3                              |  Yes                  |  0.72                |

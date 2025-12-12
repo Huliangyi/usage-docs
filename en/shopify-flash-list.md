@@ -71,7 +71,7 @@ const MyList = () => {
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~1.8.3                               |  No                   |  0.77                |
 | ~1.6.4                              |  Yes                  |  0.72                |

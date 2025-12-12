@@ -74,7 +74,7 @@ export default App;
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~5.1.1                               |  No                   |  0.77                |
 | ~4.7.5                              |  Yes                  |  0.72                |

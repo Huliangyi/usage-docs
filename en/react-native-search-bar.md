@@ -111,7 +111,7 @@ export default SearchBarDemo;
 
 ## Link
 
-|                                      | is supporte autolink  | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~3.6.0                               |  No                   |  0.77                |
 | ~3.0.10                              |  Yes                  |  0.72                |
