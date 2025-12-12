@@ -222,10 +222,9 @@ Version >= @react-native-ohos/react-native-secure-key-store@2.011，已适配cod
 - 直接链接源码。
 
 方式一：通过 HAR 包导入（推荐）
+> [!TIP] HAR 包位于三方库安装目录的 harmony 子文件夹中。
 
-> [!TIP] The HAR package can be found in the harmony subfolder of the third-party library's installation directory.
-
-Open the entry/oh-package.json5 file and append the following dependencies:
+打开 entry/oh-package.json5 文件并追加以下依赖项：
 
 ```json
 "dependencies": {
