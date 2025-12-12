@@ -111,10 +111,17 @@ export default SearchBarDemo;
 
 ## Link
 
-Version >= @react-native-ohos/react-native-search-bar@3.5.2 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | is supporte autolink  | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~3.6.0                               |  No                   |  0.77                |
+| ~3.0.10                              |  Yes                  |  0.72                |
+| <= 3.5.1-0.0.3@deprecated            |  No                   |  0.72                |
 
-This step provides guidance for manually configuring native dependencies.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -247,7 +254,9 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-### 5.Running
+</details>
+
+## Running
 
 Click the `sync` button in the upper right corner.
 

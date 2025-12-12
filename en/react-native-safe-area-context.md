@@ -74,9 +74,17 @@ export default App;
 
 ## Link
 
-Version >= @react-native-ohos/react-native-safe-area-context@4.7.5 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | is supporte autolink  | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~5.1.1                               |  No                   |  0.77                |
+| ~4.7.5                              |  Yes                  |  0.72                |
+| <= 4.7.4-0.2.1@deprecated            |  No                   |  0.72                |
 
-This step provides guidance for manually configuring native dependencies.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -204,7 +212,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5. Run
+</details>
+
+## Running
 
 Click the `sync` button in the top right corner.
 
