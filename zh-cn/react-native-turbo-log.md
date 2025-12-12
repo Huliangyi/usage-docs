@@ -273,6 +273,8 @@ target_link_libraries(rnoh_app PUBLIC rnoh_gesture_handler)
 
 ```
 
+### 4.Import the TurboLogPackage on the ArkTS side
+
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
 ```diff
