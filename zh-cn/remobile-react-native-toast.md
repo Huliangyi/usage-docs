@@ -1,29 +1,19 @@
 <!--{%raw%}-->
-> 模板版本：v0.2.2
+> 模板版本：v0.3.0
 
 <p align="center">
   <h1 align="center"> <code>@remobile/react-native-toast</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/remobile/react-native-toast">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/remobile/react-native-toast/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
 </p>
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-toast)
 
 ## 安装与使用
 
-请到三方库的 Releases
-发布地址查看配套的版本信息：
+请到三方库的 Releases发布地址查看配套的版本信息：
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 1.0.7@deprecated      | [@react-native-oh-tpl/react-native-toast Releases(deprecated)](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
+| <= 1.0.7-0.0.3@deprecated      | [@react-native-oh-tpl/react-native-toast Releases(deprecated)](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
 | 1.0.8      | [@react-native-ohos/react-native-toast Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-toast/releases)    | 0.72       |
 | 1.1.0      | [@react-native-ohos/react-native-toast Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-toast/releases)    | 0.77       |
 
@@ -112,7 +102,7 @@ export default ToastMasterDemo;
 
 ## 使用 Codegen
 
-> [!TIP] V1.0.8 不需要执行 Codegen。
+Version >= @react-native-ohos/react-native-toast@1.0.8，已适配codegen-lib生成桥接代码。
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
@@ -186,7 +176,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ### 4.配置 CMakeLists 和引入 ToastPackage
 
-> [!TIP] 若使用的是V 1.0.7 版本，请跳过本章
+> 若使用的是 <= 1.0.7-0.0.3 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -208,7 +198,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-toast/src/main/cpp" ./toast)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-toast/src/main/cpp" ./rn_toast)
 
 # RNOH_END: manual_package_linking_1
 
@@ -223,7 +213,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rn_toast)
++ target_link_libraries(rnoh_app PUBLIC rnoh_toast)
 # RNOH_END: manual_package_linking_2
 ```
 
@@ -265,14 +255,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+在以下版本验证通过：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.0.7@deprecated      | [@react-native-oh-tpl/react-native-toast Releases(deprecated)](https://github.com/react-native-oh-library/react-native-toast/releases) | 0.72       |
-| 1.0.8      | [@react-native-ohos/react-native-toast Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-toast/releases)    | 0.72       |
-| 1.1.0      | [@react-native-ohos/react-native-toast Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-toast/releases)    | 0.77       |
-
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## API
 
@@ -282,14 +269,14 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- |---------| -------- | ------------------ |
-| show()  | Displays the location of the toast, its duration, the content of the message | function  | no     | android      | yes |
-| showShortTop()  | Display the top Toast for a short time | function  | no     | android      | yes |
-| showShortCenter()  | Display the center Toast for a short time | function  | no     | android      | yes |
-| showShortBottom()  | Display the bottom Toast for a short time | function  | no     | android      | yes |
-| showLongTop()  | Display the top Toast for a long time | function  | no     | android      | yes |
-| showLongCenter()  | Display the center Toast for a long time | function  | no     | android      | yes |
-| showLongBottom()  | Display the bottom Toast for a long time | function  | no     | android      | yes |
-| hide()  | Hide the toast that is being displayed         | function  | no      | android      | no |
+| show()  | 显示Toast的位置、持续时间和消息内容 | function  | no     | android      | yes |
+| showShortTop()  | 短时间显示顶部Toast | function  | no     | android      | yes |
+| showShortCenter()  | 短时间显示居中Toast | function  | no     | android      | yes |
+| showShortBottom()  | 短时间显示底部Toast | function  | no     | android      | yes |
+| showLongTop()  | 长时间显示顶部Toast | function  | no     | android      | yes |
+| showLongCenter()  | 长时间显示居中Toast | function  | no     | android      | yes |
+| showLongBottom()  | 长时间显示底部Toast | function  | no     | android      | yes |
+| hide()  | 隐藏正在显示的Toast         | function  | no      | android      | no |
 
 ## 遗留问题
 

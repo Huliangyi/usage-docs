@@ -1,3 +1,4 @@
+> 模板版本：v0.2.2
 <p align="center">
   <h1 align="center"> <code>@react-native-ohos/auto-fill</code> </h1>
 </p>
@@ -7,7 +8,7 @@
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
-
+[!TIP] [Github 地址](https://github.com/react-native-oh-library/auto-fill)
 
 auto-fill 基于 HarmonyOS [autoFillManager](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-app-ability-autofillmanager-V5) 模块，提供将表单输入数据保存到历史表单输入中，以供下次自动填充的功能，仅支持 ohos 平台。
 
@@ -21,35 +22,31 @@ auto-fill 基于 HarmonyOS [autoFillManager](https://developer.huawei.com/consum
 4. 设备需要登录华为账号。
 5. 业务侧需要给 `TextInput` 组件传入 [`textContentType`](https://reactnative.cn/docs/textinput#textcontenttype) 属性。
 
-## 安装
+## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.0.1      | [@react-native-ohos-community/auto-fill Releases](https://github.com/react-native-oh-library/auto-fill/releases) | 0.72       |
-| 1.0.2      | [@react-native-ohos/auto-fill Releases]()                    | 0.77       |
+| 三方库版本  | 发布信息                                                  | 支持RN版本 |
+|--------| ------------------------------------------------------------ | ---------- |
+| <=1.0.1@deprecated | [@react-native-ohos-community/auto-fill Releases(deprecated)](https://github.com/react-native-oh-library/auto-fill/releases) | 0.72       |
+| 1.0.2             | [@react-native-ohos/auto-fill Releases](https://gitcode.com/openharmony-sig/rntpc_auto-fill/releases)   | 0.72       |
+| 1.1.0             | [@react-native-ohos/auto-fill Releases](https://gitcode.com/openharmony-sig/rntpc_auto-fill/releases)   | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
-- **npm**
-  
-  ```bash
-  #V1.0.1
-  npm install @react-native-ohos-community/auto-fill
-  #V1.0.2
-  npm install @react-native-ohos/auto-fill
-  ```
-- **yarn**
-  
-  ```bash
-  #V1.0.1
-  yarn add @react-native-ohos-community/auto-fill
-  #V1.0.2
-  yarn add @react-native-ohos/auto-fill
-  ```
+#### **npm**
+
+```bash
+npm install @react-native-ohos/auto-fill
+```
+
+#### **yarn**
+
+```bash
+yarn add @react-native-ohos/auto-fill
+```
 
 ## 使用说明
 
@@ -58,7 +55,7 @@ auto-fill 基于 HarmonyOS [autoFillManager](https://developer.huawei.com/consum
 ```tsx
 import React, { useState } from 'react';
 import { View, TextInput, Button, StyleSheet } from 'react-native';
-import AutoFill from '@react-native-ohos-community/auto-fill';
+import AutoFill from '@react-native-ohos/auto-fill';
 
 const MyFormComponent = () => {
   const [fullName, setFullName] = useState('');
@@ -112,7 +109,7 @@ export default MyFormComponent;
 - 联系人信息填充: 适用于如购票信息、收货信息等联系人数据相关表单
 - 账号密码填充：适用于如登录界面相关表单
 - 页面跳转时表单自动填充
-- 示例代码可查看 [ContactsComponent.tsx](https://github.com/react-native-oh-library/auto-fill/blob/sig/tester/App.tsx)
+- 示例代码可查看 [ContactsComponent.tsx](https://gitcode.com/openharmony-sig/rntpc_auto-fill/blob/br_rnoh0.72/tester/App.tsx)
 
 > 具体密码保存与填充规则请参考：[密码自动填充服务](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/passwordvault-V5)
 
@@ -123,28 +120,30 @@ React-Native 侧 TextInput 组件接收的 [textContentType](https://reactnative
 ```js
 // key 值为 RN 侧 textContentType 值,
 // value 值为 HarmonyOS 侧 ContentType 值
+
+//说明:textContentType配置项name和（familyName，givenName）不能同时在同一个表单中使用（在护照信息场景中可以同时使用）。
 {
-    "addressCity": CITY_ADDRESS,  // 市
-    "addressState": PROVINCE_ADDRESS, // 省
     "countryName": COUNTRY_ADDRESS, // 国家
-    "creditCardNumber": BANK_CARD_NUMBER, // 银行卡号
     "fullStreetAddress": FULL_STREET_ADDRESS, // 详细地址
-    "sublocality": DISTRICT_ADDRESS, // 区/县
     "telephoneNumber": PHONE_NUMBER, // 手机号码
     "username": USER_NAME, // 用户名
     "password": PASSWORD, // 密码
-    "newPassword": NEW_PASSWORD, // 新密码
     "emailAddress": EMAIL_ADDRESS, // 邮箱地址
-    "nickName": NICKNAME, // 昵称
     "name": PERSON_FULL_NAME, // 姓名
-    "familyName": PERSON_LAST_NAME, // 姓氏
-    "givenName": PERSON_FIRST_NAME, // 名字
+    "idCardNumber":ID_CARD_NUMBER,//身份证号
+    "familyName":PERSON_LAST_NAME,//姓氏
+    "givenName":PERSON_FIRST_NAME,//名字
+    "passportNumber":PASSPORT_NUMBER,//护照号
+    "validity":VALIDITY,//有效期至
+    "issueAt":ISSUE_AT,//签发地
 }
 ```
 
 ### Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version >= @react-native-ohos/auto-fill@1.0.2，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -171,18 +170,6 @@ React-Native 侧 TextInput 组件接收的 [textContentType](https://reactnative
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
-- V1.0.1
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos-community/auto-fill": "file:../../node_modules/@react-native-ohos-community/auto-fill/harmony/auto_fill.har"
-  }
-```
-
-- V1.0.2
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -205,6 +192,8 @@ ohpm install
 
 #### 3. 配置 CMakeLists 和引入 AutoFillPackage
 
+> 若使用的是 <=1.0.1 版本，请跳过本章。
+
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
@@ -217,11 +206,7 @@ set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-har
 set(LOG_VERBOSITY_LEVEL 1)
 
 # RNOH_BEGIN: manual_package_linking_1
-#V1.0.1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos-community/auto-fill/src/main/cpp" ./auto-fill)
-
-#V1.0.2
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/auto-fill/src/main/cpp" ./auto-fill)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/auto-fill/src/main/cpp" ./auto_fill)
 # RNOH_END: manual_package_linking_1
 
 add_library(rnoh_app SHARED
@@ -257,9 +242,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 
 ```diff
   ...
-  //V1.0.1
-+ import { AutoFillPackage } from '@react-native-ohos-community/auto-fill/ts'
-  //V1.0.2
 + import { AutoFillPackage } from '@react-native-ohos/auto-fill/ts'
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -269,17 +251,30 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
+#### 5.运行
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+然后编译、运行即可。
+
 ## 约束与限制
+
 ### 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+在以下版本验证通过：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.0.1      | [@react-native-ohos-community/auto-fill Releases](https://github.com/react-native-oh-library/auto-fill/releases) | 0.72       |
-| 1.0.2      | [@react-native-ohos/auto-fill Releases]()                    | 0.77       |
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 
 ## API 接口说明

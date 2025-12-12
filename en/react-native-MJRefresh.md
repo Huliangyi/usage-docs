@@ -253,8 +253,7 @@ Then build and run the code.
 
 ### Compatibility
 
-The content of this document has been verified based on the following version：
-
+Verified in the following versions.
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;

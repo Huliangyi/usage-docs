@@ -17,22 +17,31 @@
 > [!tip] [Github 地址](https://github.com/react-native-oh-library/ffmpeg-kit)
 
 ## 安装与使用
+| Third-party Library Version | Release Information | Supported RN Version |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 6.0.3     | [@react-native-oh-tpl/react-native-ffmpeg-kit release](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72
+| 6.1.0     | [@react-native-ohos/react-native-ffmpeg-kit release](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.77 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)。对于未发布到npm的旧版本，请参考[安装指南](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/tgz-usage.md)安装tgz包。
-
-进入到工程目录并输入以下命令：
+Navigate to your project directory and run the following commands:
 
 #### **npm**
 
 ```bash
+#0.72
 npm install @react-native-oh-tpl/react-native-ffmpeg-kit
+#0.77
+npm install @react-native-ohos/react-native-ffmpeg-kit
 ```
 
 #### **yarn**
 
 ```bash
+#0.72
 yarn add @react-native-oh-tpl/react-native-ffmpeg-kit
+#0.77
+yarn add @react-native-ohos/react-native-ffmpeg-kit
 ```
+
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -303,7 +312,10 @@ const styles = StyleSheet.create({
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
 
+    //0.72
     "@react-native-oh-tpl/react-native-ffmpeg-kit": "file:../../node_modules/@react-native-oh-tpl/react-native-ffmpeg-kit/harmony/ffmpeg_kit.har",
+    //0.77
+    "@react-native-ohos/react-native-ffmpeg-kit": "file:../../node_modules/@react-native-ohos/react-native-ffmpeg-kit/harmony/ffmpeg_kit.har",
   }
 ```
 
@@ -342,7 +354,10 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+#0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-ffmpeg-kit/src/main/cpp" ./ffmpeg-kit)
+#0.77
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-ffmpeg-kit/src/main/cpp" ./ffmpeg-kit)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -382,8 +397,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
+//0.72
 + import { FFmpegKitPackage } from '@react-native-oh-tpl/react-native-ffmpeg-kit/ts';
-
+//0.77
++ import { FFmpegKitPackage } from '@react-native-ohos/react-native-ffmpeg-kit/ts';
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
@@ -411,8 +428,11 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)
+在以下版本验证通过：
 
+1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. 该三方库api13以下不支持;
 
 ##  API
 
@@ -425,58 +445,58 @@ ohpm install
 
 | Name   | Description                                                                                  | Type                             | Required | Platform | HarmonyOS Support |
 | ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
-| execute    | Synchronously executes FFmpeg command provided. Space character is used to split the command into arguments. You can use single or double quote characters to specify arguments inside your command.                                     | Promise | yes      | All      | yes      |
-| executeAsync    | Starts an asynchronous FFmpeg execution for the given command. Space character is used to split the command into arguments. You can use single or double quote characters to specify arguments inside your command.                                     | Promise | yes      | All      | yes      |
-| cancel    | Cancels the session specified with <code>sessionId</code>. | Promise | yes      | All      | yes      |
-| listSessions    | Lists all FFmpeg sessions in the session history. | Promise | yes      | All      | yes      |
+| execute    | 同步执行提供的 FFmpeg 命令。使用空格字符将命令分割为参数。您可以使用单引号或双引号字符来指定命令中的参数。                                     | Promise | yes      | All      | yes      |
+| executeAsync    | 为给定命令启动异步 FFmpeg 执行。使用空格字符将命令分割为参数。您可以使用单引号或双引号字符来指定命令中的参数。                                     | Promise | yes      | All      | yes      |
+| cancel    | 取消指定 `sessionId` 的会话。 | Promise | yes      | All      | yes      |
+| listSessions    | 列出会话历史中的所有 FFmpeg 会话。 | Promise | yes      | All      | yes      |
 
 #### FFmpegKitConfig
 
 | Name   | Description                                                                                  | Type                             | Required | Platform | HarmonyOS Support |
 | :--------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
-| enableLogCallback    | Sets a global callback to redirect FFmpeg/FFprobe logs.                                     | Promise | yes      | All      | yes      |
-| enableStatisticsCallback    | Sets a global callback to redirect FFmpeg statistics.                                     | Promise | yes      | All      | yes      |
-| enableLogs    | Enables logs. | Promise | yes      | All      | yes      |
-| sessionStateToString    | Returns the string representation of the SessionState provided. | void | yes      | All      | yes      |
-| parseArguments    | Parses the given command into arguments. Uses space character to split the arguments.Supports single and double quote characters. | void | yes      | All      | yes      |
-| asyncFFprobeExecute    | Starts an asynchronous FFprobe execution for the given session. | Promise | yes      | All      | yes      |
-| getLogLevel    | Returns the current log level. | void | yes      | All      | yes      |
-| clearSessions    | Clears all, including ongoing, sessions in the session history. | Promise | yes      | All      | yes      |
-| setSessionHistorySize    | Sets the session history size. | Promise | yes      | All      | yes      |
-| init    | Initializes the library asynchronously. | Promise | yes      | All      | yes      |
-| ignoreSignal    | Registers a new ignored signal. Ignored signals are not handled by <code>FFmpegKit</code>library | Promise      | yes      | All      |yes|
-| setLogLevel    | Sets the log level. | Promise | yes      | All      | yes      |
-| getPlatform    | Returns the platform name the library is loaded on. | Promise | yes      | All      | yes      |
-| getFFmpegVersion    | Returns the version of FFmpeg bundled within <code>FFmpegKit</code> library. | Promise | yes      | All      | yes      |
-| getSessions    | Returns all sessions in the session history. | Promise | yes      | All      | yes      |
-| setFontDirectoryList    | Registers the fonts inside the given list of font directories, so they become available to use in FFmpeg filters. | Promise | yes      | All      | yes      |
-| setEnvironmentVariable    | Sets an environment variable. | Promise | yes      | All      | yes      |
+| enableLogCallback    | 设置全局回调以重定向 FFmpeg/FFprobe 日志。                                     | Promise | yes      | All      | yes      |
+| enableStatisticsCallback    | 设置全局回调以重定向 FFmpeg 统计信息。                                     | Promise | yes      | All      | yes      |
+| enableLogs    | 启用日志。 | Promise | yes      | All      | yes      |
+| sessionStateToString    | 返回提供的 SessionState 的字符串表示形式。 | void | yes      | All      | yes      |
+| parseArguments    | 将给定命令解析为参数。使用空格字符分割参数。支持单引号和双引号字符。 | void | yes      | All      | yes      |
+| asyncFFprobeExecute    | 为给定会话启动异步 FFprobe 执行。 | Promise | yes      | All      | yes      |
+| getLogLevel    | 返回当前日志级别。 | void | yes      | All      | yes      |
+| clearSessions    | 清除会话历史中的所有会话（包括正在进行的会话）。 | Promise | yes      | All      | yes      |
+| setSessionHistorySize    | 设置会话历史大小。 | Promise | yes      | All      | yes      |
+| init    | 异步初始化库。 | Promise | yes      | All      | yes      |
+| ignoreSignal    | 注册新的忽略信号。被忽略的信号不会被 `FFmpegKit` 库处理。 | Promise      | yes      | All      |yes|
+| setLogLevel    | 设置日志级别。 | Promise | yes      | All      | yes      |
+| getPlatform    | 返回库加载所在的平台名称。 | Promise | yes      | All      | yes      |
+| getFFmpegVersion    | 返回 `FFmpegKit` 库中捆绑的 FFmpeg 版本。 | Promise | yes      | All      | yes      |
+| getSessions    | 返回会话历史中的所有会话。 | Promise | yes      | All      | yes      |
+| setFontDirectoryList    | 注册给定字体目录列表中的字体，使其可在 FFmpeg 过滤器中使用。 | Promise | yes      | All      | yes      |
+| setEnvironmentVariable    | 设置环境变量。 | Promise | yes      | All      | yes      |
 
 #### FFprobeSession
 
 | Name   | Description                                                                                  | Type                             | Required | Platform | HarmonyOS Support |
 | :--------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
-| create    | Creates a new FFprobe session.                                     | Promise | yes      | All      | yes      |
+| create    | 创建新的 FFprobe 会话。                                     | Promise | yes      | All      | yes      |
 
 #### ReturnCode
 
 | Name   | Description                                                                                  | Type                             | Required | Platform | HarmonyOS Support |
 | :--------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
-| isSuccess    | Success or not.                                     | boolean | yes      | All      | yes      |
-| isCancel    | Cancel or not.                                     | boolean | yes      | All      | yes      |
+| isSuccess    | 是否成功。                                     | boolean | yes      | All      | yes      |
+| isCancel    | 是否取消。                                     | boolean | yes      | All      | yes      |
 
 #### FFprobeKit
 
 | Name   | Description                                                                                  | Type                             | Required | Platform | HarmonyOS Support |
 | :--------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
-| getMediaInformation    | Extracts media information for the file specified with path.                                     | Promise | yes      | All      | yes      |
-| listFFprobeSessions    | Lists all FFprobe sessions in the session history.                                     | Promise | yes      | All      | yes      |
+| getMediaInformation    | 提取指定路径文件的媒体信息。                                     | Promise | yes      | All      | yes      |
+| listFFprobeSessions    | 列出会话历史中的所有 FFprobe 会话。                                     | Promise | yes      | All      | yes      |
 
 #### Packages
 
 | Name   | Description                                                                                  | Type                             | Required | Platform | HarmonyOS Support |
 | :--------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
-| getPackageName    | Returns the FFmpegKit ReactNative binary package name.                                     | Promise | yes      | All      | yes      |
+| getPackageName    | 返回 FFmpegKit ReactNative 二进制包名称。 |  |  |  | |                           | Promise | yes      | All      | yes      |
 
 ## 遗留问题
 

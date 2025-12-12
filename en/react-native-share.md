@@ -12,28 +12,33 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-share)
+This project is based on [react-native-share](https://github.com/react-native-share/react-native-share).
+
+This third-party library has been migrated to Gitee and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-share`, The version correspondence details are as follows:
+
+| Version                    | Package Name                          | Repository         | Release                    | Support RN version |
+|----------------------------|---------------------------------------| ------------------ | -------------------------- |--------------------|
+| <=10.2.1-0.0.6@deprecated    | @react-native-oh-tpl/react-native-share Releases(deprecated)  | [Github](https://github.com/react-native-oh-library/react-native-share) | [Github Releases](https://github.com/react-native-oh-library/react-native-share/releases) | 0.72               |
+| 10.2.2                     | @react-native-ohos/react-native-share | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-share) | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-share/releases) | 0.72               |
+| 12.1.1                      | @react-native-ohos/react-native-share | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-share) | [GitCode Releases]() | 0.77               |
+
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-share Releases](https://github.com/react-native-oh-library/react-native-share/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
-
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-share
+npm install @react-native-ohos/react-native-share
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-share
+yarn add @react-native-ohos/react-native-share
 ```
 
 <!-- tabs:end -->
@@ -81,11 +86,16 @@ export default App;
 
 ## Use Codegen
 
+Version >= @react-native-ohos/react-native-share@10.2.2, compatible with codegen-lib for generating bridge code.
+
 If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/zh-cn/codegen.md).
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+Version >= @react-native-ohos/react-native-share@10.2.2 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
+Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -114,7 +124,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-share": "file:../../node_modules/@react-native-oh-tpl/react-native-share/harmony/react_native_share.har"
+    "@react-native-ohos/react-native-share": "file:../../node_modules/@react-native-ohos/react-native-share/harmony/react_native_share.har"
   }
 
 ```
@@ -137,7 +147,7 @@ Method 2: Directly link to the source code.
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
-+ import {RNSharePackage} from '@react-native-oh-tpl/react-native-share/ts';
++ import {RNSharePackage} from '@react-native-ohos/react-native-share/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -147,7 +157,56 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Running
+### 4. Configure CMakeLists and Import RNSharePackage
+
+> If you are using version <=10.2.1-0.0.6, please skip this chapter.
+
+Open `entry/src/main/cpp/CMakeLists.txt` and add:
+
+```diff
+...
+
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_END: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-share/src/main/cpp" ./react_native_share)
+# RNOH_END: manual_package_linking_1
+
+add_library(rnoh_app SHARED
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_share)
+# RNOH_BEGIN: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add:
+
+```diff
+#include "RNOH/PackageProvider.h"
++ #include "RNSharePackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
++        std::make_shared<RNSharePackage>(ctx)
+}
+```
+
+### 5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -164,9 +223,13 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+To use this library, you need to use the correct React-Native and RNOH versions. Additionally, you need to use the matching DevEco Studio and phone ROM.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-share Releases](https://github.com/react-native-oh-library/react-native-share/releases)
+Verified successfully in the following versions:
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## Properties
 
@@ -225,16 +288,16 @@ Check the release version information in the release address of the third-party 
 
 | Name                  | Description                                                                                                                                              | Type                       | Required | Platform    | HarmonyOS Support |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | -------- | ----------- | ----------------- |
-| type                  | 分享路径资源类型 Mime Typ                                                                                                                                | string                     | no       | iOS,Android | yes               |
+| type                  | 分享路径资源类型 Mime Type                                                                                                                                | string                     | no       | iOS,Android | yes               |
 | urls                  | 分享多个路径                                                                                                                                             | string[]                   | no       | iOS,Android | yes               |
 | url                   | 分享路径                                                                                                                                                 | string[]                   | no       | iOS,Android | yes               |
 | filename              | 分享路径文件名                                                                                                                                           | string                     | no       | iOS,Android | yes               |
 | filenames             | 分享多个路径的文件名（不带后缀，如 123，要与 urls 对应）                                                                                                 | Array<string>              | no       | iOS,Android | yes               |
-| message               | 分享短信消息文本                                                                                                                                         | string                     | no       | iOS,Android | yes               |
-| title                 | 分享标题                                                                                                                                                 | string                     | no       | iOS,Android | yes               |
-| subject               | 分享内容摘要                                                                                                                                             | string                     | no       | iOS,Android | yes               |
+| message               | 分享短信消息文本                                                                                                                                         | string                     | no       | iOS,Android | partially               |
+| title                 | 分享标题                                                                                                                                                 | string                     | no       | iOS,Android | partially               |
+| subject               | 分享内容摘要                                                                                                                                             | string                     | no       | iOS,Android | partially               |
 | email                 | 收件人邮箱地址                                                                                                                                           | string                     | no       | iOS,Android | no                |
-| recipient             | 接收短信消息的号码                                                                                                                                       | string                     | no       | iOS,Android | yes               |
+| recipient             | 接收短信消息的号码                                                                                                                                       | string                     | no       | iOS,Android | no               |
 | excludedActivityTypes | 系统分享面板操作区不应显示的能力列表(harmonyOS 中传参例如['0','1']，对应解释为: 0:复制到剪切板,1:保存到媒体库,2:保存到文件管理器 ,3:打印,4:保存到中转站) | ActivityType[] \| string[] | no       | iOS,Android | partially         |
 | failOnCancel          | 分享失败的是否抛出异                                                                                                                                     | boolean                    | no       | iOS,Android | yes               |
 | showAppsToView        | 是否显示可以预览分享文件的 APP                                                                                                                           | boolean                    | no       | Android     | no                |
@@ -245,17 +308,17 @@ Check the release version information in the release address of the third-party 
 **ShareSingleOptions** : 三方 APP 分享参数
 
 | Name                  | Description                                                                  | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------- | ---------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| --------------------- | ---------------------------------------------------------------------------- | -------- | -------- | ----------- |-------------------|
 | social                | 分享的三方 APP 名称                                                          | string   | yes      | iOS,Android | partially         |
-| appId                 | 三方 APP 上架市场的 appid(social 为 instagramstories,facebookstories 时必传) | string   | no       | iOS,Android | yes               |
-| type                  | 分享路径资源类型 Mime Typ                                                    | string   | no       | iOS,Android | yes               |
+| appId                 | 三方 APP 上架市场的 appid(social 为 instagramstories,facebookstories 时必传) | string   | no       | iOS,Android | no                |
+| type                  | 分享路径资源类型 Mime Type                                                    | string   | no       | iOS,Android | no              |
 | urls                  | 分享多个路径                                                                 | string[] | no       | iOS,Android | yes               |
 | url                   | 分享路径                                                                     | string[] | no       | iOS,Android | yes               |
-| filename              | 分享路径文件名（不带后缀，如 123）                                           | string   | no       | iOS,Android | yes               |
+| filename              | 分享路径文件名（不带后缀，如 123）                                           | string   | no       | iOS,Android | no                |
 | message               | 分享短信消息文本                                                             | string   | no       | iOS,Android | yes               |
-| title                 | 分享标题                                                                     | string   | no       | iOS,Android | yes               |
+| title                 | 分享标题                                                                     | string   | no       | iOS,Android | no                |
 | subject               | 分享内容摘要                                                                 | string   | no       | iOS,Android | yes               |
-| email                 | 收件人邮箱地址                                                               | string   | no       | iOS,Android | no                |
+| email                 | 收件人邮箱地址                                                               | string   | no       | iOS,Android | yes               |
 | recipient             | 接收短信消息的号码                                                           | string   | no       | iOS,Android | yes               |
 | forceDialog           | 是否开启三方分享对话框                                                       | boolean  | no       | Android     | no                |
 | backgroundImage       | 背景图像（social 为 instagramstories,facebookstories 传参）                  | string   | no       | iOS,Android | no                |
@@ -267,7 +330,7 @@ Check the release version information in the release address of the third-party 
 **Social**: 可支持的三方 APP 种类
 
 | Name              | Description      | Type   | Required | Platform    | HarmonyOS Support |
-| ----------------- | ---------------- | ------ | -------- | ----------- | ----------------- |
+| ----------------- | ---------------- | ------ | -------- | ----------- |-------------------|
 | FACEBOOK          | facebook         | string | yes      | iOS,Android | no                |
 | FACEBOOK_STORIES  | facebookstories  | string | yes      | iOS,Android | no                |
 | PAGESMANAGER      | pagesmanager     | string | yes      | iOS,Android | no                |
@@ -277,7 +340,7 @@ Check the release version information in the release address of the third-party 
 | INSTAGRAM         | instagram        | string | yes      | iOS,Android | no                |
 | INSTAGRAM_STORIES | instagramstories | string | yes      | iOS,Android | no                |
 | GOOGLEPLUS        | googleplus       | string | yes      | iOS,Android | no                |
-| EMAIL             | email            | string | yes      | iOS,Android | no                |
+| EMAIL             | email            | string | yes      | iOS,Android | yes               |
 | PINTEREST         | pinterest        | string | yes      | iOS,Android | no                |
 | LINKEDIN          | linkedin         | string | yes      | iOS,Android | no                |
 | SMS               | sms              | string | yes      | iOS,Android | yes               |
@@ -319,9 +382,9 @@ Check the release version information in the release address of the third-party 
 **IsPackageInstalledResult**: 调用是否安装三方应用接口返回的数据类型
 
 | Name        | Description         | Type    | Required | Platform    | HarmonyOS Support |
-| ----------- | ------------------- | ------- | -------- | ----------- | ----------------- |
-| message     | 返回的消息          | string  | yes      | iOS,Android | yes               |
-| isInstalled | 三方 APP 是否已安装 | boolean | yes      | iOS,Android | yes               |
+| ----------- | ------------------- | ------- | -------- | ----------- |-------------------|
+| message     | 返回的消息          | string  | yes      | iOS,Android | no                |
+| isInstalled | 三方 APP 是否已安装 | boolean | yes      | iOS,Android | no                |
 
 **ActivityItem**: 系统面板分享类型
 
