@@ -23,7 +23,7 @@ Please go to the Releases page of the third-party library to check the matching 
 | 2.0.11     | [@react-native-ohos/react-native-secure-key-store Releases](https://github.com/react-native-oh-library/react-native-secure-key-store/releases/2.0.11-rc.1) | 0.72     |
 | 2.1.0     | [@react-native-ohos/react-native-secure-key-store Releases](https://github.com/react-native-oh-library/react-native-secure-key-store/releases/2.1.0-rc.1) | 0.77     |
 
-For older versions not published to npm, please refer to the [installation guide](/zh-cn/tgz-usage.md) to install the tgz package.
+For older versions not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Enter the project directory and run the following command:
 
@@ -189,13 +189,6 @@ const styles = StyleSheet.create({
 
 export default AppDemo;
 ```
-
-## Use Codegen
-
-Version >= @react-native-ohos/react-native-secure-key-store@2.0.11 has been adapted to codegen-lib to generate bridge code.
-
-This library has been adapted to `Codegen`, so you need to actively execute the generation of third-party library bridge code before use. For details, please refer to [Codegen Usage Document](/zh-cn/codegen.md).
-
 ## Link
 
 This step is a guide for manually configuring native dependencies.
@@ -245,7 +238,7 @@ ohpm install
 
 Method 2: Link source code directly
 
-> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Description](/zh-cn/link-source-code.md)
+> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Description](/en/link-source-code.md)
 
 ### 3. Configure CMakeLists and Introduce RTNSecureKeyStorePackage
 
