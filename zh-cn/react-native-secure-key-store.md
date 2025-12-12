@@ -216,12 +216,12 @@ Version >= @react-native-ohos/react-native-secure-key-store@2.011，已适配cod
 
 ### 2.引入原生端代码
 
-There are currently two methods:
+当前有两种方式：
 
-Import via har package (this method will be deprecated after the IDE improves related functions, and it is the preferred method currently);
-Link source code directly.
+- 通过 HAR 包导入（IDE 功能完善后将废弃，目前推荐使用此方式）；
+- 直接链接源码。
 
-Method 1: Import via har package (recommended)
+方式一：通过 HAR 包导入（推荐）
 
 > [!TIP] The HAR package can be found in the harmony subfolder of the third-party library's installation directory.
 
