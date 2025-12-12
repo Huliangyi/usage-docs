@@ -198,8 +198,6 @@ Version >= @react-native-ohos/react-native-secure-key-store@2.011，已适配cod
 
 ## Link
 
-Version >= @react-native-ohos/react-native-secure-key-store，已支持 Autolink，无需手动配置（仍需手动配置的内容已在对应标题处标记）。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
 此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`

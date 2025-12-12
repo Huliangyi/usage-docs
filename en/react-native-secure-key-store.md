@@ -198,8 +198,6 @@ This library has been adapted to `Codegen`, so you need to actively execute the 
 
 ## Link
 
-Version >= @react-native-ohos/react-native-secure-key-store supports Autolink, so manual configuration is not required (content that still needs manual configuration is marked at the corresponding title). Currently, Autolink framework guide document: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
 This step is a guide for manually configuring native dependencies.
 
 First, you need to use DevEco Studio to open the HarmonyOS project `harmony` in the project.
