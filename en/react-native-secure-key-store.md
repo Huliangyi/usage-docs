@@ -20,7 +20,8 @@ Please go to the Releases page of the third-party library to check the matching 
 
 | Library Version | Release Info | Supported RN Version |
 | --------------- | ------------------------------------------------------------ | -------------------- |
-| 2.0.11          | [@react-native-ohos/react-native-secure-key-store Releases](https://github.com/react-native-oh-library/react-native-secure-key-store/releases) | 0.72, 0.77           |
+| 2.0.11     | [@react-native-ohos/react-native-secure-key-store Releases](https://github.com/react-native-oh-library/react-native-secure-key-store/releases/2.0.11-rc.1) | 0.72     |
+| 2.1.0     | [@react-native-ohos/react-native-secure-key-store Releases](https://github.com/react-native-oh-library/react-native-secure-key-store/releases/2.1.0-rc.1) | 0.77     |
 
 For older versions not published to npm, please refer to the [installation guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
@@ -197,7 +198,7 @@ This library has been adapted to `Codegen`, so you need to actively execute the 
 
 ## Link
 
-Version >= @react-native-ohos/react-native-background-fetch@4.2.6 supports Autolink, so manual configuration is not required (content that still needs manual configuration is marked at the corresponding title). Currently, only the 72 framework is supported. Autolink framework guide document: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Version >= @react-native-ohos/react-native-secure-key-store supports Autolink, so manual configuration is not required (content that still needs manual configuration is marked at the corresponding title). Currently, Autolink framework guide document: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 This step is a guide for manually configuring native dependencies.
 
