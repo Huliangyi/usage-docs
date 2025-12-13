@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
 ```
 ### 使用 Codegen
 
-本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen](/zh-cn/link-source-code.md) 使用文档。
+本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen](/zh-cn/codegen.md) 使用文档。
 
 ## Link
 
