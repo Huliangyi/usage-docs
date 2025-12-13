@@ -235,9 +235,6 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 
 ```diff
   ...
-  // 0.72
-+ import { NativeScan } from "@react-native-oh-tpl/react-native-qr-decode-image-camera"
-  // 0.77
 + import { NativeScan } from "@react-native-ohos/react-native-qr-decode-image-camera"
 
 

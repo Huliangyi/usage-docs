@@ -192,15 +192,6 @@ const styles = StyleSheet.create({
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-- 0.72
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-qr-decode-image-camera": "file:../../node_modules/@react-native-ohos/react-native-qr-decode-image-camera/harmony/qr_decode_image_camera.har"
-  }
-```
-
-- 0.77
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -244,9 +235,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ```diff
   ...
-  // 0.72
-+ import { NativeScan } from "@react-native-oh-tpl/react-native-qr-decode-image-camera"
-  // 0.77
 + import { NativeScan } from "@react-native-ohos/react-native-qr-decode-image-camera"
 
 @Builder
