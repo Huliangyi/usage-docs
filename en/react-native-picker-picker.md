@@ -87,7 +87,7 @@ If the version you use supports Autolink and the project has been connected to A
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
 ### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
