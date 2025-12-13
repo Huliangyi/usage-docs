@@ -114,7 +114,7 @@ export default SearchBarDemo;
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~3.6.0                               |  No                   |  0.77                |
-| ~3.0.10                              |  Yes                  |  0.72                |
+| ~3.5.2                              |  Yes                  |  0.72                |
 | <= 3.5.1-0.0.3@deprecated            |  No                   |  0.72                |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md

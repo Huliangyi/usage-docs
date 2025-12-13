@@ -113,7 +113,7 @@ export default SearchBarDemo;
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|--------------|----------|
 | ~3.6.0                               | No           |  0.77    |
-| ~3.0.10                              | Yes          |  0.72    |
+| ~3.5.2                              | Yes          |  0.72    |
 | <= 3.5.1-0.0.3@deprecated            | No           |  0.72    |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
