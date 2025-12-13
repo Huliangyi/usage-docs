@@ -21,7 +21,7 @@
 | ---------- | ------------------------------------------------------------ | ---------- |  ---------- |  ---------- |
 | <= 0.7.0-0.2.2@deprecated | @react-native-oh-tpl/react-native-mjrefresh | [Github](https://github.com/react-native-oh-library/react-native-MJRefresh/tree/sig)|[Github Releases](https://github.com/react-native-oh-library/react-native-MJRefresh/releases)|0.72       |
 | 0.7.1| @react-native-ohos/react-native-mjrefresh         | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-mjrefresh/tree/br_rnoh0.72) |[GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-mjrefresh/releases) | 0.72       |
-| 0.8.0| @react-native-ohos/react-native-mjrefresh         | [Github](https://github.com/react-native-oh-library/react-native-MJRefresh/tree/br_rnoh0.77) |[Github Releases]() | 0.77       |
+| 0.8.0| @react-native-ohos/react-native-mjrefresh         | [Github](https://github.com/react-native-oh-library/react-native-MJRefresh/tree/br_rnoh0.77) |[Github Releases](https://github.com/react-native-oh-library/react-native-MJRefresh/releases) | 0.77       |
 
 ## 安装与使用
 
