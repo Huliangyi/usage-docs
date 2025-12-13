@@ -264,7 +264,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-### 5.运行
+## 运行
 
 点击右上角的 `sync` 按钮
 
