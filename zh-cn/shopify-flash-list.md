@@ -71,17 +71,9 @@ const MyList = () => {
 
 ## Link
 
-|                                      | 是否支持autolink | RN框架版本 |
-|--------------------------------------|-----------------|------------|
-| ~1.8.3                               |  No              |  0.77     |
-| ~1.6.4                              |  Yes             |  0.72     |
-| <= 1.6.3-0.2.9@deprecated            |  No              |  0.72     |
+Version >= @react-native-ohos/flash-list@1.6.4，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的HarmonyOS工程 `harmony`
 
@@ -191,9 +183,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-</details>
-
-## 运行
+### 4.运行
 
 点击右上角的 `sync` 按钮
 

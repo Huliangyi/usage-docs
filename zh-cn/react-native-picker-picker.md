@@ -50,7 +50,7 @@ yarn add @react-native-ohos/picker
 
 ```js
 import * as React from "react";
-import { Picker } from "picker";
+import { Picker } from "@react-native-picker/picker";
 
 import { View } from "react-native";
 
@@ -72,21 +72,15 @@ export const PickerExample = ()=>{
 
 ## 使用 Codegen
 
+Version >= @react-native-ohos/picker@2.6.4，已适配codegen-lib生成桥接代码。
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-|                                      | 是否支持autolink | RN框架版本 |
-|--------------------------------------|-----------------|------------|
-| ~2.11.2                              |  No              |  0.77     |
-| ~2.6.4                              |  Yes             |  0.72     |
-| <= 2.6.3@deprecated            |  No              |  0.72     |
+Version >= @react-native-ohos/picker@2.6.4，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
@@ -249,9 +243,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-</details>
-
-## 运行
+### 5.运行
 
 点击右上角的 `sync` 按钮
 
