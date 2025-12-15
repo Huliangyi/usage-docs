@@ -389,6 +389,7 @@ ohpm install
 ## 遗留问题
 
 ## 其他
+1. 同步harmony工程时，如遇找不到'../oh_modules/@react-native-ohos/op-sqlite/hvigorfile.ts'相关报错，需要先将entry/hvigorfile.ts文件中关于op-sqlite的配置注释掉， 然后执行同步和刷新项目，等待项目同步完成，所有相关依赖包安装完毕之后，再将hvigorfile.ts中op-sqlite的配置取消注释，即可解决该问题。
 
 ## 开源协议
 

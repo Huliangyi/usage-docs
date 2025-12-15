@@ -386,6 +386,7 @@ Open the `YourProject/entry/src/main/module.json5` file and add the following co
 ## Known Issues
 
 ## Others
+1. When synchronizing a Harmony project, if you encounter errors related to not finding '../oh_modules/@react-native-ohos/op-sqlite/hvigorfile.ts', you need to first comment out the op-sqlite configuration in the entry/hvigorfile.ts file, then perform synchronization and refresh the project. After the project synchronization is complete and all related dependency packages are installed, uncomment the op-sqlite configuration in hvigorfile.ts to resolve the issue.
 
 ## License
 
