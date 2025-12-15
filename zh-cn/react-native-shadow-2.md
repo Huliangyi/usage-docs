@@ -210,10 +210,10 @@ const styles = StyleSheet.create({
 | startColor | 阴影的起始渐变色。 | string | no | All | yes |
 | endColor | 阴影的结束渐变色。 | string | no | All | yes |
 | distance | 阴影的延伸距离。 | number | no | All | yes |
-| offset | 移动阴影。负x值使其向左/起点移动，负y值使其向上移动。接受 'x%' 格式的百分比值。设置此属性会将 `paintInside` 的默认值设为 true，因为这通常是期望的行为。 | [x: string \| number, y: string \| number] | no | All | yes |
-| paintInside | 将阴影应用于内容的下方/内部。`startColor` 将被用作无渐变的填充色。当使用 `offset` 属性或子组件包含透明区域时，此属性很有用。 | boolean | no | All | yes |
+| offset | 移动阴影。负x值使其向左/起点移动，负y值使其向上移动。接受 'x%' 格式的百分比值。设置此属性会将 `paintInside` 的默认值设为 true，因为这通常是期望的行为。 | [x: string \| number, y: string \| number] | no | All | no |
+| paintInside | 将阴影应用于内容的下方/内部。`startColor` 将被用作无渐变的填充色。当使用 `offset` 属性或子组件包含透明区域时，此属性很有用。 | boolean | no | All | no |
 | sides | 指定将要绘制阴影的边。不包括角落。未定义的边将默认设为 true。 | Record<'start' \| 'end' \| 'top' \| 'bottom', boolean> | no | All | yes |
-| corners | 指定将要绘制阴影的角。未定义的角将默认设为 true。 | Record<'topStart' \| 'topEnd' \| 'bottomStart' \| 'bottomEnd', boolean> | no | Android | yes |
+| corners | 指定将要绘制阴影的角。未定义的角将默认设为 true。 | Record<'topStart' \| 'topEnd' \| 'bottomStart' \| 'bottomEnd', boolean> | no | Android | no |
 | style | 包裹子组件的视图（View）的样式。 | StyleProp<ViewStyle> | no | All | yes |
 | containerStyle | 包裹阴影和子组件的视图的样式。对于设置外边距（margins）很有用。 | StyleProp<ViewStyle> | no | All | yes |
 | stretch | 使子组件占据所有可用的水平空间。 | boolean | no | All | yes |

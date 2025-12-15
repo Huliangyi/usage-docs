@@ -18,6 +18,11 @@
 
 ## 安装与使用
 
+| 三方库版本    | 支持RN版本 |
+| ------------- | ---------- |
+| 0.0.2         | 0.72       |
+| 0.2.0-alpha.1 | 0.77       |
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -25,13 +30,21 @@
 ####  npm
 
 ```bash
+# V0.0.2
 npm install react-native-reanimated-table@0.0.2
+
+# V0.2.0-alpha.1
+npm install react-native-reanimated-table@0.2.0-alpha.1
 ```
 
 #### yarn
 
 ```bash
+# V0.0.2
 yarn add react-native-reanimated-table@0.0.2
+
+# V0.2.0-alpha.1
+yarn add react-native-reanimated-table@0.2.0-alpha.1
 ```
 
 <!-- tabs:end -->

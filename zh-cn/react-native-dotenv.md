@@ -16,7 +16,10 @@
 
 ## 安装与使用
 
-
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 3.4.9      | 0.72       |
+| 3.4.11     | 0.77       |
 
 进入到工程目录并输入以下命令：
 
@@ -25,13 +28,21 @@
 #### **npm**
 
 ```bash
- npm install -D react-native-dotenv@3.4.9
+# V3.4.9
+npm install -D react-native-dotenv@3.4.9
+ 
+# V3.4.11
+npm install -D react-native-dotenv@3.4.11
 ```
 
 #### **yarn**
 
 ```bash
+# V3.4.9
 yarn add -D react-native-dotenv@3.4.9
+
+# V3.4.11
+yarn add -D react-native-dotenv@3.4.11
 ```
 
 <!-- tabs:end -->

@@ -18,6 +18,11 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 12.5.1     | 0.72       |
+| 13.0.1     | 0.77       |
+
 本库需要和测试运行器一起使用，本文档以Jest测试框架作为示例演示。
 
 进入到工程目录并输入以下命令：
@@ -28,19 +33,31 @@
 
 ```bash
 npm install -D jest@29.7.0
+
+# V12.5.1
 npm install -D @testing-library/react-native@12.5.1
+
+# V13.0.1
+npm install -D @testing-library/react-native@13.0.1
 ```
 
 #### **yarn**
 
 ```bash
 yarn add -D jest@29.7.0
+
+# V12.5.1
 yarn add -D @testing-library/react-native@12.5.1
+
+# V13.0.1
+yarn add -D @testing-library/react-native@13.0.1
 ```
 
 <!-- tabs:end -->
 
 配置Jest匹配器，目前有两种配置方法：
+
+> [!TIP V12.5.1需要引入]
 
 方法一：在jest-setup.ts中引入：
 
@@ -49,6 +66,8 @@ import '@testing-library/react-native/extend-expect';
 ```
 
 方法二：在jest.config.js中配置：
+
+> [!TIP V12.5.1需要引入]
 
 ```json
 {
@@ -151,6 +170,15 @@ test('form submits two answers', async () => {
 | within | performs [queries](https://callstack.github.io/react-native-testing-library/docs/api/queries) scoped to given element | function | no | All | yes |
 | act | action | function | no | All | yes |
 | cleanup | Unmounts React trees that were mounted with `render` and clears `screen` variable that holds latest `render` output. | function | no | All | yes |
+
+### RenderOptions
+
+| name                                       | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
+| ------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
+| wrapper                                    | This option allows you to wrap the tested component, passed as the first option to the render() function, in an additional wrapper component. | function | no       | All      | yes               |
+| concurrentRoot<sup>13.0.1+</sup>           | Set to `false` to disable concurrent rendering. Otherwise, `render` will default to using concurrent rendering used in the React Native New Architecture. | boolean  | no       | All      | yes               |
+| createNodeMock                             | This option allows you to pass `createNodeMock` option to `ReactTestRenderer.create()` method in order to allow for custom mock refs. | function | no       | All      | yes               |
+| unstable_validateStringsRenderedWithinText | This experimental option allows you to replicate React Native behavior of throwing Invariant Violation | boolean  | no       | All      | yes               |
 
  ### screen
 
