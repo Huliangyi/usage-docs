@@ -238,39 +238,39 @@ class SQLiteDemo extends Component<{}, State> {
     );
 
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Sylvester Stallone", 2, 4, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("张三", 2, 4, \'{"known": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Elvis Presley", 2, 4, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("李四", 2, 4, \'{"known": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Leslie Nelson", 3, 4, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("王五", 3, 4, \'{"known": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Fidel Castro", 3, 3, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("赵六", 3, 3, \'{"known": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Bill Clinton", 1, 3, \'{"known": false}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("钱七", 1, 3, \'{"known": false}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Margaret Thatcher", 1, 3, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("孙八", 1, 3, \'{"known": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Donald Trump", 2, 4, \'{"known": true, "impeached": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("周九", 2, 4, \'{"known": true, "verified": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Dr DRE", 2, 2, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("吴十", 2, 2, \'{"known": true}\')',
       [],
     );
     tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("Samantha Fox", 2, 1, \'{"known": true}\')',
+      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("郑十一", 2, 1, \'{"known": true}\')',
       [],
     );
 
