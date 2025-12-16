@@ -19,22 +19,39 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 12.13.1    | [@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases) | 0.72       |
+| 12.14.2    | [@react-native-ohos/realm-js Releases]()                     | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
 ```bash
+# V12.13.1
 npm install @react-native-oh-tpl/realm
 npm install @react-native-oh-tpl/realm-react
+
+# V12.14.2
+npm install @react-native-ohos/realm
+npm install @react-native-ohos/realm-react
 ```
 
 #### **yarn**
 
 ```bash
+# V12.13.1
 yarn add @react-native-oh-tpl/realm
 yarn add @react-native-oh-tpl/realm-react
+
+# V12.14.2
+yarn add @react-native-ohos/realm
+yarn add @react-native-ohos/realm-react
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -153,10 +170,21 @@ function TaskApp() {
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V12.13.1
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/realm": "file:../../node_modules/@react-native-oh-tpl/realm/binding/harmony/realm.har"
+  }
+```
+
+- V12.14.2
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/realm": "file:../../node_modules/@react-native-ohos/realm/binding/harmony/realm.har"
   }
 ```
 
@@ -196,7 +224,13 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+# V12.13.1
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/realm/src/main/cpp" ./realm)
+
+# V12.14.2
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/realm/src/main/cpp" ./realm)
+
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -239,7 +273,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+// V12.13.1
 + import {RNRealmPackage} from '@react-native-oh-tpl/realm/ts';
+
+// V12.14.2
++ import {RNRealmPackage} from '@react-native-ohos/realm/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -268,7 +306,12 @@ ohpm install
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 12.13.1    | [@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases) | 0.72       |
+| 12.14.2    | [@react-native-ohos/realm-js Releases]()                     | 0.77       |
 
 ## API
 
@@ -308,6 +351,7 @@ ohpm install
 | objects() | Returns all objects of the given type in the Realm | function |No | All | Yes |
 | write(callback) | Synchronously call the provided callback inside a write transaction | function |No | All | Yes |
 | writeCopyTo(config): void | Writes a compacted copy of the Realm with the given configuration | function |No | All | Yes |
+| new Realm(excludeFromIcloudBackup): Realm<sup>12.14.2+</sup> | Specifies if this Realm should be excluded from iCloud backup, defaults to false | function |No | IOS | No |
 
 ## 遗留问题
 

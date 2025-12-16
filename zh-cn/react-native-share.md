@@ -86,6 +86,8 @@ yarn add @react-native-ohos/react-native-share
 
 ## 使用 Codegen
 
+> [!TIP] V12.1.1及以上不需要执行 Codegen。
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
@@ -153,7 +155,7 @@ ohpm install
 
 ### 3.配置CMakeLists和引入RNSharePackage
 
->[!TIP] V12.1.0及以上需要配置CMakeLists和引入RNSharePackage。
+>[!TIP] V12.1.1及以上需要配置CMakeLists和引入RNSharePackage。
 
 ```diff
 project(rnapp)
@@ -347,6 +349,8 @@ ohpm install
 |  backgroundBottomColor  | 背景底部颜色（social为instagramstories,facebookstories传参）  | string  | no | iOS,Android       | no                |
 |  attributionURL  | 属性路径（social为instagramstories,facebookstories传参）  | string  | no | iOS,Android     | no                |
 |  backgroundVideo  | 背景视频（social为instagramstories,facebookstories传参）   | string  | no | iOS,Android     | no                |
+|  linkUrl<sup>12.1.1+</sup> | 链接分享的 URL（social为instagramstories,facebookstories传参）   | string  | no | iOS,Android     | no                |
+|  linkText<sup>12.1.1+</sup> | 链接分享的文本（social为instagramstories,facebookstories传参）   | string  | no | iOS,Android     | no                |
 
 **Social**：可支持的三方APP种类
 
@@ -426,6 +430,7 @@ ohpm install
 | image | URL的代表性图像数据 | boolean | no | iOS      | no |
 | remoteVideoUrl | URL的代表视频相对应的远程URL | boolean | no | iOS      | no |
 | video | URL的代表视频数据 | boolean | no | iOS      | no |
+| base64Icon<sup>12.1.1+</sup> | 使用Base64 编码的图片数据来显示图标 | string | no | iOS | no |
 
 **ActivityItemSource**：系统分享中自定义分享数据
 

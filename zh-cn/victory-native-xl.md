@@ -15,15 +15,14 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/victory-native-xl)
 
+## 安装与使用
+
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
 | 三方库版本 |   包 名  |   仓库地址  | 发布信息 | 支持RN版本 |
 | -------- | -------- | --------- |---------|----------|
 | 41.1.0  | @react-native-oh-tpl/victory-native-xl | [Github](https://github.com/react-native-oh-library/victory-native-xl)| [Github Releases](https://github.com/react-native-oh-library/victory-native-xl/releases) | 0.72       | 
 | 41.17.5   | @react-native-ohos/victory-native-xl | [Github](https://github.com/react-native-oh-library/victory-native-xl)| [Github Releases](https://github.com/react-native-oh-library/victory-native-xl/releases)  | 0.77       |
-
-
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -185,7 +184,7 @@ export default function LineChartExample() {
 | innerPadding              | 一个介于0和1之间的可选数字，表示第一个和最后一个条之间的水平空间应该是“空白”的百分比。默认为0.2。使用0表示条形条之间没有间隙，使用接近1的值表示条形条越来越窄 | number  | no       | all      | yes               |
 | animate                   | animate prop接受一个PathAnimationConfig对象，并在点改变时对路径进行动画 | object  | no       | all      | yes               |
 | roundedCorners            | roundedCorners属性允许你自定义BarGroup的每个角的角度。Bar组件。它是一个对象类型,定义了左上的半径,右上图右下角,左下侧的角落 | object  | no       | all      | yes               |
-| barWidth                  |  barWidth prop接受一个数字，并将表的宽度设置为该数字。如果未提供，则默认值由该组条的总可用宽度、组中的条数以及组中条之间的填充量的组合决定。优先于barCount prop。将此用于最精细的条形表宽度控制 | no       | all      | yes               |
+| barWidth                  |  barWidth prop接受一个数字，并将表的宽度设置为该数字。如果未提供，则默认值由该组条的总可用宽度、组中的条数以及组中条之间的填充量的组合决定。优先于barCount prop。将此用于最精细的条形表宽度控制 | number  | no       | all      | yes               |
 | barCount                  | barCount prop接受一个数字，并将条形的宽度设置为X个数据点。如果没有提供，则默认值由chartBounds和数据点数决定。无论数据点的数量如何，都可以获得固定的条宽度。将此用于更一般的条宽度控制 | number  | no       | all      | yes               |
 | children                  | 一个在Skia路径元素中渲染的子通道，如果你想做一个渐变路径，它会很有用 | object  | no       | all      | yes               |
 | color                     | 设置表的颜色                                    | string  | no       | all      | yes               |

@@ -224,11 +224,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_permissions)
 # RNOH_END: manual_package_linking_2
 
-
-
 ```
-
-
 
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
@@ -467,6 +463,7 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 | checkLocationAccuracy   | 检查设备位置权限  | Function          | no      | iOS         | no(使用 check()查询权限) |
 | requestLocationAccuracy | 请求访问设备位置的权限  | Function          | no      | iOS         | no(使用 request()设置权限) |
 | openPhotoPicker         | 打开图片选择 | Function          | no      | iOS         | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
+| canScheduleExactAlarms<sup>5.3.1+</sup> | 检查您的应用程序是否能够设置精确的闹钟。 | Function | no | Android | no(ACTION_REQUEST_SCHEDULE_EXACT_ALARM（应用后台闹钟和提醒），对应鸿蒙的ohos.permission.PUBLISH_AGENT_REMINDER权限，授权模式:为system_grant，这种权限模式不会触发用户授权对话框，也不会在设置中显示权限开关，系统在应用安装或首次使用时自动授予) |
 
 ## 遗留问题
 

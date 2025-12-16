@@ -86,7 +86,9 @@ export const E_ReactNativeTranslucentModal: React.FC = (): JSX.Element => {
                 <Image source={{ uri: "https://hbimg.huabanimg.com/ed258f740ab675e3b3a0b6e7abc44eb7bd832c523396b-cJL1G9_fw658"}} style={STYLES.imageBackground} />
             </TouchableWithoutFeedback>
         </Modal>
-        <Button title="显示Modal" onPress={() => setVisible(true)}></Button>
+        <View style={{marginTop: 40}}>
+            <Button title="显示Modal" onPress={() => setVisible(true)}></Button>
+        </View>
         <Button title="设置transparent为true" onPress={() => setTransparent(true)}></Button>
         <Button title="设置animationType为'slide'" onPress={() => setAnimationType('slide')}></Button>
         <Button title="设置animationType为'fade'" onPress={() => setAnimationType('fade')}></Button>

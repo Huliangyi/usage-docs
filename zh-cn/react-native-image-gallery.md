@@ -18,7 +18,14 @@
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.1.5      | [@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases) | 0.72       |
+| 2.1.6      | [@react-native-ohos/react-native-image-gallery Releases]()   | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -27,13 +34,21 @@
 #### **npm**
 
 ```bash
+# V2.1.5 for RN0.72
 npm i @react-native-oh-tpl/react-native-image-gallery
+
+# V2.1.6 for RN0.77
+npm i @react-native-ohos/react-native-image-gallery
 ```
 
 #### **yarn**
 
 ```bash
+# V2.1.5 for RN0.72
 yarn add @react-native-oh-tpl/react-native-image-gallery
+
+# V2.1.6 for RN0.77
+yarn add @react-native-ohos/react-native-image-gallery
 ```
 
 <!-- tabs:end -->
@@ -65,24 +80,29 @@ import Gallery from 'react-native-image-gallery';
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 2.1.5      | [@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases) | 0.72       |
+| 2.1.6      | [@react-native-ohos/react-native-image-gallery Releases]()   | 0.77       |
 
 #### 属性
 
-| Prop   | Description | Type  | Default | Platform | HarmonyOS Support |
-| --------------------- | --------------------- | -------- | -------- |----------|-------------------|
-`images` | Your array of images | `array` | Required | all      | yes               |
-`initialPage` | Image displayed first | `number` | `0`|    all      | yes               |
-`imageComponent` | Custom function to render your images, 1st param is the image props, 2nd is its dimensions | `function` | `<Image>` component|    all      | yes               |
-`errorComponent` | Custom function to render the page of an image that couldn't be displayed | `function` | A `<View>` with a stylized error|    all      | yes               |
-`flatListProps` | Props to be passed to the underlying `FlatList` | `object` | `{windowSize: 3}`|     all     | yes               |
-`pageMargin` | Blank space to show between images | `number` | `0`|     all     | yes               |
-`onPageSelected` | Fired with the index of page that has been selected | `function`|          |    all      | yes               |
-`onPageScrollStateChanged` | Called when page scrolling state has changed, see [scroll state and events](#scroll-state-and-events) | `function`|     |  all        | yes               |
-`onPageScroll` | Scroll event, see [scroll state and events](#scroll-state-and-events) | `function`|      |    all      | yes               |
-`scrollViewStyle` | Custom style for the `FlatList` component | `object` | `{}`|     all     | yes               |
-`onSingleTapConfirmed` | Fired after a single tap | `function`|   |      all    | yes               |
-`onLongPress` | Fired after a long press | `function`|     |      all    | yes               |
+| Prop                       | Description                                                  | Type       | Default                          | Platform | HarmonyOS Support |
+| -------------------------- | ------------------------------------------------------------ | ---------- | -------------------------------- | -------- | ----------------- |
+| `images`                   | Your array of images                                         | `array`    | Required                         | all      | yes               |
+| `initialPage`              | Image displayed first                                        | `number`   | `0`                              | all      | yes               |
+| `imageComponent`           | Custom function to render your images, 1st param is the image props, 2nd is its dimensions | `function` | `<Image>` component              | all      | yes               |
+| `errorComponent`           | Custom function to render the page of an image that couldn't be displayed | `function` | A `<View>` with a stylized error | all      | yes               |
+| `flatListProps`            | Props to be passed to the underlying `FlatList`              | `object`   | `{windowSize: 3}`                | all      | yes               |
+| `pageMargin`               | Blank space to show between images                           | `number`   | `0`                              | all      | yes               |
+| `onPageSelected`           | Fired with the index of page that has been selected          | `function` |                                  | all      | yes               |
+| `onPageScrollStateChanged` | Called when page scrolling state has changed, see [scroll state and events](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-gallery.md#scroll-state-and-events) | `function` |                                  | all      | yes               |
+| `onPageScroll`             | Scroll event, see [scroll state and events](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-gallery.md#scroll-state-and-events) | `function` |                                  | all      | yes               |
+| `scrollViewStyle`          | Custom style for the `FlatList` component                    | `object`   | `{}`                             | all      | yes               |
+| `onSingleTapConfirmed`     | Fired after a single tap                                     | `function` |                                  | all      | yes               |
+| `onLongPress`              | Fired after a long press                                     | `function` |                                  | all      | yes               |
 
 ## 遗留问题
 

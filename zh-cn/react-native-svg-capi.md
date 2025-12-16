@@ -34,11 +34,11 @@
 
 ```bash
 # 0.72
-npm install react-native-svg@15.0.1
+npm install react-native-svg@15.0.2
 npm install @react-native-ohos/react-native-svg
 
 # 0.77
-npm install react-native-svg@15.12.0
+npm install react-native-svg@15.12.1
 npm install @react-native-ohos/react-native-svg
 ```
 
@@ -46,11 +46,11 @@ npm install @react-native-ohos/react-native-svg
 
 ```bash
 # 0.72
-yarn add react-native-svg@15.0.1
+yarn add react-native-svg@15.0.2
 yarn add @react-native-ohos/react-native-svg
 
 # 0.77
-yarn add react-native-svg@15.12.0
+yarn add react-native-svg@15.12.1
 yarn add @react-native-ohos/react-native-svg
 ```
 
@@ -608,12 +608,12 @@ ohpm install
 
 **函数**
 
-|   Name    |        Description         |   Type   | Required | Platform | HarmonyOS Support |
-| :-------: | :------------------------: | :------: | :------: | :------: | :---------------: |
-|   parse   | 将 svg 字符串解析成 JsxAST | function |    No    |   All    |        Yes        |
-|    err    |          打印日志          | function |    No    |   All    |        Yes        |
-| camelCase |    字符串首字母转成大写    | function |    No    |   All    |        Yes        |
-| fetchText | 将 svg 字符串解析成 JsxAST | function |    No    |   All    |        Yes        |
+|                 Name                  |        Description         |   Type   | Required | Platform | HarmonyOS Support |
+| :-----------------------------------: | :------------------------: | :------: | :------: | :------: | :---------------: |
+|                 parse                 | 将 svg 字符串解析成 JsxAST | function |    No    |   All    |        Yes        |
+| err<sup>deprecated from 15.12.1</sup> |          打印日志          | function |    No    |   All    |        Yes        |
+|               camelCase               |    字符串首字母转成大写    | function |    No    |   All    |        Yes        |
+|               fetchText               | 将 svg 字符串解析成 JsxAST | function |    No    |   All    |        Yes        |
 
 **公共属性**：
 
@@ -680,6 +680,108 @@ FontProps 组件属性 HarmonyOS 侧支持情况
 | fontVariantLigatures  |                         控制文本中连字                         |       string       | normal  |    No    |   All    |
 | fontVariationSettings |                 设置字体的宽度、高度、倾斜度等                 |       string       | normal  |    No    |   All    |
 
+**Filters<sup>15.12.1+</sup>：** 用于在 SVG 元素上应用各种图像处理效果
+
+|      Name      |    Description    |       Type       | Required | Platform | HarmonyOS Support |
+| :------------: | :---------------: | :--------------: | -------- | -------- | ----------------- |
+|    children    |   滤镜的子节点    | React.ReactNode  | No       | All      | No                |
+|       id       |   滤镜唯一标识    |      string      | No       | All      | Yes               |
+|       x        | 滤镜区域的 x 坐标 | string \| number | No       | All      | No                |
+|       y        | 滤镜区域的 y 坐标 | string \| number | No       | All      | No                |
+|     width      |  滤镜区域的宽度   | string \| number | No       | All      | No                |
+|     height     |  滤镜区域的高度   | string \| number | No       | All      | No                |
+|  filterUnits   |   滤镜坐标系统    |      Units       | No       | All      | No                |
+| primitiveUnits |  子元素坐标系统   |      Units       | No       | All      | No                |
+
+**FeBlend<sup>15.12.1+</sup>：** 作用是将两个输入图像按照指定的混合模式进行像素级合成，常用于实现遮罩、叠加等视觉效果
+
+| Name |                         Description                         |  Type  | Required | Platform | HarmonyOS Support |
+| :--: | :---------------------------------------------------------: | :----: | -------- | -------- | ----------------- |
+|  in  |                        第一个输入源                         | string | No       | All      | No                |
+| in2  |                        第二个输入源                         | string | No       | All      | No                |
+| mode | 混合模式（如 normal、multiply、screen、darken、lighten 等） | string | No       | All      | No                |
+
+**FeComposite<sup>15.12.1+</sup>：** 作用是将两个输入图像按照指定的合成操作进行像素级合成，常用于实现遮罩、叠加等效果
+
+|   Name   |                       Description                       |  Type  | Required | Platform | HarmonyOS Support |
+| :------: | :-----------------------------------------------------: | :----: | -------- | -------- | ----------------- |
+|    in    |                      第一个输入源                       | string | No       | All      | No                |
+|   in2    |                      第二个输入源                       | string | No       | All      | No                |
+| operator | 合成操作类型（如 over、in、out、atop、xor、arithmetic） | string | No       | All      | No                |
+|    k1    |                 arithmetic 操作参数 k1                  | number | No       | All      | No                |
+|    k2    |                 arithmetic 操作参数 k2                  | number | No       | All      | No                |
+|    k3    |                 arithmetic 操作参数 k3                  | number | No       | All      | No                |
+|    k4    |                 arithmetic 操作参数 k4                  | number | No       | All      | No                |
+
+**FeColorMatrix<sup>15.12.1+</sup>：** 用于对输入图像的颜色进行矩阵变换，可以实现颜色通道的线性变换、灰度化、色相旋转、饱和度调整等多种颜色特效
+
+> [!TIP] 注： in属性的BackgroundImage和BackgroundAlpha不支持
+
+|  Name  |           Description            |  Type  | Required | Platform | HarmonyOS Support |
+| :----: | :------------------------------: | :----: | -------- | -------- | ----------------- |
+|   in   |     输入源，指定要处理的图像     | string | No       | All      | Yes               |
+|  type  | 变换类型，如 matrix、saturate 等 | string | No       | All      | Yes               |
+| values |  变换参数，具体内容依赖于 type   | string | No       | All      | Yes               |
+
+**FeDropShadow<sup>15.12.1+</sup>：** 作用是为输入图像添加阴影效果，常用于突出显示元素或增强立体感
+
+> [!TIP] 注： 鸿蒙接口阴影只支持文字，其余不支持
+
+|     Name     |       Description        |  Type  | Required | Platform | HarmonyOS Support |
+| :----------: | :----------------------: | :----: | -------- | -------- | ----------------- |
+|      in      | 输入源，指定要处理的图像 | string | No       | All      | No                |
+|      dx      |  阴影在水平方向的偏移量  | number | No       | All      | Yes               |
+|      dy      |  阴影在垂直方向的偏移量  | number | No       | All      | Yes               |
+| stdDeviation |       阴影模糊程度       | number | No       | All      | Yes               |
+|  floodColor  |         阴影颜色         | string | No       | All      | No                |
+| floodOpacity |          透明度          | number | No       | All      | No                |
+
+**FeFlood<sup>15.12.1+</sup>：** 作用是生成一个指定颜色和透明度的填充区域，常用于滤镜链中作为背景或遮罩
+
+|     Name     |     Description      |    Type    | Required | Platform | HarmonyOS Support |
+| :----------: | :------------------: | :--------: | -------- | -------- | ----------------- |
+|      in      | 输入源，指定输入图像 |   string   | No       | All      | No                |
+|  floodColor  |      填充的颜色      | ColorValue | No       | All      | No                |
+| floodOpacity |     填充的透明度     | NumberProp | No       | All      | No                |
+
+
+**FeGaussianBlur<sup>15.12.1+</sup>：** 作用是对输入图像进行高斯模糊处理，使图像变得柔和或产生虚化效果
+
+> [!TIP] 注： 只有图片支持，其它不支持
+
+|     Name     |          Description           |    Type     | Required | Platform | HarmonyOS Support |
+| :----------: | :----------------------------: | :---------: | -------- | -------- | ----------------- |
+|      in      |    输入源，指定要模糊的图像    |   string    | No       | All      | No                |
+| stdDeviation |   模糊的标准差，控制模糊程度   | NumberArray | No       | All      | Yes               |
+|   edgeMode   | 边缘处理方式，控制边界像素处理 |   string    | No       | All      | No                |
+
+
+**FeMerge<sup>15.12.1+</sup>：** 作用是将多个输入图像层合并为一个输出图像，常用于滤镜效果的叠加
+
+|   Name   |                 Description                 | Type | Required | Platform | HarmonyOS Support |
+| :------: | :-----------------------------------------: | :--: | -------- | -------- | ----------------- |
+| children | 合并的输入图层，通常为多个 FeMergeNode 组件 | node | Yes      | All      | No                |
+
+
+**FeOffset<sup>15.12.1+</sup>：** 作用是对输入图像进行平移（偏移）处理，常用于实现阴影等效果
+
+| Name |       Description        |  Type  | Required | Platform | HarmonyOS Support |
+| :--: | :----------------------: | :----: | -------- | -------- | ----------------- |
+|  in  | 输入源，指定要偏移的图像 | string | No       | All      | No                |
+|  dx  |     水平方向的偏移量     | number | No       | All      | No                |
+|  dy  |     垂直方向的偏移量     | number | No       | All      | No                |
+
+**FilterImage<sup>15.12.1+</sup>：** 在图片上应用 SVG 滤镜效果，支持自定义滤镜和样式
+
+|    Name    |     Description      |                          Type                          | Required | Platform | HarmonyOS Support |
+| :--------: | :------------------: | :----------------------------------------------------: | -------- | -------- | ----------------- |
+|   source   |       图片资源       |                  ImageProps['source']                  | Yes      | All      | No                |
+|   style    |  图片样式，支持滤镜  | StyleProp<ImageStyle & { filter?: string \| Filters }> | No       | All      | No                |
+|  filters   | 要应用的滤镜数组对象 |                        Filters                         | No       | All      | No                |
+|   width    |       图片宽度       |                         number                         | No       | All      | No                |
+|   height   |       图片高度       |                         number                         | No       | All      | No                |
+| resizeMode |     图片缩放模式     |                         string                         | No       | All      | No                |
+
 ## 遗留问题
 
 - [ ] isPointInFill 判断点位坐标是否在fill上 未实现
@@ -694,8 +796,11 @@ FontProps 组件属性 HarmonyOS 侧支持情况
 - [ ] filter 该组件可以为 SVG 图形添加各种视觉效果 未实现
 - [ ] TextPath 功能未完全实现
 - [ ] Text,TSpan组件的rotate,fontFamily,wordSpacing属性 未实现 
+- [ ] V15.12.1 原库部分接口未实现 HarmonyOS 化[issue#6](https://gitcode.com/openharmony-sig/rntpc_react-native-svg/issues/6)
 
 ## 其他
+
+公共属性fillRule，部分组件使用时效果不明显，只有在复杂的嵌套图像中才能显示效果[相关资料](https://developer.mozilla.org/zh-CN/docs/Web/SVG/Reference/Attribute/fill-rule)
 
 ## 开源协议
 

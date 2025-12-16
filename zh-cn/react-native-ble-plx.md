@@ -214,6 +214,8 @@ export default App;
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
+> [!TIP] V3.5.1 不需要执行 Codegen。
+
 ## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
@@ -424,8 +426,11 @@ ohpm install
 | writeCharacteristicForService(serviceIdentifier: number, characteristicUUID: string, valueBase64: string,response: boolean, transactionId: string)  | write service characteristic       | Promise<Object> | No | iOS/Android      | yes |
 | writeCharacteristic(characteristicIdentifier: number, valueBase64: string, response: boolean,transactionId: string)  |  write  identifier characteristic         | Promise<Object> | No | iOS/Android      | yes |
 | monitorCharacteristicForDevice(deviceId: string, serviceUUID: string, characteristicUUID: string,transactionId: string)  | monitor device  characteristic        | Promise<void> | No | iOS/Android      | yes |
+| monitorCharacteristicForDevice<sup>3.5.1+</sup>(deviceIdentifier: DeviceId, serviceUUID:  UUID, characteristicUUID: UUID, listener: (error: BleError \| null, characteristic: Characteristic \| null) => void, transactionId?: TransactionId,  subscriptionType?: CharacteristicSubscriptionType):  Subscription | monitor device characteristic | Promise<Object> | yes | iOS/Android | yes |
 | monitorCharacteristicForService(serviceIdentifier: number, characteristicUUID: string,transactionId: string)  | monitor service  characteristic         | Promise<void> | No | iOS/Android      | yes |
+| monitorCharacteristicForService<sup>3.5.1+</sup>(serviceUUID: UUID,  characteristicUUID: UUID, listener: (error: BleError \| null, characteristic: Characteristic \| null) => void, transactionId?: TransactionId, subscriptionType?:  CharacteristicSubscriptionType): Subscription | monitor service characteristic | Promise<Object> | yes | iOS/Android | yes |
 | monitorCharacteristic(characteristicIdentifier: number, transactionId: string)  | monitor identifier characteristic        | Promise<void> | No | iOS/Android      | yes |
+| monitorCharacteristic<sup>3.5.1+</sup>(characteristicUUID: UUID, listener: (error: BleError \| null, characteristic: Characteristic \| null) => void, transactionId?: string, subscriptionType?: CharacteristicSubscriptionType): Subscription | monitor identifier characteristic | Promise<Object> | yes | iOS/Android | yes |
 | readDescriptorForDevice(deviceId: string, serviceUUID: string, characteristicUUID: string, descriptorUUID: string,transactionId: string)  | read device descriptor      | Promise<Object> | No | iOS/Android      | yes |
 | readDescriptorForService(serviceIdentifier: number, characteristicUUID: string, descriptorUUID: string,transactionId: string)  | read service descriptor         | Promise<Object> | No | iOS/Android      | yes |
 | readDescriptorForCharacteristic(characteristicIdentifier: number, descriptorUUID: string,transactionId: string)  | read identifier characteristic descriptor          | Promise<Object> | No | iOS/Android      | yes |

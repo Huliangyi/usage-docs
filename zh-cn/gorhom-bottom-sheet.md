@@ -57,6 +57,7 @@ yarn add @react-native-ohos/bottom-sheet
 // bottom-sheet组件
 import React, { useCallback, useRef, useMemo } from "react";
 import { StyleSheet, View, Text, Button } from "react-native";
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 
 const App = () => {
@@ -79,7 +80,7 @@ const App = () => {
 
   // render
   return (
-    <View style={styles.container}>
+    <GestureHandlerRootView style={styles.container}>
       <Button title="Snap To 90%" onPress={() => handleSnapPress(2)} />
       <Button title="Snap To 50%" onPress={() => handleSnapPress(1)} />
       <Button title="Snap To 25%" onPress={() => handleSnapPress(0)} />
@@ -87,13 +88,14 @@ const App = () => {
       <BottomSheet
         ref={sheetRef}
         snapPoints={snapPoints}
+        enableDynamicSizing={false}
         onChange={handleSheetChange}
       >
-        <BottomSheetView>
+        <BottomSheetView style={styles.contentContainer}>
           <Text>Awesome 🔥</Text>
         </BottomSheetView>
       </BottomSheet>
-    </View>
+    </GestureHandlerRootView>
   );
 };
 
@@ -101,6 +103,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: 200,
+    backgroundColor: 'grey'
+  },
+  contentContainer: {
+    flex: 1,
+    padding: 36,
+    alignItems: 'center',
   },
 });
 
@@ -110,6 +118,7 @@ export default App;
 // bottom-sheet-modal组件
 import React, { useCallback, useMemo, useRef } from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   BottomSheetModal,
   BottomSheetView,
@@ -119,9 +128,6 @@ import {
 const App = () => {
   // ref
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
-
-  // variables
-  const snapPoints = useMemo(() => ['25%', '50%'], []);
 
   // callbacks
   const handlePresentModalPress = useCallback(() => {
@@ -133,8 +139,8 @@ const App = () => {
 
   // renders
   return (
-    <BottomSheetModalProvider>
-      <View style={styles.container}>
+    <GestureHandlerRootView style={styles.container}>
+      <BottomSheetModalProvider>
         <Button
           onPress={handlePresentModalPress}
           title="Present Modal"
@@ -142,16 +148,14 @@ const App = () => {
         />
         <BottomSheetModal
           ref={bottomSheetModalRef}
-          index={1}
-          snapPoints={snapPoints}
           onChange={handleSheetChanges}
         >
           <BottomSheetView style={styles.contentContainer}>
             <Text>Awesome 🎉</Text>
           </BottomSheetView>
         </BottomSheetModal>
-      </View>
-    </BottomSheetModalProvider>
+      </BottomSheetModalProvider>
+    </GestureHandlerRootView>
   );
 };
 
@@ -165,6 +169,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     flex: 1,
     alignItems: 'center',
+    height: 200,
   },
 });
 
@@ -173,6 +178,8 @@ export default App;
 ## 使用Codegen
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+
+**注意：**V5.1.7不需要执行Codegen。
 
 ## Link
 

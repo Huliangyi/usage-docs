@@ -54,12 +54,25 @@ yarn add @react-native-ohos/react-native-localization-settings
 ```js
 import * as React from "react";
 import { StyleSheet, View, Text, Button } from "react-native";
+
+// V1.0.3
 import { ReactNativeLanguageDetector } from "react-native-localization-settings";
+
+// V1.2.1
+import { createLanguageDetector } from "react-native-localization-settings";
+
 import i18next from "i18next";
 import { initReactI18next, useTranslation } from "react-i18next";
 
+// V1.2.1
+const detector = createLanguageDetector({ async: true, cacheCurrentLanguage: false });
 i18next
-  .use(ReactNativeLanguageDetector)
+  // V1.0.3
+  .use(ReactNativeLanguageDetector)	
+
+  // V1.2.1
+  .use(detector)
+ 
   .use(initReactI18next)
   .init({
     resources: {
@@ -124,6 +137,8 @@ const styles = StyleSheet.create({
 
 
 ## 使用 Codegen
+
+> [!TIP]V1.2.1 不需要执行Codegen。
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
@@ -300,11 +315,13 @@ ohpm install
 
 > [!TIP] 在设置改变语言之前，确保手机系统添加相应语言
 
-| Name                       | Description | Type     | Required | Platform    | HarmonyOS Support |
-| -------------------------- |-------------| -------- | -------- | ----------- | ----------------- |
-| I18nLanguageDetectorModule | i18next语言检测器 | function | no       | iOS/Android | yes               |
-| getLanguage()              | 获取当前语言      | function | no       | iOS/Android | yes               |
-| setLanguage()              | 设置当前语言      | function | no       | iOS/Android | yes               |
+| Name                                                          | Description | Type     | Required | Platform    | HarmonyOS Support |
+| ------------------------------------------------------------- |-------------| -------- | -------- | ----------- | ----------------- |
+| ReactNativeLanguageDetector()<sup>deprecated from 1.2.1</sup> | i18next语言检测器 | function | no       | iOS/Android | yes               |
+| getLanguage()                                                 | 获取当前语言      | function | no       | iOS/Android | yes               |
+| setLanguage()                                                 | 设置当前语言      | function | no       | iOS/Android | yes               |
+| createLanguageDetector()<sup>1.2.1+</sup>                     | I18next语言检测器生成器  | function | no       | all         | yes               |
+| getLanguageAsync()<sup>1.2.1+</sup>                           | 获取当前语言      | function | no       | all         | yes               |
 
 ## 遗留问题
 
