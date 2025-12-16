@@ -47,6 +47,7 @@ The following code shows the basic use scenario of the repository:
 > [!TIP] The name of the imported repository remains unchanged.
 
 ```tsx
+// create txs file,For example (BrowserDemo.tsx):
 import React, { useState } from "react";
 import {
   StyleSheet,
@@ -234,6 +235,10 @@ const styles = StyleSheet.create({
   },
 });
 
+```
+
+```tsx
+// create utils.tsx in the same directory as the BrowserDemo.tsx file
 import { Alert, Platform } from "react-native";
 import { InAppBrowser } from "react-native-inappbrowser-reborn";
 

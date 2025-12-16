@@ -46,7 +46,8 @@ yarn add @react-native-ohos/react-native-inappbrowser-reborn
 
 > [!TIP] 使用时 import 的库名不变。
 
-```
+```tsx
+// 创建txs文件，例如（BrowserDemo.tsx）：
 import React, {useState } from 'react';
 import {  StyleSheet, Text, Button ,ScrollView,View,StatusBarStyle,} from 'react-native';
 import {InAppBrowser} from 'react-native-inappbrowser-reborn'
@@ -210,6 +211,10 @@ const styles = StyleSheet.create({
 
 });
 
+```
+
+```tsx
+// 在BrowserDemo.tsx文件所在的同一目录下创建utils.tsx文件
 import {Alert,Platform,} from 'react-native';
 import {InAppBrowser} from 'react-native-inappbrowser-reborn'
 
