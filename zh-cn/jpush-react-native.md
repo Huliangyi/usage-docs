@@ -89,6 +89,8 @@ export default App;
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[Codegen 使用文档](/zh-cn/codegen.md)。
 
+**注意：** V3.2.0及以上不需要codegen。
+
 ## Link
 
 |                                      | 是否支持autolink       | RN框架版本           |
@@ -299,9 +301,11 @@ ohpm install
 |  setSmartPushEnable(enable:boolean):void |   是否开启智能推送   |function   | no | iOS,Android     | no |
 |  setGeofenceEnable(enable:boolean):void |   是否开启地理围栏   |function   | no |Android     | no |
 |  setCollectControl(enable:boolean):void |   是否开启集中控制   |function   | no | iOS、Android     | no |
+| setDataInsightsEnable()<sup>3.2.0+</sup> | 设置应用数据洞察 |function | no | Android      | no |
 
 ## 遗留问题
 - [ ] setProperties、deleteProperties、cleanProperties、pageEnterTo、pageLeave、initCrashHandler、setMaxGeofenceNumber、deleteGeofence、addNotificationListener、addInappMessageListener，setCollectControl、setSmartPushEnable这些方法在极光推送harmonyOS-SDK中暂未支持[issue#1](https://github.com/react-native-oh-library/jpush-react-native/issues/1)
+- [ ] V3.2.0 部分属性未实现 HarmonyOS 化 [issue#1](https://gitcode.com/openharmony-sig/rntpc_jpush-react-native/issues/1)
 
 ## 其他
 

@@ -30,20 +30,35 @@ Config.GOOGLE_MAPS_API_KEY; // 'abcdefgh'
 
 ## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-library/react-native-config Releases](https://github.com/react-native-oh-library/react-native-config/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.5.3      | [@react-native-oh-tpl/react-native-config Releases](https://github.com/react-native-oh-library/react-native-config/releases) | 0.72       |
+| 1.5.5      | [@react-native-ohos/react-native-config Releases]()    | 0.77       |
+
+对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
 #### npm
 
 ```bash
+# V1.5.3
 npm install @react-native-oh-tpl/react-native-config
+
+# V1.5.5
+npm install @react-native-ohos/react-native-config
 ```
 
 #### yarn
 
 ```bash
+# V1.5.3
 yarn add @react-native-oh-tpl/react-native-config
+
+# V1.5.5
+yarn add @react-native-ohos/react-native-config
 ```
 
 
@@ -51,7 +66,7 @@ yarn add @react-native-oh-tpl/react-native-config
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```
+```js
 import React, {Component} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
@@ -86,6 +101,8 @@ const styles = StyleSheet.create({
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
+**注意**： V1.5.5 不需要执行Codegen。
+
 ## Link
 
 目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
@@ -113,7 +130,7 @@ const styles = StyleSheet.create({
 
 > [!TIP] 源码位于三方库安装路径的 `harmony` 文件夹下。
 
-把`<RN工程>/node_modules/@react-native-oh-tpl/react-native-config/harmony/`目录下的源码`<config>`复制到`harmony`工程根目录下
+把`<RN工程>/node_modules/@react-native-oh-tpl/react-native-config/harmony/` (V1.5.3)或 `<RN工程>/node_modules/@react-native-ohos/react-native-config/harmony/`(V1.5.5)目录下的源码`<config>`复制到`harmony`工程根目录下
 
 在`harmony`工程根目录的 `build-profile.template.json5`（若存在）和`build-profile.json5` 添加以下模块
 
@@ -129,12 +146,25 @@ modules:[
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
+- V1.5.3
+
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/react-native-config": "file:../config"
   }
 ```
+
+- V1.5.5
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-config": "file:../config"
+  }
+```
+
+
 
 点击右上角的 `sync` 按钮
 
@@ -145,14 +175,84 @@ cd entry
 ohpm install
 ```
 
-### 3.在 ArkTs 侧引入 RNConfigPackage
+### 3.配置CMakeLists和引入RNConfigPackage
+
+>注：1.5.5版本及以上需要配置CMakeLists和引入RNConfigPackage
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
+set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/src/main/cpp")
+set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+# (VM) Define a variable and assign it to the current module's cpp directory
+set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Add the Header File directory, including cpp, cpp/include, and tell cmake to find the Header Files introduced by the code here
+include_directories(${NATIVERENDER_ROOT_PATH}
+                    ${NATIVERENDER_ROOT_PATH}/include)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-config/src/main/cpp" ./config)
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
++ target_link_libraries(rnoh_app PUBLIC rnoh_config)
+```
+
+打开`entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
++ #include"RNConfigPackage.h"
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx)
+{
+    return {
++        std::make_shared<RNConfigPackage>(ctx)
+    };
+}
+```
+
+在工程目录下打开`hvigorfile.ts` ，替换为：
+
+```diff
+import { appTasks } from '@ohos/hvigor-ohos-plugin';
+
+export default {
+  system: appTasks,
+  plugins: []
+}
+```
+
+### 4.在 ArkTs 侧引入 RNConfigPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
 import type { RNPackageContext, RNPackage } from 'rnoh/ts';
   ...
+// V1.5.3
 + import { RNConfigPackage } from '@react-native-oh-tpl/react-native-config/ts';
+
+// V1.5.5
++ import { RNConfigPackage } from '@react-native-ohos/react-native-config/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -162,7 +262,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.运行
+### 5.运行
 
 点击右上角的 `sync` 按钮
 
@@ -226,7 +326,12 @@ set ENVFILE=.env.staging&&"D:\DevEcoStudio\tools\node\node.exe" "D:\DevEcoStudio
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-native-config Releases](https://github.com/react-native-oh-library/react-native-config/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+
+| 三方库版本 | 发布信息                                                     | 支持RN版本 |
+| ---------- | ------------------------------------------------------------ | ---------- |
+| 1.5.3      | [@react-native-oh-tpl/react-native-config Releases](https://github.com/react-native-oh-library/react-native-config/releases) | 0.72       |
+| 1.5.5      | [@react-native-ohos/react-native-config Releases]()    | 0.77       |
 
 ## 属性
 

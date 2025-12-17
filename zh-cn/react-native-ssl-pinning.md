@@ -54,148 +54,168 @@ yarn add @react-native-ohos/react-native-ssl-pinning
 
 import React from 'react';
 import {
-    SafeAreaView,
-    StyleSheet,
-    ScrollView,
-    View,
-    Text,
-    StatusBar,
-    Button,
-    Alert,
+  SafeAreaView,
+  StyleSheet,
+  ScrollView,
+  View,
+  Text,
+  StatusBar,
+  Button,
+  Alert,
+  Platform,
+  TextInput,
+  
 } from 'react-native';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
+import {Header, Colors} from 'react-native/Libraries/NewAppScreen';
 import {getCookies, fetch, removeCookieByName} from 'react-native-ssl-pinning';
 import FileSelector from 'react-native-file-selector';
+
+let filePath: string[] = []
+
 function SslPingDemo() : React.JSX.Element{
-    return (
-        <>
-        <StatusBar barStyle="dark-content" />
-            <SafeAreaView>
-                <ScrollView contentInsetAdjustmentBehavior="automatic" style={styles.scrollView}>
-                    <View style={styles.body}>
-                         <View style={styles.sectionContainer}>
-                            <Text style={styles.sectionTitle}>fetch bY Public Key</Text>
-                            <Text style={styles.sectionDescription}>
-                                <Button
-                                    title="fetch"
-                                    onPress={() => {
-                                        fetch("https://jsnjlq.cn", {
-                                            method: "GET" ,
-                                            timeoutInterval: 10000, // milliseconds
-                                            pkPinning: true,
-                                            sslPinning: {
-                                                certs: ["sha256/kPwnudZVhc+iC/fTd3OPph8uugk1YN5ZsJDAeM2P4UU="]
-                                            },
-                                            headers: {
-                                                Accept: "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", "e_platform": "mobile",
-                                            }
-                                        }).then(
-                                            (result) => {
-                                                Alert.alert(JSON.stringify(result));
-                                            },
-                                        );
-                                    }}
-                                />
-                            </Text>
-                        </View>
-                        <View style={styles.sectionContainer}>
-                            <Text style={styles.sectionTitle}>fetch bY Certificate</Text>
-                            <Text style={styles.sectionDescription}>
-                                <Button
-                                    title="fetch"
-                                    onPress={() => {
-                                        fetch("https://jsnjlq.cn", {
-                                            method: "POST" ,
-                                            timeoutInterval: 10000, // milliseconds
-                                            sslPinning: {
-                                                certs: ["cert"]
-                                            },
-                                            headers: {
-                                                Accept: "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", "e_platform": "mobile",
-                                            }
-                                        }).then(response => {
-                                            Alert.alert(JSON.stringify(response));
-                                        }).catch(err => {
-                                            console.log(`error: ${err}`)
-                                        })
-                                    }}
-                                />
-                            </Text>
-                        </View>
-                        <View style={styles.sectionContainer}>
-                            <FileSelector
-                                onDone={(path: string[]) => {
-                                    filePath = path
-                                }}
-                                onCancel={() => {console.log("cancelled");}}
-                            />
-                            <Text style={styles.sectionTitle} >Multipart request</Text>
-                            <Text style={styles.sectionDescription}>
-                                <Button
-                                    title="fetch"
-                                    onPress={() => {
-                                        let formData = new FormData()
-                                        formData.append('username', 'Chris');
-                                        let filePathArray = filePath.length > 0 ?filePath[0].split("/") : ["test"]
-                                        Alert.alert(JSON.stringify(filePathArray[filePathArray.length - 1]));
-                                        formData.append('file', {
-                                            name: encodeURIComponent(filePathArray[filePathArray.length - 1]),
-                                            fileName: encodeURIComponent(filePathArray[filePathArray.length - 1]),
-                                            type: "multipart/form-data",
-                                            uri: filePath[0]
-                                        })
-                                        fetch("http://123.249.28.4:8888/handerOkhttpRequest/parse", {
-                                            method: "POST" ,
-                                            timeoutInterval: 10000, // milliseconds
-                                            body: {
-                                                formData: formData,
-                                            },
-                                            sslPinning: {
-                                                certs: ["cert"]
-                                            },
-                                            headers: {
-                                                accept: 'application/json, text/plain, /',
-                                            }
-                                        })
-                                    }}
-                                />
-                            </Text>
-                        </View>
-                        <View style={styles.sectionContainer}>
-                            <Text style={styles.sectionTitle}>getCookies</Text>
-                            <Text style={styles.sectionDescription}>
-                                <Button
-                                    title="fetch"
-                                    onPress={async () => {
-                                        getCookies("jsnjlq.cn").then(
-                                            (result) => {
-                                                Alert.alert(JSON.stringify(result));
-                                            },
-                                        );
-                                    }}
-                                />
-                            </Text>
-                        </View>
-                        <View style={styles.sectionContainer}>
-                            <Text style={styles.sectionTitle}>remove Cookie</Text>
-                            <Text style={styles.sectionDescription}>
-                                <Button
-                                    title="fetch"
-                                    onPress={async () => {
-                                        removeCookieByName("jsnjlq.cn").then(
-                                            (result) => {
-                                                Alert.alert(JSON.stringify(result));
-                                            },
-                                        );
-                                    }}
-                                />
-                            </Text>
-                        </View>
-                    </View>
-                </ScrollView>
-            </SafeAreaView>
-        </>
-    );
+  return (
+    <>
+      <StatusBar barStyle="dark-content" />
+      <SafeAreaView>
+        <ScrollView
+          contentInsetAdjustmentBehavior="automatic"
+          style={styles.scrollView}>
+          <View style={styles.body}>
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>fetch bY Public Key</Text>
+              <Text style={styles.sectionDescription}>
+                <Button
+                  title="fetch"
+                  onPress={() => {
+                    fetch("https://jsnjlq.cn", {
+                        method: "GET" ,
+                        timeoutInterval: 10000, // milliseconds
+                        pkPinning: true,
+                        // your certificates array (needed only in android) ios will pick it automatically
+                        sslPinning: {
+                          certs: [
+                            //"sha256/kPwnudZVhc+iC/fTd3OPph8uugk1YN5ZsJDAeM2P4UU="
+                            "sha256/+sV/qDKJwRiKo6DUu+h9TsXuMKg/vJzX+u8kL0mdNR8="
+                          ]
+                        },
+                        headers: {
+                          Accept: "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", "e_platform": "mobile",
+                        }
+                    }).then(
+                      (result) => {
+                        Alert.alert(JSON.stringify(result));
+                      },
+                    );
+                  }}
+                />
+              </Text>
+            </View>
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>fetch bY Certificate</Text>
+              <Text style={styles.sectionDescription}>
+                <Button
+                  title="fetch"
+                  onPress={() => {
+                    fetch("https://jsnjlq.cn", {
+                        method: "POST" ,
+                        timeoutInterval: 10000, // milliseconds
+                        sslPinning: {
+                          certs: ["cert"]
+                        },
+                        headers: {
+                          Accept: "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*", "e_platform": "mobile",
+                        }
+                    }).then(response => {
+                      Alert.alert(JSON.stringify(response));
+                    })
+                    .catch(err => {
+                      console.log(`error: ${err}`)
+                    })
+                  }}
+                />
+              </Text>
+            </View>
+            <View style={styles.sectionContainer}>
+              <FileSelector
+                onDone={(path: string[]) => {
+                  filePath = path
+                }}
+                onCancel={() => {console.log("cancelled");}}
+              />
+              <Text style={styles.sectionTitle} >Multipart request</Text>
+              <Text style={styles.sectionDescription}>
+                <Button
+                  title="fetch"
+                  onPress={() => {
+                      let formData = new FormData()
+                      formData.append('username', 'Chris');
+                      let filePathArray = filePath.length > 0 ?filePath[0].split("/") : ["test"]
+                      formData.append('file', {
+                        name: encodeURIComponent(filePathArray[filePathArray.length - 1]),
+                        fileName: encodeURIComponent(filePathArray[filePathArray.length - 1]),
+                        type: "multipart/form-data",
+                        uri: filePath[0]
+                      })
+                      fetch("https://jsnjlq.cn/handerOkhttpRequest/parse", {
+                        method: "POST" ,
+                        timeoutInterval: 10000, // milliseconds
+                        body: {
+                          formData: formData,
+                        },
+                        pkPinning: true,
+                        sslPinning: {
+                          certs: [
+                            //"sha256/kPwnudZVhc+iC/fTd3OPph8uugk1YN5ZsJDAeM2P4UU="
+                            "sha256/+sV/qDKJwRiKo6DUu+h9TsXuMKg/vJzX+u8kL0mdNR8="
+                          ]
+                        },
+                        headers: {
+                          "Content-Type": "multipart/form-data"
+                        }
+                      }).then(response => {
+                        Alert.alert(JSON.stringify(response),response.bodyString);
+                      })
+                      .catch(err => {
+                        console.log(`error: ${err}`)
+                      })
+                  }}
+                />
+              </Text>
+            </View>
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>getCookies</Text>
+              <Text style={styles.sectionDescription}>
+                <Button
+                  title="getCookies"
+                  onPress={async () => {
+                    getCookies("jsnjlq.cn").then(
+                      (result) => {
+                        Alert.alert(JSON.stringify(result));
+                      },
+                    );
+                  }}
+                />
+              </Text>
+            </View>
+            <View style={styles.sectionContainer}>
+              <Text style={styles.sectionTitle}>remove Cookie</Text>
+              <Text style={styles.sectionDescription}>
+                <Button
+                  title="removeCookie"
+                  onPress={async () => {
+                    removeCookieByName("name").then(
+                      (result) => {
+                      },
+                    );
+                  }}
+                />
+              </Text>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </>
+  );
 };
 
 const styles = StyleSheet.create({
@@ -243,6 +263,8 @@ export default SslPingDemo;
 ## 使用 Codegen
 
 本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen 文档](/zh-cn/codegen.md)。
+
+> [!TIP] V1.6.0 不需要执行 Codegen。
 
 ## Link
 
@@ -384,7 +406,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+   new SslPinningPackage(ctx),,
++   new SslPinningPackage(ctx),
   ];
 }
 ```
