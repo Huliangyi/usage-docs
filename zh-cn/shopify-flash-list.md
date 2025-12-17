@@ -113,6 +113,7 @@ const MyList = () => {
 
 ```json
 "dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/flash-list": "file:../../node_modules/@react-native-ohos/flash-list/harmony/flash_list.har"
   }
 ```
