@@ -79,19 +79,24 @@ export default App;
 
 ## Use Codegen
 
-Version >= @react-native-ohos/react-native-default-preference@1.4.5, compatible with codegen-lib for generating bridge code.
 
-
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
 
 ## Link
 
-Version >= @react-native-ohos/react-native-default-preference@1.4.5 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | Is supported autolink | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~1.5.0                               |  No                   |  0.77                |
+| ~1.4.5                               |  Yes                  |  0.72                |
+| <= 1.4.4-0.0.1@deprecated            |  No                   |  0.72                |
 
-This step provides guidance for manually configuring native dependencies.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
 ### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
@@ -116,17 +121,6 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-
--  0.72
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-default-preference": "file:../../node_modules/@react-native-ohos/react-native-default-preference/harmony/react_native_default_preference.har"
-  }
-```
-
--  0.77
 
 ```json
 "dependencies": {
@@ -216,10 +210,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 ```diff
 ...
 
-//  0.72
-+ import { RNDefaultPreferencePackage } from '@react-native-oh-tpl/react-native-default-preference/ts';
-
-//  0.77
 + import { RNDefaultPreferencePackage } from '@react-native-ohos/react-native-default-preference/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -229,8 +219,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5. Running
+## Running
 
 Click the `sync` button in the upper right corner.
 
@@ -263,16 +254,16 @@ Verified in the following versions.
 
 | Name          | Description                                | Type     | Required | Platform     | HarmonyOS Support |
 | ------------- | ------------------------------------------ | -------- | -------- | ------------ | ----------------- |
-| get           | Take out key-value pairs                   | function | yes      | Android、iOS | yes               |
-| set           | Set key-value pairs                        | function | yes      | Android、iOS | yes               |
-| clear         | Clear key-value pairs                      | function | yes      | Android、iOS | yes               |
-| getMultiple   | Take out multiple key-value pairs          | function | yes      | Android、iOS | yes               |
-| setMultiple   | Set multiple key-value pairs               | function | yes      | Android、iOS | yes               |
-| clearMultiple | Clear multiple key-value pairs             | function | yes      | Android、iOS | yes               |
+| get           | Take out key-value pairs                   | function | no      | Android、iOS | yes               |
+| set           | Set key-value pairs                        | function | no      | Android、iOS | yes               |
+| clear         | Clear key-value pairs                      | function | no      | Android、iOS | yes               |
+| getMultiple   | Take out multiple key-value pairs          | function | no      | Android、iOS | yes               |
+| setMultiple   | Set multiple key-value pairs               | function | no      | Android、iOS | yes               |
+| clearMultiple | Clear multiple key-value pairs             | function | no      | Android、iOS | yes               |
 | getAll        | Take out all key-value pairs               | function | no       | Android、iOS | yes               |
 | clearAll      | Clear all key-value pairs                  | function | no       | Android、iOS | yes               |
 | getName       | Gets the name of the Preferences instance. | function | no       | Android、iOS | yes               |
-| setName       | Sets the name of the Preferences instance. | function | yes      | Android、iOS | yes               |
+| setName       | Sets the name of the Preferences instance. | function | no      | Android、iOS | yes               |
 
 ## Known Issues
 

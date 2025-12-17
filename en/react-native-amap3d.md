@@ -13,41 +13,33 @@
     </a>
 </p>
 
-This project is based on [react-native-amap3d](https://github.com/qiuxiang/react-native-amap3d).
-
-Find the matching version information in the release address of a third-party library:
-
-| Version | Package name                             | Repository                                                               | Release                                                                                    | Support RN version  |
-|---------|------------------------------------------|--------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------------|
-| 3.2.4   | @react-native-oh-tpl/react-native-amap3d | [Github](https://github.com/react-native-oh-library/react-native-amap3d) | [Github Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.72                |
-| 3.3.0   | @react-native-ohos/react-native-amap3d   | [Github](https://github.com/react-native-oh-library/react-native-amap3d) | [Github Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.77                |
-
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-amap3d)
 
 ## Installation and Usage
 
-Go to the project directory and execute the following instruction:
+Find the matching version information in the release address of a third-party library:
 
+| Third-party Library Version | Release Information                                                                                                                 | Supported RN Version |
+|----------------------------| ----------------------------------------------------------- | ---------- |
+| <= 3.2.5@deprecated  | [@react-native-oh-tpl/react-native-amap3d Releases(deprecated)](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.72       |
+| 3.2.6                     | [@react-native-ohos/react-native-amap3d Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap3d/releases) | 0.72       |
+| 3.3.0                       | [@react-native-ohos/react-native-amap3d Releases](https://github.com/react-native-oh-library/react-native-amap3d/releases) | 0.77       |
+
+For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/react-native-amap3d
-
-# 0.77
 npm install @react-native-ohos/react-native-amap3d
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/react-native-amap3d
-
-# 0.77
 yarn add @react-native-ohos/react-native-amap3d
 ```
 
@@ -175,9 +167,19 @@ export default AMapDemo;
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+|                                      | Is supported autolink | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~3.3.0                               |  No                   |  0.77                |
+| ~3.2.6                               |  Yes                  |  0.72                |
+| <= 3.2.5@deprecated                  |  No                   |  0.72                |
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
 ### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
@@ -201,17 +203,6 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-- V0.72
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-amap3d": "file:../../node_modules/@react-native-oh-tpl/react-native-amap3d/harmony/rn_amap3d.har"
-  }
-```
-
-- V0.77
-
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -234,6 +225,8 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing MapViewPackge
 
+> If you are using version <=  3.2.5, please skip this chapter.
+
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
@@ -255,10 +248,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 
-# V0.72
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-amap3d/src/main/cpp" ./rn_amap3d)
-
-# V0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-amap3d/src/main/cpp" ./rn_amap3d)
 
 # RNOH_END: manual_package_linking_1
@@ -276,6 +265,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_amap3d)
 # RNOH_END: manual_package_linking_2
+
 ```
 
 Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
@@ -295,30 +285,14 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 +       std::make_shared<MapViewPackage>(ctx)
     };
 }
+
 ```
-
-
 ### 4. Introducing react-native-amap3d Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
 ```diff
-...
-// V0.72
-+ import {
-+  A_MAP_CIRCLE_VIEW_TYPE,
-+  A_MAP_MARKER_TYPE,
-+  A_MAP_POLYGON_TYPE,
-+  A_MAP_POLYLINE_TYPE,
-+  AMapCircle,
-+  AMapMarker,
-+  AMapPolygon,
-+  AMapPolyline,
-+  AMapView,
-+  GOADE_MAP_VIEW_TYPE
-+} from '@react-native-oh-tpl/react-native-amap3d';
 
-// V0.77
 + import {
 +  A_MAP_CIRCLE_VIEW_TYPE,
 +  A_MAP_MARKER_TYPE,
@@ -334,7 +308,7 @@ Find `function buildCustomRNComponent()`, which is usually located in `entry/src
 
 @Builder
 export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-...
+
 +    if (ctx.componentName === GOADE_MAP_VIEW_TYPE) {
 +      AMapView({
 +        ctx: ctx.rnComponentContext,
@@ -365,9 +339,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 +        tag: ctx.tag,
 +      })
 +    }
-...
 }
-...
 ```
 
 > [!TIP] If the repository uses a mixed solution, the component name needs to be added.  
@@ -393,11 +365,7 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 
 ```diff  
-  ... 
-// V0.72
-+ import {AMap3DPackage} from '@react-native-oh-tpl/react-native-amap3d/ts';
 
-// V0.77
 + import {AMap3DPackage} from '@react-native-ohos/react-native-amap3d/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -407,8 +375,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 6. Running
+## Running
 
 Click the `sync` button in the upper right corner.
 
@@ -429,8 +398,9 @@ To use this repository, you need to use the correct React-Native and RNOH versio
 
 Verified in the following versions.
 
-1. RNOH: 0.72.27; SDK: HarmonyOS 5.1.1 Release SDK; IDE: DevEco Studio 5.1.1 Release; ROM: 5.0.1.120;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 
 ## Properties 

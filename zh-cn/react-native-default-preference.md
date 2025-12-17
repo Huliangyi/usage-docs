@@ -79,18 +79,25 @@ export default App;
 
 ## 使用 Codegen
 
-Version >= @react-native-ohos/react-native-default-preference@1.4.5 ，已适配codegen-lib生成桥接代码。
 
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-Version >= @react-native-ohos/react-native-default-preference@1.4.5，已支持 Autolink，无需手动配置，目前只支持72框架。 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|------------------|-----------|
+| ~1.5.0                               |  No              |  0.77     |
+| ~1.4.5                               |  Yes             |  0.72     |
+| <= 1.4.4-0.0.1@deprecated            |  No              |  0.72     |
 
-此步骤为手动配置原生依赖项的指导。
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
 ### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
@@ -115,17 +122,6 @@ Version >= @react-native-ohos/react-native-default-preference@1.4.5，已支持 
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-
--  0.72
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-default-preference": "file:../../node_modules/@react-native-ohos/react-native-default-preference/harmony/react_native_default_preference.har"
-  }
-```
-
--  0.77
 
 ```json
 "dependencies": {
@@ -215,10 +211,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ```diff
 ...
 
-//  0.72
-+ import { RNDefaultPreferencePackage } from '@react-native-oh-tpl/react-native-default-preference/ts';
-
-//  0.77
 + import { RNDefaultPreferencePackage } from '@react-native-ohos/react-native-default-preference/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -228,8 +220,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5.运行
+## 运行
 
 点击右上角的 `sync` 按钮
 
@@ -262,16 +255,16 @@ ohpm install
 
 | Name          | Description                   | Type     | Required | Platform     | HarmonyOS Support |
 | ------------- | ----------------------------- | -------- | -------- | ------------ | ----------------- |
-| get           | 取出键值对                    | function | yes      | Android、iOS | yes               |
-| set           | 设置键值对                    | function | yes      | Android、iOS | yes               |
-| clear         | 清除键值对                    | function | yes      | Android、iOS | yes               |
-| getMultiple   | 取出多个键值对                | function | yes      | Android、iOS | yes               |
-| setMultiple   | 设置多个键值对                | function | yes      | Android、iOS | yes               |
-| clearMultiple | 清除多个键值对                | function | yes      | Android、iOS | yes               |
+| get           | 取出键值对                    | function | no      | Android、iOS | yes               |
+| set           | 设置键值对                    | function | no      | Android、iOS | yes               |
+| clear         | 清除键值对                    | function | no      | Android、iOS | yes               |
+| getMultiple   | 取出多个键值对                | function | no      | Android、iOS | yes               |
+| setMultiple   | 设置多个键值对                | function | no      | Android、iOS | yes               |
+| clearMultiple | 清除多个键值对                | function | no      | Android、iOS | yes               |
 | getAll        | 取出所有键值对                | function | no       | Android、iOS | yes               |
 | clearAll      | 清除所有键值对                | function | no       | Android、iOS | yes               |
 | getName       | 获取 Preferences 实例的名称。 | function | no       | Android、iOS | yes               |
-| setName       | 设置 Preferences 实例的名称。 | function | yes      | Android、iOS | yes               |
+| setName       | 设置 Preferences 实例的名称。 | function | no      | Android、iOS | yes               |
 
 
 ## 遗留问题

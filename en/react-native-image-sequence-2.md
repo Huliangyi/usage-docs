@@ -40,257 +40,62 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-TestDemo.tsx
-
-```js
-import React, { useState } from "react";
-import { SafeAreaView, StyleSheet } from "react-native-harmony";
-import { View, Text, Switch, TextInput, Button } from "react-native";
-import TestDemo2 from "./TestDemo2";
-
-const images = [
-  { uri: "https://octodex.github.com/images/stormtroopocat.jpg" },
-  { uri: 'https://octodex.github.com/images/saint_nictocat.jpg' },
-  require("./assets/2.jpg"),
-  require("./assets/3.jpg"),
-  require("./assets/4.jpg"),
-  require("./assets/5.jpg"),
-  require("./assets/6.jpg"),
-];
-
-export interface sequenceType {
-  images: NodeRequire[];
-  loop: boolean;
-  startFrameIndex: number;
-  framesPerSecond: number;
-  downsampleWidth: number;
-  downsampleHeight: number;
-}
-
-const ImageSequenceDemo = (props: any) => {
-  const [loopData, setLoopData] = useState(false);
-  const [isShow, setIsShow] = useState(false);
-  const [winWidth, setWinWidth] = useState(300);
-  const [winHeight, setWinHeight] = useState(200);
-  const [downsampleWidth, setDownSampleWidth] = useState(-1);
-  const [downsampleHeight, setDownSampleHeight] = useState(-1);
-
-  // Set Sampling Width
-  const inputSampleWidth = (value: string) => {
-    if (isNaN(Number(value))) {
-      return;
-    }
-    setDownSampleWidth(Number(value));
-  };
-
-  // Set Sampling Height
-  const inputSampleHeight = (value: string) => {
-    if (isNaN(Number(value))) {
-      return;
-    }
-    setDownSampleHeight(Number(value));
-  };
-
-  // Set Starting Position
-  const [startFrameIndex, setFrameIndex] = useState(0);
-  const inputStartFrameIndex = (value: string) => {
-    if (isNaN(Number(value))) {
-      return;
-    }
-    let _value = Number(value);
-    if (Number(value) > images.length) {
-      _value = 0;
-    }
-    setFrameIndex(_value);
-  };
-
-  // Set Rate
-  const [framesPerSecond, setFramesPerSecond] = useState(24);
-  const inputFramesPerSecond = (value: string) => {
-    if (isNaN(Number(value))) {
-      return;
-    }
-    let _value = Number(value);
-    if (Number(value) <= 0) {
-      _value = 24;
-    }
-    setFramesPerSecond(_value);
-  };
-
-  const buttonIsShow = () => {
-    setIsShow(!isShow);
-  };
-
-  const inputSetWinWidth = (value: string) => {
-    if (isNaN(Number(value))) {
-      return;
-    }
-    setWinWidth(Number(value));
-  };
-
-  const inputSetWinHeight = (value: string) => {
-    if (isNaN(Number(value))) {
-      return;
-    }
-    setWinHeight(Number(value));
-  };
-
-  return (
-    <SafeAreaView>
-      <View>
-        <View>
-          <Text>
-            Current view size:width: {winWidth}, height:{winHeight}
-          </Text>
-          <Text>
-            Activate Loop:<Switch onValueChange={(value) => setLoopData(value)}></Switch>
-          </Text>
-          <View>
-            <Text>Image Width/Height:</Text>
-            <View style={styles.box}>
-              <TextInput
-                style={[styles.input, styles.input1]}
-                onChangeText={(value) => inputSetWinWidth(value)}
-                defaultValue="300"
-                keyboardType="numeric"
-              />
-              <TextInput
-                style={[styles.input, styles.input1]}
-                onChangeText={(value) => inputSetWinHeight(value)}
-                defaultValue="200"
-                keyboardType="numeric"
-              />
-            </View>
-          </View>
-          <Text>Initial Position:</Text>
-          <TextInput
-            style={styles.input}
-            onChangeText={(value) => inputStartFrameIndex(value)}
-            defaultValue="0"
-            keyboardType="numeric"
-          />
-          <Text>Playback Speed:</Text>
-          <TextInput
-            style={styles.input}
-            onChangeText={(value) => inputFramesPerSecond(value)}
-            defaultValue="24"
-            keyboardType="numeric"
-          />
-          <View>
-             <Text>Sampling Width/Height:</Text>
-             <View style={styles.box}>
-                <TextInput style={[styles.input, styles.input1]} onChangeText={value => inputSampleWidth(value)} defaultValue='-1' keyboardType='default' />
-                 <TextInput style={[styles.input, styles.input1]} onChangeText={value => inputSampleHeight(value)} defaultValue='-1' keyboardType='default' />
-              </View>
-           </View>
-        </View>
-        {!isShow ? (
-          <Button title="display" onPress={() => buttonIsShow()} />
-        ) : (
-          <Button title="return" onPress={() => buttonIsShow()} />
-        )}
-        {isShow ? (
-          <TestDemo2
-            loop={loopData}
-            images={images}
-            width={winWidth}
-            height={winHeight}
-            startFrameIndex={startFrameIndex}
-            framesPerSecond={framesPerSecond}
-            downsampleWidth={downsampleWidth}
-            downsampleHeight={downsampleHeight}
-          />
-        ) : null}
-      </View>
-    </SafeAreaView>
-  );
-};
-const styles = StyleSheet.create({
-  continer: {
-    flex: 1,
-    justifyContent: "center",
-    width: "100%",
-    height: "100%",
-  },
-  title: {
-    textAlign: "center",
-    marginVertical: 8,
-  },
-  fixToText: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  separator: {
-    marginVertical: 8,
-    borderBottomColor: "#737373",
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  input: {
-    height: 40,
-    margin: 12,
-    borderWidth: 1,
-    borderColor: "red",
-    padding: 10,
-    width: 200,
-  },
-  box: {
-    flexDirection: "row",
-    justifyContent: "flex-start",
-  },
-  input1: {
-    width: 100,
-  },
-});
-
-export default ImageSequenceDemo;
-```
-
-TestDemo2.tsx
-
 ```js
 import { StyleSheet, View } from "react-native";
 import ImageSequence from 'react-native-image-sequence-2'
-
-const Separator = () => <View style={styles.separator}/>
-const TestDemo2 = (props: any) => {
+const images = [
+    { uri: "https://octodex.github.com/images/stormtroopocat.jpg" },
+    { uri: 'https://octodex.github.com/images/saint_nictocat.jpg' },
+    require("./assets/2.jpg"),
+    require("./assets/3.jpg"),
+    require("./assets/4.jpg"),
+    require("./assets/5.jpg"),
+    require("./assets/6.jpg"),
+];
+const centerIndex = Math.floor(Math.random() * images.length);
+const TestDemo = () => {
     return (
-        <ImageSequence
-        images={props.images}
-        loop={props.loop}
-        startFrameIndex={props.startFrameIndex}
-        framesPerSecond={props.framesPerSecond}
-        downsampleWidth={props.downsampleWidth}
-        downsampleHeight={props.downsampleHeight}
-        style={{width: props.width, height: props.height}}
-        />
+        <View style={styles.container}>
+            <ImageSequence
+                images={images}
+                startFrameIndex={centerIndex}
+                style={{ width: 200, height: 300 }}
+            />
+        </View>
     )
 }
 const styles = StyleSheet.create({
-    separator: {
-        marginVertical: 8,
-        borderBottomColor: '#737373',
-        borderBottomWidth: StyleSheet.hairlineWidth
-    }
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
 })
 
-export default TestDemo2
+export default TestDemo
 ```
 
 ## 2. Use Codegen
 
-Version >= @react-native-ohos/react-native-image-sequence-2@0.9.2, compatible with codegen-lib for generating bridge code.
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
 
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
+## 3. Link
 
-## 3. Manual Link
+|                           | Is supported autolink | Supported RN Version |
+|---------------------------|-----------------------|----------------------|
+| ~0.10.0                   | No                    |  0.77                |
+| ~0.9.2                    | Yes                   |  0.72                |
+| <= 0.9.1-0.0.3@deprecated | No                    |  0.72                |
 
-Version >= @react-native-ohos/react-native-image-sequence-2@0.9.2 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-This step provides guidance for manually configuring native dependencies.
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 3.1. Overrides RN SDK
+### 3.1 Overrides RN SDK
 
 To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
@@ -306,7 +111,7 @@ For more information about the purpose of this field, please refer to the [offic
 }
 ```
 
-### 3.2. Introducing Native Code
+### 3.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -340,7 +145,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP]For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3.3. Configuring CMakeLists and Introducing ImageSequence2Package Package
+### 3.3 Configuring CMakeLists and Introducing ImageSequence2Package Package
 
 > If you are using version <= 0.9.1-0.0.3, please skip this chapter.
 
@@ -415,7 +220,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 3.4. Running
+</details>
+
+## 4. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -428,9 +235,9 @@ ohpm install
 
 Then build and run the code.
 
-## 4. Constraints
+## 5. Constraints
 
-### 4.1. Compatibility
+### Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -440,7 +247,7 @@ Verified in the following versions.
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 5. Properties
+## 6. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -455,10 +262,10 @@ Verified in the following versions.
 | downsampleWidth  | The width to use for optional downsampling. Both `downsampleWidth` and `downsampleHeight` must be set to a positive number to enable downsampling. Default: -1 | number  | No       | All      | Yes               |
 | downsampleHeight | The height to use for optional downsampling. Both `downsampleWidth` and `downsampleHeight` must be set to a positive number to enable downsampling. Default: -1 | number  | No       | All      | Yes               |
 
-## 6. Known Issues
+## 7. Known Issues
 
-## 7. Others
+## 8. Others
 
-## 8. License
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/bwindsor/react-native-image-sequence/blob/aee3d372d7960234721e32d2b02432fb5d0fa98b/LICENSE), Please enjoy and participate freely in open source.

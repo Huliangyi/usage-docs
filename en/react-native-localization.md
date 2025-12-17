@@ -174,18 +174,23 @@ const styles = StyleSheet.create({
 ```
 ## Use Codegen
 
-Version >= @react-native-ohos/react-native-localization@2.3.3, compatible with codegen-lib for generating bridge code.
-
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
 
 ## Link
 
-Version >= @react-native-ohos/react-native-localization@2.3.3 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | Is supported autolink | Supported RN Ve
+|--------------------------------------|------------------|------------|
+| ~2.4.0                               |  No              |  0.77     |
+| ~2.3.3                               |  Yes             |  0.72     |
+| <=2.3.2-0.0.1@deprecated             |  No              |  0.72     |
 
-This step provides guidance for manually configuring native dependencies.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
 ### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
@@ -304,8 +309,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+</details>
 
-### 5.Running
+## Running
 
 Click the `sync` button in the upper right corner.
 
@@ -338,13 +344,13 @@ Verified in the following versions.
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | :---------- | ---- | :------: | :------: | :----------------: |
-| setLanguage(languageCode)                 | force manually a particular language                         | void     |   yes    | iOS/Android |        yes        |
-| getLanguage()                             | get the current displayed language                           | string   |   yes    | iOS/Android |        yes        |
-| getInterfaceLanguage()                    | get the current device interface language                    | string   |   yes    | iOS/Android |        yes        |
-| formatString()                            | format the passed string replacing its placeholders with the other arguments strings | string   |   yes    | iOS/Android |        yes        |
-| getAvailableLanguages()                   | get an array of the languages passed in the constructor      | string[] |   yes    | iOS/Android |        yes        |
-| getString(key: string, language?: string) | character information based on the key value | string | yes | iOS/Android | yes |
-| setContent(props: any) | replace the NamedLocalization object without reinstantiating the object | void | yes | iOS/Android | yes |
+| setLanguage(languageCode)                 | force manually a particular language                         | void     |   no    | iOS/Android |        yes        |
+| getLanguage()                             | get the current displayed language                           | string   |   no    | iOS/Android |        yes        |
+| getInterfaceLanguage()                    | get the current device interface language                    | string   |   no    | iOS/Android |        yes        |
+| formatString()                            | format the passed string replacing its placeholders with the other arguments strings | string   |   no    | iOS/Android |        yes        |
+| getAvailableLanguages()                   | get an array of the languages passed in the constructor      | string[] |   no    | iOS/Android |        yes        |
+| getString(key: string, language?: string) | character information based on the key value | string | no | iOS/Android | yes |
+| setContent(props: any) | replace the NamedLocalization object without reinstantiating the object | void | no | iOS/Android | yes |
 
 ## Known Issues
 

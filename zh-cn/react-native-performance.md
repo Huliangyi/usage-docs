@@ -58,7 +58,7 @@ import {
   StatusBar,
   TouchableOpacity
 } from 'react-native';
-import performance,{PerformanceObserver,setResourceLoggingEnabled} from '@react-native-ohos/react-native-performance'
+import performance,{PerformanceObserver,setResourceLoggingEnabled} from 'react-native-performance'
 export function TestNativePerformance() {
   const [result1, setResult1] = React.useState(0)
   const [result2, setResult2] = React.useState('')
@@ -203,18 +203,23 @@ const styles = StyleSheet.create({
 ```
 ## 使用 Codegen
 
-Version >= @react-native-ohos/react-native-performance@5.1.3，已适配codegen-lib生成桥接代码。
-
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link
 
-Version >= @react-native-ohos/react-native-performance@5.1.3，已支持 Autolink，无需手动配置，目前只支持72框架。
-Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|-----------------|------------|
+| ~5.2.0                               |  No              |  0.77     |
+| ~5.1.3                             |  Yes             |  0.72     |
+| <= 5.1.2-0.0.3@deprecated            |  No              |  0.72     |
 
-此步骤为手动配置原生依赖项的指导。
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-首先需要使用 DevEco Studio 打开项目里的鸿蒙工程 `harmony`
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
 ### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
@@ -338,7 +343,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 5.运行
+</details>
+
+## 运行
 
 点击右上角的 `sync` 按钮
 
@@ -370,22 +377,22 @@ ohpm install
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 #### Performance 属性
 
-| 名称        | 描述                                                                                                                                                                   | 类型            | 是否必需 | 支持的平台        | 是否支持HarmonyOS  |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
-|timeOrigin             | 返回Performance用作性能相关时间戳基线的高分辨率时间戳         | number          | yes      | IOS/Android     |      yes           |
+| Name | Description | Type  | Required | Platform   | HarmonyOS Support  |
+| ---- | ----------- | ----- | -------- | -----------| ------------------ |
+|timeOrigin             | 返回Performance用作性能相关时间戳基线的高分辨率时间戳         | number          | no      | IOS/Android     |      yes           |
 #### Performance 方法
 
 | Name              | Description                                                                                                                                                                   | Type            | Required | Platform        | HarmonyOS Support  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
-| now          | 返回一个高分辨率时间戳（以毫秒为单位）                                                                                                                 | function            | yes      | IOS/Android     |      yes           |
-| mark            | 根据给出 markName 值，在性能输入缓冲区中创建一个timestamp(时间戳)                                                                                                                                     | function            | yes      | IOS/Android     |      yes           |
-| measure         | 性能记录缓存中使用 measure()创建一个新的测量记录如果仅指定了测量名称，则开始时间戳设置为零，结束时间戳（用于计算持续时间）是Performance.now()返回的值。可以使用字符串将PerformanceMark对象标识为开始标记和结束标记。要只提供一个endMark，您需要提供一个空的测量选项对象：performance.Measure（“myMeasure”，{}，“myEndMarker”）                                                                                                                                                   | function           | yes      | IOS/Android     |      yes           |
-| metric         | 如果您希望收集不基于时间的自定义度量，此模块将提供名为.metric（）的Performance API扩展，该扩展将生成类型为metric的条目   | function           | yes      | IOS/Android     |      yes           |
-| getEntries          | 对于给定的 filter，此方法返回 PerformanceEntry 对象数组，如果不带任何参数，返回全部 entries                                                                                                                 | function            | yes      | IOS/Android     |      yes           |
-| getEntriesByName  | 返回一个给定名称和 name 和 type 属性的PerformanceEntry对象数组                                                                                                                                                 | function | yes      | IOS/Android     |      yes           |
-| getEntriesByType  | 返回一个给定type 属性的PerformanceEntry对象数组                                                                                                                                                 | function | yes      | IOS/Android     |      yes           |
-| clearMarks | 从缓存中移除声明的标记。如果调用这个方法时没有传递参数，则所有带有entry type这类标记的performance entries 将从 performance entry 缓存区中被移除。                                                                                                                                               | function | yes      | IOS/Android     |      yes           |
-| clearMeasures  | 从缓存区中移除声明的测量记录。如果这个方法被调用时没有传入参数，则所有 entry type 标记值为"measure" 的性能实体将被从性能入口缓存区中移除。                                                                                                                                                 | function | yes      | IOS/Android     |      yes           |                                                                                                                                             | function | yes      | IOS/Android     |      yes
+| now          | 返回一个高分辨率时间戳（以毫秒为单位）                                                                                                                 | function            | no      | IOS/Android     |      yes           |
+| mark            | 根据给出 markName 值，在性能输入缓冲区中创建一个timestamp(时间戳)                                                                                                                                     | function            | no      | IOS/Android     |      yes           |
+| measure         | 性能记录缓存中使用 measure()创建一个新的测量记录如果仅指定了测量名称，则开始时间戳设置为零，结束时间戳（用于计算持续时间）是Performance.now()返回的值。可以使用字符串将PerformanceMark对象标识为开始标记和结束标记。要只提供一个endMark，您需要提供一个空的测量选项对象：performance.Measure（“myMeasure”，{}，“myEndMarker”）                                                                                                                                                   | function           | no      | IOS/Android     |      yes           |
+| metric         | 如果您希望收集不基于时间的自定义度量，此模块将提供名为.metric（）的Performance API扩展，该扩展将生成类型为metric的条目   | function           | no      | IOS/Android     |      yes           |
+| getEntries          | 对于给定的 filter，此方法返回 PerformanceEntry 对象数组，如果不带任何参数，返回全部 entries                                                                                                                 | function            | no     | IOS/Android     |      yes           |
+| getEntriesByName  | 返回一个给定名称和 name 和 type 属性的PerformanceEntry对象数组                                                                                                                                                 | function | no     | IOS/Android     |      yes           |
+| getEntriesByType  | 返回一个给定type 属性的PerformanceEntry对象数组                                                                                                                                                 | function | no     | IOS/Android     |      yes           |
+| clearMarks | 从缓存中移除声明的标记。如果调用这个方法时没有传递参数，则所有带有entry type这类标记的performance entries 将从 performance entry 缓存区中被移除。                                                                                                                                               | function | no      | IOS/Android     |      yes           |
+| clearMeasures  | 从缓存区中移除声明的测量记录。如果这个方法被调用时没有传入参数，则所有 entry type 标记值为"measure" 的性能实体将被从性能入口缓存区中移除。                                                                                                                                                 | function | no      | IOS/Android     |      yes           |                                                                                                                                             | function | no      | IOS/Android     |      yes
 
 ## PerformanceObserver
 
@@ -398,7 +405,7 @@ ohpm install
 
 | Name              | Description                                                                                                                                                                   | Type            | Required | Platform        | HarmonyOS Support  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
-| observe  | observe() 方法用于指定PerformanceObserver对象观察的性能条目类型。当记录一个指定类型的性能条目时，性能监测对象的回调函数将会被调用。                                                                                                                                                 | function | yes      | IOS/Android     |      yes|
+| observe  | observe() 方法用于指定PerformanceObserver对象观察的性能条目类型。当记录一个指定类型的性能条目时，性能监测对象的回调函数将会被调用。                                                                                                                                                 | function | no      | IOS/Android     |      yes|
 
 ## API
 
@@ -408,7 +415,7 @@ ohpm install
 
 | Name              | Description                                                                                                                                                                   | Type            | Required | Platform        | HarmonyOS Support  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
-|setResourceLoggingEnabled             | 默认情况下禁用资源日志记录，并且当前仅fetch/XMLHttpRequest使用,使用时需设置开启。        | function          | yes      | IOS/Android     |      yes           |
+|setResourceLoggingEnabled             | 默认情况下禁用资源日志记录，并且当前仅fetch/XMLHttpRequest使用,使用时需设置开启。        | function          | no      | IOS/Android     |      yes           |
 
 ## 遗留问题
 

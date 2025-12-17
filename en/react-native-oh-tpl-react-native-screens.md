@@ -37,7 +37,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | ---------- | ------------------------------------------------------------ | ---------- |
 | <= 3.34.0-0.0.2@deprecated  | [@react-native-oh-tpl/react-native-screens Releases(deprecated)](https://github.com/react-native-oh-library/react-native-harmony-screens/releases) | 0.72       |
 | 3.34.1             | [@react-native-ohos/react-native-screens Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screens/releases)   | 0.72       |
-| 4.8.1              | [@react-native-ohos/react-native-screens Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screens/releases)   | 0.77       |
+| 4.8.1              | [@react-native-ohos/react-native-screens Releases](https://github.com/react-native-oh-library/react-native-harmony-screens/releases)   | 0.77       |
 
 For older versions not published on npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
@@ -58,12 +58,12 @@ npm install @react-navigation/native-stack@7.2.0
 
 ```bash
 # 0.72
-yarn install @react-native-ohos/react-native-screens@3.34.1-X.X.X
-yarn install @react-navigation/native-stack@6.9.13
+yarn add @react-native-ohos/react-native-screens@3.34.1-X.X.X
+yarn add @react-navigation/native-stack@6.9.13
 
 # 0.77
-yarn install @react-native-ohos/react-native-screens@4.8.1-X.X.X
-yarn install @react-navigation/native-stack@7.2.0
+yarn add @react-native-ohos/react-native-screens@4.8.1-X.X.X
+yarn add @react-navigation/native-stack@7.2.0
 ```
 
 The following code shows the basic use scenario of the repository:
@@ -153,18 +153,23 @@ export default function App() {
 
 ## Use Codegen
 
-Version >= @react-native-ohos/react-native-screens@3.34.1, compatible with codegen-lib for generating bridge code.
-
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
 
 ## Link
 
-Version >= @react-native-ohos/react-native-screens@3.34.1 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | Is supported autolink | Supported RN Ve
+|--------------------------------------|------------------|------------|
+| ~4.8.1                               |  No              |  0.77     |
+| ~3.34.1                              |  Yes             |  0.72     |
+| <= 3.34.0-0.0.2@deprecated           |  No              |  0.72     |
 
-This step provides guidance for manually configuring native dependencies.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
 ### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
@@ -322,8 +327,9 @@ export function createRNOHPackages(ctx: RNPackageContext): RNPackage[] {
 }
 
 ```
+</details>
 
-### 6. Running
+## Running
 
 Click the `sync` button in the upper right corner.
 
