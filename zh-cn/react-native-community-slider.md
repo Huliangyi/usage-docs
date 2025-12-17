@@ -270,6 +270,20 @@ ohpm install
 | `trackImage`        | 为轨道分配单个图像。仅支持静态图像。图像的中心像素将被拉伸以填充轨道。         | Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |
 | `ref`           | 引用对象。 | MutableRefObject                     | 否   | web      | 否        |
 | `View`          | [继承的 `View` 属性...](https://github.com/facebook/react-native-website/blob/master/docs/view.md#props)      |         |      |      |  |
+| `StepMarker`<sup>5.0.1+</sup> | Component to be rendered for each step on the track,<br/> with the possibility to change the styling, when thumb is at that given step. | FC\<MarkerProps\> | 否 | iOS, Android, Windows | 是 |
+| `renderStepNumber`<sup>5.0.1+</sup> | Turns on the displaying of numbers of steps.<br/>Numbers of steps are displayed under the track. | bool | 否 | iOS, Android, Windows | 是 |
+
+## StepMarker<sup>5.0.1+</sup>
+
+Your custom component rendered for every step on the Slider, both the thumb and the rest of steps along the Slider's whole length. This StepMarker prop accepts your custom component and provides it with the following parameters:
+
+| Name         | Description                                                  | Type    | Required | Platform              | HarmonyOS Support |
+| ------------ | ------------------------------------------------------------ | ------- | -------- | --------------------- | ----------------- |
+| stepMarked   | Indicates whether that custom step is the one that the thum is currently on. If user drags or clicks on that step, thumb will be moved there and the stepMarked parameter will be set to true. Use it, to differentiate between rendering your custom thumb component, or your custom step marker. | boolean | No       | iOS, Android, Windows | yes               |
+| currentValue | Contains the `number` type saying at which value of the Slider the thumb currently is. Use it, for example, to render the Slider value on every step marker, or to render different step marker's variant depending on the Thumb position. | number  | No       | iOS, Android, Windows | yes               |
+| index        | Contains the index at which this exact instantiation of your custom step marker was rendered at. Use it if you would like to render step number within the step marker, or, for example, if you want to render many variants of step marker depending on their positions along the Slider's width. | number  | No       | iOS, Android, Windows | yes               |
+| min          | Minimum value of the Slider. It is equal to minimumValue and has the same default if not set. | number  | No       | iOS, Android, Windows | yes               |
+| max          | Maximum value of the Slider. It is equal to maximumValue and has the same default if not set. | number  | No       | iOS, Android, Windows | yes               |
 
 ## 遗留问题
 

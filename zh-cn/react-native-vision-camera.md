@@ -143,7 +143,7 @@ export default function VisionCameraDemo() {
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-vision-camera": "file:../../node_modules/@react-native-ohos/react-native-vision-camera/harmony/vision_camera.har",
-  }  
+  }
 ```
 
 点击右上角的 `sync` 按钮
@@ -188,9 +188,11 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
++ file(GLOB VISION_CAMERA_CPP_FILES "${OH_MODULES}/@react-native-ohos/react-native-vision-camera/src/main/cpp/*.cpp")
 
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
++   ${VISION_CAMERA_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
@@ -385,6 +387,8 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+> [!TIP] V4.7.1 isMirrored 1.鸿蒙拍照片仅支持前摄像头设置镜像拍照；2.录像不支持设置前后摄像头镜像；3.拍照和录像只能传入/data/storage/el2/base+其他路径。
+
 | Name                               | Description                                                  | Type     | Required | Platform          | HarmonyOS  Support |
 | ---------------------------------- | ------------------------------------------------------------ | -------- | -------- | ----------------- | ------------------ |
 | isActive                           | Whether the Camera should actively stream video frames, or not | boolean  | yes      | All               | yes                |
@@ -402,6 +406,7 @@ ohpm install
 | resizeMode                         | Specifies the Preview's resize mode                          | string   | no       | All               | yes                |
 | androidPreviewViewType             | Specifies the implementation mode for the Preview View on Android | string   | no       | Android | no                |
 | fps                                | Specify the frames per second this camera should stream frames at. | number   | no       | All               | yes                |
+| isMirrored<sup>4.7.1+</sup>        | Enables or disables mirroring of outputs alongside the vertical axis. |  boolean  | no       | All               | yes                |
 | videoHdr                           | Enables or disables HDR Video Streaming for Preview, Video and Frame  Processor via a 10-bit wide-color pixel format | boolean  | no       | All               | yes                |
 | photoHdr                           | Enables or disables HDR Photo Capture via a double capture routine that  combines low- and high exposure photos | boolean  | no       | Android/iOS       | no                 |
 | photoQualityBalance                | Configures the photo pipeline for a specific quality balance  prioritization. | string   | no       | All               | yes                |
@@ -413,6 +418,12 @@ ohpm install
 | enableFpsGraph                     | If `true`, show a debug view to display the FPS of the Video Pipeline | boolean  | no       | Android/iOS       | no                 |
 | onError                            | Called when any kind of runtime error occured.               | function | no       | All               | yes                |
 | onInitialized                      | Called when the camera session was successfully initialized. This will  get called everytime a new device is set. | function | no       | All               | yes                |
+| onOutputOrientationChanged<sup>4.7.1+</sup> | Called whenever the output orientation changed. This might happen even if the screen/interface rotation is locked. | function | no | Android/iOS | no |
+| onPreviewOrientationChanged<sup>4.7.1+</sup> | Called whenever the preview orientation changed. This will happen whenever the screen/interface rotates. | function | no | Android/iOS | no |
+| onPreviewStarted<sup>4.7.1+</sup> | Called when the Preview View has received it's first frame and is now started. | function | no | Android/iOS | yes |
+| onPreviewStopped<sup>4.7.1+</sup> | Called when the Preview View has stoppped streaming frames and is now stopped. | function | no | Android/iOS | no |
+| onUIRotationChanged<sup>4.7.1+</sup> | Called whenever the target UI rotation/orientation changes. | function | no | Android/iOS | no |
+| outputOrientation<sup>4.7.1+</sup> | Sets the orientation of all Camera Outputs (Photo, Snapshot and Video). | OutputOrientation | no | Android/iOS | no |
 | onStarted                          | Called when the camera started the session (`isActive={true}`) | function | no       | All               | yes                |
 | onStopped                          | Called when the camera stopped the session (`isActive={false}`) | function | no       | All               | yes                |
 | onShutter                          | Called just before a photo or snapshot is captured.          | function | no       | All               | yes                |
@@ -420,6 +431,33 @@ ohpm install
 | videoAspectRatio                        | Set the aspect ratio of recorded videos to adapt to various device scenarios(16/9、1:1) | number   | no       | no               | yes                |
 | photoAspectRatio                        | Set aspect ratio for taking photos to adapt to various device scenarios(4/3、1:1) | number   | no       | no               | yes                |
 | isMirrored                        | Set camera mirroring | boolean   | no       | Android/iOS       | yes                |
+
+**RecordVideoOptions**
+
+| Name                  | Description                                     | Type   | Required | Platform | HarmonyOS  Support |
+| --------------------- | ----------------------------------------------- | ------ | -------- | -------- | ------------------ |
+| path<sup>4.7.1+</sup> | A custom path where the video will be saved to. | string | no       | All      | yes                |
+
+**TakePhotoOptions**
+
+| Name                  | Description                                     | Type   | Required | Platform | HarmonyOS  Support |
+| --------------------- | ----------------------------------------------- | ------ | -------- | -------- | ------------------ |
+| path<sup>4.7.1+</sup> | A custom path where the photo will be saved to. | string | no       | All      | yes                |
+
+**CaptureError**
+
+| Name                                  | Description  | Type   | Required | Platform | HarmonyOS  Support |
+| ------------------------------------- | ------------ | ------ | -------- | -------- | ------------------ |
+| capture/invalid-path<sup>4.7.1+</sup> | invalid-path | string | no       | All      | yes                |
+
+**CodeType**
+
+| Name                                   | Description                   | Type   | Required | Platform | HarmonyOS  Support |
+| -------------------------------------- | ----------------------------- | ------ | -------- | -------- | ------------------ |
+| gs1-data-bar<sup>4.7.1+</sup>          | The type of the code to scan. | string | no       | iOS      | no                 |
+| gs1-data-bar-limited<sup>4.7.1+</sup>  | The type of the code to scan. | string | no       | iOS      | no                 |
+| gs1-data-bar-expanded<sup>4.7.1+</sup> | The type of the code to scan. | string | no       | iOS      | no                 |
+| itf-14<sup>4.7.1+</sup>                | The type of the code to scan. | string | no       | All      | yes                |
 
 ## 静态方法
 
@@ -445,6 +483,7 @@ ohpm install
 | takeSnapshot                    | Captures a snapshot of the Camera view and write it's content to a  temporary file. | function | no       | Android/iOS | no                |
 | cancelRecording                 | Cancel the current video recording. The temporary video file will be  deleted, | function | no       | Android/iOS | no                |
 | addCameraDevicesChangedListener | Adds a listener that gets called everytime the Camera Devices change | function | no       | Android/iOS | no                |
+| createSkiaFrameProcessor        | Create a new Frame Processor function which you can pass to the`<Camera>`<br /><br />4.0.1:createSkiaFrameProcessor(frameProcessor: (frame: DrawableFrame) => void, surfaceHolder: ISharedValue\<SurfaceCache\>, offscreenTextures: ISharedValue<SkImage[]>): DrawableFrameProcessor 4.7.1:createSkiaFrameProcessor(frameProcessor: (frame: DrawableFrame) => void, surfaceHolder: ISharedValue\<SurfaceCache\>, offscreenTextures: ISharedValue<SkImage[]>, previewOrientation: ISharedValue\<Orientation\>): DrawableFrameProcessor | function | no       | Android/iOS | no                |
 
 ## API
 
@@ -473,7 +512,7 @@ ohpm install
 - [ ] 不支持内容失真校正 [issue#6](https://github.com/react-native-oh-library/react-native-vision-camera/issues/6) 
 - [ ] 不支持消除红眼 [issue#7](https://github.com/react-native-oh-library/react-native-vision-camera/issues/7) 
 - [ ] 快门声音无法独立控制 [issue#8](https://github.com/react-native-oh-library/react-native-vision-camera/issues/8) 
-- [ ] 不支持查询传感器旋转角度 [issue#9](https://github.com/react-native-oh-library/react-native-vision-camera/issues/9) 
+- [ ] 不支持查询传感器旋转角度 [issue#9](https://github.com/react-native-oh-library/react-native-vision-camera/issues/9) ,  [issue#1](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/issues/1) 
 - [ ] 不支持查询硬件级别 [issue#10](https://github.com/react-native-oh-library/react-native-vision-camera/issues/10) 
 - [ ] 不支持查询设备正确对焦的最小距离 [issue#11](https://github.com/react-native-oh-library/react-native-vision-camera/issues/11) 
 - [ ] 不支持查询设备名称 [issue#12](https://github.com/react-native-oh-library/react-native-vision-camera/issues/12) 
@@ -485,6 +524,9 @@ ohpm install
 - [ ] 不支持保存快照 [issue#18](https://github.com/react-native-oh-library/react-native-vision-camera/issues/18) 
 - [ ] 视频录制取消时无法删除临时文件 [issue#19](https://github.com/react-native-oh-library/react-native-vision-camera/issues/19) 
 - [ ] 无法监听相机设备变更 [issue#20](https://github.com/react-native-oh-library/react-native-vision-camera/issues/20) 
+- [ ] V4.7.1 后置摄像头拍照不支持镜像  [issue#2](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/issues/2) 
+- [ ] V4.7.1 不支持获取预览最后一帧 [issue#3](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/issues/3)
+- [ ] V4.7.1 接口部分接口未鸿蒙化[issue#5](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/issues/5)
 
 ## 其他
 

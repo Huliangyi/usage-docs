@@ -12,6 +12,8 @@
     </a>
 </p>
 
+> [!TIP] [Github 地址](https://github.com/react-navigation/react-navigation/tree/6.x/packages/bottom-tabs)
+
 | 三方库版本 | 支持RN版本 |
 | ---------- | ---------- |
 | 6.5.20     | 0.72       |

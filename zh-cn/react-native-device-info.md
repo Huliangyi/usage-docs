@@ -161,6 +161,8 @@ export default App;
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
+> [!TIP]  V14.0.5 不需要执行 Codegen。
+
 ## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
@@ -427,7 +429,8 @@ ohpm install
 | supportedAbis                        | 设备支持的 ABI。                                                                                                                          | Promise<string[]>  | No | IOS/Android/Windows/visoinOS     | yes|
 | syncUniqueId                         | 此方法专为 iOS 设计，它将 uniqueId 与 IDFV 同步或设置新的随机字符串。在 iOS 上使用 DeviceUID uid 标识符。在其他平台上，仅调用此模块中的 getUniqueId()。                             | Promise<string>  | No | IOS/visionOS     | no |
 | getSupportedMediaTypeList            | 此方法获取支持的媒体编解码器列表。                                                                                                                   | Promise<string[]>  | No | IOS/Android      | yes |
-| getStartupTime<sup>14.0.4+</sup>     | 获取当前应用程序进程启动的时间，单位为毫秒。                                                                                                              | Promise\<number\> | Yes | iOS/Android/visionOS | yes |
+| getStartupTime<sup>14.0.5+</sup>     | 获取当前应用程序进程启动的时间，单位为毫秒。                                                                                                              | Promise\<number\> | Yes | iOS/Android/visionOS | yes |
+| getStartupTimeSync<sup>14.0.5+</sup> |  | number | Yes | iOS/Android/visionOS | yes |
 
 
 ## 遗留问题

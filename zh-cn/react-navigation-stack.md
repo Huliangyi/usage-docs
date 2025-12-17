@@ -143,10 +143,10 @@ export default function App() {
 | initialRouteName                              | 设置导航器首次加载时要渲染的路由名称 | string                              | no       | all         | yes               |
 | screenOptions                                 | 为导航器中的屏幕设置默认选项     | object                              | no       | all         | yes               |
 | detachInactiveScreens                         | 布尔值，用于指示是否应从视图层次结构中分离非活动屏幕以节省内存，默认为true. | boolean                             | no       | Android,iOS | no                |
-| layout<sup>7.2.10+</sup>                      | 布局是导航器的包装。它可以用于通过包装器添加额外的UI来增强导航器。与手动在导航器周围添加包装器的不同之处在于，布局回调中的代码可以访问导航器的状态、选项等。 | object                              | no       | all         | yes               |
-| screenLayout<sup>7.2.10+</sup>                | 屏幕布局是导航器中每个屏幕的包装。它可以更容易地为导航器中的所有屏幕提供错误边界和悬念回退等功能，或者用额外的UI包裹每个屏幕。 | object                              | no       | all         | yes               |
-| screenListeners<sup>7.2.10+</sup>             | 可以将名为“screenListeners”的道具传递给导航器组件，在那里可以为此导航器的所有屏幕中的事件指定监听器。 | object                              | no       | all         | yes               |
-| headerBackButtonDisplayMode<sup>7.2.10+</sup> | 后退按钮如何显示图标和标题。                | 'default' \| 'generic' \| 'minimal' | no       | all         | yes               |
+| layout<sup>7.2.11+</sup>                      | 布局是导航器的包装。它可以用于通过包装器添加额外的UI来增强导航器。与手动在导航器周围添加包装器的不同之处在于，布局回调中的代码可以访问导航器的状态、选项等。 | object                              | no       | all         | yes               |
+| screenLayout<sup>7.2.11+</sup>                | 屏幕布局是导航器中每个屏幕的包装。它可以更容易地为导航器中的所有屏幕提供错误边界和悬念回退等功能，或者用额外的UI包裹每个屏幕。 | object                              | no       | all         | yes               |
+| screenListeners<sup>7.2.11+</sup>             | 可以将名为“screenListeners”的道具传递给导航器组件，在那里可以为此导航器的所有屏幕中的事件指定监听器。 | object                              | no       | all         | yes               |
+| headerBackButtonDisplayMode<sup>7.2.11+</sup> | 后退按钮如何显示图标和标题。                | 'default' \| 'generic' \| 'minimal' | no       | all         | yes               |
 
 **Options & screenOptions**
 
@@ -158,7 +158,7 @@ export default function App() {
 | cardOverlay                                              | 函数返回一个React元素，以显示为卡片的覆盖层。使用此功能时，请确保将cardOverlayEnabled设置为true。 | fucntion                                    | no       | all         | yes               |
 | cardStyle                                                | 堆栈中卡片的样式对象。您可以在此处提供自定义背景颜色来代替默认背景。 | object                                      | no       | all         | yes               |
 | presentation                                             | 这是一个快捷方式选项，它配置了几个选项来配置渲染和过渡的样式。 | 'card'&#124;'modal'&#124;'transparentModal' | no       | all         | yes               |
-| animationEnabled<sup>deprecated  from 7.2.10</sup>       | 是否应在屏幕上启用过渡动画。如果将其设置为false，则推或弹出时屏幕将不会动画。在iOS和Android上默认为true，在Web上默认为false。 | boolean                                     | no       | all         | yes               |
+| animationEnabled<sup>deprecated  from 7.2.11</sup>       | 是否应在屏幕上启用过渡动画。如果将其设置为false，则推或弹出时屏幕将不会动画。在iOS和Android上默认为true，在Web上默认为false。 | boolean                                     | no       | all         | yes               |
 | animationTypeForReplace                                  | 当此屏幕替换另一个屏幕时使用的动画类型。 | 'push'&#124;'pop'                           | no       | all         | yes               |
 | gestureEnabled                                           | 是否可以使用手势关闭此屏幕。         | boolean                                     | no       | Android,iOS | yes               |
 | gestureResponseDistance                                  | 用于覆盖从屏幕边缘开始的触摸距离的数字，以识别手势。 | number                                      | no       | Android,iOS | yes               |
@@ -177,7 +177,7 @@ export default function App() {
 | headerBackAccessibilityLabel                             | 返回按钮的无障碍访问标签文本              | string                                      | no       | all         | yes               |
 | headerBackImage                                          | 返回自定义返回按钮图片的函数，接收 tintColor 参数，默认使用平台特定的返回图标 | function                                    | no       | all         | yes               |
 | headerBackTitle                                          | iOS平台上返回按钮显示的标题文字，默认为上一个页面的 headerTitle | string                                      | no       | all         | yes               |
-| headerBackTitleVisible<sup>deprecated  from 7.2.10</sup> | 控制返回按钮标题是否可见，可覆盖系统默认设置 | boolean                                     | no       | all         | yes               |
+| headerBackTitleVisible<sup>deprecated  from 7.2.11</sup> | 控制返回按钮标题是否可见，可覆盖系统默认设置 | boolean                                     | no       | all         | yes               |
 | headerTruncatedBackTitle                                 | 当 headerBackTitle 文字过长无法完整显示时使用的截断标题，默认为 "Back"  | string                                      | no       | all         | yes               |
 | headerBackTitleStyle                                     | 返回按钮标题的样式对象                             | object                                      | no       | all         | yes               |
 
@@ -189,7 +189,7 @@ export default function App() {
 | gestureStart                       | 在当前页面的滑动手势‌开始‌时触发 | function | no       | all      | yes               |
 | gestureEnd                         | 在当前页面的滑动手势‌结束‌时触发（例如：页面成功被滑动手势关闭） | function | no       | all      | yes               |
 | gestureCancel                      | 在当前页面的滑动手势被‌取消‌时触发（例如：页面没有被滑动手势关闭） | function | no       | all      | yes               |
-| useCardAnimation<sup>7.2.10+</sup> | 此挂钩返回与屏幕动画相关的值。  | function | no       | all      | yes               |
+| useCardAnimation<sup>7.2.11+</sup> | 此挂钩返回与屏幕动画相关的值。  | function | no       | all      | yes               |
 
 ## 遗留问题
 

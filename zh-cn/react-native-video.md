@@ -673,7 +673,7 @@ ohpm install
 | `repeat`                                        | 决定播放到末尾时是否循环。<br/>**false（默认）** 表示不循环。 | boolean                                                   | No       | All                                                      | yes               |
 | `resizeMode`                                    | 决定容器尺寸与原始视频尺寸不匹配时如何缩放。<br/>**"none"（默认）** 表示不缩放。 | string                                                    | No       | Android ExoPlayer, Android MediaPlayer, iOS, Windows UWP | yes               |
 | `volume`                                        | 调节音量。<br/>**1.0（默认）** 表示全音量播放。 | number                                                    | No       | All                                                      | yes               |
-| `poster`                                        | 视频加载时展示的图片，值为图片 URL，例如 "<https://baconmockup.com/300/200/>"。 | <br>V5.2.1：string<br>V6.13.0：string \| ReactVideoPoster | No       | All                                                      | yes               |
+| `poster`                                        | 视频加载时展示的图片，值为图片 URL，例如 "<https://baconmockup.com/300/200/>"。 | <br>V5.2.1：string<br>V6.14.0：string \| ReactVideoPoster | No       | All                                                      | yes               |
 | `posterResizeMode`                              | 决定海报图在尺寸不匹配时如何缩放。<br/>**"contain"（默认）** 表示等比缩放以保证宽高不超过视图尺寸。 | string                                                    | No       | All                                                      | yes               |
 | `allowsExternalPlayback`                        | 指示播放器是否允许切换到 AirPlay 或 HDMI 等外部播放模式。 | boolean                                                   | No       | iOS                                                      | No                |
 | `audioOnly`                                     | 指示播放器是否只播放音轨并用海报替代视频画面。 | boolean                                                   | No       | All                                                      | No                |
@@ -708,20 +708,20 @@ ohpm install
 | `textTracks`                                    | 加载一个或多个“外挂”文本轨，该属性接受描述各轨的对象数组。   | object                                                    | No       | All                                                      | No                |
 | `trackId`                                       | 配置视频流的标识符，以便将播放上下文与事件关联。             | string                                                    | No       | Android                                                  | No                |
 | `useTextureView`                                | 控制输出使用 TextureView 还是 SurfaceView。                 | boolean                                                   | No       | Android                                                  | No                |
-| audioOutput<sup>6.13.0+</sup>                   | 切换音频输出设备。                                           | type AudioOutput = 'speaker' \| 'earpiece';               | No       | Andorid, iOS                                             | No                |
-| bufferingStrategy<sup>6.13.0+</sup>             | 配置缓冲与数据加载策略。                                     | enum {DEFAULT, DISABLE_BUFFERING, DEPENDING_ON_MEMORY}    | No       | Android                                                  | No                |
-| chapters<sup>6.13.0+</sup>                      | 为 tvOS 提供自定义章节源。                                   | Chapters[]                                                | No       | tvOS                                                     | No                |
-| controlsStyles<sup>6.13.0+</sup>                | 调整控制栏样式，仅在 controls={true} 且传入对象时生效（hidePlayPause、hideSeekBar、hideDuration、hidePosition）。 | ControlsStyles                                            | No       | Android                                                  | partially         |
-| disableDisconnectError<sup>6.13.0+</sup>        | 决定断网时播放器是否抛出错误。                               | boolean                                                   | No       | Android                                                  | Yes               |
-| disableAudioSessionManagement<sup>6.13.0+</sup> | 禁用库内部的音频会话管理（作用于所有视图）。                 | boolean                                                   | No       | iOS                                                      | No                |
-| enterPictureInPictureOnLeave<sup>6.13.0+</sup>  | 当用户离开应用时是否自动进入画中画模式。                     | boolean                                                   | No       | Android, iOS                                             | Yes               |
-| focusable<sup>6.13.0+</sup>                     | 决定视频视图是否可被非触控输入设备（如硬件键盘）聚焦。       | boolean                                                   | No       | Android                                                  | No                |
-| renderLoader<sup>6.13.0+</sup>                  | 允许自定义组件来展示视频加载状态。                           | ReactNode                                                 | No       | All                                                      | Yes               |
-| resizeMode                                      | 当容器尺寸与原始视频尺寸不一致时决定如何缩放。               | V5.2.1: ResizeMode<br>V6.13.0: EnumValues\<ResizeMode\>   | No       | Android \| iOS \| Windows UWP                            | Yes               |
-| shutterColor<sup>6.13.0+</sup>                  | 为快门视图应用指定颜色。                                     | string                                                    | No       | Android                                                  | No                |
-| subtitleStyle<sup>6.13.0+</sup>                 | 字幕由第三个视图进行管理。                                   | SubtitleStyle                                             | No       | Android \| iOS                                           | No                |
-| showNotificationControls<sup>6.13.0+</sup>      | 控制是否在通知区域显示媒体控件。                             | boolean                                                   | No       | Android \| iOS \| web                                    | No                |
-| viewType<sup>6.13.0+</sup>                      | 允许显式指定视图类型（鸿蒙支持 TEXTURE、SURFACE）。         | enum {TEXTURE, SURFACE, SURFACE_SECURE}                   | No       | Android                                                  | partially         |
+| audioOutput<sup>6.14.0+</sup>                   | 切换音频输出设备。                                           | type AudioOutput = 'speaker' \| 'earpiece';               | No       | Andorid, iOS                                             | No                |
+| bufferingStrategy<sup>6.14.0+</sup>             | 配置缓冲与数据加载策略。                                     | enum {DEFAULT, DISABLE_BUFFERING, DEPENDING_ON_MEMORY}    | No       | Android                                                  | No                |
+| chapters<sup>6.14.0+</sup>                      | 为 tvOS 提供自定义章节源。                                   | Chapters[]                                                | No       | tvOS                                                     | No                |
+| controlsStyles<sup>6.14.0+</sup>                | 调整控制栏样式，仅在 controls={true} 且传入对象时生效（hidePlayPause、hideSeekBar、hideDuration、hidePosition）。 | ControlsStyles                                            | No       | Android                                                  | partially         |
+| disableDisconnectError<sup>6.14.0+</sup>        | 决定断网时播放器是否抛出错误。                               | boolean                                                   | No       | Android                                                  | Yes               |
+| disableAudioSessionManagement<sup>6.14.0+</sup> | 禁用库内部的音频会话管理（作用于所有视图）。                 | boolean                                                   | No       | iOS                                                      | No                |
+| enterPictureInPictureOnLeave<sup>6.14.0+</sup>  | 当用户离开应用时是否自动进入画中画模式。                     | boolean                                                   | No       | Android, iOS                                             | Yes               |
+| focusable<sup>6.14.0+</sup>                     | 决定视频视图是否可被非触控输入设备（如硬件键盘）聚焦。       | boolean                                                   | No       | Android                                                  | No                |
+| renderLoader<sup>6.14.0+</sup>                  | 允许自定义组件来展示视频加载状态。                           | ReactNode                                                 | No       | All                                                      | Yes               |
+| resizeMode                                      | 当容器尺寸与原始视频尺寸不一致时决定如何缩放。               | V5.2.1: ResizeMode<br>V6.14.0: EnumValues\<ResizeMode\>   | No       | Android \| iOS \| Windows UWP                            | Yes               |
+| shutterColor<sup>6.14.0+</sup>                  | 为快门视图应用指定颜色。                                     | string                                                    | No       | Android                                                  | No                |
+| subtitleStyle<sup>6.14.0+</sup>                 | 字幕由第三个视图进行管理。                                   | SubtitleStyle                                             | No       | Android \| iOS                                           | No                |
+| showNotificationControls<sup>6.14.0+</sup>      | 控制是否在通知区域显示媒体控件。                             | boolean                                                   | No       | Android \| iOS \| web                                    | No                |
+| viewType<sup>6.14.0+</sup>                      | 允许显式指定视图类型（鸿蒙支持 TEXTURE、SURFACE）。         | enum {TEXTURE, SURFACE, SURFACE_SECURE}                   | No       | Android                                                  | partially         |
 
 
 
@@ -729,15 +729,15 @@ ohpm install
 
 |              **Name**               | **Description**                                              | **Type**      | **Default** | **Required** | **Platform**                        | **HarmonyOS Support** |
 | :---------------------------------: | ------------------------------------------------------------ | ------------- | ----------- | ------------ | ----------------------------------- | --------------------- |
-|   bufferConfig<sup>6.13.0+</sup>    | “bufferingStrategy” 与 “bufferConfig” 属性密切相关但作用不同。 | BufferConfig  | -           | no           | Android                             | No                    |
-| minLoadRetryCount<sup>6.13.0+</sup> | 仅说明设置该值可控制重试次数。                               | number        | -           | no           | Android                             | No                    |
-| isLocalAssetFile<sup>6.13.0+</sup>  | 主要解决 Android 平台播放本地视频文件时的路径问题。          | boolean       | -           | no           | Android                             | No                    |
-|   startPosition<sup>6.13.0+</sup>   | 提供可选的起始播放位置，单位毫秒。                           | number        | -           | no           | Android  \| iOS \| web              | Yes                   |
-|     cropStart<sup>6.13.0+</sup>     | 为视频提供可选的 cropStart 和/或 cropEnd，单位毫秒。         | number        | -           | no           | Android  \| iOS                     | No                    |
-|      cropEnd<sup>6.13.0+</sup>      | 为视频提供可选的 cropStart 和/或 cropEnd，单位毫秒。         | number        | -           | no           | Android  \| iOS                     | No                    |
-| contentStartTime<sup>6.13.0+</sup>  | SSAI 内容的开始时间（毫秒），决定何时加载分辨率等视频信息。  | number        | -           | no           | Android                             | No                    |
-|     metadata<sup>6.13.0+</sup>      | 为视频提供可选的 title、subtitle、artist、imageUri 和/或 description。 | VideoMetadata | -           | no           | Android  \| iOS \| tvOS             | No                    |
-|        drm<sup>6.13.0+</sup>        | 用于配置 DRM。                                               | Drm           | -           | no           | Android  \| iOS \| visionOS \| tvOS | No                    |
+|   bufferConfig<sup>6.14.0+</sup>    | “bufferingStrategy” 与 “bufferConfig” 属性密切相关但作用不同。 | BufferConfig  | -           | no           | Android                             | No                    |
+| minLoadRetryCount<sup>6.14.0+</sup> | 仅说明设置该值可控制重试次数。                               | number        | -           | no           | Android                             | No                    |
+| isLocalAssetFile<sup>6.14.0+</sup>  | 主要解决 Android 平台播放本地视频文件时的路径问题。          | boolean       | -           | no           | Android                             | No                    |
+|   startPosition<sup>6.14.0+</sup>   | 提供可选的起始播放位置，单位毫秒。                           | number        | -           | no           | Android  \| iOS \| web              | Yes                   |
+|     cropStart<sup>6.14.0+</sup>     | 为视频提供可选的 cropStart 和/或 cropEnd，单位毫秒。         | number        | -           | no           | Android  \| iOS                     | No                    |
+|      cropEnd<sup>6.14.0+</sup>      | 为视频提供可选的 cropStart 和/或 cropEnd，单位毫秒。         | number        | -           | no           | Android  \| iOS                     | No                    |
+| contentStartTime<sup>6.14.0+</sup>  | SSAI 内容的开始时间（毫秒），决定何时加载分辨率等视频信息。  | number        | -           | no           | Android                             | No                    |
+|     metadata<sup>6.14.0+</sup>      | 为视频提供可选的 title、subtitle、artist、imageUri 和/或 description。 | VideoMetadata | -           | no           | Android  \| iOS \| tvOS             | No                    |
+|        drm<sup>6.14.0+</sup>        | 用于配置 DRM。                                               | Drm           | -           | no           | Android  \| iOS \| visionOS \| tvOS | No                    |
 
 
 
@@ -755,8 +755,8 @@ ohpm install
 | `onEnd`                                              | 播放到媒体末尾时触发的回调。                                 | function | No       | All                            | yes               |
 | `onError`                                            | 播放过程中发生错误时触发的回调。                             | function | No       | All                            | yes               |
 | `onBuffer`                                           | 播放器进入缓冲状态时触发的回调。                             | function | No       | Android, iOS                   | yes               |
-| `onPlaybackStalled`<sup>deprecated from 6.13.0</sup> | 对应 MediaPlayer 的 MEDIA_INFO_BUFFERING_START 事件。        | function | No       | Android MediaPlayer            | Yes               |
-| `onPlaybackResume`<sup>deprecated from 6.13.0</sup>  | 对应 MediaPlayer 的 MEDIA_INFO_BUFFERING_END 事件。          | function | No       | Android MediaPlayer            | Yes               |
+| `onPlaybackStalled`<sup>deprecated from 6.14.0</sup> | 对应 MediaPlayer 的 MEDIA_INFO_BUFFERING_START 事件。        | function | No       | Android MediaPlayer            | Yes               |
+| `onPlaybackResume`<sup>deprecated from 6.14.0</sup>  | 对应 MediaPlayer 的 MEDIA_INFO_BUFFERING_END 事件。          | function | No       | Android MediaPlayer            | Yes               |
 | `onAudioBecomingNoisy`                               | 音频输出因设备切换即将变得“嘈杂”时触发（如耳机拔出），建议在此暂停播放以避免扬声器突然响起。 | function | No       | All                            | No                |
 | `onBandwidthUpdate`                                  | 可用带宽发生变化时触发。                                     | function | No       | Android                        | No                |
 | `onExternalPlaybackChange`                           | 当前视频的外部播放模式变化时触发，常用于 Apple TV 连接或断开。 | function | No       | iOS                            | No                |
@@ -770,16 +770,16 @@ ohpm install
 | `onSeek`                                             | 完成一次 Seek 操作时触发。                                   | function | No       | All                            | partially         |
 | `onRestoreUserInterfaceForPictureInPictureStop`      | 对应 Apple 的 restoreUserInterfaceForPictureInPictureStopWithCompletionHandler，恢复界面后需调用 restoreUserInterfaceForPictureInPictureStopCompleted。 | function | No       | iOS                            | No                |
 | `onTimedMetadata`                                    | 定时元数据可用时触发。                                       | function | No       | All                            | No                |
-| onIdle<sup>6.13.0+</sup>                             | 播放器进入空闲状态（无缓冲与播放任务）时触发。               | function | No       | Android                        | Yes               |
-| onControlsVisibilityChange<sup>6.13.0+</sup>         | 播放器控件显示或隐藏时触发。                                 | function | No       | Android                        | Yes               |
-| onVolumeChange<sup>6.13.0+</sup>                     | 播放器音量发生变化时触发。                                   | function | No       | Android， iOS, visionOS ,  web | Yes               |
-| onReceiveAdEvent<sup>6.13.0+</sup>                   | IMA SDK 收到 AdEvent 时触发。                                | function | No       | Android, iOS                   | No                |
-| onPlaybackStateChanged<sup>6.13.0+</sup>             | 播放状态变化时触发。                                         | function | No       | Android, iOS , visionOS, web   | Yes               |
-| onAudioTracks<sup>6.13.0+</sup>                      | 可用音频轨道发生变化时触发。                                 | function | No       | Android， iOS                  | Yes               |
-| onTextTracks<sup>6.13.0+</sup>                       | 可用文本（字幕）轨道发生变化时触发。                         | function | No       | Android， iOS                  | No                |
-| onTextTrackDataChanged<sup>6.13.0+</sup>             | 新的字幕数据可用时触发。                                     | function | No       | Android， iOS                  | No                |
-| onVideoTracks<sup>6.13.0+</sup>                      | 视频轨道发生变化时触发。                                     | function | No       | Android                        | Yes               |
-| onAspectRatio<sup>6.13.0+</sup>                      | 视频宽高比发生变化时触发，便于同步 UI 布局。                 | function | No       | Android                        | Yes               |
+| onIdle<sup>6.14.0+</sup>                             | 播放器进入空闲状态（无缓冲与播放任务）时触发。               | function | No       | Android                        | Yes               |
+| onControlsVisibilityChange<sup>6.14.0+</sup>         | 播放器控件显示或隐藏时触发。                                 | function | No       | Android                        | Yes               |
+| onVolumeChange<sup>6.14.0+</sup>                     | 播放器音量发生变化时触发。                                   | function | No       | Android， iOS, visionOS ,  web | Yes               |
+| onReceiveAdEvent<sup>6.14.0+</sup>                   | IMA SDK 收到 AdEvent 时触发。                                | function | No       | Android, iOS                   | No                |
+| onPlaybackStateChanged<sup>6.14.0+</sup>             | 播放状态变化时触发。                                         | function | No       | Android, iOS , visionOS, web   | Yes               |
+| onAudioTracks<sup>6.14.0+</sup>                      | 可用音频轨道发生变化时触发。                                 | function | No       | Android， iOS                  | Yes               |
+| onTextTracks<sup>6.14.0+</sup>                       | 可用文本（字幕）轨道发生变化时触发。                         | function | No       | Android， iOS                  | No                |
+| onTextTrackDataChanged<sup>6.14.0+</sup>             | 新的字幕数据可用时触发。                                     | function | No       | Android， iOS                  | No                |
+| onVideoTracks<sup>6.14.0+</sup>                      | 视频轨道发生变化时触发。                                     | function | No       | Android                        | Yes               |
+| onAspectRatio<sup>6.14.0+</sup>                      | 视频宽高比发生变化时触发，便于同步 UI 布局。                 | function | No       | Android                        | Yes               |
 
 
 
@@ -797,19 +797,19 @@ ohpm install
 | `presentFullscreenPlayer()`                                  | 让播放器进入全屏模式。                                       | function | No       | All               | yes               |
 | `save()`                                                     | 将携带当前滤镜的视频保存到相册，返回 Promise。               | function | No       | iOS               | No                |
 | `restoreUserInterfaceForPictureInPictureStop()`              | 对应 Apple 的 restoreUserInterfaceForPictureInPictureStop 完成处理器，必须在调用 onRestoreUserInterfaceForPictureInPictureStop 之后执行。 | function | No       | iOS               | No                |
-| restoreUserInterfaceForPictureInPictureStopCompleted()<sup>6.13.0+</sup> | 必须在 onRestoreUserInterfaceForPictureInPictureStop 执行完毕后调用。 | function | No       | iOS               | No                |
-| resume()<sup>6.13.0+</sup>                                   | 恢复视频播放。                                               | function | No       | Android, iOS, web | Yes               |
-| pause()<sup>6.13.0+</sup>                                    | 暂停视频播放。                                               | function | No       | Android, iOS, web | Yes               |
-| setVolume()<sup>6.13.0+</sup>                                | 调整音量，行为与 volume 属性一致。                           | function | No       | Android, iOS, web | Yes               |
-| getCurrentPosition()<sup>6.13.0+</sup>                       | 返回当前播放位置（秒）。                                     | function | No       | Android, iOS, web | Yes               |
-| setFullScreen()<sup>6.13.0+</sup>                            | 切换全屏模式。                                               | function | No       | Android, iOS, web | Yes               |
-| setSource()<sup>6.13.0+</sup>                                | 动态更新媒体源。                                             | function | No       | Android, iOS      | Yes               |
-| enterPictureInPicture()<sup>6.13.0+</sup>                    | 进入画中画（PiP）模式。                                       | function | No       | Android, iOS, web | Yes               |
-| exitPictureInPicture()<sup>6.13.0+</sup>                     | 退出画中画（PiP）模式。                                      | function | No       | Android, iOS, web | Yes               |
-| nativeHtmlVideoRef()<sup>6.13.0+</sup>                       | 返回原生 HTML `<video>` 元素引用，可用于集成 hls.js、shaka、video.js 等三方库。 | function | No       | web               | No                |
-| getWidevineLevel()<sup>6.13.0+</sup>                         | 返回 Widevine DRM 级别。                                     | function | No       | Android           | No                |
-| isCodecSupported()<sup>6.13.0+</sup>                         | 检查指定的视频编码是否受支持。                               | function | No       | Android, web      | No                |
-| isHEVCSupported()<sup>6.13.0+</sup>                          | 检查是否支持 1920×1080 分辨率的 HEVC（H.265）。              | function | No       | Android           | No                |
+| restoreUserInterfaceForPictureInPictureStopCompleted()<sup>6.14.0+</sup> | 必须在 onRestoreUserInterfaceForPictureInPictureStop 执行完毕后调用。 | function | No       | iOS               | No                |
+| resume()<sup>6.14.0+</sup>                                   | 恢复视频播放。                                               | function | No       | Android, iOS, web | Yes               |
+| pause()<sup>6.14.0+</sup>                                    | 暂停视频播放。                                               | function | No       | Android, iOS, web | Yes               |
+| setVolume()<sup>6.14.0+</sup>                                | 调整音量，行为与 volume 属性一致。                           | function | No       | Android, iOS, web | Yes               |
+| getCurrentPosition()<sup>6.14.0+</sup>                       | 返回当前播放位置（秒）。                                     | function | No       | Android, iOS, web | Yes               |
+| setFullScreen()<sup>6.14.0+</sup>                            | 切换全屏模式。                                               | function | No       | Android, iOS, web | Yes               |
+| setSource()<sup>6.14.0+</sup>                                | 动态更新媒体源。                                             | function | No       | Android, iOS      | Yes               |
+| enterPictureInPicture()<sup>6.14.0+</sup>                    | 进入画中画（PiP）模式。                                       | function | No       | Android, iOS, web | Yes               |
+| exitPictureInPicture()<sup>6.14.0+</sup>                     | 退出画中画（PiP）模式。                                      | function | No       | Android, iOS, web | Yes               |
+| nativeHtmlVideoRef()<sup>6.14.0+</sup>                       | 返回原生 HTML `<video>` 元素引用，可用于集成 hls.js、shaka、video.js 等三方库。 | function | No       | web               | No                |
+| getWidevineLevel()<sup>6.14.0+</sup>                         | 返回 Widevine DRM 级别。                                     | function | No       | Android           | No                |
+| isCodecSupported()<sup>6.14.0+</sup>                         | 检查指定的视频编码是否受支持。                               | function | No       | Android, web      | No                |
+| isHEVCSupported()<sup>6.14.0+</sup>                          | 检查是否支持 1920×1080 分辨率的 HEVC（H.265）。              | function | No       | Android           | No                |
 
 
 
@@ -817,7 +817,10 @@ ohpm install
 
 - [ ] source 暂时只支持在线 URL 资源问题： [issue#34](https://github.com/react-native-oh-library/react-native-video/issues/34)。
 - [ ] react-native-video 部分属性和方法未实现 HarmonyOS 化： [issue#60](https://github.com/react-native-oh-library/react-native-video/issues/60)。
-- [ ] V6.13.0原库部分接口在HarmonyOS中没有对应属性或接口支持： [issue#153](https://github.com/react-native-oh-library/react-native-video/issues/153)。
+- [ ] V6.14.0原库部分接口在HarmonyOS中没有对应属性或接口支持： [issue#153](https://github.com/react-native-oh-library/react-native-video/issues/153)。
+- [ ] V6.14.0原库部分接口在HarmonyOS中没有对应属性或接口支持： [issue#1](https://gitcode.com/openharmony-sig/rntpc_react-native-video/issues/1)。
+- [ ] V6.14.0原库部分属性在HarmonyOS中没有对应属性或接口支持： [issue#2](https://gitcode.com/openharmony-sig/rntpc_react-native-video/issues/2)。
+- [ ] V6.14.0 鸿蒙化支持onSeek，但在V5.2.1未鸿蒙化。
 
 ## 其他
 

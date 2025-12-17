@@ -31,12 +31,20 @@
 #### **npm**
 
 ```bash
+# V7.8.4
+npm install @react-native-oh-tpl/camera-roll
+
+# V7.10.1
 npm install @react-native-ohos/camera-roll
 ```
 
 #### **yarn**
 
 ```bash
+# V7.8.4
+yarn add @react-native-oh-tpl/camera-roll
+
+# V7.10.1
 yarn add @react-native-ohos/camera-roll
 ```
 
@@ -104,6 +112,17 @@ Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_nati
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
+
+- V7.8.4
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/camera-roll": "file:../../node_modules/@react-native-oh-tpl/camera-roll/harmony/camera_roll.har"
+  }
+```
+
+- V7.10.1
 
 ```json
 "dependencies": {
@@ -192,6 +211,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
+// V7.8.4
++ import { CameraRollPackage } from '@react-native-oh-tpl/camera-roll/ts';
+
+// V7.10.1
 + import { CameraRollPackage } from '@react-native-ohos/camera-roll/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
