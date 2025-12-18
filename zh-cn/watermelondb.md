@@ -317,36 +317,96 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                     | Description                | Type     | Required | Platform    | HarmonyOS Support |
-| ------------------------ | -------------------------- | -------- | -------- | ----------- | ----------------- |
-| pipe                     | 对查询结果进行链式转换操作 | function | no       | iOS/Android | yes               |
-| fetch()                 | 立即执行查询获取结果               | function | no       | iOS/Android | yes               |
-| then         |支持Promise链式调用查询结果                  | function | no       | iOS/Android | yes               |
-|observe            |监听查询结果的实时变化                  | function | no       | iOS/Android | yes               |
-| observeWithColumns| 监听特定字段变化的查询结果              | function | no       | iOS/Android | yes               |
-| fetchCount| 获取查询结果的数量统计               | function | no       | iOS/Android | yes               |
-| get count| 获取查询结果总数              | function | no       | iOS/Android | yes               |
-| observeCount| 监听查询结果数量的变化               | function | no       | iOS/Android | yes               |
-| fetchIds| 获取查询结果的ID列表   | function | no       | iOS/Android | yes               |
-| unsafeFetchRaw                  | 不安全地获取原始查询数据           | function | no       | iOS/Android | yes               |
-| experimentalSubscribe| 实验性查询订阅功能        | function | no       | iOS/Android | yes               |
-| experimentalSubscribeWithColumns| 实验性字段变化订阅             | function | no       | Android     | yes                |
-| experimentalSubscribeToCount| 实验性数量变化订阅           | function | no       | Android     | yes               |
-| markAllAsDeleted| 标记所有查询结果为软删除          | function | no       | Android     | yes               |
-| destroyAllPermanently| 永久删除所有查询结果                   | string   | no       | function | yes               |
-| get modelClass|获取查询对应的模型类             | function | no       | iOS/Android | yes               |
-|get table| 获取查询的主表名称         | function | no       | iOS/Android | yes               |
-|get secondaryTables| 获取查询涉及的关联表         | function | no       | iOS/Android | yes               |
-|get allTables| 获取查询所有相关表           | function | no       | Android     | yes                |
-| get associations| 获取查询的关联关系           | function | no       | Android     | yes                |
-| serialize| 序列化查询为可传输格式                  | string   | no       | function | yes              |
-| tableName| 定义数据库表的名称             | function | no       | iOS/Android | yes               |
-|columnName| 定义数据库字段的名称            | function | no       | iOS/Android | yes               |
-|appSchema| 定义整个应用数据库的结构模式      | function | no       | iOS/Android | yes               |
-|validateColumnsSchema| 验证字段模式定义的合法性            | function | no       | Android     | yes              |
-| tableSchema| 定义单个数据表的结构和字段配置          | function | no       | Android     |yes               |
+| Name                             | Description                    | Type     | Required | Platform    | HarmonyOS Support |
+| -------------------------------- | ------------------------------ | -------- | -------- | ----------- | ----------------- |
+|Collection类                           |   | |   | |            |
+| db                            | 获取该集合所属的数据库实例引用    | function | no       | iOS/Android | yes               |
+| find                         | 根据指定条件查询集合中匹配的记录           | function | no       | iOS/Android | yes               |
+| findAndObserve                             | 查询记录并建立响应式观察以监听数据变更    | function | no       | iOS/Android | yes               |
+| create                          |在集合中创建并保存新纪录         | function | no       | iOS/Android | yes               |
+|prepareCreate               | 预创建记录对象但不立即持久化到数据库     | function | no       | iOS/Android | yes               |
+| prepareCreateFromDirtyRaw               | 从原始未经验证的数据预创建记录对象         | function | no       | iOS/Android | yes               |
+| disposableFromDirtyRaw                         | 基于原始脏数据创建一次性使用的临时记录            | function | no       | iOS/Android | yes               |
+| table| 获取该集合对应的数据库表名称         | function | no       | iOS/Android | yes               |
+| schema                        | 获取该集合对应的数据表结构定义          | function | no       | iOS/Android | yes               |
+| experimentalSubscribe| 订阅集合级别的数据变更通知       | function | no       | iOS/Android | yes               |
+| Database类|      |  |     |  |             |
+| get            | 根据模型类型和ID从数据库获取特定记录          | function | no       | iOS/Android | yes               |
+| localStorage| 获取数据库的本地存储适配器用于键值对数据             | function | no       | Android     | yes               | |batch     | 创建批量操作以高效执行多个数据库写入             | function | no       | Android     | yes               |
+| write                 | 在写入十五中执行数据库修改操作       | function | no       | Android     | yes               |
+|read          | 在只读事务中执行数据库查询操作          | string   | no       | function    | yes               |
+| action                   | 执行需要读写权限的数据库动作          | function | no       | iOS/Android | yes               |
+|withChangesForTables                    | 创建监听指定表数据变更的观察者             | function | no       | iOS/Android | yes               |
+| experimentalSubscribe            | 订阅数据库级别的变更通知         | function | no       | iOS/Android | yes               |
+| unsafeResetDatabase                    | 完全重置数据库并清除所有数据             | function | no       | Android     | yes               |
+| _ensurelnWtiter                | 获取查询的关联关系             | function | no       | Android     | yes               |
+| _fataError                     | 序列化查询为可传输格式         | string   | no       | function    | yes               |
+| Relation类                    | 序列化查询为可传输格式         | string   | no       | function    | yes|
+|get id                        | 定义数据库表的名称             | function | no       | iOS/Android | yes               |
+| set id                       | 定义数据库字段的名称           | function | no       | iOS/Android | yes               |
+| fetch                      | 定义整个应用数据库的结构模式   | function | no       | iOS/Android | yes               |
+| then            | 验证字段模式定义的合法性       | function | no       | Android     | yes               |
+| set                      | 定义单个数据表的结构和字段配置 | function | no       | Android     | yes               |
+| observe                    | 定义单个数据表的结构和字段配置 | function | no       | Android     | yes               |
+| Model类                    |  |  |       |      |               |
+| associations                             | 对查询结果进行链式转换操作     | function | no       | iOS/Android | yes               |
+| prepareMarkAsDeleted                        | 立即执行查询获取结果           | function | no       | iOS/Android | yes               |
+| _getChanges                           | 支持Promise链式调用查询结果    | function | no       | iOS/Android | yes               |
+| observe                          | 监听查询结果的实时变化         | function | no       | iOS/Android | yes               |
+| observeWithColumns               | 监听特定字段变化的查询结果     | function | no       | iOS/Android | yes               |
+| fetchCount                       | 获取查询结果的数量统计         | function | no       | iOS/Android | yes               |
+| get count                        | 获取查询结果总数               | function | no       | iOS/Android | yes               |
+| observeCount                     | 监听查询结果数量的变化         | function | no       | iOS/Android | yes               |
+| fetchIds                         | 获取查询结果的ID列表           | function | no       | iOS/Android | yes               |
+| unsafeFetchRaw                   | 不安全地获取原始查询数据       | function | no       | iOS/Android | yes               |
+| experimentalSubscribe            | 实验性查询订阅功能             | function | no       | iOS/Android | yes               |
+| experimentalSubscribeWithColumns | 实验性字段变化订阅             | function | no       | Android     | yes               |
+| experimentalSubscribeToCount     | 实验性数量变化订阅             | function | no       | Android     | yes               |
+| markAllAsDeleted                 | 标记所有查询结果为软删除       | function | no       | Android     | yes               |
+| destroyAllPermanently            | 永久删除所有查询结果           | string   | no       | function    | yes               |
+| get modelClass                   | 获取查询对应的模型类           | function | no       | iOS/Android | yes               |
+| get table                        | 获取查询的主表名称             | function | no       | iOS/Android | yes               |
+| get secondaryTables              | 获取查询涉及的关联表           | function | no       | iOS/Android | yes               |
+| get allTables                    | 获取查询所有相关表             | function | no       | Android     | yes               |
+| get associations                 | 获取查询的关联关系             | function | no       | Android     | yes               |
+| serialize                        | 序列化查询为可传输格式         | string   | no       | function    | yes               |
+| tableName                        | 定义数据库表的名称             | function | no       | iOS/Android | yes               |
+| columnName                       | 定义数据库字段的名称           | function | no       | iOS/Android | yes               |
+| appSchema                        | 定义整个应用数据库的结构模式   | function | no       | iOS/Android | yes               |
+| validateColumnsSchema            | 验证字段模式定义的合法性       | function | no       | Android     | yes               |
+| tableSchema                      | 定义单个数据表的结构和字段配置 | function | no       | Android     | yes               |
+| Query类                     |  |  |       |      |               |
+| pipe                             | 对查询结果进行链式转换操作     | function | no       | iOS/Android | yes               |
+| fetch()                          | 立即执行查询获取结果           | function | no       | iOS/Android | yes               |
+| then                             | 支持Promise链式调用查询结果    | function | no       | iOS/Android | yes               |
+| observe                          | 监听查询结果的实时变化         | function | no       | iOS/Android | yes               |
+| observeWithColumns               | 监听特定字段变化的查询结果     | function | no       | iOS/Android | yes               |
+| fetchCount                       | 获取查询结果的数量统计         | function | no       | iOS/Android | yes               |
+| get count                        | 获取查询结果总数               | function | no       | iOS/Android | yes               |
+| observeCount                     | 监听查询结果数量的变化         | function | no       | iOS/Android | yes               |
+| fetchIds                         | 获取查询结果的ID列表           | function | no       | iOS/Android | yes               |
+| unsafeFetchRaw                   | 不安全地获取原始查询数据       | function | no       | iOS/Android | yes               |
+| experimentalSubscribe            | 实验性查询订阅功能             | function | no       | iOS/Android | yes               |
+| experimentalSubscribeWithColumns | 实验性字段变化订阅             | function | no       | iOS/Android    | yes               |
+| experimentalSubscribeToCount     | 实验性数量变化订阅             | function | no       | iOS/Android     | yes               |
+| markAllAsDeleted                 | 标记所有查询结果为软删除       | function | no       | iOS/Android     | yes               |
+| destroyAllPermanently            | 永久删除所有查询结果           |function   | no       | iOS/Android    | yes               |
+| get modelClass                   | 获取查询对应的模型类           | function | no       | iOS/Android | yes               |
+| get table                        | 获取查询的主表名称             | function | no       | iOS/Android | yes               |
+| get secondaryTables              | 获取查询涉及的关联表           | function | no       | iOS/Android | yes               |
+| get allTables                    | 获取查询所有相关表             | function | no       | iOS/Android     | yes               |
+| get associations                 | 获取查询的关联关系             | function | no       | iOS/Android     | yes               |
+| serialize                        | 序列化查询为可传输格式         | function   | no       | iOS/Android    | yes               |
+|Schema类| 
+| tableName                        | 定义数据库表的名称             | function | no       | iOS/Android | yes               |
+| columnName                       | 定义数据库字段的名称           | function | no       | iOS/Android | yes               |
+| appSchema                        | 定义整个应用数据库的结构模式   | function | no       | iOS/Android | yes               |
+| validateColumnsSchema            | 验证字段模式定义的合法性       | function | no       |iOS/Android     | yes               |
+| tableSchema                      | 定义单个数据表的结构和字段配置 | function | no       | iOS/Android     | yes               |
 
-## 5.遗留问题
+## 
+
+5.遗留问题
 
 - [ ] onFacesDetected能力无法实现 [issue#1](https://github.com/react-native-oh-library/react-native-camera/issues/8)
 
