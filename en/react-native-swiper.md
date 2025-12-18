@@ -18,10 +18,10 @@
 > 
 >Please check the Release information for the corresponding version on the Releases page of the third-party library:
 
-| Third-Party Library Version | Release Information                                                                                                                           | Supported RN Versions           | 
-| --------------------------- |-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|
-| 1.6.1 @deprecated           | [@react-native-oh-tpl/react-native-swiper Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases)      | 0.72(deprecated)                |
-| 1.6.1                       | [@react-native-ohos/react-native-swiper](https://github.com/react-native-oh-library/react-native-swiper/releases)                             | 0.72/0.77                       |
+| Third-Party Library Version | Release Information                                                                                                                           | Supported RN Versions | 
+| --------------------------- |-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------|
+| 1.6.1 @deprecated           | [@react-native-oh-tpl/react-native-swiper Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases)      | 0.72                |
+| 1.6.1                       | [@react-native-ohos/react-native-swiper](https://github.com/react-native-oh-library/react-native-swiper/releases)                             | 0.72/0.77           |
 
 ## Installation and Usage
 
