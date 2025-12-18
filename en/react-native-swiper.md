@@ -1,13 +1,4 @@
-Please check the version information matching the Release at the corresponding Releases page of the third-party library:
-
-| Third-party library version | Release information                                                                                                       | Supported RN version |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| 1.6.1                       | [@react-native-oh-tpl/react-native-swiper Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72                 |
-| 1.6.1                       | [@react-native-ohos/react-native-swiper]()                                                                                   | 0.77                 |
-
-For older versions not published to npm, please refer to the [Installation Guide](https://zh-cn/tgz-usage.md) to install the tgz package.
-
-Navigate to your project directory and enter the following command:> Template version: v0.2.2
+> Template version: v0.2.2
 
 <p align="center">
   <h1 align="center"> <code>@react-native-oh-tpl/react-native-swiper</code> </h1>
@@ -21,7 +12,16 @@ Navigate to your project directory and enter the following command:> Template ve
     </a>
 </p>
 
+
 > [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-swiper)
+> 
+> 
+>Please check the Release information for the corresponding version on the Releases page of the third-party library:
+
+| Third-Party Library Version | Release Information                                                                                                                           | Supported RN Versions           | 
+| --------------------------- |-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|
+| 1.6.1 @deprecated           | [@react-native-oh-tpl/react-native-swiper Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases)      | 0.72(deprecated)                |
+| 1.6.1                       | [@react-native-ohos/react-native-swiper](https://github.com/react-native-oh-library/react-native-swiper/releases)                             | 0.72/0.77                       |
 
 ## Installation and Usage
 
@@ -30,21 +30,13 @@ Navigate to your project directory and enter the following command:> Template ve
 #### **npm**
 
 ```bash
-# V1.6.1
-npm i @react-native-oh-tpl/react-native-swiper --save
-
-# V1.6.1 
 npm i @react-native-ohos/react-native-swiper --save
 ```
 
 #### **yarn**
 
 ```bash
-# V1.6.1
-npm i @react-native-oh-tpl/react-native-swiper --save
-
-# V1.6.1 
-npm i @react-native-ohos/react-native-swiper --save
+yarn add @react-native-ohos/react-native-swiper
 ```
 
 <!-- tabs:end -->
@@ -109,14 +101,11 @@ AppRegistry.registerComponent("myproject", () => SwiperComponent);
 
 ### Compatibility
 
-Please check the version information matching the Release at the corresponding Releases page of the third-party library:
+This document is verified based on the following versions:
 
-| Third-party library version | Release information                                                                                                       | Supported RN version |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| 1.6.1                       | [@react-native-oh-tpl/react-native-swiper Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72                 |
-| 1.6.1                       | [@react-native-ohos/react-native-swiper]()                                                                                   | 0.77                 |
-
-For older versions not published to npm, please refer to the [Installation Guide](https://zh-cn/tgz-usage.md) to install the tgz package.
+1. RNOH: 0.72.13; SDK: HarmonyOS NEXT Developer Preview1; IDE: DevEco Studio 4.1.3.500; ROM: 2.0.0.58;
+2. RNOH: 0.72.33; SDK: OpenHarmony 5.0.0.71 (API Version 12 Release); IDE: DevEco Studio 5.0.3.900; ROM: NEXT.0.0.71;
+3. RNOH：0.77.18; SDK：OpenHarmony 6.0.0.47(API Version 20 Release); IDE：DevEco Studio 6.0.0.47 Releas; 5.1.1.45（SP1C00E45R4P4）;
 
 ## Properties
 
@@ -145,7 +134,7 @@ For older versions not published to npm, please refer to the [Installation Guide
 | containerStyle    | See default container style in source.                       |  `style`  |          {...}          | All      | YES               |
 | loadMinimal       | Only load current index slide, `loadMinimalSize` slides before and after. |  `bool`   |          false          | All      | YES               |
 | loadMinimalSize   | see `loadMinimal`                                            | `number`  |            1            | All      | YES               |
-| loadMinimalLoader | Custom loader to display when slides aren't loaded           | `element` | `` | All      | YES               |
+| loadMinimalLoader | Custom loader to display when slides aren't loaded           | `element` | `<ActivityIndicator />` | All      | YES               |
 
 #### Pagination
 
@@ -154,8 +143,8 @@ For older versions not published to npm, please refer to the [Installation Guide
 | showsPagination  | Set to `true` make pagination visible.                       |   `bool`   |                             true                             | All      | YES               |
 | paginationStyle  | Custom styles will merge with the default styles.            |  `style`   |                            {...}                             | All      | YES               |
 | renderPagination | Complete control how to render pagination with three params (`index`, `total`, `context`) ref to `this.state.index` / `this.state.total` / `this`, For example: show numbers instead of dots. | `function` |                              -                               | All      | YES               |
-| dot              | Allow custom the dot element.                                | `element`  | `` | All      | YES               |
-| activeDot        | Allow custom the active-dot element.                         | `element`  | `` | All      | YES               |
+| dot              | Allow custom the dot element.                                | `element`  | `<View style={{backgroundColor:'rgba(0,0,0,.2)', width: 8, height: 8,borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               |
+| activeDot        | Allow custom the active-dot element.                         | `element`  | `<View style={{backgroundColor: '#007aff', width: 8, height: 8, borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               |
 | dotStyle         | Allow custom the dot element.                                |  `object`  |                              -                               | All      | YES               |
 | dotColor         | Allow custom the dot element.                                |  `string`  |                              -                               | All      | YES               |
 | activeDotColor   | Allow custom the active-dot element.                         |  `string`  |                              -                               | All      | YES               |
@@ -175,15 +164,15 @@ For older versions not published to npm, please refer to the [Installation Guide
 | :----------------- | :----------------------------------------------------------: | :-------: | :------------------------------------------ | -------- | ----------------- | ------ |
 | showsButtons       |                             true                             |  `bool`   | Set to `true` make control buttons visible. | All      | YES               | --     |
 | buttonWrapperStyle | `{backgroundColor: 'transparent', flexDirection: 'row', position: 'absolute', top: 0, left: 0, flex: 1, paddingHorizontal: 10, paddingVertical: 10, justifyContent: 'space-between', alignItems: 'center'}` |  `style`  | Custom styles.                              | All      | YES               | --     |
-| nextButton         |          `›`          | `element` | Allow custom the next button.               | All      | YES               | --     |
-| prevButton         |          `‹`          | `element` | Allow custom the prev button.               | All      | YES               | --     |
+| nextButton         |          `<Text style={styles.buttonText}>›</Text>`          | `element` | Allow custom the next button.               | All      | YES               | --     |
+| prevButton         |          `<Text style={styles.buttonText}>‹</Text>`          | `element` | Allow custom the prev button.               | All      | YES               | --     |
 
 #### Props of Children
 
 | Name  | Description                                                  |   Type    |               Default                | platform | HarmonyOS Support |
 | :---- | :----------------------------------------------------------- | :-------: | :----------------------------------: | -------- | ----------------- |
 | style | Custom styles will merge with the default styles.            |  `style`  |                {...}                 | All      | YES               |
-| title | If this parameter is not specified, will not render the title. | `element` | {...} | All      | YES               |
+| title | If this parameter is not specified, will not render the title. | `element` | {<Text numberOfLines={1}>...</Text>} | All      | YES               |
 
 #### Basic props of `<ScrollView />`
 
@@ -251,4 +240,3 @@ var swiper = React.createClass({
 ### License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/leecade/react-native-swiper/blob/master/LICENSE).
-
