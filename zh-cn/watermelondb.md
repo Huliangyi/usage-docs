@@ -333,7 +333,7 @@ ohpm install
 | Database类|      |  |     |  |             |
 | get            | 根据模型类型和ID从数据库获取特定记录          | function | no       | iOS/Android | yes               |
 | localStorage| 获取数据库的本地存储适配器用于键值对数据             | function | no       |  iOS/Android| yes               |
-|batch     | 创建批量操作以高效执行多个数据库写入             | function | no       | Android     | yes               |
+|batch     | 创建批量操作以高效执行多个数据库写入             | function | no       | iOS/Android     | yes               |
 | write                 | 在写入十五中执行数据库修改操作       | function | no       |  iOS/Android| yes               |
 |read          | 在只读事务中执行数据库查询操作          | function | no       |  iOS/Android| yes               |
 | action                   | 执行需要读写权限的数据库动作          | function | no       | iOS/Android | yes               |
@@ -346,37 +346,37 @@ ohpm install
 |get id                        | 获取关联目标模型的唯一标识符            | function | no       | iOS/Android | yes               |
 | set id                       | 设置关联目标模型的标识符值           | function | no       | iOS/Android | yes               |
 | fetch                      | 异步获取关联记录的完整数据承诺   | function | no       | iOS/Android | yes               |
-| then            | 支持Promise链式调用，处理异步获取的关联数据       | function | no       | Android     | yes               |
-| set                      |建立与另一个模型实例的关联关系 | function | no       | Android     | yes               |
-| observe                    | 监听关联模型数据的实时变化 | function | no       | Android     | yes               |
+| then            | 支持Promise链式调用，处理异步获取的关联数据       | function | no       | iOS/Android     | yes               |
+| set                      |建立与另一个模型实例的关联关系 | function | no       | iOS/Android    | yes               |
+| observe                    | 监听关联模型数据的实时变化 | function | no       | iOS/Android    | yes               |
 | Model类                    |  |  |       |      |               |
 | associations                             | 定义模型与其他数据表之间的关联关系映射     | function | no       | iOS/Android | yes               |
 | prepareMarkAsDeleted                        | 标记为删除状态           | function | no       | iOS/Android | yes               |
 | _getChanges                           | 获取模型变更观察对象   | function | no       | iOS/Android | yes               |
-|                          | 获取实例的唯一标识符         | function | no       | iOS/Android | yes               |
-|               |获取数据同步状态     | function | no       | iOS/Android | yes               |
-|                        | 更新模型并立即提交         | function | no       | iOS/Android | yes               |
-|                         | 准备更新             | function | no       | iOS/Android | yes               |
-|                    | 准备永久销毁但不执行         | function | no       | iOS/Android | yes               |
-|                         | 删除模型并提交           | function | no       | iOS/Android | yes               |
-|                   | 永久删除模型记录    | function | no       | iOS/Android | yes               |
-|            | 软删除功能            | function | no       | iOS/Android | yes               |
-|  |永久删除功能             | function | no       | iOS/Android| yes               |
-|      |监听模型数据变化            | function | no       | iOS/Android| yes               |
-|                  | 获取所属数据集合      | function | no       | iOS/Android| yes               |
-|             | 获取所有集合映射       | function | no       | iOS/Android| yes               |
-|                   |获取数据库实例        | function | no       | iOS/Android | yes               |
-|                       | 获取数据库实例            | function | no       | iOS/Android | yes               |
-|               | 返回自身实例          | function | no       | iOS/Android | yes               |
-|                     | 在写入线程执行操作             | function | no       | iOS/Android| yes               |
-|                | 在读取线程执行查询           | function | no       | iOS/Android| yes               |
-|                       |在事务中执行子操作      | function | no       | iOS/Android| yes               |
-|                         | 获取对应数据表名             | function | no       | iOS/Android | yes               |
-|                       | 准备创建模型           | function | no       | iOS/Android | yes               |
-|                        | 从脏数据创建模型   | function | no       | iOS/Android | yes               |
-|             | 创建一次性模型      | function | no       | iOS/Android| yes               |
-|                      | 实验性订阅模型变更 | function | no       | iOS/Android| yes               |
-|                        | 内部通知模型变更   | function | no       | iOS/Android | yes               |
+| get id                         | 获取实例的唯一标识符         | function | no       | iOS/Android | yes               |
+|          get syncStatus     |获取数据同步状态     | function | no       | iOS/Android | yes               |
+|  update                      | 更新模型并立即提交         | function | no       | iOS/Android | yes               |
+|             prepareUpdate            | 准备更新             | function | no       | iOS/Android | yes               |
+| prepareDestroyPermanently                   | 准备永久销毁但不执行         | function | no       | iOS/Android | yes               |
+|  markAsDeleted                       | 删除模型并提交           | function | no       | iOS/Android | yes               |
+|      destroyPermanently             | 永久删除模型记录    | function | no       | iOS/Android | yes               |
+|  experimentalMarkAsDeleted           | 软删除功能            | function | no       | iOS/Android | yes               |
+|  experimentalDestroyPermanently |永久删除功能             | function | no       | iOS/Android| yes               |
+| observe     |监听模型数据变化            | function | no       | iOS/Android| yes               |
+| collection                 | 获取所属数据集合      | function | no       | iOS/Android| yes               |
+|  get collections           | 获取所有集合映射       | function | no       | iOS/Android| yes               |
+|   get database                |获取数据库实例        | function | no       | iOS/Android | yes               |
+|    get db                   | 获取数据库实例            | function | no       | iOS/Android | yes               |
+|get asModel               | 返回自身实例          | function | no       | iOS/Android | yes               |
+|callWriter                     | 在写入线程执行操作             | function | no       | iOS/Android| yes               |
+| callReader               | 在读取线程执行查询           | function | no       | iOS/Android| yes               |
+|    subAction                   |在事务中执行子操作      | function | no       | iOS/Android| yes               |
+|  get table                      | 获取对应数据表名             | function | no       | iOS/Android | yes               |
+| prepareCreate                      | 准备创建模型           | function | no       | iOS/Android | yes               |
+|  _prepareCreateFromDirtyRaw                        | 从脏数据创建模型   | function | no       | iOS/Android | yes               |
+| _disposableFromDirtyRaw            | 创建一次性模型      | function | no       | iOS/Android| yes               |
+|   experimentalSubscribe                   | 实验性订阅模型变更 | function | no       | iOS/Android| yes               |
+|    _notifyChanged                    | 内部通知模型变更   | function | no       | iOS/Android | yes               |
 | _notifyDestroyed                        | 内部通知模型销毁   | function | no       | iOS/Android | yes               |
 | _getRaw                        | 内部获取原始字段值   | function | no       | iOS/Android | yes               |
 | _setRaw                      | 内部设置字段值并标记变更  | function | no       | iOS/Android | yes               |
