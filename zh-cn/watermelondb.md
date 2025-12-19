@@ -19,13 +19,13 @@
 #### **npm**
 
 ```bash
-npm install 
+npm install
 ```
 
 #### **yarn**
 
 ```bash
-yarn add 
+yarn add
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -734,7 +734,7 @@ ohpm install
 | get                                           | 根据模型类型和 ID 从数据库获取特定记录        | function | no       | iOS/Android | yes               |
 | localStorage                                  | 获取数据库的本地存储适配器用于键值对数据      | function | no       | iOS/Android | yes               |
 | batch                                         | 创建批量操作以高效执行多个数据库写入          | function | no       | iOS/Android | yes               |
-| write                                         | 在写入十五中执行数据库修改操作                | function | no       | iOS/Android | yes               |
+| write                                         | 在写入事务中执行数据库修改操作                | function | no       | iOS/Android | yes               |
 | read                                          | 在只读事务中执行数据库查询操作                | function | no       | iOS/Android | yes               |
 | action                                        | 执行需要读写权限的数据库动作                  | function | no       | iOS/Android | yes               |
 | withChangesForTables                          | 创建监听指定表数据变更的观察者                | function | no       | iOS/Android | yes               |
@@ -824,3 +824,4 @@ ohpm install
 ## 7.开源协议
 
 本项目基于 [MIT License (MIT)](https://github.com/Nozbe/WatermelonDB/blob/master/LICENSE) ，请自由地享受和参与开源。
+
