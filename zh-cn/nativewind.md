@@ -79,7 +79,7 @@ module.exports = {
 /** @type {import('tailwindcss').Config} */
 module.exports = {
 + content: ["./src/*.{js,jsx,ts,tsx}"],
-+ presets: [require("@react-native-oh-tpl/nativewind/preset")],
++ presets: [require("@react-native-ohos/nativewind/preset")],
   theme: {
     extend: {},
   },
@@ -102,8 +102,8 @@ module.exports = {
 
 ```diff
 module.exports = {
-- plugins: [],
-+ plugins: ["@react-native-ohos/nativewind/babel"],
+- presets: ['module:metro-react-native-babel-preset'],
++ presets: ['module:metro-react-native-babel-preset','@react-native-ohos/nativewind/babel'],
 };
 ```
 
@@ -122,7 +122,7 @@ const config = getDefaultConfig(__dirname)
 + module.exports = withNativeWind(config, { input: './global.css' })
 ```
 
-#### 创建CSS文件 global.css
+#### 在工程根目录创建CSS文件 global.css
 
 > [!TIP] V4.1.24 创建CSS文件 global.css。
 
