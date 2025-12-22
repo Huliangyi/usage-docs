@@ -888,7 +888,6 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
-+  ${IMAGE_CROP_PICKER_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
