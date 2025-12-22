@@ -734,12 +734,12 @@ ohpm install
 **Database 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| get<T extends Model>                                           | 根据模型类型和 ID 从数据库获取特定记录        | function | no       | iOS/Android | yes               |
+| get&lt;T extends Model&gt;                                            | 根据模型类型和 ID 从数据库获取特定记录        | function | no       | iOS/Android | yes               |
 | localStorage                                  | 获取数据库的本地存储适配器用于键值对数据      | function | no       | iOS/Android | yes               |
 | batch                                         | 创建批量操作以高效执行多个数据库写入          | function | no       | iOS/Android | yes               |
-| write<T>                                         | 在写入事务中执行数据库修改操作                | function | no       | iOS/Android | yes               |
-| read<T>                                          | 在只读事务中执行数据库查询操作                | function | no       | iOS/Android | yes               |
-| action<T>                                        | 执行需要读写权限的数据库动作                  | function | no       | iOS/Android | yes               |
+| write&lt;T&gt;                                        | 在写入事务中执行数据库修改操作                | function | no       | iOS/Android | yes               |
+| read&lt;T&gt;                                         | 在只读事务中执行数据库查询操作                | function | no       | iOS/Android | yes               |
+| action&lt;T&gt;                                       | 执行需要读写权限的数据库动作                  | function | no       | iOS/Android | yes               |
 | withChangesForTables                          | 创建监听指定表数据变更的观察者                | function | no       | iOS/Android | yes               |
 | experimentalSubscribe                         | 订阅数据库级别的变更通知                      | function | no       | iOS/Android | yes               |
 | unsafeResetDatabase                           | 完全重置数据库并清除所有数据                  | function | no       | iOS/Android | yes               |
@@ -752,7 +752,7 @@ ohpm install
 | get id                                        | 获取关联目标模型的唯一标识符                  | function | no       | iOS/Android | yes               |
 | set id                                        | 设置关联目标模型的标识符值                    | function | no       | iOS/Android | yes               |
 | fetch                                         | 异步获取关联记录的完整数据承诺                | function | no       | iOS/Android | yes               |
-| then<U>                                           | 支持 Promise 链式调用，处理异步获取的关联数据 | function | no       | iOS/Android | yes               |
+| then&lt;U&gt;                                            | 支持 Promise 链式调用，处理异步获取的关联数据 | function | no       | iOS/Android | yes               |
 | set                                           | 建立与另一个模型实例的关联关系                | function | no       | iOS/Android | yes               |
 | observe                                       | 监听关联模型数据的实时变化                    | function | no       | iOS/Android | yes               |
 
@@ -777,9 +777,9 @@ ohpm install
 | get database                                  | 获取数据库实例                                | function | no       | iOS/Android | yes               |
 | get db                                        | 获取数据库实例                                | function | no       | iOS/Android | yes               |
 | get asModel                                   | 返回自身实例                                  | function | no       | iOS/Android | yes               |
-| callWriter<T>                                    | 在写入线程执行操作                            | function | no       | iOS/Android | yes               |
-| callReader<T>                                    | 在读取线程执行查询                            | function | no       | iOS/Android | yes               |
-| subAction<T>                                     | 在事务中执行子操作                            | function | no       | iOS/Android | yes               |
+| callWriter&lt;T&gt;                                   | 在写入线程执行操作                            | function | no       | iOS/Android | yes               |
+| callReader&lt;T&gt;                                   | 在读取线程执行查询                            | function | no       | iOS/Android | yes               |
+| subAction&lt;T&gt;                                    | 在事务中执行子操作                            | function | no       | iOS/Android | yes               |
 | get table                                     | 获取对应数据表名                              | function | no       | iOS/Android | yes               |
 | prepareCreate                                 | 准备创建模型                                  | function | no       | iOS/Android | yes               |
 | \_prepareCreateFromDirtyRaw                   | 从脏数据创建模型                              | function | no       | iOS/Android | yes               |
@@ -796,9 +796,9 @@ ohpm install
 **Query 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| pipe<T>                                          | 对查询结果进行链式转换操作                    | function | no       | iOS/Android | yes               |
+| pipe&lt;T&gt;                                         | 对查询结果进行链式转换操作                    | function | no       | iOS/Android | yes               |
 | fetch                                         | 立即执行查询获取结果                          | function | no       | iOS/Android | yes               |
-| then<U>                                          | 支持 Promise 链式调用查询结果                 | function | no       | iOS/Android | yes               |
+| then&lt;U&gt;                                           | 支持 Promise 链式调用查询结果                 | function | no       | iOS/Android | yes               |
 | observe                                       | 监听查询结果的实时变化                        | function | no       | iOS/Android | yes               |
 | observeWithColumns                            | 监听特定字段变化的查询结果                    | function | no       | iOS/Android | yes               |
 | fetchCount                                    | 获取查询结果的数量统计                        | function | no       | iOS/Android | yes               |
@@ -821,7 +821,7 @@ ohpm install
 **Schema 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| tableName<T extends Model>                                     | 定义数据库表的名称                            | function | no       | iOS/Android | yes               |
+| tableName&lt;T extends Model&gt;                                      | 定义数据库表的名称                            | function | no       | iOS/Android | yes               |
 | columnName                                    | 定义数据库字段的名称                          | function | no       | iOS/Android | yes               |
 | appSchema                                     | 定义整个应用数据库的结构模式                  | function | no       | iOS/Android | yes               |
 | validateColumnsSchema                         | 验证字段模式定义的合法性                      | function | no       | iOS/Android | yes               |
