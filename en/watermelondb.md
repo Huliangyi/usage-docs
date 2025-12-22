@@ -726,12 +726,12 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 **Database class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| get                                           | Retrieve a specific record from the database according to the model class and ID        | function | no       | iOS/Android | yes               |
+| get<T extends Model>                                           | Retrieve a specific record from the database according to the model class and ID        | function | no       | iOS/Android | yes               |
 | localStorage                                  | Get the local storage adapter of the database for key - value pair data      | function | no       | iOS/Android | yes               |
 | batch                                         | Create batch operations to efficiently perform multiple database writes         | function | no       | iOS/Android | yes               |
-| write                                         | Perform database modification operations in a write transaction                | function | no       | iOS/Android | yes               |
-| read                                          | Perform database query operations in a read - only transaction                | function | no       | iOS/Android | yes               |
-| action                                        | Perform database actions that require read and write permissions                  | function | no       | iOS/Android | yes               |
+| write<T>                                         | Perform database modification operations in a write transaction                | function | no       | iOS/Android | yes               |
+| read<T>                                          | Perform database query operations in a read - only transaction                | function | no       | iOS/Android | yes               |
+| action<T>                                        | Perform database actions that require read and write permissions                  | function | no       | iOS/Android | yes               |
 | withChangesForTables                          | Create an observer that monitors data changes in specified tables                | function | no       | iOS/Android | yes               |
 | experimentalSubscribe                         | Subscribe to database - level change notifications                      | function | no       | iOS/Android | yes               |
 | unsafeResetDatabase                           | Completely reset the database and clear all data                  | function | no       | iOS/Android | yes               |
@@ -744,7 +744,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | get id                                        | Get the unique identifier of the associated target model                  | function | no       | iOS/Android | yes               |
 | set id                                        | Set the identifier value of the associated target model                    | function | no       | iOS/Android | yes               |
 | fetch                                         | Asynchronously obtain the promise of complete data of the associated record                | function | no       | iOS/Android | yes               |
-| then                                          | Support Promise chain calls to process asynchronously obtained associated data | function | no       | iOS/Android | yes               |
+| then<U>                                          | Support Promise chain calls to process asynchronously obtained associated data | function | no       | iOS/Android | yes               |
 | set                                           | Establish an association relationship with another model instance                | function | no       | iOS/Android | yes               |
 | observe                                       | Monitor real - time changes in associated model data                    | function | no       | iOS/Android | yes               |
 
@@ -769,9 +769,9 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | get database                                  | Get the database instance                                | function | no       | iOS/Android | yes               |
 | get db                                        | Get the database instance                                | function | no       | iOS/Android | yes               |
 | get asModel                                   | Return its own instance                                  | function | no       | iOS/Android | yes               |
-| callWriter                                    | Perform operations in the write thread                            | function | no       | iOS/Android | yes               |
-| callReader                                    | Perform queries in the read thread                            | function | no       | iOS/Android | yes               |
-| subAction                                     | Perform sub - operations in a transaction                            | function | no       | iOS/Android | yes               |
+| callWriter<T>                                    | Perform operations in the write thread                            | function | no       | iOS/Android | yes               |
+| callReader<T>                                    | Perform queries in the read thread                            | function | no       | iOS/Android | yes               |
+| subAction<T>                                     | Perform sub - operations in a transaction                            | function | no       | iOS/Android | yes               |
 | get table                                     | Get the corresponding data table name                              | function | no       | iOS/Android | yes               |
 | prepareCreate                                 | Prepare to create a model                                  | function | no       | iOS/Android | yes               |
 | \_prepareCreateFromDirtyRaw                   | Create a model from dirty data                              | function | no       | iOS/Android | yes               |
@@ -788,9 +788,9 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 **Query class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| pipe                                          | Perform chain conversion operations on query results                    | function | no       | iOS/Android | yes               |
+| pipe<T>                                          | Perform chain conversion operations on query results                    | function | no       | iOS/Android | yes               |
 | fetch                                         | Execute the query immediately to get results                          | function | no       | iOS/Android | yes               |
-| then                                          | Support Promise chain calls for query results                 | function | no       | iOS/Android | yes               |
+| then<U>                                          | Support Promise chain calls for query results                 | function | no       | iOS/Android | yes               |
 | observe                                       | Monitor real - time changes in query results                        | function | no       | iOS/Android | yes               |
 | observeWithColumns                            | Monitor query results of specific field changes                    | function | no       | iOS/Android | yes               |
 | fetchCount                                    | Get the quantity statistics of query results                        | function | no       | iOS/Android | yes               |
@@ -813,7 +813,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 **Schema class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| tableName                                     | Define the name of the database table                            | function | no       | iOS/Android | yes               |
+| tableName<T extends Model>                                     | Define the name of the database table                            | function | no       | iOS/Android | yes               |
 | columnName                                    | Define the name of the database field                          | function | no       | iOS/Android | yes               |
 | appSchema                                     | Define the structural schema of the entire application database                  | function | no       | iOS/Android | yes               |
 | validateColumnsSchema                         | Verify the validity of the field schema definition                      | function | no       | iOS/Android | yes               |
