@@ -4,7 +4,11 @@
   <h1 align="center"> <code>watermelondb</code> </h1>
 </p>
 
-Please refer to the Releases page of the third-party library for the matching version information:
+This project is developed based on [watermelondb@[v0.28.1-0](https://github.com/Nozbe/WatermelonDB)].
+
+Please go to the Releases page of the third-party library to check the matching version information: [@react-native-ohos/watermelondb Releases](Nozbe/WatermelonDB: 🍉 Reactive & asynchronous database for powerful React and React Native apps ⚡️(https://github.com/Nozbe/WatermelonDB)). For older versions that have not been released to npm, please refer to the Installation [Install Guide](/zh-cn/tgz-usage.md)。
+
+ information:
 | Third-party library version | Release information | Supported RN version |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | v0.28.1-0    | [@react-native-ohos/watermelondb Releases](https://github.com/) | 0.72/0.77    |
@@ -724,7 +728,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | get                                           | Retrieve a specific record from the database according to the model class and ID        | function | no       | iOS/Android | yes               |
 | localStorage                                  | Get the local storage adapter of the database for key - value pair data      | function | no       | iOS/Android | yes               |
-| batch                                         | 创Create batch operations to efficiently perform multiple database writes建批量操作以高效执行多个数据库写入          | function | no       | iOS/Android | yes               |
+| batch                                         | Create batch operations to efficiently perform multiple database writes         | function | no       | iOS/Android | yes               |
 | write                                         | Perform database modification operations in a write transaction                | function | no       | iOS/Android | yes               |
 | read                                          | Perform database query operations in a read - only transaction                | function | no       | iOS/Android | yes               |
 | action                                        | Perform database actions that require read and write permissions                  | function | no       | iOS/Android | yes               |
