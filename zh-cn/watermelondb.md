@@ -16,22 +16,22 @@
 
 进入到工程目录并输入以下命令：
 
-#### **npm**
+#### npm
 
 ```bash
-npm install
+npm install @react-native-ohos/watermelondb
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
-yarn add
+yarn add @react-native-ohos/watermelondb
 ```
 
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
-
+### watermelondb example
 ```js
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -516,13 +516,13 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 2. Manual Link
+## Link
 
 此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 2.1. Overrides RN SDK
+### 1.在工程根目录的 `oh-package.json` 添加 overrides字段
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
@@ -531,12 +531,12 @@ const styles = StyleSheet.create({
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "file:../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony.har" 
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
   }
 }
 ```
 
-### 2.2. 引入原生端代码
+### 2. 引入原生端代码
 
 目前有两种方法：
 
@@ -569,7 +569,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 2.3.配置 CMakeLists 和引入 WatermelonDBPackage
+### 3. 配置 CMakeLists 和引入 WatermelonDBPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -633,7 +633,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 }
 ```
 
-### 2.4.在 ArkTs 侧引入 watermelondb 组件
+### 4. 在 ArkTs 侧引入 watermelondb 组件
 
 找到 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -651,7 +651,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 ...
 ```
 
-### 2.6.运行
+### 5.运行
 
 点击右上角的 `sync` 按钮
 
@@ -664,15 +664,15 @@ ohpm install
 
 然后编译、运行即可。
 
-## 3. 约束与限制
+##  约束与限制
 
-### 3.1. 兼容性
+### 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+本文档内容基于以下版本验证通过：
+1. RNOH：0.72.90; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM：NEXT.0.0.105;
+2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-camera Releases](https://github.com/react-native-oh-library/react-native-camera/releases)
-
-### 3.2. 权限要求
+###  权限要求
 
 #### 在 entry 目录下的 module.json5 中添加权限
 
@@ -711,15 +711,15 @@ ohpm install
 }
 ```
 
-## 4. 属性
+## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+**Collection 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| Collection 类                                 |                                               |          |          |             |                   |
 | db                                            | 获取该集合所属的数据库实例引用                | function | no       | iOS/Android | yes               |
 | find                                          | 根据指定条件查询集合中匹配的记录              | function | no       | iOS/Android | yes               |
 | findAndObserve                                | 查询记录并建立响应式观察以监听数据变更        | function | no       | iOS/Android | yes               |
@@ -730,7 +730,10 @@ ohpm install
 | table                                         | 获取该集合对应的数据库表名称                  | function | no       | iOS/Android | yes               |
 | schema                                        | 获取该集合对应的数据表结构定义                | function | no       | iOS/Android | yes               |
 | experimentalSubscribe                         | 订阅集合级别的数据变更通知                    | function | no       | iOS/Android | yes               |
-| Database 类                                   |                                               |          |          |             |                   |
+
+**Database 类**
+| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
+| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | get                                           | 根据模型类型和 ID 从数据库获取特定记录        | function | no       | iOS/Android | yes               |
 | localStorage                                  | 获取数据库的本地存储适配器用于键值对数据      | function | no       | iOS/Android | yes               |
 | batch                                         | 创建批量操作以高效执行多个数据库写入          | function | no       | iOS/Android | yes               |
@@ -742,14 +745,20 @@ ohpm install
 | unsafeResetDatabase                           | 完全重置数据库并清除所有数据                  | function | no       | iOS/Android | yes               |
 | \_ensurelnWtiter                              | 确保当前在写入线程中执行操作                  | function | no       | iOS/Android | yes               |
 | \_fataError                                   | 处理数据库致命错误并终止连接                  | function | no       | iOS/Android | yes               |
-| Relation 类                                   |                                               |          |          |             |                   |
+
+**Relation 类**
+| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
+| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | get id                                        | 获取关联目标模型的唯一标识符                  | function | no       | iOS/Android | yes               |
 | set id                                        | 设置关联目标模型的标识符值                    | function | no       | iOS/Android | yes               |
 | fetch                                         | 异步获取关联记录的完整数据承诺                | function | no       | iOS/Android | yes               |
 | then                                          | 支持 Promise 链式调用，处理异步获取的关联数据 | function | no       | iOS/Android | yes               |
 | set                                           | 建立与另一个模型实例的关联关系                | function | no       | iOS/Android | yes               |
 | observe                                       | 监听关联模型数据的实时变化                    | function | no       | iOS/Android | yes               |
-| Model 类                                      |                                               |          |          |             |                   |
+
+**Model 类**
+| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
+| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | associations                                  | 定义模型与其他数据表之间的关联关系映射        | function | no       | iOS/Android | yes               |
 | prepareMarkAsDeleted                          | 标记为删除状态                                | function | no       | iOS/Android | yes               |
 | \_getChanges                                  | 获取模型变更观察对象                          | function | no       | iOS/Android | yes               |
@@ -783,7 +792,10 @@ ohpm install
 | \_dangerouslySetRawWithoutMarkingColumnChange | 内部不安全设置字段值                          | function | no       | iOS/Android | yes               |
 | \_ensureCanSetRaw                             | 内部确保可设置原始值                          | function | no       | iOS/Android | yes               |
 | \_ensureNotDisposable                         | 内部确保非一次性实例                          | function | no       | iOS/Android | yes               |
-| Query 类                                      |                                               |          |          |             |                   |
+
+**Query 类**
+| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
+| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | pipe                                          | 对查询结果进行链式转换操作                    | function | no       | iOS/Android | yes               |
 | fetch                                         | 立即执行查询获取结果                          | function | no       | iOS/Android | yes               |
 | then                                          | 支持 Promise 链式调用查询结果                 | function | no       | iOS/Android | yes               |
@@ -805,7 +817,10 @@ ohpm install
 | get allTables                                 | 获取查询所有相关表                            | function | no       | iOS/Android | yes               |
 | get associations                              | 获取查询的关联关系                            | function | no       | iOS/Android | yes               |
 | serialize                                     | 序列化查询为可传输格式                        | function | no       | iOS/Android | yes               |
-| Schema 类                                     |
+
+**Schema 类**
+| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
+| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | tableName                                     | 定义数据库表的名称                            | function | no       | iOS/Android | yes               |
 | columnName                                    | 定义数据库字段的名称                          | function | no       | iOS/Android | yes               |
 | appSchema                                     | 定义整个应用数据库的结构模式                  | function | no       | iOS/Android | yes               |
