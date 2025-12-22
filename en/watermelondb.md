@@ -546,7 +546,7 @@ Open the entry/oh-package.json5 file and append the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "0.72.32",
-    "@react-native-ohos/watermelondb": "file:../../../harmony/watermelondb"
+    "@react-native-ohos/watermelondb": "file:../../node_modules/@react-native-ohos/watermelondb/harmony/watermelondb.har"
   }
 ```
 
