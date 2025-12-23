@@ -910,14 +910,14 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | pipe&lt;T&gt;                                           | Perform chain conversion operations on query results                    | function | no       | iOS/Android | yes               |
 | fetch                                         | Execute the query immediately to get results                          | function | yes      | iOS/Android | yes               |
-| then&lt;U&gt;                                           | Support Promise chain calls for query results                 | function | yes       | iOS/Android | yes               |
+| then&lt;U&gt;                                           | Support Promise chain calls for query results                 | function | no       | iOS/Android | yes               |
 | observe                                       | Monitor real - time changes in query results                        | function | yes       | iOS/Android | yes               |
 | observeWithColumns                            | Monitor query results of specific field changes                    | function | yes       | iOS/Android | yes               |
 | fetchCount                                    | Get the quantity statistics of query results                        | function | yes       | iOS/Android | yes               |
 | get count                                     | Get the total number of query results                              | function | no       | iOS/Android | yes               |
 | observeCount                                  | Monitor changes in the number of query results                        | function | no       | iOS/Android | yes               |
-| fetchIds                                      | Get the ID list of query results                        | function | yes      | iOS/Android | yes               |
-| unsafeFetchRaw                                | Unsafely get raw query data                      | function | yes       | iOS/Android | yes               |
+| fetchIds                                      | Get the ID list of query results                        | function | no      | iOS/Android | yes               |
+| unsafeFetchRaw                                | Unsafely get raw query data                      | function | no       | iOS/Android | yes               |
 | experimentalSubscribe                         | Experimental query subscription function                            | function | yes      | iOS/Android | yes               |
 | experimentalSubscribeWithColumns              | Experimental field change subscription                            | function | yes      | iOS/Android | yes               |
 | experimentalSubscribeToCount                  | Experimental quantity change subscription                            | function | yes      | iOS/Android | yes               |
@@ -928,7 +928,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | get secondaryTables                           | Get the associated tables involved in the query                          | function | no       | iOS/Android | yes               |
 | get allTables                                 | Get all tables related to the query                            | function | no      | iOS/Android | yes               |
 | get associations                              | Get the association relationships of the query                            | function | no      | iOS/Android | yes               |
-| serialize                                     | Serialize the query into a transferable format                        | function | yes      | iOS/Android | yes               |
+| serialize                                     | Serialize the query into a transferable format                        | function | no      | iOS/Android | yes               |
 
 **Schema class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |

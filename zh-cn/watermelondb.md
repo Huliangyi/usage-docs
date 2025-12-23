@@ -919,14 +919,14 @@ ohpm install
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | pipe&lt;T&gt;                                         | 对查询结果进行链式转换操作                    | function | no       | iOS/Android | yes               |
 | fetch                                         | 立即执行查询获取结果                          | function | yes       | iOS/Android | yes               |
-| then&lt;U&gt;                                           | 支持 Promise 链式调用查询结果                 | function | yes       | iOS/Android | yes               |
+| then&lt;U&gt;                                           | 支持 Promise 链式调用查询结果                 | function | no       | iOS/Android | yes               |
 | observe                                       | 监听查询结果的实时变化                        | function | yes       | iOS/Android | yes               |
 | observeWithColumns                            | 监听特定字段变化的查询结果                    | function | yes       | iOS/Android | yes               |
 | fetchCount                                    | 获取查询结果的数量统计                        | function | yes       | iOS/Android | yes               |
 | get count                                     | 获取查询结果总数                              | function | no       | iOS/Android | yes               |
 | observeCount                                  | 监听查询结果数量的变化                        | function | no       | iOS/Android | yes               |
-| fetchIds                                      | 获取查询结果的 ID 列表                        | function | yes       | iOS/Android | yes               |
-| unsafeFetchRaw                                | 不安全地获取原始查询数据                      | function | yes       | iOS/Android | yes               |
+| fetchIds                                      | 获取查询结果的 ID 列表                        | function | no       | iOS/Android | yes               |
+| unsafeFetchRaw                                | 不安全地获取原始查询数据                      | function | no       | iOS/Android | yes               |
 | experimentalSubscribe                         | 实验性查询订阅功能                            | function | yes       | iOS/Android | yes               |
 | experimentalSubscribeWithColumns              | 实验性字段变化订阅                            | function | yes       | iOS/Android | yes               |
 | experimentalSubscribeToCount                  | 实验性数量变化订阅                            | function | yes       | iOS/Android | yes               |
@@ -937,7 +937,7 @@ ohpm install
 | get secondaryTables                           | 获取查询涉及的关联表                          | function | no       | iOS/Android | yes               |
 | get allTables                                 | 获取查询所有相关表                            | function | no       | iOS/Android | yes               |
 | get associations                              | 获取查询的关联关系                            | function | no       | iOS/Android | yes               |
-| serialize                                     | 序列化查询为可传输格式                        | function | yes       | iOS/Android | yes               |
+| serialize                                     | 序列化查询为可传输格式                        | function | no       | iOS/Android | yes               |
 
 **Schema 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
