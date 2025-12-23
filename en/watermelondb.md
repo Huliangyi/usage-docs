@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
 export default SchemaExample;
 ```
 
-## Link
+## Manual Link
 
 This step is a guide for manually configuring native dependencies.
 First, you need to open the HarmonyOS project harmony in the project using DevEco Studio.
