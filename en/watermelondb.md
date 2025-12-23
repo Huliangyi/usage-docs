@@ -846,7 +846,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 **Database class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| get&lt;T extends Model&gt;                                          | Retrieve a specific record from the database according to the model class and ID        | function | no       | iOS/Android | yes               |
+| get&lt;T extends Model&gt;               | Retrieve a specific record from the database according to the model class and ID        | function | yes       | iOS/Android | yes               |
 | localStorage                                  | Get the local storage adapter of the database for key - value pair data      | function | no       | iOS/Android | yes               |
 | batch                                         | Create batch operations to efficiently perform multiple database writes         | function | no       | iOS/Android | yes               |
 | write&lt;T&gt;                                          | Perform database modification operations in a write transaction                | function | no       | iOS/Android | yes               |
@@ -909,35 +909,35 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | pipe&lt;T&gt;                                           | Perform chain conversion operations on query results                    | function | no       | iOS/Android | yes               |
-| fetch                                         | Execute the query immediately to get results                          | function | no       | iOS/Android | yes               |
-| then&lt;U&gt;                                           | Support Promise chain calls for query results                 | function | no       | iOS/Android | yes               |
-| observe                                       | Monitor real - time changes in query results                        | function | no       | iOS/Android | yes               |
-| observeWithColumns                            | Monitor query results of specific field changes                    | function | no       | iOS/Android | yes               |
-| fetchCount                                    | Get the quantity statistics of query results                        | function | no       | iOS/Android | yes               |
+| fetch                                         | Execute the query immediately to get results                          | function | yes      | iOS/Android | yes               |
+| then&lt;U&gt;                                           | Support Promise chain calls for query results                 | function | yes       | iOS/Android | yes               |
+| observe                                       | Monitor real - time changes in query results                        | function | yes       | iOS/Android | yes               |
+| observeWithColumns                            | Monitor query results of specific field changes                    | function | yes       | iOS/Android | yes               |
+| fetchCount                                    | Get the quantity statistics of query results                        | function | yes       | iOS/Android | yes               |
 | get count                                     | Get the total number of query results                              | function | no       | iOS/Android | yes               |
 | observeCount                                  | Monitor changes in the number of query results                        | function | no       | iOS/Android | yes               |
-| fetchIds                                      | Get the ID list of query results                        | function | no       | iOS/Android | yes               |
-| unsafeFetchRaw                                | Unsafely get raw query data                      | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | Experimental query subscription function                            | function | no       | iOS/Android | yes               |
-| experimentalSubscribeWithColumns              | Experimental field change subscription                            | function | no       | iOS/Android | yes               |
-| experimentalSubscribeToCount                  | Experimental quantity change subscription                            | function | no       | iOS/Android | yes               |
-| markAllAsDeleted                              | Mark all query results as soft deleted                      | function | no       | iOS/Android | yes               |
-| destroyAllPermanently                         | Permanently delete all query results                          | function | no       | iOS/Android | yes               |
+| fetchIds                                      | Get the ID list of query results                        | function | yes      | iOS/Android | yes               |
+| unsafeFetchRaw                                | Unsafely get raw query data                      | function | yes       | iOS/Android | yes               |
+| experimentalSubscribe                         | Experimental query subscription function                            | function | yes      | iOS/Android | yes               |
+| experimentalSubscribeWithColumns              | Experimental field change subscription                            | function | yes      | iOS/Android | yes               |
+| experimentalSubscribeToCount                  | Experimental quantity change subscription                            | function | yes      | iOS/Android | yes               |
+| markAllAsDeleted                              | Mark all query results as soft deleted                      | function | yes      | iOS/Android | yes               |
+| destroyAllPermanently                         | Permanently delete all query results                          | function | yes      | iOS/Android | yes               |
 | get modelClass                                | Get the model class corresponding to the query                          | function | no       | iOS/Android | yes               |
-| get table                                     | Get the main table name of the query                            | function | no       | iOS/Android | yes               |
-| get secondaryTables                           | Get the associated tables involved in the query                          | function | no       | iOS/Android | yes               |
-| get allTables                                 | Get all tables related to the query                            | function | no       | iOS/Android | yes               |
-| get associations                              | Get the association relationships of the query                            | function | no       | iOS/Android | yes               |
-| serialize                                     | Serialize the query into a transferable format                        | function | no       | iOS/Android | yes               |
+| get table                                     | Get the main table name of the query                            | function |yes      | iOS/Android | yes               |
+| get secondaryTables                           | Get the associated tables involved in the query                          | function | yes       | iOS/Android | yes               |
+| get allTables                                 | Get all tables related to the query                            | function | yes      | iOS/Android | yes               |
+| get associations                              | Get the association relationships of the query                            | function | yes      | iOS/Android | yes               |
+| serialize                                     | Serialize the query into a transferable format                        | function | yes      | iOS/Android | yes               |
 
 **Schema class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| tableName&lt;T extends Model&gt;                                    | Define the name of the database table                            | function | no       | iOS/Android | yes               |
-| columnName                                    | Define the name of the database field                          | function | no       | iOS/Android | yes               |
-| appSchema                                     | Define the structural schema of the entire application database                  | function | no       | iOS/Android | yes               |
-| validateColumnsSchema                         | Verify the validity of the field schema definition                      | function | no       | iOS/Android | yes               |
-| tableSchema                                   | Define the structure and field configuration of a single data table                | function | no       | iOS/Android | yes               |
+| tableName&lt;T extends Model&gt;                                    | Define the name of the database table                            | function | yes       | iOS/Android | yes               |
+| columnName                                    | Define the name of the database field                          | function | yes       | iOS/Android | yes               |
+| appSchema                                     | Define the structural schema of the entire application database                  | function | yes       | iOS/Android | yes               |
+| validateColumnsSchema                         | Verify the validity of the field schema definition                      | function | yes       | iOS/Android | yes               |
+| tableSchema                                   | Define the structure and field configuration of a single data table                | function | yes       | iOS/Android | yes               |
 
 ## Pending Issues
 
