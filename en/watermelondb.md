@@ -924,10 +924,10 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | markAllAsDeleted                              | Mark all query results as soft deleted                      | function | yes      | iOS/Android | yes               |
 | destroyAllPermanently                         | Permanently delete all query results                          | function | yes      | iOS/Android | yes               |
 | get modelClass                                | Get the model class corresponding to the query                          | function | no       | iOS/Android | yes               |
-| get table                                     | Get the main table name of the query                            | function |yes      | iOS/Android | yes               |
-| get secondaryTables                           | Get the associated tables involved in the query                          | function | yes       | iOS/Android | yes               |
-| get allTables                                 | Get all tables related to the query                            | function | yes      | iOS/Android | yes               |
-| get associations                              | Get the association relationships of the query                            | function | yes      | iOS/Android | yes               |
+| get table                                     | Get the main table name of the query                            | function |no      | iOS/Android | yes               |
+| get secondaryTables                           | Get the associated tables involved in the query                          | function | no       | iOS/Android | yes               |
+| get allTables                                 | Get all tables related to the query                            | function | no      | iOS/Android | yes               |
+| get associations                              | Get the association relationships of the query                            | function | no      | iOS/Android | yes               |
 | serialize                                     | Serialize the query into a transferable format                        | function | yes      | iOS/Android | yes               |
 
 **Schema class**

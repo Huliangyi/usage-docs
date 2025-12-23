@@ -933,10 +933,10 @@ ohpm install
 | markAllAsDeleted                              | 标记所有查询结果为软删除                      | function | yes       | iOS/Android | yes               |
 | destroyAllPermanently                         | 永久删除所有查询结果                          | function | yes       | iOS/Android | yes               |
 | get modelClass                                | 获取查询对应的模型类                          | function | no       | iOS/Android | yes               |
-| get table                                     | 获取查询的主表名称                            | function | yes       | iOS/Android | yes               |
-| get secondaryTables                           | 获取查询涉及的关联表                          | function | yes       | iOS/Android | yes               |
-| get allTables                                 | 获取查询所有相关表                            | function | yes       | iOS/Android | yes               |
-| get associations                              | 获取查询的关联关系                            | function | yes       | iOS/Android | yes               |
+| get table                                     | 获取查询的主表名称                            | function | no      | iOS/Android | yes               |
+| get secondaryTables                           | 获取查询涉及的关联表                          | function | no       | iOS/Android | yes               |
+| get allTables                                 | 获取查询所有相关表                            | function | no       | iOS/Android | yes               |
+| get associations                              | 获取查询的关联关系                            | function | no       | iOS/Android | yes               |
 | serialize                                     | 序列化查询为可传输格式                        | function | yes       | iOS/Android | yes               |
 
 **Schema 类**
