@@ -833,15 +833,15 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | db                                            | Get the reference to the database instance that this collection belongs to                | function | no       | iOS/Android | yes               |
-| find                                          | Query for matching records in the collection based on specified conditions              | function | no       | iOS/Android | yes               |
-| findAndObserve                                | Query records and establish responsive observation to monitor data changes        | function | no       | iOS/Android | yes               |
-| create                                        | Create and save new records in the collection                      | function | no       | iOS/Android | yes               |
-| prepareCreate                                 | Pre - create a record object without immediately persisting it to the database          | function | no       | iOS/Android | yes               |
-| prepareCreateFromDirtyRaw                     | Pre - create a record object from raw unvalidated data            | function | no       | iOS/Android | yes               |
-| disposableFromDirtyRaw                        | Create a one - time temporary record based on raw dirty data        | function | no       | iOS/Android | yes               |
+| find                                          | Query for matching records in the collection based on specified conditions              | function | yes       | iOS/Android | yes               |
+| findAndObserve                                | Query records and establish responsive observation to monitor data changes        | function | yes       | iOS/Android | yes               |
+| create                                        | Create and save new records in the collection                      | function | yes       | iOS/Android | yes               |
+| prepareCreate                                 | Pre - create a record object without immediately persisting it to the database          | function | yes       | iOS/Android | yes               |
+| prepareCreateFromDirtyRaw                     | Pre - create a record object from raw unvalidated data            | function | yes       | iOS/Android | yes               |
+| disposableFromDirtyRaw                        | Create a one - time temporary record based on raw dirty data        | function | yes       | iOS/Android | yes               |
 | table                                         | Get the name of the database table corresponding to this collection                  | function | no       | iOS/Android | yes               |
 | schema                                        | Get the data table structure definition corresponding to this collection                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | Subscribe to collection - level data change notifications                    | function | no       | iOS/Android | yes               |
+| experimentalSubscribe                         | Subscribe to collection - level data change notifications                    | function | yes     | iOS/Android | yes               |
 
 **Database class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |

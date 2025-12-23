@@ -842,15 +842,15 @@ ohpm install
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | db                                            | 获取该集合所属的数据库实例引用                | function | no       | iOS/Android | yes               |
-| find                                          | 根据指定条件查询集合中匹配的记录              | function | no       | iOS/Android | yes               |
-| findAndObserve                                | 查询记录并建立响应式观察以监听数据变更        | function | no       | iOS/Android | yes               |
-| create                                        | 在集合中创建并保存新纪录                      | function | no       | iOS/Android | yes               |
-| prepareCreate                                 | 预创建记录对象但不立即持久化到数据库          | function | no       | iOS/Android | yes               |
-| prepareCreateFromDirtyRaw                     | 从原始未经验证的数据预创建记录对象            | function | no       | iOS/Android | yes               |
-| disposableFromDirtyRaw                        | 基于原始脏数据创建一次性使用的临时记录        | function | no       | iOS/Android | yes               |
+| find                                          | 根据指定条件查询集合中匹配的记录              | function | yes       | iOS/Android | yes               |
+| findAndObserve                                | 查询记录并建立响应式观察以监听数据变更        | function | yes      | iOS/Android | yes               |
+| create                                        | 在集合中创建并保存新纪录                      | function | yes      | iOS/Android | yes               |
+| prepareCreate                                 | 预创建记录对象但不立即持久化到数据库          | function | yes      | iOS/Android | yes               |
+| prepareCreateFromDirtyRaw                     | 从原始未经验证的数据预创建记录对象            | function | yes      | iOS/Android | yes               |
+| disposableFromDirtyRaw                        | 基于原始脏数据创建一次性使用的临时记录        | function | yes      | iOS/Android | yes               |
 | table                                         | 获取该集合对应的数据库表名称                  | function | no       | iOS/Android | yes               |
 | schema                                        | 获取该集合对应的数据表结构定义                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | 订阅集合级别的数据变更通知                    | function | no       | iOS/Android | yes               |
+| experimentalSubscribe                         | 订阅集合级别的数据变更通知                    | function | yes      | iOS/Android | yes               |
 
 **Database 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
