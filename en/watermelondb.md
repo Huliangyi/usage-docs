@@ -847,16 +847,16 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | get&lt;T extends Model&gt;               | Retrieve a specific record from the database according to the model class and ID        | function | yes       | iOS/Android | yes               |
-| localStorage                                  | Get the local storage adapter of the database for key - value pair data      | function | no       | iOS/Android | yes               |
-| batch                                         | Create batch operations to efficiently perform multiple database writes         | function | no       | iOS/Android | yes               |
-| write&lt;T&gt;                                          | Perform database modification operations in a write transaction                | function | no       | iOS/Android | yes               |
-| read&lt;T&gt;                                           | Perform database query operations in a read - only transaction                | function | no       | iOS/Android | yes               |
-| action&lt;T&gt;                                         | Perform database actions that require read and write permissions                  | function | no       | iOS/Android | yes               |
-| withChangesForTables                          | Create an observer that monitors data changes in specified tables                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | Subscribe to database - level change notifications                      | function | no       | iOS/Android | yes               |
+| localStorage                                  | Get the local storage adapter of the database for key - value pair data      | function | yes       | iOS/Android | yes               |
+| batch                                         | Create batch operations to efficiently perform multiple database writes         | function | yes       | iOS/Android | yes               |
+| write&lt;T&gt;                                          | Perform database modification operations in a write transaction                | function | yes       | iOS/Android | yes               |
+| read&lt;T&gt;                                           | Perform database query operations in a read - only transaction                | function | yes       | iOS/Android | yes               |
+| action&lt;T&gt;                                         | Perform database actions that require read and write permissions                  | function | yes       | iOS/Android | yes               |
+| withChangesForTables                          | Create an observer that monitors data changes in specified tables                | function | yes       | iOS/Android | yes               |
+| experimentalSubscribe                         | Subscribe to database - level change notifications                      | function | yes       | iOS/Android | yes               |
 | unsafeResetDatabase                           | Completely reset the database and clear all data                  | function | no       | iOS/Android | yes               |
-| \_ensurelnWtiter                              | Ensure that the current operation is executed in the write thread                  | function | no       | iOS/Android | yes               |
-| \_fataError                                   | Handle database fatal errors and terminate the connection                  | function | no       | iOS/Android | yes               |
+| \_ensurelnWtiter                              | Ensure that the current operation is executed in the write thread                  | function | yes       | iOS/Android | yes               |
+| \_fataError                                   | Handle database fatal errors and terminate the connection                  | function | yes       | iOS/Android | yes               |
 
 **Relation class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
@@ -872,7 +872,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | associations                                  | Define the association relationship mapping between the model and other data tables        | function | no       | iOS/Android | yes               |
-| prepareMarkAsDeleted                          | Mark as deleted status                                | function | no       | iOS/Android | yes               |
+| prepareMarkAsDeleted                          | Mark as deleted status                                | function | no       | iOS/Android | no               |
 | \_getChanges                                  | Get the model change observation object                          | function | no       | iOS/Android | yes               |
 | get id                                        | Get the unique identifier of the instance                          | function | no       | iOS/Android | yes               |
 | get syncStatus                                | Get the data synchronization status                              | function | no       | iOS/Android | yes               |
@@ -889,21 +889,21 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | get database                                  | Get the database instance                                | function | no       | iOS/Android | yes               |
 | get db                                        | Get the database instance                                | function | no       | iOS/Android | yes               |
 | get asModel                                   | Return its own instance                                  | function | no       | iOS/Android | yes               |
-| callWriter&lt;T&gt;                                     | Perform operations in the write thread                            | function | no       | iOS/Android | yes               |
-| callReader&lt;T&gt;                                     | Perform queries in the read thread                            | function | no       | iOS/Android | yes               |
-| subAction&lt;T&gt;                                      | Perform sub - operations in a transaction                            | function | no       | iOS/Android | yes               |
+| callWriter&lt;T&gt;                                     | Perform operations in the write thread                            | function | yes       | iOS/Android | yes               |
+| callReader&lt;T&gt;                                     | Perform queries in the read thread                            | function | yes       | iOS/Android | yes               |
+| subAction&lt;T&gt;                                      | Perform sub - operations in a transaction                            | function | yes       | iOS/Android | yes               |
 | get table                                     | Get the corresponding data table name                              | function | no       | iOS/Android | yes               |
-| prepareCreate                                 | Prepare to create a model                                  | function | no       | iOS/Android | yes               |
-| \_prepareCreateFromDirtyRaw                   | Create a model from dirty data                              | function | no       | iOS/Android | yes               |
-| \_disposableFromDirtyRaw                      | Create a one - time model                                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | Experimental subscription to model changes                            | function | no       | iOS/Android | yes               |
+| prepareCreate                                 | Prepare to create a model                                  | function | yes       | iOS/Android | yes               |
+| \_prepareCreateFromDirtyRaw                   | Create a model from dirty data                              | function | yes       | iOS/Android | yes               |
+| \_disposableFromDirtyRaw                      | Create a one - time model                                | function | yes       | iOS/Android | yes               |
+| experimentalSubscribe                         | Experimental subscription to model changes                            | function | yes       | iOS/Android | yes               |
 | \_notifyChanged                               | Internally notify model changes                              | function | no       | iOS/Android | yes               |
 | \_notifyDestroyed                             | Internally notify model destruction                              | function | no       | iOS/Android | yes               |
-| \_getRaw                                      | Internally get the original field value                            | function | no       | iOS/Android | yes               |
-| \_setRaw                                      | Internally set field values and mark changes                      | function | no       | iOS/Android | yes               |
-| \_dangerouslySetRawWithoutMarkingColumnChange | Internally unsafely set field values                          | function | no       | iOS/Android | yes               |
+| \_getRaw                                      | Internally get the original field value                            | function | yes       | iOS/Android | yes               |
+| \_setRaw                                      | Internally set field values and mark changes                      | function | yes       | iOS/Android | yes               |
+| \_dangerouslySetRawWithoutMarkingColumnChange | Internally unsafely set field values                          | function | yes       | iOS/Android | yes               |
 | \_ensureCanSetRaw                             | Internally ensure that raw values can be set                          | function | no       | iOS/Android | yes               |
-| \_ensureNotDisposable                         | Internally ensure non - disposable instances                          | function | no       | iOS/Android | yes               |
+| \_ensureNotDisposable                         | Internally ensure non - disposable instances                          | function | yes       | iOS/Android | yes               |
 
 **Query class**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |

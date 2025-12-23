@@ -855,26 +855,26 @@ ohpm install
 **Database 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| get&lt;T extends Model&gt;                                            | 根据模型类型和 ID 从数据库获取特定记录        | function | no       | iOS/Android | yes               |
-| localStorage                                  | 获取数据库的本地存储适配器用于键值对数据      | function | no       | iOS/Android | yes               |
-| batch                                         | 创建批量操作以高效执行多个数据库写入          | function | no       | iOS/Android | yes               |
-| write&lt;T&gt;                                        | 在写入事务中执行数据库修改操作                | function | no       | iOS/Android | yes               |
-| read&lt;T&gt;                                         | 在只读事务中执行数据库查询操作                | function | no       | iOS/Android | yes               |
-| action&lt;T&gt;                                       | 执行需要读写权限的数据库动作                  | function | no       | iOS/Android | yes               |
-| withChangesForTables                          | 创建监听指定表数据变更的观察者                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | 订阅数据库级别的变更通知                      | function | no       | iOS/Android | yes               |
+| get&lt;T extends Model&gt;                                            | 根据模型类型和 ID 从数据库获取特定记录        | function | yes       | iOS/Android | yes               |
+| localStorage                                  | 获取数据库的本地存储适配器用于键值对数据      | function | yes       | iOS/Android | yes               |
+| batch                                         | 创建批量操作以高效执行多个数据库写入          | function | yes       | iOS/Android | yes               |
+| write&lt;T&gt;                                        | 在写入事务中执行数据库修改操作                | function | yes       | iOS/Android | yes               |
+| read&lt;T&gt;                                         | 在只读事务中执行数据库查询操作                | function | yes       | iOS/Android | yes               |
+| action&lt;T&gt;                                       | 执行需要读写权限的数据库动作                  | function | yes       | iOS/Android | yes               |
+| withChangesForTables                          | 创建监听指定表数据变更的观察者                | function | yes       | iOS/Android | yes               |
+| experimentalSubscribe                         | 订阅数据库级别的变更通知                      | function | yes       | iOS/Android | yes               |
 | unsafeResetDatabase                           | 完全重置数据库并清除所有数据                  | function | no       | iOS/Android | yes               |
-| \_ensurelnWtiter                              | 确保当前在写入线程中执行操作                  | function | no       | iOS/Android | yes               |
-| \_fataError                                   | 处理数据库致命错误并终止连接                  | function | no       | iOS/Android | yes               |
+| \_ensurelnWtiter                              | 确保当前在写入线程中执行操作                  | function | yes       | iOS/Android | yes               |
+| \_fataError                                   | 处理数据库致命错误并终止连接                  | function | yes       | iOS/Android | yes               |
 
 **Relation 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | get id                                        | 获取关联目标模型的唯一标识符                  | function | no       | iOS/Android | yes               |
-| set id                                        | 设置关联目标模型的标识符值                    | function | no       | iOS/Android | yes               |
+| set id                                        | 设置关联目标模型的标识符值                    | function | yes       | iOS/Android | yes               |
 | fetch                                         | 异步获取关联记录的完整数据承诺                | function | no       | iOS/Android | yes               |
-| then&lt;U&gt;                                            | 支持 Promise 链式调用，处理异步获取的关联数据 | function | no       | iOS/Android | yes               |
-| set                                           | 建立与另一个模型实例的关联关系                | function | no       | iOS/Android | yes               |
+| then&lt;U&gt;                                            | 支持 Promise 链式调用，处理异步获取的关联数据 | function | yes       | iOS/Android | yes               |
+| set                                           | 建立与另一个模型实例的关联关系                | function | yes       | iOS/Android | yes               |
 | observe                                       | 监听关联模型数据的实时变化                    | function | no       | iOS/Android | yes               |
 
 **Model 类**
@@ -898,21 +898,21 @@ ohpm install
 | get database                                  | 获取数据库实例                                | function | no       | iOS/Android | yes               |
 | get db                                        | 获取数据库实例                                | function | no       | iOS/Android | yes               |
 | get asModel                                   | 返回自身实例                                  | function | no       | iOS/Android | yes               |
-| callWriter&lt;T&gt;                                   | 在写入线程执行操作                            | function | no       | iOS/Android | yes               |
-| callReader&lt;T&gt;                                   | 在读取线程执行查询                            | function | no       | iOS/Android | yes               |
-| subAction&lt;T&gt;                                    | 在事务中执行子操作                            | function | no       | iOS/Android | yes               |
+| callWriter&lt;T&gt;                                   | 在写入线程执行操作                            | function | yes       | iOS/Android | yes               |
+| callReader&lt;T&gt;                                   | 在读取线程执行查询                            | function | yes       | iOS/Android | yes               |
+| subAction&lt;T&gt;                                    | 在事务中执行子操作                            | function | yes       | iOS/Android | yes               |
 | get table                                     | 获取对应数据表名                              | function | no       | iOS/Android | yes               |
-| prepareCreate                                 | 准备创建模型                                  | function | no       | iOS/Android | yes               |
-| \_prepareCreateFromDirtyRaw                   | 从脏数据创建模型                              | function | no       | iOS/Android | yes               |
-| \_disposableFromDirtyRaw                      | 创建一次性模型                                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | 实验性订阅模型变更                            | function | no       | iOS/Android | yes               |
+| prepareCreate                                 | 准备创建模型                                  | function | yes       | iOS/Android | yes               |
+| \_prepareCreateFromDirtyRaw                   | 从脏数据创建模型                              | function | yes       | iOS/Android | yes               |
+| \_disposableFromDirtyRaw                      | 创建一次性模型                                | function | yes       | iOS/Android | yes               |
+| experimentalSubscribe                         | 实验性订阅模型变更                            | function | yes       | iOS/Android | yes               |
 | \_notifyChanged                               | 内部通知模型变更                              | function | no       | iOS/Android | yes               |
 | \_notifyDestroyed                             | 内部通知模型销毁                              | function | no       | iOS/Android | yes               |
-| \_getRaw                                      | 内部获取原始字段值                            | function | no       | iOS/Android | yes               |
-| \_setRaw                                      | 内部设置字段值并标记变更                      | function | no       | iOS/Android | yes               |
-| \_dangerouslySetRawWithoutMarkingColumnChange | 内部不安全设置字段值                          | function | no       | iOS/Android | yes               |
+| \_getRaw                                      | 内部获取原始字段值                            | function | yes       | iOS/Android | yes               |
+| \_setRaw                                      | 内部设置字段值并标记变更                      | function | yes       | iOS/Android | yes               |
+| \_dangerouslySetRawWithoutMarkingColumnChange | 内部不安全设置字段值                          | function | yes       | iOS/Android | yes               |
 | \_ensureCanSetRaw                             | 内部确保可设置原始值                          | function | no       | iOS/Android | yes               |
-| \_ensureNotDisposable                         | 内部确保非一次性实例                          | function | no       | iOS/Android | yes               |
+| \_ensureNotDisposable                         | 内部确保非一次性实例                          | function | yes       | iOS/Android | yes               |
 
 **Query 类**
 | Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
