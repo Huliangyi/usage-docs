@@ -124,7 +124,7 @@ const config = getDefaultConfig(__dirname)
 
 #### 在工程根目录下创建CSS文件 global.css
 
-> [!TIP] V4.1.24 创建CSS文件 global.css。
+> [!TIP] >=V4.1.24 创建CSS文件 global.css。
 
 ```
 @tailwind base;
