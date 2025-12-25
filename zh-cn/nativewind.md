@@ -162,15 +162,17 @@ export default NativewindDemo
 - V4.1.24
 
 ```jsx
-import "./global.css"
-import { Text, View } from "react-native";
+import "../global.css"
+import { Text, View } from 'react-native';
+import { vars } from 'nativewind';
+
  
 export default function App() {
   return (
-    <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold text-blue-500">
-        Welcome to Nativewind!
-      </Text>
+    <View style={vars({ '--brand-color': 'red' })}>
+        <Text className="text-[--brand-color]" >
+            Welcome to Nativewind!
+        </Text>
     </View>
   );
 }
