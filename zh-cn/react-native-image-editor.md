@@ -103,6 +103,8 @@ export default class ImageEditorComponent extends Component<Props, State> {
       Alert.alert("The cropped size exceeds the original size");
       return;
     }
+
+    // > V3.2.1 begin
     const croppedImageURI = await ImageEditor.cropImage(
       this.state.photoUri,
       cropData
@@ -115,7 +117,23 @@ export default class ImageEditorComponent extends Component<Props, State> {
           height: cropData.size.height,
         },
       });
-
+    // > V3.2.1 end
+        
+    // V4.3.1 begin
+    const cropResult = await ImageEditor.cropImage(
+      this.state.photoUri,
+      cropData
+    );
+      if (cropResult && cropResult.uri) {
+      this.setState({
+        croppedImageURI: cropResult.uri,
+        targetSize: {
+          width: cropData.size.width,
+          height: cropData.size.height
+        }
+      });
+    // V4.3.1 end
+          
       if (this.state.targetSize && this.state.targetSize.width >= this.state.targetSize.height) {
         this.setState({
           cropHorizontal: true,
@@ -332,6 +350,7 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+### ImageCropData
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
@@ -341,6 +360,21 @@ ohpm install
 | `resizeMode`  | Resizing mode to use when scaling the image**Default value**: `'cover'` | string     | no       | All      | yes              |
 | `quality`     | A value in range `0.0` - `1.0` specifying compression level of the result image. `1` means no compression (highest quality) and `0` the highest compression (lowest quality)<br/>**Default value**: `0.9` | number | no       | All      | yes               |
 | `format`      | The format of the resulting image.<br/>**Default value**: based on the provided image;<br/>if value determination is not possible, `'jpeg'` will be used as a fallback.         | string | no       | All      | yes               |
+| `includeBase64`<sup>4.3.1+</sup> | Indicates if Base64 formatted picture data should also be included in the [`CropResult`](#result-cropresult). <br/>**Default value**: `false` | boolean | no       | All         | yes               |
+| `headers`<sup>4.3.1+</sup> | An object interface representing the HTTP headers to send along with the request for a remote image.<br /> | object \| Headers | no | All      | yes |
+
+### CropResult<sup>4.3.1+</sup>
+
+| Name   | Description                                                  | Type   | Required | Platform | HarmonyOS Support |
+| ------ | ------------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| url    | The path to the image file (example: `'file:///data/user/0/.../image.jpg'`)<br/> **WEB:** `uri` is the data URI string (example `'data:image/jpeg;base64,/4AAQ...AQABAA'`) | string | yes      | All      | yes               |
+| path   | The URI of the image (example: `'/data/user/0/.../image.jpg'`)<br/> **WEB:** `path` is the blob URL (example `'blob:https://example.com/43ff7a16...e46b1'`) | string | yes      | All      | yes               |
+| name   | The name of the image file. (example: `'image.jpg'`)         | string | yes      | All      | yes               |
+| width  | The width of the image in pixels.                            | number | yes      | All      | yes               |
+| height | Height of the image in pixels.                               | number | yes      | All      | yes               |
+| size   | The size of the image in bytes.                              | number | yes      | All      | yes               |
+| type   | The MIME type of the image (`'image/jpeg'`, `'image/png'`, `'image/webp'`). | string | yes      | All      | yes               |
+| base64 | The base64-encoded image data example: `'/9j/4AAQSkZJRgABAQAAAQABAAD'`<br/>if you need data URI as the `source` for an `Image` element for example, you can use `data:${type};base64,${base64}` | string | yes      | All      | yes               |
 
 ## 6. API
 
@@ -350,7 +384,7 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| cropImage | Crop the image specified by the URI param. If URI points to a remote image, it will be downloaded automatically. If the image cannot be loaded/downloaded, the promise will be rejected.<br/><br/>If the cropping process is successful, the resultant cropped image will be stored in the cache path, and the CropResult returned in the promise will point to the image in the cache path. ⚠️ Remember to delete the cropped image from the cache path when you are done with it. | function | yes | ios/Android | yes               |
+| cropImage | Crop the image specified by the URI param. If URI points to a remote image, it will be downloaded automatically. If the image cannot be loaded/downloaded, the promise will be rejected.<br/><br/>If the cropping process is successful, the resultant cropped image will be stored in the cache path, and the CropResult returned in the promise will point to the image in the cache path. ⚠️ Remember to delete the cropped image from the cache path when you are done with it.<br/>> 3.2.1: public cropImage(uri: string, cropData: ImageCropData): Promise<result：string> <br/>4.3.1: public cropImage(uri: string, cropData: ImageCropData): Promise<result：CropResult> | function | yes | ios/Android | yes               |
 
 ## 7. 遗留问题
 

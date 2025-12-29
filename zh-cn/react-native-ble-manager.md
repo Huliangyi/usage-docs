@@ -35,13 +35,21 @@
 #### **npm**
 
 ```bash
+# V11.5.2
 npm install @react-native-oh-tpl/react-native-ble-manager
+
+# V12.1.5
+npm install @react-native-ohos/react-native-ble-manager
 ```
 
 #### **yarn**
 
 ```bash
+# V11.5.2
 yarn add @react-native-oh-tpl/react-native-ble-manager
+
+# V12.1.5
+yarn add @react-native-ohos/react-native-ble-manager
 ```
 
 <!-- tabs:end -->
@@ -50,20 +58,30 @@ yarn add @react-native-oh-tpl/react-native-ble-manager
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```tsx
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Button, View, Text, NativeEventEmitter, NativeModules, TouchableHighlight, FlatList, Alert } from 'react-native';
 import ReactNativeBleManager from 'react-native-ble-manager';
 import { Peripheral } from 'react-native-ble-manager';
 import { Colors } from 'react-native/Libraries/NewAppScreen';
 
-
+// V11.5.2 begin
 declare module '@react-native-oh-tpl/react-native-ble-manager' {
     interface Peripheral {
         connected?: boolean;
         connecting?: boolean;
     }
 }
+// V11.5.2 end
+
+// V12.1.5 begin
+declare module '@react-native-ohos/react-native-ble-manager' {
+    interface Peripheral {
+        connected?: boolean;
+        connecting?: boolean;
+    }
+}
+// V12.1.5 end
 
 export enum BleState {
     Unknown = "unknown",
@@ -433,6 +451,8 @@ const styles = StyleSheet.create({
 
 ## 使用 Codegen
 
+> [!TIP] V12.1.5 不需要执行 Codegen。
+
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/codegen.md)。
 
 ## Link
@@ -467,6 +487,8 @@ const styles = StyleSheet.create({
 
 >[!TIP] 因本库需要两台手机去进行对端扫描和连接，所以两台手机各装一个har包编译（`ble_managerGatt.har` 和 `ble_managerServers.har`）
 
+- V11.5.2
+
 第一台手机：`ble_managerGatt.har`
 
 ```json
@@ -485,6 +507,26 @@ const styles = StyleSheet.create({
   }
 ```
 
+- V12.1.5
+
+第一台手机：`ble_managerGatt.har`
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+     "@react-native-ohos/react-native-ble-manager": "file:../../node_modules/@react-native-ohos/react-native-ble-manager/harmony/ble_managerGatt.har",
+  }
+```
+
+第二台手机：`ble_managerServers.har`
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+     "@react-native-ohos/react-native-ble-manager": "file:../../node_modules/@react-native-ohos/react-native-ble-manager/harmony/ble_managerServers.har",
+  }
+```
+
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
@@ -498,14 +540,74 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 BlePackage
+### 3.配置 CMakeLists 和引入 BleManagerPackage
+
+> [!TIP] 仅 V12.1.5 需要配置 CMakeLists 和引入 BleManagerPackage。
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_ble_manager)
+# RNOH_END: link_packages
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "BleManagerPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+    	std::make_shared<SamplePackage>(ctx),
++       std::make_shared<BleManagerPackage>(ctx)
+    };
+}
+```
+
+### 4.在 ArkTs 侧引入 BlePackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
-```diff
+```ts
   ...
+// V11.5.2
 + import { BlePackage } from '@react-native-oh-tpl/react-native-ble-manager/ts';
 
+// V12.1.5
++ import { BlePackage } from '@react-native-ohos/react-native-ble-manager/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -515,7 +617,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.运行
+### 5.运行
 
 点击右上角的 `sync` 按钮
 

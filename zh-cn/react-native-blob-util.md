@@ -17,10 +17,11 @@
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-blob-util`，具体版本所属关系如下：
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 0.19.7@deprecated | @react-native-oh-tpl/react-native-blob-util | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-blob-util) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-blob-util/releases) |
-| >= 0.19.8                        | @react-native-ohos/react-native-blob-util       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-blob-util) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blob-util/releases) |
+| Version                        | Package Name                                  | Repository                                                   | Release                                                      | Version for RN |
+| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------------- |
+| <= 0.19.7@deprecated | @react-native-oh-tpl/react-native-blob-util | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-blob-util) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-blob-util/releases) | 0.72        |
+| >= 0.19.8                        | @react-native-ohos/react-native-blob-util       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-blob-util) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blob-util/releases) | 0.72       |
+| 0.22.1                           | @react-native-ohos/react-native-blob-util       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-blob-util) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blob-util/releases) | 0.77       |
 
 ## 安装与使用
 
@@ -398,16 +399,16 @@ const styles = StyleSheet.create({
 ## 使用 Codegen
 Version >= @react-native-ohos/react-native-blob-util@0.19.8，已适配codegen-lib生成桥接代码。
 
-> [!TIP] V0.19.6 需使用 Codegen。
-
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+
+> [!TIP] V0.22.1 不需要执行 Codegen。
 
 ## Link
 
 Version >= @react-native-ohos/react-native-blob-util@0.19.8，已支持 Autolink，无需手动配置。
 Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-Version <= @react-native-oh-tpl/react-native-blob-util@0.19.7@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+Version <= @react-native-oh-tpl/react-native-blob-util@0.19.7@deprecated 及 Version = @react-native-ohos/react-native-blob-util@0.22.1 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
