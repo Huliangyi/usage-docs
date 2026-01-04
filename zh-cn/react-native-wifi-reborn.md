@@ -112,7 +112,7 @@ export const TurboLogDemoTest = () => {
         }
     };
 
-    return (
+      return (
         <Tester style={{ paddingBottom: 80, backgroundColor: COLORS.background }}>
             <ScrollView stickyHeaderIndices={[0]}>
                 <View style={styles.headerContainer}>
@@ -156,12 +156,12 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                 </TestSuite>
 
-                <TestSuite name="Scanning">
+                <TestSuite name="loadWifiList">
                     <TestCase title="loadWifiList">
                         <View style={styles.testCaseContent}>
-                            <Description text="返回可用 WiFi 网络列表。" />
+                            <Description text="返回附近WiFi网络的列表。" />
                             <CustomButton
-                                title="Load Wifi List"
+                                title="loadWifiList"
                                 onPress={() => {
                                     WifiManager.loadWifiList().then((list: any) => {
                                         updateResult("loadWifiList", "Loaded " + list.length + " networks");
@@ -174,9 +174,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="reScanAndLoadWifiList">
                         <View style={styles.testCaseContent}>
-                            <Description text="强制重新扫描并返回更新后的网络列表。" />
+                            <Description text="类似于loadWifiList，但它强制启动新的WiFi扫描，并且只有在扫描完成后才会传递结果。" />
                             <CustomButton
-                                title="ReScan & Load"
+                                title="reScanAndLoadWifiList"
                                 onPress={() => {
                                     WifiManager.reScanAndLoadWifiList().then((list: any) => {
                                         updateResult("reScanAndLoadWifiList", "Loaded " + list.length + " networks");
@@ -214,9 +214,9 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="Connection">
                     <TestCase title="connectToProtectedSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="使用 SSID 和密码连接到加密的 WiFi 网络。" />
+                            <Description text="连接到受保护的SSID" />
                             <CustomButton
-                                title="Connect (Protected SSID)"
+                                title="connectToProtectedSSID"
                                 onPress={() => {
                                     addLog(`Connecting to ${ssid}...`);
                                     WifiManager.connectToProtectedSSID(ssid, password, false, false)
@@ -227,11 +227,11 @@ export const TurboLogDemoTest = () => {
                             <ResultArea text={results["connectToProtectedSSID"]} />
                         </View>
                     </TestCase>
-                    <TestCase title="connectToProtectedWifiSSID (Object)">
+                    <TestCase title="connectToProtectedWifiSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="使用选项对象（SSID、密码、WEP、隐藏）连接到网络。" />
+                            <Description text="连接到名为SSID的受保护的WIFi。" />
                             <CustomButton
-                                title="Connect (Options Object)"
+                                title="connectToProtectedWifiSSID"
                                 onPress={() => {
                                     addLog(`Connecting to ${ssid} with options...`);
                                     WifiManager.connectToProtectedWifiSSID({
@@ -268,12 +268,12 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                 </TestSuite>
 
-                <TestSuite name="Status & Info">
+                <TestSuite name="getCurrentWifiSSID">
                     <TestCase title="getCurrentWifiSSID">
                         <View style={styles.testCaseContent}>
                             <Description text="返回当前连接网络的 SSID。" />
                             <CustomButton
-                                title="Get Current SSID"
+                                title="getCurrentWifiSSID"
                                 onPress={() => {
                                     WifiManager.getCurrentWifiSSID()
                                         .then((ssid: any) => updateResult("getCurrentWifiSSID", "Current SSID: " + safeStringify(ssid)))
@@ -285,9 +285,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="getBSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="返回当前接入点的 BSSID（MAC 地址）。" />
+                            <Description text="返回当前连接的WiFi网络的BSSID（基本服务集标识符）。" />
                             <CustomButton
-                                title="Get BSSID"
+                                title="getBSSID"
                                 onPress={() => {
                                     WifiManager.getBSSID()
                                         .then((bssid: any) => updateResult("getBSSID", "BSSID: " + safeStringify(bssid)))
@@ -299,9 +299,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="getIP">
                         <View style={styles.testCaseContent}>
-                            <Description text="返回设备的当前 IP 地址。" />
+                            <Description text="返回当前连接的WiFi网络的IP地址。" />
                             <CustomButton
-                                title="Get IP"
+                                title="getIP"
                                 onPress={() => {
                                     WifiManager.getIP()
                                         .then((ip: any) => updateResult("getIP", "IP: " + safeStringify(ip)))
@@ -313,9 +313,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="getFrequency">
                         <View style={styles.testCaseContent}>
-                            <Description text="返回当前网络的频率（例如 2.4GHz 为 2412）。" />
+                            <Description text="返回当前连接的WiFi网络的频率。" />
                             <CustomButton
-                                title="Get Frequency"
+                                title="getFrequency"
                                 onPress={() => {
                                     WifiManager.getFrequency()
                                         .then((freq: any) => updateResult("getFrequency", "Frequency: " + safeStringify(freq)))
@@ -327,9 +327,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="getCurrentSignalStrength">
                         <View style={styles.testCaseContent}>
-                            <Description text="返回当前信号强度 (RSSI)，单位 dBm。" />
+                            <Description text="返回当前连接的WiFi网络的RSSI（接收信号强度指示）。" />
                             <CustomButton
-                                title="Get Signal Strength"
+                                title="getCurrentSignalStrength"
                                 onPress={() => {
                                     WifiManager.getCurrentSignalStrength()
                                         .then((level: any) => updateResult("getCurrentSignalStrength", "Signal Strength: " + safeStringify(level)))
@@ -341,9 +341,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="connectionStatus">
                         <View style={styles.testCaseContent}>
-                            <Description text="检查设备当前是否连接到 WiFi 网络。" />
+                            <Description text="如果设备当前已连接到WiFi网络，则返回true。" />
                             <CustomButton
-                                title="Check Connection Status"
+                                title="connectionStatus"
                                 onPress={() => {
                                     WifiManager.connectionStatus()
                                         .then((status: any) => updateResult("connectionStatus", "Connected: " + safeStringify(status)))
@@ -355,9 +355,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="isEnabled">
                         <View style={styles.testCaseContent}>
-                            <Description text="检查 WiFi 开关是否已启用。" />
+                            <Description text="检查WiFi是否已开启的方法。" />
                             <CustomButton
-                                title="Is Wifi Enabled?"
+                                title="isEnabled"
                                 onPress={() => {
                                     WifiManager.isEnabled()
                                         .then((enabled: any) => updateResult("isEnabled", "Wifi Enabled: " + safeStringify(enabled)))
@@ -369,12 +369,12 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                 </TestSuite>
 
-                <TestSuite name="Management">
+                <TestSuite name="setEnabled">
                     <TestCase title="setEnabled (True)">
                         <View style={styles.testCaseContent}>
-                            <Description text="启用 WiFi（HarmonyOS 上跳转至设置页）。" />
+                            <Description text="在用户设备上设置WiFi开启或关闭的方法。" />
                             <CustomButton
-                                title="Enable Wifi"
+                                title="setEnabled"
                                 onPress={() => {
                                     try {
                                         WifiManager.setEnabled(true);
@@ -407,7 +407,7 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="disconnect">
                         <View style={styles.testCaseContent}>
-                            <Description text="断开当前 WiFi 网络连接。" />
+                            <Description text="断开当前连接的WiFi网络。" />
                             <CustomButton
                                 title="Disconnect"
                                 color={COLORS.error}
@@ -422,9 +422,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="isRemoveWifiNetwork">
                         <View style={styles.testCaseContent}>
-                            <Description text="移除指定的网络配置（忽略网络）。" />
+                            <Description text="此方法将移除Wi-Fi网络配置。如果您当前已连接到该网络，将会断开连接。" />
                             <CustomButton
-                                title="Remove Network (Current SSID)"
+                                title="isRemoveWifiNetwork"
                                 color={COLORS.error}
                                 onPress={() => {
                                     WifiManager.isRemoveWifiNetwork(ssid)
@@ -435,11 +435,11 @@ export const TurboLogDemoTest = () => {
                             <ResultArea text={results["isRemoveWifiNetwork"]} />
                         </View>
                     </TestCase>
-                    <TestCase title="forceWifiUsageWithOptions (No Internet)">
+                    <TestCase title="forceWifiUsageWithOptions">
                         <View style={styles.testCaseContent}>
-                            <Description text="强制通过 WiFi 传输流量，即使没有互联网连接（绑定 Socket）。" />
+                            <Description text="强制当前应用的网络请求走设备已连接的WIFI通道，忽略移动数据（可传入配置对象）" />
                             <CustomButton
-                                title="Force Wifi (No Internet)"
+                                title="forceWifiUsageWithOptions"
                                 onPress={() => {
                                     WifiManager.forceWifiUsageWithOptions(true, { noInternet: true })
                                         .then(() => updateResult("forceWifiUsageWithOptions", "Force Wifi Enabled"))
@@ -465,12 +465,12 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                 </TestSuite>
 
-                <TestSuite name="iOS Only Methods">
+                <TestSuite name="connectToSSID">
                     <TestCase title="connectToSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="通过 SSID 连接到开放网络（iOS 风格）。" />
+                            <Description text="连接到SSID " />
                             <CustomButton
-                                title="Connect to SSID"
+                                title="connectToSSID"
                                 onPress={() => {
                                     WifiManager.connectToSSID(ssid)
                                         .then(() => updateResult("connectToSSID", "Connected"))
@@ -482,9 +482,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="connectToSSIDPrefix">
                         <View style={styles.testCaseContent}>
-                            <Description text="连接到匹配 SSID 前缀的开放网络。" />
+                            <Description text="连接到特定前缀的SSID" />
                             <CustomButton
-                                title="Connect to SSID Prefix"
+                                title="connectToSSIDPrefix"
                                 onPress={() => {
                                     WifiManager.connectToSSIDPrefix(ssid)
                                         .then(() => updateResult("connectToSSIDPrefix", "Connected"))
@@ -496,9 +496,9 @@ export const TurboLogDemoTest = () => {
                     </TestCase>
                     <TestCase title="disconnectFromSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="断开与指定 SSID 的连接。" />
+                            <Description text="断开与SSID的连接" />
                             <CustomButton
-                                title="Disconnect from SSID"
+                                title="disconnectFromSSID"
                                 onPress={() => {
                                     WifiManager.disconnectFromSSID(ssid)
                                         .then(() => updateResult("disconnectFromSSID", "Disconnected"))
@@ -508,25 +508,11 @@ export const TurboLogDemoTest = () => {
                             <ResultArea text={results["disconnectFromSSID"]} />
                         </View>
                     </TestCase>
-                    <TestCase title="connectToProtectedSSIDOnce">
-                        <View style={styles.testCaseContent}>
-                            <Description text="一次性连接到加密网络（HarmonyOS 上为模拟实现）。" />
-                            <CustomButton
-                                title="Connect Once"
-                                onPress={() => {
-                                    WifiManager.connectToProtectedSSIDOnce(ssid, password, false, true)
-                                        .then(() => updateResult("connectToProtectedSSIDOnce", "Connected"))
-                                        .catch((err: any) => updateResult("connectToProtectedSSIDOnce", "Error: " + safeStringify(err)));
-                                }}
-                            />
-                            <ResultArea text={results["connectToProtectedSSIDOnce"]} />
-                        </View>
-                    </TestCase>
                      <TestCase title="connectToProtectedSSIDPrefix">
                         <View style={styles.testCaseContent}>
-                            <Description text="连接到匹配 SSID 前缀的加密网络。" />
+                            <Description text="连接到受保护的特定前缀的SSID" />
                             <CustomButton
-                                title="Connect Prefix"
+                                title="connectToProtectedSSIDPrefix"
                                 onPress={() => {
                                     WifiManager.connectToProtectedSSIDPrefix(ssid, password, false)
                                         .then(() => updateResult("connectToProtectedSSIDPrefix", "Connected"))
@@ -534,20 +520,6 @@ export const TurboLogDemoTest = () => {
                                 }}
                             />
                             <ResultArea text={results["connectToProtectedSSIDPrefix"]} />
-                        </View>
-                    </TestCase>
-                    <TestCase title="connectToProtectedSSIDPrefixOnce">
-                        <View style={styles.testCaseContent}>
-                            <Description text="一次性连接到匹配 SSID 前缀的加密网络。" />
-                            <CustomButton
-                                title="Connect Prefix Once"
-                                onPress={() => {
-                                    WifiManager.connectToProtectedSSIDPrefixOnce(ssid, password, false, true)
-                                        .then(() => updateResult("connectToProtectedSSIDPrefixOnce", "Connected"))
-                                        .catch((err: any) => updateResult("connectToProtectedSSIDPrefixOnce", "Error: " + safeStringify(err)));
-                                }}
-                            />
-                            <ResultArea text={results["connectToProtectedSSIDPrefixOnce"]} />
                         </View>
                     </TestCase>
                 </TestSuite>
