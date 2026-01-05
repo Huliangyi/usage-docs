@@ -933,6 +933,8 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
 
 ## other
 
+•The connectToProtectdSSIDOnce and connectToProtectdSSIDPriorityOnce methods cannot be implemented. These two methods are specifically designed for the iOS platform and use the NEHotspotConfiguring Manager to pass the joinOnce parameter in the iOS system to achieve one-time connection functionality. However, HarmonyOS does not support this feature.
+
 
 ## open source license
 
