@@ -7,12 +7,12 @@
     <a href="https://github.com/mrousavy/nitro/tree/main/packages/react-native-nitro-modules">
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/ovr/react-native-secure-key-store/blob/master/LICENSE">
+    <a href="https://github.com/mrousavy/nitro/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-secure-key-store)
+> [!TIP] [Gitcode 地址](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-nitro-modules/tree/dev-0.31.10)
 
 ## 安装与使用
 
@@ -20,7 +20,7 @@
 
 | 三方库版本 | 发布信息 | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 0.31.10     | [@react-native-ohos/react-native-nitro-modules Releases](https://github.com/react-native-oh-library/react-native-secure-key-store/releases/2.1.0-rc.1) | 0.77     |
+| 0.31.11     | [@react-native-ohos/react-native-nitro-modules Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-nitro-modules/tree/dev-0.31.10) | 0.77     |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -216,10 +216,12 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 ```diff
 #include "RNOH/PackageProvider.h"
 + #include "NitroModulesPackage.h"
++ #include "HybridObjectRegistry.hpp"
++ #include "HybridMath.hpp"
 
 using namespace rnoh;
-+using namespace margelo::nitro;
-+using namespace margelo::nitro::test;
++ using namespace margelo::nitro;
++ using namespace margelo::nitro::test;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
 +    HybridObjectRegistry::registerHybridObjectConstructor(
 +        "Math", []() -> std::shared_ptr<HybridObject> { return std::make_shared<HybridMath>(); });
@@ -230,39 +232,43 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ```
 打开`entry/src/main/cpp/HybridMath.hpp`，添加：
 ```diff
-+#include "HybridObject.hpp"
-+class HybridMath: public HybridObject {
-+public:
-+  HybridMath(): HybridObject(NAME) { }
++ #include "HybridObject.hpp"
++ namespace margelo::nitro::test {
++ class HybridMath: public HybridObject {
++ public:
++   HybridMath(): HybridObject(NAME) { }
 
-+public:
-+  double add(double a, double b);
++ public:
++   double add(double a, double b);
 
-+protected:
-+  void loadHybridMethods() override;
++ protected:
++   void loadHybridMethods() override;
 
-+private:
-+  static constexpr auto NAME = "Math";
-+};
++ private:
++   static constexpr auto NAME = "Math";
++ };
++ }
 ```
 打开`entry/src/main/cpp/HybridMath.cpp`，添加：
 ```diff
-+#include "HybridMath.hpp"
-+double HybridMath::add(double a, double b) {
-+  return a + b;
-+}
++ #include "HybridMath.hpp"
++ namespace margelo::nitro::test {
++ double HybridMath::add(double a, double b) {
++   return a + b;
++ }
 +
-+void HybridMath::loadHybridMethods() {
-+  // register base methods (toString, ...)
-+  HybridObject::loadHybridMethods();
-+  // register custom methods (add)
-+  registerHybrids(this, [](Prototype& proto) {
-+    proto.registerHybridMethod(
-+      "add",
-+      &HybridMath::add
-+    );
-+  });
-+}
++ void HybridMath::loadHybridMethods() {
++   // register base methods (toString, ...)
++   HybridObject::loadHybridMethods();
++   // register custom methods (add)
++   registerHybrids(this, [](Prototype& proto) {
++     proto.registerHybridMethod(
++       "add",
++       &HybridMath::add
++     );
++   });
++ }
++ }
 ```
 ### 4.在 ArkTs 侧引入 NitroModulesPackage
 
@@ -299,7 +305,7 @@ ohpm install
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本
 
 本文档内容基于以下版本验证通过：
-1. RNOH：0.77.33;
+1. RNOH：0.77.33; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## API
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
@@ -308,10 +314,31 @@ ohpm install
 
 | Name                    | Description                                  | Type     | Required | Platform    | HarmonyOS Support |
 | ----------------------- | -------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| RNSecureKeyStore.set    | Securely stores the key-value pair.          | function | No      | iOS/Android | yes               |
-| RNSecureKeyStore.get    | Retrieves the value for the given key.       | function | No      | iOS/Android | yes               |
-| RNSecureKeyStore.remove | Removes the key-value pair.                  | function | No      | iOS/Android | yes               |
+| buildType     | 获取在 `NITRO_DEBUG` 中定义的当前构建类型配置          | property | No      | iOS/Android | yes               |
+| hasHybridObject    | 返回指定@linkcode name的HybridObject是否已注册       | function | No      | iOS/Android | yes               |
+| isHybridObject | 返回给定的@linkcode object是否为@linkcode HybridObject                | function | No      | iOS/Android | yes               |
+| getAllHybridObjectNames | 获取所有已注册混合对象的列表                | function | No      | iOS/Android | yes               |
+| version | 获取此应用所构建使用的原生Nitro Modules核心运行时版本                | property | No      | iOS/Android | yes               |
+| box | 将给定的@linkcode hybridObject装箱为@linkcode BoxedHybridObject，之后可以在单独的运行时中将其拆箱                | function | No      | iOS/Android | yes               |
+| unbox | 表示一个装箱的@linkcode HybridObject，之后可以再次拆箱                | function | No      | iOS/Android | yes               |
+| hasNativeState | 返回给定的@linkcode object是否具有NativeState                | function | No      | iOS/Android | yes               |
+| updateMemorySize | 重新计算给定@linkcode HybridObject的`memorySize`，并通知JS虚拟机更新后的内存占用情况                | function | No      | iOS/Android | yes               |
+| AnyHybridObject | 表示基础 `HybridObject` 类型的值，所有其他 HybridObjects 均继承自它                | interface | No      | iOS/Android | yes               |
+| getHybridObjectConstructor | 获取给定 `HybridObject` @linkcode T 的构造函数               | function | No      | iOS/Android | yes               |
+| toString | 返回给定`HybridObject`的字符串表示形式                | function | No      | iOS/Android | yes               |
+| name | 混合对象的名称               | property | No      | iOS/Android | yes               |
+| equals | 返回此 `HybridObject` 是否与 @linkcode other 是同一个对象                | function | No      | iOS/Android | yes               |
+| dispose | 释放此@linkcode HybridObject可能持有的任何原生资源，并释放此@linkcode HybridObject的`NativeState`                | function | No      | iOS/Android | yes               |
+| CustomType | 表示一种自定义的、手动编写的本地类型                | type | No      | iOS/Android | yes               |
+| Sync | 将给定函数标记为同步函数，使其能够在同一线程上同步调用                | type | No      | iOS/Android | yes               |
+| createHybridObject | 创建 `HybridObject` @linkcode T 的新实例                | function | No      | iOS/Android | yes               |
+| HybridView | 表示Nitro混合视图               | type | No      | iOS/Android | no               |
+| getHostComponent | 通过给定的@linkcode name查找并返回原生视图（即“HostComponent”）              | function | No      | iOS/Android | no               |
 
+## 遗留问题
+## 其他
+
+- react-native-nitro-modules库没有依赖react-native 0.72的版本，HybridView和getHostComponent用于构建Hybrid Views，至少需要react-native 0.78的版本
 
 ## 开源协议
 
