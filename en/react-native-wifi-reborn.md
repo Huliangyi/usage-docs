@@ -654,4 +654,3 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
 
 
 This project is based on [The MIT License (MIT)]（ https://github.com/JuanSeBestia/react-native-wifi-reborn/blob/master/LICENSE ）Please enjoy and participate freely in open source.
-
