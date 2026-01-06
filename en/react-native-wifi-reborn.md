@@ -604,7 +604,6 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
     }
   ]
 }
-
 ```
 
 ## Attributes
