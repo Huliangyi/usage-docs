@@ -16,6 +16,11 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 4.2.0      | 0.72       |
+| 4.2.3      | 0.77       |
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -23,13 +28,21 @@
 #### **npm**
 
 ```bash
+# V4.2.0
 npm install recyclerlistview@4.2.0
+
+# V4.2.3
+npm install recyclerlistview@4.2.3
 ```
 
 #### **yarn**
 
 ```bash
+# V4.2.0
 yarn add recyclerlistview@4.2.0
+
+# V4.2.3
+yarn add recyclerlistview@4.2.3
 ```
 
 <!-- tabs:end -->
@@ -209,6 +222,24 @@ const styles = {
 | layoutSize | Will prevent the initial empty render <br>required to compute the size of the<br> listview and use these dimensions to <br>render list items in the first render <br>itself. This is useful for cases such<br> as server side rendering. The prop canChangeSize has to be set to true<br> if the size can be changed after <br>rendering. Note that this is not the scroll view size and is used solely for layouting. | Dimension | No | iOS Android | Yes              |
 | onItemLayout | A callback function that is executed<br> when an item of the recyclerListView<br> (at an index) has been layout. This can also be used as a proxy to itemsRendered kind of callbacks. | number | No | iOS Android | Yes          |
 | windowCorrectionConfig | Used to specify is window<br> correction config and whether<br> it should be applied to some <br>scroll events | object | No | iOS Android | Yes               |
+
+## LayoutManager<sup>4.2.3+</sup>
+
+| Name                                                         | Description                                                  | Type     | Required     | Platform     | HarmonyOS Support |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------ | ------------ | ------------ | ----------------- |
+| `public removeLayout(index: number): void` | when remove layout is called, it  will remove the layout from the layouts array and if the layouts array is  empty, it will reset the total height and total width to 0 | function     | No           | All         | Yes         |
+
+## ScrollComponent<sup>4.2.3+</sup>
+
+| Name                                                         | Description                                                  | Type     | Required     | Platform     | HarmonyOS Support |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------ | ------------ | ------------ | ----------------- |
+| `public getNativeScrollRef(): ScrollView | null ` | Override and return ref to your  custom scrollview. Useful if you need to use Animated Events on the new  architecture. | function     | No           | All         | Yes         |
+
+## ComponentCompat<sup>4.2.3+</sup>
+
+| Name                                                         | Description                                                  | Type     | Required     | Platform     | HarmonyOS Support |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------ | ------------ | ------------ | ----------------- |
+| `public getHasRenderedOnce(): boolean`      | allow the extended component to  access _hasRenderedOnce flag to ensure that the component has rendered at  least once | function     | No           | All         | Yes       |
 
 ## 遗留问题
 

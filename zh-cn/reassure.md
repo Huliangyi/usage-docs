@@ -19,18 +19,31 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 1.0.0      | 0.72       |
+| 1.4.0      | 0.77       |
+
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+# V1.0.0
 npm install reassure@1.0.0
+
+# V1.4.0
+npm install reassure@1.4.0
 ```
 
 #### **yarn**
 
 ```bash
+# V1.0.0
 yarn add reassure@1.0.0
+
+# V1.4.0
+yarn add reassure@1.4.0
 ```
 
 <!-- tabs:end -->

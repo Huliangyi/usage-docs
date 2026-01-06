@@ -18,17 +18,36 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 5.12.3     | 0.72       |
+| 5.14.5     | 0.77       |
+
+进入到工程目录并输入以下命令：
+
 <!-- tabs:start -->
 
 #### **yarn**
 
 ```bash
+# V5.12.3
 yarn add react-native-paper@5.12.3
+```
+
+```bash
+# V5.14.5
+yarn add react-native-paper@5.14.5
 ```
 #### **npm**
 ```bash
+# V5.12.3
 npm install react-native-paper@5.12.3
 ```
+```bash
+# V5.14.5
+npm install react-native-paper@5.14.5
+```
+
 <!-- tabs:end -->
 
 **下面的代码展示了这个库的基本使用场景：**
@@ -37,7 +56,7 @@ npm install react-native-paper@5.12.3
 
 paper使用需要安装react-native-safe-area-context来处理安全区域。另外还需要依赖react-native-vector-icons库，具体来说，MaterialCommunityIcons图标包需要包含在项目中，因为有些组件在内部使用它。
 
-1.将根组件包装在PaperProvider中。如果您有一个原始的 React Native 项目，最好将其添加到传递给 的组件中AppRegistry.registerComponent。这通常在index.js文件中
+1.将根组件包装在PaperProvider中。如果您有一个原始的 React Native 项目，最好将其添加到传递给入口文件的AppRegistry.registerComponent。这通常在index.js文件中
 
 ```js
 import { AppRegistry } from 'react-native';
@@ -553,6 +572,7 @@ export default function App() {
 |  theme  | theme | ThemeProp | NO      | All      | Yes               |
 |  touchableRef  | Reference for the touchable | React.RefObject<View> | NO      | All      | Yes               |
 |  testID  | string | testID to be used on tests. | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO    | All      | Yes               |
 
 **Card**：A card is a sheet of material that serves as an entry point to more detailed information.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -567,7 +587,7 @@ export default function App() {
 |  disabled  | TIf true, disable all interactions for this component. | boolean | NO      | All      | Yes               |
 |  elevation  | Changes Card shadow and background on iOS and Android. | Animated.Value | NO      | All      | Yes               |
 |  contentStyle  | Style of card's inner content. | StyleProp<ViewStyle> | NO      | All      | Yes               |
-|  style  | style | StyleProp<ViewStyle> | NO      | All      | Yes               |
+|  style  | style | Animated.WithAnimatedValue<StyleProp<ViewStyle>> | NO      | All      | Yes               |
 |  theme  | theme | ThemeProp | NO      | All      | Yes               |
 |  testID  | Pass down testID from card props to touchable | string | NO      | All      | Yes               |
 |  accessible  | Pass down accessible from card props to touchable | boolean | NO      | All      | Yes               |
@@ -671,6 +691,7 @@ export default function App() {
 |  testID   | string |  ThemeProp | NO      | All      | Yes               |
 |  position   | Checkbox control position. |  leading \| trailing | NO      | All      | Yes               |
 |  mode   | Whether <Checkbox.Android /> or <Checkbox.IOS /> should be used. Left undefined <Checkbox /> will be used. |  android \| ios | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
 
 **Chip**：Chips are compact elements that can represent inputs, attributes, or actions
 
@@ -705,6 +726,7 @@ export default function App() {
 |  ellipsizeMode     | Ellipsize Mode for the children text  |   EllipsizeProp | NO      | All      | Yes               |
 |  maxFontSizeMultiplier     | Specifies the largest possible scale a text font can reach.  |   number | NO      | All      | Yes               |
 |  accessibilityRole     | Default value: 'button'  |  string | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
 
 **DataTable**：Data tables allow displaying sets of data.
 
@@ -865,6 +887,7 @@ export default function App() {
 |  rippleColor   | Color of the ripple effect.  |  ColorValue  | NO      | All      | Yes               |
 |  style  | style  | StyleProp<ViewStyle>  | NO      | All      | Yes               |
 |  theme  | theme  | ThemeProp  | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
 
 **Drawer.Section**：A component to group content inside a navigation drawer.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -929,6 +952,7 @@ export default function App() {
 |  style  | style  | StyleProp<ViewStyle>  | NO      | All      | Yes               |
 |  theme  | theme  | ThemeProp  | NO      | All      | Yes               |
 |  testID  | TestID used for testing purposes  | string  | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
 
 **FAB.Group**：A component to display a stack of FABs with related actions in a speed dial.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -991,6 +1015,7 @@ export default function App() {
 |  theme  | theme  | ThemeProp  | NO      | All      | Yes               |
 |  testID  | TestID used for testing purposes  | string  | NO      | All      | Yes               |
 |  loading       | Whether to show a loading indicator. | boolean  | NO      | All      | Yes               |
+| contentStyle<sup>15.4.5+</sup> | Style of button's inner content. Use this prop to apply custom height and width or to set a custom padding`. | StyleProp<ViewStyle> | NO | All | Yes |
 
 **List.Accordion**：A component used to display an expandable list item.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -1017,6 +1042,9 @@ export default function App() {
 |  testID    | TestID used for testing purposes | string | NO      | All      | Yes               |
 |  accessibilityLabel    | Accessibility label for the TouchableRipple. This is read by the screen reader when the user taps the touchable. | string | NO      | All      | Yes               |
 |  pointerEvents    | pointerEvents passed to the View container | ViewProps['pointerEvents'] | NO      | Android      | NO               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
+| contentStyle<sup>15.4.5+</sup> | Style of button's inner content. Use this prop to apply custom height and width or to set a custom padding`. | StyleProp<ViewStyle> | NO | All | Yes |
+| containerStyle<sup>15.4.5+</sup> | Style that is passed to the outermost container that wraps the entire content, including left and right items and both title and description. | StyleProp<ViewStyle> | NO | All | Yes |
 
 **List.AccordionGroup**：List.AccordionGroup allows to control a group of List Accordions.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -1053,6 +1081,7 @@ export default function App() {
 |  descriptionMaxFontSizeMultiplier    | Specifies the largest possible scale a description font can reach. |   number | NO      | All      | Yes               |
 |  descriptionEllipsizeMode    | Ellipsize Mode for the Description. One of 'head', 'middle', 'tail', 'clip'. |   'head' 'middle' 'tail' 'clip' | NO      | All      | Yes               |
 |  testID    | TestID used for testing purposes |   string | NO      | All      | Yes               |
+| containerStyle<sup>15.4.5+</sup> | Style that is passed to the outermost container that wraps the entire content, including left and right items and both title and description. | StyleProp<ViewStyle> | NO | All | Yes |
 
 **List.Section**：A component used to group list items.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -1082,7 +1111,7 @@ export default function App() {
 |  children (required)    | Content of the Menu  |  React.ReactNode | Yes      | All      | Yes               |
 |  style  | style  | StyleProp<ViewStyle>  | NO      | All      | Yes               |
 |  contentStyle    | Style of menu's inner content.  |  Animated.WithAnimatedValue<StyleProp<ViewStyle>> | NO      | All      | Yes               |
-|  theme   | theme   | InternalTheme  | NO      | All      | Yes               |
+|  theme   | theme   | ThemeProp | NO      | All      | Yes               |
 |  keyboardShouldPersistTaps    | Inner ScrollView prop  | crollViewProps['keyboardShouldPersistTaps'] | NO      | All      | Yes               |
 |  testID  | testID to be used on tests.  | string  | NO      | All      | Yes               |
 
@@ -1101,16 +1130,18 @@ export default function App() {
 |  contentStyle  | contentStyle  | StyleProp<ViewStyle>  | NO      | All      | Yes               |
 |  titleStyle  | titleStyle  | StyleProp<ViewStyle>  | NO      | All      | Yes               |
 |  rippleColor  | titleStyle  | ColorValue  | NO      | All      | Yes               |
-|  theme   | Color of the ripple effect.   | InternalTheme  | NO      | All      | Yes               |
+|  theme   | Color of the ripple effect.   | ThemeProp | NO      | All      | Yes               |
 |  testID    | TestID used for testing purposes|  string | NO      | All      | Yes               |
 |  accessibilityLabel    | Accessibility label for the Touchable. |  string | NO      | All      | Yes               |
 |  accessibilityState    | Accessibility state for the Touchable.  |  accessibilityState | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
+| containerStyle<sup>15.4.5+</sup> | Style that is passed to the outermost container that wraps the entire content, including left and right items and both title and description. | StyleProp<ViewStyle> | NO | All | Yes |
 
 **Modal**：The Modal component is a simple way to present content above an enclosing view. 
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
 | :-----: | :---------: | :-------------: | -------- | -------- | ----------------- |
 |  dismissable    | Determines whether clicking outside the modal dismiss it. |  boolean | NO      | All      | Yes               |
-|  dismissableBackButton    | Determines whether clicking Android hardware back button dismiss dialog. |  boolean | NO      | All      | Yes               |
+|  dismissableBackButton    | Determines whether clicking Android hardware back button dismiss dialog. |  boolean | NO      | Android | No             |
 |  onDismiss    | Callback that is called when the user dismisses the modal.|  () => void | NO      | All      | Yes               |
 |  overlayAccessibilityLabel    | Callback that is called when the user dismisses the modal.|  () => void | NO      | All      | Yes               |
 |  visible    | Determines Whether the modal is visible. |  boolean | NO      | All      | Yes               |
@@ -1185,6 +1216,7 @@ export default function App() {
 |  testID  | testID to be used on tests. |  string | NO      | All      | Yes               |
 |  mode  | Whether <RadioButton.Android /> or <RadioButton.IOS /> should be used. Left undefined <RadioButton /> will be used. |  android \| ios | NO      | All      | Yes               |
 |  position  | Radio button control position. |  leading \| trailing | NO      | All      | Yes               |
+| hitSlop<sup>15.4.5+</sup> | Sets additional distance outside of element in which a press can be detected. | TouchableRippleProps['hitSlop'] | NO | All | Yes |
 
 **Searchbar**：Searchbar is a simple input box where users can type search queries.
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |
@@ -1242,6 +1274,7 @@ export default function App() {
 |  theme    | theme | string | NO      | All      | Yes               |
 |  ref    | ref | React.RefObject<View> | NO      | All      | Yes               |
 |  testID    | string | TestID used for testing purposes | NO      | All      | Yes               |
+| contentStyle<sup>15.4.5+</sup> | Style for the content of the snackbar | StyleProp<ViewStyle> | NO | All | Yes |
 
 **Surface**：Surface is a basic container that can give depth to an element with elevation shadow. 
 |  Name   | Description |      Type       | Required | Platform | HarmonyOS Support |

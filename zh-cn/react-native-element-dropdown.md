@@ -16,6 +16,11 @@
 
 ## 安装与使用
 
+| 三方库版本 | 支持RN版本 |
+| ---------- | ---------- |
+| 2.12.1     | 0.72       |
+| 2.12.4     | 0.77       |
+
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -23,13 +28,21 @@
 #### **npm**
 
 ```bash
+# V2.12.1
 npm install react-native-element-dropdown@2.12.1
+
+# V2.12.4
+npm install react-native-element-dropdown@2.12.4
 ```
 
 #### **yarn**
 
 ```bash
+# V2.12.1
 yarn add react-native-element-dropdown@2.12.1
+
+# V2.12.4
+yarn add react-native-element-dropdown@2.12.4
 ```
 
 <!-- tabs:end -->
@@ -365,6 +378,7 @@ yarn add react-native-element-dropdown@2.12.1
 | searchQuery        | Callback used to filter the list of items | (keyword: string, labelValue: string) => Boolean| No        | All | Yes |
 | inputSearchStyle   | Styling for input search | ViewStyle                                       | No        | All | Yes |
 | searchPlaceholder  | The string that will be rendered before text input has been entered | String                                          | No        | All | Yes |
+| searchPlaceholderTextColor<sup>2.12.4+</sup> | The text color of the placeholder string | String                                          | No        | All | Yes |
 | renderInputSearch  | Customize TextInput search | (onSearch: (text:string) => void) => JSX.Element| No        | All | Yes |
 | disable            | Specifies the disabled state of the Dropdown | Boolean                                         | No        | All | Yes |
 | dropdownPosition   | Dropdown list position. Default is 'auto' | 'auto' or 'top' or 'bottom'                     | No        | All | Yes |
@@ -423,6 +437,7 @@ yarn add react-native-element-dropdown@2.12.1
 | searchQuery        | Callback used to filter the list of items | (keyword: string, labelValue: string) => Boolean     | No        | All                        | Yes |
 | inputSearchStyle   | Styling for input search | ViewStyle                                            | No        | All                                         | Yes |
 | searchPlaceholder  | The string that will be rendered before text input has been entered | String                                               | No        | All | Yes |
+| searchPlaceholderTextColor<sup>2.12.4+</sup> | The text color of the placeholder string | String                                               | No        | All | Yes |
 | renderInputSearch  | Customize TextInput search | (onSearch: (text:string) => void) => JSX.Element     | No        | All                                       | Yes |
 | disable            | Specifies the disabled state of the Dropdown | Boolean                                              | No        | All                     | Yes |
 | dropdownPosition   | Dropdown list position. Default is 'auto' | 'auto' or 'top' or 'bottom'                          | No        | All                        | Yes |
