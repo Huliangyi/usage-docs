@@ -139,7 +139,7 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="Permissions">
                     <TestCase title="Request Permissions">
                         <View style={styles.testCaseContent}>
-                            <Description text="请求应用运行所需的权限（位置、WiFi）。" />
+                            <Description text="Request the necessary permissions (location, WiFi) for the application to run." />
                             <CustomButton
                                 title="Request Permissions"
                                 onPress={async () => {
@@ -159,7 +159,7 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="loadWifiList">
                     <TestCase title="loadWifiList">
                         <View style={styles.testCaseContent}>
-                            <Description text="返回附近WiFi网络的列表。" />
+                            <Description text="Return a list of nearby WiFi networks." />
                             <CustomButton
                                 title="loadWifiList"
                                 onPress={() => {
@@ -199,13 +199,13 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="Connection">
                     <TestCase title="connectToProtectedSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="连接到受保护的SSID" />
+                            <Description text="Connect to a protected SSID" />
                             <CustomButton
                                 title="connectToProtectedSSID"
                                 onPress={() => {
                                     addLog(`Connecting to ${ssid}...`);
                                     if (password.length < 8) {
-                                        Alert.alert('密码需大于8位字符')
+                                        Alert.alert('Password must be greater than 8 characters')
                                         return
                                     } else {
                                         WifiManager.connectToProtectedSSID(ssid, password, false, false)
@@ -223,7 +223,7 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="Disconnect">
                     <TestCase title="disconnect">
                         <View style={styles.testCaseContent}>
-                            <Description text="断开当前连接的WiFi网络。" />
+                            <Description text="Disconnect the currently connected WiFi network." />
                             <CustomButton
                                 title="Disconnect"
                                 color={COLORS.error}
