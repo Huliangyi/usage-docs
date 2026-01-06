@@ -576,31 +576,31 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
   "string": [
     {
       "name": "wifi_info_reason",
-      "value": "需要获取WiFi信息以显示当前连接的网络状态"
+      "value": "Need to obtain WiFi information to display the current network status of the connection"
     },
     {
       "name": "wifi_set_reason",
-      "value": "需要配置WiFi网络以连接到指定的无线网络"
+      "value": "Need to configure WiFi network to connect to the specified wireless network"
     },
     {
       "name": "wifi_manage_reason",
-      "value": "需要管理WiFi连接以提供完整的网络控制功能"
+      "value": "Need to manage WiFi connections to provide complete network control functionality"
     },
     {
       "name": "wifi_mac_reason",
-      "value": "需要获取WiFi MAC地址用于网络识别"
+      "value": "Need to obtain WiFi MAC address for network identification"
     },
     {
       "name": "location_reason",
-      "value": "需要位置权限以扫描附近的WiFi网络（系统要求）"
+      "value": "Location permission is required to scan nearby WiFi networks (system requirement)"
     },
     {
       "name": "location_approx_reason",
-      "value": "需要大致位置权限以扫描WiFi网络"
+      "value": "Need approximate location permission to scan WiFi networks"
     },
     {
       "name": "module_desc",
-      "value": "React Native WiFi Manager - WiFi网络管理模块"
+      "value": "React Native WiFi Manager - WiFi Network Management Module"
     }
   ]
 }
