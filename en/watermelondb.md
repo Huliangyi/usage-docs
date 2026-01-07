@@ -11,7 +11,7 @@ Please go to the Releases page of the third-party library to check the matching 
  information:
 | Third-party library version | Release information | Supported RN version |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| v0.28.1-0    | [@react-native-ohos/watermelondb Releases](https://github.com/) | 0.72/0.77    |
+| v0.28.2-rc.1    | [@react-native-ohos/watermelondb Releases](https://github.com/) | 0.72/0.77    |
 
 ## 1. Installation and Usage
 
