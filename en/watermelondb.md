@@ -838,6 +838,13 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | create                                        | Create and save new records in the collection                      | function | yes       | iOS/Android | yes               |
 | prepareCreate                                 | Pre - create a record object without immediately persisting it to the database          | function | yes       | iOS/Android | yes               |
 | prepareCreateFromDirtyRaw                     | Pre - create a record object from raw unvalidated data            | function | yes       | iOS/Android | yes               |
+| _fetchQuery                                         | Execute the SQL query statement and return the complete result set                  | function | no       | iOS/Android | no              |
+| _fetchIds                                       | Get the list of all record IDs that match the query criteria                 | function | no       | iOS/Android | no               |
+| _fetchCount                                     | Count the total number of records that satisfy the query criteria                | function | no       | iOS/Android | no               |
+| _unsafeFetchRaw                                     | Bypass the security checks to directly obtain the raw record data                | function | no       | iOS/Android | no               |
+| _fetchRecord                                    | Get the complete data content of a single record                | function | no       | iOS/Android | no               |
+| _applyChangesToCache                                    | Apply the data changes to the in-memory cache system               | function | no       | iOS/Android | no               |
+| _notify                                   | Notify all registered observers that the data has changed               | function | no       | iOS/Android | no               |
 | disposableFromDirtyRaw                        | Create a one - time temporary record based on raw dirty data        | function | yes       | iOS/Android | yes               |
 | table                                         | Get the name of the database table corresponding to this collection                  | function | no       | iOS/Android | yes               |
 | schema                                        | Get the data table structure definition corresponding to this collection                | function | no       | iOS/Android | yes               |
