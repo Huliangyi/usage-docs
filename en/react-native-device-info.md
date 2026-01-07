@@ -275,6 +275,8 @@ add_library(rnoh_app SHARED
 
 Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
+0.77
+
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
@@ -291,9 +293,29 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
+0.72
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "DeviceInfoPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<DeviceInfoPackage>(ctx),
+    };
+}
+```
+
 ### 4. Introducing RNDeviceInfoPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+0.77
 
 ```diff
   ...
@@ -303,6 +325,20 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
 +   new RNDeviceInfoPackage(ctx)
+  ];
+}
+```
+
+0.72
+
+```diff
+  ...
++ import {DeviceInfoPackage} from '@react-native-ohos/react-native-device-info/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new DeviceInfoPackage(ctx)
   ];
 }
 ```
