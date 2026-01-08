@@ -6,12 +6,12 @@
 
 This project is developed based on [watermelondb@[v0.28.1-0](https://github.com/Nozbe/WatermelonDB)].
 
-Please go to the Releases page of the third-party library to check the matching version information: ([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb)). For older versions that have not been released to npm, please refer to the Installation [Install Guide](/zh-cn/tgz-usage.md)。
+Please go to the Releases page of the third-party library to check the matching version information: ([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags)). For older versions that have not been released to npm, please refer to the Installation [Install Guide](/zh-cn/tgz-usage.md)。
 
  information:
 | Third-party library version | Release information | Supported RN version |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| v0.28.2-rc.1    | [@react-native-ohos/watermelondb Releases](https://github.com/) | 0.72/0.77    |
+| v0.28.2-rc.1    | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77    |
 
 ## 1. Installation and Usage
 

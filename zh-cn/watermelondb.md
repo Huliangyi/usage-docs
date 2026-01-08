@@ -6,11 +6,11 @@
 
 本项目基于 [watermelondb@[v0.28.1-0](https://github.com/Nozbe/WatermelonDB)]开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb))。对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
+请到三方库的 Releases 发布地址查看配套的版本信息：([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags))。对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
 | 三方库版本 | 发布信息                                                                                                                   | 支持 RN 版本 |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| v0.28.2-rc.1    | [@react-native-ohos/watermelondb Releases](https://github.com/) | 0.72/0.77    |
+| v0.28.2-rc.1    | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77    |
 
 ## 1. 安装与使用
 
