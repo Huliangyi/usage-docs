@@ -702,7 +702,7 @@ add_library(rnoh_app SHARED
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC watermelondb)
++ target_link_libraries(rnoh_app PUBLIC rnoh_watermelondb)
 
 
 # RNOH_END: manual_package_linking_2
