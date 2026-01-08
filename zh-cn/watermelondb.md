@@ -8,10 +8,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags))。对于未发布到 npm 的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装 tgz 包。
 
-| 三方库版本 | 发布信息                                                                                                                   | 支持 RN 版本 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| v0.28.2-rc.1    | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77    |
-| v0.28.2-rc.2    | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77    |
+
+| 三方库版本 | 发布信息                                                                                               | 支持 RN 版本 |
+| ---------- | ------------------------------------------------------------------------------------------------------ | ------------ |
+| v0.28.2    | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77    |
 
 ## 1. 安装与使用
 
@@ -799,15 +799,16 @@ ohpm install
 
 然后编译、运行即可。
 
-##  约束与限制
+## 约束与限制
 
 ### 兼容性
 
 本文档内容基于以下版本验证通过：
+
 1. RNOH：0.72.90; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM：NEXT.0.0.105;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
-###  权限要求
+### 权限要求
 
 #### 在 entry 目录下添加申请以上权限的原因
 
@@ -840,127 +841,146 @@ ohpm install
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 **Collection 类**
-| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| db                                            | 获取该集合所属的数据库实例引用                | function | no       | iOS/Android | yes               |
-| find                                          | 根据指定条件查询集合中匹配的记录              | function | yes       | iOS/Android | yes               |
-| findAndObserve                                | 查询记录并建立响应式观察以监听数据变更        | function | yes      | iOS/Android | yes               |
-| create                                        | 在集合中创建并保存新纪录                      | function | yes      | iOS/Android | yes               |
-| prepareCreate                                 | 预创建记录对象但不立即持久化到数据库          | function | yes      | iOS/Android | yes               |
-| prepareCreateFromDirtyRaw                     | 从原始未经验证的数据预创建记录对象            | function | yes      | iOS/Android | yes               |
-| disposableFromDirtyRaw                        | 基于原始脏数据创建一次性使用的临时记录        | function | yes      | iOS/Android | yes               |
-| table                                         | 获取该集合对应的数据库表名称                  | function | no       | iOS/Android | yes               |
-| _fetchQuery                                         | 执行SQL查询语句并返回完整结果集                  | function | no       | iOS/Android | no              |
-| _fetchIds                                       | 获取符合查询条件的所有记录ID列表                 | function | no       | iOS/Android | no               |
-| _fetchCount                                     | 统计满足查询条件的记录总数                | function | no       | iOS/Android | no               |
-| _unsafeFetchRaw                                     | 绕过安全检查直接获取原始记录数据                | function | no       | iOS/Android | no               |
-| _fetchRecord                                    | 获取单条记录的完整数据内容                | function | no       | iOS/Android | no               |
-| _applyChangesToCache                                    | 将数据变更应用到内存缓存系统               | function | no       | iOS/Android | no               |
-| _notify                                   | 通知所有注册的观察者数据发生变更               | function | no       | iOS/Android | no               |
-| schema                                        | 获取该集合对应的数据表结构定义                | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | 订阅集合级别的数据变更通知                    | function | yes      | iOS/Android | yes               |
+
+
+| Name                      | Description                            | Type     | Required | Platform    | HarmonyOS Support |
+| ------------------------- | -------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| db                        | 获取该集合所属的数据库实例引用         | function | no       | iOS/Android | yes               |
+| find                      | 根据指定条件查询集合中匹配的记录       | function | yes      | iOS/Android | yes               |
+| findAndObserve            | 查询记录并建立响应式观察以监听数据变更 | function | yes      | iOS/Android | yes               |
+| create                    | 在集合中创建并保存新纪录               | function | yes      | iOS/Android | yes               |
+| prepareCreate             | 预创建记录对象但不立即持久化到数据库   | function | yes      | iOS/Android | yes               |
+| prepareCreateFromDirtyRaw | 从原始未经验证的数据预创建记录对象     | function | yes      | iOS/Android | yes               |
+| disposableFromDirtyRaw    | 基于原始脏数据创建一次性使用的临时记录 | function | yes      | iOS/Android | yes               |
+| table                     | 获取该集合对应的数据库表名称           | function | no       | iOS/Android | yes               |
+| _fetchQuery               | 执行SQL查询语句并返回完整结果集        | function | no       | iOS/Android | no                |
+| _fetchIds                 | 获取符合查询条件的所有记录ID列表       | function | no       | iOS/Android | no                |
+| _fetchCount               | 统计满足查询条件的记录总数             | function | no       | iOS/Android | no                |
+| _unsafeFetchRaw           | 绕过安全检查直接获取原始记录数据       | function | no       | iOS/Android | no                |
+| _fetchRecord              | 获取单条记录的完整数据内容             | function | no       | iOS/Android | no                |
+| _applyChangesToCache      | 将数据变更应用到内存缓存系统           | function | no       | iOS/Android | no                |
+| _notify                   | 通知所有注册的观察者数据发生变更       | function | no       | iOS/Android | no                |
+| schema                    | 获取该集合对应的数据表结构定义         | function | no       | iOS/Android | yes               |
+| experimentalSubscribe     | 订阅集合级别的数据变更通知             | function | yes      | iOS/Android | yes               |
 
 **Database 类**
-| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| get&lt;T extends Model&gt;                                            | 根据模型类型和 ID 从数据库获取特定记录        | function | yes       | iOS/Android | yes               |
-| localStorage                                  | 获取数据库的本地存储适配器用于键值对数据      | function | yes       | iOS/Android | yes               |
-| batch                                         | 创建批量操作以高效执行多个数据库写入          | function | yes       | iOS/Android | yes               |
-| write&lt;T&gt;                                        | 在写入事务中执行数据库修改操作                | function | yes       | iOS/Android | yes               |
-| read&lt;T&gt;                                         | 在只读事务中执行数据库查询操作                | function | yes       | iOS/Android | yes               |
-| action&lt;T&gt;                                       | 执行需要读写权限的数据库动作                  | function | yes       | iOS/Android | yes               |
-| withChangesForTables                          | 创建监听指定表数据变更的观察者                | function | yes       | iOS/Android | yes               |
-| experimentalSubscribe                         | 订阅数据库级别的变更通知                      | function | yes       | iOS/Android | yes               |
-| unsafeResetDatabase                           | 完全重置数据库并清除所有数据                  | function | no       | iOS/Android | yes               |
-| \_ensurelnWtiter                              | 确保当前在写入线程中执行操作                  | function | yes       | iOS/Android | yes               |
-| \_fataError                                   | 处理数据库致命错误并终止连接                  | function | yes       | iOS/Android | yes               |
+
+
+| Name                       | Description                              | Type     | Required | Platform    | HarmonyOS Support |
+| -------------------------- | ---------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| get&lt;T extends Model&gt; | 根据模型类型和 ID 从数据库获取特定记录   | function | yes      | iOS/Android | yes               |
+| localStorage               | 获取数据库的本地存储适配器用于键值对数据 | function | yes      | iOS/Android | yes               |
+| batch                      | 创建批量操作以高效执行多个数据库写入     | function | yes      | iOS/Android | yes               |
+| write&lt;T&gt;             | 在写入事务中执行数据库修改操作           | function | yes      | iOS/Android | yes               |
+| read&lt;T&gt;              | 在只读事务中执行数据库查询操作           | function | yes      | iOS/Android | yes               |
+| action&lt;T&gt;            | 执行需要读写权限的数据库动作             | function | yes      | iOS/Android | yes               |
+| withChangesForTables       | 创建监听指定表数据变更的观察者           | function | yes      | iOS/Android | yes               |
+| experimentalSubscribe      | 订阅数据库级别的变更通知                 | function | yes      | iOS/Android | yes               |
+| unsafeResetDatabase        | 完全重置数据库并清除所有数据             | function | no       | iOS/Android | yes               |
+| \_ensurelnWtiter           | 确保当前在写入线程中执行操作             | function | yes      | iOS/Android | yes               |
+| \_fataError                | 处理数据库致命错误并终止连接             | function | yes      | iOS/Android | yes               |
 
 **Relation 类**
-| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| get id                                        | 获取关联目标模型的唯一标识符                  | function | no       | iOS/Android | yes               |
-| set id                                        | 设置关联目标模型的标识符值                    | function | yes       | iOS/Android | yes               |
-| fetch                                         | 异步获取关联记录的完整数据承诺                | function | no       | iOS/Android | yes               |
-| then&lt;U&gt;                                            | 支持 Promise 链式调用，处理异步获取的关联数据 | function | yes       | iOS/Android | yes               |
-| set                                           | 建立与另一个模型实例的关联关系                | function | yes       | iOS/Android | yes               |
-| observe                                       | 监听关联模型数据的实时变化                    | function | no       | iOS/Android | yes               |
+
+
+| Name          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
+| ------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| get id        | 获取关联目标模型的唯一标识符                  | function | no       | iOS/Android | yes               |
+| set id        | 设置关联目标模型的标识符值                    | function | yes      | iOS/Android | yes               |
+| fetch         | 异步获取关联记录的完整数据承诺                | function | no       | iOS/Android | yes               |
+| then&lt;U&gt; | 支持 Promise 链式调用，处理异步获取的关联数据 | function | yes      | iOS/Android | yes               |
+| set           | 建立与另一个模型实例的关联关系                | function | yes      | iOS/Android | yes               |
+| observe       | 监听关联模型数据的实时变化                    | function | no       | iOS/Android | yes               |
 
 **Model 类**
-| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| associations                                  | 定义模型与其他数据表之间的关联关系映射        | function | no       | iOS/Android | yes               |
-| prepareMarkAsDeleted                          | 标记为删除状态                                | function | no       | iOS/Android | yes               |
-| \_getChanges                                  | 获取模型变更观察对象                          | function | no       | iOS/Android | yes               |
-| get id                                        | 获取实例的唯一标识符                          | function | no       | iOS/Android | yes               |
-| get syncStatus                                | 获取数据同步状态                              | function | no       | iOS/Android | yes               |
-| update                                        | 更新模型并立即提交                            | function | no       | iOS/Android | yes               |
-| prepareUpdate                                 | 准备更新                                      | function | no       | iOS/Android | yes               |
-| prepareDestroyPermanently                     | 准备永久销毁但不执行                          | function | no       | iOS/Android | yes               |
-| markAsDeleted                                 | 删除模型并提交                                | function | no       | iOS/Android | yes               |
-| destroyPermanently                            | 永久删除模型记录                              | function | no       | iOS/Android | yes               |
-| experimentalMarkAsDeleted                     | 软删除功能                                    | function | no       | iOS/Android | yes               |
-| experimentalDestroyPermanently                | 永久删除功能                                  | function | no       | iOS/Android | yes               |
-| observe                                       | 监听模型数据变化                              | function | no       | iOS/Android | yes               |
-| collection                                    | 获取所属数据集合                              | function | no       | iOS/Android | yes               |
-| get collections                               | 获取所有集合映射                              | function | no       | iOS/Android | yes               |
-| get database                                  | 获取数据库实例                                | function | no       | iOS/Android | yes               |
-| get db                                        | 获取数据库实例                                | function | no       | iOS/Android | yes               |
-| get asModel                                   | 返回自身实例                                  | function | no       | iOS/Android | yes               |
-| callWriter&lt;T&gt;                                   | 在写入线程执行操作                            | function | yes       | iOS/Android | yes               |
-| callReader&lt;T&gt;                                   | 在读取线程执行查询                            | function | yes       | iOS/Android | yes               |
-| subAction&lt;T&gt;                                    | 在事务中执行子操作                            | function | yes       | iOS/Android | yes               |
-| get table                                     | 获取对应数据表名                              | function | no       | iOS/Android | yes               |
-| prepareCreate                                 | 准备创建模型                                  | function | yes       | iOS/Android | yes               |
-| \_prepareCreateFromDirtyRaw                   | 从脏数据创建模型                              | function | yes       | iOS/Android | yes               |
-| \_disposableFromDirtyRaw                      | 创建一次性模型                                | function | yes       | iOS/Android | yes               |
-| experimentalSubscribe                         | 实验性订阅模型变更                            | function | yes       | iOS/Android | yes               |
-| \_notifyChanged                               | 内部通知模型变更                              | function | no       | iOS/Android | yes               |
-| \_notifyDestroyed                             | 内部通知模型销毁                              | function | no       | iOS/Android | yes               |
-| \_getRaw                                      | 内部获取原始字段值                            | function | yes       | iOS/Android | yes               |
-| \_setRaw                                      | 内部设置字段值并标记变更                      | function | yes       | iOS/Android | yes               |
-| \_dangerouslySetRawWithoutMarkingColumnChange | 内部不安全设置字段值                          | function | yes       | iOS/Android | yes               |
-| \_ensureCanSetRaw                             | 内部确保可设置原始值                          | function | no       | iOS/Android | yes               |
-| \_ensureNotDisposable                         | 内部确保非一次性实例                          | function | yes       | iOS/Android | yes               |
+
+
+| Name                                          | Description                            | Type     | Required | Platform    | HarmonyOS Support |
+| --------------------------------------------- | -------------------------------------- | -------- | -------- | ----------- | ----------------- |
+| associations                                  | 定义模型与其他数据表之间的关联关系映射 | function | no       | iOS/Android | yes               |
+| prepareMarkAsDeleted                          | 标记为删除状态                         | function | no       | iOS/Android | yes               |
+| \_getChanges                                  | 获取模型变更观察对象                   | function | no       | iOS/Android | yes               |
+| get id                                        | 获取实例的唯一标识符                   | function | no       | iOS/Android | yes               |
+| get syncStatus                                | 获取数据同步状态                       | function | no       | iOS/Android | yes               |
+| update                                        | 更新模型并立即提交                     | function | no       | iOS/Android | yes               |
+| prepareUpdate                                 | 准备更新                               | function | no       | iOS/Android | yes               |
+| prepareDestroyPermanently                     | 准备永久销毁但不执行                   | function | no       | iOS/Android | yes               |
+| markAsDeleted                                 | 删除模型并提交                         | function | no       | iOS/Android | yes               |
+| destroyPermanently                            | 永久删除模型记录                       | function | no       | iOS/Android | yes               |
+| experimentalMarkAsDeleted                     | 软删除功能                             | function | no       | iOS/Android | yes               |
+| experimentalDestroyPermanently                | 永久删除功能                           | function | no       | iOS/Android | yes               |
+| observe                                       | 监听模型数据变化                       | function | no       | iOS/Android | yes               |
+| collection                                    | 获取所属数据集合                       | function | no       | iOS/Android | yes               |
+| get collections                               | 获取所有集合映射                       | function | no       | iOS/Android | yes               |
+| get database                                  | 获取数据库实例                         | function | no       | iOS/Android | yes               |
+| get db                                        | 获取数据库实例                         | function | no       | iOS/Android | yes               |
+| get asModel                                   | 返回自身实例                           | function | no       | iOS/Android | yes               |
+| callWriter&lt;T&gt;                           | 在写入线程执行操作                     | function | yes      | iOS/Android | yes               |
+| callReader&lt;T&gt;                           | 在读取线程执行查询                     | function | yes      | iOS/Android | yes               |
+| subAction&lt;T&gt;                            | 在事务中执行子操作                     | function | yes      | iOS/Android | yes               |
+| get table                                     | 获取对应数据表名                       | function | no       | iOS/Android | yes               |
+| prepareCreate                                 | 准备创建模型                           | function | yes      | iOS/Android | yes               |
+| \_prepareCreateFromDirtyRaw                   | 从脏数据创建模型                       | function | yes      | iOS/Android | yes               |
+| \_disposableFromDirtyRaw                      | 创建一次性模型                         | function | yes      | iOS/Android | yes               |
+| experimentalSubscribe                         | 实验性订阅模型变更                     | function | yes      | iOS/Android | yes               |
+| \_notifyChanged                               | 内部通知模型变更                       | function | no       | iOS/Android | yes               |
+| \_notifyDestroyed                             | 内部通知模型销毁                       | function | no       | iOS/Android | yes               |
+| \_getRaw                                      | 内部获取原始字段值                     | function | yes      | iOS/Android | yes               |
+| \_setRaw                                      | 内部设置字段值并标记变更               | function | yes      | iOS/Android | yes               |
+| \_dangerouslySetRawWithoutMarkingColumnChange | 内部不安全设置字段值                   | function | yes      | iOS/Android | yes               |
+| \_ensureCanSetRaw                             | 内部确保可设置原始值                   | function | no       | iOS/Android | yes               |
+| \_ensureNotDisposable                         | 内部确保非一次性实例                   | function | yes      | iOS/Android | yes               |
 
 **Query 类**
-| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| pipe&lt;T&gt;                                         | 对查询结果进行链式转换操作                    | function | no       | iOS/Android | yes               |
-| fetch                                         | 立即执行查询获取结果                          | function | no       | iOS/Android | yes               |
-| then&lt;U&gt;                                           | 支持 Promise 链式调用查询结果                 | function | no       | iOS/Android | yes               |
-| observe                                       | 监听查询结果的实时变化                        | function | no       | iOS/Android | yes               |
-| observeWithColumns                            | 监听特定字段变化的查询结果                    | function | yes       | iOS/Android | yes               |
-| fetchCount                                    | 获取查询结果的数量统计                        | function | yes       | iOS/Android | yes               |
-| get count                                     | 获取查询结果总数                              | function | no       | iOS/Android | yes               |
-| observeCount                                  | 监听查询结果数量的变化                        | function | no       | iOS/Android | yes               |
-| fetchIds                                      | 获取查询结果的 ID 列表                        | function | no       | iOS/Android | yes               |
-| unsafeFetchRaw                                | 不安全地获取原始查询数据                      | function | no       | iOS/Android | yes               |
-| experimentalSubscribe                         | 实验性查询订阅功能                            | function | yes       | iOS/Android | yes               |
-| experimentalSubscribeWithColumns              | 实验性字段变化订阅                            | function | yes       | iOS/Android | yes               |
-| experimentalSubscribeToCount                  | 实验性数量变化订阅                            | function | yes       | iOS/Android | yes               |
-| markAllAsDeleted                              | 标记所有查询结果为软删除                      | function | no       | iOS/Android | yes               |
-| destroyAllPermanently                         | 永久删除所有查询结果                          | function | no       | iOS/Android | yes               |
-| get modelClass                                | 获取查询对应的模型类                          | function | no       | iOS/Android | yes               |
-| get table                                     | 获取查询的主表名称                            | function | no      | iOS/Android | yes               |
-| get secondaryTables                           | 获取查询涉及的关联表                          | function | no       | iOS/Android | yes               |
-| get allTables                                 | 获取查询所有相关表                            | function | no       | iOS/Android | yes               |
-| get associations                              | 获取查询的关联关系                            | function | no       | iOS/Android | yes               |
-| serialize                                     | 序列化查询为可传输格式                        | function | no       | iOS/Android | yes               |
+
+
+| Name                             | Description                   | Type     | Required | Platform    | HarmonyOS Support |
+| -------------------------------- | ----------------------------- | -------- | -------- | ----------- | ----------------- |
+| pipe&lt;T&gt;                    | 对查询结果进行链式转换操作    | function | no       | iOS/Android | yes               |
+| fetch                            | 立即执行查询获取结果          | function | no       | iOS/Android | yes               |
+| then&lt;U&gt;                    | 支持 Promise 链式调用查询结果 | function | no       | iOS/Android | yes               |
+| observe                          | 监听查询结果的实时变化        | function | no       | iOS/Android | yes               |
+| observeWithColumns               | 监听特定字段变化的查询结果    | function | yes      | iOS/Android | yes               |
+| fetchCount                       | 获取查询结果的数量统计        | function | yes      | iOS/Android | yes               |
+| get count                        | 获取查询结果总数              | function | no       | iOS/Android | yes               |
+| observeCount                     | 监听查询结果数量的变化        | function | no       | iOS/Android | yes               |
+| fetchIds                         | 获取查询结果的 ID 列表        | function | no       | iOS/Android | yes               |
+| unsafeFetchRaw                   | 不安全地获取原始查询数据      | function | no       | iOS/Android | yes               |
+| experimentalSubscribe            | 实验性查询订阅功能            | function | yes      | iOS/Android | yes               |
+| experimentalSubscribeWithColumns | 实验性字段变化订阅            | function | yes      | iOS/Android | yes               |
+| experimentalSubscribeToCount     | 实验性数量变化订阅            | function | yes      | iOS/Android | yes               |
+| markAllAsDeleted                 | 标记所有查询结果为软删除      | function | no       | iOS/Android | yes               |
+| destroyAllPermanently            | 永久删除所有查询结果          | function | no       | iOS/Android | yes               |
+| get modelClass                   | 获取查询对应的模型类          | function | no       | iOS/Android | yes               |
+| get table                        | 获取查询的主表名称            | function | no       | iOS/Android | yes               |
+| get secondaryTables              | 获取查询涉及的关联表          | function | no       | iOS/Android | yes               |
+| get allTables                    | 获取查询所有相关表            | function | no       | iOS/Android | yes               |
+| get associations                 | 获取查询的关联关系            | function | no       | iOS/Android | yes               |
+| serialize                        | 序列化查询为可传输格式        | function | no       | iOS/Android | yes               |
 
 **Schema 类**
-| Name                                          | Description                                   | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------------------- | --------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| tableName&lt;T extends Model&gt;                                      | 定义数据库表的名称                            | function | yes       | iOS/Android | yes               |
-| columnName                                    | 定义数据库字段的名称                          | function | yes       | iOS/Android | yes               |
-| appSchema                                     | 定义整个应用数据库的结构模式                  | function | yes       | iOS/Android | yes               |
-| validateColumnsSchema                         | 验证字段模式定义的合法性                      | function | yes       | iOS/Android | yes               |
-| tableSchema                                   | 定义单个数据表的结构和字段配置                | function | yes       | iOS/Android | yes               |
+
+
+| Name                             | Description                    | Type     | Required | Platform    | HarmonyOS Support |
+| -------------------------------- | ------------------------------ | -------- | -------- | ----------- | ----------------- |
+| tableName&lt;T extends Model&gt; | 定义数据库表的名称             | function | yes      | iOS/Android | yes               |
+| columnName                       | 定义数据库字段的名称           | function | yes      | iOS/Android | yes               |
+| appSchema                        | 定义整个应用数据库的结构模式   | function | yes      | iOS/Android | yes               |
+| validateColumnsSchema            | 验证字段模式定义的合法性       | function | yes      | iOS/Android | yes               |
+| tableSchema                      | 定义单个数据表的结构和字段配置 | function | yes      | iOS/Android | yes               |
 
 ## 5.遗留问题
+
+- [ ]  _fetchQuery 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
+- [ ]  _fetchIds 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
+- [ ]  _fetchCount 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
+- [ ]  _unsafeFetchRaw 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
+- [ ]  _fetchRecord 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
+- [ ]  _applyChangesToCache 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
+- [ ]  _notify 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
 
 ## 6.其他
 
 ## 7.开源协议
 
 本项目基于 [MIT License (MIT)](https://github.com/Nozbe/WatermelonDB/blob/master/LICENSE) ，请自由地享受和参与开源。
-
