@@ -734,7 +734,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 
 ### 4. Import the watermelondb module on the ArkTS side
 
-open `entry/src/main/ets/RNPackagesFactory.ts`，add：
+open `entry/src/main/ets/RNPackagesFactory.ets`，add：
 
 ```diff
 ...

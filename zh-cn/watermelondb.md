@@ -753,7 +753,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 
 ### 4. 在 ArkTs 侧引入 watermelondb 组件
 
-找到 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+找到 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
 
 ```diff
 ...
