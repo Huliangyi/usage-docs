@@ -8,8 +8,8 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 0.6.1      | [@react-native-ohos/react-native-wifi-reborn Releases](https://github.com/react-native-oh-library/react-native-wifi-reborn/releases) | 0.72       |
-| 0.7.0     | [@react-native-ohos/react-native-wifi-reborn Releases](https://github.com/react-native-oh-library/react-native-wifi-reborn/releases) | 0.77       |
+| 0.6.1      | [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.72       |
+| 0.7.0     | [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.77       |
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-wifi-reborn)
 

@@ -8,8 +8,8 @@ Please check the release information of the corresponding version at the third-p
 
 | Third-Party Library Version | Release Information                                              | Supported RN Version |
 | --------------------------- | --------------------------------------------------------------- | -------------------- |
-| 0.6.1                       | [@react-native-ohos/react-native-wifi-reborn Releases](https://github.com/react-native-oh-library/react-native-wifi-reborn/releases) | 0.72                 |
-| 0.7.0                       | [@react-native-ohos/react-native-wifi-reborn Releases](https://github.com/react-native-oh-library/react-native-wifi-reborn/releases) | 0.77                 |
+| 0.6.1                       | [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.72                 |
+| 0.7.0                       | [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.77                 |
 
 > [!TIP] [GitHub Address](https://github.com/react-native-oh-library/react-native-wifi-reborn)
 
