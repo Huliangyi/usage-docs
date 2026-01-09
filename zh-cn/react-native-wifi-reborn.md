@@ -649,7 +649,7 @@ ohpm install
 ## 其他
 
 •connectToProtectedSSIDOnce和connectToProtectedSSIDPrefixOnce方法无法实现，这两个方法是专门为ios平台设计的，在ios系统中使用了NEHotspotConfigurationManager传递joinOnce参数来实现一次连接功能，鸿蒙侧不支持此功能。
-
+•setEnabled鸿蒙只支持跳转到wifi设置页
 
 
 ## 开源协议

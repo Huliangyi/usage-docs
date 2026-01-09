@@ -403,7 +403,7 @@ Currently, there are two methods:
 1. Import via har package (this method will be deprecated after the IDE improves related features; currently, it is the preferred method);
 2. Directly link the source code.
 
-**Method 1: Import via har package (Recommended)**
+Method 1: Import via har package (Recommended)
 
 > [!TIP] The har package is located in the `harmony` folder under the third-party library installation path.
 
@@ -522,6 +522,7 @@ The content of this document has been verified with the following versions:
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### Permission requirements
+
 Among the following permissions, there is a 'system_masic' permission, while the default application permission is' normal ', which can only be used at the' normal 'level. Therefore, when installing the HAP package, an error may occur * * 9568289 * *, please refer to the [document]( https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/bm-tool-V5#ZH -CN_TOPIC_0000001884757326__%E5%AE%89%E8%A3%85hap%E6%97%B6%E6%8F%90%E7%A4%BAcode9568289-error-install-failed-due-to-grant-request-permissions-failed)  Change the application level to 'system_masic'`
 
 ####  Add permissions to module.json5 in the entry directory
@@ -648,6 +649,7 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
 ## other
 
 •The connectToProtectdSSIDOnce and connectToProtectdSSIDPriorityOnce methods cannot be implemented. These two methods are specifically designed for the iOS platform and use the NEHotspotConfiguring Manager to pass the joinOnce parameter in the iOS system to achieve one-time connection functionality. However, HarmonyOS does not support this feature.
+•setEnabled HarmonyOS only supports jumping to the Wi-Fi settings page
 
 
 ## open source license
