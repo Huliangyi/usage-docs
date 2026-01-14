@@ -33,6 +33,15 @@ Enter the project directory and run the following command:
 ```bash
 npm install @react-native-ohos/react-native-nitro-modules
 ```
+If an error is reported during compilation and the source library needs to be imported, add the following dependency to the package.json file：
+
+```json
+{
+  ...
+  "react-native-nitro-modules":"^0.31.10"
+  ...
+}
+```
 
 #### **yarn**
 
