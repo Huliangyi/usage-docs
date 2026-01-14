@@ -33,6 +33,15 @@
 ```bash
 npm install @react-native-ohos/react-native-nitro-modules
 ```
+如果在编译时报错需引入源库，在package.json中添加如下依赖：
+
+```json
+{
+  ...
+  "react-native-nitro-modules":"^0.31.10"
+  ...
+}
+```
 
 #### **yarn**
 
