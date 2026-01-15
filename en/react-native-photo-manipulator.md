@@ -226,6 +226,7 @@ Then build and run the code.
 
 Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native--photo-manipulator Releases](https://github.com/react-native-oh-library/react-native-photo-manipulator/releases).
 
+HarmonyOS support for react-native-photo-manipulator requires DevEco Studio 5.0.5 (API13) or above for compilation.
 
 ## 4. Properties (If Any)
 
