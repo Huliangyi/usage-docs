@@ -13,7 +13,7 @@
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/jverification-react-native)
+> [!TIP] [Github 地址](https://github.com/jpush/jverification-react-native)
 
 ## 安装与使用
 
@@ -21,7 +21,7 @@
 
 | 三方库版本 | 发布信息                                                     | 支持RN版本 |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 2.4.7     | [@react-native-ohos/jverification-react-native Releases](https://github.com/react-native-oh-library/jverification-react-native/releases) | 0.72，0.77       |
+| 2.4.7     | [@react-native-ohos/jverification-react-native Releases](https://github.com/react-native-oh-library/jverification-react-native/releases) | 0.72/0.77       |
 
 
 
@@ -768,6 +768,7 @@ ohpm install
 | customViewParams | 自定义view参数  | object | yes | iOS/Android  | no |
 
 ## 遗留问题
+- [ ] removeListener，getVerifyCode，setCodeTime，addCustomViewsClickCallback，statusBarHidden，navHidden，navColor，navTitle，navTitleSize，navTitleColor，navReturnHidden，navReturnImage，navReturnX，navReturnY，navReturnW，navReturnH，sloganHidden，sloganW，sloganH，loginBtnNormalImage，loginBtnSelectedImage，privacyW，privacyH，privacyCheckboxHidden，logoConstraints，numberConstraints，sloganConstraints，logBtnConstraints，privacyConstraints，checkViewConstraints，loadingConstraints，windowBackgroundImage，windowBackgroundAlpha，windowCornerRadius，windowConstraints，windowCloseBtnImgs，windowCloseBtnConstraints，customViewParams这些接口属性在极光安全认证Harmony SDK中不支持[issue#6](https://github.com/react-native-oh-library/jverification-react-native/issues/6)
 
 ## 其他
 

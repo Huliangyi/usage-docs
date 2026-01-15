@@ -12,7 +12,7 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/jverification-react-native)
+> [!TIP] [GitHub address](https://github.com/jpush/jverification-react-native)
 
 ## Installation and Usage
 
@@ -20,7 +20,7 @@ Find the matching version information in the release address of a third-party li
 
 | Version | Post Information                                                     | Support RN Version |
 | ---------- | ------------------------------------------------------------ | ---------- |
-| 2.4.7     | [@react-native-ohos/jverification-react-native Releases](https://github.com/react-native-oh-library/jverification-react-native/releases) | 0.72，0.77       |
+| 2.4.7     | [@react-native-ohos/jverification-react-native Releases](https://github.com/react-native-oh-library/jverification-react-native/releases) | 0.72/0.77       |
 
 
 Go to the project directory and execute the following instruction:
@@ -63,7 +63,7 @@ const customConfigParams = {
   topSafeAreaHeight: 38,
   BottomSafeAreaHeight: 38,
   /**
-   * 返回按钮
+   * Back button
    */
   returnBtnImgPath: "back",
   returnBtnHidden: false,
@@ -72,7 +72,7 @@ const customConfigParams = {
   returnBtnOffsetX: 10,
   returnBtnOffsetY: 43,
   /**
-   * 手机号样式
+   * Phone number style
    */
   numberTextBold: true,
   numberSize: 30,
@@ -84,7 +84,7 @@ const customConfigParams = {
   /**
    * login
    */
-  loginBtnText: "一键登录",
+  loginBtnText: "One-Click Login",
   loginBtnTextSize: 20,
   loginBtnTextColor: "rgb(0,0,0)",
   loginBtnColor: "rgb(197,34,34)",
@@ -96,7 +96,7 @@ const customConfigParams = {
   loginBtnTextBold: true,
   backgroundImage: "background",
   /**
-   * 隐私协议页面
+   * Privacy Agreement Page
    */
   privacyWebNavTitleColor: "rgb(29,211,29)",
   privacyWebNavColor: "rgb(202,193,16)",
@@ -121,12 +121,12 @@ const customConfigParams = {
   sloganY: 70,
   sloganTextBold: true,
   /**
-   * 隐私协议部分
+   * Privacy Agreement Section
    */
-  privacyOne: ["隐私条款1", "https://www.csdn.net"],
-  privacyTwo: ["隐私条款2", "https://www.baidu.com"],
+  privacyOne: ["Privacy Policy 1", "https://www.csdn.net"],
+  privacyTwo: ["Privacy Policy 2", "https://www.baidu.com"],
   privacyColor: ["#bed442ff", "#d61e9fff"],
-  privacyText: ["登录即同意", "，并使用本机号码登录"],
+  privacyText: ["Log in to agree", ", and log in using the local phone number"],
   privacyTextSize: 15,
   privacyTextGravityMode: "center",
   privacyCheckEnable: false,
@@ -138,7 +138,7 @@ const customConfigParams = {
   privacyBookSymbolEnable: true,
   privacyUnderlineText: true,
   privacyTextBold: true,
-  enableHintToastText: "请勾选隐私协议",
+  enableHintToastText: "Please check the privacy agreement",
   privacyCheckboxInCenter: true,
   privacyMargin: { left: 5, right: 5, bottom: 10 },
   /**
@@ -146,19 +146,19 @@ const customConfigParams = {
    */
   loginBtnBorderRadius: 45,
   checkBoxShape: 0,
-  checkTipText: "未勾选提示文案",
+  checkTipText: "No prompt text selected",
   setClauseNavMarginTop: 10,
 };
 
 const customConfigParamsCM = {
   showWindow: false,
   /**
-   * 隐私协议部分
+   * Privacy Agreement Section
    */
-  privacyOne: ["自定义协议1", "https://www.csdn.net"],
-  privacyTwo: ["自定义协议2", "https://www.baidu.com"],
+  privacyOne: ["Privacy Policy 1", "https://www.csdn.net"],
+  privacyTwo: ["Privacy Policy 2", "https://www.baidu.com"],
   privacyColor: ["rgb(30,73,216)", "rgb(39,39,9)"],
-  privacyText: ["登录即同意", "，并使用本机号码登录。"],
+  privacyText: ["Log in to agree", ", and log in using the local phone number"],
   privacyTextSize: 16,
   privacyBookSymbolEnable: false,
   privacyX: 40,
@@ -167,7 +167,7 @@ const customConfigParamsCM = {
   privacyTextGravityMode: "center",
   privacyCheckEnable: false,
   checkBoxShape: 0,
-  checkTipText: "移动未勾选提示文案",
+  checkTipText: "Mobile unchecked prompt text",
   privacyCheckboxSize: 20,
   privacyCheckedImage: "check",
   privacyUncheckedImage: "unCheck",
@@ -175,13 +175,13 @@ const customConfigParamsCM = {
   checkBoxY: 15,
   clauseNavMarinTop: 30,
   /**
-   * 隐私协议页面
+   * Privacy Agreement Page
    */
   privacyWebNavTitleColor: "rgb(29,211,29)",
   privacyWebNavColor: "rgb(202,193,16)",
   privacyWebNavTitleSize: 20,
   /**
-   * 导航栏、状态栏
+   * Navigation bar, status bar
    */
   statusBarMode: "light",
   navColor: "rgb(63,196,36)",
@@ -189,7 +189,7 @@ const customConfigParamsCM = {
   /**
    * login
    */
-  loginBtnText: "一键登录",
+  loginBtnText: "One-Click Login",
   loginBtnTextSize: 20,
   loginBtnTextColor: "rgb(0,0,0)",
   loginBtnColor: "rgb(197,34,34)",
@@ -207,7 +207,7 @@ const customConfigParamsCM = {
   loginBtnDisabledBorderWidth: 2,
   loginBtnBorderRadius: 45,
   /**
-   * 手机号样式
+   * Phone number style
    */
   numberTextBold: true,
   numberSize: 30,
@@ -244,7 +244,7 @@ class JverificationTest extends React.Component {
               JVerification.init(
                 { appkey: "373cb7214054aae64525fdf4" },
                 (result) => {
-                  Alert.alert("SDK初始化", JSON.stringify(result));
+                  Alert.alert("SDK initialization", JSON.stringify(result));
                 }
               );
             }}
@@ -256,7 +256,7 @@ class JverificationTest extends React.Component {
             title="isInitSuccess"
             onPress={() => {
               JVerification.isInitSuccess((result) => {
-                Alert.alert("初始化是否成功", JSON.stringify(result));
+                Alert.alert("Is initialization successful", JSON.stringify(result));
               });
             }}
           />
@@ -266,9 +266,9 @@ class JverificationTest extends React.Component {
           <Button
             title="checkLoginEnable"
             onPress={() => {
-              // SDK判断网络环境是否支持
+              // SDK determines whether the network environment supports it
               JVerification.checkLoginEnable((result) => {
-                Alert.alert("网络环境是否支持", JSON.stringify(result.enable));
+                Alert.alert("Does the network environment support it", JSON.stringify(result.enable));
               });
             }}
           />
@@ -279,7 +279,7 @@ class JverificationTest extends React.Component {
             title="getToken"
             onPress={() => {
               JVerification.getToken(5000, (result) => {
-                Alert.alert("获取号码认证token", JSON.stringify(result));
+                Alert.alert("Obtain number authentication token", JSON.stringify(result));
               });
             }}
           />
@@ -290,7 +290,7 @@ class JverificationTest extends React.Component {
             title="preLogin"
             onPress={() => {
               JVerification.preLogin(5000, (result) => {
-                Alert.alert("获取预取号token", JSON.stringify(result));
+                Alert.alert("Get pre fetch token", JSON.stringify(result));
               });
             }}
           />
@@ -774,6 +774,8 @@ The content of this document has been validated based on the following version:
 | customViewParams | Custom view parameters  | object | yes | iOS/Android  | no |
 
 ## Known Issues
+- [ ] removeListener，getVerifyCode，setCodeTime，addCustomViewsClickCallback，statusBarHidden，navHidden，navColor，navTitle，navTitleSize，navTitleColor，navReturnHidden，navReturnImage，navReturnX，navReturnY，navReturnW，navReturnH，sloganHidden，sloganW，sloganH，loginBtnNormalImage，loginBtnSelectedImage，privacyW，privacyH，privacyCheckboxHidden，logoConstraints，numberConstraints，sloganConstraints，logBtnConstraints，privacyConstraints，checkViewConstraints，loadingConstraints，windowBackgroundImage，windowBackgroundAlpha，windowCornerRadius，windowConstraints，windowCloseBtnImgs，windowCloseBtnConstraints，customViewParams These interface properties are not supported in the Aurora Security Authentication Harmony SDK
+[issue#6](https://github.com/react-native-oh-library/jverification-react-native/issues/6)
 
 ## Others
 
