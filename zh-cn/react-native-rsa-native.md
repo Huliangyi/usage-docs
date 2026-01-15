@@ -314,6 +314,9 @@ ohpm install
 1. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
+
+鸿蒙化react-native-rsa-native版本在2.0.6-rc.1及之后，编译需要DevEco Studio 5.1.0(API18)及以上版本。
+
 ## 4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
