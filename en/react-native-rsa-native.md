@@ -311,6 +311,9 @@ Verified in the following versions.
 1. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
+
+For the HarmonyOS version of react-native-rsa-native from 2.0.6-rc.1 onward, compilation requires DevEco Studio 5.1.0(API18) or higher.
+
 ## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
