@@ -650,6 +650,8 @@ Verified in the following versions.
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
+For the HarmonyOS version of react-native-video from 5.2.3 onward, compilation requires DevEco Studio 5.0.1(API13) or higher.
+
 ## Properties
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.

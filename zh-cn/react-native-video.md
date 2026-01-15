@@ -656,6 +656,8 @@ ohpm install
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
+鸿蒙化react-native-video版本在5.2.3及之后，编译需要DevEco Studio 5.0.1(API13)及以上版本。
+
 ## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
