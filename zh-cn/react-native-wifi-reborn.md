@@ -38,7 +38,7 @@ yarn add @react-native-ohos/react-native-wifi-reborn
 
 > [!WARNING] 使用时 import 的库名不变。
 
-> [!TIP] # demo使用了权限三方库[@react-native-oh-tpl/react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-permissions.md)
+> [!TIP] # demo使用了权限三方库[react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-permissions.md)
 
 ### wifi-reborn example
 ``` js
