@@ -373,7 +373,7 @@ You can evaluate existing documentation, make simple changes, report quality iss
 | 83   | [@testing-library/react-native](https://github.com/callstack/react-native-testing-library)                | 12.5.1   | [Link](/en/react-native-testing-library.md) |
 | 84   | [react-native-dropdown-picker](https://github.com/hossein-zare/react-native-dropdown-picker)                | 5.4.6   | [Link](/en/react-native-dropdown-picker.md) |
 | 85   | [react-native-size-matters](https://github.com/nirsky/react-native-size-matters)                | 0.4.2   | [Link](/en/react-native-size-matters.md) |
-| 86   | [react-native-gifted-chat](https://github.com/FaridSafi/react-native-gifted-chat)                | 2.4.0   | In Progress |
+| 86   | [react-native-gifted-chat](https://github.com/FaridSafi/react-native-gifted-chat)                | 2.4.0   | [Link](/en/react-native-gifted-chat.md) |
 | 87   | [react-native-shadow-2](https://github.com/SrBrahma/react-native-shadow-2)                | 7.0.8   | [Link](/en/react-native-shadow-2.md) |
 | 88   | [@shopify/restyle](https://github.com/Shopify/restyle)                | 2.4.2   | [Link](/en/Shopify-restyle.md) |
 | 89   | [react-native-url-polyfill](https://github.com/charpeni/react-native-url-polyfill)                 | 2.0.0   | [Link](/en/react-native-url-polyfill.md) |
@@ -397,46 +397,47 @@ You can evaluate existing documentation, make simple changes, report quality iss
 | 107   | [react-native-material-design-styles](https://github.com/binggg/react-native-material-design-styles)                 | 0.2.7   | [Link](/en/react-native-material-design-styles.md) |
 | 108   | [react-native-flip-card](https://github.com/moschan/react-native-flip-card)                 | 3.5.7   | [Link](/en/react-native-flip-card.md) |
 | 109   | [react-native-masked-text](https://github.com/benhurott/react-native-masked-text)                 | 1.13.0   | [Link](/en/react-native-masked-text.md) |
-| 110   | [reassure](https://github.com/callstack/reassure)                | 1.0.0   | In Progress |
+| 110   | [reassure](https://github.com/callstack/reassure)                | 1.0.0   | [Link](/en/reassure.md) |
 | 111   | [react-native-bouncy-checkbox](https://github.com/WrathChaos/react-native-bouncy-checkbox)                 | 4.0.1   | [Link](/en/react-native-bouncy-checkbox.md) |
 | 112   | [react-native-parsed-text](https://github.com/taskrabbit/react-native-parsed-text)                 | 0.0.22   | [Link](/en/react-native-parsed-text.md) |
 | 113   | [react-native-loading-spinner-overlay](https://github.com/joinspontaneous/react-native-loading-spinner-overlay)                 | 3.0.1   | [Link](/en/react-native-loading-spinner-overlay.md) |
 | 114   | [react-native-hyperlink](https://github.com/obipawan/react-native-hyperlink)                 | 0.0.22   | [Link](/en/react-native-hyperlink.md) |
 | 115   | [react-native-autocomplete-input](https://github.com/mrlaessig/react-native-autocomplete-input)                 | 5.4.0   | [Link](/en/react-native-autocomplete-input.md) |
 | 116   | [react-native-step-indicator](https://github.com/24ark/react-native-step-indicator)                 | 1.0.3   | [Link](/en/react-native-step-indicator.md) |
-| 117   | [react-native-walkthrough-tooltip](https://github.com/CompanyCam/react-native-walkthrough-tooltip)                | 1.6.0   | In Progress |
+| 117   | [react-native-walkthrough-tooltip](https://github.com/CompanyCam/react-native-walkthrough-tooltip)                | 1.6.0   | [Link](/en/react-native-walkthrough-tooltip.md) |
 | 118   | [react-native-autolink](https://github.com/joshswan/react-native-autolink)                | 4.2.0   | [Link](/en/react-native-autoLink.md) |
 | 119   | [react-native-indicators](https://github.com/n4kz/react-native-indicators)                | 0.17.0   | [Link](/en/react-native-indicators.md) |
-| 120   | [react-native-material-ripple](https://github.com/n4kz/react-native-material-ripple)                | 0.9.1   | In Progress |
+| 120   | [react-native-material-ripple](https://github.com/n4kz/react-native-material-ripple)                | 0.9.1   | [Link](/en/react-native-material-ripple.md) |
 | 121   | [react-native-error-boundary](https://github.com/carloscuesta/react-native-error-boundary)                | 1.2.4   | [Link](/en/react-native-error-boundary.md) |
 | 122   | [react-native-responsive-fontSize](https://github.com/heyman333/react-native-responsive-fontsize)                | 0.5.1   | [Link](/en/react-native-responsive-fontsize.md) |
 | 123   | [react-native-button](https://github.com/ide/react-native-button)                | 3.1.0   | [Link](/en/react-native-button.md) |
-| 124   | [react-native-notifier](https://github.com/seniv/react-native-notifier)                | 2.0.0   | In Progress |
-| 125   | [react-native-graph](https://github.com/margelo/react-native-graph)                | 1.1.0   | In Progress |
+| 124   | [react-native-notifier](https://github.com/seniv/react-native-notifier)                | 2.0.0   | [Link](/en/react-native-notifier.md) |
+| 125   | [react-native-graph](https://github.com/margelo/react-native-graph)                | 1.1.0   | [Link](/en/react-native-graph.md) |
 | 126   | [react-native-mask-text](https://github.com/akinncar/react-native-mask-text)                | 0.14.2   | [Link](/en/react-native-mask-text.md) |
-| 127   | [react-native-confetti-cannon](https://github.com/VincentCATILLON/react-native-confetti-cannon)                | 1.5.2   | In Progress |
-| 128   | [react-native-countdown-circle-timer](https://github.com/vydimitrov/react-countdown-circle-timer/tree/master/packages/mobile)                | 3.2.1   | In Progress |
-| 129   | [rn-sliding-up-panel](https://github.com/octopitus/rn-sliding-up-panel)                | 2.4.6   | In Progress |
-| 130   | [react-navigation-header-buttons](https://github.com/vonovak/react-navigation-header-buttons)                | 12.0.0   | In Progress |
-| 131   | [react-native-phone-number-input](https://github.com/garganurag893/react-native-phone-number-input)                | 2.1.0   | In Progress |
+| 127   | [react-native-confetti-cannon](https://github.com/VincentCATILLON/react-native-confetti-cannon)                | 1.5.2   | [Link](/en/react-native-confetti-cannon.md) |
+| 128   | [react-native-countdown-circle-timer](https://github.com/vydimitrov/react-countdown-circle-timer/tree/master/packages/mobile)                | 3.2.1   | - |
+| 129   | [rn-sliding-up-panel](https://github.com/octopitus/rn-sliding-up-panel)                | 2.4.6   | [Link](/en/rn-sliding-up-panel.md) |
+| 130   | [react-navigation-header-buttons](https://github.com/vonovak/react-navigation-header-buttons)                | 12.0.0   | [Link](/en/react-navigation-header-buttons.md) |
+| 131   | [react-native-phone-number-input](https://github.com/garganurag893/react-native-phone-number-input)                | 2.1.0   | [Link](/en/react-native-phone-number-input.md) |
 | 132   | [react-native-swipe-gestures](https://github.com/glepur/react-native-swipe-gestures)                | 1.0.5   | [Link](/en/react-native-swipe-gestures.md) |
 | 133   | [react-native-signature-canvas](https://github.com/YanYuanFE/react-native-signature-canvas)                | 4.7.2   | [Link](/en/react-native-signature-canvas.md) |
 | 134   | [react-native-multiple-select](https://github.com/toystars/react-native-multiple-select)                | 0.5.12   | [Link](/en/react-native-multiple-select.md) |
 | 135   | [react-native-material-menu](https://github.com/mxck/react-native-material-menu)                | 2.0.0   | [Link](/en/react-native-material-menu.md) |
 | 136   | [react-native-swipeable-list](https://github.com/esthor/react-native-swipeable-list)                | 0.1.2   | [Link](/en/react-native-swipeable-list.md) |
-| 137   | [galio-framework](https://github.com/galio-org/galio)                | 0.8.0   | In Progress |
-| 138   | [react-native-copilot](https://github.com/mohebifar/react-native-copilot)                | 3.3.2   | In Progress |
-| 139   | [react-native-awesome-gallery](https://github.com/Flair-Dev/react-native-awesome-gallery)                | 0.4.2   | In Progress |
-| 140   | [react-navigation-bottom-sheet](https://github.com/th3rdwave/react-navigation-bottom-sheet)                | 0.3.2   | In Progress |
+| 137   | [galio-framework](https://github.com/galio-org/galio)                | 0.8.0   | [Link](/en/galio-framework.md) |
+| 138   | [react-native-copilot](https://github.com/mohebifar/react-native-copilot)                | 3.3.2   | [Link](/en/react-native-copilot.md) |
+| 139   | [react-native-awesome-gallery](https://github.com/Flair-Dev/react-native-awesome-gallery)                | 0.4.2   | [Link](/en/react-native-awesome-gallery.md) |
+| 140   | [react-navigation-bottom-sheet](https://github.com/th3rdwave/react-navigation-bottom-sheet)                | 0.3.2   | [Link](/en/react-navigation-bottom-sheet.md) |
 | 141   | [react-native-chart-kit](https://github.com/indiespirit/react-native-chart-kit)                | 6.12.0   | [Link](/en/react-native-chart-kit.md) |
 | 142   | [react-native-modals](https://github.com/jacklam718/react-native-modals)                | 0.22.3   | [Link](/en/react-native-modals.md) |
-| 143   | [react-native-recaptcha-that-works](https://github.com/douglasjunior/react-native-recaptcha-that-works)                | 2.0.0   | In Progress |
+| 143   | [react-native-recaptcha-that-works](https://github.com/douglasjunior/react-native-recaptcha-that-works)                | 2.0.0   | [Link](/en/react-native-recaptcha-that-works.md) |
 | 144   | [react-native-dismiss-keyboard](https://github.com/DanielMSchmidt/react-native-dismiss-keyboard)                | 1.0.0   | [Link](/en/react-native-dismiss-keyboard.md) |
 | 145   | [@ant-design/react-native](https://github.com/ant-design/ant-design-mobile-rn)                | 5.1.0   | [Link](/en/ant-design-react-native.md) |
-| 146   | [react-native-switch](https://github.com/shahen94/react-native-switch)                | 1.5.1   | In Progress |
+| 146   | [react-native-switch](https://github.com/shahen94/react-native-switch)                | 1.5.1   | [Link](/en/react-native-switch.md) |
 | 147   | [react-subscribe](https://github.com/tdzl2003/react-subscribe)                | 1.3.2   | [Link](/en/react-subscribe.md) |
 | 148   | [parse](https://github.com/parse-community/Parse-SDK-JS)                | 5.3.0-beta.1   | [Link](/en/Parse-SDK-JS.md) |
-| 149   | [react-native-crypto](https://github.com/tradle/react-native-crypto)                | 2.2.0   | [Link](/zh-cn/react-native-crypto.md) |
+| 149   | [react-native-crypto](https://github.com/tradle/react-native-crypto)                | 2.2.0   | [Link](/en/react-native-crypto.md) |
+
 
 ## Community
 
