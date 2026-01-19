@@ -23,7 +23,7 @@
 
 ## RNOH 三方库总览
 
-> [!TIP] NPM 公仓坐标：@react-native-oh-tpl
+> [!TIP] NPM 公仓坐标：@react-native-ohos
 
 > [!TIP] "原库是否支持新架构"列为 "-" 表示该库不涉及新架构和老架构
 
