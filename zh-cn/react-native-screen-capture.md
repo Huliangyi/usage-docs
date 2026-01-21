@@ -309,10 +309,10 @@ ohpm install
 ## API 参数介绍
 
 ### disallowScreenshot(state: boolean);
-* **state**: boolean类型，切换状态的参数
+* **state**: boolean类型，启动或禁用防截屏
 
 ### keepAwake(state: boolean);
-* **state**: boolean类型，切换状态的参数
+* **state**: boolean类型，启动或禁用屏幕常亮
 
 
 ## 属性

@@ -303,8 +303,8 @@ In your `module.json5`
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| disallowScreenshot  | Whether to disallow screenshots | function  | yes | ios/andriod      | yes |
-| keepAwake  | Whether to keep the device awake | function  | yes | ios/andriod      | yes |
+| disallowScreenshot  | Whether to disallow screenshots | boolean  | yes | ios/andriod      | yes |
+| keepAwake  | Whether to keep the device awake | boolean  | yes | ios/andriod      | yes |
 
 ## API Parameters Introduction
 
