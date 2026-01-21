@@ -124,9 +124,7 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 |                                      | is supporte autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
-| ~4.5.0                               |  No                   |  0.77                |
-| ~4.4.2                               |  Yes                  |  0.72                |
-| <= 4.4.1-0.0.3@deprecated            |  No                   |  0.72                |
+| 0.2.4                                |  No              |  0.72/0.77     |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
