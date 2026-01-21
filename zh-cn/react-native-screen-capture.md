@@ -352,6 +352,7 @@ In your `module.json5`
 - ios/android不支持`useFaceID`参数，该参数仅用于鸿蒙平台，用于控制是否使用人脸识别功能。 -->
 
 
+
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/recepkocur/react-native-screen-capture?tab=readme-ov-file#license) ，请自由地享受和参与开源。
