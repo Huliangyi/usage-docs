@@ -303,8 +303,8 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| disallowScreenshot  | 启动或禁用防截屏 | boolean  | yes | ios/andriod      | yes |
-| keepAwake  | 启动或禁用屏幕常亮 | boolean  | yes | ios/andriod      | yes |
+| disallowScreenshot  | 启动或禁用防截屏 | function  | yes | ios/andriod      | yes |
+| keepAwake  | 启动或禁用屏幕常亮 | function  | yes | ios/andriod      | yes |
 
 ## API 参数介绍
 
