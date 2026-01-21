@@ -20,9 +20,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 | Version                           | Release Information                        |Supported RN Version  |
 |-----------------------------------|--------------------------------------------| -------------------- |
-| <= 4.4.1-0.0.3@deprecated   | [@react-native-oh-tpl/react-native-screen-capture Releases(deprecated)](https://github.com/react-native-oh-library/react-native-screen-capture/releases) | 0.72                 |
-| 4.4.2 | [@react-native-ohos/react-native-screen-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screen-capture/releases)                        | 0.72       |
-| 4.5.0 | [@react-native-ohos/react-native-screen-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screen-capture/releases)                        | 0.77       |
+| 0.2.4 | [@react-native-ohos/react-native-screen-capture](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-screen-capture/releases) | 0.72/0.77  
 
 For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -93,7 +91,6 @@ class AppDemo extends React.Component {
           title={this.state.isVisible ? "关闭屏幕常亮" : "开启屏幕常亮"}
           onPress={this.handleKeepAwake}
         />
-        <Text style={styles.label}>岁月静好</Text>
       </View>
     )
   };
@@ -183,7 +180,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing TouchIdPackage
+### 3. Configuring CMakeLists and Introducing SafeAreaViewPackage,ScreenCapturePackage
 
 > If you are using version <= 4.4.1-0.0.3, please skip this chapter.
 
@@ -239,7 +236,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 # RNOH_END: manual_package_linking_2
 ```
 
-### 4. Introducing TouchIdPackage to ArkTS
+### 4. Introducing SafeAreaViewPackage,ScreenCapturePackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -313,11 +310,11 @@ In your `module.json5`
 
 ## API Parameters Introduction
 
-### disallowScreenshot(newState: boolean);
-* **newState**: A parameter of type boolean, used to switch the state.
+### disallowScreenshot(state: boolean);
+* **state**: A parameter of type boolean, used to switch the state.
   
-### keepAwake(newState: boolean);
-* **newState**: A parameter of type boolean, used to switch the state.
+### keepAwake(state: boolean);
+* **state**: A parameter of type boolean, used to switch the state.
 
 ## Properties
 

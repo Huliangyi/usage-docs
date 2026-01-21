@@ -20,9 +20,7 @@
 
 | 三方库版本                     | 发布信息                                     |Supported RN Version  |
 |---------------------------|--------------------------------------------| -------------------- |
-| <= 4.4.1-0.0.3@deprecated | [@react-native-oh-tpl/react-native-screen-capture Releases(deprecated)](https://github.com/react-native-oh-library/react-native-screen-capture/releases) | 0.72                 |
-| 4.4.2                     | [@react-native-ohos/react-native-screen-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screen-capture/releases)               | 0.72       |
-| 4.5.0                     | [@react-native-ohos/react-native-screen-capture Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screen-capture/releases)               | 0.77       |
+| 0.2.4 | [@react-native-ohos/react-native-screen-capture](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-screen-capture/releases) | 0.72/0.77    
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -91,7 +89,6 @@ class AppDemo extends React.Component {
           title={this.state.isVisible ? "关闭屏幕常亮" : "开启屏幕常亮"}
           onPress={this.handleKeepAwake}
         />
-        <Text style={styles.label}>岁月静好</Text>
       </View>
     )
   };
@@ -183,7 +180,7 @@ ohpm install
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 
-### 3.配置 CMakeLists 和引入 TouchIdPackage
+### 3.配置 CMakeLists 和引入 SafeAreaViewPackage,ScreenCapturePackage
 
 > 若使用的是 <= 4.4.1-0.0.3 版本，请跳过本章。
 
@@ -240,7 +237,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 ```
 
-### 4.在 ArkTs 侧引入 TouchIdPackage
+### 4.在 ArkTs 侧引入 SafeAreaViewPackage,ScreenCapturePackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -288,9 +285,9 @@ ohpm install
 
 （填入相关权限配置）
 
-Add the following permissions to their respective files:
+在entry目录下的module.json5文件中添加权限配置：
 
-In your `module.json5`
+打开 `module.json5` 文件，添加权限配置：
 
 ```
  "requestPermissions": [
@@ -313,11 +310,11 @@ In your `module.json5`
 
 ## API 参数介绍
 
-### disallowScreenshot(newState: boolean);
-* **newState**: boolean类型，切换状态的参数
+### disallowScreenshot(state: boolean);
+* **state**: boolean类型，切换状态的参数
 
-### keepAwake(newState: boolean);
-* **newState**: boolean类型，切换状态的参数
+### keepAwake(state: boolean);
+* **state**: boolean类型，切换状态的参数
 
 
 ## 属性
