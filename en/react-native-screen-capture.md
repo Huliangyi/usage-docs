@@ -324,4 +324,4 @@ In your `module.json5`
 
 ## License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/recepkocur/react-native-screen-capture?tab=readme-ov-file#license).
+This project is licensed under [The MIT License (MIT)](https://github.com/recepkocur/react-native-screen-capture/blob/0.2.3/LICENSE).
