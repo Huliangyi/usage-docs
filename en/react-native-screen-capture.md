@@ -310,61 +310,20 @@ In your `module.json5`
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | disallowScreenshot  | Whether to disallow screenshots | function  | yes | ios/andriod      | yes |
 | keepAwake  | Whether to keep the device awake | function  | yes | ios/andriod      | yes |
+
 ## API Parameters Introduction
+
 ### disallowScreenshot(newState: boolean);
 * **newState**: A parameter of type boolean, used to switch the state.
-  <!-- * **AuthenticateConfig**:
-	| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-	| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-	| title  | **Android only** - Title of the confirmation dialog | string  | no | ios/android      | yes |
-	| imageColor  | **Android only** - Color of the fingerprint image | string  | no | ios/android      | no |
-	| imageErrorColor  | **Android only** - Color of the fingerprint image after a failed attempt | string  | no | ios/android      | no |
-	| sensorDescription  | **Android only** - Text displayed next to the fingerprint image | string  | no | ios/android      | no |
-	| sensorErrorDescription  | **Android only** - Text displayed next to the fingerprint image after a failed attempt | string  | no | ios/android      | no |
-	| cancelText  | **Android only** - Cancel button text | string  | no | ios/android      | yes |
-	| fallbackLabel  | **iOS only** - By default shows "Show Password" label. If set to empty string, the label will be invisible | string  | no | ios/android      | no |
-	| passcodeFallback  | **iOS only** - Defaults to false. If set to true, will allow fallback to passcode | boolean  | no | ios/android      | no |
-    | unifiedErrors| Returns unified error messages | boolean | no | ios/android      | yes |
-    | useFaceID | Whether to use faceID. Default is false, fingerprint will be used. If set to true, faceID will be used. | boolean | no | no      | yes | -->
+  
 ### keepAwake(newState: boolean);
 * **newState**: A parameter of type boolean, used to switch the state.
- <!-- * **IsSupportedConfig**:
- 	| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-	| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-    | unifiedErrors| Returns unified error messages | boolean | no | ios/android      | yes |
-    | useFaceID | Whether to use faceID. Default is false, fingerprint will be used. If set to true, faceID will be used. | boolean | no | no      | yes | -->
+
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-<!-- ### Errors
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| 201  | Permission verification failed | string  | no | harmonry      | yes |
-| 401  | Incorrect parameters | string  | no | harmonry      | no |
-| 12500001  | Authentication failed  | string  | no | harmonry  | yes |
-| 12500002  | General operation error   | string  | no | harmonry  | no |
-| 12500003  | The operation is canceled   | string  | no | harmonry  | yes |
-| 12500004  | The operation is time-out | string  | no | harmonry  | no |
-| 12500005  | The authentication type is not supported   | string | no | harmonry  | no |
-| 12500006  | The authentication trust level is not supported | string  | no | harmonry      | no |
-| 12500007  | The authentication task is busy | string  | no | harmonry      | no |
-| 12500009  | The authenticator is locked  | string  | no | harmonry  | yes |
-| 12500010  | The type of credential has not been enrolled   | string | no | harmonry  | yes |
-| 12500011  | The authentication is canceled from widget's navigation button   | string | no | harmonry  | yes |
-| 12500013  | Indicates that current authentication failed because of PIN expired   | string | no | harmonry  | no |
-
-## Known Issues
-
-- [ ] The config parameter is partially supported.[issue#13](https://github.com/react-native-oh-library/react-native-screen-capture/issues/13)
-- [ ] Error is partially supported.[issue#12](https://gitcode.com/openharmony-sig/rntpc_react-native-screen-capture/issues/12)
-
-## Others
-
-- ios/android does not support the `useFaceID` parameter, which is only applicable to the HarmonyOS platform and is used to control whether the facial recognition feature is enabled. -->
 
 ## License
 

@@ -318,40 +318,13 @@ In your `module.json5`
 
 ### keepAwake(newState: boolean);
 * **newState**: boolean类型，切换状态的参数
+
+
 ## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-<!-- ### Errors
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| 201  | Permission verification failed | string  | no | harmonry      | yes |
-| 401  | Incorrect parameters | string  | no | harmonry      | no |
-| 12500001  | Authentication failed  | string  | no | harmonry  | yes |
-| 12500002  | General operation error   | string  | no | harmonry  | no |
-| 12500003  | The operation is canceled   | string  | no | harmonry  | yes |
-| 12500004  | The operation is time-out | string  | no | harmonry  | no |
-| 12500005  | The authentication type is not supported   | string | no | harmonry  | no |
-| 12500006  | The authentication trust level is not supported | string  | no | harmonry      | no |
-| 12500007  | The authentication task is busy | string  | no | harmonry      | no |
-| 12500009  | The authenticator is locked  | string  | no | harmonry  | yes |
-| 12500010  | The type of credential has not been enrolled   | string | no | harmonry  | yes |
-| 12500011  | The authentication is canceled from widget's navigation button   | string | no | harmonry  | yes |
-| 12500013  | Indicates that current authentication failed because of PIN expired   | string | no | harmonry  | no | -->
-
-<!-- ## 遗留问题
-
-- [ ] config参数部分支持.[issue#13](https://github.com/react-native-oh-library/react-native-screen-capture/issues/13)
-- [ ] error部分触发。[issue#12](https://gitcode.com/openharmony-sig/rntpc_react-native-screen-capture/issues/12) -->
-
-<!-- ## 其他
-
-- ios/android不支持`useFaceID`参数，该参数仅用于鸿蒙平台，用于控制是否使用人脸识别功能。 -->
-
-
 
 ## 开源协议
 
