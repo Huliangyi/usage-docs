@@ -299,11 +299,11 @@ ohpm install
 | `measure`          | measure lets you synchronously get the dimensions and position of a view on the screen, all on the UI thread.                                                                                                              | function | No       | All      | yes               |
 | `Easing`           | easing set motion trajectory                                                                                                                                                                                               | function | No       | All      | yes               |
 | `useAnimatedKeyboard`           | useAnimatedKeyboard lets you create animations based on state and height of the virtual keyboard.                                                                                                             | function | No       | All      | yes               |
-| `useComposedEventHandler`<sup>3.18.0+</sup> | This is a hook that lets you compose useEvent-based event handlers (such as useAnimatedScrollHandler or your own custom ones) into a single, combined event handler. | function | No       | All      | yes               |
-| `makeMutable`<sup>3.18.0+</sup> | makeMutable is a function internally used by the useSharedValue hook to create a shared value | function | No       | All      | yes               |
-| `ReducedMotionConfig`<sup>3.18.0+</sup> | change behavior in response to the device's reduced motion accessibility setting. | function | No       | All      | yes               |
-| `useAnimatedGestureHandler`<sup>deprecated from 3.18.0</sup> | lets you create animations based on gesture handlers. | function | No | All | No |
-| `useScrollViewOffset` | lets you to create animations based on the offset of a ScrollView.<br /><br />3.6.0:useScrollViewOffset(aref: RefObject<Animated.ScrollView>) => [SharedValue\<number\>];<br />3.18.0:useScrollViewOffset(animatedRef: AnimatedRef\<AnimatedScrollView\>, providedOffset?: SharedValue\<number\>): SharedValue\<number\>; | function | No | All | yes |
+| `useComposedEventHandler`<sup>3.18.1+</sup> | This is a hook that lets you compose useEvent-based event handlers (such as useAnimatedScrollHandler or your own custom ones) into a single, combined event handler. | function | No       | All      | yes               |
+| `makeMutable`<sup>3.18.1+</sup> | makeMutable is a function internally used by the useSharedValue hook to create a shared value | function | No       | All      | yes               |
+| `ReducedMotionConfig`<sup>3.18.1+</sup> | change behavior in response to the device's reduced motion accessibility setting. | function | No       | All      | yes               |
+| `useAnimatedGestureHandler`<sup>deprecated from 3.18.1</sup> | lets you create animations based on gesture handlers. | function | No | All | No |
+| `useScrollViewOffset` | lets you to create animations based on the offset of a ScrollView.<br /><br />3.6.0:useScrollViewOffset(aref: RefObject<Animated.ScrollView>) => [SharedValue\<number\>];<br />3.18.1:useScrollViewOffset(animatedRef: AnimatedRef\<AnimatedScrollView\>, providedOffset?: SharedValue\<number\>): SharedValue\<number\>; | function | No | All | yes |
 
 ## 属性
 
@@ -311,40 +311,44 @@ ohpm install
 
 | Name                    | Description                                                  | Type             | Required | Platform        | HarmonyOS  Support |
 | ----------------------- | ------------------------------------------------------------ | ---------------- | -------- | --------------- | ------------------ |
-| clamp<sup>3.18.0+</sup> | Limit of the scope of movement. If your spring would exceed this limit, then `dampingRatio` will be reduced (to make the spring less bouncy) | [number, number] | No       | Android and iOS | yes                |
+| clamp<sup>3.18.1+</sup> | Limit of the scope of movement. If your spring would exceed this limit, then `dampingRatio` will be reduced (to make the spring less bouncy) | [number, number] | No       | Android and iOS | yes                |
 
 **SharedValue**
 
 | Name                  | Description                                                  | Type     | Required | Platform        | HarmonyOS  Support |
 | --------------------- | ------------------------------------------------------------ | -------- | -------- | --------------- | ------------------ |
-| get<sup>3.18.0+</sup> | Returns current value                                        | function | No       | Android and iOS | yes                |
-| set<sup>3.18.0+</sup> | Updates stored value (supports direct value or updater function) | function | No       | Android and iOS | yes                |
-| addListener           | Registers value change listener<br /><br />3.6.0:addListener:(listenerID: number, listener: (value: any) => void) => void;<br />3.18.0:addListener:(listenerID: number, listener: (value: Value) => void) => void; | function | No       | Android and iOS | yes                |
-| modify                | Applies transformation to current value<br /><br />3.6.0:modify:(modifier?: (value: any) => any, forceUpdate?: boolean) => void;<br />3.18.0:modify:(modifier?: \<T extends Value\>(value: T) => T, forceUpdate?: boolean) => void; | Object   | No       | Android and iOS | yes                |
+| get<sup>3.18.1+</sup> | Returns current value                                        | function | No       | Android and iOS | yes                |
+| set<sup>3.18.1+</sup> | Updates stored value (supports direct value or updater function) | function | No       | Android and iOS | yes                |
+| addListener           | Registers value change listener<br /><br />3.6.0:addListener:(listenerID: number, listener: (value: any) => void) => void;<br />3.18.1:addListener:(listenerID: number, listener: (value: Value) => void) => void; | function | No       | Android and iOS | yes                |
+| modify                | Applies transformation to current value<br /><br />3.6.0:modify:(modifier?: (value: any) => any, forceUpdate?: boolean) => void;<br />3.18.1:modify:(modifier?: \<T extends Value\>(value: T) => T, forceUpdate?: boolean) => void; | Object   | No       | Android and iOS | yes                |
 
 **DerivedValue**
 
 | Name                                 | Description                 | Type     | Required | Platform        | HarmonyOS  Support |
 | ------------------------------------ | --------------------------- | -------- | -------- | --------------- | ------------------ |
-| set<sup>deprecated from 3.18.0</sup> | Derived values are readonly | function | No       | Android and iOS | No                 |
+| set<sup>deprecated from 3.18.1</sup> | Derived values are readonly | function | No       | Android and iOS | No                 |
 
 **CurrentLayoutAnimationsValues**
 
+> [!TIP] currentBorderRadius：reanimate三方库文档中有，但是代码中没有实现。
+
 | Name                                  | Description           | Type   | Required | Platform        | HarmonyOS  Support |
 | ------------------------------------- | --------------------- | ------ | -------- | --------------- | ------------------ |
-| currentBorderRadius<sup>3.18.0+</sup> | Border radius of view | number | No       | Android and iOS | No                 |
+| currentBorderRadius<sup>3.18.1+</sup> | Border radius of view | number | No       | Android and iOS | No                 |
 
 **EntryAnimationsValues**
 
+[!TIP] targetBorderRadius：reanimate三方库文档中有，但是代码中没有实现。
+
 | Name                                 | Description           | Type   | Required | Platform        | HarmonyOS  Support |
 | ------------------------------------ | --------------------- | ------ | -------- | --------------- | ------------------ |
-| targetBorderRadius<sup>3.18.0+</sup> | Border radius of view | number | No       | Android and iOS | No                 |
+| targetBorderRadius<sup>3.18.1+</sup> | Border radius of view | number | No       | Android and iOS | No                 |
 
 **itemLayoutAnimation**
 
 | Name                                  | Description                               | Type            | Required | Platform        | HarmonyOS  Support |
 | ------------------------------------- | ----------------------------------------- | --------------- | -------- | --------------- | ------------------ |
-| itemLayoutAnimation<sup>3.18.0+</sup> | Defines layout transitions for list items | LayoutAnimation | No       | Android and iOS | yes                |
+| itemLayoutAnimation<sup>3.18.1+</sup> | Defines layout transitions for list items | LayoutAnimation | No       | Android and iOS | yes                |
 
 ## 遗留问题
 

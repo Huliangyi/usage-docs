@@ -104,6 +104,8 @@ export default function App() {
 
 Version > @react-native-ohos/react-native-gesture-handler@2.14.18，已适配codegen-lib生成桥接代码。
 
+> [!TIP] V2.23.2 不需要执行 Codegen。
+
 本库未带rc.x的版本号是已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
 
 ## Link

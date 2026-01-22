@@ -51,8 +51,7 @@ yarn add @react-native-ohos/picker
 
 ```js
 import * as React from "react";
-import { Picker } from "picker";
-
+import { Picker } from "@react-native-picker/picker";
 import { View } from "react-native";
 
 export const PickerExample = ()=>{
@@ -74,6 +73,8 @@ export const PickerExample = ()=>{
 ## 使用 Codegen
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+
+> [!TIP] V2.11.2 不需要执行 Codegen。
 
 ## Link
 
@@ -139,7 +140,7 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 PickerPackge
 
-> 若使用的是 <=  2.6.3 版本，请跳过本章。
+> 若使用的是 <= 2.6.3 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
