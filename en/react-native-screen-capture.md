@@ -266,7 +266,7 @@ Verified in the following versions.
 
 Add the following permissions to their respective files:
 
-In your `module.json5`
+In your `entry/src/main/module.json5`
 
 ```
  "requestPermissions": [

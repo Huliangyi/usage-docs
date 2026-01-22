@@ -265,7 +265,7 @@ ohpm install
 
 在entry目录下的module.json5文件中添加权限配置：
 
-打开 `module.json5` 文件，添加权限配置：
+打开 `entry/src/main/module.json5` 文件，添加权限配置：
 
 ```
  "requestPermissions": [
