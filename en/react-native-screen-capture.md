@@ -165,6 +165,7 @@ Method 2: Directly link to the source code.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
+```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -206,14 +207,14 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
-+ #include "generated/RNOH/generated/BaseScreenCapturePackage.h"
++ #include "ScreenCapturePackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<BaseScreenCapturePackage>(ctx)
++     std::make_shared<ScreenCapturePackage>(ctx)
     };
 }
 ```
