@@ -22,8 +22,6 @@ Please refer to the Releases page of the third-party library for the correspondi
 |-----------------------------------|--------------------------------------------| -------------------- |
 | 0.2.4 | [@react-native-ohos/react-native-screen-capture](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-screen-capture/releases) | 0.72/0.77  
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
-
 Go to the project directory and execute the following instruction:
 
 
@@ -51,11 +49,11 @@ The following code shows the basic use scenario of the repository:
 ```js
 import React, { Component, useState } from 'react';
 import { Alert, View, Button, Text } from 'react-native';
-import {disallowScreenshot,keepAwake} from 'react-native-screen-capture';
+import { disallowScreenshot, keepAwake } from 'react-native-screen-capture';
 
 class AppDemo extends React.Component {
   state = {
-    isVisible: true,
+    isVisible: false,
     screenOn: false, // false 表示允许截屏，true 表示禁止截屏
   };
 
@@ -114,21 +112,9 @@ const styles = StyleSheet.create({
 export default AppDemo;
 
 ```
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
 
 ## Link
-
-|                                      | is supporte autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| 0.2.4                                |  No              |  0.72/0.77     |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>this step is a guide to manually configure native dependencies.</summary>
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
@@ -157,10 +143,9 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react-native-openharmony-0.72.90.har",
-    "@react-native-oh-tpl/react-native-safe-area-context": "file:../../node_modules/@react-native-oh-tpl/react-native-safe-area-context/harmony/safe_area.har",
-    "react-native-screen-capture": "file:../screen_capture"
-  }
+  "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+  "@react-native-ohos/react-native-screen-capture": "file:../../node_modules/@react-native-ohos/react-native-screen-capture/harmony/screen_capture.har"
+}
 ```
 
 Click the `sync` button in the upper right corner.
@@ -176,80 +161,77 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing SafeAreaViewPackage,ScreenCapturePackage
-
-> If you are using version <= 4.4.1-0.0.3, please skip this chapter.
+### 3. Configuring CMakeLists and Introducing ScreenCapturePackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
-```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-+ file(REAL_PATH "${NODE_MODULES}" NODE_MODULES)
-set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/src/main/cpp")
-set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-file(REAL_PATH "${RNOH_CPP_DIR}" RNOH_CPP_DIR)
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 set(LOG_VERBOSITY_LEVEL 1)
 set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
 set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
 set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
 add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-# Add include directory for screen_capture generated headers
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../../../../screen_capture/src/main/cpp/generated")
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-context/src/main/cpp" ./safe-area)
-# add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../../../screen_capture/src/main/cpp" ./screen-capture)
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-screen-capture/src/main/cpp" ./screen-capture)
 # RNOH_END: manual_package_linking_1
 
-# Add screen_capture generated cpp files directly
-set(SCREEN_CAPTURE_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../screen_capture/src/main/cpp/generated")
-file(GLOB SCREEN_CAPTURE_GENERATED_CPP "${SCREEN_CAPTURE_GENERATED_DIR}/RNOH/generated/turbo_modules/*.cpp")
-message(STATUS "ScreenCapture generated cpp files: ${SCREEN_CAPTURE_GENERATED_CPP}")
-
-file(GLOB GENERATED_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/generated/*.cpp") # this line is needed by codegen v1
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
-    ${SCREEN_CAPTURE_GENERATED_CPP}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
-+ target_link_libraries(rnoh_app PUBLIC screen_capture)
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_screen_capture)
 # RNOH_END: manual_package_linking_2
+
 ```
 
-### 4. Introducing SafeAreaViewPackage,ScreenCapturePackage to ArkTS
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "generated/RNOH/generated/BaseScreenCapturePackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<BaseScreenCapturePackage>(ctx)
+    };
+}
+```
+
+### 4.Introducing ScreenCapturePackage to ArkTS 
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
   ...
-+ import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
-+ import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-context/ts'
-+ import {ScreenCapturePackage} from '../../../../screen_capture/src/main/ets/ScreenCapturePackage'
++ import { ScreenCapturePackage } from '@react-native-ohos/react-native-screen-capture/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    + new SafeAreaViewPackage(ctx),
-    + new ScreenCapturePackage(ctx),
++    new ScreenCapturePackage(ctx)
   ];
 }
 ```
-</details>
 
 ## Running
 
@@ -287,10 +269,10 @@ In your `module.json5`
 
 ```
  "requestPermissions": [
-      {
-        "name": "ohos.permission.PRIVACY_WINDOW"
-      }
-    ]
+    {
+      "name": "ohos.permission.PRIVACY_WINDOW"
+    }
+  ]
 ```
 
 ## API
@@ -307,16 +289,14 @@ In your `module.json5`
 ## API Parameters Introduction
 
 ### disallowScreenshot(state: boolean);
-* **state**: A parameter of type boolean, used to switch the state.
+* **state**: A parameter of type boolean, used to switch the state. False denote allow screenshots, true denote disallow screenshots.
   
 ### keepAwake(state: boolean);
-* **state**: A parameter of type boolean, used to switch the state.
+* **state**: A parameter of type boolean, used to switch the state. False denote allow screen sleep, true denote keep screen awake.
 
-## Properties
+## Known Issues
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+## Others
 
 ## License
 

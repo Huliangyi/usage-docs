@@ -22,8 +22,6 @@
 |---------------------------|--------------------------------------------| -------------------- |
 | 0.2.4 | [@react-native-ohos/react-native-screen-capture](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-screen-capture/releases) | 0.72/0.77    
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
-
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -49,11 +47,11 @@ yarn add @react-native-ohos/react-native-screen-capture
 ```js
 import React, { Component, useState } from 'react';
 import { Alert, View, Button, Text } from 'react-native';
-import {disallowScreenshot,keepAwake} from 'react-native-screen-capture';
+import { disallowScreenshot, keepAwake } from 'react-native-screen-capture';
 
 class AppDemo extends React.Component {
   state = {
-    isVisible: true,
+    isVisible: false,
     screenOn: false, // false 表示允许截屏，true 表示禁止截屏
   };
 
@@ -112,21 +110,9 @@ const styles = StyleSheet.create({
 export default AppDemo;
 
 ```
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
-
 ## Link
 
-|                                       | 是否支持autolink | RN框架版本 |
-|---------------------------------------|-----------------|------------|
-| 0.2.4                                |  No              |  0.72/0.77     |
-
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+  <summary>此步骤为手动配置原生依赖项的指导</summary>
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
@@ -156,10 +142,9 @@ export default AppDemo;
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react-native-openharmony-0.72.90.har",
-    "@react-native-oh-tpl/react-native-safe-area-context": "file:../../node_modules/@react-native-oh-tpl/react-native-safe-area-context/harmony/safe_area.har",
-    "react-native-screen-capture": "file:../screen_capture"
-  }
+  "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+  "@react-native-ohos/react-native-screen-capture": "file:../../node_modules/@react-native-ohos/react-native-screen-capture/harmony/screen_capture.har"
+}
 ```
 
 点击右上角的 `sync` 按钮
@@ -176,9 +161,7 @@ ohpm install
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
 
-### 3.配置 CMakeLists 和引入 SafeAreaViewPackage,ScreenCapturePackage
-
-> 若使用的是 <= 4.4.1-0.0.3 版本，请跳过本章。
+### 3.配置 CMakeLists 和引入 ScreenCapturePackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -187,70 +170,69 @@ project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-+ file(REAL_PATH "${NODE_MODULES}" NODE_MODULES)
-set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/src/main/cpp")
-set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-file(REAL_PATH "${RNOH_CPP_DIR}" RNOH_CPP_DIR)
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 set(LOG_VERBOSITY_LEVEL 1)
 set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
 set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
 set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
 add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-# Add include directory for screen_capture generated headers
-include_directories("${CMAKE_CURRENT_SOURCE_DIR}/../../../../screen_capture/src/main/cpp/generated")
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-safe-area-context/src/main/cpp" ./safe-area)
-# add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../../../screen_capture/src/main/cpp" ./screen-capture)
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-screen-capture/src/main/cpp" ./screen-capture)
 # RNOH_END: manual_package_linking_1
 
-# Add screen_capture generated cpp files directly
-set(SCREEN_CAPTURE_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../screen_capture/src/main/cpp/generated")
-file(GLOB SCREEN_CAPTURE_GENERATED_CPP "${SCREEN_CAPTURE_GENERATED_DIR}/RNOH/generated/turbo_modules/*.cpp")
-message(STATUS "ScreenCapture generated cpp files: ${SCREEN_CAPTURE_GENERATED_CPP}")
-
-file(GLOB GENERATED_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/generated/*.cpp") # this line is needed by codegen v1
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
-    ${SCREEN_CAPTURE_GENERATED_CPP}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
-+ target_link_libraries(rnoh_app PUBLIC screen_capture)
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_screen_capture)
 # RNOH_END: manual_package_linking_2
 
 ```
 
-### 4.在 ArkTs 侧引入 SafeAreaViewPackage,ScreenCapturePackage
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "generated/RNOH/generated/BaseScreenCapturePackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<BaseScreenCapturePackage>(ctx)
+    };
+}
+```
+
+### 4.在 ArkTs 侧引入 ScreenCapturePackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
-+ import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
-+ import {SafeAreaViewPackage} from '@react-native-oh-tpl/react-native-safe-area-context/ts'
-+ import {ScreenCapturePackage} from '../../../../screen_capture/src/main/ets/ScreenCapturePackage'
++ import { ScreenCapturePackage } from '@react-native-ohos/react-native-screen-capture/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    + new SafeAreaViewPackage(ctx),
-    + new ScreenCapturePackage(ctx),
++    new ScreenCapturePackage(ctx)
   ];
 }
 ```
-</details>
 
 ## 运行
 
@@ -287,10 +269,10 @@ ohpm install
 
 ```
  "requestPermissions": [
-      {
-        "name": "ohos.permission.PRIVACY_WINDOW"
-      }
-    ]
+    {
+      "name": "ohos.permission.PRIVACY_WINDOW"
+    }
+  ]
 ```
 
 ## API
@@ -307,17 +289,16 @@ ohpm install
 ## API 参数介绍
 
 ### disallowScreenshot(state: boolean);
-* **state**: boolean类型，启动或禁用防截屏
+* **state**: boolean类型，启动或禁用防截屏，false表示允许截屏，true表示禁止截屏。
 
 ### keepAwake(state: boolean);
-* **state**: boolean类型，启动或禁用屏幕常亮
+* **state**: boolean类型，启动或禁用屏幕常亮，false表示允许屏幕休眠，true表示保持屏幕常亮。
+
+## 遗留问题
 
 
-## 属性
+## 其他
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ## 开源协议
 
