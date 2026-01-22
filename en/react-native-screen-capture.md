@@ -64,14 +64,12 @@ class AppDemo extends React.Component {
     const newState = !this.state.screenOn;
     this.setState({ screenOn: newState });
     disallowScreenshot(newState);
-    console.log('Disallow Screenshot state:', newState);
   };
 
   handleKeepAwake = () => {
     const newState = !this.state.isVisible;
     this.setState({ isVisible: newState });
     keepAwake(newState);
-    console.log('Keep Awake state:', newState);
   };
 
   render() {
@@ -140,7 +138,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 {
   ...
   "overrides": {
-    "@rnoh/react-native-openharmony": "file:react-native-openharmony-0.72.90.har"
+    "@rnoh/react-native-openharmony": "./react_native_openharmony"
   }
 }
 ```
