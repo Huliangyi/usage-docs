@@ -24,6 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | <= 11.1.0-0.0.8@deprecated | [@react-native-oh-tpl/react-native-device-info Releases(deprecated)](https://github.com/react-native-oh-library/react-native-device-info/releases) | 0.72       |
 | 11.1.1 | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.72       |
 | 14.0.5  | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.77       |
+| 14.1.2  | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.82       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -194,6 +195,7 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~14.1.2                              |  No                   |  0.82                |
 | ~14.0.5                              |  No                   |  0.77                |
 | ~11.1.1                              |  Yes                  |  0.72                |
 | <= 11.1.0-0.0.8@deprecated           |  No                   |  0.72                |
@@ -275,6 +277,8 @@ add_library(rnoh_app SHARED
 
 Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
+0.77
+
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
@@ -291,9 +295,29 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
+0.72
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "DeviceInfoPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<DeviceInfoPackage>(ctx),
+    };
+}
+```
+
 ### 4. Introducing RNDeviceInfoPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+0.77
 
 ```diff
   ...
@@ -303,6 +327,20 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
 +   new RNDeviceInfoPackage(ctx)
+  ];
+}
+```
+
+0.72
+
+```diff
+  ...
++ import {DeviceInfoPackage} from '@react-native-ohos/react-native-device-info/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new DeviceInfoPackage(ctx)
   ];
 }
 ```
