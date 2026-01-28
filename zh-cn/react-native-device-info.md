@@ -23,6 +23,7 @@
 | <= 11.1.0-0.0.8@deprecated | [@react-native-oh-tpl/react-native-device-info Releases(deprecated)](https://github.com/react-native-oh-library/react-native-device-info/releases) | 0.72       |
 | 11.1.1 | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.72       |
 | 14.0.5  | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.77       |
+| 14.1.2  | [@react-native-ohos/react-native-device-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-device-info/releases)                        | 0.82       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
@@ -192,6 +193,7 @@ export default App;
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|------------------|-----------|
+| ~14.1.2                              |  No              |  0.82     |
 | ~14.0.5                              |  No              |  0.77     |
 | ~11.1.1                              |  Yes             |  0.72     |
 | <= 11.1.0-0.0.8@deprecated           |  No              |  0.72     |
@@ -275,6 +277,8 @@ add_library(rnoh_app SHARED
 
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
+0.77
+
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
@@ -291,9 +295,29 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
+0.72
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "DeviceInfoPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<DeviceInfoPackage>(ctx),
+    };
+}
+```
+
 ### 4.在 ArkTs 侧引入 RNDeviceInfoPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+0.77
 
 ```diff
   ...
@@ -303,6 +327,20 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
 +   new RNDeviceInfoPackage(ctx)
+  ];
+}
+```
+
+0.72
+
+```diff
+  ...
++ import {DeviceInfoPackage} from '@react-native-ohos/react-native-device-info/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new DeviceInfoPackage(ctx)
   ];
 }
 ```
