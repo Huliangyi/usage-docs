@@ -18,12 +18,15 @@
 
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+|react-native-spring-scrollview| 3.1.0      | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases) | 0.77/0.82       |否|API12+|3.0.2| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-spring-scrollview?activeTab=versions)|
+|react-native-spring-scrollview| 3.0.3      | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases)  | 0.72       |是|API12+|2.0.22| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-spring-scrollview?activeTab=versions)|
+|react-native-spring-scrollview| <= 3.0.2-0.0.4@deprecated      | [@react-native-oh-tpl/react-native-spring-scrollview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-spring-scrollview/releases) | 0.72       |是|API12+|2.0.22| [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-spring-scrollview?activeTab=versions)|
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 3.0.2-0.0.4@deprecated      | [@react-native-oh-tpl/react-native-spring-scrollview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-spring-scrollview/releases) | 0.72       |
-|  3.0.3      | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases)                        | 0.72       |
-| 3.1.0     | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases)                        | 0.77/0.82       |
+
+
+
 
 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
 
