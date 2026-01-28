@@ -18,11 +18,12 @@
 
 Please refer to the Releases page of the third-party library for the corresponding version information
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 3.0.2-0.0.4@deprecated      | [@react-native-oh-tpl/react-native-spring-scrollview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-spring-scrollview/releases) | 0.72       |
-|  3.0.3      | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases)                        | 0.72       |
-| 3.1.0     | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases)                        | 0.77/0.82       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+|react-native-spring-scrollview| <= 3.0.2-0.0.4@deprecated      | [@react-native-oh-tpl/react-native-spring-scrollview Releases(deprecated)](https://github.com/react-native-oh-library/react-native-spring-scrollview/releases) | 0.72       |yes|API12+|2.0.22| [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-spring-scrollview)|
+|react-native-spring-scrollview| 3.0.3      | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases)  | 0.72       |yes|API12+|2.0.22| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-spring-scrollview/v/3.0.3-rc.6)|
+|react-native-spring-scrollview| 3.1.0      | [@react-native-ohos/react-native-spring-scrollview Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-spring-scrollview/releases) | 0.77/0.82       |no|API12+|3.0.2| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-spring-scrollview/v/3.1.0-rc.4)|
+
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
