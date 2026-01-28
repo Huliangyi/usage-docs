@@ -8,7 +8,7 @@
 | Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
 | ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
 | 3.1.1 | @react-native-oh-tpl/react-native-largelist  | [Github](https://github.com/react-native-oh-library/react-native-largelist) | [Github Releases](https://github.com/react-native-oh-library/react-native-largelist/releases) | 0.72  |
-| 3.2.0 | @react-native-ohos/react-native-largelist  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-largelist) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-largelist/releases) | 0.77  |
+| 3.2.0 | @react-native-ohos/react-native-largelist  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-largelist) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-largelist/releases) | 0.77/0.82  |
 
 ## 安装与使用
 
@@ -146,7 +146,7 @@ ohpm install
 本文档内容基于以下版本验证通过：
 1. RNOH：0.72.79; SDK：HarmonyOS 5.0.0 Release SDK; IDE: DevEco Studio 5.0.7.210; ROM：5.0.0.135;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
-
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
 ## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
