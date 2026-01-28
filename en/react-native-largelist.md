@@ -7,8 +7,8 @@
 Please visit the Release release address of the third-party library to view the corresponding version information:
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| react-native-largelist | 3.1.1    | [Github](https://github.com/react-native-oh-library/react-native-largelist) | 0.72 | yes | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-largelist/v/3.1.1-rc.1) | 
-| react-native-largelist | 3.2.0    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-largelist) | 0.77/0.82 | no | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-largelist/v/3.2.0-rc.2) | 
+| react-native-largelist | 3.2.0    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-largelist) | 0.77/0.82 | no | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-largelist?activeTab=versions) | 
+| react-native-largelist | 3.1.1    | [Github](https://github.com/react-native-oh-library/react-native-largelist) | 0.72 | yes | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-largelist?activeTab=versions) | 
 
 
 
@@ -126,9 +126,9 @@ For more examples, see [largelistExample](https://github.com/bolan9999/react-nat
 
 ## Link
 
-The implementation of this library depends on the native code of @react-native-oh-tpl/react-native-spring-scrollview . If you have already included this library in your HarmonyOS project, you do not need to include it again. You can skip this section and  use the library directly.
+The implementation of this library depends on the native code of @react-native-ohos/react-native-spring-scrollview . If you have already included this library in your HarmonyOS project, you do not need to include it again. You can skip this section and  use the library directly.
 
-If you have not included it, please refer to the [Linking section of the @react-native-oh-tpl/react-native-spring-scrollview ](/zh-cn/react-native-spring-scrollview.md#link)
+If you have not included it, please refer to the [Linking section of the @react-native-ohos/react-native-spring-scrollview ](/zh-cn/react-native-spring-scrollview.md#link)
 
 ### Running
 
