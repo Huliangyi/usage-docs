@@ -309,7 +309,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.Configuring CMakeLists and Introducing RNAudioRecorderPlayerPackage
+### 4.Configuring CMakeLists and Introducing DocViewerPackage
 
 > If you are using version <= 2.7.8-0.0.2, please skip this chapter.
 
@@ -358,7 +358,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "DocViewPackage.h"
++ #include "DocViewerPackage.h"
 
 using namespace rnoh;
 
@@ -366,22 +366,8 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<DocViewPackage>(ctx)
++     std::make_shared<DocViewerPackage>(ctx)
     };
-}
-```
-### 5.Introducing DocViewPackage to ArkTS
-
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
-
-```diff
-+ import {DocViewPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new DocViewPackage(ctx)
-  ];
 }
 ```
 </details>

@@ -309,7 +309,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.配置 CMakeLists 和引入 DocViewPackage
+### 4.配置 CMakeLists 和引入 DocViewerPackage
 
 > 若使用的是 <= 2.7.8-0.0.2 版本，请跳过本章。
 
@@ -357,7 +357,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "DocViewPackage.h"
++ #include "DocViewerPackage.h"
 
 using namespace rnoh;
 
@@ -365,25 +365,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<DocViewPackage>(ctx)
++     std::make_shared<DocViewerPackage>(ctx)
     };
 }
 ```
 
-### 5.在 ArkTs 侧引入 DocViewPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-+ import {DocViewPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new DocViewPackage(ctx)
-  ];
-}
-```
 </details>
 
 ## 运行
