@@ -25,7 +25,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | ---------- | ------------------------------------------------------------ | ---------- |
 | <= 4.0.2@deprecated  | [@react-native-oh-tpl/react-native-vision-camera Releases(deprecated)](https://github.com/react-native-oh-library/react-native-vision-camera/releases) | 0.72       |
 | 4.0.3                | [@react-native-ohos/react-native-vision-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/releases)   | 0.72       |
-| 4.7.1                | [@react-native-ohos/react-native-vision-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/releases)   | 0.77       |
+| 4.7.1                | [@react-native-ohos/react-native-vision-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/tags/4.7.1-rc.5) | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
