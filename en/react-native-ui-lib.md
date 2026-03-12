@@ -1,28 +1,19 @@
-Template version: v0.2.2
+Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-ui-lib</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/wix/react-native-ui-lib">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/wix/react-native-ui-lib/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+This project is developed based on [react-native-ui-lib](https://github.com/wix/react-native-ui-lib).
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-ui-lib)
-
-| Version | Post Information                                                     | Supports RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 7.29.1     | [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases) | 0.72       |
-| 7.43.1     | [@react-native-ohos/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases) | 0.77       |
+The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-ui-lib. The version relationships are as follows:
+| Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-ui-lib | ~ 7.43.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases) | 0.77.* | No | API12+ | 7.43.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ui-lib) | 
+| @react-native-ohos/react-native-ui-lib | ~ 7.29.2    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-ui-lib/releases) | 0.72.* | Yes | API12+ | 7.29.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ui-lib) | 
+| @react-native-oh-tpl/react-native-ui-lib | <= 7.29.1-0.0.5@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-ui-lib/releases) | 0.72.* | No | API12+ | 7.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-ui-lib) | 
 
 
-## Installation and Usage
-
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-ui-lib Releases](https://github.com/react-native-oh-library/react-native-ui-lib/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
@@ -42,20 +33,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/react-native-ui-lib
-
-# 0.77
 npm install @react-native-ohos/react-native-ui-lib
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/react-native-ui-lib
-
-# 0.77
 yarn add @react-native-ohos/react-native-ui-lib
 ```
 
@@ -137,13 +120,23 @@ class MyScreen extends Component {
 
 If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
 
-## Link
+## 2. Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+|                                      | Is supported autolink | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~7.43.1                               |  No                   |  0.77                |
+| ~7.29.2                               |  Yes                  |  0.72                |
+| <= 7.29.1-0.0.5@deprecated                  |  No                   |  0.72                |
+
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -154,7 +147,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -163,17 +156,6 @@ Method 1 (recommended): Use the HAR file.
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
-
-- 0.72
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-ui-lib": "file:../../node_modules/@react-native-oh-tpl/react-native-ui-lib/harmony/ui_lib.har"
-  }
-```
-
-- 0.77
 
 ```json
 "dependencies": {
@@ -195,7 +177,9 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing UiLibPackage
+### 2.3. Configuring CMakeLists and Introducing UiLibPackage
+
+> If you are using version <= 7.29.1-0.0.5, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -218,10 +202,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# 0.72
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-ui-lib/src/main/cpp" ./ui-lib)
 
-# 0.77
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-ui-lib/src/main/cpp" ./ui-lib)
 # RNOH_END: manual_package_linking_1
 
@@ -259,16 +240,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing HighlighterView Component to ArkTS
+### 2.4. Introducing HighlighterView Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
 ```diff
   ...
-// 0.72
-+ import { HighlighterView } from "@react-native-oh-tpl/react-native-ui-lib";
-
-// 0.77
 + import { HighlighterView } from "@react-native-ohos/react-native-ui-lib";
 
 @Builder
@@ -298,16 +275,12 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-### 5. Introducing UiLibPackage to ArkTS
+### 2.5. Introducing UiLibPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
   ...
-// 0.72
-+ import { UiLibPackage } from '@react-native-oh-tpl/react-native-ui-lib/ts';
-
-// 0.77
 + import { UiLibPackage } from '@react-native-ohos/react-native-ui-lib/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -317,8 +290,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 6. Running
+### 2.6. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -331,16 +305,19 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-The content of this document has been validated based on the following version:
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-1. RNOH：0.72.33; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+Verified in the following versions.
 
-## Components
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 4. Components
 
 For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-ui-lib/docs/getting-started/setup)
 
@@ -1646,7 +1623,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | timesKey      | A key prefix for the duplicated SkeletonViews                                                                                                                                                    | string                                 | no       | iOS/Android | yes               |
 | width         | The width of the skeleton view                                                                                                                                                                   | number                                 | no       | iOS/Android | yes               |
 
-## API
+## 5. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -1680,13 +1657,13 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | ---------------- | ----------------------- | ----------------------------------- | -------- | ----------- | ----------------- |
 | loadTypographies | Set space size variable | ({ [key: string]: number }) => void | no       | iOS/Android | yes               |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] In the **KeyboardTrackingView** component, the child input field stays above the keyboard, but the click event position is incorrect: [issue#4](https://github.com/react-native-oh-library/react-native-ui-lib/issues/4).
 - [ ] The native component **KeyboardAccessoryView** is not implemented for switching to the custom keyboard: [issue#3](https://github.com/react-native-oh-library/react-native-ui-lib/issues/3).
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/wix/react-native-ui-lib/blob/master/LICENSE).
