@@ -6,7 +6,7 @@
 
 本项目基于 [teaset@0.7.5](https://github.com/rilyu/teaset) 开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/teaset Releases](https://github.com/react-native-oh-library/teaset/releases)。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/teaset Releases](https://github.com/react-native-oh-library/teaset/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 | 三方库版本                 | 发布信息                                      |  支持RN版本                 |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |
@@ -85,7 +85,7 @@ import Label from 'teaset/components/Label/Label';
 
 本库 HarmonyOS 侧实现依赖 react-native-screens 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[ react-native-screens 文档](/zh-cn/react-native-screens.md)进行引入
+如未引入请参照[ react-native-screens 文档](/react-native-screens.md)进行引入
 
 ## 约束与限制
 

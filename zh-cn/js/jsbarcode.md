@@ -43,7 +43,7 @@ import JsBarCode from 'jsbarcode';
 
 ### **With svg:**
 
-> [!TIP] [jsbarcode库依赖react-native-svg库进行条形码展示, svg 当前仅实现部分属性，其余还未实现 HarmonyOS 化] > [!TIP] [详见react-native-svg](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg.md)
+> [!TIP] [jsbarcode库依赖react-native-svg库进行条形码展示, svg 当前仅实现部分属性，其余还未实现 HarmonyOS 化] > [!TIP] [详见react-native-svg](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg.md)
 
 ```tsx
 import {ScrollView, StyleSheet, View, Text} from 'react-native';

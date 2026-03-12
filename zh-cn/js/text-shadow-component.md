@@ -4,7 +4,7 @@
   <h1 align="center"> <code>text-shadow-component</code> </h1>
 </p>
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[text-shadow-component Releases](https://github.com/bswnth48/text-shadow-react-native/releases)。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[text-shadow-component Releases](https://github.com/bswnth48/text-shadow-react-native/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 | 三方库版本 |  支持RN版本 | 
 | ---------- |---------- |

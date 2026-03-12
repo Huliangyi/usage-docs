@@ -18,7 +18,7 @@
 | ------------------------- | -------------------------- |
 | 3.1.0               |  0.72/0.77 |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 

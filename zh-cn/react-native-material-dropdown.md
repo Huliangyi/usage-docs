@@ -13,9 +13,9 @@
 | 0.11.1   |[@react-native-oh-tpl/react-native-material-dropdown Releases](https://github.com/react-native-oh-library/react-native-material-dropdown/releases)| 0.72       |
 | 0.12.0   |[@react-native-ohos/react-native-material-dropdown Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-dropdown/releases)     | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-本库依赖[@react-native-ohos/react-native-material-textfield 文档](/zh-cn/react-native-material-textfield.md) 和 [@react-native-ohos/react-native-material-buttons 文档](/zh-cn/react-native-material-buttons.md)
+本库依赖[@react-native-ohos/react-native-material-textfield 文档](/react-native-material-textfield.md) 和 [@react-native-ohos/react-native-material-buttons 文档](/react-native-material-buttons.md)
 
 ## 安装与使用
 
@@ -79,9 +79,9 @@ class Example extends Component {
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-material-textfield和@react-native-oh-tpl/react-native-material-buttons 的代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-material-textfield 文档](/zh-cn/react-native-material-textfield.md) 
+如未引入请参照[@react-native-oh-tpl/react-native-material-textfield 文档](/react-native-material-textfield.md) 
 
-和 [@react-native-oh-tpl/react-native-material-buttons 文档](/zh-cn/react-native-material-buttons.md)进行引入
+和 [@react-native-oh-tpl/react-native-material-buttons 文档](/react-native-material-buttons.md)进行引入
 
 
 

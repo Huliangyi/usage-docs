@@ -24,7 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 2.0.1             | [@react-native-ohos/react-native-exit-app Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-exit-app/releases) | 0.72       |
 | 2.1.0             | [@react-native-ohos/react-native-exit-app Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-exit-app/releases) | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -82,7 +82,7 @@ export default App;
 ## Use Codegen
 
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
 ## Link
 
@@ -139,7 +139,7 @@ ohpm install
 
 Method 2: Directly Link Source Code
 
-> [!TIP] If you need to directly link the source code, please refer to the [Direct Source Code Linking Guide](/en/link-source-code.md).
+> [!TIP] If you need to directly link the source code, please refer to the [Direct Source Code Linking Guide](/link-source-code.md).
 
 ### 3. Configure CMakeLists and import ExitAppPackage
 

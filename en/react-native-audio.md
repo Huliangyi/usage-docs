@@ -16,7 +16,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 4.2.4             | [@react-native-ohos/react-native-audio Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/releases)   | 0.72       |
 | 4.3.0             | [@react-native-ohos/react-native-audio Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/releases)   | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

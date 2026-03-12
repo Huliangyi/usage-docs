@@ -27,7 +27,7 @@
 | ------------------------------------ | ------- |
 | @freakycoder/react-native-bounceable | 1.0.3   |
 
-本库依赖[@freakycoder/react-native-bounceable文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/freakycoder-react-native-bounceable.md)
+本库依赖[@freakycoder/react-native-bounceable文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/freakycoder-react-native-bounceable.md)
 
 #### **npm**
 

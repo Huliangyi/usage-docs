@@ -24,7 +24,7 @@ Please refer to the Release page of the corresponding third-party library for ve
 | @react-native-ohos/react-native-drag-sort | 2.5.0    | [Gitcode Releases]() | 0.77/0.82 | No | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-drag-sort?activeTab=versions) |
 | @react-native-oh-tpl/react-native-drag-sort | 2.4.4    | [Github Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.72 | No | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-drag-sort?activeTab=versions) |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

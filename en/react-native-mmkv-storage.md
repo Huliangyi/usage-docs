@@ -27,7 +27,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 0.10.5             | [@react-native-ohos/react-native-mmkv-storage Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-mmkv-storage/releases)   | 0.72       |
 | 0.11.3             | [@react-native-ohos/react-native-mmkv-storage Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-mmkv-storage/releases)   | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

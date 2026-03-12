@@ -79,9 +79,9 @@ export default App;
 
 该库的 HarmonyOS 端实现依赖于 @react-native-oh-tpl/react-native-safe-area-context 和 @react-native-oh-tpl/react-native-gesture-handler 的原生代码。如果您的 HarmonyOS 项目中已经引入了这些库，则无需重新引入。您可以跳过本节中的步骤，直接进入使用环节。
 
-如果您尚未引入 react-native-safe-area-context，请参考 [@react-native-oh-tpl/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md) 进行安装。
+如果您尚未引入 react-native-safe-area-context，请参考 [@react-native-oh-tpl/react-native-safe-area-context 文档](/react-native-safe-area-context.md) 进行安装。
 
-如果您尚未引入 react-native-gesture-handler，请参考 [@react-native-oh-tpl/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md) 进行安装。
+如果您尚未引入 react-native-gesture-handler，请参考 [@react-native-oh-tpl/react-native-gesture-handler 文档](/react-native-gesture-handler.md) 进行安装。
 
 ## 兼容性
 

@@ -117,7 +117,7 @@ You can also disable the native screen in each navigator using [detachInactiveSc
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/stack and @react-native-oh-tpl/react-native-safe-area-context. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/stack](/en/react-navigation-stack.md) and [@react-native-oh-tpl/react-native-safe-area-context](/en/react-native-safe-area-context.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/stack](/react-navigation-stack.md) and [@react-native-oh-tpl/react-native-safe-area-context](/react-native-safe-area-context.md) to add it to your project.
 
 ## Constraints
 

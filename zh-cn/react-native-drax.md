@@ -23,7 +23,7 @@
 | 0.10.3 | @react-native-oh-tpl/react-native-drax  | [Github](https://github.com/react-native-oh-library/react-native-drax) | [Github Releases](https://github.com/react-native-oh-library/react-native-drax/releases) | 0.72       |
 | 0.11.1                        | @react-native-ohos/react-native-drax | [Github](https://github.com/react-native-oh-library/react-native-drax/tree/br_rnoh0.77) | [Github Releases](https://github.com/react-native-oh-library/react-native-drax/releases) | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
 
 本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-gesture-handler 的原生端代码，如已在鸿蒙工程中引入过这个库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-gesture-handler.md)  进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-gesture-handler.md)  进行引入
 
 ## 约束与限制
 

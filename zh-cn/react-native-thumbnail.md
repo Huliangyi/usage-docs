@@ -23,7 +23,7 @@
 | 1.1.4 | [@react-native-ohos/react-native-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-thumbnail/releases)                        | 0.72       |
 | 1.2.0 | [@react-native-ohos/react-native-thumbnail Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-thumbnail/releases)                        | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -46,7 +46,7 @@ yarn add @react-native-ohos/react-native-thumbnail
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。<br/>
-> [!TIP] 本示例依赖 react-native-image-picker 库，参照[@react-native-ohos/react-native-image-picker 文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-picker.md)进行引入。
+> [!TIP] 本示例依赖 react-native-image-picker 库，参照[@react-native-ohos/react-native-image-picker 文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-image-picker.md)进行引入。
 ```js
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';

@@ -95,7 +95,7 @@ export default function UserAgentExample() {
 
 ## Use Codegen
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
 ## Link
 
@@ -155,7 +155,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3.Configuring CMakeLists and introducing UserAgent
 

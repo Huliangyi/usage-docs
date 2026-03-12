@@ -24,7 +24,7 @@
 | 0.2.7 | [@react-native-oh-tpl/react-native-qrcode Releases](https://github.com/react-native-oh-library/react-native-qrcode/releases) | 0.72       |
 | 0.3.0      | [@react-native-ohos/react-native-qrcode Releases]()            | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](https://gitee.com/react-native-oh-library/usage-docs/blob/000c9a56a4c5ed4e8bcc5c8a849ee18bba92a374/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/000c9a56a4c5ed4e8bcc5c8a849ee18bba92a374/zh-cn/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
 
 本库鸿蒙侧实现依赖react-native-webview 的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-webview 文档](/zh-cn/react-native-webview.md)进行引入
+如未引入请参照[react-native-webview 文档](/react-native-webview.md)进行引入
 
 ## 约束与限制
 

@@ -20,7 +20,7 @@
 | 6.1.17     | 0.72       |
 | 7.1.6      | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 
@@ -125,9 +125,9 @@ export {App}
 ## 其他
 
 示例代码依赖以下三方库，请查看对应文档：
-+ [@react-navigation/bottom-tabs](/zh-cn/react-navigation-bottom-tabs.md)
-+ [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-oh-library/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
++ [@react-navigation/bottom-tabs](/react-navigation-bottom-tabs.md)
++ [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-oh-library/react-native-safe-area-context](/react-native-safe-area-context.md)
 
 
 ## 开源协议

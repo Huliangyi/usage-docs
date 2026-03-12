@@ -6,7 +6,7 @@
 
 本项目基于 [beeshell@2.0.11](https://github.com/Meituan-Dianping/beeshell) 开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/beeshell Releases](https://github.com/react-native-oh-library/beeshell/releases)。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/beeshell Releases](https://github.com/react-native-oh-library/beeshell/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 | 三方库版本                 | 发布信息                                      |  支持RN版本                 |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |

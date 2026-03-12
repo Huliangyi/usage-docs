@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
 
 本库HarmonyOS侧实现依赖 react-native-svg 的原生端代码，如已在HarmonyOS工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-svg 文档](/zh-cn/react-native-svg-capi.md#link)进行引入
+如未引入请参照[react-native-svg 文档](/react-native-svg-capi.md#link)进行引入
 
 ## 约束与限制
 

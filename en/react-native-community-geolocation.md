@@ -22,7 +22,7 @@
 | 3.1.1                | [@react-native-ohos/react-native-geolocation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.72       |
 | 3.4.1                | [@react-native-ohos/react-native-geolocation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -123,7 +123,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing geolocation
 

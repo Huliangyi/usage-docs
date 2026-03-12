@@ -21,7 +21,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 3.9.1 | [@react-native-oh-tpl/react-native-snap-carousel Releases](https://github.com/react-native-oh-library/react-native-snap-carousel/releases) | 0.72       |
 | 3.10.0 | [@react-native-ohos/react-native-snap-carousel Releases]() | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 

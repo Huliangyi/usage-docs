@@ -23,7 +23,7 @@ The repository for this third-party library has been migrated to Gitcode, and it
 
 ## Installation and Usage
 
-For older versions not published to npm, please refer to the [Installation Guide](/en/tgz-usage.md) to install the tgz package.
+For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage.md) to install the tgz package.
 
 Navigate to your project directory and enter the following commands:
 
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
 
 The HarmonyOS implementation of this library depends on the native code of @react-native-oh-tpl/react-native-pager-view. If this library has already been introduced in the HarmonyOS project, there is no need to introduce it again. You can skip the steps in this chapter and use it directly.
 
-If not introduced, please refer to the [Link chapter of the @react-native-oh-tpl/react-native-pager-view documentation](/en/react-native-pager-view.md#link) for introduction.
+If not introduced, please refer to the [Link chapter of the @react-native-oh-tpl/react-native-pager-view documentation](/react-native-pager-view.md#link) for introduction.
 
 ## Tip
 This library relies on the capabilities of react-native-pager-view, which has switched from ArkTS to CAPI. The transition animation function can only take effect normally after enabling the CAPI configuration.

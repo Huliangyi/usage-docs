@@ -103,7 +103,7 @@ export function App() {
 Link
 The HarmonyOS implementation (version 2.8.1) of this library depends on the code of `react-native-keyboard-controller`. If this library has already been integrated into your HarmonyOS project, there is no need to include it again. You can skip the steps in this section and proceed directly.
 
-If it has not been included, please refer to the [react-native-keyboard-controller docs](/en/react-native-keyboard-controller.md#link).
+If it has not been included, please refer to the [react-native-keyboard-controller docs](/react-native-keyboard-controller.md#link).
 
 ## Constraints
 

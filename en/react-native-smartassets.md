@@ -16,7 +16,7 @@
 
 ## Installation and Usage
 
-Please go to the release address of the third-party library to view the matching version information: [@react-native-oh-tpl/react-native-smartassets Releases](https://github.com/react-native-oh-library/react-native-smartassets/releases). For older versions not published to npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+Please go to the release address of the third-party library to view the matching version information: [@react-native-oh-tpl/react-native-smartassets Releases](https://github.com/react-native-oh-library/react-native-smartassets/releases). For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Navigate to the project directory and enter the following command:
 
@@ -109,7 +109,7 @@ ohpm install
 
 Method 2: Direct linking to source code
 
-> [!TIP] For direct linking to source code, please refer to [Direct Source Code Linking Guide](/en/link-source-code.md)
+> [!TIP] For direct linking to source code, please refer to [Direct Source Code Linking Guide](/link-source-code.md)
 
 ### 3. Configure CMakeLists and Introduce SmartAssetsPackage
 

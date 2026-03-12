@@ -83,13 +83,13 @@ export function NavigationMaterialTopTabs() {
 
 ## Link
 本库依赖以下三方库，请查看对应文档：
-+ [@react-navigation/native](/zh-cn/react-navigation-native.md)
-+ [@react-native-oh-tpl/react-native-tab-view](/zh-cn/react-native-tab-view.md)
-+ [@react-native-oh-tpl/react-native-pager-view](/zh-cn/react-native-pager-view.md)
++ [@react-navigation/native](/react-navigation-native.md)
++ [@react-native-oh-tpl/react-native-tab-view](/react-native-tab-view.md)
++ [@react-native-oh-tpl/react-native-pager-view](/react-native-pager-view.md)
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-tab-view、@react-native-oh-tpl/react-native-pager-view  的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-tab-view 文档的 Link 章节](/zh-cn/react-native-tab-view.md#link)，[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/zh-cn/react-native-pager-view.md#link)，进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-tab-view 文档的 Link 章节](/react-native-tab-view.md#link)，[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/react-native-pager-view.md#link)，进行引入
 
 
 ## 约束与限制

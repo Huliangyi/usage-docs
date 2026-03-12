@@ -13,7 +13,7 @@ Please visit the Release release address of the third-party library to view the 
 | 9.3.1  | [@react-native-oh-tpl/react-native-picker-select Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72       |
 | 9.4.0   | [@react-native-ohos/react-native-picker-select Releases]()     | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 

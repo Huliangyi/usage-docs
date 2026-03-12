@@ -22,7 +22,7 @@ Please go to the Releases page of the third-party library to check the matching 
 | --------------- | ------------------------------------------------------------ | -------------------- |
 | 0.31.11     | [@react-native-ohos/react-native-nitro-modules Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-nitro-modules/tree/dev-0.31.10) | 0.77     |
 
-For older versions not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Enter the project directory and run the following command:
 
@@ -169,7 +169,7 @@ ohpm install
 
 Method 2: Link source code directly
 
-> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Description](/en/link-source-code.md)
+> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Description](/link-source-code.md)
 
 ### 3. Configure CMakeLists, Introduce NitroModulesPackage, register HybridObject, and add the new HybridMath.hpp and HybridMath.cpp files on CPP side
 

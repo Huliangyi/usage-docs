@@ -25,7 +25,7 @@
 | 1.4.16     | [@react-native-oh-tpl/react-native-gifted-charts Releases](https://github.com/react-native-oh-library/react-native-gifted-charts/releases) | 0.72       |
 | 1.5.0      | [@react-native-ohos/react-native-gifted-charts Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gifted-charts/releases)   | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -91,7 +91,7 @@ export default function () {
 
 本库鸿蒙侧实现依赖@react-native-ohos/react-native-svg、@react-native-ohos/react-native-linear-gradient 的原生端代码，如已在鸿蒙工程中引入过这两个库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-svg 文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md)、[@react-native-ohos/react-native-linear-gradient 文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-linear-gradient.md)进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-svg 文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg-capi.md)、[@react-native-ohos/react-native-linear-gradient 文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-linear-gradient.md)进行引入
 
 ## 约束与限制
 

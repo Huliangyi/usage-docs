@@ -6,7 +6,7 @@
 
 This project is based on [beeshell@2.0.11](https://github.com/Meituan-Dianping/beeshell).
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/beeshell Releases](https://github.com/react-native-oh-library/beeshell/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/beeshell Releases](https://github.com/react-native-oh-library/beeshell/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version              | Releases info                                     |  Support RN version                |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |

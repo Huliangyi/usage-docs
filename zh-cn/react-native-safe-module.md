@@ -23,7 +23,7 @@
 | 1.2.0     | @react-native-oh-tpl/react-native-safe-module | [Github](https://github.com/react-native-oh-library/react-native-safe-module)  | [Github Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases)|0.72       |
 | 1.3.0    | @react-native-ohos/react-native-safe-module  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module)  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases)| 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 
 进入到工程目录并输入以下命令：

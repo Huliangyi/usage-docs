@@ -13,7 +13,7 @@ Please check the corresponding version information in the Releases section of th
 | 0.72 |
 |  1.3.0            | @react-native-ohos/react-native-transitiongroup    | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup/releases) | 0.77 |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 
 ## Installation and Usage

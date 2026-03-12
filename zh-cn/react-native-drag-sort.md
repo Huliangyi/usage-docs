@@ -23,7 +23,7 @@
 | @react-native-ohos/react-native-drag-sort | 2.5.0    | [Gitcode Releases]() | 0.77/0.82 | 否 | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-drag-sort?activeTab=versions) |
 | @react-native-oh-tpl/react-native-drag-sort | 2.4.4    | [Github Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.72 | 否 | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-drag-sort?activeTab=versions) |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 

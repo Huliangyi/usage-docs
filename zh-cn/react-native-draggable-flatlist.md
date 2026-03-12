@@ -7,7 +7,7 @@
 
 本项目基于 [react-native-draggable-flatlist@4.0.3](https://github.com/computerjazz/react-native-draggable-flatlist) 开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@eact-native-ohos/react-native-draggable-flatlist Releases](https://github.com/react-native-oh-library/react-native-draggable-flatlist/releases)。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@eact-native-ohos/react-native-draggable-flatlist Releases](https://github.com/react-native-oh-library/react-native-draggable-flatlist/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 | 三方库版本                 | 发布信息                                      |  支持RN版本                 |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |
@@ -150,12 +150,12 @@ const styles = StyleSheet.create({
 
 ## 2. Link
 本库依赖以下三方库，请查看对应文档：
-+ [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
++ [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
 
 本库实现依赖@react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-reanimated 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/zh-cn/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/zh-cn/react-native-reanimated.md#link)进行引入。
+如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/react-native-reanimated.md#link)进行引入。
 
 ## 3. 约束与限制
 

@@ -42,7 +42,7 @@ yarn add react-native-feather@1.1.2
 
 此库可以使用的[图标列表](https://feathericons.com/)
 
->[!WARNING] 使用时 import 的库名不变。且该库强依赖[@react-native-oh-tpl/react-native-svg](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg.md)，请在使用前，安装svg库
+>[!WARNING] 使用时 import 的库名不变。且该库强依赖[@react-native-oh-tpl/react-native-svg](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg.md)，请在使用前，安装svg库
 
 ```js
 import React from 'react';  
@@ -75,7 +75,7 @@ export default FeatherExample;
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/zh-cn/react-native-svg.md#link)进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/react-native-svg.md#link)进行引入
 
 ## 约束与限制
 
@@ -87,7 +87,7 @@ export default FeatherExample;
 
 ## 属性
 
-所有[SVG属性](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg.md)均可使用
+所有[SVG属性](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg.md)均可使用
 
 ### feather
 
@@ -108,8 +108,8 @@ export default FeatherExample;
 
 以下事项与原库保持一致需注意遵循：
 
-1. 在使用该库前，请保证按照上文"Link"的提示，已经安装 [`react-native-svg`](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg.md)。
-2. 此组件包含所有 [`react-native-svg`](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg.md) 兼容的所有 Feather 图标。
+1. 在使用该库前，请保证按照上文"Link"的提示，已经安装 [`react-native-svg`](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg.md)。
+2. 此组件包含所有 [`react-native-svg`](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg.md) 兼容的所有 Feather 图标。
 3. 基于Feather 图标库版本为V4.28.0。
 
 ## 开源协议

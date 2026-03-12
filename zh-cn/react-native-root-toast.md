@@ -41,7 +41,7 @@ yarn add react-native-root-toast@4.0.1
 
 下面的代码展示了这个库的基本使用场景：
 
-> [!TIP] 在react native >= 0.62中，新的LogBox组件会影响Toast组件的初始化。要使其工作，我们必须在应用程序中显式插入一个挂载点，挂载点推荐使用 [`react-native-root-siblings`](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-root-siblings.md) 如下所示：
+> [!TIP] 在react native >= 0.62中，新的LogBox组件会影响Toast组件的初始化。要使其工作，我们必须在应用程序中显式插入一个挂载点，挂载点推荐使用 [`react-native-root-siblings`](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-root-siblings.md) 如下所示：
 
 ```js
 import React, { useState } from "react";

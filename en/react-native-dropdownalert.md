@@ -25,7 +25,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | @react-native-oh-tpl/react-native-dropdownalert | <=5.1.0-0.1.2    | [Github Releases](https://github.com/react-native-oh-library/react-native-dropdownalert/releases) | 0.72.* | No | API12+ | 5.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-dropdownalert) | 
 
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

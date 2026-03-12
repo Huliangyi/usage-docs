@@ -4,7 +4,7 @@
   <h1 align="center"> <code>text-shadow-component</code> </h1>
 </p>
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [text-shadow-component Releases](https://github.com/bswnth48/text-shadow-react-native/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [text-shadow-component Releases](https://github.com/bswnth48/text-shadow-react-native/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version |  Support RN version|
 | ---------- |---------- |

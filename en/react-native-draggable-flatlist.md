@@ -6,7 +6,7 @@
 
 This project is based on [react-native-draggable-flatlist@4.0.3](https://github.com/computerjazz/react-native-draggable-flatlist).
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@eact-native-ohos/react-native-draggable-flatlist Releases](https://github.com/react-native-oh-library/react-native-draggable-flatlist/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [@eact-native-ohos/react-native-draggable-flatlist Releases](https://github.com/react-native-oh-library/react-native-draggable-flatlist/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version                   | Releases info                                      |  Support RN version                    |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |

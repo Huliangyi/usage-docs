@@ -126,10 +126,10 @@ export default App;
 ## 其他
 
 示例代码依赖以下三方库，请查看对应文档：
-+ [@react-navigation/stack](/zh-cn/react-navigation-stack.md)
-+ [@react-navigation/native](/zh-cn/react-navigation-native.md)
-+ [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-oh-library/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
++ [@react-navigation/stack](/react-navigation-stack.md)
++ [@react-navigation/native](/react-navigation-native.md)
++ [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-oh-library/react-native-safe-area-context](/react-native-safe-area-context.md)
 
 ## 开源协议
 

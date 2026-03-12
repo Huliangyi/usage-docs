@@ -22,7 +22,7 @@
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 1.1.0     | [react-native-graph release](https://github.com/margelo/react-native-graph/releases) | 0.72/0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 
 进入到工程目录并输入以下命令：
@@ -128,7 +128,7 @@ set(CMAKE_SKIP_BUILD_RPATH TRUE)
 
 本库 HarmonyOS 侧实现依赖react-native-reanimated , react-native-gesture-handler , react-native-skia 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-reanimated文档](/zh-cn/react-native-reanimated.md)、[react-native-gesture-handler文档](/zh-cn/react-native-gesture-handler.md)、[react-native-skia文档](/zh-cn/react-native-skia.md)、进行引入
+如未引入请参照[react-native-reanimated文档](/react-native-reanimated.md)、[react-native-gesture-handler文档](/react-native-gesture-handler.md)、[react-native-skia文档](/react-native-skia.md)、进行引入
 ## 约束与限制
 
 ### 兼容性

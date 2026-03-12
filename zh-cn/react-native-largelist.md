@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
 
 本库 HarmonyOS 侧实现依赖@react-native-ohos/react-native-spring-scrollview 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-ohos/react-native-spring-scrollview 文档的 Link 章节](/zh-cn/react-native-spring-scrollview.md#link)进行引入
+如未引入请参照[@react-native-ohos/react-native-spring-scrollview 文档的 Link 章节](/react-native-spring-scrollview.md#link)进行引入
 
 ### 运行
 

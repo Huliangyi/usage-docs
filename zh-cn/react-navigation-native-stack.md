@@ -22,7 +22,7 @@
 | @react-native-ohos/native-stack | ~7.3.11    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77 | 否 | API12+ | 7.3.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-stack) | 
 | @react-native-oh-tpl/native-stack |  6.9.26-0.0.2   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 6.9.26 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/native-stack) |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 
@@ -137,14 +137,14 @@ export default function App() {
 ## Link
 
 本库依赖以下三方库，请查看对应文档：
-+ [react-native-screens](/zh-cn/react-native-screens.md)
-+ [native](/zh-cn/react-navigation-native.md)
-+ [elements](/zh-cn/react-navigation-elements.md)
-+ [react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
++ [react-native-screens](/react-native-screens.md)
++ [native](/react-navigation-native.md)
++ [elements](/react-navigation-elements.md)
++ [react-native-safe-area-context](/react-native-safe-area-context.md)
 
 本库 HarmonyOS 侧实现依赖react-native-safe-area-context 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-safe-area-context 文档的 Link 章节](/zh-cn/react-native-safe-area-context.md#link)进行引入
+如未引入请参照[react-native-safe-area-context 文档的 Link 章节](/react-native-safe-area-context.md#link)进行引入
 
 ## 约束与限制
 

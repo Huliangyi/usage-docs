@@ -21,14 +21,14 @@ The implementation of this library depends on the native  code from @react-navig
 
 Note: If the `@react-native-oh-tpl/native-stack` library has been introduced, please uninstall it. Otherwise, this library will fail to be referenced and cannot be used.
 
-If it is not included, follow the guide provided in [@react-navigation/native](/en/react-navigation-native.md) and [@react-native-oh-tpl/react-native-safe-area-context](/en/react-native-safe-area-context.md) and [@react-native-oh-tpl/react-native-gesture-handler](/en/react-native-gesture-handler.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-navigation/native](/react-navigation-native.md) and [@react-native-oh-tpl/react-native-safe-area-context](/react-native-safe-area-context.md) and [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md) to add it to your project.
 
 ### 3.34.1
 The implementation of this library depends on the native  code from @react-navigation/native and @react-navigation/native-stack and @react-native-ohos/react-native-safe-area-context and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-reanimated. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
 Note: If the `@react-native-oh-tpl/native-stack，@react-native-ohos/native-stack` library has been introduced, please uninstall it. Otherwise, this library will fail to be referenced and cannot be used.
 
-If it is not included, follow the guide provided in [@react-navigation/native](/en/react-navigation-native.md) and [@react-native-ohos/react-native-safe-area-context](/en/react-native-safe-area-context.md) and [@react-native-ohos/react-native-gesture-handler](/en/react-native-gesture-handler.md)  and [@react-native-ohos/react-native-reanimated](/en/react-native-reanimated.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-navigation/native](/react-navigation-native.md) and [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md) and [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)  and [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md) to add it to your project.
 
 
 
@@ -148,7 +148,7 @@ export default function App() {
 
 ## Use Codegen
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
 ## Link
 
@@ -205,7 +205,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing Package
 

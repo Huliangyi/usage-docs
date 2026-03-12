@@ -26,7 +26,7 @@
 | 5.0.0      | [@react-native-oh-tpl/react-native-root-modal Releases](https://github.com/react-native-oh-library/react-native-root-modal/releases) | 0.72       |
 | 5.0.0      | [@react-native-ohos/react-native-root-modal Releases]()      | 0.77       |
 
- 对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+ 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 

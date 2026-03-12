@@ -111,7 +111,7 @@ This document is verified based on the following versions:
 
 ## Known Issues
 
-- [x] `Known issue in the original library: the scrollTo() in the RN component's ScrollView reports undefined (fixed)`[#I95OVM](https://gitee.com/react-native-oh-library/usage-docs/issues/I95OVM)
+- [x] `Known issue in the original library: the scrollTo() in the RN component's ScrollView reports undefined (fixed)`[#I95OVM](https://gitcode.com/OpenHarmony-RN/usage-docs/issues/I95OVM)
 
 ## Others
 

@@ -23,7 +23,7 @@ The repository for this third-party library has been migrated to Gitcode, and it
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-library/bottom-sheet Releases](https://github.com/react-native-oh-library/react-native-bottom-sheet/releases). For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: [@react-native-oh-library/bottom-sheet Releases](https://github.com/react-native-oh-library/react-native-bottom-sheet/releases). For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 <!-- tabs:start -->
 
@@ -178,7 +178,7 @@ export default App;
 
 The HarmonyOS implementation of this library depends on the native code from react-native-reanimated and react-native-gesture-handler.If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [react-native-reanimated docs](/en/react-native-reanimated.md) and [react-native-gesture-handler docs](/en/react-native-gesture-handler.md) to add it to your project.
+If it is not included, follow the guide provided in [react-native-reanimated docs](/react-native-reanimated.md) and [react-native-gesture-handler docs](/react-native-gesture-handler.md) to add it to your project.
 
 ## Constraints
 

@@ -21,7 +21,7 @@ Find the matching version information in the release address of a third-party li
 | 3.2.8      | [@react-native-oh-tpl/react-native-markdown-renderer Releases](https://github.com/react-native-oh-library/react-native-markdown-renderer/releases) | 0.72       |
 | 3.3.0      | [@react-native-ohos/react-native-markdown-renderer Releases]() | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 

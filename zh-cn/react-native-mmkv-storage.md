@@ -27,7 +27,7 @@
 | 0.10.5             | [@react-native-ohos/react-native-mmkv-storage Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-mmkv-storage/releases)   | 0.72       |
 | 0.11.3             | [@react-native-ohos/react-native-mmkv-storage Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-mmkv-storage/releases)   | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -260,7 +260,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 ### 3.配置 CMakeLists 和引入 RNOHMMKVStoragePackage
 

@@ -47,9 +47,9 @@ yarn add @ant-design/react-native@5.4.2
 
 > [!TIP] 本库还依赖了
 >
->  V5.2.2：[@react-native-oh-tpl/slider](/zh-cn/react-native-community-slider.md)、[@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-modal-popover](/zh-cn/react-native-modal-popover.md)、[@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)和[react-native-community/segmented-control](/zh-cn/react-native-community-segmented-control.md)
+>  V5.2.2：[@react-native-oh-tpl/slider](/react-native-community-slider.md)、[@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-modal-popover](/react-native-modal-popover.md)、[@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)和[react-native-community/segmented-control](/react-native-community-segmented-control.md)
 >
-> V5.4.2：[@react-native-ohos/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)、[@react-native-ohos/react-native-modal-popover](/zh-cn/react-native-modal-popover.md)和[@react-native-ohos/react-native-reanimated](/zh-cn/react-native-reanimated.md)
+> V5.4.2：[@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)、[@react-native-ohos/react-native-modal-popover](/react-native-modal-popover.md)和[@react-native-ohos/react-native-reanimated](/react-native-reanimated.md)
 >
 
 > [!TIP] 本库指定5.2.2版本,在执行完依赖安装命令后需要去除掉package.json中对应依赖项中的^
@@ -223,10 +223,10 @@ V5.2.2
 
 如未引入请参照文档进行引入
 
-- [@react-native-oh-tpl/slider 引入方法](/zh-cn/react-native-community-slider.md)
-- [@react-native-oh-tpl/react-native-gesture-handler 引入方法](/zh-cn/react-native-gesture-handler.md)
-- [@react-native-oh-tpl/react-native-modal-popover 引入方法](/zh-cn/react-native-modal-popover.md)
-- [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
+- [@react-native-oh-tpl/slider 引入方法](/react-native-community-slider.md)
+- [@react-native-oh-tpl/react-native-gesture-handler 引入方法](/react-native-gesture-handler.md)
+- [@react-native-oh-tpl/react-native-modal-popover 引入方法](/react-native-modal-popover.md)
+- [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
 
 V5.4.2
 
@@ -240,9 +240,9 @@ V5.4.2
 
 如未引入请参照文档进行引入
 
-- [@react-native-oh-tpl/react-native-gesture-handler 引入方法](/zh-cn/react-native-gesture-handler.md)
-- [@react-native-oh-tpl/react-native-modal-popover 引入方法](/zh-cn/react-native-modal-popover.md)
-- [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
+- [@react-native-oh-tpl/react-native-gesture-handler 引入方法](/react-native-gesture-handler.md)
+- [@react-native-oh-tpl/react-native-modal-popover 引入方法](/react-native-modal-popover.md)
+- [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
 
 ## 约束与限制
 

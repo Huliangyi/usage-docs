@@ -28,7 +28,7 @@
 ## 1、安装与使用
 
 > [!TIP] 注意：
-`react-native-reanimated version >= 4.0.0`, `worklets` 已单独独立成库，需要单独引入，参照[@react-native-ohos/react-native-worklets文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-worklets.md)。
+`react-native-reanimated version >= 4.0.0`, `worklets` 已单独独立成库，需要单独引入，参照[@react-native-ohos/react-native-worklets文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md)。
 
 进入到工程目录并输入以下命令：
 
@@ -152,7 +152,7 @@ export default function App() {
 
 > [!TIP] version >= 4.0.0。
 该版本 HarmonyOS 侧实现依赖 `@react-native-ohos/react-native-worklets` 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-如未引入请参照 [@react-native-ohos/react-native-worklets文档的 Link 章节](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-worklets.md)进行引入。
+如未引入请参照 [@react-native-ohos/react-native-worklets文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md)进行引入。
 
 <details>
   <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
@@ -208,7 +208,7 @@ ohpm install
 
 方法二：直接链接源码
 
-如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 ### 2.3. 配置 CMakeLists 和引入 ReanimatedPackage
 

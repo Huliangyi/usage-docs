@@ -24,7 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 0.6.1                       | [@react-native-ohos/react-native-theme-switch-animation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-theme-switch-animation/releases)                | 0.72       |
 | 0.8.1                       | [@react-native-ohos/react-native-theme-switch-animation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-theme-switch-animation/releases)                | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -122,7 +122,7 @@ export default ReactNativeThemeSwitchAnimationDemo;
 
 ## Use Codegen
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
 ## Link
 
@@ -183,7 +183,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configure CMakeLists and import BootSplashPackage
 
@@ -282,7 +282,7 @@ Then build and run the code.
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-ohos/react-native-safe-area-context. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-ohos/react-native-safe-area-context](/en/react-native-safe-area-context.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md) to add it to your project.
 
 ### Compatibility
 

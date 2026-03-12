@@ -182,7 +182,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-For details, see [Directly Linking Source Code](/en/link-source-code.md).
+For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing MJRefreshPackge
 

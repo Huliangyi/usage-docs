@@ -21,7 +21,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 1.1.0      | [@react-native-oh-tpl/react-native-translucent-modalReleases](https://github.com/react-native-oh-library/react-native-translucent-modal/releases) | 0.72       |
 | 1.2.0      | [@react-native-ohos/react-native-translucent-modal Releases]() | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 

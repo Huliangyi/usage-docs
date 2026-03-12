@@ -124,18 +124,18 @@ export default function () {
 本库依赖以下三方库，请查看对应文档：
 
 RN 0.72
-+ [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
-+ [@react-native-oh-tpl/bottom-sheet](/zh-cn/gorhom-bottom-sheet.md)
++ [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
++ [@react-native-oh-tpl/bottom-sheet](/gorhom-bottom-sheet.md)
 
 RN 0.77
-+ [@react-native-ohos/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-ohos/react-native-reanimated](/zh-cn/react-native-reanimated.md)
-+ [@react-native-ohos/bottom-sheet](/zh-cn/gorhom-bottom-sheet.md)
++ [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md)
++ [@react-native-ohos/bottom-sheet](/gorhom-bottom-sheet.md)
 
 本库 HarmonyOS 侧实现依赖上述的react-native-reanimated、react-native-gesture-handler的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)进行引入
+如未引入请参照[react-native-reanimated 文档](/react-native-reanimated.md)、[react-native-gesture-handler 文档](/react-native-gesture-handler.md)进行引入
 
 ## 约束与限制
 

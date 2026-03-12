@@ -26,7 +26,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 6.0.4               | [@react-native-ohos/react-native-ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)              | 0.72       |
 | 6.1.0               | [@react-native-ohos/react-native-ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)              | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -337,7 +337,7 @@ ohpm install
 
 Method 2: Directly link source code
 
-> [!TIP] If you need to use direct source code linking, please refer to [Direct Link Source Code Instructions](/en/link-source-code.md)
+> [!TIP] If you need to use direct source code linking, please refer to [Direct Link Source Code Instructions](/link-source-code.md)
 
 ### 3. Configure CMakeLists and import FFmpegKitPackage
 

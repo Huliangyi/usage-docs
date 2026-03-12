@@ -19,14 +19,14 @@
 本库实现依赖@react-native-oh-tpl/react-native-reanimated、 @react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-safe-area-context、
 @react-native-oh-tpl/react-native-pager-view、@react-native-oh-tpl/react-native-tab-view
 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-如未引入请参照[@react-native-oh-tpl/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)、[@react-native-oh-tpl/react-native-pager-view文档](/zh-cn/react-native-pager-view.md)、[@react-native-oh-tpl/react-native-tab-view文档](/zh-cn/react-native-tab-view.md)进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-reanimated 文档](/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler 文档](/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-safe-area-context 文档](/react-native-safe-area-context.md)、[@react-native-oh-tpl/react-native-pager-view文档](/react-native-pager-view.md)、[@react-native-oh-tpl/react-native-tab-view文档](/react-native-tab-view.md)进行引入
 
 
 ### 0.77
 本库实现依赖@react-native-ohos/react-native-reanimated、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-safe-area-context、
 @react-native-ohos/react-native-pager-view、@react-native-ohos/react-native-tab-view的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-如未引入请参照[@react-native-ohos/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-ohos/react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)、[@react-native-ohos/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)、
-[@react-native-ohos/react-native-pager-view 文档](/zh-cn/react-native-pager-view.md)、[@react-native-ohos/react-native-tab-view 文档](/zh-cn/react-native-tab-view.md)进行引入
+如未引入请参照[@react-native-ohos/react-native-reanimated 文档](/react-native-reanimated.md)、[@react-native-ohos/react-native-gesture-handler 文档](/react-native-gesture-handler.md)、[@react-native-ohos/react-native-safe-area-context 文档](/react-native-safe-area-context.md)、
+[@react-native-ohos/react-native-pager-view 文档](/react-native-pager-view.md)、[@react-native-ohos/react-native-tab-view 文档](/react-native-tab-view.md)进行引入
 
 进入到工程目录并输入以下命令：
 

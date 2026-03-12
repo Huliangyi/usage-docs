@@ -165,7 +165,7 @@ export default class MainPage extends BaseComponent {
 
 本库依赖@react-native-ohos/react-native-svg，如已在鸿蒙工程中引入过该库，则无需再次引入。
 
-如未引入请参照[@react-native-ohos/react-native-svg 文档的 Link 章节](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-svg-capi.md#link)进行引入
+如未引入请参照[@react-native-ohos/react-native-svg 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg-capi.md#link)进行引入
 
 ## 约束与限制
 

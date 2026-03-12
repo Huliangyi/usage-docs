@@ -261,7 +261,7 @@ export default Avatars;
 
 The HarmonyOS implementation of this library relies on the native code of @react-native-oh-tpl/react-native-safe-area-context and @react-native-oh-tpl/react-native-linear-gradient. If the library has already been introduced in the HarmonyOS project, there is no need to introduce it again.You can skip the steps in this chapter and use it directly.
 
-If not introduced, please refer to Link section of [@react-native-oh-tpl/react-native-safe-area-context](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-safe-area-context.md#link) documentation, Link section of [@react-native-oh-tpl/react-native-linear-gradient](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-linear-gradient.md#link) documentation for introduction.
+If not introduced, please refer to Link section of [@react-native-oh-tpl/react-native-safe-area-context](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-safe-area-context.md#link) documentation, Link section of [@react-native-oh-tpl/react-native-linear-gradient](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-linear-gradient.md#link) documentation for introduction.
 
 ### Introduce and register font on the ArkTs side
 

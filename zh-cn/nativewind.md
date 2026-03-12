@@ -24,7 +24,7 @@
 | 2.0.11     | [@react-native-oh-tpl/nativewind Releases](https://github.com/react-native-oh-library/nativewind/releases) | 0.72       |
 | 4.1.24     | [@react-native-ohos/nativewind Releases]()                   | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 

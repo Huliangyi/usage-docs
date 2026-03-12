@@ -13,7 +13,7 @@
 | 9.3.1     | [@react-native-oh-tpl/react-native-picker-select Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72       |
 | 9.4.0     | [@react-native-ohos/react-native-picker-select Releases]()     | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
 
 本库依赖@react-native-oh-tpl/@react-native-picker/picker，如已在鸿蒙工程中引入过该库，则无需再次引入。
 
-如未引入请参照[@react-native-oh-tpl/@react-native-picker/picker 文档](<https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-picker-picker(nocodegen).md>)进行引入。
+如未引入请参照[@react-native-oh-tpl/@react-native-picker/picker 文档](<https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-picker-picker(nocodegen).md>)进行引入。
 
 ## 约束与限制
 

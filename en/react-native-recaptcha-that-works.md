@@ -21,7 +21,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 |-------|---------- |
 | 2.0.0 | 0.72/0.77 |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 
@@ -128,7 +128,7 @@ const App = () => {
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-webview. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-webview](/en/react-native-webview.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-webview](/react-native-webview.md) to add it to your project.
 
 ## Constraints
 

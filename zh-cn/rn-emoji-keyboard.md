@@ -22,7 +22,7 @@
 | 1.7.0 | [@react-native-oh-tpl/rn-emoji-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_rn-emoji-keyboard/releases) | 0.72 |
 | 1.8.0 | [@react-native-ohos/rn-emoji-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_rn-emoji-keyboard/releases) | 0.77 |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -52,7 +52,7 @@ yarn add @react-native-ohos/rn-emoji-keyboard
 
 > [!WARNING] 使用时 import 的库名不变。
 
-> [!TIP] 本示例依赖@react-native-async-storage/async-storage库，参照[@react-native-async-storage/async-storage文档](/zh-cn/react-native-async-storage-async-storage.md)进行引入
+> [!TIP] 本示例依赖@react-native-async-storage/async-storage库，参照[@react-native-async-storage/async-storage文档](/react-native-async-storage-async-storage.md)进行引入
 ```ts
 import React from "react";
 import { StyleSheet, Button, Text } from "react-native";

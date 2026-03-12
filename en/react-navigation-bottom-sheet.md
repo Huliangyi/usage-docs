@@ -36,7 +36,7 @@ yarn add @th3rdwave/react-navigation-bottom-sheet@0.3.2
 
 The following code shows the basic use scenario of the repository:
 
-> [!TIP] 本示例依赖 react-native-gesture-handler 库，参照[@react-native-oh-tpl/react-native-gesture-handler](/en/react-native-gesture-handler.md)进行引入。
+> [!TIP] 本示例依赖 react-native-gesture-handler 库，参照[@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)进行引入。
 
 ```js
 import * as React from 'react';
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/bottom-sheet. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-gesture-handler](/en/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-reanimated](/en/react-native-reanimated.md)、[@react-native-oh-tpl/bottom-sheet](/en/gorhom-bottom-sheet.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)、[@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)、[@react-native-oh-tpl/bottom-sheet](/gorhom-bottom-sheet.md) to add it to your project.
 
 ## Constraints
 

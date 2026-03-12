@@ -27,7 +27,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -201,7 +201,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 
 The implementation of this library depends on the native code of @react-native-ohos/lottie-react-native, @react-native-ohos/async-storage. If you have already included this library in your HarmonyOS project, you do not need to include it again. You can skip this section and  use the library directly.
 
-If you have not included it, please refer to the [Linking section of the @react-native-ohos/lottie-react-native](/en/lottie-react-native.md#link), [Linking section of the @react-native-ohos/async-storage](/en/react-native-async-storage-async-storage.md#link)
+If you have not included it, please refer to the [Linking section of the @react-native-ohos/lottie-react-native](/lottie-react-native.md#link), [Linking section of the @react-native-ohos/async-storage](/react-native-async-storage-async-storage.md#link)
 
 ### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
@@ -243,7 +243,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing SpringScrollViewPackge
 

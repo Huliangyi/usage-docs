@@ -164,8 +164,8 @@ export default NavigationElements;
 ## 5.其他
 
 示例代码依赖以下三方库，请查看对应文档：
-+ [@react-navigation/stack](/zh-cn/react-navigation-stack.md)
-+ [@react-navigation/native](/zh-cn/react-navigation-native.md)
++ [@react-navigation/stack](/react-navigation-stack.md)
++ [@react-navigation/native](/react-navigation-native.md)
   
 ## 6.开源协议
 

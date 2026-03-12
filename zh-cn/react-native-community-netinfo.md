@@ -126,7 +126,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明]( https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md )
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明]( https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md )
 
 ### 3.配置 CMakeLists 和引入 RNCNetInfoPackage
 

@@ -26,7 +26,7 @@ Parse JS SDK 兼容以下版本的 Parse Server，Parse Server服务端搭建可
 | >= 4.0.0 < 5.0.0 | >= 6.0.0 < 7.0.0 |
 |     >= 5.0.0     |     >= 7.0.0     |
 
-> [!TIP] 本库依赖[@react-native-oh-tpl/async-storage文档](/zh-cn/react-native-async-storage-async-storage.md)  和 [@react-native-oh-tpl/react-native-get-random-values 文档](/zh-cn/react-native-get-random-values.md)
+> [!TIP] 本库依赖[@react-native-oh-tpl/async-storage文档](/react-native-async-storage-async-storage.md)  和 [@react-native-oh-tpl/react-native-get-random-values 文档](/react-native-get-random-values.md)
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
@@ -208,7 +208,7 @@ export default ParseExample;
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/async-storage和@react-native-oh-tpl/react-native-get-random-values 的代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/async-storage文档](/zh-cn/react-native-async-storage-async-storage.md) 和  [@react-native-oh-tpl/react-native-get-random-values 文档](/zh-cn/react-native-get-random-values.md) 进行引入。
+如未引入请参照[@react-native-oh-tpl/async-storage文档](/react-native-async-storage-async-storage.md) 和  [@react-native-oh-tpl/react-native-get-random-values 文档](/react-native-get-random-values.md) 进行引入。
 
 ## 约束与限制
 

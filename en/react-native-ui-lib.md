@@ -17,14 +17,14 @@ The repository for this third-party library has been migrated to Gitcode and sup
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated docs](/en/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler docs](/en/react-native-gesture-handler.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated docs](/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler docs](/react-native-gesture-handler.md) to add it to your project.
 
 The following describes how to introduce dependencies as needed based on the component usage:
 
-- [@react-native-community/blur](/en/react-native-community-blur.md) （**Card** component）
+- [@react-native-community/blur](/react-native-community-blur.md) （**Card** component）
 
-- [@react-native-community/datetimepicker](/en/react-native-community-datetimepicker.md) （**DateTimePicker** component）
-- [@react-native-community/netinfo](/en/react-native-community-netinfo.md) （**ConnectionStatusBar** component）
+- [@react-native-community/datetimepicker](/react-native-community-datetimepicker.md) （**DateTimePicker** component）
+- [@react-native-community/netinfo](/react-native-community-netinfo.md) （**ConnectionStatusBar** component）
 
 Go to the project directory and execute the following instruction:
 
@@ -118,7 +118,7 @@ class MyScreen extends Component {
 
 ## Use Codegen
 
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
+If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/codegen.md).
 
 ## 2. Link
 
@@ -175,7 +175,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 2.3. Configuring CMakeLists and Introducing UiLibPackage
 
@@ -593,7 +593,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | unavailable | Is the initial state is unavailable                                                                                            | boolean                                       | no       | iOS/Android | yes               |
 | value       | Must be different than other ColorSwatches in the same group，The identifier value of the ColorSwatch in a ColorSwatch palette | string                                        | no       | iOS/Android | yes               |
 
-**DateTimePicker**: date and time picker component, which extends the [TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField) properties and depends on the [@react-native-community/datetimepicker](/en/react-native-community-datetimepicker) library.
+**DateTimePicker**: date and time picker component, which extends the [TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField) properties and depends on the [@react-native-community/datetimepicker](/react-native-community-datetimepicker) library.
 
 | Name                    | Description                                                                                                                                                                                                                                                                                                                                                                             | Type                                              | Required | Platform    | HarmonyOS Support |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -988,7 +988,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | intensity     | The intensity of the gradient.                            | low \|medium \|high                                  | no       | iOS/Android | yes               |
 | type          | The type of overlay to set on top of the image            | vertical \| top \| bottom \| solid (OverlayTypeType) | no       | iOS/Android | yes               |
 
-**Card**: card component, which extends the [TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity) component and depends on [@react-native-community/blur](/en/react-native-community-blur.md).
+**Card**: card component, which extends the [TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity) component and depends on [@react-native-community/blur](/react-native-community-blur.md).
 
 | Name             | Description                                                                                             | Type                 | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------------------------------------------------- | -------------------- | -------- | ----------- | ----------------- |
@@ -1584,7 +1584,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | onPress             | Called when the badge is pressed                                                                                                                                                                                                                                                                               | (props: any) => void       | no       | iOS/Android | yes               |
 | size                | Badge's size                                                                                                                                                                                                                                                                                                   | number                     | no       | iOS/Android | yes               |
 
-**ConnectionStatusBar**: top bar that displays the no network connection status, which depends on the [@react-native-community/netinfo](/en/react-native-community-netinfo.md) library.
+**ConnectionStatusBar**: top bar that displays the no network connection status, which depends on the [@react-native-community/netinfo](/react-native-community-netinfo.md) library.
 
 | Name                | Description                                         | Type                                               | Required | Platform    | HarmonyOS Support |
 | ------------------- | --------------------------------------------------- | -------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1603,7 +1603,7 @@ For details, see [react-native-ui-lib docs](https://wix.github.io/react-native-u
 | progressColor | Progress color                                           | string      | no       | iOS/Android | yes               |
 | style         | Override container style                                 | ViewStyle   | no       | iOS/Android | yes               |
 
-**SkeletonView**: skeleton view component, which is used to temporarily display the skeleton when the content is not loaded. This component requires the [react-native-shimmer-placeholder](/en/react-native-shimmer-placeholder.md) and [react-native-linear-gradient](/en/react-native-linear-gradient.md) libraries.
+**SkeletonView**: skeleton view component, which is used to temporarily display the skeleton when the content is not loaded. This component requires the [react-native-shimmer-placeholder](/react-native-shimmer-placeholder.md) and [react-native-linear-gradient](/react-native-linear-gradient.md) libraries.
 
 | Name          | Description                                                                                                                                                                                      | Type                                   | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- | -------- | ----------- | ----------------- |

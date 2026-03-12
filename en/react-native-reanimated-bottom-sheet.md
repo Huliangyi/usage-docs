@@ -126,18 +126,18 @@ export default function () {
 This repository depends on the following libraries, please refer to the corresponding documentation:
 
 RN 0.72
-- [@react-native-oh-tpl/react-native-gesture-handler](/en/react-native-gesture-handler.md)
-- [@react-native-oh-tpl/react-native-reanimated](/en/react-native-reanimated.md)
-- [@react-native-oh-tpl/bottom-sheet](/en/gorhom-bottom-sheet.md)
+- [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
+- [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
+- [@react-native-oh-tpl/bottom-sheet](/gorhom-bottom-sheet.md)
 
 RN 0.77
-- [@react-native-ohos/react-native-gesture-handler](/en/react-native-gesture-handler.md)
-- [@react-native-ohos/react-native-reanimated](/en/react-native-reanimated.md)
-- [@react-native-ohos/bottom-sheet](/en/gorhom-bottom-sheet.md)
+- [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)
+- [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md)
+- [@react-native-ohos/bottom-sheet](/gorhom-bottom-sheet.md)
 
 The HarmonyOS implementation of this library depends on the native code from react-native-reanimated、react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [react-native-reanimated](/en/react-native-reanimated.md)、[react-native-gesture-handler](/en/react-native-gesture-handler.md) to add it to your project.
+If it is not included, follow the guide provided in [react-native-reanimated](/react-native-reanimated.md)、[react-native-gesture-handler](/react-native-gesture-handler.md) to add it to your project.
 
 ## Constraints
 

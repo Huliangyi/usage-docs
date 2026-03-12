@@ -105,7 +105,7 @@ export function App() {
 Link
 本库 HarmonyOS 侧2.8.1版本实现依赖react-native-keyboard-controller的代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-keyboard-controller 文档](/zh-cn/react-native-keyboard-controller.md#link)
+如未引入请参照[react-native-keyboard-controller 文档](/react-native-keyboard-controller.md#link)
 
 ## 约束与限制
 

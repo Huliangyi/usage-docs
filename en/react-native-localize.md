@@ -23,7 +23,7 @@ Find the matching version information in the release address of a third-party li
 | 3.4.2                        | @react-native-ohos/react-native-localize       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-localize) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/releases) | 0.77 |
 | 3.6.2                        | @react-native-ohos/react-native-localize       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-localize) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/releases) | 0.82 |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 
@@ -125,7 +125,7 @@ export default LocalizeDemo;
 
 Version > @react-native-ohos/react-native-localize@3.1.0, compatible with codegen-lib for generating bridge code.
 
-This repository has been adapted to `Codegen`. You need to actively execute the generation of third-party library bridge code before using it. For details, see [Codegen Usage Guide](/en/codegen.md).
+This repository has been adapted to `Codegen`. You need to actively execute the generation of third-party library bridge code before using it. For details, see [Codegen Usage Guide](/codegen.md).
 
 **Note:** 0.77 does not require Codegen execution.
 
@@ -187,7 +187,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing RNLocalizePackage
 

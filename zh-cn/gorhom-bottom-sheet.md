@@ -23,7 +23,7 @@
 
 ## 安装与使用
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 <!-- tabs:start -->
 
@@ -179,7 +179,7 @@ export default App;
 
 本库鸿蒙侧实现依赖react-native-reanimated和react-native-gesture-handler的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[react-native-gesture-handler 文档](/zh-cn/react-native-gesture-handler.md)进行引入
+如未引入请参照[react-native-reanimated 文档](/react-native-reanimated.md)、[react-native-gesture-handler 文档](/react-native-gesture-handler.md)进行引入
 
 ## 约束与限制
 
