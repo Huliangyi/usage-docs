@@ -192,7 +192,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNKeyboardControllerPackage and RNStatusBarManagerCompatPackage
+### 3. Configuring CMakeLists and Introducing RNKeyboardControllerPackage
 
 > If you are using version <= 1.12.7-0.0.5, please skip this chapter.
 
@@ -256,6 +256,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ### 4. Introducing RNKeyboardControllerPackage and RNStatusBarManagerCompatPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+> [!TIP] After integrating autolink, RNKeyboardControllerPackage and RNStatusBarManagerCompatPackage are merged and exported as RNKeyboardControllerPackage class, no changes needed on the user side.
 
 ```diff
 + import {RNKeyboardControllerPackage,RNStatusBarManagerCompatPackage} from  "@react-native-ohos/react-native-keyboard-controller/ts";
