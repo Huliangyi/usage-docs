@@ -23,7 +23,7 @@
 | 3.4.0      | [@react-native-oh-tpl/react-native-map-clustering Releases](https://github.com/react-native-oh-library/react-native-map-clustering/releases) | 0.72       |
 | 3.4.0      | [@react-native-ohos/react-native-map-clustering Releases]()  | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -112,7 +112,7 @@ export function MapClusteringExample() {
 
 本库鸿蒙侧实现依赖@react-native-oh-tpl/react-native-maps的原生端代码，如已在鸿蒙工程中引入过这个库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-maps 文档](/zh-cn/react-native-maps.md)进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-maps 文档](/react-native-maps.md)进行引入
 
 ## 约束与限制
 

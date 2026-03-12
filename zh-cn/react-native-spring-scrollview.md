@@ -28,7 +28,7 @@
 
 
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
 
 本库HarmonyOS侧实现依赖@react-native-ohos/lottie-react-native、@react-native-ohos/async-storage的原生端代码，如已在HarmonyOS工程中引入过该库，则无需再次引入，可跳过本章步骤，直接使用。
 
-如未引入请参考[@react-native-ohos/lottie-react-native文档的link章节](/zh-cn/lottie-react-native.md#link)、[@react-native-ohos/async-storage文档的link章节](/zh-cn/react-native-async-storage-async-storage.md#link)进行引入
+如未引入请参考[@react-native-ohos/lottie-react-native文档的link章节](/lottie-react-native.md#link)、[@react-native-ohos/async-storage文档的link章节](/react-native-async-storage-async-storage.md#link)进行引入
 
 ### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
@@ -243,7 +243,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 ### 3.配置 CMakeLists 和引入 SpringScrollViewPackge
 

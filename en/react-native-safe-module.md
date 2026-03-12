@@ -21,7 +21,7 @@
 | 1.2.0     | @react-native-oh-tpl/react-native-safe-module | [Github](https://github.com/react-native-oh-library/react-native-safe-module)  | [Github Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases)|0.72       |
 | 1.3.0    | @react-native-ohos/react-native-safe-module  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module)  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases)| 0.77       |
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 
 Go to the project directory and execute the following instruction:

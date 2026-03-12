@@ -25,7 +25,7 @@
 | 2.7.1      | [@react-native-ohos/react-navigation-tabs Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77) | 0.77       |
 
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 
 进入到工程目录并输入以下命令：
@@ -179,12 +179,12 @@ export default createBottomTabNavigator(
 
 ## Link
 本库依赖以下三方库,请查看对应文档：
-+ [react-native-pager-view](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-pager-view.md)
-+ [react-native-tab-view](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-tab-view.md)
-+ [react-native-gesture-handler](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-gesture-handler.md)
-+ [react-native-reanimate](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-reanimated.md)
-+ [react-native-safe-area-context](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-safe-area-context.md)
-+ [react-native-screens](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-screens.md)
++ [react-native-pager-view](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-pager-view.md)
++ [react-native-tab-view](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-tab-view.md)
++ [react-native-gesture-handler](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-gesture-handler.md)
++ [react-native-reanimate](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-reanimated.md)
++ [react-native-safe-area-context](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-safe-area-context.md)
++ [react-native-screens](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-screens.md)
 
 本库HarmonyOS侧实现依赖上述三方库原生端代码，如已在HarmonyOS工程中引入过上述库，则无需再次引入，可跳过本章节步骤，直接使用。
 

@@ -23,7 +23,7 @@ The repository for this third-party library has been migrated to Gitcode, and it
 
 ## Installation and Usage
 
-For older versions not published to npm, please refer to the [Installation Guide](/en/tgz-usage.md) to install the tgz package.
+For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -96,7 +96,7 @@ export function AppExample() {
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-svg](/en/react-native-svg-capi.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-svg](/react-native-svg-capi.md) to add it to your project.
 
 ## Constraints
 

@@ -18,7 +18,7 @@
 | ------------------------- | -------------------------- |
 | 2.8.1               |  0.72/0.77 |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 
@@ -31,7 +31,7 @@ react-native-video-controls depends on the follow third-party library:
 | react-native-video | >=2.0.0 |
 | lodash             | ^4.16.4 |
 
-The library depends on [@react-native-oh-tpl/react-native-video](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-video.md#link) and simplify development JS tool [lodash](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/js/lodash.md)
+The library depends on [@react-native-oh-tpl/react-native-video](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-video.md#link) and simplify development JS tool [lodash](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/js/lodash.md)
 
 Go to the project directory and execute the following instruction:
 
@@ -101,7 +101,7 @@ export default App;
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-video. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly. If it is not included, follow the guide provided in @react-native-oh-tpl/react-native-video to add it to your project.
 
-If the library has not been included, please refer to [@react-native-oh-tpl/react-native-video](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-video.md#link) and [lodash](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/js/lodash.md) for introducing.After finished installation, please use command `npm list react-native-video` and `npm list lodash` in terminal, and check if the component video version and lodash tool version are correct.
+If the library has not been included, please refer to [@react-native-oh-tpl/react-native-video](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-video.md#link) and [lodash](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/js/lodash.md) for introducing.After finished installation, please use command `npm list react-native-video` and `npm list lodash` in terminal, and check if the component video version and lodash tool version are correct.
 
 ## Constraints
 
@@ -153,7 +153,7 @@ This document is verified based on the following versions:
 
 ## Others
 
-+ If Source library doesn't offer navigator property function and not offer this property's dependency, navigation related library can offer this property functions. For the usage please refer to [react-navigation-stack document](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-navigation-stack.md) and [react-navigation-native document](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-navigation-native.md) introducing navigation related library.
++ If Source library doesn't offer navigator property function and not offer this property's dependency, navigation related library can offer this property functions. For the usage please refer to [react-navigation-stack document](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-navigation-stack.md) and [react-navigation-native document](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-navigation-native.md) introducing navigation related library.
 
 ## License
 

@@ -6,7 +6,7 @@
 
 This project is based on [react-native-camera@v3.40.0](https://github.com/react-native-camera/react-native-camera/tree/v3.40.0).
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@eact-native-ohos/react-native-camera Releases](https://github.com/react-native-oh-library/react-native-camera/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [@eact-native-ohos/react-native-camera Releases](https://github.com/react-native-oh-library/react-native-camera/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version                   | Releases info                                      |  Support RN version                    |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |
@@ -154,7 +154,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 2.3 Configuring CMakeLists and Introducing NativeCameraPackage
 

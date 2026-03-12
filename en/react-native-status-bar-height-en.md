@@ -22,7 +22,7 @@ Find the matching version information in the release address of a third-party li
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 2.6.1      | [@react-native-ohos/react-native-status-bar-height Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.72，0.77     |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

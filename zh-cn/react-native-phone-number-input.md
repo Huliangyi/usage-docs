@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
 
 本库依赖react-native-country-picker-modal，如已在鸿蒙工程中引入过该库，则无需再次引入。
 
-如未引入请参照[react-native-country-picker-modal 文档](/zh-cn/react-native-country-picker-modal.md)进行引入
+如未引入请参照[react-native-country-picker-modal 文档](/react-native-country-picker-modal.md)进行引入
 
 ## 约束与限制
 

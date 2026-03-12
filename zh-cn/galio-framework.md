@@ -147,7 +147,7 @@ export default CardDemo;
 
 本库依赖react-native-vector-icons，如已在鸿蒙工程中引入过该库，则无需再次引入。
 
-如未引入请参照[react-native-vector-icons 文档](/zh-cn/react-native-vector-icons.md)进行引入
+如未引入请参照[react-native-vector-icons 文档](/react-native-vector-icons.md)进行引入
 
 ## 约束与限制
 

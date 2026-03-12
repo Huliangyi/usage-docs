@@ -21,7 +21,7 @@ Find the matching version information in the release address of a third-party li
 | 2.0.0   | @react-native-oh-tpl/react-native-country-picker-modal | [Github](https://github.com/react-native-oh-library/react-native-country-picker-modal/) | [Github Releases](https://github.com/react-native-oh-library/react-native-country-picker-modal/releases) | 0.72               |
 | 2.1.0   | @react-native-ohos/react-native-country-picker-modal   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-country-picker-modal)  | [GitCode Releases]()                                                                                     | 0.77               |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 ## Installation and Usage
 

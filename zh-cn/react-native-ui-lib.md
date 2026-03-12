@@ -17,14 +17,14 @@
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-reanimated和 @react-native-oh-tpl/react-native-gesture-handler的原生端代码，如已在 HarmonyOS 工程中引入过这些库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参考[@react-native-oh-tpl/react-native-reanimated文档](/zh-cn/react-native-reanimated.md)和[@react-native-oh-tpl/react-native-gesture-handler文档](/zh-cn/react-native-gesture-handler.md)进行引入。
+如未引入请参考[@react-native-oh-tpl/react-native-reanimated文档](/react-native-reanimated.md)和[@react-native-oh-tpl/react-native-gesture-handler文档](/react-native-gesture-handler.md)进行引入。
 
 下面是根据使用组件情况按需引入依赖项:
 
-- [@react-native-community/blur](/zh-cn/react-native-community-blur.md) （Card 组件）
+- [@react-native-community/blur](/react-native-community-blur.md) （Card 组件）
 
-- [@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker.md) （DateTimePicker 组件）
-- [@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) （ConnectionStatusBar 组件）
+- [@react-native-community/datetimepicker](/react-native-community-datetimepicker.md) （DateTimePicker 组件）
+- [@react-native-community/netinfo](/react-native-community-netinfo.md) （ConnectionStatusBar 组件）
 
 进入到工程目录并输入以下命令：
 
@@ -111,7 +111,7 @@ class MyScreen extends Component {
 
 > [!TIP] V7.43.1 不需要执行 Codegen。
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
 ## 2. Link
 
@@ -171,7 +171,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 ### 2.3. 配置 CMakeLists 和引入 UiLibPackage
 
@@ -590,7 +590,7 @@ ohpm install
 | unavailable | 初始状态是否不可用                          | boolean                                       | no       | iOS/Android | yes               |
 | value       | 必须与同一组中的其他 ColorSwatch 不同，ColorSwatch 调色板中 ColorSwatch 的标识符值 | string                                        | no       | iOS/Android | yes               |
 
-**DateTimePicker**：时间选择组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性，依赖[@react-native-community/datetimepicker](/zh-cn/react-native-community-datetimepicker)库。
+**DateTimePicker**：时间选择组件，该组件扩展了[TextField](https://wix.github.io/react-native-ui-lib/docs/components/form/TextField)属性，依赖[@react-native-community/datetimepicker](/react-native-community-datetimepicker)库。
 
 | Name                              | Description                                                  | Type                                              | Required | Platform    | HarmonyOS Support |
 | --------------------------------- | ------------------------------------------------------------ | ------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -995,7 +995,7 @@ ohpm install
 | overlayIntensity     | 渐变的强度。                   | low \|medium \|high                                   | no       | iOS/Android | yes               |
 | overlayType          | 设置在图像顶部的覆盖类型       | vertical \| top  \| bottom \| solid (OverlayTypeType) | no       | iOS/Android | yes               |
 
-**Card**：卡片组件，扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)组件，依赖[@react-native-community/blur](/zh-cn/react-native-community-blur.md)。
+**Card**：卡片组件，扩展了[TouchableOpacity](https://wix.github.io/react-native-ui-lib/docs/components/basic/TouchableOpacity)组件，依赖[@react-native-community/blur](/react-native-community-blur.md)。
 
 | Name             | Description                                                  | Type                 | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------------------------------ | -------------------- | -------- | ----------- | ----------------- |
@@ -1594,7 +1594,7 @@ ohpm install
 | onPress             | 当徽章被按下时调用                             | (props: any) => void       | no       | iOS/Android | yes               |
 | size                | 徽章的大小                                                 | number                     | no       | iOS/Android | yes               |
 
-**ConnectionStatusBar**：顶部栏显示无网络连接状态，该组件依赖[@react-native-community/netinfo](/zh-cn/react-native-community-netinfo.md) 库。
+**ConnectionStatusBar**：顶部栏显示无网络连接状态，该组件依赖[@react-native-community/netinfo](/react-native-community-netinfo.md) 库。
 
 | Name                | Description                                         | Type                                               | Required | Platform    | HarmonyOS Support |
 | ------------------- | --------------------------------------------------- | -------------------------------------------------- | -------- | ----------- | ----------------- |
@@ -1613,7 +1613,7 @@ ohpm install
 | progressColor | 进度颜色                                           | string      | no       | iOS/Android | yes               |
 | style         | 覆盖容器样式                                 | ViewStyle   | no       | iOS/Android | yes               |
 
-**SkeletonView**：骨架视图组件，用于内容还未加载临时显示骨架，该组件需要安装[react-native-shimmer-placeholder](/zh-cn/react-native-shimmer-placeholder.md)和[react-native-linear-gradient](/zh-cn/react-native-linear-gradient.md)库。
+**SkeletonView**：骨架视图组件，用于内容还未加载临时显示骨架，该组件需要安装[react-native-shimmer-placeholder](/react-native-shimmer-placeholder.md)和[react-native-linear-gradient](/react-native-linear-gradient.md)库。
 
 | Name          | Description                                                  | Type                                   | Required | Platform    | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------ | -------------------------------------- | -------- | ----------- | ----------------- |

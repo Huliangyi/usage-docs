@@ -27,7 +27,7 @@
 | ------------------------------------ | ------- |
 | @freakycoder/react-native-bounceable | 1.0.3   |
 
-This repository depends on the following libraries[@freakycoder/react-native-bounceable documentation](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/freakycoder-react-native-bounceable.md)
+This repository depends on the following libraries[@freakycoder/react-native-bounceable documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/freakycoder-react-native-bounceable.md)
 
 #### **npm**
 

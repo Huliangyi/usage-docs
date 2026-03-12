@@ -6,7 +6,7 @@ Template Version: v0.3.0
 
 This project is based on [teaset@0.7.5](https://github.com/rilyu/teaset).
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/teaset Releases](https://github.com/react-native-oh-library/teaset/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/teaset Releases](https://github.com/react-native-oh-library/teaset/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version              | Releases info                                     |  Support RN version                |
 | ------------------------- | ------------------------------------------------- |  -------------------------- |
@@ -85,7 +85,7 @@ import Label from 'teaset/components/Label/Label';
 
 The HarmonyOS implementation of this library depends on the native code of react-native-screens . If the library are already integrated into your HarmonyOS project, you can skip this section.
 
-If not, follow the guidance in [react-native-screens documentation](/en/react-native-screens.md) to integrate it.
+If not, follow the guidance in [react-native-screens documentation](/react-native-screens.md) to integrate it.
 
 ## Constraints and Limitations
 

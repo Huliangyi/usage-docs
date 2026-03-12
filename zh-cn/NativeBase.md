@@ -18,7 +18,7 @@
 
 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/native-base Releases](https://github.com/react-native-oh-library/NativeBase/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/native-base Releases](https://github.com/react-native-oh-library/NativeBase/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 
 进入到工程目录并输入以下命令：
@@ -94,19 +94,19 @@ const styles = StyleSheet.create({
 ## Link
 
 本库依赖以下三方库，请查看对应文档：
-+ [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
-+ [@react-native-oh-library/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
-+ [@react-native-oh-tpl/react-native-svg](/zh-cn/react-native-svg.md)
-+ [@react-native-oh-tpl/react-navigation-drawer](/zh-cn/react-navigation-drawer.md)
-+ [@react-native-oh-tpl/react-native-tab-view](/zh-cn/react-native-tab-view.md)
-+ [@react-native-oh-tpl/react-native-vector-icons](/zh-cn/react-native-vector-icons.md)
-+ [@react-native-oh-tpl/react-native-pager-view](/zh-cn/react-native-pager-view.md)
-+ [@react-native-oh-tpl/react-native-swipe-list-view](/zh-cn/react-native-swipe-list-view.md)
++ [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
++ [@react-native-oh-library/react-native-safe-area-context](/react-native-safe-area-context.md)
++ [@react-native-oh-tpl/react-native-svg](/react-native-svg.md)
++ [@react-native-oh-tpl/react-navigation-drawer](/react-navigation-drawer.md)
++ [@react-native-oh-tpl/react-native-tab-view](/react-native-tab-view.md)
++ [@react-native-oh-tpl/react-native-vector-icons](/react-native-vector-icons.md)
++ [@react-native-oh-tpl/react-native-pager-view](/react-native-pager-view.md)
++ [@react-native-oh-tpl/react-native-swipe-list-view](/react-native-swipe-list-view.md)
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-reanimated、@react-native-oh-library/react-native-safe-area-context、@react-native-oh-tpl/react-native-svg、@react-native-oh-tpl/react-navigation-drawer、@react-native-oh-tpl/react-native-tab-view、@react-native-oh-tpl/react-native-vector-icons、@react-native-oh-tpl/react-native-pager-view的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/zh-cn/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/zh-cn/react-native-reanimated.md#link)、[@react-native-oh-library/react-native-safe-area-context 文档的 Link 章节](/zh-cn/react-native-safe-area-context.md#link)、[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/zh-cn/react-native-svg.md#link)、[@react-native-oh-tpl/react-navigation-drawer 文档的 Link 章节](/zh-cn/react-navigation-drawer.md#link)、[@react-native-oh-tpl/react-native-tab-view 文档的 Link 章节](/zh-cn/react-native-tab-view.md#link)、[@react-native-oh-tpl/react-native-vector-icons 文档的 Link 章节](/zh-cn/react-native-vector-icons.md#link)、[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/zh-cn/react-native-pager-view.md#link)进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/react-native-reanimated.md#link)、[@react-native-oh-library/react-native-safe-area-context 文档的 Link 章节](/react-native-safe-area-context.md#link)、[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/react-native-svg.md#link)、[@react-native-oh-tpl/react-navigation-drawer 文档的 Link 章节](/react-navigation-drawer.md#link)、[@react-native-oh-tpl/react-native-tab-view 文档的 Link 章节](/react-native-tab-view.md#link)、[@react-native-oh-tpl/react-native-vector-icons 文档的 Link 章节](/react-native-vector-icons.md#link)、[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/react-native-pager-view.md#link)进行引入
 
 ## 约束与限制
 
@@ -805,9 +805,9 @@ const styles = StyleSheet.create({
 | Todo-List     | 用本库的组件写的案例，如有业务需要可自行编写适合的组件 | NO        | All              | YES               |
 | AppBar     | 用本库的组件写的案例，如有业务需要可自行编写适合的组件 | NO        | All               | YES               |
 | Card     |用本库的组件写的案例，如有业务需要可自行编写适合的组件| NO        | All               | YES               |
-| Drawer Navigation    | 快速地使用 [@react-native-oh-tpl/react-navigation-drawer](/zh-cn/react-navigation-drawer.md) | NO        | All               | YES               |
-| Tab View     | 快速地使用 [@react-native-oh-tpl/react-native-tab-view 文档](/zh-cn/react-native-tab-view.md) in NB | NO        | All               | YES               |
-| Swipe List    | 快速地使用 [@react-native-oh-tpl/react-native-swipe-list-view](/zh-cn/react-native-swipe-list-view.md) | NO        | All              | YES               |
+| Drawer Navigation    | 快速地使用 [@react-native-oh-tpl/react-navigation-drawer](/react-navigation-drawer.md) | NO        | All               | YES               |
+| Tab View     | 快速地使用 [@react-native-oh-tpl/react-native-tab-view 文档](/react-native-tab-view.md) in NB | NO        | All               | YES               |
+| Swipe List    | 快速地使用 [@react-native-oh-tpl/react-native-swipe-list-view](/react-native-swipe-list-view.md) | NO        | All              | YES               |
 | Form with Validation    | 用本库的组件写的案例，如有业务需要可自行编写适合的组件 | NO        | All              | YES               |
 | Login/Signup Forms     | 用本库的组件写表单登录的案例，如有业务需要可自行编写适合的组件| NO        | All               | YES               |
 | SearchBar     | 用本库的组件写的搜索案例，如有业务需要可自行编写适合的组件 | NO        | All               | YES               |
@@ -821,7 +821,7 @@ const styles = StyleSheet.create({
 
 ## 其他
 
-- 网站文档图标要用@expo/vector-icons（需要用到expo脚手架才可以），如果没有用到expo脚手架的可以用[react-native-vector-icons 文档](/zh-cn/react-native-vector-icons.md)平替
+- 网站文档图标要用@expo/vector-icons（需要用到expo脚手架才可以），如果没有用到expo脚手架的可以用[react-native-vector-icons 文档](/react-native-vector-icons.md)平替
 - Tooltip 当用户与元素交互时，工具提示会提供简短的信息性消息。工具提示的启动方法包括：通过鼠标悬停手势或键盘悬停手势。这个组件是在web端用的
 - AlertDialog警告弹框动画在升级RN新架构后会有闪动现象，该场景在ios和android上有相同表现。
 

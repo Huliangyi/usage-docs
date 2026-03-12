@@ -25,7 +25,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 4.7.5                       | 4.7.4                     | [@react-native-ohos/react-native-safe-area-context Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/releases) | 0.72                 |
 | <= 4.7.4-0.2.1@deprecated | 4.7.4 | [@react-native-oh-tpl/react-native-safe-area-context Releases(deprecated)](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) | 0.72 |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -133,7 +133,7 @@ ohpm install
 
 Method 2: Link Source Code Directly
 
-> [!TIP] If you need to link source code directly, please refer to the [Direct Link Source Code Instructions](/en/link-source-code.md)
+> [!TIP] If you need to link source code directly, please refer to the [Direct Link Source Code Instructions](/link-source-code.md)
 
 ### 3. Configure CMakeLists and Import SafeAreaViewPackage
 

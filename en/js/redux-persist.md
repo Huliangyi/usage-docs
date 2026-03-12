@@ -27,7 +27,7 @@ npm install redux-persist@6.0.0
 
 To achieve persistence, you also need to rely on the 'HarmonyOS-enabled async-storage' library for native database reading and writing, as shown in the installation and use documents below：
 
-> [async-storage Installation and use documentation](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-async-storage-async-storage.md)
+> [async-storage Installation and use documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-async-storage-async-storage.md)
 
 <!-- tabs:end -->
 

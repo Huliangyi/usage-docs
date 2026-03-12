@@ -25,7 +25,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 | @react-native-ohos/clipboard | ~ 1.13.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.72.* | Yes | API12+ | 1.13.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/clipboard) | 
 | @react-native-oh-tpl/clipboard | <= 1.13.2-0.0.10@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/clipboard/releases) | 0.72.* | No | API12+ | 1.13.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/clipboard) | 
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -195,7 +195,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing ClipboardPackage
 

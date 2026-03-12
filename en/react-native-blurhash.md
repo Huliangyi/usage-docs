@@ -28,7 +28,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 2.1.0  | [@react-native-ohos/react-native-blurhash Releases](https://github.com/react-native-oh-library/react-native-blurhash/releases)                        | 0.77      |
 | 2.2.0  | [@react-native-ohos/react-native-blurhash Releases](https://github.com/react-native-oh-library/react-native-blurhash/releases)                        | 0.82       |
 
-For older versions not published to npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -320,7 +320,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing BlurhashPackage
 

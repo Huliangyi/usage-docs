@@ -25,7 +25,7 @@ Please refer to the Release page of the corresponding third-party library for ve
 | 0.3.0      | [@react-native-ohos/react-native-qrcode Releases]()            | 0.77       |
 
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
 
 The HarmonyOS implementation of this library depends on the native code from react-native-webview. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [react-native-webview](/en/react-native-webview.md) to add it to your project.
+If it is not included, follow the guide provided in [react-native-webview](/react-native-webview.md) to add it to your project.
 
 ## Constraints
 

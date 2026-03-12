@@ -54,7 +54,7 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-> [!TIP] 本示例依赖@react-native-async-storage/async-storage 库，参照[@react-native-async-storage/async-storage](/en/react-native-async-storage-async-storage.md)进行引入
+> [!TIP] 本示例依赖@react-native-async-storage/async-storage 库，参照[@react-native-async-storage/async-storage](/react-native-async-storage-async-storage.md)进行引入
 
 ```ts
 import React from "react";

@@ -266,7 +266,7 @@ harmony
    }
    ```
 
-2. **RN 侧**: 在 script 中，添加 [codegen](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/codegen.md) 命令 `react-native codegen-harmony --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony`
+2. **RN 侧**: 在 script 中，添加 [codegen](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/codegen.md) 命令 `react-native codegen-harmony --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony`
 3. **RN 侧**: 执行 codegen 命令，查看生成的产物文件
    ![codegen-fabric-arkts](../img/codegen-fabric-arkts.png)
 4. **native 侧**: 移入 codegen 命令生成的 c++ 文件
@@ -350,7 +350,7 @@ harmony
    }
    ```
 
-2. **RN 侧**: 在 script 中，添加 [codegen](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/codegen.md) 命令 `react-native codegen-harmony --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony`
+2. **RN 侧**: 在 script 中，添加 [codegen](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/codegen.md) 命令 `react-native codegen-harmony --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony`
 3. **RN 侧**: 执行 codegen 命令，查看生成的产物文件
    ![codegen-fabric-capi](../img/codegen-fabric-capi.png)
 4. **native 侧**: 移入 codegen 命令生成的 c++ 文件

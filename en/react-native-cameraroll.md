@@ -72,7 +72,7 @@ export default function App() {
 
 Version >= @react-native-ohos/camera-roll@7.8.4, compatible with codegen-lib for generating bridge code.
 
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
+If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/codegen.md).
 
 ## Link
 
@@ -120,7 +120,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3.Configure CMakeLists and import CameraRollPackage
 

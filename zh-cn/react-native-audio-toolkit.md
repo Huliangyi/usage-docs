@@ -25,7 +25,7 @@
 | 2.0.4             | [@react-native-ohos/audio-toolkit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases)   | 0.72       |
 | 2.1.0             | [@react-native-ohos/audio-toolkit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases)   | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -49,9 +49,9 @@ yarn add @react-native-ohos/audio-toolkit
 
 > [!WARNING] 使用时 import 的库名不变。
 
-> [!TIP] # demo使用了三方库[@react-native-oh-tpl/react-native-slider](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-slider.md)
+> [!TIP] # demo使用了三方库[@react-native-oh-tpl/react-native-slider](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-slider.md)
 
-> [!TIP] # demo使用了权限三方库[@react-native-oh-tpl/react-native-permissions](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-permissions.md)
+> [!TIP] # demo使用了权限三方库[@react-native-oh-tpl/react-native-permissions](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-permissions.md)
 
 ```tsx
 import React, { Component } from 'react';
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
 
 ## 使用 Codegen
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/zh-cn/codegen.md)。
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
 ## Link
 
@@ -473,7 +473,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 ### 4.配置 CMakeLists 和引入 AudioToolkitPackage
 

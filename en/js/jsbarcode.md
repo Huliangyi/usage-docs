@@ -43,7 +43,7 @@ The following code shows the basic use scenario of the repository:
 
 ### **With svg**
 
-> [!TIP] The jsbarcode library depends on the react-native-svg library to display barcodes. Currently, only some properties of the svg library are supported on HarmonyOS. For details, see the [react-native-svg](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-svg.md) library.
+> [!TIP] The jsbarcode library depends on the react-native-svg library to display barcodes. Currently, only some properties of the svg library are supported on HarmonyOS. For details, see the [react-native-svg](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-svg.md) library.
 
 ```tsx
 import {ScrollView, StyleSheet, View, Text} from 'react-native';

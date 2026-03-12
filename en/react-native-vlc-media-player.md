@@ -6,7 +6,7 @@
 
 This project is based on [react-native-vlc-media-player@1.0.88](https://github.com/razorRun/react-native-vlc-media-player).
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-vlc-media-player Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-vlc-media-player Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version | Releases info |  Support RN version |
 | - | - | - |
@@ -132,7 +132,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing RNVlcMediaPlayerPackage
 

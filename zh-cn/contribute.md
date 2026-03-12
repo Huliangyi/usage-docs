@@ -21,7 +21,7 @@
 
 新增 HarmonyOS 化 RN 三方库使用文档：
 
-1. 参考[文档](https://gitee.com/react-native-oh-library/docs/blob/master/zh-cn/third-party.md)将三方库按纯 JS 库/JS 库/原生库进行分类，并且根据[模板](/zh-cn/model.md)撰写不同类型的使用文档，然后放入 `/zh-cn` 目录下。
+1. 参考[文档](https://gitee.com/react-native-oh-library/docs/blob/master/zh-cn/third-party.md)将三方库按纯 JS 库/JS 库/原生库进行分类，并且根据[模板](/model.md)撰写不同类型的使用文档，然后放入 `/zh-cn` 目录下。
 
 2. 文档命名样例：
 
@@ -33,14 +33,14 @@ react-native-pager-view -> react-native-pager-view.md
 
 3. 使用[prettier](https://github.com/prettier/prettier)格式化文档，`prettier --write ./xx.md` ；或者使用 VSCode 的 prettier 插件。
 
-4. 在根目录 **Menu.xlsx** 新增三方库的信息。新增之后使用 Excel 转 MarkDown 工具转换成 MarkDown 表格：[Table to Markdown](https://tabletomarkdown.com/convert-spreadsheet-to-markdown/)。然后覆盖[README.md](../README.md)和[zh-cn/README.md](/zh-cn/README.md)中的表格信息。
+4. 在根目录 **Menu.xlsx** 新增三方库的信息。新增之后使用 Excel 转 MarkDown 工具转换成 MarkDown 表格：[Table to Markdown](https://tabletomarkdown.com/convert-spreadsheet-to-markdown/)。然后覆盖[README.md](../README.md)和[zh-cn/README.md](/README.md)中的表格信息。
 
 
 5. 在根目录 \_sidebar.md 添加使用文档导航栏配置。
 
 6. 运行`docsify serve` 查看[docsify](https://docsify.js.org/#/quickstart)效果。请确保已安装 docsify-cli，可以通过 `npm i docsify-cli -g` 安装。
 
-7. 新建相关 issue，按[校验规则](https://gitee.com/react-native-oh-library/usage-docs/push_config)commit 并提交 PR 到本仓，等待审核人员合入。
+7. 新建相关 issue，按[校验规则](https://gitcode.com/OpenHarmony-RN/usage-docs/push_config)commit 并提交 PR 到本仓，等待审核人员合入。
 
    ```md
    `commit 信息模板`

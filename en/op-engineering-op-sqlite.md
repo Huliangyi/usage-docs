@@ -29,7 +29,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 8.0.3                | [@react-native-ohos/op-sqlite Releases](https://gitcode.com/openharmony-sig/rntpc_op-sqlite/releases)   | 0.72       |
 | 14.0.1                | [@react-native-ohos/op-sqlite Releases](https://gitcode.com/openharmony-sig/rntpc_op-sqlite/releases)   | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

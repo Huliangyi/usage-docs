@@ -38,7 +38,7 @@ The following code shows the basic use scenario of the repository:
 
 This library can use the [icon list](https://feathericons.com/).
 
-> [!WARNING] The name of the imported repository remains unchanged. In addition, this library strongly depends on [@react-native-oh-tpl/react-native-svg](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-svg.md), therefore, install the svg library first.
+> [!WARNING] The name of the imported repository remains unchanged. In addition, this library strongly depends on [@react-native-oh-tpl/react-native-svg](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-svg.md), therefore, install the svg library first.
 
 ```js
 import React from "react";
@@ -90,7 +90,7 @@ If it is not included, follow the guide provided in [@react-native-oh-tpl/react-
 
 ## Properties
 
-This library receives all [SVG properties](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-svg.md).
+This library receives all [SVG properties](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-svg.md).
 
 ### feather
 
@@ -110,8 +110,8 @@ This library is a UI component library. You can configure properties to implemen
 
 The following items must be consistent with those in the original library:
 
-1. Before using this library, ensure that [`react-native-svg`](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-svg.md) has been installed.
-2. This component contains all Feather icons that are compatible with [`react-native-svg`](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-svg.md).
+1. Before using this library, ensure that [`react-native-svg`](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-svg.md) has been installed.
+2. This component contains all Feather icons that are compatible with [`react-native-svg`](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-svg.md).
 3. This library is based on Feather V4.28.0.
 
 ## License

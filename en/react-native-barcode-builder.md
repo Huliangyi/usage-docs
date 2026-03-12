@@ -25,7 +25,7 @@ Please refer to the Releases page of the third-party library for corresponding v
 
 Go to the project directory and execute the following instruction:
 
-For older versions not published to npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 
 <!-- tabs:start -->
@@ -92,7 +92,7 @@ export const BarcodeBuilderExample = () => {
 
 The HarmonyOS implementation of this library depends on the native code from react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [react-native-svg docs](/en/react-native-svg-capi.md) to add it to your project.
+If it is not included, follow the guide provided in [react-native-svg docs](/react-native-svg-capi.md) to add it to your project.
 
 ## Constraints
 

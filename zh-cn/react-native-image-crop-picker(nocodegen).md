@@ -34,7 +34,7 @@ npm install @react-native-oh-tpl/react-native-image-crop-picker@file:#
 yarn add @react-native-oh-tpl/react-native-image-crop-picker@file:#
 ```
 
-使用场景同[react-native-image-crop-picker](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#yarn)
+使用场景同[react-native-image-crop-picker](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#yarn)
 
 ## Link
 
@@ -184,7 +184,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/link-source-code.md)
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)
 
 ### 3.配置 CMakeLists 和引入 ImageCropPickerPackage
 
@@ -279,15 +279,15 @@ ohpm install
 
 ## API
 
-同[react-native-image-crop-picker](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#api)
+同[react-native-image-crop-picker](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#api)
 
 ## 属性
 
-同[react-native-image-crop-picker](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#%E5%B1%9E%E6%80%A7)
+同[react-native-image-crop-picker](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#%E5%B1%9E%E6%80%A7)
 
 ## 遗留问题
 
-同[react-native-image-crop-picker](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98)
+同[react-native-image-crop-picker](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-image-crop-picker.md#%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98)
 
 ## 其他
 

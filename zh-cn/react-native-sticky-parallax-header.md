@@ -156,12 +156,12 @@ const TabbedHeaderPagerExample: React.FC = () => {
 ## Link
 
 本库依赖以下三方库，请查看对应文档：
-+ [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
-+ [@react-native-oh-tpl/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
++ [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
++ [@react-native-oh-tpl/react-native-safe-area-context](/react-native-safe-area-context.md)
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-reanimated的原生端代码，如已在鸿蒙工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-reanimated 文档](/zh-cn/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-safe-area-context 文档](/zh-cn/react-native-safe-area-context.md)进行引入
+如未引入请参照[@react-native-oh-tpl/react-native-reanimated 文档](/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-safe-area-context 文档](/react-native-safe-area-context.md)进行引入
 
 ## 约束与限制
 

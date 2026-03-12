@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
 
 The HarmonyOS implementation of this library depends on the native code of `react-native-svg`. If this library has already been integrated into your HarmonyOS project, there is no need to include it again. You can skip the steps in this section and proceed directly.
 
-If it has not been included, please refer to the [react-native-svg docs](/en/react-native-svg-capi.md#link) for integration instructions.
+If it has not been included, please refer to the [react-native-svg docs](/react-native-svg-capi.md#link) for integration instructions.
 
 ## Constraints
 

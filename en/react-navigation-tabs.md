@@ -176,12 +176,12 @@ export default createBottomTabNavigator(
 
 This repository depends on the following libraries, please refer to the corresponding documentation:
 
-+ [react-native-pager-view](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-pager-view.md)
-+ [react-native-tab-view](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-tab-view.md)
-+ [react-native-gesture-handler](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-gesture-handler.md)
-+ [react-native-reanimate](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-reanimated.md)
-+ [react-native-safe-area-context](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-safe-area-context.md)
-+ [react-native-screens](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-screens.md)
++ [react-native-pager-view](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-pager-view.md)
++ [react-native-tab-view](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-tab-view.md)
++ [react-native-gesture-handler](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-gesture-handler.md)
++ [react-native-reanimate](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-reanimated.md)
++ [react-native-safe-area-context](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-safe-area-context.md)
++ [react-native-screens](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-screens.md)
 
 The HarmonyOS implementation of this library relies on the native code of the third-party libraries mentioned above. If the above libraries have already been introduced in the HarmonyOS project, there is no need to introduce them again. You can skip the steps in this chapter and use them directly.
 

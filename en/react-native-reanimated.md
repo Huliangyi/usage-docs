@@ -26,7 +26,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 ## 1. Installation and Usage
 
 > [!TIP] Attention：
-`react-native-reanimated version >= 4.0.0`, `worklets` has been separated into a standalone library and needs to be imported separately. Refer to the [@react-native-ohos/react-native-worklets documentation](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-worklets.md)
+`react-native-reanimated version >= 4.0.0`, `worklets` has been separated into a standalone library and needs to be imported separately. Refer to the [@react-native-ohos/react-native-worklets documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md)
 
 Go to the project directory and execute the following instruction:
 
@@ -151,7 +151,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 [!TIP] version >= 4.0.0.
 This version of HarmonyOS requires native code implementation relying on `@react-native-ohos/react-native-worklets`. If this library has already been imported in the HarmonyOS project, there is no need to re-import it. You can skip the steps in this section and directly use it.
-If it has not been imported, please refer to the [Link section of the @react-native-ohos/react-native-worklets documentation](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-worklets.md) for import instructions.
+If it has not been imported, please refer to the [Link section of the @react-native-ohos/react-native-worklets documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md) for import instructions.
 
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
@@ -207,7 +207,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-For details, see [Directly Linking Source Code](/en/link-source-code.md).
+For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 2.3. Configuring CMakeLists and Introducing ReanimatedPackage
 

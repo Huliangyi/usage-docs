@@ -22,7 +22,7 @@ Check the release notes of the third-party library to choose the matching versio
 | 0.6.0 | @react-native-oh-tpl/react-native-material-buttons | [Github](https://github.com/react-native-oh-library/react-native-material-buttons) | [Github Releases](https://github.com/react-native-oh-library/react-native-material-buttons/releases) | 0.72 |
 | 0.7.0                        | @react-native-ohos/react-native-material-buttons       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons/releases) | 0.77 |
 
-For legacy versions that are not published to npm, follow the [installation guide](/en/tgz-usage-en.md) to install the TGZ package.
+For legacy versions that are not published to npm, follow the [installation guide](/tgz-usage-en.md) to install the TGZ package.
 
 
 ## Installation and Usage

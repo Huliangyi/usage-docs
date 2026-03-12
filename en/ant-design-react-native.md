@@ -222,13 +222,13 @@ The HarmonyOS implementation of this library depends on the native code from @re
 
 If it is not included, follow the guides to add it to your project:
 
-- [@react-native-oh-tpl/slider](/en/react-native-community-slider.md)
+- [@react-native-oh-tpl/slider](/react-native-community-slider.md)
 
-- [@react-native-oh-tpl/react-native-gesture-handler](/en/react-native-gesture-handler.md)
+- [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
 
-- [@react-native-oh-tpl/react-native-modal-popover](/en/react-native-modal-popover.md)
+- [@react-native-oh-tpl/react-native-modal-popover](/react-native-modal-popover.md)
 
-- [@react-native-oh-tpl/react-native-reanimated](/en/react-native-reanimated.md)
+- [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
 
 V5.4.2
 

@@ -21,7 +21,7 @@ Template version: v0.3.0
 | 2.1.12 | @react-native-ohos/react-native-image-pan-zoom | [Github](https://github.com/react-native-oh-library/react-native-image-zoom) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) | 0.72 |
 | 2.2.0  | @react-native-ohos/react-native-image-pan-zoom   | [Github](https://github.com/react-native-oh-library/react-native-image-zoom) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases)   | 0.77 |
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-image-pan-zoom Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases).For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-image-pan-zoom Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 

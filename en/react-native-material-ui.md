@@ -24,7 +24,7 @@ Check the release page of the third-party library to find the matching version i
 
 ## Installation and Usage
 
-For older versions that are not published to npm, refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and run the following commands:
 

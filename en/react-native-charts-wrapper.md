@@ -23,7 +23,7 @@ The repository for this third-party library has been migrated to Gitcode, and it
 
 ## Installation and Usage
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -89,7 +89,7 @@ export default BarChartDemo;
 
 ## Use Codegen
 
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/en/codegen.md).
+If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/codegen.md).
 
 ## Link
 
@@ -145,7 +145,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Introducing BarCharts, LineCharts, HorizontalBarCharts, BubbleCharts, PieCharts, RadarCharts, ScatterCharts, CandleStickCharts, and CombinedCharts Components to ArkTS
 

@@ -35,7 +35,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 1.0.2             | [@react-native-ohos/auto-fill Releases](https://gitcode.com/openharmony-sig/rntpc_auto-fill/releases)   | 0.72       |
 | 1.1.0             | [@react-native-ohos/auto-fill Releases](https://gitcode.com/openharmony-sig/rntpc_auto-fill/releases)   | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instructions:
 
@@ -210,7 +210,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-For details, see [Direct Linking of Source Code](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/link-source-code.md).
+For details, see [Direct Linking of Source Code](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/link-source-code.md).
 
 #### 3. Configuring CMakeLists and Introducing AutoFillPackage
 

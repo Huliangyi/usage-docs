@@ -21,7 +21,7 @@
 | 2.0.0   | @react-native-oh-tpl/react-native-country-picker-modal | [Github](https://github.com/react-native-oh-library/react-native-country-picker-modal/) | [Github Releases](https://github.com/react-native-oh-library/react-native-country-picker-modal/releases) | 0.72               |
 | 2.1.0   | @react-native-ohos/react-native-country-picker-modal   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-country-picker-modal)  | [GitCode Releases]()                                                                                     | 0.77               |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 

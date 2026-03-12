@@ -24,7 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 1.12.8               | [@react-native-ohos/react-native-keyboard-controller Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases)               | 0.72       |
 | 1.16.6               | [@react-native-ohos/react-native-keyboard-controller Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases)               | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -46,7 +46,7 @@ yarn add @react-native-ohos/react-native-keyboard-controller
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [react-native-reanimated docs](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/react-native-reanimated.md) to add it to your project.
+If it is not included, follow the guide provided in [react-native-reanimated docs](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-reanimated.md) to add it to your project.
 
 The following code shows the basic use scenario of the repository:
 
@@ -190,7 +190,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing RNKeyboardControllerPackage
 

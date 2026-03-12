@@ -80,9 +80,9 @@ export default App;
 
 The HarmonyOS-side implementation of this library relies on the native code of @react-native-oh-tpl/react-native-safe-area-context and @react-native-oh-tpl/react-native-gesture-handler. If these libraries have already been introduced in your HarmonyOS project, there is no need to reintroduce them. You can skip the steps in this section and proceed directly to usage.
 
-If you have not introduced react-native-safe-area-context, please refer to the [@react-native-oh-tpl/react-native-safe-area-context documentation](/en/react-native-safe-area-context.md) for installation instructions.
+If you have not introduced react-native-safe-area-context, please refer to the [@react-native-oh-tpl/react-native-safe-area-context documentation](/react-native-safe-area-context.md) for installation instructions.
 
-If you have not introduced react-native-gesture-handler, please refer to the [@react-native-oh-tpl/react-native-gesture-handler documentation](/en/react-native-gesture-handler.md) for installation instructions.
+If you have not introduced react-native-gesture-handler, please refer to the [@react-native-oh-tpl/react-native-gesture-handler documentation](/react-native-gesture-handler.md) for installation instructions.
 
 
 ## Compatibility

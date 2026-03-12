@@ -16,7 +16,7 @@ The repository for this third-party library has been migrated to Gitcode, and it
 
 ## 1.Installation and Usage
 
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -865,7 +865,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](https://gitee.com/react-native-oh-library/usage-docs/blob/master/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/link-source-code.md).
 
 ### 2.3 Configuring CMakeLists and Introducing ImageCropPickerPackage
 

@@ -24,7 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | 6.2.2            | [@react-native-ohos/cookies Releases](https://gitcode.com/openharmony-sig/rntpc_cookies/releases) | 0.72       |
 | 6.3.0            | [@react-native-ohos/cookies Releases](https://gitcode.com/openharmony-sig/rntpc_cookies/releases) | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -46,7 +46,7 @@ yarn add @react-native-ohos/cookies
 
 <!-- tabs:end -->
 
-On HarmonyOS, **react-native-cookies** must be used together with **react-native-webview**. For details, see [@react-native-ohos/react-native-webview](/en/react-native-webview.md).
+On HarmonyOS, **react-native-cookies** must be used together with **react-native-webview**. For details, see [@react-native-ohos/react-native-webview](/react-native-webview.md).
 
 The following code shows the basic use scenario of the repository:
 
@@ -250,7 +250,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing CookiesPackage
 

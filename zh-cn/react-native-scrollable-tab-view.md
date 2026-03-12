@@ -109,7 +109,7 @@ This document is verified based on the following versions:
 
 ## 遗留问题
 
-- [x] `原库已知问题RN组件ScrollView里面的scrollTo()报undefined(已修复)`[#I95OVM](https://gitee.com/react-native-oh-library/usage-docs/issues/I95OVM)
+- [x] `原库已知问题RN组件ScrollView里面的scrollTo()报undefined(已修复)`[#I95OVM](https://gitcode.com/OpenHarmony-RN/usage-docs/issues/I95OVM)
 
 ## 其他
 

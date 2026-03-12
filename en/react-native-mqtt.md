@@ -4,7 +4,7 @@
   <h1 align="center"> <code>react-native-mqtt</code> </h1>
 </p>
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [react-native-mqtt Releases](https://github.com/Introvertuous/react-native-mqtt/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/en/tgz-usage-en.md).
+Please go to the Releases release address of the third-party library to view the supporting version information: [react-native-mqtt Releases](https://github.com/Introvertuous/react-native-mqtt/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Version |  Support RN version|
 | ---------- |---------- |

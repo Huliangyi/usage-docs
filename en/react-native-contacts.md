@@ -24,7 +24,7 @@ Find the matching version information in the release address of a third-party li
 | 7.0.8      | [@react-native-ohos/react-native-contacts Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/releases) | 0.72       |
 | 8.0.7      | [@react-native-ohos/react-native-contacts Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-contacts/releases) | 0.77       |
 
-For older versions not published on npm, please refer to the [Installation Guide](/en/tgz-usage-en.md) to install the tgz package.
+For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -340,7 +340,7 @@ export const ContactsDemo = () => {
 
 ## Use Codegen
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/en/codegen.md).
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
 ## Link
 
@@ -397,7 +397,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Introducing ContactsPackage to ArkTS
 

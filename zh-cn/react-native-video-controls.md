@@ -18,7 +18,7 @@
 | ------------------------- | -------------------------- |
 | 2.8.1               |  0.72/0.77 |
 
-对于未发布到npm的旧版本，请参考[安装指南](/zh-cn/tgz-usage.md)安装tgz包。
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 
@@ -31,7 +31,7 @@ react-native-video-controls依赖于以下三方库
 | react-native-video | >=2.0.0 |
 | lodash             | ^4.16.4 |
 
-本库依赖[@react-native-oh-tpl/react-native-video](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-video.md#link)以及简化开发的JS工具[lodash](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/js/lodash.md)
+本库依赖[@react-native-oh-tpl/react-native-video](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-video.md#link)以及简化开发的JS工具[lodash](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/js/lodash.md)
 
 进入到工程目录并输入以下命令：
 
@@ -101,7 +101,7 @@ export default App;
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-video代码以及简化开发工具lodash，如已在 HarmonyOS 工程中引入过这些库，且版本无误则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-video文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-video.md#link)和[lodash文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/js/lodash.md)进行引入。安装完成后请在终端使用`npm list react-native-video`和`npm list lodash`查看video组件版本和lodash工具版本是否正确
+如未引入请参照[@react-native-oh-tpl/react-native-video文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-video.md#link)和[lodash文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/js/lodash.md)进行引入。安装完成后请在终端使用`npm list react-native-video`和`npm list lodash`查看video组件版本和lodash工具版本是否正确
 
 ## 约束与限制
 
@@ -153,7 +153,7 @@ export default App;
 
 ## 其他
 
-+ 源库未提供navigator属性功能实现也未提及该属性的依赖，但可由navigation相关库提供该属性的功能，在使用时请参照[react-navigation-stack文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-navigation-stack.md)和[react-navigation-native文档](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-navigation-native.md)引入navigation相关库。
++ 源库未提供navigator属性功能实现也未提及该属性的依赖，但可由navigation相关库提供该属性的功能，在使用时请参照[react-navigation-stack文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-navigation-stack.md)和[react-navigation-native文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-navigation-native.md)引入navigation相关库。
 
 ## 开源协议
 

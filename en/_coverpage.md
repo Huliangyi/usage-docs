@@ -5,6 +5,6 @@
 
 > React Native OpenHarmony Third-Party Library Documentation
 
-[Gitee](https://gitee.com/react-native-oh-library/usage-docs)
+[Gitcode](https://gitcode.com/OpenHarmony-RN/usage-docs)
 [GitHub](https://github.com/react-native-oh-library/usage-docs)
-[Getting Started](/en/README_EN.md)
+[Getting Started](/README_EN.md)

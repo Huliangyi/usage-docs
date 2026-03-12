@@ -40,7 +40,7 @@ yarn add react-native-root-toast@4.0.1
 <!-- tabs:end -->
 
 The following code shows the basic use scenario of the repository:
-> [!TIP] In react native >= 0.62, the new LogBox component would impact this component's initialization. To make it work we have to explicitly insert a mount point in your app, this mount point implementation is recommended [`react-native-root-siblings`](https://gitee.com/react-native-oh-library/usage-docs/blob/master/zh-cn/react-native-root-siblings.md), like this:
+> [!TIP] In react native >= 0.62, the new LogBox component would impact this component's initialization. To make it work we have to explicitly insert a mount point in your app, this mount point implementation is recommended [`react-native-root-siblings`](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-root-siblings.md), like this:
 
 ```js
 import React, { useState } from "react";
