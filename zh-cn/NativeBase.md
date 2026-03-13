@@ -145,6 +145,11 @@ const styles = StyleSheet.create({
 **Center**: 布局组件中心对齐
 [继承了React Native中View参数](https://reactnative.dev/docs/view#props)
 
+|         Name          |    Description        |   Type    | Required | Platform |     HarmonyOS Support      |
+|:---------------------:|:---------------------:|:---------:| :------: | :------: |:--------------------------:|
+| accessibilityActions  | 无障碍动作允许辅助技术程序化调用组件的动作 |   array   |    No    | All  |        Yes(API13+)         |
+| onAccessibilityAction |     当用户执行无障碍操作时调用     | function  |    No    | All  |    Yes(API13+)             |
+
 **Container**: 容器根据当前断点限制内容的宽度，同时保持尺寸的流动性。
 [Container实现了Box的功能，所以所有Box的属性都能传给Container]
 
