@@ -1,7 +1,7 @@
 <!-- _navbar.md -->
 
 - 相关链接
-  - [文档 Gitcode 仓库地址](https://gitcode.com/OpenHarmony-RN/usage-docs/tree/master)
+  - [文档 AtomGit 仓库地址](https://gitcode.com/OpenHarmony-RN/usage-docs/tree/master)
   - [RNOH 三方库仓库](https://github.com/orgs/react-native-oh-library/repositories)
   - [RNOH 仓库地址](https://gitcode.com/openharmony-sig/ohos_react_native)
   - [OpenHarmony 应用开发文档](https://gitee.com/openharmony/docs/tree/master/zh-cn/application-dev)
