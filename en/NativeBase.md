@@ -131,6 +131,11 @@ The following component attributes are currently supported:
 **Center**: Center aligns its contents to the center within itself. It is a layout component.
 [Center implements View](https://reactnative.dev/docs/view#props)
 
+|   Name    |                         Description                          |  Type   | Required | Platform | HarmonyOS Support |
+| :-------: | :----------------------------------------------------------: | :-----: | :------: | :------: | :---------------: |
+| accessibilityActions  | Accessibility actions allow an assistive technology to programmatically invoke the actions of a component |   array   |    No    | All  |        Yes(API13+)         |
+| onAccessibilityAction |     Invoked when the user performs the accessibility actions     | function  |    No    | All  |    Yes(API13+)             |
+
 **Container**: The Container restricts a content's width according to current breakpoint, while keeping the size fluid.
 [The container implements the functions of the box. Therefore, all attributes of the box can be transferred to the container.]
 
