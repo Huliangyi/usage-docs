@@ -20,6 +20,7 @@
 | ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- |-------------------|
 | 0.4.1  | @react-native-oh-tpl/react-native-credit-card-input | [Github](https://github.com/react-native-oh-library/react-native-credit-card-input) | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) |0.72       |
 | 1.0.1     | @react-native-ohos/react-native-credit-card-input   | [Github](https://github.com/react-native-oh-library/react-native-credit-card-input/tree/br_rnoh0.77) | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/tree/br_rnoh0.77) |0.77       |
+| 1.0.1     | @react-native-ohos/react-native-credit-card-input   | [Github](https://github.com/react-native-oh-library/react-native-credit-card-input/tree/br_rnoh0.82) | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/tree/br_rnoh0.82) |0.82       |
 
 
 ## 安装与使用
@@ -35,6 +36,9 @@ npm install @react-native-oh-tpl/react-native-credit-card-input
 
 # 0.77
 npm install @react-native-ohos/react-native-credit-card-input
+
+# 0.82
+npm install @react-native-ohos/react-native-credit-card-input
 ```
 
 #### **yarn**
@@ -44,6 +48,9 @@ npm install @react-native-ohos/react-native-credit-card-input
 yarn install @react-native-oh-tpl/react-native-credit-card-input
 
 # 0.77
+yarn install @react-native-ohos/react-native-credit-card-input
+
+# 0.82
 yarn install @react-native-ohos/react-native-credit-card-input
 ```
 
@@ -123,6 +130,7 @@ const style = StyleSheet.create({
 
 1. RNOH: 0.72.27; SDK: HarmonyOS 5.1.1 Release SDK; IDE: DevEco Studio 5.1.1 Release; ROM: 5.0.1.120;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
 ## 属性
 
