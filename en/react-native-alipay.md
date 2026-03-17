@@ -1,22 +1,18 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-alipay</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/uiwjs/react-native-alipay">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/uiwjs/react-native-alipay/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+This project is developed based on [react-native-alipay](https://github.com/uiwjs/react-native-alipay).
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-alipay/)
+The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-alipay. The version relationships are as follows:
+| Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-alipay | ~ 5.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-alipay/releases) | 0.77.* | 否 | API12+ | 5.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-alipay) | 
+| @react-native-ohos/react-native-alipay | ~ 5.0.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-alipay/releases) | 0.72.* | 是 | API12+ | 5.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-alipay) | 
+| @react-native-oh-tpl/react-native-alipay | <= 5.0.2-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-alipay/releases) | 0.72.* | 否 | API12+ | 5.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-alipay) | 
 
-## Installation and Usage
-
-Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-alipay Releases](https://github.com/react-native-oh-library/react-native-alipay/releases).
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -25,13 +21,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-alipay
+npm install @react-native-ohos/react-native-alipay
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-alipay
+yarn add @react-native-ohos/react-native-alipay
 ```
 
 The following code shows the basic use scenario of the repository:
@@ -105,17 +101,29 @@ export default App;
 
 ```
 
-## Use Codegen
+## 2. Use Codegen
+
+> [!TIP] V5.1.0 for RN0.77 does not require Codegen execution。
 
 If this repository has been adapted to Codegen, generate the bridge code of the third-party library by using the Codegen. For details, see[ Codegen Usage Guide](/codegen.md).
 
-## Link
+## 3. Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+|                                      | Is supported autolink | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~5.1.0                               |  No                   |  0.77                |
+| ~5.0.3                               |  Yes                  |  0.72                |
+| <= 5.0.2-0.0.2@deprecated                  |  No                   |  0.72                |
+
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 Open the harmony directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 3.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -126,7 +134,25 @@ Open the harmony directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### 3.2 Add the products field to `build-profile.json5` in the project root directory
+
+```json
+{
+  ...
+  products: [
+      {
+        ...
+        buildOption: {
+          strictMode: {
+            useNormalizedOHMUrl: true,
+          },
+        },
+      },
+  ]
+}
+```
+
+### 3.3. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -142,7 +168,7 @@ Open entry/oh-package.json5 file and add the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-alipay": "file:../../node_modules/@react-native-oh-tpl/react-native-alipay/harmony/alipay.har"
+    "@react-native-ohos/react-native-alipay": "file:../../node_modules/@react-native-ohos/react-native-alipay/harmony/alipay.har"
   }
 ```
 
@@ -159,14 +185,81 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see[Directly Linking Source Code](/link-source-code.md)
 
+### 3.4  Configuring CMakeLists and Introducing AlipayPackage
 
-### 3. Introducing RNAlipayPackage Package to ArkTS
+> If you are using version <= 5.0.2-0.0.2, please skip this chapter.
+
+Open `entry/src/main/cpp/CMakeLists.txt`，add：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+# (VM) Define a variable and assign it to the current module's cpp directory
+set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Add the Header File directory, including cpp, cpp/include, and tell cmake to find the Header Files introduced by the code here
+include_directories(${NATIVERENDER_ROOT_PATH}
+                    ${NATIVERENDER_ROOT_PATH}/include)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-alipay/src/main/cpp" ./alipay)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/generated/*.cpp") # this line is needed by codegen v1
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
++ target_link_libraries(rnoh_app PUBLIC rnoh_alipay)
+
+# RNOH_BEGIN: manual_package_linking_2
+
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "AlipayPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
++       std::make_shared<AlipayGeneratedPackage>(ctx),
+    };
+}
+```
+
+### 3.5. Introducing RNAlipayPackage Package to ArkTS
 
 Open the entry/src/main/ets/RNPackagesFactory.ts file and add the following code:
 
 ```diff
   ...
-+ import {RNAlipayPackage} from '@react-native-oh-tpl/react-native-alipay/ts';
++ import {RNAlipayPackage} from '@react-native-ohos/react-native-alipay/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -176,13 +269,13 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Alipay login others config
+### 3.6. Alipay login others config
 
 Open entry/oh-package.json5 file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@alipay/afservicesdk": "file:../../node_modules/@react-native-oh-tpl/react-native-alipay/harmony/alipay/libs/AFServiceSDK.har",
+    "@alipay/afservicesdk": "file:../../node_modules/@react-native-ohos/react-native-alipay/harmony/alipay/libs/AFServiceSDK.har",
   }
 ```
 
@@ -208,8 +301,9 @@ Open the `entry\src\main\ets\entryability\EntryAbility.ets` file and add **onNew
 +    let r = AFServiceCenter.handleResponse(want);
   }
 ```
+</details>
 
-### 5. Running
+### 3.7. Running
 
 Click the sync button in the upper right corner.
 
@@ -222,15 +316,19 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 4. Constraints
 
-### Compatibility
+### 4.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [react-native-alipay Releases](https://github.com/react-native-oh-library/react-native-alipay/releases)
+Verified in the following versions.
 
-## Static Methods
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 5. Static Methods
 
 > [!tip] The Platform column indicates the platform where the properties are supported in the original third-party library.
 
@@ -243,11 +341,11 @@ Check the release version information in the release address of the third-party 
 | setAlipayScheme | scheme          | function | no       | IOS         | yes               |
 | getVersion      | get sdk version | function | no       | Android/IOS | no                |
 
-## Known Issues
+## 6. Known Issues
 - [ ] Alipay SDK for HarmonyOS currently does not support obtaining the SDK version number: [issue#3](https://github.com/react-native-oh-library/react-native-alipay/issues/3)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/uiwjs/react-native-alipay/blob/master/LICENSE).
