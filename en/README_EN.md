@@ -23,7 +23,7 @@ You can evaluate existing documentation, make simple changes, report quality iss
 
 ## Overview of RNOH Third-Party Libraries
 
-> [!TIP] NPM Public Repository Coordinates: @react-native-oh-tpl
+> [!TIP] NPM Public Repository Coordinates: @react-native-ohos
 
 > [!TIP] If the "Supports New Architecture" column is marked with "-", it indicates that the library does not involve the new architecture or old architecture.
 
