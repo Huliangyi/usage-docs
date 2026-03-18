@@ -1,29 +1,20 @@
-> 模板版本：v0.2.0
+> 模板版本：v0.3.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-simple-toast</code></h1>
-</p>
-<p align="center">
-    <a href="https://github.com/vonovak/react-native-simple-toast">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/vonovak/react-native-simple-toast/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
+  <h1 align="center"> <code>react-native-simple-toast</code> </h1>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-simple-toast)
+本项目基于 [react-native-simple-toast@3.3.2](https://github.com/vonovak/react-native-simple-toast) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-simple-toast`，具体版本所属关系如下：
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-simple-toast Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
+| 三方库版本                        | 三方库名称       | 仓库          |  发布信息            |支持RN版本  |
 | ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
 | 3.3.1  | @react-native-oh-tpl/react-native-simple-toast | [Github](https://github.com/react-native-oh-library/react-native-simple-toast) | [Github Releases](https://github.com/react-native-oh-library/react-native-simple-toast/releases) | 0.72 |
-| 3.4.0 | @react-native-ohos/react-native-simple-toast   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast) | [GitCode Releases]() | 0.77 |
+| 3.4.0 | @react-native-ohos/react-native-simple-toast   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast) | [GitCode Releases]() | 0.77/0.82 |
+
 
 ## 安装与使用
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -57,131 +48,29 @@ yarn add @react-native-ohos/react-native-simple-toast
 
 ```js
 import * as React from 'react';
-
-import {
-  StyleSheet,
-  View,
-  Button,
-  Alert,
-  TextInput,
-  ScrollView,
-  Pressable,
-  Modal,
-  Text,
-} from 'react-native';
+import { ScrollView, Button } from 'react-native';
 import Toast from 'react-native-simple-toast';
-import { useState } from 'react';
 
-
-
-const ToastTest = () => {
-  const [modalVisible, setModalVisible] = useState(false);
+function SimpleToastDemo() {
   return (
-    <>
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert('Modal has been closed.');
-          setModalVisible(!modalVisible);
+    <ScrollView>
+      <Button
+        title={'show SHORT'}
+        onPress={() => {
+          Toast.show('This is a SHORT toast.', Toast.SHORT);
         }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <Text style={styles.modalText}>Hello World!</Text>
-            <Pressable
-              style={[styles.button, styles.buttonClose]}
-              onPress={() => setModalVisible(!modalVisible)}
-            >
-              <Text style={styles.textStyle}>Hide Modal</Text>
-            </Pressable>
-          </View>
-        </View>
-      </Modal>
-
-      <ScrollView
-        contentContainerStyle={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
-        keyboardDismissMode={'on-drag'}
-        keyboardShouldPersistTaps={'always'}
-        automaticallyAdjustKeyboardInsets
-        style={{ backgroundColor: 'white' }}
-      >
-        <View style={styles.container}>
-          <Button
-            title={'simple toast'}
-            color={'#2196F3'}
-            onPress={() => {
-              Toast.show('This is a toast.', Toast.SHORT);
-            }}
-          />
-          <View style={{ height: 20 }} />
-          <Button
-            title={'tap to dismiss toast'}
-            color={'#f44336'}
-            onPress={() => {
-              Toast.show('Tap to dismiss toast.', Toast.LONG, {
-                tapToDismissEnabled: true,
-              });
-            }}
-          />
-        </View>
-      </ScrollView>
-    </>
+      />
+      <Button
+        title={'show LONG'}
+        onPress={() => {
+          Toast.show('This is a LONG toast.', Toast.LONG);
+        }}
+      />
+    </ScrollView>
   );
-};
+}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 16,
-    backgroundColor: '#fff',
-  },
-  centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.3)',
-  },
-  modalView: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 8,
-    padding: 32,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  modalText: {
-    marginBottom: 16,
-    textAlign: 'center',
-    fontSize: 18,
-    color: '#333',
-  },
-  button: {
-    borderRadius: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    elevation: 2,
-    backgroundColor: '#2196F3',
-  },
-  buttonClose: {
-    backgroundColor: '#f44336',
-    marginTop: 12,
-  },
-  textStyle: {
-    color: 'white',
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-});
-
-export default ToastTest;
+export default SimpleToastDemo;
 ```
 ## 约束与限制
 
@@ -191,6 +80,7 @@ export default ToastTest;
 1. RNOH：0.72.23; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.19
 2. RNOH：0.72.96; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
 3. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26
 
 
 ## API
@@ -225,6 +115,7 @@ export default ToastTest;
 
 - [ ]  HarmonyOS toast不支持修改字体，背景色等样式[issue#3](https://github.com/react-native-oh-library/react-native-simple-toast/issues/3)
 - [ ]  HarmonyOS rn框架toast组件不支持设置位置及偏移[issue#2](https://github.com/react-native-oh-library/react-native-simple-toast/issues/2)
+- [ ]  HarmonyOS rn框架toast组件不支持设置文字颜色和点击弹窗关闭弹窗[issue#6](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast/issues/6)
 
 ## 其他
 
