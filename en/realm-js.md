@@ -3,21 +3,16 @@
 <p align="center">
   <h1 align="center"> <code>realm-js</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/realm/realm-js>">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/realm/realm-js/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-Apache-green.svg" alt="License" />
-    </a>
-</p>
+This project is developed based on [realm-js](https://github.com/realm/realm-js).
 
+The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/realm. The version relationships are as follows:
+| Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/realm | ~ 12.14.2    | [Github Releases](https://github.com/react-native-oh-library/realm-js/releases) | 0.77.* | 否 | API12+ | 12.14.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) | 
+| @react-native-ohos/realm | ~ 12.13.2    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_realm-js/releases) | 0.72.* | 是 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) | 
+| @react-native-oh-tpl/realm | <= 12.13.1-0.0.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/realm-js/releases) | 0.72.* | 否 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/realm) | 
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/realm-js)
-
-## Installation and Usage
-
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -26,14 +21,14 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/realm
+npm install @react-native-ohos/realm
 npm install @react-native-oh-tpl/realm-react
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/realm
+yarn add @react-native-ohos/realm
 yarn add @react-native-oh-tpl/realm-react
 ```
 
@@ -123,17 +118,27 @@ function TaskApp() {
 }
 ```
 
-## Use Codegen
+## 2. Use Codegen
 
 If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/codegen.md).
 
-## Link
+## 3. Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+|                                      | Is supported autolink | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~12.14.2                             |  No                   |  0.77                |
+| ~12.13.2                               |  Yes                  |  0.72                |
+| <= 12.13.1-0.0.7@deprecated                  |  No                   |  0.72                |
+
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 3.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -144,7 +149,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### 3.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -158,7 +163,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/realm": "file:../../node_modules/@react-native-oh-tpl/realm/binding/harmony/realm.har"
+    "@react-native-ohos/realm": "file:../../node_modules/@react-native-ohos/realm/binding/harmony/realm.har"
   }
 ```
 
@@ -175,7 +180,9 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RealmPackage Package
+### 3.3. Configuring CMakeLists and Introducing RealmPackage Package
+
+> If you are using version <= 12.13.1-0.0.7, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -198,7 +205,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/realm/src/main/cpp" ./realm)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/realm/src/main/cpp" ./realm)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -235,13 +242,13 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNRealmPackage Package to ArkTS
+### 3.4. Introducing RNRealmPackage Package to ArkTS
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+Open the `entry/src/main/ets/RNPackagesFactory.ets` file and add the following code:
 
 ```diff
   ...
-+ import {RNRealmPackage} from '@react-native-oh-tpl/realm/ts';
++ import {RNRealmPackage} from '@react-native-ohos/realm/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -250,8 +257,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5. Running
+### 3.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -264,17 +272,21 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 4. Constraints
 
-### Compatibility
+### 4.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases)
+Verified in the following versions.
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 
 
-## APIs (TurboModules, If Any)
+## 5. APIs (TurboModules, If Any)
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -313,13 +325,13 @@ Check the release version information in the release address of the third-party 
 | write(callback) | Synchronously call the provided callback inside a write transaction | function |No | All | Yes |
 | writeCopyTo(config): void | Writes a compacted copy of the Realm with the given configuration | function |No | All | Yes |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] The realm-js library can currently only be used on rooted phones. [issue#2](https://github.com/react-native-oh-library/realm-js/issues/2)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [Apache License (Apache)](https://github.com/realm/realm-js/blob/main/LICENSE).
 
