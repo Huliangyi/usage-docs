@@ -19,7 +19,7 @@ The repository for this third-party library has been migrated to Gitcode, and it
 | Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
 | ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
 | 3.3.1  | @react-native-oh-tpl/react-native-simple-toast | [Github](https://github.com/react-native-oh-library/react-native-simple-toast) | [Github Releases](https://github.com/react-native-oh-library/react-native-simple-toast/releases) | 0.72 |
-| 3.4.0 | @react-native-ohos/react-native-simple-toast   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast) | [GitCode Releases]() | 0.77 |
+| 3.4.0 | @react-native-ohos/react-native-simple-toast   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast) | [GitCode Releases]() | 0.77/0.82 |
 
 ## Installation and Usage
 
@@ -57,131 +57,29 @@ The following code shows the basic use scenario of the repository:
 
 ```js
 import * as React from 'react';
-
-import {
-  StyleSheet,
-  View,
-  Button,
-  Alert,
-  TextInput,
-  ScrollView,
-  Pressable,
-  Modal,
-  Text,
-} from 'react-native';
+import { ScrollView, Button } from 'react-native';
 import Toast from 'react-native-simple-toast';
-import { useState } from 'react';
 
-
-
-const ToastTest = () => {
-  const [modalVisible, setModalVisible] = useState(false);
+function SimpleToastDemo() {
   return (
-    <>
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={() => {
-          Alert.alert('Modal has been closed.');
-          setModalVisible(!modalVisible);
+    <ScrollView>
+      <Button
+        title={'show SHORT'}
+        onPress={() => {
+          Toast.show('This is a SHORT toast.', Toast.SHORT);
         }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <Text style={styles.modalText}>Hello World!</Text>
-            <Pressable
-              style={[styles.button, styles.buttonClose]}
-              onPress={() => setModalVisible(!modalVisible)}
-            >
-              <Text style={styles.textStyle}>Hide Modal</Text>
-            </Pressable>
-          </View>
-        </View>
-      </Modal>
-
-      <ScrollView
-        contentContainerStyle={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
-        keyboardDismissMode={'on-drag'}
-        keyboardShouldPersistTaps={'always'}
-        automaticallyAdjustKeyboardInsets
-        style={{ backgroundColor: 'white' }}
-      >
-        <View style={styles.container}>
-          <Button
-            title={'simple toast'}
-            color={'#2196F3'}
-            onPress={() => {
-              Toast.show('This is a toast.', Toast.SHORT);
-            }}
-          />
-          <View style={{ height: 20 }} />
-          <Button
-            title={'tap to dismiss toast'}
-            color={'#f44336'}
-            onPress={() => {
-              Toast.show('Tap to dismiss toast.', Toast.LONG, {
-                tapToDismissEnabled: true,
-              });
-            }}
-          />
-        </View>
-      </ScrollView>
-    </>
+      />
+      <Button
+        title={'show LONG'}
+        onPress={() => {
+          Toast.show('This is a LONG toast.', Toast.LONG);
+        }}
+      />
+    </ScrollView>
   );
-};
+}
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 16,
-    backgroundColor: '#fff',
-  },
-  centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.3)',
-  },
-  modalView: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 8,
-    padding: 32,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-  modalText: {
-    marginBottom: 16,
-    textAlign: 'center',
-    fontSize: 18,
-    color: '#333',
-  },
-  button: {
-    borderRadius: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    elevation: 2,
-    backgroundColor: '#2196F3',
-  },
-  buttonClose: {
-    backgroundColor: '#f44336',
-    marginTop: 12,
-  },
-  textStyle: {
-    color: 'white',
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-});
-
-export default ToastTest;
+export default SimpleToastDemo;
 ```
 ## Constraints
 
@@ -193,6 +91,7 @@ This document is verified based on the following versions:
 1. RNOH:0.72.23; SDK:HarmonyOS NEXT Developer Beta1; IDE:DevEco Studio 5.0.3.200; ROM:3.0.0.19
 2. RNOH:0.77.18; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
 3. RNOH:0.72.96; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26
 
 ## API
 
@@ -225,6 +124,7 @@ This document is verified based on the following versions:
 ## Known Issues
 - [ ]  Does not support modifying font, background color in HarmonyOS [issue#3](https://github.com/react-native-oh-library/react-native-simple-toast/issues/3)
 - [ ]  The Toast component in the RNOH framework does not support setting position or offset. [issue#2](https://github.com/react-native-oh-library/react-native-simple-toast/issues/2)
+- [ ]  The Toast component in the RNOH framework does not support setting text color or tap-to-dismiss. [issue#6](https://gitcode.com/openharmony-sig/rntpc_react-native-simple-toast/issues/6)
 
 ## Others
 
