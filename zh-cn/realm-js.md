@@ -1,39 +1,33 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>realm-js</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/realm/realm-js">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/realm/realm-js/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-Apache-green.svg" alt="License" /> 
-    </a>
-</p>
+本项目基于 [realm-js](https://github.com/realm/realm-js) 开发。
+
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/realm 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/realm | ~ 12.14.2    | [Github Releases](https://github.com/react-native-oh-library/realm-js/releases) | 0.77.* | 否 | API12+ | 12.14.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) | 
+| @react-native-ohos/realm | ~ 12.13.2    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_realm-js/releases) | 0.72.* | 是 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) | 
+| @react-native-oh-tpl/realm | <= 12.13.1-0.0.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/realm-js/releases) | 0.72.* | 否 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/realm) | 
 
 
-
-
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/realm-js)
-
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/realm
+npm install @react-native-ohos/realm
 npm install @react-native-oh-tpl/realm-react
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/realm
+yarn add @react-native-ohos/realm
 yarn add @react-native-oh-tpl/realm-react
 ```
 
@@ -123,13 +117,23 @@ function TaskApp() {
 }
 ```
 
-## Link
+## 2. Link
 
-目前HarmonyOS暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+|                                      | 是否支持autolink       | RN框架版本           |
+|--------------------------------------|-----------------------|----------------------|
+| ~12.14.2                             |  No                   |  0.77                |
+| ~12.13.2                               |  Yes                  |  0.72                |
+| <= 12.13.1-0.0.7@deprecated                  |  No                   |  0.72                |
+
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
 首先需要使用 DevEco Studio 打开项目里的HarmonyOS工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -140,7 +144,7 @@ function TaskApp() {
 }
 ```
 
-### 2.引入原生端代码
+### 2.2 引入原生端代码
 
 目前有两种方法：
 
@@ -156,7 +160,7 @@ function TaskApp() {
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/realm": "file:../../node_modules/@react-native-oh-tpl/realm/binding/harmony/realm.har"
+    "@react-native-ohos/realm": "file:../../node_modules/@react-native-ohos/realm/binding/harmony/realm.har"
   }
 ```
 
@@ -173,7 +177,9 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 RealmPackage
+### 2.3. 配置 CMakeLists 和引入 RealmPackage
+
+> 若使用的是 <= 12.13.1-0.0.7 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -196,7 +202,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/realm/src/main/cpp" ./realm)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/realm/src/main/cpp" ./realm)
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -233,13 +239,13 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNRealmPackage
+### 2.4. 在 ArkTs 侧引入 RNRealmPackage
 
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+打开 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
 
 ```diff
   ...
-+ import {RNRealmPackage} from '@react-native-oh-tpl/realm/ts';
++ import {RNRealmPackage} from '@react-native-ohos/realm/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
@@ -248,8 +254,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5.运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -262,15 +269,19 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/realm-js Releases](https://github.com/react-native-oh-library/realm-js/releases)
+在以下版本验证通过：
 
-## API
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -309,12 +320,12 @@ ohpm install
 | write(callback) | Synchronously call the provided callback inside a write transaction | function |No | All | Yes |
 | writeCopyTo(config): void | Writes a compacted copy of the Realm with the given configuration | function |No | All | Yes |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] realm-js库目前只能在root后的手机上使用。[issue#2](https://github.com/react-native-oh-library/realm-js/issues/2)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The Apache License (Apache)](https://github.com/realm/realm-js/blob/main/LICENSE) ，请自由地享受和参与开源。
