@@ -12,6 +12,7 @@ Please visit the Release release address of the third-party library to view the 
 | ---------- | ------------------------------------------------------------ | ---------- |
 | 9.3.1  | [@react-native-oh-tpl/react-native-picker-select Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72       |
 | 9.4.0   | [@react-native-ohos/react-native-picker-select Releases]()     | 0.77       |
+| 9.4.0   | [@react-native-ohos/react-native-picker-select Releases]()     | 0.82       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -29,6 +30,9 @@ npm install @react-native-oh-tpl/react-native-picker-select
 
 # 0.77 
 npm install @react-native-ohos/react-native-picker-select
+
+# 0.82 
+npm install @react-native-ohos/react-native-picker-select
 ```
 
 #### **yarn**
@@ -38,6 +42,9 @@ npm install @react-native-ohos/react-native-picker-select
 yarn add @react-native-oh-tpl/react-native-picker-select
 
 # 0.77 
+yarn add @react-native-ohos/react-native-picker-select
+
+# 0.82 
 yarn add @react-native-ohos/react-native-picker-select
 ```
 
@@ -201,6 +208,7 @@ The content in this document has been verified under the following environment:
 
 1. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## Properties
 
