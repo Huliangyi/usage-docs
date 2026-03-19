@@ -1,17 +1,17 @@
-> Template version: v0.2.2
+> Template Version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-nested-scroll-view</code> </h1>
 </p>
 
-Please visit the Release release address of the third-party library to view the corresponding version information:
+Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-nested-scroll-view Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
-| 9.0.0 | @react-native-oh-tpl/react-native-nested-scroll-view  | [Github](https://github.com/react-native-oh-library/react-native-nested-scroll-view) | [Github Releases](https://github.com/react-native-oh-library/react-native-nested-scroll-view/releases) | 0.72  |
-| 9.1.0 | @react-native-ohos/react-native-nested-scroll-view  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view/releases) | 0.77  |
+| Name    | Version    | Release Information     | Supported RN Version    | Supported Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-nested-scroll-view | ~9.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view/releases) | 0.77/0.82 | No | API12+ | 9.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-nested-scroll-view?activeTab=versions) |
+| @react-native-oh-tpl/react-native-nested-scroll-view | ~9.0.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-nested-scroll-view/releases) | 0.72 | No | API12+ | 9.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-nested-scroll-view?activeTab=versions) |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -24,7 +24,7 @@ Go to the project directory and execute the following instruction:
 ```bash
 # 0.72
 npm install @react-native-oh-tpl/react-native-nested-scroll-view
-# 0.77
+# 0.77/0.82
 npm install @react-native-ohos/react-native-nested-scroll-view
 ```
 
@@ -33,7 +33,7 @@ npm install @react-native-ohos/react-native-nested-scroll-view
 ```bash
 # 0.72
 yarn add @react-native-oh-tpl/react-native-nested-scroll-view
-# 0.77
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-nested-scroll-view
 ```
 
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
 export default NestedScrollViewExample;
 ```
 
-### Running
+### 2. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -111,15 +111,16 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 This document is verified based on the following versions:
 1. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Canary3 SP2; IDE: DevEco Studio: 5.0.3.300; ROM：3.0.0.22(Canary3);
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-## Properties 
+## 4. Properties
 
 Android's ScrollView does not support nested scrolling like iOS's ScrollView. When using the native ScrollView directly to implement nested scrolling in React Native, there may be some scrolling issues, such as unsmooth nested scrolling or incorrect response to scrolling events. Therefore, Android uses react native nested scroll view to solve the problem of nested scrolling; IOS uses the ScrollView in React Native to implement nested scrolling, while HarmonyOS remains consistent with iOS and accepts all [React Native ScrollViews](https://reactnative.dev/docs/scrollview#props)Props of components
 
@@ -154,7 +155,7 @@ Android's ScrollView does not support nested scrolling like iOS's ScrollView. Wh
 | refreshControl  | Used to provide pull-to-refresh functionality for ScrollView. Can only be used for vertical views, i.e. horizontal cannot be true | React.Element<any>  | no | Android/IOS | yes               |
 
 
-## API
+## 5. API
 
 Android's ScrollView does not support nested scrolling like iOS's ScrollView. When implementing nested scrolling directly with the native ScrollView in React Native, some scrolling issues will occur, such as unsmooth nested scrolling or inability to correctly respond to scrolling events. Therefore, Android uses react-native-nested-scroll-view to solve the nested scrolling problem; iOS uses the ScrollView in React Native to implement nested scrolling, and HarmonyOS is consistent with iOS, accepting all Methods of the [React Native ScrollView](https://reactnative.dev/docs/scrollview#methods) component
 
@@ -169,10 +170,10 @@ Android's ScrollView does not support nested scrolling like iOS's ScrollView. Wh
 | flashScrollIndicators  | This method is used to display scroll indicators, typically used when you need to remind users that they can scroll. | function  | no       | Android/IOS  | yes                |
 
 
-## Known Issues
+## 6. Known Issues
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/cesardeazevedo/react-native-nested-scroll-view/blob/master/LICENSE).
