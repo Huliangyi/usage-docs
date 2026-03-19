@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-picker-select</code> </h1>
@@ -7,15 +7,13 @@
 本项目基于 [react-native-picker-select@9.3.1](https://github.com/react-native-oh-library/react-native-picker-select) 开发。
 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 9.3.1     | [@react-native-oh-tpl/react-native-picker-select Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72       |
-| 9.4.0     | [@react-native-ohos/react-native-picker-select Releases]()     | 0.77       |
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-picker-select 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-picker-select | ~ 9.4.0    | [Github Releases]() |  0.77/0.82 | 否 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
+| @react-native-oh-tpl/react-native-picker-select Releases | ~ 9.3.1    | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72 | 是 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
-
-## 安装与使用
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -27,7 +25,7 @@
 # 0.72 
 npm install @react-native-oh-tpl/react-native-picker-select
 
-# 0.77 
+# 0.77/0.82
 npm install @react-native-ohos/react-native-picker-select
 ```
 
@@ -37,7 +35,7 @@ npm install @react-native-ohos/react-native-picker-select
 # 0.72 
 yarn add @react-native-oh-tpl/react-native-picker-select
 
-# 0.77 
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-picker-select
 ```
 
@@ -186,13 +184,13 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
 本库依赖@react-native-oh-tpl/@react-native-picker/picker，如已在鸿蒙工程中引入过该库，则无需再次引入。
 
 如未引入请参照[@react-native-oh-tpl/@react-native-picker/picker 文档](<https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-picker-picker(nocodegen).md>)进行引入。
 
-## 约束与限制
+## 3. 约束与限制
 
 ### 兼容性
 
@@ -200,8 +198,9 @@ const styles = StyleSheet.create({
 
 1. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -232,13 +231,13 @@ const styles = StyleSheet.create({
 | modalProps | 透传给 Modal 组件的附加属性（部分属性涉及核心功能逻辑，请谨慎使用）。 | function | null | no | iOS | yes |
 | touchableDoneProps | 透传给完成按钮 Touchable 组件的附加属性（部分属性涉及核心功能逻辑，请谨慎使用）。 | function | null | no | iOS | yes |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] 属性useNativeAndroidPickerStyle在HarmonyOS中暂不支持 [issue#3](https://github.com/react-native-oh-library/react-native-picker-select/issues/3)
 - [ ] 属性fixAndroidTouchableBug在HarmonyOS中暂不支持 [issue#4](https://github.com/react-native-oh-library/react-native-picker-select/issues/4)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/lawnstarter/react-native-picker-select/blob/master/LICENSE) ，请自由地享受和参与开源。

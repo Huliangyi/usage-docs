@@ -1,4 +1,4 @@
-> Template version: v0.3.0
+Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-picker-select</code> </h1>
@@ -6,16 +6,13 @@
 
 This project is based on [react-native-picker-select@9.3.1](https://github.com/react-native-oh-library/react-native-picker-select).
 
-Please visit the Release release address of the third-party library to view the corresponding version information:
+The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-ui-lib. The version relationships are as follows:
+| Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-picker-select | ~ 9.4.0    | [Github Releases]() |  0.77/0.82 | 否 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
+| @react-native-oh-tpl/react-native-picker-select Releases | ~ 9.3.1    | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72 | 是 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
 
-| Version | Releases info                                                     | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 9.3.1  | [@react-native-oh-tpl/react-native-picker-select Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72       |
-| 9.4.0   | [@react-native-ohos/react-native-picker-select Releases]()     | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -27,7 +24,7 @@ Go to the project directory and execute the following instruction:
 # 0.72 
 npm install @react-native-oh-tpl/react-native-picker-select
 
-# 0.77 
+# 0.77/0.82
 npm install @react-native-ohos/react-native-picker-select
 ```
 
@@ -37,7 +34,7 @@ npm install @react-native-ohos/react-native-picker-select
 # 0.72 
 yarn add @react-native-oh-tpl/react-native-picker-select
 
-# 0.77 
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-picker-select
 ```
 
@@ -186,14 +183,14 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
 The HarmonyOS implementation of this library depends on the native code from@react-native-oh-tpl/@react-native-picker/picker. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly. 
 
 If it is not included, follow the guide provided in @react-native-oh-tpl/@react-native-picker/picker to add it to your project.
 
 
-## Constraints
+## 3. Constraints
 
 ### Compatibility
 
@@ -201,8 +198,9 @@ The content in this document has been verified under the following environment:
 
 1. RNOH: 0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -233,13 +231,13 @@ The content in this document has been verified under the following environment:
 | modalProps | Additional props to pass to the Modal (some props are used in core functionality so use this carefully). | function | null | no | iOS | yes |
 | touchableDoneProps | Additional props to pass to the Done touchable (some props are used in core functionality so use this carefully). | function | null | no | iOS | yes |
 
-## Known Issues
+## 5. Known Issues
 
 - [ ] The property useNativeAndroidPickerStyle is currently not supported in HarmonyOS. [issue#3](https://github.com/react-native-oh-library/react-native-picker-select/issues/3)
 - [ ] The property fixAndroidTouchableBug is currently not supported in HarmonyOS. [issue#4](https://github.com/react-native-oh-library/react-native-picker-select/issues/4)
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/lawnstarter/react-native-picker-select/blob/master/LICENSE).
