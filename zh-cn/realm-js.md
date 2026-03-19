@@ -241,7 +241,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ### 2.4. 在 ArkTs 侧引入 RNRealmPackage
 
-打开 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
