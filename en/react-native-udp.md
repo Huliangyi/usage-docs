@@ -24,6 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | <=4.1.7-0.0.2@deprecated | [@react-native-oh-tpl/react-native-udp Releases(deprecated)](https://github.com/react-native-oh-library/react-native-udp/releases) | 0.72       |
 | 4.1.8             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.72       |
 | 4.2.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.77       |
+| 4.3.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.82       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -173,6 +174,7 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 |                           | is supporte autolink  | Supported RN Version |
 |---------------------------|-----------------------|----------------------|
+| ~4.3.0                    |  Yes                  |  0.82                |
 | ~4.2.0                    |  No                   |  0.77                |
 | ~4.1.8                    |  Yes                  |  0.72                |
 | <= 4.1.7-0.0.2@deprecated |  No                   |  0.72                |

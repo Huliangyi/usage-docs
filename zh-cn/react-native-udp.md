@@ -25,6 +25,7 @@
 | <=4.1.7-0.0.2@deprecated | [@react-native-oh-tpl/react-native-udp Releases(deprecated)](https://github.com/react-native-oh-library/react-native-udp/releases) | 0.72       |
 | 4.1.8             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.72       |
 | 4.2.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.77       |
+| 4.3.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.82       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -172,6 +173,7 @@ export default App;
 
 |                           | 是否支持autolink | RN框架版本 |
 |---------------------------|-----------------|------------|
+| ~4.3.0                    |  Yes             |  0.82     |
 | ~4.2.0                    |  No              |  0.77     |
 | ~4.1.8                    |  Yes             |  0.72     |
 | <= 4.1.7-0.0.2@deprecated |  No              |  0.72     |
