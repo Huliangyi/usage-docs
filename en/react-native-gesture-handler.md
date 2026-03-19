@@ -1,4 +1,4 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-gesture-handler</code> </h1>
@@ -6,15 +6,16 @@
 
 This project is based on [react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler) 
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-gesture-handler`, After introducing the new version of the third-party library, The version correspondence details are as follows:
+This third-party library has been migrated to GitCode and supports direct npm installation. The new package name is `@react-native-ohos/react-native-gesture-handler`. Version mapping details are as follows:
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |Support RN version    |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ----------------               |
-| <= 2.14.17@deprecated | @react-native-oh-tpl/react-native-gesture-handler | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler/releases) |0.72|
-| 2.14.18                       | @react-native-ohos/react-native-gesture-handler       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases) |0.72|
-|  2.23.2                         | @react-native-ohos/react-native-gesture-handler       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases) |0.77|
+| Third-Party Library Name | Third-Party Library Version | Release Info | Supported RN Version | Autolink | Compile API Version | Community Baseline Version | npm URL |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| @react-native-ohos/react-native-gesture-handler | 2.30.1 | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | 0.82 | No | API12+ | 2.30.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-gesture-handler) |
+| @react-native-ohos/react-native-gesture-handler | 2.23.2 | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | 0.77 | No | API12+ | 2.25.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-gesture-handler) |
+| @react-native-ohos/react-native-gesture-handler | 2.14.18 | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | 0.72 | Yes | API12+ | 2.14.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-gesture-handler) |
+| @react-native-oh-tpl/react-native-gesture-handler | <= 2.14.17@deprecated | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler) | 0.72 | No | API12+ | 2.12.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-gesture-handler) |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-gesture-handler Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -100,22 +101,26 @@ export default function App() {
 }
 ```
 
-## Use Codegen
+## 2. Link
 
-Version >= @react-native-ohos/react-native-gesture-handler@2.14.18, compatible with codegen-lib for generating bridge code.
+| Version | Autolink Support | RN Framework Version |
+| --- | --- | --- |
+| 2.30.1 | No | 0.82 |
+| 2.23.2 | No | 0.77 |
+| 2.14.18 | Yes | 0.72 |
+| <= 2.14.17@deprecated | No | 0.72 |
 
-this repository  release package that end with rc.x has been adapted to `Codegen` , generate the bridge code of the third-party library by using the `Codegen`. For details, see[ Codegen Usage Guide](/codegen.md).
+Projects using AutoLink should follow this guide:
+https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-## Link
+If your selected version supports AutoLink and your project has integrated AutoLink, you can skip the ManualLink configuration.
 
-Version >= @react-native-ohos/react-native-gesture-handler@2.14.18 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-Currently, Version <= @react-native-oh-tpl/react-native-gesture-handler@2.14.17@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
+<details>
+ 	   <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -126,7 +131,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 > [!TIP] Before introducing native code, please check the IDE version. For version 5.0.3.810 and later, you need to add the following configuration to the hvigor-config.json5 file in the harmony project to solve the compilation error caused by the path being too long.
 
@@ -164,7 +169,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md)
 
-### 3. Configuring CMakeLists and Introducing GestureHandlerPackage
+### 2.3. Configuring CMakeLists and Introducing GestureHandlerPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -173,7 +178,7 @@ project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 set(LOG_VERBOSITY_LEVEL 1)
@@ -221,7 +226,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing Gesture Handler Package to ArkTS
+### 2.4. Introducing Gesture Handler Package to ArkTS
 
 Open the`entry/src/main/ets/RNPackagesFactory.ts ` file and add the following code:
 
@@ -236,7 +241,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5. Running
+</details>
+
+### 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -249,15 +256,19 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+This document is verified with the following versions:
 
-Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-gesture-handler Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases)
+1. RNOH: 0.72.33; SDK: HarmonyOS 5.1.0.150 (API Version 12); IDE: DevEco Studio 5.1.1.830; ROM: 5.1.0.150.
+2. RNOH: 0.77.18; SDK: HarmonyOS 5.1.0.150 (API Version 12); IDE: DevEco Studio 5.1.1.830; ROM: 5.1.0.150.
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15.
 
 > [!TIP] [Official Documentation](https://docs.swmansion.com/react-native-gesture-handler/docs/)
+
+## 4. Properties
 
 ## Gestures
 
@@ -294,7 +305,7 @@ GestureDetector is a major component of the Gesture Handler library version 2.x.
 
 ### Touchables
 
-Gesture Handler 库提供了一种基于原生按钮的 React Native touchable 组件的实现，它不依赖于 React Native 的 JS responder system。这些组件的实现遵循相同的 API，旨在替代 React Native 中的 touchable 组件,HarmonyOS 已全面支持。
+The Gesture Handler library provides an implementation of a React Native touchable component based on native buttons, which does not rely on React Native's JS responder system. The implementation of these components follows the same API and is designed to replace the touchable components in React Native. HarmonyOS has fully supported it.
 
 - [Touchable Opacity](https://reactnative.dev/docs/touchableopacity)
 - [Touchable Without Feedback](https://reactnative.dev/docs/touchablewithoutfeedback)
@@ -317,6 +328,39 @@ ReactButton Properties
 | ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- |
 | underlayColor | this is the background color that will be dimmed when button is in active state. | Color | All   | yes   |
 
+RawButton Properties<sup>2.30.1+</sup>
+
+| Name | Description | Type | Platform | HarmonyOS Support |
+| --- | --- | --- | --- | --- |
+| exclusive | Defines whether multiple buttons can be pressed simultaneously. Default is `true`. | boolean | All | yes |
+| style | Additional style object. | ViewStyle | All | yes |
+| onLayout | Called when the layout changes. | function | All | yes |
+| rippleColor | Ripple color. | number | All | no |
+| rippleRadius | Ripple radius. | number | All | no |
+| borderless | Whether the ripple can spread beyond the component bounds. | boolean | All | no |
+| touchSoundDisabled | Whether touch sound feedback is disabled. | boolean | All | no |
+| foreground | Whether ripple is shown as foreground effect. | boolean | All | no |
+
+Pressable Properties<sup>2.30.1+</sup>
+
+| Name | Description | Type | Platform | HarmonyOS Support |
+| --- | --- | --- | --- | --- |
+| children | Child component(s). | ReactNode | All | yes |
+| cancelable | Whether press can be interrupted by an external scroll gesture. | boolean | All | yes |
+| delayLongPress | Time threshold for triggering `onLongPress`. | number | All | yes |
+| disabled | Whether press interaction is disabled. | boolean | All | yes |
+| hitSlop | Press can trigger when touches are detected in the expanded hit area. | number | All | yes |
+| pressRetentionOffset | Offset that allows finger movement after press starts. | number | All | yes |
+| style | Style in pressed state. | ViewStyle | All | yes |
+| simultaneousWithExternalGesture | Allows simultaneous recognition with an external gesture. | GestureRef | All | yes |
+| requireExternalGestureToFail | Waits for an external gesture to fail before handling press. | GestureRef | All | yes |
+| blocksExternalGesture | Blocks an external gesture from activating. | GestureRef | All | yes |
+| dimensionsAfterResize<sup>deprecated</sup> | Updates layout information. Deprecated and will be removed. | boolean | All | no |
+| onPress | Called when a single tap gesture is detected. | function | All | yes |
+| onPressIn | Called when touch starts before `onPress` fires. | function | All | yes |
+| onPressOut | Called when touch ends before `onPress` fires. | function | All | yes |
+| onLongPress | Called when a long-press gesture is detected. | function | All | yes |
+
 ### Drawer Layout
 
 Properties
@@ -333,6 +377,39 @@ Properties
 | ondrawerslide | his function is called as a drawer sliding open from touch events. | function | All   | yes   |
 | ondrawerstatechanged | This function is called when the status of the drawer changes. | function | All   | yes   |
 | children | Children is a component which is rendered by default and is wrapped by drawer. | component\| function | All   | yes   |
+
+### ReanimatedDrawerLayout<sup>2.30.1+</sup>
+
+Properties
+| Name | Description | Type | Platform | HarmonyOS Support |
+| --- | --- | --- | --- | --- |
+| renderNavigationView | Used to render drawer content. | function | All | yes |
+| drawerPosition | Determines from which side the drawer opens. | DrawerPosition {<br/> LEFT,<br/> RIGHT,<br/>} | All | yes |
+| drawerWidth | Width of the drawer. | number | All | yes |
+| drawerBackgroundColor | Drawer background color. | string | All | yes |
+| drawerLockMode | Specifies drawer lock mode. | enum DrawerLockMode {<br/> UNLOCKED,<br/> LOCKED_CLOSED,<br/> LOCKED_OPEN,<br/>} | All | yes |
+| keyboardDismissMode | Whether keyboard should dismiss while dragging drawer. | enum DrawerKeyboardDismissMode {<br/> NONE,<br/> ON_DRAG,<br/>} | All | yes |
+| onDrawerClose | Triggered when drawer closes. | function | All | yes |
+| onDrawerOpen | Triggered when drawer opens. | function | All | yes |
+| onDrawerStateChanged | Triggered when drawer state changes. | function | All | yes |
+| drawerType | Animation type when opening drawer. | enum DrawerType {<br/> FRONT,<br/> BACK,<br/> SLIDE,<br/>} | All | yes |
+| animationSpeed | Animation speed when releasing drag or closing drawer. | number | All | yes |
+| edgeWidth | Distance from content edge where gesture can activate. | number | All | yes |
+| minSwipeDistance | Minimum swipe distance before drawer starts dragging. | number | All | yes |
+| hideStatusBar | Whether to hide status bar when drawer is open. | boolean | All | yes |
+| statusBarAnimation | Animation used when hiding status bar if `hideStatusBar` is `true`. | 'none' \| 'fade' \| 'slide' | All | no |
+| overlayColor | Overlay color on main content while sliding. | string | All | yes |
+| contentContainerStyle | Style of main content container. | ViewStyle | All | yes |
+| drawerContainerStyle | Style of drawer container. | ViewStyle | All | yes |
+| enableTrackpadTwoFingerGesture | Enables two-finger gesture on supported trackpad devices (for example iPad). | boolean | IOS | no |
+| onDrawerSlide | Triggered continuously while manually sliding drawer. | function | All | yes |
+| children | Child component(s). | ReactNode | All | yes |
+| userSelect | Whether text selection is enabled in drawer and context window. | 'none' \| 'auto' \| 'text' | Web | no |
+| activeCursor | Cursor shown while drawer is being dragged. | string | Web | no |
+| mouseButton | Mouse button used to trigger drawer swipe. | number | Web | no |
+| enableContextMenu | Whether right-click context menu is enabled. | boolean | Web | no |
+| openDrawer | Opens the drawer. | interface | All | yes |
+| closeDrawer | Closes the drawer. | interface | All | yes |
 
 ### Swipeable
 
@@ -355,6 +432,42 @@ Properties
 | renderRightActions | method that is expected to return an action panel that is going to be revealed from the right side when user swipes left. | function(progressAnimatedValue: AnimatedInterpolation,<br/>    dragAnimatedValue: AnimatedInterpolation,<br/>    swipeable: Swipeable) | All | yes |
 | containerStyle | style object for the container (Animated.View), for example to override `overflow: 'hidden'`. | StyleProp<ViewStyle> | All | yes |
 | childrenContainerStyle | style object for the children container (Animated.View), for example to apply `flex: 1`. | StyleProp<ViewStyle> | All | yes |
+
+### ReanimatedSwipeable<sup>2.30.1+</sup>
+
+Properties
+| Name | Description | Type | Platform | HarmonyOS Support |
+| --- | --- | --- | --- | --- |
+| children | Child component(s). | ReactNode | All | yes |
+| enabled | Whether the action panel is swipeable. | boolean | All | yes |
+| hitSlop | Allows drag gesture activation in the extended hit area. | number | All | yes |
+| enableTrackpadTwoFingerGesture | Enables two-finger gesture on supported trackpad devices (for example iPad). | boolean | IOS | no |
+| friction | Specifies lag between gesture distance and visual interaction. | number | All | yes |
+| leftThreshold | Minimum right-swipe distance to open panel. | number | All | yes |
+| rightThreshold | Minimum left-swipe distance to open panel. | number | All | yes |
+| dragOffsetFromLeftEdge | Drag distance from left edge. | number | All | yes |
+| dragOffsetFromRightEdge | Drag distance from right edge. | number | All | yes |
+| overshootLeft | Whether panel can overshoot left action width and bounce back on release. | boolean | All | yes |
+| overshootRight | Whether panel can overshoot right action width and bounce back on release. | boolean | All | yes |
+| overshootFriction | Resistance when swiping beyond action panel. Higher values mean stronger resistance. | number | All | yes |
+| onSwipeableOpen | Triggered when action panel is open. | function | All | yes |
+| onSwipeableClose | Triggered when action panel is closed. | function | All | yes |
+| onSwipeableWillOpen | Triggered when open animation starts. | function | All | yes |
+| onSwipeableWillClose | Triggered when close animation starts. | function | All | yes |
+| onSwipeableOpenStartDrag | Triggered when opening drag starts. | function | All | yes |
+| onSwipeableCloseStartDrag | Triggered when closing drag starts. | function | All | yes |
+| renderLeftActions | Left action view renderer. | function | All | yes |
+| renderRightActions | Right action view renderer. | function | All | yes |
+| animationOptions | Animation configuration object. | Record | All | yes |
+| containerStyle | Style for swipeable container. | ViewStyle | All | yes |
+| childrenContainerStyle | Style object for children container. | ViewStyle | All | yes |
+| simultaneousWithExternalGesture | Allows simultaneous recognition with an external gesture. | GestureRef | All | yes |
+| requireExternalGestureToFail | Waits for an external gesture to fail before handling. | GestureRef | All | yes |
+| blocksExternalGesture | Blocks an external gesture from activating. | GestureRef | All | yes |
+| close | Closes the swipeable. | interface | All | yes |
+| openLeft | Opens swipeable from left side. | interface | All | yes |
+| openRight | Opens swipeable from right side. | interface | All | yes |
+| reset | Resets swipeable state to closed. | interface | All | yes |
 
 
 ## Gesture handlers(legacy)
@@ -464,12 +577,42 @@ X coordinate, expressed in points, of the current position of the pointer (finge
 
 Y coordinate, expressed in points, of the current position of the pointer (finger or a leading pointer when there are multiple fingers placed) relative to the window. It is recommended to use absoluteY instead of y in cases when the view attached to the handler can be transformed as an effect of the gesture.
 
-## Known Issues
+### ForceTouchGestureHandler<sup>2.30.1+</sup>
+
+#### ForceTouchGestureHandler Properties<sup>2.30.1+</sup>
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| NAME      | Description                                                                                                                    | TYPE | Required | Platform | HarmonyOS Support |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | -------- | -------- |
+| minForce | Minimum pressure                                       | number | no       | All      | yes      |
+| maxForce | Maximum pressure                        | number | no       | All      | yes      |
+| feedbackOnActivation | Is tactile feedback (vibration) required when the gesture is activated           | boolean | no       | All      | yes      |
+
+#### ForceTouchGestureHandler event data<sup>2.30.1+</sup>
+
+The following is event data specific to ForceTouchGestureHandler.
+
+`force`
+
+Pressure produced by the touch.
+
+## 5. Known Issues
 
 - [ ] statusbaranimation property is not supported due to the fact that Arkts bar only supports fade-in and fade-out animations, and the RN framework status bar animation is not supported. Issue: [issue#55](https://github.com/react-native-oh-library/react-native-harmony-gesture-handler/issues/55)
+- [ ] Legacy issue from 0.82 upstream community upgrade. Issue: [issue#39](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/issues/39)
 
-## Others
+## 6. Others
 
-## License
+- When using the framework release package (`react_native_openharmony_release.har`), because Gesture Handler uses the deviceinfo interface, import `libdeviceinfo_ndk.z.so` in your project CMake config.
+
+```diff
+# CMakeLists.txt
+target_link_libraries(cpplib PUBLIC libace_napi.z.so 
++ libdeviceinfo_ndk.z.so)
+```
+
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-linear-gradient/blob/harmony/LICENSE).
