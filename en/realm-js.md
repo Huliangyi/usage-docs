@@ -244,7 +244,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ### 3.4. Introducing RNRealmPackage Package to ArkTS
 
-Open the `entry/src/main/ets/RNPackagesFactory.ets` file and add the following code:
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
   ...
