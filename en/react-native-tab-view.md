@@ -1,61 +1,62 @@
-> Template Version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-tab-view</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/react-native-tab-view">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20macos%20|%20web%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/react-native-tab-view/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github Address](https://github.com/react-native-oh-library/react-navigation/tree/sig)
+This project is based on [react-native-tab-view](https://github.com/react-navigation/react-navigation/tree/main/packages/react-native-tab-view).
 
-The repository for this third-party library has been migrated to Gitcode, and it now supports direct download from npm. The new package name is: `@react-native-ohos/react-native-tab-view`. The specific version relationships are as follows:
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-tab-view` The version correspondence details are as follows：
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-tab-view | ~4.0.12     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view/releases) | 0.82.* | No | API12+ | 4.0.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tab-view) |
+| @react-native-ohos/react-native-tab-view | ~4.0.12     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view/releases) | 0.77.* | No | API12+ | 4.0.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tab-view) |
+| @react-native-oh-tpl/react-native-tab-view | ~3.5.2  | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77/packages/react-native-tab-view) | 0.72.* | No | API12+ | 3.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-tab-view) |
 
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
-| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
-| 3.5.2  | @react-native-oh-tpl/react-native-tab-view | [Github](https://github.com/react-native-oh-library/react-navigation) | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 |
-| 4.0.11 | @react-native-ohos/react-native-tab-view   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view) | [GitCode Releases]() | 0.77 |
 
-## Installation and Usage
+## 1. Installation and Usage
 
-For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage.md) to install the tgz package.
-
-Navigate to your project directory and enter the following commands:
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
+0.72
 ```bash
-# V3.5.2
 npm install @react-native-oh-tpl/react-native-tab-view
+```
 
-# V4.0.11
+0.77/0.82
+```bash
 npm install @react-native-ohos/react-native-tab-view
 ```
 
-#### **yarn**
+#### yarn
 
+0.72
 ```bash
-# V3.5.2
 yarn add @react-native-oh-tpl/react-native-tab-view
+```
 
-# V4.0.11
+0.77/0.82
+```bash
 yarn add @react-native-ohos/react-native-tab-view
 ```
 
 <!-- tabs:end -->
 
-The following code demonstrates a basic usage scenario of this library:
 
-> [!WARNING] The import library name remains unchanged during use.
+The HarmonyOS implementation of this library depends on the native code from react-native-tab-view. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-```js
+If it is not included, follow the guide provided in [react-native-pager-view docs](https://gitcode.com/OpenHarmony-RN/usage-docs/tree/master/en/react-native-pager-view.md) to add it to your project.
+
+The following code shows the basic use scenario of the repository:
+
+> [!WARNING] The name of the imported repository remains unchanged.
+
+```tsx
+
 import React from "react";
 import { View, Text, Dimensions, StyleSheet } from "react-native";
 import {
@@ -190,49 +191,72 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Manual Link
 
-The HarmonyOS implementation of this library depends on the native code of @react-native-oh-tpl/react-native-pager-view. If this library has already been introduced in the HarmonyOS project, there is no need to introduce it again. You can skip the steps in this chapter and use it directly.
+|                            | Supported Autolink | Supported RN Version |
+|----------------------------|--------------|--------|
+| ~4.0.12                     |  No              | 0.82.*   |
+| ~4.0.12                     |  No              | 0.77.*   |
+| ~3.5.2                      |  No             | 0.72.*   |
 
-If not introduced, please refer to the [Link chapter of the @react-native-oh-tpl/react-native-pager-view documentation](/react-native-pager-view.md#link) for introduction.
+
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "0.82.7"
+  }
+}
+```
 
 ## Tip
 This library relies on the capabilities of react-native-pager-view, which has switched from ArkTS to CAPI. The transition animation function can only take effect normally after enabling the CAPI configuration.
 
 Please modify the configuration in the build function in entry/src/main/ets/pages/index.ets
 ```js
-   RNApp({   
-      rnInstanceConfig: {
-       ...,
-       // enableCAPIArchitecture defaults to false, needs to be changed to true
-       enableCAPIArchitecture: true
-      },
-    ...
-    })
+   RNApp({
+	rnInstanceConfig: {
+		...,
+		// enableCAPIArchitecture defaults to false, needs to be changed to true
+		enableCAPIArchitecture: true
+	},
+	...
+})
 ```
 
-## Constraints and Limitations
+### 2.2. Running
 
-### Compatibility
+Click the `sync` button in the upper right corner.
 
-To use this library, you need to use the correct React-Native and RNOH versions. Additionally, you need to use the matching DevEco Studio and phone ROM.
+Alternatively, run the following instruction on the terminal:
 
-Please check the release version information in the release address of the third-party library: 
+```bash
+cd entry
+ohpm install
+```
 
-| Third-party Version | Release Information                                                                                                | Supported RN Version |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------- |
-| 3.5.2               | [@react-native-oh-tpl/react-native-tab-view Releases](https://github.com/react-native-oh-library/react-navigation/releases/) | 0.72                 |
-| 4.0.11              | [@react-native-ohos/react-native-tab-view Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view)       | 0.77                 |
+Then build and run the code.
+
+## 3. Constraints
+
+### 3.1. Compatibility
 
 This document is verified based on the following versions:
-1. RNOH:0.72.96; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
-2. RNOH:0.77.18; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
 
-## Props
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.2.130 SDK; IDE: DevEco Studio 6.0.2 Release; ROM: 6.0.0.328;
 
-> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for that prop.
+## 4. Properties
 
-> [!TIP] A value of "yes" in the "HarmonyOS Support" column indicates the prop is supported on the HarmonyOS platform; "no" indicates it is not supported; "partially" indicates partial support. The usage method is consistent across platforms, and the effect aligns with that on iOS or Android.
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 **TabView**: Tab view component
 
@@ -291,15 +315,16 @@ This document is verified based on the following versions:
 | layout<sup>4.0.11+</sup> | - | Layout | no | all | yes |
 | options<sup>4.0.11+</sup> | - | Record<string, TabDescriptor<T>> | no | all | yes |
 
-## Known Issues
+## 5. Known Issues
 
 - [x] Resolved: When swiping pages, there is a probability of getting stuck in the middle and not automatically aligning [issue#5](https://github.com/react-native-oh-library/react-navigation/issues/5)
 - [ ] The bounces property in TabBar does not take effect and cannot achieve the scroll bounce effect [issue#34](https://github.com/react-native-oh-library/react-navigation/issues/34)
 
-## Others
+## 6. Others
+
 
 - The pressColor property in TabBar does not take effect and cannot change color on press. The pressColor property is specifically designed for the Android platform. This property is passed directly in PlatformPressable. On IOS, the pressColor property has no direct corresponding implementation; IOS uses a different mechanism to handle touch feedback.
 
-## License
+## 7. License
 
-This project is based on [The MIT License (MIT)](https://github.com/react-navigation/react-navigation/blob/main/packages/react-native-tab-view/LICENSE). Feel free to enjoy and participate in open source.
+This project is licensed under [The MIT License (MIT)](https://github.com/react-navigation/react-navigation/blob/main/packages/react-native-tab-view/LICENSE).
