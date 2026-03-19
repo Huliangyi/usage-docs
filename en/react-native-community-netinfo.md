@@ -1,28 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/netinfo</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-netinfo/react-native-netinfo">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20macos%20|%20windows%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-netinfo/react-native-netinfo/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-netinfo)
+This project is based on [@react-native-community/netinfo](https://github.com/react-native-netinfo/react-native-netinfo)
 
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/netinfo`, After introducing the new version of the third-party library, The version correspondence details are as follows:
 
-| Version                    | Package Name                 | Repository                                                   | Release                                                      | Supported RN Version |
-| -------------------------- | ---------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------------------- |
-| <= 11.1.0-0.0.8@deprecated | @react-native-oh-tpl/netinfo | [Github(deprecated)](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-netinfo) | [Github Releases(deprecated)](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-netinfo%2Freleases) | 0.72                 |
-| 11.1.0                     | @react-native-ohos/netinfo   | [Github](https://github.com/react-native-oh-library/react-native-netinfo) | [Github Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72                 |
-| 11.4.2                     | @react-native-ohos/netinfo   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo) | [GitCode Releases]()                                         | 0.77                 |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/netinfo | 11.5.0    | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.82 | yes | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) | 
+| @react-native-ohos/netinfo | 11.4.2    | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.77 | no | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) | 
+| @react-native-ohos/netinfo | 11.1.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72 | yes | API12+ | 11.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) | 
+| @react-native-oh-tpl/netinfo | <= 11.1.0-0.0.8@deprecated    | [Github Releases(deprecated)](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Freact-native-oh-library%2Freact-native-netinfo%2Freleases) | 0.72 | no | API12+ | 11.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |                                         | 0.77                 |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -77,25 +70,41 @@ const App = () => {
 export default App;
 ```
 
-## Link
+## 2. Manual Link
 
-Version >= @react-native-ohos/netinfo@11.1.1 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|------------------|-----------|
+| 11.5.0                               |  Yes             |  0.82     |
+| 11.4.2                               |  No              |  0.77     |
+| 11.1.1                               |  Yes             |  0.72     |
+| <= 11.1.0-0.0.8@deprecated           |  No              |  0.72     |
+
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -128,7 +137,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNCNetInfoPackage
+### 2.3. Configuring CMakeLists and Introducing RNCNetInfoPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -189,7 +198,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing NetInfoPackage to ArkTS
+### 2.4. Introducing NetInfoPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -205,8 +214,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5. Running
+### 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -219,9 +229,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 Verified in the following version:
 
@@ -229,7 +239,7 @@ RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200
 
 RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK;IDE: DevEco Studio  6.0.0.868;ROM:6.0.0.112;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -300,7 +310,7 @@ RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK;IDE: DevEco Studio  6.0.0.868;RO
 |-------------------------|-------------------------------------------------------------------------------------------------------------|:-------:|:--------:|:-----------:|:-----------------:|
 | `isConnectionExpensive` | If the network connection is considered "expensive". <br/>This could be in either energy or monetary terms. | boolean |   yes    | iOS Android |        yes        |
 
-## Static Methods
+## 5. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -314,13 +324,13 @@ RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK;IDE: DevEco Studio  6.0.0.868;RO
 | `useNetInfo()`         | A React Hook which can be used to get access to the latest state from the global instance. <br/>It returns a hook with the NetInfoState type.                                                                                                                                                                                                                                             | function |   yes    | iOS Android |        yes        |
 | `useNetInfoInstance()` | A React Hook which can be used to create and manage an isolated instance of a network manager class. <br/>It returns a refresh function and the current NetInfoState.                                                                                                                                                                                                                     | function |   yes    | iOS Android |        yes        |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] bluetooth接口属性未适配: [issue#14](https://github.com/react-native-oh-library/react-native-netinfo/issues/14)
 - [ ] wimax接口属性未适配: [issue#15](https://github.com/react-native-oh-library/react-native-netinfo/issues/15)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-netinfo/react-native-netinfo/blob/master/LICENSE).
