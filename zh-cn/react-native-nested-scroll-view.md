@@ -1,16 +1,17 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-nested-scroll-view</code> </h1>
 </p>
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
-| 9.0.0 | @react-native-oh-tpl/react-native-nested-scroll-view  | [Github](https://github.com/react-native-oh-library/react-native-nested-scroll-view) | [Github Releases](https://github.com/react-native-oh-library/react-native-nested-scroll-view/releases) | 0.72  |
-| 9.1.0 | @react-native-ohos/react-native-nested-scroll-view  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view/releases) | 0.77  |
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-nested-scroll-view Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-## 安装与使用
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-nested-scroll-view | ~9.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-nested-scroll-view/releases) | 0.77/0.82 | 否 | API12+ | 9.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-nested-scroll-view?activeTab=versions) |
+| @react-native-oh-tpl/react-native-nested-scroll-view | ~9.0.0-0.0.2    | [Github Releases](https://github.com/react-native-oh-library/react-native-nested-scroll-view/releases) | 0.72 | 否 | API12+ | 9.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-nested-scroll-view?activeTab=versions) |
+
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -21,7 +22,7 @@
 ```bash
 # 0.72
 npm install @react-native-oh-tpl/react-native-nested-scroll-view
-# 0.77
+# 0.77/0.82
 npm install @react-native-ohos/react-native-nested-scroll-view
 ```
 
@@ -30,7 +31,7 @@ npm install @react-native-ohos/react-native-nested-scroll-view
 ```bash
 # 0.72
 yarn add @react-native-oh-tpl/react-native-nested-scroll-view
-# 0.77
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-nested-scroll-view
 ```
 
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
 export default NestedScrollViewExample;
 ```
 
-### 运行
+### 2. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -108,16 +109,16 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 本文档内容基于以下版本验证通过：
 1. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Canary3 SP2; IDE: DevEco Studio: 5.0.3.300; ROM：3.0.0.22(Canary3);
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-
-## 属性
+## 4. 属性
 
 Android的ScrollView并不支持像iOS的ScrollView那样的嵌套滚动，在React Native中直接使用原生的ScrollView实现嵌套滚动时，会出现一些滚动上的问题，例如嵌套滚动不流畅或无法正确响应滚动事件等，因此Android使用react-native-nested-scroll-view来解决嵌套滚动的问题；而iOS使用的是React Native中的ScrollView来实现嵌套滚动，HarmonyOS与iOS保持一致，接受所有[React Native ScrollView](https://reactnative.dev/docs/scrollview#props) 组件的Props
 
@@ -154,7 +155,7 @@ Android的ScrollView并不支持像iOS的ScrollView那样的嵌套滚动，在Re
 | refreshControl  | 用于为 ScrollView 提供下拉刷新功能。只能用于垂直视图，即horizontal不能为true | React. Element<any>  | no | Android/IOS | yes               |
 
 
-## API
+## 5. API
 
 Android的ScrollView并不支持像iOS的ScrollView那样的嵌套滚动，在React Native中直接使用原生的ScrollView实现嵌套滚动时，会出现一些滚动上的问题，例如嵌套滚动不流畅或无法正确响应滚动事件等，因此Android使用react-native-nested-scroll-view来解决嵌套滚动的问题；而iOS使用的是React Native中的ScrollView来实现嵌套滚动，HarmonyOS与iOS保持一致，接受所有[React Native ScrollView](https://reactnative.dev/docs/scrollview#methods) 组件的Methods
 
@@ -169,10 +170,10 @@ Android的ScrollView并不支持像iOS的ScrollView那样的嵌套滚动，在Re
 | flashScrollIndicators  | 该方法用于显示滚动指示器，通常在需要提醒用户可以滚动时使用。| function  | no       | Android/IOS  | yes                |
 
 
-## 遗留问题
+## 6. 遗留问题
 
-## 其他
+## 7. 其他
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/cesardeazevedo/react-native-nested-scroll-view/blob/master/LICENSE) ，请自由地享受和参与开源。
