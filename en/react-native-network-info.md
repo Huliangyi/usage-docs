@@ -1,45 +1,33 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-network-info</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/pusherman/react-native-network-info">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/pusherman/react-native-network-info/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-network-info)
+This project is based on [react-native-network-info](https://github.com/cwilsn/react-native-network-info)。
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-network-info`.The version correspondence details are as follows：
 
-Find the matching version information in the release address of a third-party library:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-network-info | ~ 5.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-network-info/releases) | 0.82.* | Yes | API12+ | 5.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-network-info) | 
+| @react-native-ohos/react-native-network-info | ~ 5.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-network-info/releases) | 0.77.* | No | API12+ | 5.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-network-info) | 
+| @react-native-ohos/react-native-network-info | ~ 5.2.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-network-info/releases) | 0.72.* | Yes | API12+ | 5.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-network-info) | 
+| @react-native-oh-tpl/react-native-network-info | <= 5.2.1-0.0.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-network-info/releases) | 0.72.* | No | API12+ | 5.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-network-info) | 
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 5.2.1-0.0.1@deprecated     | [@react-native-oh-tpl/react-native-network-info Releases(deprecated)](https://github.com/react-native-oh-library/react-native-network-info/releases) | 0.72       |
-| 5.2.2                | [@react-native-ohos/react-native-network-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-network-info/releases) | 0.72       |
-| 5.3.0                | [@react-native-ohos/react-native-network-info Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-network-info/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
-
-
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-network-info
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/react-native-network-info
@@ -51,7 +39,8 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-```js
+```tsx
+
 import React, {useState} from 'react';
 import {
   View,
@@ -160,40 +149,44 @@ const styles = StyleSheet.create({
 
 ```
 
-## Use Codegen
+## 2. Manual Link
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
+|                           | Supported Autolink |Supported RN Version|
+|---------------------------|-----------------------|------------|
+| ~5.4.0                    | Yes                   |  0.82   |
+| ~5.3.0                    | No                    |  0.77     |
+| ~5.2.2                    | Yes                   |  0.72     |
+| <= 5.2.1-0.0.1@deprecated | No                    |  0.72     |
 
-## Link
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-|                                      | Is supported autolink | Supported RN Ve
-|--------------------------------------|------------------|------------|
-| ~5.3.0                               |  No              |  0.77     |
-| ~5.2.2                               |  Yes             |  0.72     |
-| <= 5.2.1-0.0.1@deprecated            |  No              |  0.72     |
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
     "@rnoh/react-native-openharmony" : "./react_native_openharmony"
   }
 }
 ```
 
-### 2.  Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code。
 
 Method 1 (recommended): Use the HAR file.
 
@@ -221,60 +214,44 @@ Method 2: Directly link to the source code.
 
 > [!TIP] or details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configure CMakeLists and Introduce RNOrientationPackage
+### 2.3. Configuring CMakeLists and Introducing NetworkInfoPackage
 
 > If you are using version <= 5.2.1-0.0.1, please skip this chapter.
 
-Open `entry/src/main/cpp/CMakeLists.txt`，Add：  
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-network-info/src/main/cpp" ./rn_network_info)
 # RNOH_END: manual_package_linking_1
 
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_network_info)
 # RNOH_END: manual_package_linking_2
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp`，Add：
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
 #include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
+#include "generated/RNOHGeneratedPackage.h"
 + #include "NetworkInfoPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-      std::make_shared<SamplePackage>(ctx),
+      std::make_shared<RNOHGeneratedPackage>(ctx),
 +     std::make_shared<NetworkInfoPackage>(ctx),
     };
 }
 ```
 
-### 4. In ArkTs, Introduce RNNetworkInfoPackage
+### 2.4. Introducing RNNetworkInfoPackage to ArkTS
 
-Open `entry/src/main/ets/RNPackagesFactory.ts`，Add：
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
   ...
@@ -288,7 +265,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+### 2.5.Running
 
 Click the `sync` button in the upper right corner.
 
@@ -301,19 +278,18 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-### Permission Requirements
+### 3.2. Permission Requirements
 
 Add permissions for WiFi and network information in the module.json5 file under the entry directory.
 
@@ -331,7 +307,7 @@ Open the `entry/src/main/module.json5` file and add the following code:
 ]
 ```
 
-## Static Methods
+## 4. Static Methods
 
 > [!TIP]The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -348,10 +324,10 @@ Open the `entry/src/main/module.json5` file and add the following code:
 | getGatewayIPAddress | Get Default Gateway IP                              | Function | no       | All      | yes               |
 | getFrequency        | Get frequency                                       | Function | no       | Android  | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/pusherman/react-native-network-info/blob/master/LICENSE).
