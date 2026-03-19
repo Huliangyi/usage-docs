@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-gesture-handler</code> </h1>
@@ -8,13 +8,14 @@
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-gesture-handler`，具体版本所属关系如下：
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |Support RN version    |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ----------------               |
-| <= 2.14.17@deprecated | @react-native-oh-tpl/react-native-gesture-handler | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler/releases) |0.72|
-| 2.14.18                       | @react-native-ohos/react-native-gesture-handler       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases) |0.72|
-|  2.23.2                         | @react-native-ohos/react-native-gesture-handler       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases) |0.77|
+|三方库名称| 三方库版本 | 发布信息 | 支持RN版本 |Autolink|编译API版本|社区基线版本|npm地址|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/react-native-gesture-handler| 2.30.1 | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | 0.82       |否|API12+|2.30.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-gesture-handler)|
+|@react-native-ohos/react-native-gesture-handler| 2.23.2 | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | 0.77       |否|API12+|2.25.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-gesture-handler)|
+|@react-native-ohos/react-native-gesture-handler| 2.14.18 | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler) | 0.72       |是|API12+|2.14.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-gesture-handler)|
+|@react-native-oh-tpl/react-native-gesture-handler| <= 2.14.17@deprecated | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-gesture-handler) | 0.72       | 否|API12+| 2.12.1 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-gesture-handler)|
 
-## 安装与使用
+## 1. 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-gesture-handler Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -100,22 +101,23 @@ export default function App() {
 }
 ```
 
-## 使用Codegen
+## 2. Link
 
-Version > @react-native-ohos/react-native-gesture-handler@2.14.18，已适配codegen-lib生成桥接代码。
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|-----------------|------------|
+| 2.30.1                        |  No              |  0.82     |
+| 2.23.2                         |  No              |  0.77     |
+| 2.14.18                       |  Yes             |  0.72     |
+| <= 2.14.17@deprecated |  No              |  0.72     |
 
-本库未带rc.x的版本号是已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-## Link
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
 
-Version >= @react-native-ohos/react-native-gesture-handler@2.14.18，已支持 Autolink，无需手动配置，目前只支持72框架。
-Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-Version <= @react-native-oh-tpl/react-native-gesture-handler@2.14.17@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -126,7 +128,7 @@ Version <= @react-native-oh-tpl/react-native-gesture-handler@2.14.17@deprecated 
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 > [!TIP] 引入原生代码之前请确认IDE版本，5.0.3.810及其之后的版本需要在harmony工程中的hvigor-config.json5文件中新增如下配置以解决路径过长导致的编译报错问题
 
@@ -167,7 +169,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 GestureHandlerPackage
+### 2.3. 配置 CMakeLists 和引入 GestureHandlerPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -176,7 +178,7 @@ project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 set(LOG_VERBOSITY_LEVEL 1)
@@ -224,7 +226,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 Gesture Handler Package
+### 2.4. 在 ArkTs 侧引入 Gesture Handler Package
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -239,7 +241,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5.运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -252,14 +254,17 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
 本文档内容基于以下版本验证通过：
 
 1. RNOH：0.72.33; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
 2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
+
+## 4. 属性
 
 ## Gestures
 
@@ -319,6 +324,43 @@ ReactButton 属性
 | ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- |
 | underlayColor | 按钮处于激活态时会被调暗的背景色。 | Color | All   | yes   |
 
+
+
+RawButton 属性<sup>2.30.1+</sup>
+
+| Name          | Description                        | Type  | Platform | HarmonyOS Support |
+| ------------- | ---------------------------------- | ----- | -------- | ----------------- |
+| exclusive | 定义是否可以同时按下多个按钮。默认情况下设置为“真”。 | boolean | All      | yes               |
+| style | 额外样式对象。 | ViewStyle | All      | yes               |
+| onLayout | 布局更改时被调用。 | function | All      | yes               |
+| rippleColor | 水波纹颜色。 | number | All      | NO             |
+| rippleRadius | 水波纹半径。 | number | All      | NO             |
+| borderless | 设置水波纹扩散效果是否超出组件本身边界。 | boolean | All      | NO             |
+| touchSoundDisabled | 是否点击按钮声音反馈。 | boolean | All      | NO             |
+| foreground | 设置水波纹是否为前景扩散。 | boolean | All      | NO             |
+
+
+
+Pressable 属性<sup>2.30.1+</sup>
+
+| Name                            | Description                                          | Type      | Platform | HarmonyOS Support |
+| ------------------------------- | ---------------------------------------------------- | --------- | -------- | ----------------- |
+| children                        | 设置子组件 | ReactNode | All      | yes               |
+| cancelable                      | 设置按压事件是否被外部滚动事件所打断，默认为打断               | boolean | All      | yes               |
+| delayLongPress                  | 设置触发长按事件的时间限制                      | number | All      | yes               |
+| disabled                        | 是否禁用按压操作。                                | boolean | All      | yes             |
+| hitSlop                         | 在此视野之外的其他区域中，若检测到有压力存在，则会触发事件。           | number    | All      | yes             |
+| pressRetentionOffset            | 在按下后允许手指移动的偏移量 | number | All      | yes             |
+| style                           | 在按下状态时设置样式                     | ViewStyle | All      | yes             |
+| simultaneousWithExternalGesture | 设置手势与之同时响应                 | GestureRef | All      | yes             |
+| requireExternalGestureToFail | 等待外部手势响应失败后响应按压事件          | GestureRef | All      | yes             |
+| blocksExternalGesture | 阻止外部手势响应                   | GestureRef | All      | yes             |
+| dimensionsAfterResize<sup>deprecated</sup> | 更新布局信息，此属性已不再使用，并将在未来被移除。  | boolean   | All      | no              |
+| onPress | 当检测到单次点击手势时会触发此事件。         | function | All      | yes             |
+| onPressIn | 当触摸操作在“onPress”事件之前被触发时会调用此方法。 | function | All      | yes             |
+| onPressOut | 当触摸操作在“onPress”事件之前被释放时触发此事件。 | function | All      | yes             |
+| onLongPress | 当检测到长按手势时会调用此函数。           | function | All      | yes             |
+
 ### Drawer Layout
 
 属性
@@ -335,6 +377,42 @@ ReactButton 属性
 | ondrawerslide | 抽屉因触摸事件滑动打开时调用。 | function | All   | yes   |
 | ondrawerstatechanged | 抽屉状态变化时调用。 | function | All   | yes   |
 | children | 默认渲染并被抽屉包裹的子组件。 | component\| function | All   | yes   |
+
+
+### ReanimatedDrawerLayout<sup>2.30.1+</sup>
+
+属性
+| Name | Description                                                                                  | Type                             | Platform | HarmonyOS Support |
+| ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- |
+| renderNavigationView | 用于渲染抽屉内容                             | function | All | yes |
+| drawerPosition | 确定抽屉将从哪个方向开启。 | DrawerPosition {<br/>  LEFT,<br/>  RIGHT,<br/>} | All   | yes   |
+| drawerWidth | 抽屉的宽度。 | number | All   | yes   |
+| drawerWidth | 抽屉的宽度。 | number | All   | yes   |
+| drawerWidth | 抽屉的宽度。 | number | All   | yes   |
+| drawerBackgroundColor | 抽屉的背景颜色。 | string | All   | yes   |
+| drawerLockMode | 指定抽屉的锁定模式。 | enum DrawerLockMode {<br/>  UNLOCKED,<br/>  LOCKED_CLOSED,<br/>  LOCKED_OPEN,<br/>} | All   | yes   |
+| keyboardDismissMode | 设置在拖动抽屉时是否应关闭系统键盘。 | enum DrawerKeyboardDismissMode {<br/>  NONE,<br/>  ON_DRAG,<br/>} | All   | yes   |
+| onDrawerClose | 当抽屉关闭时触发此事件。 | function | All   | yes   |
+| onDrawerOpen | 当抽屉打开时触发此事件。 | function | All   | yes   |
+| onDrawerStateChanged | 当抽屉的状态发生变化时触发此事件。 | function | All   | yes   |
+| drawerType | 当打开抽屉时将播放的动画类型。 | enum DrawerType {<br/>  FRONT,<br/>  BACK,<br/>  SLIDE,<br/>} | All   | yes   |
+| animationSpeed | 当拖拽松开或关闭抽屉时所播放的动画速度。 | number | All   | yes   |
+| edgeWidth | 设置手指在距离内容视图边缘多远的位置时才会被激活。 | number | All   | yes   |
+| minSwipeDistance | 在抽屉开始被拖动之前，最小滑动距离为多少。 | number | All   | yes   |
+| hideStatusBar | 设置当抽屉在处于打开状态时是否隐藏状态栏 | boolean | All   | yes   |
+| statusBarAnimation | 在 hideStatusBar 为 true 时，设置隐藏状态栏时的动画效果 | 'none' \| 'fade' \|'slide' | All   | no |
+| overlayColor | 滑动抽屉时，主体内容的遮罩颜色 | string | All   | yes   |
+| contentContainerStyle | 主体内容区域的样式 | ViewStyle | All   | yes   |
+| drawerContainerStyle | 抽屉内容区域的样式 | ViewStyle | All   | yes   |
+| enableTrackpadTwoFingerGesture | 在支持的设备（例如带有触摸板的 iPad）上支持双指操作。 | boolean | IOS | no |
+| onDrawerSlide | 当手动滑动抽屉在滑动过程中触发此事件 | function | All   | yes   |
+| children | 设置子组件 | ReactNode | All   | yes   |
+| userSelect | 设置是否允许对抽屉内部及上下文窗口内的文本进行选择。 | 'none' \| 'auto' \| 'text' | Web | no |
+| activeCursor | 当抽屉被拖动时，设置显示的光标图标。 | string | Web | no |
+| mouseButton | 设置哪个鼠标按键可以触发抽屉滑动。 | number | Web | no |
+| enableContextMenu | 控制按钮是否允许触发右键菜单（上下文菜单） | boolean | Web | no |
+| openDrawer | 打开抽屉 | 接口 | All   | yes   |
+| closeDrawer | 关闭抽屉 | 接口 | All   | yes   |
 
 ### Swipeable
 
@@ -357,6 +435,42 @@ ReactButton 属性
 | renderRightActions | 用于返回右侧动作面板的渲染方法（向左滑动时显露）。 | function(progressAnimatedValue: AnimatedInterpolation,<br/>    dragAnimatedValue: AnimatedInterpolation,<br/>    swipeable: Swipeable) | All | yes |
 | containerStyle | 容器（Animated.View）的样式对象，例如覆盖 `overflow: 'hidden'`。 | StyleProp<ViewStyle> | All | yes |
 | childrenContainerStyle | 子容器（Animated.View）的样式对象，例如应用 `flex: 1`。 | StyleProp<ViewStyle> | All | yes |
+
+### ReanimatedSwipeable<sup>2.30.1+</sup>
+
+属性
+| Name | Description                                                                                  | Type                             | Platform | HarmonyOS Support |
+| ---------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- |
+| children | 设置子组件 | ReactNode | All | yes |
+| enabled | 设置操作面板是否可滑动 | boolean | All | yes |
+| hitSlop | 在此视野之外的其他区域中，若检测到有拖拽手势，也会拖动滑块。 | number | All | yes |
+| enableTrackpadTwoFingerGesture | 在支持的设备（例如带有触摸板的 iPad）上支持双指操作。 | boolean            | IOS | no |
+| friction | 指定了视觉交互相对于手势距离的延迟程度。 | number | All | yes |
+| leftThreshold | 设置滑动面板向右侧滑动最小值才能打开面板 | number | All | yes |
+| rightThreshold | 设置滑动面板向左侧滑动最小值才能打开面板 | number | All | yes |
+| dragOffsetFromLeftEdge | 滑动面板从左侧边缘拖动的距离。 | number                   | All | yes |
+| dragOffsetFromRightEdge | 滑动面板从右侧边缘拖动的距离。 | number | All | yes |
+| overshootLeft | 可滑动面板是否能够超出左侧操作面板的宽度，然后松手回弹。 | boolean | All | yes |
+| overshootRight | 可滑动面板是否能够超出右侧操作面板的宽度，然后松手回弹。 | boolean | All | yes |
+| overshootFriction | 滑动超出操作面板后阻力大小设置，当值越大时，滑动超出操作面板后滑动阻力就越大 | number | All | yes |
+| onSwipeableOpen | 当操作面板打开后触发此事件。 | function | All | yes |
+| onSwipeableClose | 当操作面板关闭后触发此事件。 | function | All | yes |
+| onSwipeableWillOpen | 当操作面板在打开（无论是向右还是向左）开始进行动画效果时触发此事件。 | function | All | yes |
+| onSwipeableWillClose | 当操作面板在关闭开始动画时触发此事件。 | function   | All | yes |
+| onSwipeableOpenStartDrag | 当操作面板开始被拖动打开时触发此事件。 | function | All | yes |
+| onSwipeableCloseStartDrag | 当操作面板开始被拖动关闭时触发此事件。 | function | All | yes |
+| renderLeftActions | 左侧按钮视图 | function | All | yes |
+| renderRightActions | 右侧按钮视图 | function | All | yes |
+| animationOptions | 动画配置参数 | Record | All | yes |
+| containerStyle | 滑块区域的样式设置 | ViewStyle | All | yes |
+| childrenContainerStyle | 用于子容器的样式对象 | ViewStyle | All | yes |
+| simultaneousWithExternalGesture | 设置手势与之同时响应 | GestureRef | All | yes |
+| requireExternalGestureToFail | 等待外部手势响应失败后响应按压事件 | GestureRef | All | yes |
+| blocksExternalGesture | 阻止外部手势响应 | GestureRef | All | yes |
+| close | 关闭滑块 | 接口 | All | yes |
+| openLeft | 滑块从左侧打开 | 接口 | All | yes |
+| openRight | 滑块从右侧打开 | 接口 | All | yes |
+| reset | 重置滑块状态到关闭状态 | 接口 | All | yes |
 
 
 ## Gesture handlers(legacy)
@@ -466,11 +580,36 @@ ReactButton 属性
 
 指针（单指或多指的主指）相对于窗口的当前 Y 坐标，单位为 point。若手势会导致视图变换，推荐使用 absoluteY 而不是 y。
 
-## 遗留问题
+### ForceTouchGestureHandler<sup>2.30.1+</sup>
+
+#### ForceTouchGestureHandler属性<sup>2.30.1+</sup>
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| NAME      | Description                                                                                                                    | TYPE | Required | Platform | HarmonyOS Support |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | -------- | -------- |
+| minPointers   | 处理器激活前需要放置的最少手指数量。                                           | number | no       | All      | yes      |
+| maxDurationMs | 手指触摸后必须在多快时间内抬起的最大时长（毫秒）。                            | number | no       | All      | yes      |
+| maxDelayMs    | 在需要多次点击时，两次点击之间允许经过的最大时间（毫秒）。                            | number | no       | All      | yes      |
+| maxDeltaX     | 点击手势期间手指在 X 轴允许移动的最大距离（point）。 | number | no       | All      | yes      |
+| maxDeltaY     | 点击手势期间手指在 Y 轴允许移动的最大距离（point）。 | number | no       | All      | yes      |
+| maxDist       | 点击手势期间手指允许移动的最大距离（point）。                  | number | no       | All      | yes      |
+
+#### ForceTouchGestureHandler事件数据<sup>2.30.1+</sup>
+
+以下是 ForceTouchGestureHandler 特有的事件数据。
+
+`force`
+
+触碰带来的压力。
+
+## 5. 遗留问题
 
 - [ ] statusbaranimation属性由于Arkts bar 只有淡出淡入动画和RN框架状态栏动画不支持，该功能暂不支持，问题: [issue#55](https://github.com/react-native-oh-library/react-native-harmony-gesture-handler/issues/55)
+- [ ] 0.82上游社区升级遗留问题，问题: [issue#39](https://gitcode.com/openharmony-sig/rntpc_react-native-gesture-handler/issues/39)
 
-## 其他
+## 6. 其他
 
 - 当使用框架 release 包时（react_native_openharmony_release.har），因为手势库用到了 deviceinfo 接口，需要在工程的 cmake 配置导入libdeviceinfo_ndk.z.so
 ```diff
@@ -478,6 +617,6 @@ ReactButton 属性
 target_link_libraries(cpplib PUBLIC libace_napi.z.so 
 + libdeviceinfo_ndk.z.so)
 ```
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-linear-gradient/blob/harmony/LICENSE) ，请自由地享受和参与开源。
