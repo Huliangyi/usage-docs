@@ -25,6 +25,7 @@
 | <=4.1.7-0.0.2@deprecated | [@react-native-oh-tpl/react-native-udp Releases(deprecated)](https://github.com/react-native-oh-library/react-native-udp/releases) | 0.72       |
 | 4.1.8             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.72       |
 | 4.2.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.77       |
+| 4.3.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.82       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -172,6 +173,7 @@ export default App;
 
 |                           | 是否支持autolink | RN框架版本 |
 |---------------------------|-----------------|------------|
+| ~4.3.0                    |  Yes             |  0.82     |
 | ~4.2.0                    |  No              |  0.77     |
 | ~4.1.8                    |  Yes             |  0.72     |
 | <= 4.1.7-0.0.2@deprecated |  No              |  0.72     |
@@ -340,14 +342,14 @@ ohpm install
 
 | Name           | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
 | -------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| createSocket   | Creates a Socket object.                                     | Function | false    | Android/iOS | yes               |
-| close          | Close the underlying socket and stop listening for data on it. If a callback is provided.                                     | Function | false    | Android/iOS | yes               |
-| bind           | For UDP sockets, causes the `UdpSocket` to listen for datagram messages on a named `port`. | Function | false    | Android/iOS | yes               |
-| send           | Broadcasts a datagram on the socket.                         | Function | false    | Android/iOS | yes               |
-| address        | Returns an object containing the address information for a socket. | Function | false    | Android/iOS | yes               |
-| setBroadcast   | Sets or clears the `SO_BROADCAST` socket option.             | Function | false    | Android/iOS | yes               |
-| addMembership  | Tells the kernel to join a multicast group at the given `multicastAddress` and `multicastInterface` using the `IP_ADD_MEMBERSHIP` socket option. | Function | false    | Android/iOS | yes               |
-| dropMembership | Instructs the kernel to leave a multicast group at `multicastAddress` using the `IP_DROP_MEMBERSHIP` socket option. | Function | false    | Android/iOS | yes               |
+| createSocket   | 创建一个套接字对象。                                     | Function | false    | Android/iOS | yes               |
+| close          | 关闭底层套接字，并停止监听其上的数据。如果提供了回调函数，则在关闭完成后调用。                                     | Function | false    | Android/iOS | yes               |
+| bind           | 对于UDP套接字，使其在指定端口上监听数据报消息。 | Function | false    | Android/iOS | yes               |
+| send           | 在该套接字上发送（广播）一个数据报。                         | Function | false    | Android/iOS | yes               |
+| address        | 返回一个对象，包含该套接字的地址信息。 | Function | false    | Android/iOS | yes               |
+| setBroadcast   | 设置或清除SO_BROADCAST套接字选项。             | Function | false    | Android/iOS | yes               |
+| addMembership  | 通过IP_ADD_MEMBERSHIP套接字选项，通知内核加入指定的多播组（multicastAddress 和 multicastInterface）。 | Function | false    | Android/iOS | yes               |
+| dropMembership | 通过IP_DROP_MEMBERSHIP套接字选项，通知内核离开指定的多播组（multicastAddress）。 | Function | false    | Android/iOS | yes               |
 
 
 
