@@ -1,51 +1,34 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-tab-view</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/react-native-tab-view">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20macos%20|%20web%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/react-native-tab-view/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-navigation/tree/sig)
+本项目基于 [react-native-tab-view](https://github.com/react-navigation/react-navigation/tree/main/packages/react-native-tab-view) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-tab-view`，具体版本所属关系如下：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-tab-view` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-tab-view | 4.0.12     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view/releases) | 0.82 | 否 | API12+ | 4.0.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tab-view) |
+| @react-native-ohos/react-native-tab-view | 4.0.12     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view/releases) | 0.77 | 否 | API12+ | 4.0.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tab-view) |
+| @react-native-oh-tpl/react-native-tab-view | 3.5.2  | [Github Releases](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/react-native-tab-view) | 0.72 | 否 | API12+ | 3.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-tab-view) |
 
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
-| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
-| 3.5.2  | @react-native-oh-tpl/react-native-tab-view | [Github](https://github.com/react-native-oh-library/react-navigation) | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 |
-| 4.0.11 | @react-native-ohos/react-native-tab-view   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/master/packages/react-native-tab-view) | [GitCode Releases]() | 0.77 |
 
-## 安装与使用
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
-# V3.5.2
-npm install @react-native-oh-tpl/react-native-tab-view
-
-# V4.0.11
 npm install @react-native-ohos/react-native-tab-view
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
-# V3.5.2
-yarn add @react-native-oh-tpl/react-native-tab-view
-
-# V4.0.11
 yarn add @react-native-ohos/react-native-tab-view
 ```
 
@@ -55,7 +38,7 @@ yarn add @react-native-ohos/react-native-tab-view
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```tsx
 import React from "react";
 import { View, Text, Dimensions, StyleSheet } from "react-native";
 import {
@@ -190,11 +173,27 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-pager-view 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+|                            | 是否支持autolink | RN框架版本 |
+|----------------------------|--------------|--------|
+| 4.0.12                     |  No              | 0.82   |
+| 4.0.12                     |  No              | 0.77   |
+| 3.5.2                      |  No             | 0.72   |
 
-如未引入请参照[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/react-native-pager-view.md#link)进行引入
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony"
+  }
+}
+```
 
 ## Tip
 本库依赖react-native-pager-view的能力，react-native-pager-view的能力已从ArkTS切换至CAPI。开启CAPI配置后过渡动画功能才能正常生效。
@@ -211,18 +210,31 @@ const styles = StyleSheet.create({
     })
 ```
 
-## 约束与限制
+### 2.2. 运行
 
-### 兼容性
+点击右上角的 `sync` 按钮
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+或者在命令行终端执行：
 
-在以下版本验证通过：
+```bash
+cd entry
+ohpm install
+```
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
+然后编译、运行即可。
 
-## 属性
+## 3. 约束与限制
+
+### 3.1. 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.2.130 SDK; IDE: DevEco Studio 6.0.2 Release; ROM: 6.0.0.328;
+
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -282,15 +294,16 @@ const styles = StyleSheet.create({
 | direction<sup>4.0.11+</sup>                            | 布局的书写方向                                                | LocaleDirection                  | no       | all      | yes               |
 | layout<sup>4.0.11+</sup>                               | -                                                            | Layout                           | no       | all      | yes               |
 | options<sup>4.0.11+</sup>                              | -                                                            | Record<string, TabDescriptor<T>> | no       | all      | yes               |
-## 遗留问题
+
+## 5. 遗留问题
 
 - [x] 已解决： 页面滑动时，有概率卡在中间，无法自动回正[issue#5](https://github.com/react-native-oh-library/react-navigation/issues/5)
 - [ ] TabBar中的bounces属性，不生效，无法实现滚动回弹效果[issue#34](https://github.com/react-native-oh-library/react-navigation/issues/34)
 
-## 其他
+## 6. 其他
 
 - TabBar中的pressColor属性，不生效，无法实现按下更改颜色。 pressColor属性，是专门为Android平台设计的，这个属性在PlatformPressable中直接传递，在IOS上，pressColor属性没有直接对应的实现，IOS使用不同的机制来处理触摸反馈。
 
-## 开源协议
+## 7. 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-navigation/react-navigation/blob/main/packages/react-native-tab-view/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-navigation/blob/sig/packages/react-native-tab-view/LICENSE) ，请自由地享受和参与开源。
