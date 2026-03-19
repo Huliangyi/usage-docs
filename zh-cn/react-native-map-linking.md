@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-map-linking</code> </h1>
@@ -6,13 +6,12 @@
 
 本项目基于 [react-native-map-linking@1.0.1](https://github.com/starlight36/react-native-map-linking) 开发。
 
-该第三方库的仓库已迁移至 GitCode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-map-linking`，具体版本所属关系如下：
+ 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-map-linking Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-| Version                   | Package Name                                  | Repository                                                                                | Release                                                                                                     | RN version |
-| ------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------- |
-| 1.0.4 | @react-native-ohos/react-native-map-linking | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases) | 0.72 |
-| 1.1.0  | @react-native-ohos/react-native-map-linking   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking)             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases)             | 0.77 |
-
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-map-linking | ~1.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases) | 0.77/0.82 | 否 | API12+ | 1.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-map-linking?activeTab=versions) |
+| @react-native-ohos/react-native-map-linking | ~1.0.4    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases) | 0.72 | 否 | API12+ | 1.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-map-linking?activeTab=versions) |
 
 ## 1. 安装与使用
 
@@ -21,20 +20,14 @@
 #### **npm**
 
 ```bash
-#1.0.4
-npm install @react-native-ohos/react-native-map-linking
-
-#1.1.0
+#0.72/0.77/0.82
 npm install @react-native-ohos/react-native-map-linking
 ```
 
 #### **yarn**
 
 ```bash
-#1.0.4
-yarn add @react-native-ohos/react-native-map-linking
-
-#1.1.0
+#0.72/0.77/0.82
 yarn add @react-native-ohos/react-native-map-linking
 ```
 
@@ -142,16 +135,11 @@ export default MapLinkingDemo;
 
 ### 2.2 兼容性
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
-| Version                   | Package Name                                  | Repository                                                                                | Release                                                                                                     | RN version |
-| ------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------- |
-| 1.0.4 | @react-native-ohos/react-native-map-linking | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases) | 0.72 |
-| 1.1.0  | @react-native-ohos/react-native-map-linking   | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking)             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-map-linking/releases)             | 0.77 |
-
 在以下版本验证通过：
 
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
 ## 3. APIs
 
