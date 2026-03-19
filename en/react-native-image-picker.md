@@ -1,4 +1,6 @@
-> Template version: v0.2.2
+# react-native-image-picker
+
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-picker</code> </h1>
@@ -12,23 +14,20 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-image-picker)
+This project is based on [react-native-image-picker](https://github.com/react-native-image-picker/react-native-image-picker).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-image-picker`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name                                           | Version                   | Release Information                                                                                          | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                                                 |
+| ---------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------------------------------------------------------------------------------- |
+| @react-native-ohos/react-native-image-picker   | ~ 8.3.0                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.82.*               | 是                  | API12+              | 8.2.1                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-ohos/react-native-image-picker   | ~ 8.2.2                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.77.*               | No                 | API12+              | 8.2.1                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-ohos/react-native-image-picker   | ~ 7.0.4                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.72.*               | Yes                | API12+              | 7.0.3                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-oh-tpl-native-image-picker | <=7.0.3-0.1.8@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72.*               | No                 | API12+              | 7.0.0                      | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-picker) |
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 7.0.3-0.1.8@deprecated     | [@react-native-oh-tpl/react-native-image-picker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72       |
-| 7.0.4      | [@react-native-ohos/react-native-image-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases) | 0.72       |
-| 8.2.2      | [@react-native-ohos/react-native-image-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases) | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -48,7 +47,7 @@ yarn add @react-native-ohos/react-native-image-picker
 
 The following code shows the basic use scenario of the repository:
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> \[!WARNING] The name of the imported repository remains unchanged.
 
 ```js
 import React from 'react';
@@ -83,48 +82,56 @@ const App = () => {
 export default App;
 ```
 
-## Link
+## 2. Manual Link
 
-|                           | Is supported autolink | Supported RN Version |
-|---------------------------|-----------------------|----------------------|
-| ~8.2.2                    | No                    |  0.77                |
-| ~7.0.4                    | Yes                   |  0.72                |
-| <= 7.0.3-0.1.8@deprecated | No                    |  0.72                |
+| <br />                     | Supported Autolink | Supported RN Version |
+| -------------------------- | ------------------ | -------------------- |
+| ~8.3.0                    | Yes                | 0.82                 |
+| ~8.2.2                    | No                 | 0.77                 |
+| ~7.0.4                    | Yes                | 0.72                 |
+| <=7.0.3-0.1.8 (@deprecated) | No                 | 0.72                 |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide: <https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the HarmonyOS project directory (`harmony`) in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides React Native SDK
+
+To ensure the project relies on the same version of the React Native SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the React Native SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
+- Use the HAR file.
+- Directly link to the source code。
 
 Method 1 (recommended): Use the HAR file.
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+> \[!TIP] The HAR file is stored in the `harmony` directory of the third-party library installation path.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
     "@react-native-ohos/react-native-image-picker": "file:../../node_modules/@react-native-ohos/react-native-image-picker/harmony/image_picker.har"
   }
 ```
@@ -140,46 +147,20 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> \[!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing ImagePickerViewPackage
-
-> If you are using version <= 7.0.3-0.1.8, please skip this chapter.
+### 2.3 Configuring CMakeLists and Introducing ImagePickerViewPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-image-picker/src/main/cpp" ./image_picker)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_image_picker)
 # RNOH_END: manual_package_linking_2
 ```
@@ -189,7 +170,6 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "RNImagePickerPackage.h"
 
 using namespace rnoh;
@@ -197,13 +177,12 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<RNImagePickerPackage>(ctx),
     };
 }
 ```
 
-### 4.Introducing ImagePickerViewPackage to ArkTS
+### 2.4 Introducing ImagePickerViewPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -213,7 +192,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
 +   new ImagePickerViewPackage(ctx)
   ];
 }
@@ -221,7 +199,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -234,9 +212,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -245,32 +223,81 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
+### 3.2 Permission Requirements
 
-## Properties
+Add permissions in the `module.json5` file located in the `entry` directory.
+
+```
+"requestPermissions": [
++  {
++    "name": "ohos.permission.CAMERA",  // 相机权限名称
++    "reason": "$string:camera_reason",
++    "usedScene": {
++      "abilities": [
++        "EntryAbility"
++      ],
++      "when":"inuse"
++    }
++  },
++  {
++    "name": "ohos.permission.MICROPHONE", // 麦克风权限名称
++    "reason": "$string:mic_reason",
++    "usedScene": {
++      "abilities": [
++        "EntryAbility"
++      ],
++      "when":"inuse"
++    }
++  },
+]
+
+```
+
+Add the reasons for requesting the above permissions under the "entry" directory.
+Open `entry/src/main/resources/base/element/string.json`, and add:
+
+```
+{
+  "string": [
++    {
++      "name": "microphone_reason",
++      "value": "Use the microphone"
++    },
++    {
++      "name": "camera_reason",
++      "value": "Use the camera"
++    },
+  ]
+}
+```
+
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] If the value of **HarmonyOS Support is **yes**, it means that the HarmonyOS platform supports this property; **not supported** indicates no support; **partial support** means the platform supports certain features of this property.
 
 ### Options
 
-| Name                    | Description                                                                                                                                                                      | Type    | Required | Platform        | HarmonyOS Support |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- | --------------- | ----------------- |
-| mediaType               | photo or video or mixed(launchCamera on Android does not support 'mixed'). Web only supports 'photo' for now.                                                                    | string  | yes      | iOS Android Web | yes               |
-| maxWidth                | To resize the image.                                                                                                                                                             | number  | no       | iOS Android     | no                |
-| maxHeight               | To resize the image.                                                                                                                                                             | number  | no       | iOS Android     | no                |
-| videoQuality            | low, medium, or high on iOS, low or high on Android.                                                                                                                             | string  | no       | iOS Android     | no                |
-| durationLimit           | Video max duration (in seconds).                                                                                                                                                 | number  | no       | iOS Android     | no                |
-| quality                 | 0 to 1, photos.                                                                                                                                                                  | number  | no       | iOS Android     | no                |
-| cameraType              | 'back' or 'front' (May not be supported in few android devices).                                                                                                                 | string  | no       | iOS Android     | yes                |
-| includeBase64           | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                                               | boolean | no       | iOS Android Web | yes                |
-| includeExtra            | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                                            | boolean | no       | iOS Android     | no                |
-| saveToPhotos            | (Boolean) Only for launchCamera, saves the image/video file captured to public photo.                                                                                            | boolean | no       | iOS Android     | no                |
-| selectionLimit          | Supports providing any integer value. Use 0 to allow any number of files on iOS version >= 14 & Android version >= 13, Use 0 to allow up to 50 files on HarmonyOS. Default is 1. | number  | no       | iOS Android Web | yes               |
-| presentationStyle       | Controls how the picker is presented. currentContext, pageSheet, fullScreen, formSheet, popover, overFullScreen, overCurrentContext. Default is currentContext.                  | string  | no       | iOS             | no                |
-| formatAsMp4             | Converts the selected video to MP4 (iOS Only).                                                                                                                                   | boolean | no       | iOS             | no                |
-| assetRepresentationMode | A mode that determines which representation to use if an asset contains more than one. Possible values: 'auto', 'current', 'compatible'. Default is 'auto'.                      | string | no       | iOS             | no                |
+| Name                               | Description                                                                                                                                                                      | Type      | Required | Platform        | HarmonyOS Support |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- | --------------- | ----------------- |
+| mediaType                          | photo or video or mixed(launchCamera on Android does not support 'mixed'). Web only supports 'photo' for now.                                                                    | string    | yes      | iOS Android Web | yes               |
+| restrictMimeTypes<sup>7.0.4+</sup> | Array containing the mime-types allowed to be picked. Default is empty (everything).                                                                                             | string\[] | no       | Android         | yes               |
+| maxWidth                           | To resize the image.                                                                                                                                                             | number    | no       | iOS Android     | no                |
+| maxHeight                          | To resize the image.                                                                                                                                                             | number    | no       | iOS Android     | no                |
+| videoQuality                       | low, medium, or high on iOS, low or high on Android.                                                                                                                             | string    | no       | iOS Android     | no                |
+| durationLimit                      | Video max duration (in seconds).                                                                                                                                                 | number    | no       | iOS Android     | no                |
+| quality                            | 0 to 1, photos.                                                                                                                                                                  | number    | no       | iOS Android     | no                |
+| cameraType                         | 'back' or 'front' (May not be supported in few android devices).                                                                                                                 | string    | no       | iOS Android     | yes               |
+| includeBase64                      | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                                               | boolean   | no       | iOS Android Web | yes               |
+| includeExtra                       | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                                            | boolean   | no       | iOS Android     | no                |
+| saveToPhotos                       | (Boolean) Only for launchCamera, saves the image/video file captured to public photo.                                                                                            | boolean   | no       | iOS Android     | no                |
+| selectionLimit                     | Supports providing any integer value. Use 0 to allow any number of files on iOS version >= 14 & Android version >= 13, Use 0 to allow up to 50 files on HarmonyOS. Default is 1. | number    | no       | iOS Android Web | yes               |
+| presentationStyle                  | Controls how the picker is presented. currentContext, pageSheet, fullScreen, formSheet, popover, overFullScreen, overCurrentContext. Default is currentContext.                  | string    | no       | iOS             | no                |
+| formatAsMp4                        | Converts the selected video to MP4 (iOS Only).                                                                                                                                   | boolean   | no       | iOS             | no                |
+| assetRepresentationMode            | A mode that determines which representation to use if an asset contains more than one. Possible values: 'auto', 'current', 'compatible'. Default is 'auto'.                      | string    | no       | iOS             | no                |
 
 ### The Response Object
 
@@ -285,7 +312,7 @@ Verified in the following versions.
 
 | Name         | Description                                                                                                                                                                                                                                                                | Type   | Required | Platform        | HarmonyOS Support |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | --------------- | ----------------- |
-| base64       | The base64 string of the image (photos only)                                                                                                                                                                                                                               | string | no       | iOS Android Web | yes                |
+| base64       | The base64 string of the image (photos only)                                                                                                                                                                                                                               | string | no       | iOS Android Web | yes               |
 | uri          | The file uri in app specific cache storage. Except when picking video from Android gallery where you will get read only content uri, to get file uri in this case copy the file to app specific storage using any react-native library. For web it uses the base64 as uri. | string | yes      | iOS Android Web | yes               |
 | originalPath | The original file path.                                                                                                                                                                                                                                                    | string | yes      | iOS Android Web | yes               |
 | width        | Asset dimensions                                                                                                                                                                                                                                                           | number | yes      | iOS Android Web | yes               |
@@ -296,26 +323,24 @@ Verified in the following versions.
 | duration     | The selected video duration in seconds                                                                                                                                                                                                                                     | number | no       | iOS Android     | no                |
 | bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no                |
 | timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | no                |
-| id           | local identifier of the photo or video. On Android & HarmonyOS, this is the same as | string | no       | iOS Android     | yes                |
+| id           |  local identifier of the photo or video. On Android & HarmonyOS, this corresponds to the system-assigned media ID.                                                                                                                                                         | string | no       | iOS Android     | yes               |
 
-## Static Methods
+## 5. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **not supported** means the opposite; **partial support** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name               | Description                            | Type     | Required | Platform        | HarmonyOS Support |
 | ------------------ | -------------------------------------- | -------- | -------- | --------------- | ----------------- |
-| launchCamera       | Launch camera to take photo or video.  | function | yes      | iOS Android Web | yes                |
+| launchCamera       | Launch camera to take photo or video.  | function | yes      | iOS Android Web | yes               |
 | launchImageLibrary | Launch gallery to pick image or video. | function | yes      | iOS Android Web | yes               |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] image-picker部分属性未实现 HarmonyOS 化: [issue#14](https://github.com/react-native-oh-library/react-native-image-picker/issues/14)
 - [x] 只实现了选择图库的接口属性，相机功能暂未适配: [issue#13](https://github.com/react-native-oh-library/react-native-image-picker/issues/13)
 
-## Others
+## 7. License
 
-## License
-
-This project is licensed under  [The MIT License (MIT)](https://github.com/react-native-image-picker/react-native-image-picker/blob/main/LICENSE.md).
+This project is licensed under [The MIT License (MIT)](https://github.com/react-native-image-picker/react-native-image-picker/blob/main/LICENSE.md).
