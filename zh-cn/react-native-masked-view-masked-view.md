@@ -1,42 +1,33 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-masked-view/masked-view</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-masked-view/masked-view">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-masked-view/masked-view/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!Tip] [Github 地址](https://github.com/react-native-oh-library/masked-view)
+本项目基于 [@react-native-masked-view/masked-view](https://github.com/react-native-masked-view/masked-view) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/masked-view` 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/masked-view | 0.4.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.82.* | 是 | API12+ | 0.3.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
+| @react-native-ohos/masked-view | 0.3.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.77.* | 否 | API12+ | 0.3.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
+| @react-native-ohos/masked-view | 0.2.11 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.72.* | 是 | API12+ | 0.2.9 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
+| @react-native-oh-tpl/masked-view@deprecated | 0.2.9-0.2.2 | [Github Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72.* | 否 | API12+ | 0.2.9 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/masked-view) |
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 0.2.9-0.2.2@deprecated | [@react-native-oh-tpl/masked-view Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72         |
-| 0.2.11      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.72       |
-| 0.3.3      | [@react-native-ohos/masked-view Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases)                        | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/masked-view
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/masked-view
@@ -48,7 +39,7 @@ yarn add @react-native-ohos/masked-view
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```tsx
 import { StyleSheet, Text, View } from 'react-native';
 import MaskedView from '@react-native-masked-view/masked-view';
 
@@ -108,10 +99,11 @@ const styles = StyleSheet.create({
 export default MaskedDemo
 ```
 
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~0.4.3                               |  Yes             |  0.82     |
 | ~0.3.3                               |  No              |  0.77     |
 | ~0.2.11                              |  Yes             |  0.72     |
 | <= 0.2.9-0.2.2@deprecated            |  No              |  0.72     |
@@ -125,23 +117,26 @@ export default MaskedDemo
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
     "@rnoh/react-native-openharmony" : "./react_native_openharmony"
   }
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -160,7 +155,7 @@ export default MaskedDemo
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -171,7 +166,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 MaskedPackage
+### 2.3. 配置 CMakeLists 和引入 MaskedPackage
 
 > 若使用的是 <= 0.2.9-0.2.2 版本，请跳过本章。
 
@@ -234,7 +229,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 MaskedPackage
+### 2.4. 在 ArkTs 侧引入 MaskedPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -248,13 +243,12 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-</details>
 
-## 运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -262,20 +256,20 @@ ohpm install
 ```
 
 然后编译、运行即可。
+</details>
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -286,11 +280,11 @@ ohpm install
 | `maskElement`          | 遮罩元素     | element            | yes      | All      | yes               |
 | `androidRenderingMode` | 安卓渲染模式 | software, hardware | no       | android  | no                |
 
-## 遗留问题
+## 5. 遗留问题
 
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-masked-view/masked-view/blob/master/LICENSE) ，请自由地享受和参与开源。
