@@ -1,31 +1,19 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@ptomasroos/react-native-multi-slider</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/ptomasroos/react-native-multi-slider">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|web|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/ptomasroos/react-native-multi-slider/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
+本项目基于 [@ptomasroos/react-native-multi-slider](https://github.com/ptomasroos/react-native-multi-slider) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-multi-slider)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-multi-slider` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-multi-slider | 2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-multi-slider/releases) | 0.82/0.77 | 否 | API12+ | v2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-multi-slider) |
+| @react-native-ohos/react-native-multi-slider | 2.2.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-multi-slider/releases) | 0.72 | 否 | API12+ | v2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-multi-slider) |
+| @react-native-oh-tpl/react-native-multi-slider | <= v2.2.2-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-multi-slider/releases) | 0.72 | 否 | API12+ | v2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-multi-slider) |
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.2.2      | [@react-native-oh-tpl/react-native-multi-slider Releases](https://github.com/react-native-oh-library/react-native-multi-slider/releases) | 0.72       |
-| 2.2.2      | [@react-native-ohos/react-native-multi-slider Releases]()    | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -34,20 +22,12 @@
 #### **npm**
 
 ```bash
-# V2.2.2 for RN0.72
-npm install @react-native-oh-tpl/react-native-multi-slider
-
-# V2.2.2 for RN0.77
 npm install @react-native-ohos/react-native-multi-slider
 ```
 
 #### **yarn**
 
 ```bash
-# V2.2.2 for RN0.72
-yarn add @react-native-oh-tpl/react-native-multi-slider
-
-# V2.2.2 for RN0.77
 yarn add @react-native-ohos/react-native-multi-slider
 ```
 
@@ -479,83 +459,75 @@ const styles = StyleSheet.create({
   });
 ```
 
-## 约束与限制
+## 2. 约束与限制
 
-### 兼容性
-
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.2.2      | [@react-native-oh-tpl/react-native-multi-slider Releases](https://github.com/react-native-oh-library/react-native-multi-slider/releases) | 0.72       |
-| 2.2.2      | [@react-native-ohos/react-native-multi-slider Releases]()    | 0.77       |
+### 2.1 兼容性
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 属性
+## 3. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。遗留问题
-
-| Name                         | Description                                                  | Type              | Required | Platform | HarmonyOS Support |
+| Name                         | Description                                                         | Type              | Required | Platform | HarmonyOS Support |
 | ---------------------------- | ------------------------------------------------------------ | ----------------- | -------- | -------- | ----------------- |
-| values                       | Prefixed values of the slider.                               | array of numbers  | NO       | All      | YES               |
-| onValuesChangeStart          | Callback when the value starts changing                      | function          | NO       | All      | YES               |
-| onValuesChange               | Callback when the value changes                              | function          | NO       | All      | YES               |
-| onValuesChangeFinish         | Callback when the value stops changing                       | function          | NO       | All      | YES               |
-| sliderLength                 | Length of the slider                                         | number            | NO       | All      | YES               |
-| touchDimensions              | Defines the size of the touch area of the slider             | object            | NO       | All      | YES               |
-| enableLabel                  | Enable the label rendering                                   | function          | NO       | All      | YES               |
-| customLabel                  | Component used for rendering a label above the cursors.      | function          | NO       | All      | YES               |
-| customMarker                 | Component used for the cursor.                               | function          | NO       | All      | YES               |
-| customMarkerLeft             | Component used for the left cursor.                          | function          | NO       | All      | YES               |
-| customMarkerRight            | Component used for the right cursor.                         | function          | NO       | All      | YES               |
-| isMarkersSeparated           | Enable custom left and right cursors                         | boolean           | NO       | All      | YES               |
-| min                          | Minimum value available in the slider.                       | number            | NO       | All      | YES               |
-| max                          | Maximum value available in the slider.                       | number            | NO       | All      | YES               |
-| step                         | Step value of the slider.                                    | number            | NO       | All      | YES               |
-| optionsArray                 | Possible values of the slider. Ignores min and max.          | array of numbers  | NO       | All      | YES               |
-| containerStyle               | The style of the slider container                            | style object      | NO       | All      | YES               |
-| trackStyle                   | track Default Style                                          | style object      | NO       | All      | YES               |
-| selectedStyle                | Style after track sliding                                    | style object      | NO       | All      | YES               |
-| unselectedStyle              | Style when the track is not sliding                          | style object      | NO       | All      | YES               |
-| markerContainerStyle         | Marker container style                                       | style object      | NO       | All      | YES               |
-| markerStyle                  | Marker style                                                 | style object      | NO       | All      | YES               |
-| pressedMarkerStyle           | Marker style after touch                                     | style object      | NO       | All      | YES               |
-| stepStyle                    | Step style                                                   | style object      | NO       | -        | YES               |
-| stepLabelStyle               | Step lable style                                             | style object      | NO       | -        | YES               |
-| stepMarkerStyle              | Step marker style                                            | style object      | NO       | -        | YES               |
-| valuePrefix                  | Prefix added to the value.                                   | string            | NO       | All      | YES               |
-| valueSuffix                  | Suffix added to the value.                                   | string            | NO       | All      | YES               |
-| enabledOne                   | Enables the first cursor                                     | boolean           | NO       | All      | YES               |
-| enabledTwo                   | Enables the second cursor                                    | boolean           | NO       | All      | YES               |
-| stepsAs                      | Use stepsAs when you want to customize the steps-labels. stepsAs expects an array of objects [{index: number, stepLabel: string, prefix: string, suffix: string}]. Where index is for which step you want to customize, and all the other steps will show its index as its stepLabel. Both showSteps and showStepsLabels has to be enabled for stepsAs to be used. | array of objects  | NO       | All      | YES               |
-| showSteps                    | Show steps                                                   | boolean           | NO       | All      | YES               |
-| showStepMarkers              | Show steps-markers on the track, showSteps has to be enabled as well | boolean           | NO       | All      | YES               |
-| showStepLabels               | Show steps-labels underneath the track, showSteps has to be enabled as well | boolean           | NO       | All      | YES               |
-| onToggleOne                  | Listener when first cursor toggles.                          | function callback | NO       | All      | YES               |
-| onToggleTwo                  | Listener when second cursor toggles.                         | function callback | NO       | All      | YES               |
-| allowOverlap                 | Allow the overlap within the cursors.                        | boolean           | NO       | All      | YES               |
-| snapped                      | Use this when you want a fixed position for your markers, this will split the slider in N specific positions | boolean           | NO       | All      | YES               |
-| smoothSnapped                | Same as snapped but you can move the slider as usual. When released it will go to the nearest marker | boolean           | NO       | All      | YES               |
-| vertical                     | Use vertical orientation instead of horizontal.              | boolean           | NO       | All      | YES               |
-| markerOffsetX                | Offset first cursor.                                         | number            | NO       | All      | YES               |
-| markerOffsetY                | Offset second cursor.                                        | number            | NO       | All      | YES               |
-| markerSize                   | It determines the marker margin from the edges of the track, useful to avoid the markers to overflow out of the track. | number            | NO       | All      | YES               |
-| minMarkerOverlapDistance     | if this is > 0 and allowOverlap is false, this value will determine the closest two markers can come to each other. This can be used for cases where you have two markers large cursors and you don't want them to overlap. Note that markers will still overlap at the start if starting values are too near. | number            | NO       | All      | YES               |
-| minMarkerOverlapStepDistance | if this is > 0 and allowOverlap is false, this value will determine the closest two markers can come to each other (in steps, not pixels). This can be used for cases where you have two markers large cursors and you don't want them to overlap. Note that markers will still overlap at the start if starting values are too near. CANNOT be combined with minMarkerOverlapDistance | number            | NO       | All      | YES               |
-| imageBackgroundSource        | Specifies the source required for the ImageBackground        | string            | NO       | All      | YES               |
-| testID                       | Used to locate this view in end-to-end tests                 | string            | NO       | All      | YES               |
+| values                       | 滑块的预设值列表                                             | array of numbers  | NO       | All      | YES               |
+| onValuesChangeStart          | 数值开始变化时的回调函数                                     | function          | NO       | All      | YES               |
+| onValuesChange               | 数值变化时的回调函数                                         | function          | NO       | All      | YES               |
+| onValuesChangeFinish         | 数值停止变化时的回调函数                                     | function          | NO       | All      | YES               |
+| sliderLength                 | 滑块长度                                                     | number            | NO       | All      | YES               |
+| touchDimensions              | 定义滑块触摸区域的尺寸                                       | object            | NO       | All      | YES               |
+| enableLabel                  | 是否启用标签渲染                                             | function          | NO       | All      | YES               |
+| customLabel                  | 用于在滑块游标上方渲染标签的组件                             | function          | NO       | All      | YES               |
+| customMarker                 | 滑块游标使用的组件                                           | function          | NO       | All      | YES               |
+| customMarkerLeft             | 左侧滑块游标使用的组件                                       | function          | NO       | All      | YES               |
+| customMarkerRight            | 右侧滑块游标使用的组件                                       | function          | NO       | All      | YES               |
+| isMarkersSeparated           | 是否启用分开的左右自定义游标                                 | boolean           | NO       | All      | YES               |
+| min                          | 滑块可设置的最小值                                           | number            | NO       | All      | YES               |
+| max                          | 滑块可设置的最大值                                           | number            | NO       | All      | YES               |
+| step                         | 滑块步长                                                     | number            | NO       | All      | YES               |
+| optionsArray                 | 滑块可选值列表，设置后会忽略 min、max                        | array of numbers  | NO       | All      | YES               |
+| containerStyle               | 滑块容器样式                                                 | style object      | NO       | All      | YES               |
+| trackStyle                   | 滑块轨道默认样式                                             | style object      | NO       | All      | YES               |
+| selectedStyle                | 轨道滑动选中区域的样式                                       | style object      | NO       | All      | YES               |
+| unselectedStyle              | 轨道未选中区域的样式                                         | style object      | NO       | All      | YES               |
+| markerContainerStyle         | 游标容器样式                                                 | style object      | NO       | All      | YES               |
+| markerStyle                  | 游标样式                                                     | style object      | NO       | All      | YES               |
+| pressedMarkerStyle           | 游标被触摸时的样式                                           | style object      | NO       | All      | YES               |
+| stepStyle                    | 步长样式                                                     | style object      | NO       | -        | YES               |
+| stepLabelStyle               | 步长标签样式                                                 | style object      | NO       | -        | YES               |
+| stepMarkerStyle              | 步长标记点样式                                               | style object      | NO       | -        | YES               |
+| valuePrefix                  | 数值前缀                                                     | string            | NO       | All      | YES               |
+| valueSuffix                  | 数值后缀                                                     | string            | NO       | All      | YES               |
+| enabledOne                   | 是否启用第一个游标                                           | boolean           | NO       | All      | YES               |
+| enabledTwo                   | 是否启用第二个游标                                           | boolean           | NO       | All      | YES               |
+| stepsAs                      | 用于自定义步长标签，需传入数组：[{index, stepLabel, prefix, suffix}]，需同时开启 showSteps 和 showStepLabels | array of objects  | NO       | All      | YES               |
+| showSteps                    | 是否显示步长                                                 | boolean           | NO       | All      | YES               |
+| showStepMarkers              | 是否在轨道上显示步长标记，需同时开启 showSteps               | boolean           | NO       | All      | YES               |
+| showStepLabels               | 是否在轨道下方显示步长标签，需同时开启 showSteps             | boolean           | NO       | All      | YES               |
+| onToggleOne                  | 第一个游标状态切换监听回调                                   | function callback | NO       | All      | YES               |
+| onToggleTwo                  | 第二个游标状态切换监听回调                                   | function callback | NO       | All      | YES               |
+| allowOverlap                 | 是否允许游标之间重叠                                         | boolean           | NO       | All      | YES               |
+| snapped                      | 是否将游标固定在分段位置，滑块会被分为 N 个固定点位          | boolean           | NO       | All      | YES               |
+| smoothSnapped                | 与 snapped 类似，滑动时可自由拖动，松开后吸附到最近点位      | boolean           | NO       | All      | YES               |
+| vertical                     | 是否使用垂直方向（默认水平）                                 | boolean           | NO       | All      | YES               |
+| markerOffsetX                | 第一个游标 X 偏移量                                          | number            | NO       | All      | YES               |
+| markerOffsetY                | 第二个游标 Y 偏移量                                          | number            | NO       | All      | YES               |
+| markerSize                   | 游标与轨道边缘的间距，防止游标超出轨道                       | number            | NO       | All      | YES               |
+| minMarkerOverlapDistance     | 当值>0且allowOverlap=false时，设置两游标最小像素间距，防止大游标重叠 | number            | NO       | All      | YES               |
+| minMarkerOverlapStepDistance | 以步长为单位设置两游标最小间距，不可与 minMarkerOverlapDistance 同时使用 | number            | NO       | All      | YES               |
+| imageBackgroundSource        | 背景图片资源路径                                             | string            | NO       | All      | YES               |
+| testID                       | 用于端到端测试定位当前视图                                   | string            | NO       | All      | YES               |
 
-## 遗留问题
+## 4. 遗留问题
 
-## 其他
+## 5. 其他
 
-## 开源协议
+## 6. 开源协议
 
 本项目基于[The MIT License (MIT)](https://github.com/ptomasroos/react-native-multi-slider/blob/master/LICENSE)，请自由地享受和参与开源。
