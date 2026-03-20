@@ -390,8 +390,6 @@ Pressable 属性<sup>2.30.1+</sup>
 | renderNavigationView | 用于渲染抽屉内容                             | function | All | yes |
 | drawerPosition | 确定抽屉将从哪个方向开启。 | DrawerPosition {<br/>  LEFT,<br/>  RIGHT,<br/>} | All   | yes   |
 | drawerWidth | 抽屉的宽度。 | number | All   | yes   |
-| drawerWidth | 抽屉的宽度。 | number | All   | yes   |
-| drawerWidth | 抽屉的宽度。 | number | All   | yes   |
 | drawerBackgroundColor | 抽屉的背景颜色。 | string | All   | yes   |
 | drawerLockMode | 指定抽屉的锁定模式。 | enum DrawerLockMode {<br/>  UNLOCKED,<br/>  LOCKED_CLOSED,<br/>  LOCKED_OPEN,<br/>} | All   | yes   |
 | keyboardDismissMode | 设置在拖动抽屉时是否应关闭系统键盘。 | enum DrawerKeyboardDismissMode {<br/>  NONE,<br/>  ON_DRAG,<br/>} | All   | yes   |
