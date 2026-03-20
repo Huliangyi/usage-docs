@@ -1,21 +1,18 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@ptomasroos/react-native-multi-slider</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/ptomasroos/react-native-multi-slider">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|web|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/ptomasroos/react-native-multi-slider/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
+This project is based on [@ptomasroos/react-native-multi-slider](https://github.com/ptomasroos/react-native-multi-slider) 。
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-multi-slider)
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-multi-slider` , The version correspondence details are as follows:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-multi-slider | 2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-multi-slider/releases) | 0.82/0.77 | No | API12+ | v2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-multi-slider) |
+| @react-native-ohos/react-native-multi-slider | 2.2.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-multi-slider/releases) | 0.72 | No | API12+ | v2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-multi-slider) |
+| @react-native-oh-tpl/react-native-multi-slider | <= v2.2.2-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-multi-slider/releases) | 0.72 | No | API12+ | v2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-multi-slider) |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-multi-slider Releases](https://github.com/react-native-oh-library/react-native-multi-slider/releases). For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -28,13 +25,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-multi-slider
+npm install @react-native-ohos/react-native-multi-slider
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-multi-slider
+yarn add @react-native-ohos/react-native-multi-slider
 ```
 
 <!-- tabs:end -->
@@ -517,23 +514,21 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-multi-slider Releases](https://github.com/react-native-oh-library/react-native-multi-slider/releases)
+### 2.1 Compatibility
 
 This document is verified based on the following versions:
 
 1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Properties
+## 3. Properties
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.Known Issues
+> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name                         | Description                                                  | Type              | Required | Platform | HarmonyOS Support |
 | ---------------------------- | ------------------------------------------------------------ | ----------------- | -------- | -------- | ----------------- |
@@ -585,10 +580,10 @@ This document is verified based on the following versions:
 | imageBackgroundSource        | Specifies the source required for the ImageBackground        | string            | NO       | All      | YES               |
 | testID                       | Used to locate this view in end-to-end tests                 | string            | NO       | All      | YES               |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
-## License
+## 6. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/ptomasroos/react-native-multi-slider/blob/master/LICENSE).
