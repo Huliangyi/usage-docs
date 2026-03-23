@@ -355,7 +355,6 @@ Pressable Properties<sup>2.30.1+</sup>
 | simultaneousWithExternalGesture | Allows simultaneous recognition with an external gesture. | RelationPropType | All | yes |
 | requireExternalGestureToFail | Waits for an external gesture to fail before handling press. | RelationPropType | All | yes |
 | blocksExternalGesture | Blocks an external gesture from activating. | RelationPropType | All | yes |
-| dimensionsAfterResize<sup>deprecated</sup> | Updates layout information. Deprecated and will be removed. | boolean | All | no |
 | onPress | Called when a single tap gesture is detected. | function | All | yes |
 | onPressIn | Called when touch starts before `onPress` fires. | function | All | yes |
 | onPressOut | Called when touch ends before `onPress` fires. | function | All | yes |
