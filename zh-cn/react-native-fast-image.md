@@ -22,7 +22,7 @@
 |@react-native-ohos/react-native-fast-image| ~8.8.0             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)   | 0.82.*       |是|API12+|8.6.3|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fast-image)|
 |@react-native-ohos/react-native-fast-image| ~8.7.0             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)   | 0.77.*       |否|API12+|8.6.3|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fast-image)|
 |@react-native-ohos/react-native-fast-image| ~8.6.4             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fast-image/releases)   | 0.72.*       |是|API12+|8.6.3|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fast-image)|
-|@react-native-oh-tpl/react-native-fast-image| <= 8.6.3-0.4.17@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-fast-image/releases) | 0.72.*         |否|API12+|8.6.3|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fast-image)|
+|@react-native-oh-tpl/react-native-fast-image| <= 8.6.3-0.4.17@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-fast-image/releases) | 0.72.*         |否|API12+|8.6.3|[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-fast-image)|
 
 
 ## 1.安装与使用
