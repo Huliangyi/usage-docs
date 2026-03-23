@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-text-size</code> </h1>
@@ -12,20 +12,19 @@
     </a>
 </p>
 
+This project is based on [react-native-text-size](https://github.com/aMarCruz/react-native-text-size)。
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-text-size)
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-text-size`, The version correspondence details are as follows:
 
-## Installation and Usage
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+| @react-native-ohos/react-native-text-size | ~4.2.0 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.82 | Yes | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-ohos/react-native-text-size | ~4.1.0 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77 | No | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-ohos/react-native-text-size | ~4.0.1 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72 | Yes | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-oh-tpl/react-native-text-size | <= 4.0.0-0.0.11@deprecated | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72 | No | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-text-size) |
 
-Find the matching version information in the release address of a third-party library:
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 4.0.0-0.0.11@deprecated     | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72       |
-| 4.0.1                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72       |
-| 4.1.0                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -197,10 +196,11 @@ export default function TextSizeExample() {
 }
 ```
 
-## Link
+## 2. Link
 
 |                            | is supporte autolink  | Supported RN Version |
 |----------------------------|-----------------------|----------------------|
+| ~4.2.0                     |  Yes                   |  0.82                |
 | ~4.1.0                     |  No                   |  0.77                |
 | ~4.0.1                     |  Yes                  |  0.72                |
 | <= 4.0.0-0.0.11@deprecated |  No                   |  0.72                |
@@ -213,7 +213,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -224,7 +224,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -254,7 +254,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNTextSizePackage
+### 2.3. Configuring CMakeLists and Introducing RNTextSizePackage
 
 > If you are using version <= 4.0.0-0.0.11, please skip this chapter.
 
@@ -310,7 +310,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.Introducing RNTextSizePackage to ArkTS
+### 2.4. Introducing RNTextSizePackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -327,7 +327,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+## 3. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -340,9 +340,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 4. Constraints
 
-### Compatibility
+### 4.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -351,15 +351,14 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.2.636; ROM: 6.0.0.125;
 
-
-## API
+## 5. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-> [!TIP] 参数信息查看 [Github 地址](https://github.com/aMarCruz/react-native-text-size?tab=readme-ov-file#api)
 
 | Name                   | Description                                                                     | Type                            | Required | Platform | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------------------------- | ------------------------------- | -------- | -------- | ----------------- |
@@ -371,13 +370,13 @@ Verified in the following versions.
 | fontNamesForFamilyName | Return the data of the corresponding font according to the name                 | string[]                        | No       | All      | yes               |
 
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] **fontFamilyNames** and **fontNamesForFamilyName** issues: The JSON file in the **font** directory of the mobile phone is required. Currently, the JSON file is not preset in the mobile phone directory, which will cause the API call to return null. This issue will be resolved on the bottom-layer framework side: [issue#1](https://github.com/react-native-oh-library/react-native-text-size/issues/1)
 - [ ] The **measure** method does not return **lineInfo**: [issue#2](https://github.com/react-native-oh-library/react-native-text-size/issues/8).
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The BSD 2-Clause License（BSD）](https://github.com/aMarCruz/react-native-text-size/blob/master/LICENSE).
