@@ -1,30 +1,22 @@
-> 模板版本：v0.2.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-color-matrix-image-filters</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/iyegoroff/react-native-color-matrix-image-filters">
-         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-       <a href="https://github.com/iyegoroff/react-native-color-matrix-image-filters/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-color-matrix-image-filters)
+本项目基于 [react-native-color-matrix-image-filters](https://github.com/iyegoroff/react-native-color-matrix-image-filters) 开发。
+
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-color-matrix-image-filters` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-color-matrix-image-filters | ~ 7.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-color-matrix-image-filters/releases) | 0.82.* | 否 | API12+ | 7.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-color-matrix-image-filters) | 
+| @react-native-ohos/react-native-color-matrix-image-filters | ~ 7.0.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-color-matrix-image-filters/releases) | 0.77.* | 否 | API12+ | 7.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-color-matrix-image-filters) |
+| @react-native-ohos/react-native-color-matrix-image-filters | ~ 6.0.6    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-color-matrix-image-filters/releases) | 0.72.* | 否 | API12+ | 6.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-color-matrix-image-filters) |
+| @react-native-tpl/react-native-color-matrix-image-filters | <= 6.0.5-0.0.4@deprecated    | [Github Releases](https://github.com/react-native-oh-library/react-native-color-matrix-image-filters/releases) | 0.72.* | 否 | API12+ | 6.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-color-matrix-image-filters) |
+
+
 
 ## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 6.0.5-0.0.4@deprecated  | [@react-native-oh-tpl/react-native-color-matrix-image-filters Releases(deprecated)](https://github.com/react-native-oh-library/react-native-color-matrix-image-filters/releases) | 0.72       |
-| 6.0.6             | [@react-native-ohos/react-native-color-matrix-image-filters Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-color-matrix-image-filters/releases)   | 0.72       |
-| 7.0.3             | [@react-native-ohos/react-native-color-matrix-image-filters Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-color-matrix-image-filters/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -86,6 +78,7 @@ const styles = StyleSheet.create({
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~7.1.0                               |  Yes              |  0.82     |
 | ~7.0.3                               |  No              |  0.77     |
 | ~6.0.6                               |  Yes             |  0.72     |
 | <= 6.0.5-0.0.4@deprecated            |  No              |  0.72     |
@@ -219,21 +212,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 ColorMatrixImageFiltersPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
-
-```diff
-  ...
-+ import {ColorMatrixImageFiltersPackage} from '@react-native-ohos/react-native-color-matrix-image-filters';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new ColorMatrixImageFiltersPackage(ctx)
-  ];
-}
-```
 </details>
 
 ## 运行
@@ -260,6 +238,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## 属性
 
