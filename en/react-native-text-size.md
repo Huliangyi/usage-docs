@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-text-size</code> </h1>
@@ -12,20 +12,19 @@
     </a>
 </p>
 
+This project is based on [react-native-text-size](https://github.com/aMarCruz/react-native-text-size)。
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-text-size)
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-text-size`, The version correspondence details are as follows:
+
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+| @react-native-ohos/react-native-text-size | ~4.2.0 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.82 | Yes | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-ohos/react-native-text-size | ~4.1.0 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77 | No | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-ohos/react-native-text-size | ~4.0.1 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72 | Yes | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-oh-tpl/react-native-text-size | <= 4.0.0-0.0.11@deprecated | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72 | No | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-text-size) |
+
 
 ## Installation and Usage
-
-Find the matching version information in the release address of a third-party library:
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 4.0.0-0.0.11@deprecated     | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72       |
-| 4.0.1                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72       |
-| 4.1.0                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -201,6 +200,7 @@ export default function TextSizeExample() {
 
 |                            | is supporte autolink  | Supported RN Version |
 |----------------------------|-----------------------|----------------------|
+| ~4.2.0                     |  Yes                   |  0.82                |
 | ~4.1.0                     |  No                   |  0.77                |
 | ~4.0.1                     |  Yes                  |  0.72                |
 | <= 4.0.0-0.0.11@deprecated |  No                   |  0.72                |
@@ -252,7 +252,7 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing RNTextSizePackage
 
