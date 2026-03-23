@@ -1,28 +1,22 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/blur</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/Kureev/react-native-blur">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/Kureev/react-native-blur/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-blur)
 
-## Installation and Usage
+This project is based on [@react-native-community/blur](https://github.com/react-native-community/react-native-blur).
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+This third-party library has been migrated to Gitee and is now available for direct download from npm, the new package name is: `@react-native-ohos/blur`, The version correspondence details are as follows:
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 4.4.1@deprecated  | [@react-native-oh-tpl/blur Releases(deprecated)](https://github.com/react-native-oh-library/react-native-blur/releases) | 0.72       |
-| 4.4.2             | [@react-native-ohos/blur Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases)   | 0.72       |
-| 4.5.0             | [@react-native-ohos/blur Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases)   | 0.77       |
+
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/blur | 4.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.82.* | Yes | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-ohos/blur | 4.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.77 | No | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-ohos/blur | 4.4.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.72 | Yes | API12+ | 4.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-oh-tpl/blur | <= 4.4.1@deprecated    | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-blur/releases) | 0.72 | Yes | API12+ | 4.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -212,6 +206,7 @@ const styles = StyleSheet.create({
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~4.6.0                               |  Yes              |  0.82     |
 | ~4.5.0                               |  No              |  0.77     |
 | ~4.4.2                               |  Yes             |  0.72     |
 | <= 4.4.1@deprecated            |  No              |  0.72     |
@@ -376,7 +371,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
