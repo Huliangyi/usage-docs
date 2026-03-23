@@ -1,22 +1,30 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-sensors</code> </h1>
 </p>
+<p align="center">
+    <a href="https://github.com/react-native-sensors/react-native-sensors">
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/react-native-sensors/react-native-sensors/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-> [!TIP] [ GitHub address](https://github.com/react-native-sensors/react-native-sensors)
+This project is based on [react-native-sensors](https://github.com/react-native-sensors/react-native-sensors)
+
+
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: @react-native-ohos/react-native-sensors, The version correspondence details are as follows:
+
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-sensors | ~7.4.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases/) | 0.82.* | Yes | API12+ | 7.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sensors) |
+| @react-native-ohos/react-native-sensors | ~7.3.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases/) | 0.77.* | No | API12+ | 7.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sensors) |
+| @react-native-ohos/react-native-sensors | ~7.2.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases/) | 0.72.* | Yes | API12+ | 7.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sensors) |
+| @react-native-tpl/react-native-sensors | <= 7.2.1@deprecated | [Github Releases](https://github.com/react-native-sensors/react-native-sensors/releases) | 0.72.* | No | API12+ | 7.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-sensors) |
 
 ## Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 7.2.1@deprecated         | [@react-native-oh-tpl/react-native-sensors Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sensors/releases) | 0.72                 |
-| 7.2.3      | [@react-native-ohos/react-native-sensors Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases) | 0.72       |
-| 7.3.7      | [@react-native-ohos/react-native-sensors Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensors/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -152,11 +160,12 @@ export default App;
 
 ## 2. Link
 
-|                                      | Is supported autolink | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~7.3.7                               |  No                   |  0.77                |
-| ~7.2.3                              |  Yes                  |  0.72                |
-| <= 7.2.1@deprecated            |  No                   |  0.72                |
+| | Is supported autolink | Supported RN Version |
+| - | - | - |
+| ~7.4.0 | Yes | 0.82 |
+| ~7.3.7 | No | 0.77 |
+| ~7.2.3 | Yes | 0.72 |
+| <= 7.2.1@deprecated | No | 0.72 |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -267,7 +276,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 3. Running
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -280,19 +289,20 @@ ohpm install
 
 Then build and run the code.
 
-## 4. Constraints
+## 3. Constraints
 
-### 4.1 Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
 Verified in the following versions.
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
+2. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+4. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-### 4.2 Permission Requirements (If Any)
+### 3.2 Permission Requirements (If Any)
 
 Configure the required permissions in module. json 5
 
@@ -300,7 +310,7 @@ accelerometer Required permissions: ohos.permission.ACCELEROMETER
 
 gyroscope Required permissions: ohos.permission.GYROSCOPE
 
-## 5. API
+## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -317,8 +327,9 @@ gyroscope Required permissions: ohos.permission.GYROSCOPE
 | setUpdateIntervalForType | setUpdateIntervalForType     | function   | no       | ios/Android | yes               |
 | setLogLevelForType       | setLogLevelForType | function   | no       | ios/Android | yes               |
 
-## 6. Known Issues
+## 5. Known Issues
 
+## 6. Others
 
 ## 7. License
 
