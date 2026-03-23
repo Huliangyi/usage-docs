@@ -1,28 +1,24 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/blur</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/Kureev/react-native-blur">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/Kureev/react-native-blur/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-blur)
 
+本项目基于 [@react-native-community/blur](https://github.com/react-native-community/react-native-blur) 开发。
+
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/blur` 版本所属关系如下：
 ## 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 4.4.1@deprecated  | [@react-native-oh-tpl/blur Releases(deprecated)](https://github.com/react-native-oh-library/react-native-blur/releases) | 0.72       |
-| 4.4.2             | [@react-native-ohos/blur Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases)   | 0.72       |
-| 4.5.0             | [@react-native-ohos/blur Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases)   | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/blur | ~4.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.82.* | 是 | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-ohos/blur | 4.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.77.* | 否 | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-ohos/blur | 4.4.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.72 | 是 | API12+ | 4.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-oh-tpl/blur | <= 4.4.1@deprecated    | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-blur/releases) | 0.72 | 是 | API12+ | 4.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -209,9 +205,10 @@ const styles = StyleSheet.create({
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~4.5.0                               |  No              |  0.77     |
-| ~4.4.2                               |  Yes             |  0.72     |
-| <= 4.4.1@deprecated            |  No              |  0.72     |
+| ~4.6.0                               |  是              |  0.82     |
+| ~4.5.0                               |  否              |  0.77     |
+| ~4.4.2                               |  是             |  0.72     |
+| <= 4.4.1@deprecated            |  否              |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -379,7 +376,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
 
 ## 属性
 
