@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-text-size</code> </h1>
@@ -12,20 +12,18 @@
     </a>
 </p>
 
+本项目基于 [react-native-text-size](https://github.com/aMarCruz/react-native-text-size) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-text-size)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-text-size` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-text-size | ~4.2.0 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.82 | 是 | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-ohos/react-native-text-size | ~4.1.0 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77 | 否 | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-ohos/react-native-text-size | ~4.0.1 | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72 | 是 | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-text-size) |
+| @react-native-oh-tpl/react-native-text-size | <= 4.0.0-0.0.11@deprecated | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72 | 否 | API12+ | v3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-text-size) |
+
 
 ## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 4.0.0-0.0.11@deprecated     | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72       |
-| 4.0.1                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72       |
-| 4.1.0                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -199,9 +197,10 @@ export default function TextSizeExample() {
 
 |                            | 是否支持autolink | RN框架版本 |
 |----------------------------|-----------------|------------|
-| ~4.1.0                     |  No              |  0.77     |
-| ~4.0.1                     |  Yes             |  0.72     |
-| <= 4.0.0-0.0.11@deprecated |  No              |  0.72     |
+| ~4.2.0                     |  是              |  0.82     |
+| ~4.1.0                     |  否              |  0.77     |
+| ~4.0.1                     |  是             |  0.72     |
+| <= 4.0.0-0.0.11@deprecated |  否              |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -363,12 +362,12 @@ ohpm install
 
 | Name                   | Description                                                                     | Type                            | Required | Platform | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------------------------- | ------------------------------- | -------- | -------- | ----------------- |
-| measure                | Measurement Text                                                                | TSMeasureResult                 | No       | All      | partially               |
-| flatHeights            | Measurement Text                                                                | number[]                        | No       | All      | yes               |
-| specsForTextStyles     | Get system font information for the running OS                                  | {[key: string]: TSFontForStyle} | No       | All      | yes               |
-| fontFromSpecs          | Returns the characteristics of the font obtained from the given specifications. | TSFontInfo                      | No       | All      | yes               |
-| fontFamilyNames        | Returns a Promise for an array of font family names available on the system     | string[]                        | No       | All      | yes               |
-| fontNamesForFamilyName | Return the data of the corresponding font according to the name                 | string[]                        | No       | All      | yes               |
+| measure                | 测量文本                                                                | TSMeasureResult                 | No       | All      | partially               |
+| flatHeights            | 测量一组文的高度本                                                                | number[]                        | No       | All      | yes               |
+| specsForTextStyles     | 获取系统默认配置的字体的具体信息                                  | {[key: string]: TSFontForStyle} | No       | All      | yes               |
+| fontFromSpecs          | 获取系统默认配置的字体 | TSFontInfo                      | No       | All      | yes               |
+| fontFamilyNames        | 获取系统字体的属性     | string[]                        | No       | All      | yes               |
+| fontNamesForFamilyName | 返回从给定规范中获得的字体特征                 | string[]                        | No       | All      | yes               |
 
 
 ## 遗留问题
