@@ -13,7 +13,7 @@
 </p>
 
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-text-size)
+> [!TIP] [GitHub address](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size)
 
 ## Installation and Usage
 
@@ -24,6 +24,7 @@ Find the matching version information in the release address of a third-party li
 | <= 4.0.0-0.0.11@deprecated     | [@react-native-oh-tpl/react-native-text-size Releases(deprecated)](https://github.com/react-native-oh-library/react-native-text-size/releases) | 0.72       |
 | 4.0.1                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.72       |
 | 4.1.0                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.77       |
+| 4.2.0                | [@react-native-ohos/react-native-text-size Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-text-size/releases) | 0.82       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/en/tgz-usage-en.md) to install the tgz package.
 
@@ -201,6 +202,7 @@ export default function TextSizeExample() {
 
 |                            | is supporte autolink  | Supported RN Version |
 |----------------------------|-----------------------|----------------------|
+| ~4.2.0                     |  Yes                   |  0.82                |
 | ~4.1.0                     |  No                   |  0.77                |
 | ~4.0.1                     |  Yes                  |  0.72                |
 | <= 4.0.0-0.0.11@deprecated |  No                   |  0.72                |
