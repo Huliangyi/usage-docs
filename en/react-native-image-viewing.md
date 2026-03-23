@@ -1,27 +1,19 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-viewing</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/jobtoday/react-native-image-viewing/blob/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/jobtoday/react-native-image-viewing/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-image-viewing)
+This project is based on [react-native-image-viewing](https://github.com/jobtoday/react-native-image-viewing).
 
-Find the matching version information in the release address of a third-party library:
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-image-viewing` The version correspondence details are as follows：
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-viewing | ~0.3.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-viewing/releases) | 0.77.*/0.82.* | No | API12+ | 0.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-viewing ) |
+| @react-native-oh-tpl/react-native-image-viewing | ~0.2.3  | [Github Releases](https://github.com/react-native-oh-library/react-native-image-viewing/releases) | 0.72.* | No | API12+ | 0.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-viewing ) |
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      | Supported RN Version |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------------------- |
-| 0.2.2 | @react-native-oh-tpl/react-native-image-viewing | [Github](https://github.com/react-native-oh-library/react-native-image-viewing) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-viewing/releases) | 0.72 |
-| 0.3.0                        | @react-native-ohos/react-native-image-viewing       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-viewing) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-viewing/releases) | 0.77 |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -29,27 +21,35 @@ Go to the project directory and execute the following instruction:
 
 #### npm
 
+0.72
 ```bash
-# 0.72
 npm install @react-native-oh-tpl/react-native-image-viewing
+```
 
-# 0.77
+0.77/0.82
+```bash
 npm install @react-native-ohos/react-native-image-viewing
 ```
 
 #### yarn
 
+0.72
 ```bash
-# 0.72
 yarn add @react-native-oh-tpl/react-native-image-viewing
+```
 
-# 0.77
+0.77/0.82
+```bash
 yarn add @react-native-ohos/react-native-image-viewing
 ```
 
-quick use:
+<!-- tabs:end -->
 
-```js
+The following code shows the basic use scenario of the repository:
+
+> [!WARNING] The name of the imported repository remains unchanged.
+
+```tsx
 import React, { useState } from "react";
 import {
   Alert,
@@ -194,20 +194,56 @@ const styles = StyleSheet.create({
 
 ```
 
-## Constraints
+## 2. Manual Link
 
-### Compatibility
+|                            | Supported Autolink | Supported RN Version |
+|----------------------------|--------------------|--------|
+| ~0.3.0 | No                 | 0.77.*/0.82.*   |
+| ~0.2.3 | No                  | 0.72.*   |
 
-The following versions have been verified:
 
-1. RNOH:0.72.28; SDK:HarmonyOS NEXT DB2; IDE:DevEco Studio 5.0.3.500; ROM:3.0.0.28;
-2. RNOH: 0.77.1;SDK:HarmonyOS  5.1.1.208 (API Version 19 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 6.0.0.112 SP12;
+### 2.1. Overrides RN SDK
 
-## API
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
-> [!TIP] The "Platform" column indicates the platform where the properties are supported in the original third-party library.
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "0.82.7"
+  }
+}
+```
 
-> [!TIP] If the value of "HarmonyOS Support" is yes, it means that the HarmonyOS platform supports this property; no means the opposite; partially means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+### 2.2. Running
+
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then build and run the code.
+
+## 3. Constraints
+
+### 3.1. Compatibility
+
+This document is verified based on the following versions:
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.2.130 SDK; IDE: DevEco Studio 6.0.2 Release; ROM: 6.0.0.328;
+
+## 4. Properties
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name                   | Description                                                                                 | Type                                                        | Platform | Required | HarmonyOS Support |
 | ---------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------- | -------- | ----------------- |
@@ -227,10 +263,10 @@ The following versions have been verified:
 | HeaderComponent        | Header component, gets current imageIndex as a prop                                         | component, function                                         | All      | No       | Yes               |
 | FooterComponent        | Footer component, gets current imageIndex as a prop                                         | component, function                                         | All      | No       | Yes               |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/jobtoday/react-native-image-viewing/blob/master/LICENSE).
