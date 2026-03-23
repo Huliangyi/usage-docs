@@ -357,7 +357,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing AmapGeolocationPackage
+### 3. Configuring CMakeLists and Introducing AMapGeolocationPackage
 
 > If you are using version <= 1.2.3-0.0.5, please skip this chapter.
 
@@ -380,14 +380,14 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-+ #include "AmapGeolocationPackage.h"
++ #include "AMapGeolocationPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-+       std::make_shared<AmapGeolocationPackage>(ctx),
++       std::make_shared<AMapGeolocationPackage>(ctx),
     };
 }
 ```
