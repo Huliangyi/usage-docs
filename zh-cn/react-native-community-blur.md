@@ -18,11 +18,13 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 4.4.1@deprecated  | [@react-native-oh-tpl/blur Releases(deprecated)](https://github.com/react-native-oh-library/react-native-blur/releases) | 0.72       |
-| 4.4.2             | [@react-native-ohos/blur Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases)   | 0.72       |
-| 4.5.0             | [@react-native-ohos/blur Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases)   | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/blur | 4.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.82.* | 是 | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-ohos/blur | 4.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.77 | 否 | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-ohos/blur | 4.4.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-blur/releases) | 0.72 | 是 | API12+ | 4.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+| @react-native-oh-tpl/blur | <= 4.4.1@deprecated    | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-blur/releases) | 0.72 | 是 | API12+ | 4.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-community/blur) | 
+
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
