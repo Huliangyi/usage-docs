@@ -135,7 +135,7 @@ Android的ScrollView并不支持像iOS的ScrollView那样的嵌套滚动，在Re
 | decelerationRate  | 设置滚动减速速率。| ('fast' 或 'normal' 或 number)  | no | Android/IOS  | yes  |
 | horizontal  | 指定滚动视图是否为水平方向，默认为垂直方向。 | boolean  | no   | Android/IOS  | yes                |
 | invertStickyHeaders  | 粘性标题是否应粘在 ScrollView 的底部而不是顶部。| boolean  | no       | Android/IOS  | yes                |
-| keyboardDismissMode  | 设置键盘消失模式，可选值为"none"、“interactive"和"on-drag” | string  | no       | Android/IOS  | yes                |
+| keyboardDismissMode  | 设置键盘消失模式，可选值为"none"、“interactive"和"on-drag”(interactive仅在ios上生效) | string  | no       | Android/IOS  | yes                |
 | keyboardShouldPersistTaps  | 设置点击输入框以外的区域时键盘是否消失，可选值为"never"、“always"和"handled”| ('always' 或 'never' 或 'handled' 或 true 或 false)  | no | Android/IOS  | yes |
 | onMomentumScrollBegin  | 开始惯性滚动时触发的回调函数 | (event: ScrollEvent) => void  | no   | Android/IOS  | yes    |
 | onMomentumScrollEnd  | 结束惯性滚动时触发的回调函数 | (event: ScrollEvent) => void  | no       | Android/IOS  | yes                |
