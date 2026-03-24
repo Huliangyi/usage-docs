@@ -1,4 +1,4 @@
-模板版本：v0.3.0
+模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-pan-zoom</code> </h1>
@@ -14,17 +14,14 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-image-zoom)
 
-## 安装与使用
+## 1. 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| Version                   | Package Name                                  | Repository                                                                                | Release                                                                                                     | RN version |
-| ------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------- |
-| 2.1.12 | @react-native-ohos/react-native-image-pan-zoom | [Github](https://github.com/react-native-oh-library/react-native-image-zoom) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) | 0.72 |
-| 2.2.0  | @react-native-ohos/react-native-image-pan-zoom   | [Github](https://github.com/react-native-oh-library/react-native-image-zoom) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases)   | 0.77 |
-
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-pan-zoom | ~ 2.2.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) |  0.77/0.82 | 否 | API12+ | 2.1.12 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-pan-zoom) | 
+| @react-native-oh-tpl/react-native-image-pan-zoom Releases | ~ 2.1.12    | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) | 0.72 | 否 | API12+ | 2.1.12 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-pan-zoom) | 
 
 进入到工程目录并输入以下命令：
 
@@ -36,7 +33,7 @@
 #0.72
 npm install @react-native-oh-tpl/react-native-image-pan-zoom
 
-#0.77
+#0.77/0.82
 npm install @react-native-ohos/react-native-image-pan-zoom
 ```
 
@@ -45,7 +42,7 @@ npm install @react-native-ohos/react-native-image-pan-zoom
 ```bash
 #0.72
 yarn add @react-native-oh-tpl/react-native-image-pan-zoom
-#0.77
+#0.77/0.82
 yarn add @react-native-ohos/react-native-image-pan-zoom
 ```
 
@@ -96,7 +93,7 @@ export default function () {
 }
 ```
 
-## 约束与限制
+## 2. 约束与限制
 
 ### 兼容性
 
@@ -105,7 +102,7 @@ export default function () {
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
 
-## 属性
+## 3. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -157,7 +154,7 @@ ImageZoom
 
 
 
-## 遗留问题
+## 4. 遗留问题
 
 - [x] 双指缩放在 harmony 框架侧不支持使用 [issues#1](https://github.com/react-native-oh-library/react-native-image-zoom/issues/1)
 
@@ -166,7 +163,7 @@ ImageZoom
 - [x] onPanResponderTerminationRequest 方法，harmony 端与 android 端表现不一致 [issues#3](https://github.com/react-native-oh-library/react-native-image-zoom/issues/3)
 
 
-## 其他
+## 5. 其他
 
 - 下滑图片，然后双击放大，再次下滑表现异常，已在源库基础上修改[上库地址](https://github.com/react-native-oh-library/react-native-image-zoom)，源库已被存档，不能新建 issue，特此记录
 
@@ -174,6 +171,6 @@ ImageZoom
 
 - useHardwareTextureAndroid 此属性仅 Android 生效
 
-## 开源协议
+## 6. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/ascoders/react-native-image-zoom/blob/master/LICENSE) ，请自由地享受和参与开源。
