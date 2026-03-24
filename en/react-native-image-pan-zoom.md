@@ -1,4 +1,4 @@
-Template version: v0.3.0
+Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-pan-zoom</code> </h1>
@@ -14,18 +14,15 @@ Template version: v0.3.0
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-image-zoom)
 
-## Installation and Usage
+## 1. Installation and Usage
 
-| Version                   | Package Name                                  | Repository                                                                                | Release                                                                                                     | RN version |
-| ------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------- |
-| 2.1.12 | @react-native-ohos/react-native-image-pan-zoom | [Github](https://github.com/react-native-oh-library/react-native-image-zoom) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) | 0.72 |
-| 2.2.0  | @react-native-ohos/react-native-image-pan-zoom   | [Github](https://github.com/react-native-oh-library/react-native-image-zoom) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases)   | 0.77 |
+This project is based on [react-native-picker-select@9.3.1](https://github.com/react-native-oh-library/react-native-picker-select).
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-image-pan-zoom Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
-
-
+The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-ui-lib. The version relationships are as follows:
+| Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-pan-zoom | ~ 2.2.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) |  0.77/0.82 | No | API12+ | 2.1.12 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-pan-zoom) | 
+| @react-native-oh-tpl/react-native-image-pan-zoom Releases | ~ 2.1.12    | [Github Releases](https://github.com/react-native-oh-library/react-native-image-zoom/releases) | 0.72 | No | API12+ | 2.1.12 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-pan-zoom) | 
 
 <!-- tabs:start -->
 
@@ -35,7 +32,7 @@ Go to the project directory and execute the following instruction:
 #0.72
 npm install @react-native-oh-tpl/react-native-image-pan-zoom
 
-#0.77
+#0.77/0.82
 npm install @react-native-ohos/react-native-image-pan-zoom
 ```
 
@@ -44,7 +41,7 @@ npm install @react-native-ohos/react-native-image-pan-zoom
 ```bash
 #0.72
 yarn add @react-native-oh-tpl/react-native-image-pan-zoom
-#0.77
+#0.77/0.82
 yarn add @react-native-ohos/react-native-image-pan-zoom
 ```
 
@@ -95,7 +92,7 @@ export default function () {
 }
 ```
 
-## Constraints
+## 2. Constraints
 
 ### Compatibility
 
@@ -104,7 +101,7 @@ This document is verified based on the following versions:
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
 
-## Properties
+## 3. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -157,7 +154,7 @@ ImageZoom
 
 
 
-## Known Issues
+## 4. Known Issues
 
 - [x] Two-finger pinch-to-zoom is not supported on the Harmony framework side [issues#1](https://github.com/react-native-oh-library/react-native-image-zoom/issues/1)
 
@@ -165,7 +162,7 @@ ImageZoom
 
 - [x] The onPanResponderTerminationRequest method behaves inconsistently between the Harmony and Android platforms [issues#3](https://github.com/react-native-oh-library/react-native-image-zoom/issues/3)
 
-## Others
+## 5. Others
 
 - Swiping down on an image, then double-tapping to zoom in, and swiping down again results in abnormal behavior. Modifications have been made based on the original repository[repository link](https://github.com/react-native-oh-library/react-native-image-zoom).The original repository has been archived, so new issues cannot be created. This is being documented here for reference.
 
@@ -173,6 +170,6 @@ ImageZoom
 
 - The useHardwareTextureAndroid property only takes effect on Android
 
-## License
+## 6. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/ascoders/react-native-image-zoom/blob/master/LICENSE).
