@@ -1,18 +1,19 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-linear-gradient</code> </h1>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-linear-gradient)
+This project is based on [react-native-linear-gradient](https://github.com/react-native-linear-gradient/react-native-linear-gradient)
 
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-linear-gradient`, After introducing the new version of the third-party library, The version correspondence details are as follows:
 
-| Version                   | Package Name                                      | Repository         | Release                    | Supported RN Version |
-| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- | -------------------------- |
-| <= 3.0.0-0.5.0@deprecated | @react-native-oh-tpl/react-native-linear-gradient | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) | 0.72 |
-| 3.0.0 | @react-native-oh-tpl/react-native-linear-gradient | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/tree/br_rnoh0.72) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72 |
-| 3.1.0                   | @react-native-ohos/react-native-linear-gradient   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/tree/br_rnoh0.77) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77 |
+
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-linear-gradient | ~ 3.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
+| @react-native-ohos/react-native-linear-gradient | ~ 3.0.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72.* | Yes | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
+| @react-native-oh-tpl/react-native-linear-gradient | <= 3.0.0-0.5.0@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) | 0.72.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-linear-gradient) | 
 
 ## 1. Installation and Usage
 
@@ -89,14 +90,20 @@ var styles = StyleSheet.create({
 });
 ```
 
-## 2. Manual Link
+## 2. Link
 
-Version >= @react-native-ohos/react-native-linear-gradient@3.0.2 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|------------------|-----------|
+| ~3.3.2                               |  No              |  0.77     |
+| ~3.0.1                               |  Yes             |  0.72     |
+| <= 3.0.9-0.0.4@deprecated            |  No              |  0.72     |
 
-Currently, Version < @react-native-ohos/react-native-linear-gradient@3.0.2，Version <= @react-native-oh-tpl/react-native-linear-gradient@3.0.0-0.5.0@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-This step provides guidance for manually configuring native dependencies.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
@@ -180,6 +187,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+</details>
 
 ### 2.4 Running
 
@@ -196,11 +204,14 @@ Then build and run the code.
 
 ## 3. Constraints
 
-## 3.1 Compatibility
+### 3.1 Compatibility
 
-Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-linear-gradient Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases)
+This document is verified based on the following versions:
 
-## Properties
+1. RNOH: 0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE: DevEco Studio 5.0.3.400SP7; ROM: 3.0.0.25;
+2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
+
+## 4. Properties
 
 > [!TIP] The Platform column indicates the platform where the properties are supported in the original third-party library.
 
