@@ -101,8 +101,8 @@ export default SimpleToastDemo;
 | Name                   | Description               | Required | Platform | HarmonyOS Support |
 | ---------------------- |---------------------------| -------- |----------|-------------------|
 | show(message, duration, options)        | 展示轻提示                        | No       | All      | partially         |
-| showWithGravity(message, duration, gravity, options)   | 可设置为顶部、底部和居中位置的轻提示 | No       | All      | No                |
-| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options,); | 可设置x轴和y轴偏移的轻提示           | No       | All      | No                |
+| showWithGravity(message, duration, gravity, options)   | 可设置为顶部、底部和居中位置的轻提示 | No       | All      | partially                |
+| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options,); | 可设置x轴和y轴偏移的轻提示           | No       | All      | partially                |
 
 
 ## 4. 属性

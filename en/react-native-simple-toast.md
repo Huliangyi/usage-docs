@@ -101,8 +101,8 @@ This document is verified based on the following versions:
 | Name                                                         | Description                                                 | Required | Platform | HarmonyOS Support |
 | ------------------------------------------------------------ | ----------------------------------------------------------- | -------- | -------- | ----------------- |
 | show(message, duration, options)                             | show toast                                                  | No       | All      | partially         |
-| showWithGravity(message, duration, gravity, options)         | Toast that can be set to top, bottom, and center positions. | No       | All      | No                |
-| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options,); | Toast that can be set with x-axis and y-axis offsets.       | No       | All      | No                |
+| showWithGravity(message, duration, gravity, options)         | Toast that can be set to top, bottom, and center positions. | No       | All      | partially                |
+| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options,); | Toast that can be set with x-axis and y-axis offsets.       | No       | All      | partially                |
 
 
 ## 4. Properties 
