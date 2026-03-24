@@ -6,7 +6,7 @@ Template version: v0.4.0
 
 This project is based on [react-native-picker-select@9.3.1](https://github.com/react-native-oh-library/react-native-picker-select).
 
-The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-ui-lib. The version relationships are as follows:
+The repository for this third-party library has been migrated to Gitcode and supports direct download from npm. The new package name is: @react-native-ohos/react-native-picker-select. The version relationships are as follows:
 | Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
 | @react-native-ohos/react-native-picker-select | ~ 9.4.0    | [Gitcode Releases]() |  0.77/0.82 | No | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
