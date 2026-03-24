@@ -18,12 +18,12 @@
 
 Please refer to the Releases page of the third-party library for the corresponding version information
 
-| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
-| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-permissions | ~ 5.4.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.82.* | No | API12+ | 5.4.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-ohos/react-native-permissions |  ~ 5.3.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.77.* | No | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | Yes | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | No | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) |
+| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-permissions | ~ 5.4.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.82.* | Yes      | API12+ | 5.4.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-ohos/react-native-permissions |  ~ 5.3.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.77.* | No       | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | Yes      | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | No       | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -127,12 +127,12 @@ const styles = StyleSheet.create({
 
 ## Link
 
-|                                      | Is supported autolink  | Supported RN Version |
+|                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
-| ~5.4.3                               |  No                   |  0.82                |
-| ~5.3.1                               |  No                   |  0.77                |
-| ~4.1.3                               |  Yes                  |  0.72                |
-| <= 4.1.2-0.1.7@deprecated            |  No                   |  0.72                |
+| ~5.4.3                               | Yes                   |  0.82                |
+| ~5.3.1                               | No                    |  0.77                |
+| ~4.1.3                               | Yes                   |  0.72                |
+| <= 4.1.2-0.1.7@deprecated            | No                    |  0.72                |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
