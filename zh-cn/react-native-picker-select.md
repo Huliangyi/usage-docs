@@ -11,7 +11,7 @@
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
 | @react-native-ohos/react-native-picker-select | ~ 9.4.0    | [Gitcode Releases]() |  0.77/0.82 | 否 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
-| @react-native-oh-tpl/react-native-picker-select Releases | ~ 9.3.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72 | 否 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker-select) | 
+| @react-native-oh-tpl/react-native-picker-select Releases | ~ 9.3.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-picker-select/releases) | 0.72 | 否 | API12+ | 9.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-picker-select) | 
 
 ## 1. 安装与使用
 
