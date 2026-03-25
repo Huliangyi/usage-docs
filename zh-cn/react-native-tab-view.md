@@ -275,8 +275,8 @@ ohpm install
 | sceneContainerStyle<sup>deprecated from 4.0.11</sup> | 应用于包装每个屏幕的视图的样式。可传递此属性以覆盖某些默认样式，如溢出裁剪 | object                            | no       | all      | yes               |
 | pagerStyle                                           | 应用于包装所有场景的页面视图的样式                            | object                            | no       | all      | yes               |
 | style                                                | 应用于标签页视图容器的样式                                    | object                            | no       | all      | yes               |
-| options<sup>4.0.11+</sup>                            | -                                                            | Record<string, TabDescriptor<T>>  | no       | all      | yes               |
-| commonOptions<sup>4.0.11+</sup>                      | -                                                            | TabDescriptor<T>                  | no       | all      | yes               |
+| options<sup>4.0.11+</sup>                            | 配置项                                                            | Record<string, TabDescriptor<T>>  | no       | all      | yes               |
+| commonOptions<sup>4.0.11+</sup>                      | 共有配置项                                                            | TabDescriptor<T>                  | no       | all      | yes               |
 | direction<sup>4.0.11+</sup>                          | 布局的书写方向                                                | LocaleDirection                   | no       | all      | yes               |
 
 **TabBar**：选项卡标签栏
@@ -306,8 +306,8 @@ ohpm install
 | style (TabBar)                                         | 应用于标签栏容器的样式                                        | object                           | no       | all      | yes               |
 | gap                                                    | 定义标签之间的间距                                            | number                           | no       | all      | yes               |
 | direction<sup>4.0.11+</sup>                            | 布局的书写方向                                                | LocaleDirection                  | no       | all      | yes               |
-| layout<sup>4.0.11+</sup>                               | -                                                            | Layout                           | no       | all      | yes               |
-| options<sup>4.0.11+</sup>                              | -                                                            | Record<string, TabDescriptor<T>> | no       | all      | yes               |
+| layout<sup>4.0.11+</sup>                               | TabBar的布局信息包含width、height                                                            | Layout                           | no       | all      | yes               |
+| options<sup>4.0.11+</sup>                              | configuration item                                                           | Record<string, TabDescriptor<T>> | no       | all      | yes               |
 
 ## 5. 遗留问题
 
