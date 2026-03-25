@@ -135,7 +135,7 @@ Android's ScrollView does not support nested scrolling like iOS's ScrollView. Wh
 | decelerationRate  | Set the scroll deceleration rate. | ('fast' or 'normal' or number)  | no | Android/IOS  | yes  |
 | horizontal  | Specifies whether the scroll view is horizontal, default is vertical. | boolean  | no   | Android/IOS  | yes                |
 | invertStickyHeaders  | Whether sticky headers should stick to the bottom of the ScrollView instead of the top. | boolean  | no       | Android/IOS  | yes                |
-| keyboardDismissMode  | Set keyboard dismiss mode, optional values are "none", "interactive" and "on-drag" | string  | no       | Android/IOS  | yes                |
+| keyboardDismissMode  | Set keyboard dismiss mode, optional values are "none", "interactive" and "on-drag"(Interactive only works on IOS) | string  | no       | Android/IOS  | yes                |
 | keyboardShouldPersistTaps  | Set whether the keyboard disappears when clicking outside the input box. Optional values are "never", "always" and "handled" | ('always' or 'never' or 'handled' or true or false)  | no | Android/IOS  | yes |
 | onMomentumScrollBegin  | Callback function triggered when starting inertial scrolling | (event: ScrollEvent) => void  | no   | Android/IOS  | yes    |
 | onMomentumScrollEnd  | Callback function triggered when ending inertial scrolling | (event: ScrollEvent) => void  | no       | Android/IOS  | yes                |
