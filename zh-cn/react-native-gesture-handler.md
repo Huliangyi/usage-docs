@@ -358,7 +358,6 @@ Pressable 属性<sup>2.30.1+</sup>
 | simultaneousWithExternalGesture | 设置手势与之同时响应                 | RelationPropType | All      | yes             |
 | requireExternalGestureToFail | 等待外部手势响应失败后响应按压事件          | RelationPropType | All      | yes             |
 | blocksExternalGesture | 阻止外部手势响应                   | RelationPropType | All      | yes             |
-| dimensionsAfterResize<sup>deprecated</sup> | 更新布局信息，此属性已不再使用，并将在未来被移除。  | boolean   | All      | no              |
 | onPress | 当检测到单次点击手势时会触发此事件。         | function | All      | yes             |
 | onPressIn | 当触摸操作在“onPress”事件之前被触发时会调用此方法。 | function | All      | yes             |
 | onPressOut | 当触摸操作在“onPress”事件之前被释放时触发此事件。 | function | All      | yes             |
