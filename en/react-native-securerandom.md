@@ -1,29 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-securerandom</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/robhogan/react-native-securerandom">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/robhogan/react-native-securerandom/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-securerandom)
+> This project is developed based on [react-native-securerandom](https://github.com/robhogan/react-native-securerandom).
 
-## Installation and Usage
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-securerandom. The version relationship is as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+ | Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+|--|--|--|--|--|--|--|--|
+|@react-native-ohos/react-native-securerandom|~ 1.2.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.82|是|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
+|@react-native-ohos/react-native-securerandom|~ 1.1.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.77|否|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
+|@react-native-ohos/react-native-securerandom|~ 1.0.2|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.72|是|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
+|@react-native-oh-tpl/react-native-securerandom|<= 1.0.1-0.0.2@deprecated|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.72|否|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-securerandom)|
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.0.1-0.0.2@deprecated  | [@react-native-oh-tpl/react-native-securerandom Releases(deprecated)](https://github.com/react-native-oh-library/react-native-securerandom/releases) | 0.72       |
-| 1.0.2             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.72       |
-| 1.1.0             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.77       |
+## 1. Installation and Usage
 
 For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -33,21 +25,21 @@ Go to the project directory and execute the following instruction:
 
 #### npm
 
-```bash
+```sh
 npm install @react-native-ohos/react-native-securerandom
 ```
 
 #### yarn
 
-```bash
+```sh
 yarn add @react-native-ohos/react-native-securerandom
 ```
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+The following code shows the basic use scenario of this library:
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> [!WARNING] The name of the imported library remains unchanged.
 
 ```tsx
 import React, { useState } from "react";
@@ -119,23 +111,26 @@ const styles = StyleSheet.create({
 ### Use Codegen
 
 This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-## Link
 
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~1.1.0                               |  No                   |  0.77                |
-| ~1.0.2                              |  Yes                  |  0.72                |
-| <= 1.0.1-0.0.2@deprecated            |  No                   |  0.72                |
+## 2. Link
+
+||Is supported autolink|RN Framework Version|
+|--|--|--|
+|~1.2.0|Yes|0.82|
+|~1.1.0|No|0.77|
+|~1.0.2|Yes|0.72|
+|<= 1.0.1-0.0.2@deprecated|No|0.72|
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step is a guide for manually configuring native dependencies.</summary>
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -146,9 +141,12 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2.  Introducing Native Code
+### Introducing Native Code
 
 Currently, two methods are available:
+
+1. Use the HAR file (this method will be deprecated after the IDE improves related functions, currently this method is preferred);
+2. Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -167,16 +165,16 @@ Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
-```bash
+```sh
 cd entry
 ohpm install
 ```
 
 Method 2: Directly link to the source code.
 
-> [!TIP] or details, see [Directly Linking Source Code](/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing SecureRandomPackage
+### Configuring CMakeLists and Introducing SecureRandomPackage
 
 > If you are using version <= 1.0.1-0.0.2, please skip this chapter.
 
@@ -218,7 +216,8 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_secure_random)
 # RNOH_END: manual_package_linking_2
 ```
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add:
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -237,7 +236,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing SecureRandomPackage to ArkTS
+### Introducing SecureRandomPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -255,43 +254,44 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+## 3. Running
 
 Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
-```bash
+```sh
 cd entry
 ohpm install
 ```
 
 Then build and run the code.
 
-## Constraints
+## 4. Constraints
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+To use this library, you need to use the correct React-Native and RNOH versions. In addition, you need to use the matching DevEco Studio and phone ROM.
 
-Verified in the following versions.
+Verified in the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
-## API
+## 5. API
 
 > [!Tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!Tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                 | Description                                                 | Type     | Required | Platform    | HarmonyOS Support |
-| -------------------- | ----------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| generateSecureRandom | A library to generate cryptographically-secure random byte. | Function | No       | ios/Android | yes               |
+|Name|Description|Type|Required|Platform|HarmonyOS Support|
+|--|--|--|--|--|--|
+|generateSecureRandom|A library to generate cryptographically-secure random byte.|Function|No|ios/Android|yes|
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/robhogan/react-native-securerandom/blob/main/LICENSE).
+This project is licensed under [The MIT License (MIT)](https://github.com/robhogan/react-native-securerandom/blob/main/LICENSE). Feel free to enjoy and participate in open source.
