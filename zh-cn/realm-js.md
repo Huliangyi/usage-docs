@@ -189,7 +189,6 @@ cmake_minimum_required(VERSION 3.4.1)
 + set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 set(LOG_VERBOSITY_LEVEL 1)
@@ -256,7 +255,17 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-### 2.5. 运行
+### 2.5 必要的配置项
+
+> [!TIP] 该配置的内容无法通过autolink自动生成，始终需要手动配置。
+
+**(1) 在 entry/src/main/cpp/CMakeLists.txt 添加配置**
+
+```
++ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
+```
+
+### 2.6. 运行
 
 点击右上角的 `sync` 按钮
 
