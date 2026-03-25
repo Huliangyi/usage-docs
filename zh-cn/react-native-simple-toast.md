@@ -100,10 +100,17 @@ export default SimpleToastDemo;
 
 | Name                   | Description               | Required | Platform | HarmonyOS Support |
 | ---------------------- |---------------------------| -------- |----------|-------------------|
-| show(message, duration, options)        | 展示轻提示                        | No       | All      | partially         |
-| showWithGravity(message, duration, gravity, options)   | 可设置为顶部、底部和居中位置的轻提示 | No       | All      | No                |
-| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options,); | 可设置x轴和y轴偏移的轻提示           | No       | All      | No                |
+| show(message, duration, options)        | 展示轻提示 (仅支持`message` 和 `duration` 参数，不支持`options`参数)                        | No       | All      | partially         |
+| showWithGravity(message, duration, gravity, options)   | 可设置为顶部、底部和居中位置的轻提示 (仅支持`message` 和 `duration` 参数，不支持`gravity`和`options`参数) | No       | All      | partially                |
+| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options) | 可设置x轴和y轴偏移的轻提示 (仅支持`message` 和 `duration` 参数，不支持`gravity`、`xOffset`、`yOffset`以及`options`参数)           | No       | All      | partially                |
 
+### 3.1 options
+
+| Name                | Description     | Type       | Required  | HarmonyOS Support |
+| ------------------- | ---------------- | ---------- |  -------- | ----------------- |
+| backgroundColor     | toast 背景颜色 | ColorValue | No       | no   |
+| textColor           | toast 文字颜色 | ColorValue | No       | no   |
+| tapToDismissEnabled | 是否允许点击 toast 使其消失  | boolean    | No       | no  |
 
 ## 4. 属性
 

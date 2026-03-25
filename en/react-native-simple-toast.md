@@ -100,10 +100,17 @@ This document is verified based on the following versions:
 
 | Name                                                         | Description                                                 | Required | Platform | HarmonyOS Support |
 | ------------------------------------------------------------ | ----------------------------------------------------------- | -------- | -------- | ----------------- |
-| show(message, duration, options)                             | show toast                                                  | No       | All      | partially         |
-| showWithGravity(message, duration, gravity, options)         | Toast that can be set to top, bottom, and center positions. | No       | All      | No                |
-| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options,); | Toast that can be set with x-axis and y-axis offsets.       | No       | All      | No                |
+| show(message, duration, options)                             | show toast (only supports the `message` and `duration` parameters, does not support the `options` parameter) | No       | All      | partially         |
+| showWithGravity(message, duration, gravity, options)         | Toast that can be set to top, bottom, and center positions (only supports the `message` and `duration` parameters, does not support the `gravity` and `options` parameters) | No       | All      | partially                |
+| showWithGravityAndOffset(message,duration,gravity,xOffset,yOffset,options) | Toast that can be set with x-axis and y-axis offsets (only supports the `message` and `duration` parameters, does not support the `gravity`, `xOffset`, `yOffset` and `options` parameters) | No       | All      | partially                |
 
+### 3.1 options
+
+| Name                | Description     | Type       | Required  | HarmonyOS Support |
+| ------------------- | ---------------- | ---------- |  -------- | ----------------- |
+| backgroundColor     | toast background color | ColorValue | No       | no   |
+| textColor           | toast text color | ColorValue | No       | no   |
+| tapToDismissEnabled | whether to allow dismissing toast by tapping | boolean    | No       | no  |
 
 ## 4. Properties 
 
