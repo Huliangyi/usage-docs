@@ -1,29 +1,23 @@
-> 模板版本：v0.2.2
+<br/>
+
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-securerandom</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/robhogan/react-native-securerandom">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/robhogan/react-native-securerandom/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-securerandom)
+> 本项目基于 [react-native-securerandom](https://github.com/robhogan/react-native-securerandom) 名称 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-securerandom 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+|三方库名称|三方库版本|发布信息|支持RN版本|Autolink|编译API版本|社区基线版本|npm地址|
+|--|--|--|--|--|--|--|--|
+|@react-native-ohos/react-native-securerandom|~ 1.2.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.82|是|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
+|@react-native-ohos/react-native-securerandom|~ 1.1.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.77|否|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
+|@react-native-ohos/react-native-securerandom|~ 1.0.2|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.72|是|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
+|@react-native-oh-tpl/react-native-securerandom|<= 1.0.1-0.0.2@deprecated|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)|0.72|否|API12+|1.0.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-securerandom)|
 
-| 三方库版本    | 发布信息                                                     | 支持RN版本 |
-| ------------- | ------------------------------------------------------------ | ---------- |
-| <= 1.0.1-0.0.2@deprecated  | [@react-native-oh-tpl/react-native-securerandom Releases(deprecated)](https://github.com/react-native-oh-library/react-native-securerandom/releases) | 0.72       |
-| 1.0.2             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.72       |
-| 1.1.0             | [@react-native-ohos/react-native-securerandom Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-securerandom/releases)           | 0.77       |
+## 1.安装与使用
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -33,13 +27,13 @@
 
 ####  npm
 
-```bash
+```sh
 npm install @react-native-ohos/react-native-securerandom
 ```
 
 #### yarn
 
-```bash
+```sh
 yarn add @react-native-ohos/react-native-securerandom
 ```
 
@@ -47,7 +41,7 @@ yarn add @react-native-ohos/react-native-securerandom
 
 下面的代码展示了这个库的基本使用场景：
 
->[!WARNING] 使用时 import 的库名不变。
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
 
@@ -88,27 +82,30 @@ const styles = StyleSheet.create({
   btnText: { fontWeight: 'bold', color: '#fff', fontSize: 20 }
 });
 ```
+
 ### 使用 Codegen
 
 本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen](/codegen.md) 使用文档。
 
-## Link
+## 2.Link
 
-|                                      | 是否支持autolink | RN框架版本 |
-|--------------------------------------|-----------------|------------|
-| ~1.1.0                               |  No              |  0.77     |
-| ~1.0.2                              |  Yes             |  0.72     |
-| <= 1.0.1-0.0.2@deprecated            |  No              |  0.72     |
+||是否支持autolink|RN框架版本|
+|--|--|--|
+|~1.2.0|Yes|0.82|
+|~1.1.0|No|0.77|
+|~1.0.2|Yes|0.72|
+|<= 1.0.1-0.0.2@deprecated|No|0.72|
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+
 <details>
   <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides字段
+### 在工程根目录的 `oh-package.json5` 添加 overrides字段
 
 ```json
 {
@@ -119,7 +116,7 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 引入原生端代码
 
 目前有两种方法：
 
@@ -143,7 +140,7 @@ const styles = StyleSheet.create({
 
 或者在终端执行：
 
-```bash
+```sh
 cd entry
 ohpm install
 ```
@@ -152,7 +149,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 SecureRandomPackage
+### 配置 CMakeLists 和引入 SecureRandomPackage
 
 > 若使用的是 <= 1.0.1-0.0.2 版本，请跳过本章。
 
@@ -194,6 +191,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_secure_random)
 # RNOH_END: manual_package_linking_2
 ```
+
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
 ```diff
@@ -213,7 +211,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 SecureRandomPackage
+### 在 ArkTs 侧引入 SecureRandomPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -231,20 +229,20 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## 运行
+## 3.运行
 
 点击右上角的 `sync` 按钮
 
 或者在终端执行：
 
-```bash
+```sh
 cd entry
 ohpm install
 ```
 
 然后编译、运行即可。
 
-## 约束与限制
+## 4.约束与限制
 
 ### 兼容性
 
@@ -255,21 +253,20 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
-
-## API
+## 5.API
 
 > [!Tip] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!Tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+|Name|Description|Type|Required|Platform|HarmonyOS Support|
+|--|--|--|--|--|--|
+|generateSecureRandom|A library to generate cryptographically-secure random byte.|Function|No|ios/Android|yes|
 
-| Name           | Description                   | Type | Required | Platform    | HarmonyOS Support |
-|----------------|-------------------------------| -- | -------- | ----------- | ----------------- |
-| generateSecureRandom    | A library to generate cryptographically-secure random byte. | Function | No       | ios/Android | yes               |
+## 6.其他
 
-## 其他
-
-## 开源协议
+## 7.开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/robhogan/react-native-securerandom/blob/main/LICENSE) ，请自由地享受和参与开源。
