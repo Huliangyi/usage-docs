@@ -24,6 +24,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | <= 2.1.6@deprecated | [@react-native-oh-tpl/react-native-file-viewer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-viewer/releases) | 0.72       |
 | 2.1.7 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.72       |
 | 2.2.0 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.77       |
+| 2.3.0 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82 |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -165,11 +166,12 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 ## Link
 
-|                                      | Is supported autolink | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~2.2.0                               |  No                   |  0.77                |
-| ~2.1.7                               |  Yes                  |  0.72                |
-| <= 2.1.6@deprecated                  |  No                   |  0.72                |
+|                     | Is supported autolink | Supported RN Version |
+| ------------------- | --------------------- | -------------------- |
+| ~2.3.0              | Yes                   | 0.82                 |
+| ~2.2.0              | No                    | 0.77                 |
+| ~2.1.7              | Yes                   | 0.72                 |
+| <= 2.1.6@deprecated | No                    | 0.72                 |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 

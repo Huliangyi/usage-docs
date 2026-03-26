@@ -24,6 +24,7 @@
 | <= 2.1.6@deprecated | [@react-native-oh-tpl/react-native-file-viewer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-viewer/releases) | 0.72       |
 | 2.1.7 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.72       |
 | 2.2.0 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.77       |
+| 2.3.0 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82 |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -146,6 +147,7 @@ const styles = StyleSheet.create({
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|------------------|-----------|
+| ~2.3.0 | Yes | 0.82 |
 | ~2.2.0                               |  No              |  0.77     |
 | ~2.1.7                               |  Yes             |  0.72     |
 | <= 2.1.6@deprecated                  |  No              |  0.72     |
