@@ -1,31 +1,22 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-file-viewer
-</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/vinzscam/react-native-file-viewer">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/vinzscam/react-native-file-viewer/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
+  <h1 align="center"> <code>react-native-file-viewer</code> </h1>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-file-viewer)
 
-## 安装与使用
+本项目基于 [原库 npm 名称](原库仓库连接) 开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-linear-gradient` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-file-viewer | 2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82.* | 否 | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | 2.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.77.* | 否 | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | 2.1.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | 是 | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-oh-tpl/react-native-file-viewer Releases(deprecated) | <= 2.1.6@deprecated | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | 否 | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-|-------| ------------------------------------------------------------ | ---------- |
-| <= 2.1.6@deprecated | [@react-native-oh-tpl/react-native-file-viewer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-viewer/releases) | 0.72       |
-| 2.1.7 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.72       |
-| 2.2.0 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -55,100 +46,117 @@ import DocumentPicker from "react-native-document-picker";
 import FileViewer from "react-native-file-viewer";
 
 export function FlieViewerExample() {
-	const FileViewerTest = async (option?: any) => {
-		try {
-			// 使用react-native-document-picker来选择本地文件进行打开
-			const res: any = await DocumentPicker.pick({
-				type: [DocumentPicker.types.allFiles]
-			});
-			// uri 为本地文件绝对路径
-			await FileViewer?.open(res[0].uri, option);
-		} catch (e) {
-			// error
-		}
-	};
+  const FileViewerTest = async (option?: any) => {
+    try {
+      const res: any = await DocumentPicker.pick({
+        type: [DocumentPicker.types.allFiles],
+      });
+      await FileViewer?.open(res[0].uri, option);
+    } catch (e) {
+      // error
+    }
+  };
 
-	const onDismissCb = () => {
-		// do sth ...
-	};
+  const onDismissCb = () => {
+    // do sth ...
+  };
 
-	return (
-		<ScrollView style={{ backgroundColor: "skyblue" }}>
-			<TouchableOpacity onPress={() => FileViewerTest()} style={styles.btn}>
-				<Text style={styles.btnText}>Toogle Status Bar</Text>
-			</TouchableOpacity>
-			<TouchableOpacity onPress={() => FileViewerTest("show_displayName string")} style={styles.btn}>
-				<Text style={styles.btnText}>Toogle Status Bar (displayName str)</Text>
-			</TouchableOpacity>
-			<TouchableOpacity onPress={() => FileViewerTest({ displayName: "show_displayName option" })} style={styles.btn}>
-				<Text style={styles.btnText}>Toogle Status Bar (displayName opt)</Text>
-			</TouchableOpacity>
-			<TouchableOpacity onPress={() => FileViewerTest({ showOpenWithDialog: true, onDismiss: onDismissCb })} style={styles.btn}>
-				<Text style={styles.btnText}>Toogle Status Bar (onDismiss)</Text>
-			</TouchableOpacity>
-			<TouchableOpacity onPress={() => FileViewerTest({ showOpenWithDialog: true })} style={styles.btn}>
-				<Text style={styles.btnText}>Toogle Status Bar (showOpenWithDialog)</Text>
-			</TouchableOpacity>
-			<TouchableOpacity onPress={() => FileViewerTest({ showAppsSuggestions: true })} style={styles.btn}>
-				<Text style={styles.btnText}>Toogle Status Bar (showAppsSuggestions)</Text>
-			</TouchableOpacity>
-		</ScrollView>
-	);
+  return (
+    <ScrollView style={{ backgroundColor: "skyblue" }}>
+      <TouchableOpacity onPress={() => FileViewerTest()} style={styles.btn}>
+        <Text style={styles.btnText}>Toogle Status Bar</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => FileViewerTest("show_displayName string")}
+        style={styles.btn}
+      >
+        <Text style={styles.btnText}>Toogle Status Bar (displayName str)</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() =>
+          FileViewerTest({ displayName: "show_displayName option" })
+        }
+        style={styles.btn}
+      >
+        <Text style={styles.btnText}>Toogle Status Bar (displayName opt)</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() =>
+          FileViewerTest({ showOpenWithDialog: true, onDismiss: onDismissCb })
+        }
+        style={styles.btn}
+      >
+        <Text style={styles.btnText}>Toogle Status Bar (onDismiss)</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => FileViewerTest({ showOpenWithDialog: true })}
+        style={styles.btn}
+      >
+        <Text style={styles.btnText}>
+          Toogle Status Bar (showOpenWithDialog)
+        </Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => FileViewerTest({ showAppsSuggestions: true })}
+        style={styles.btn}
+      >
+        <Text style={styles.btnText}>
+          Toogle Status Bar (showAppsSuggestions)
+        </Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
 }
 
 const styles = StyleSheet.create({
-	TextInput: {
-		height: 40,
-		borderColor: "#ccc",
-		borderWidth: 1,
-		borderRadius: 4,
-		width: "90%"
-	},
-	btn: {
-		borderRadius: 10,
-		display: "flex",
-		justifyContent: "center",
-		alignItems: "center",
-		padding: 10,
-		margin: 10,
-		backgroundColor: "blue"
-	},
-	btnText: {
-		fontWeight: "bold",
-		color: "#fff",
-		fontSize: 20
-	},
-	selectBtn: {
-		padding: 8,
-		margin: 3,
-		fontSize: 18,
-		borderWidth: 1,
-		borderRadius: 8,
-		borderColor: "#753c13"
-	},
-	selectBtnActive: {
-		padding: 8,
-		margin: 3,
-		backgroundColor: "#e2803b",
-		fontSize: 18,
-		borderRadius: 8,
-		borderWidth: 1
-	}
+  TextInput: {
+    height: 40,
+    borderColor: "#ccc",
+    borderWidth: 1,
+    borderRadius: 4,
+    width: "90%",
+  },
+  btn: {
+    borderRadius: 10,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    margin: 10,
+    backgroundColor: "blue",
+  },
+  btnText: {
+    fontWeight: "bold",
+    color: "#fff",
+    fontSize: 20,
+  },
+  selectBtn: {
+    padding: 8,
+    margin: 3,
+    fontSize: 18,
+    borderWidth: 1,
+    borderRadius: 8,
+    borderColor: "#753c13",
+  },
+  selectBtnActive: {
+    padding: 8,
+    margin: 3,
+    backgroundColor: "#e2803b",
+    fontSize: 18,
+    borderRadius: 8,
+    borderWidth: 1,
+  },
 });
 ```
 
-## 使用 Codegen
-
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|------------------|-----------|
-| ~2.2.0                               |  No              |  0.77     |
-| ~2.1.7                               |  Yes             |  0.72     |
-| <= 2.1.6@deprecated                  |  No              |  0.72     |
+| ~2.3.0                         |  Yes           |  0.82     |
+| ~2.2.0               |  No              |  0.77     |
+| ~2.1.7                         |  Yes             |  0.72     |
+| <= 2.1.6@deprecated |  No              |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -173,8 +181,8 @@ const styles = StyleSheet.create({
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -191,7 +199,7 @@ const styles = StyleSheet.create({
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -202,14 +210,13 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
+### 3. 配置 CMakeLists 和引入 FileViewerPackage
 
-### 3.配置CMakeLists 和引入 FileViewerPackage
-
-> 若使用的是 <= 2.1.6 版本，请跳过本章。
+若使用的是 <= 2.1.6 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
-```cmake
+```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -247,7 +254,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
-```c++
+```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
@@ -264,8 +271,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-
-### 4.在 ArkTs 侧引入 RNFileViewerTurboModule Package
+### 4. 在 ArkTs 侧引入 RNFileViewerTurboModule Package
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -280,13 +286,12 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-</details>
 
-## 运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -306,6 +311,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## API
 
@@ -315,19 +321,19 @@ ohpm install
 
 ### `open(filepath: string, options?: Object): Promise<void>`
 
-| Name | Description | Type | Required  | Platform | HarmonyOS Support |
-| --- | --- | --- | --- | --- | --- |
-| **filepath** | 文件存储的绝对路径。文件需要有有效的扩展名才能被成功检测。使用 [react-native-fs constants](https://github.com/itinance/react-native-fs#constants) 来正确确定绝对路径。 | string | yes | All | yes |
-| **options** (optional) | 用于自定义行为的一些选项。详见下文。 | Object | no | All | yes |
+| Name                   | Description                                                  | Type   | Required | Platform | HarmonyOS Support |
+| ---------------------- | ------------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| **filepath**           | 文件存储的绝对路径。文件需要有有效的扩展名才能被成功检测。使用 [react-native-fs constants](https://github.com/itinance/react-native-fs#constants) 来正确确定绝对路径。 | string | yes      | All      | yes               |
+| **options** (optional) | 用于自定义行为的一些选项。详见下文。                         | Object | no       | All      | yes               |
 
 #### 属性
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support |
-| --- | --- | --- | --- | --- | --- |
-| **displayName** (optional) | 自定义QuickLook标题。 | string | no | iOS | yes |
-| **onDismiss** (optional) | 当查看器被关闭时调用的回调函数。 | function | no | All | partially |
-| **showOpenWithDialog** (optional) | 如果有多个应用可以打开文件，显示“打开方式”对话框。 | boolean | no | Android | yes |
-| **showAppsSuggestions** (optional) | 如果没有安装可以打开文件的应用，打开应用商店并显示推荐应用。 | boolean | no | Android | partially |
+| Name                               | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
+| ---------------------------------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
+| **displayName** (optional)         | 自定义QuickLook标题。                                        | string   | no       | iOS      | yes               |
+| **onDismiss** (optional)           | 当查看器被关闭时调用的回调函数。                             | function | no       | All      | partially         |
+| **showOpenWithDialog** (optional)  | 如果有多个应用可以打开文件，显示“打开方式”对话框。           | boolean  | no       | Android  | yes               |
+| **showAppsSuggestions** (optional) | 如果没有安装可以打开文件的应用，打开应用商店并显示推荐应用。 | boolean  | no       | Android  | partially         |
 
 ## 遗留问题
 
@@ -339,4 +345,3 @@ ohpm install
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/vinzscam/react-native-file-viewer/blob/master/LICENSE) ，请自由地享受和参与开源。
-
