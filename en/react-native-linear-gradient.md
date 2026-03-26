@@ -11,6 +11,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-linear-gradient   | ~ 3.2.0             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.82.* | YES                | API12+  | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient)   |
 | @react-native-ohos/react-native-linear-gradient | ~ 3.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
 | @react-native-ohos/react-native-linear-gradient | ~ 3.0.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72.* | Yes | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
 | @react-native-oh-tpl/react-native-linear-gradient | <= 3.0.0-0.5.0@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) | 0.72.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-linear-gradient) | 
@@ -92,11 +93,12 @@ var styles = StyleSheet.create({
 
 ## 2. Link
 
-|                                      | Supported Autolink | Supported RN Version |
-|--------------------------------------|------------------|-----------|
-| ~3.1.0                               |  No              |  0.77     |
-| ~3.0.1                               |  Yes             |  0.72     |
-| <= 3.0.0-0.5.0@deprecated            |  No              |  0.72     |
+|                           | Supported Autolink | Supported RN Version |
+|---------------------------|------------------|-----------|
+| ~ 3.2.0                   |  Yes             |  0.82     |
+| ~3.1.0                    |  No              |  0.77     |
+| ~3.0.1                    |  Yes             |  0.72     |
+| <= 3.0.0-0.5.0@deprecated |  No              |  0.72     |
 
 Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
