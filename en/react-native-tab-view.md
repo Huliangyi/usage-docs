@@ -280,8 +280,8 @@ This document is verified based on the following versions:
 | sceneContainerStyle<sup>deprecated from 4.0.11</sup> | Style to apply to the view wrapping each screen. You can pass this to override some default styles such as overflow clipping | object | no | all | yes |
 | pagerStyle | Style to apply to the pager view wrapping all the scenes. | object | no | all | yes |
 | style | Style to apply to the tab view container. | object | no | all | yes |
-| options<sup>4.0.11+</sup> | - | Record<string, TabDescriptor<T>> | no | all | yes |
-| commonOptions<sup>4.0.11+</sup> | - | TabDescriptor<T> | no | all | yes |
+| options<sup>4.0.11+</sup> | Configuration item | Record<string, TabDescriptor<T>> | no | all | yes |
+| commonOptions<sup>4.0.11+</sup> | Common configuration items | TabDescriptor<T> | no | all | yes |
 | direction<sup>4.0.11+</sup> | Writing direction of the layout. | LocaleDirection | no | all | yes |
 
 **TabBar**: Tab bar component
@@ -312,8 +312,8 @@ This document is verified based on the following versions:
 | style (TabBar) | Style to apply to the tab bar container. | object | no | all | yes |
 | gap | Define a spacing between tabs. | number | no | all | yes |
 | direction<sup>4.0.11+</sup> | Writing direction of the layout. | LocaleDirection | no | all | yes |
-| layout<sup>4.0.11+</sup> | - | Layout | no | all | yes |
-| options<sup>4.0.11+</sup> | - | Record<string, TabDescriptor<T>> | no | all | yes |
+| layout<sup>4.0.11+</sup> | The layout information of TabBar includes width and height | Layout | no | all | yes |
+| options<sup>4.0.11+</sup> | Configuration item | Record<string, TabDescriptor<T>> | no | all | yes |
 
 ## 5. Known Issues
 
