@@ -248,7 +248,7 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| matrix  | Matrix parameter transfer for image filter settings         | number[]  | yes | iOS/Android      | yes |
+| matrix  | 图像滤镜设置的矩阵参数      | number[]  | yes | iOS/Android      | yes |
 
 
 ### Supported filters
