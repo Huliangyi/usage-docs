@@ -18,12 +18,12 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
-| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-permissions | ~ 5.4.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.82.* | 否 | API12+ | 5.4.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-ohos/react-native-permissions |  ~ 5.3.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.77.* | 否 | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | 是 | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | 否 | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) | 
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-permissions | ~ 5.4.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.82.* | 是        | API12+ | 5.4.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-ohos/react-native-permissions |  ~ 5.3.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.77.* | 否        | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | 是        | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | 否        | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) | 
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -126,11 +126,11 @@ const styles = StyleSheet.create({
 ## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
-|--------------------------------------|-----------------|------------|
-| ~5.4.3                               |  No              |  0.82     |
-| ~5.3.1                               |  No              |  0.77     |
-| ~4.1.3                              |  Yes             |  0.72     |
-| <= 4.1.2-0.1.7@deprecated            |  No              |  0.72     |
+|--------------------------------------|--------------|------------|
+| ~5.4.3                               | Yes          |  0.82     |
+| ~5.3.1                               | No           |  0.77     |
+| ~4.1.3                               | Yes          |  0.72     |
+| <= 4.1.2-0.1.7@deprecated            | No           |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -459,20 +459,21 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                    | Description    | Type           | Required | Platform    | HarmonyOS Support        |
-| ----------------------- | ------------------|----|---------| ----------- | ------------------------ |
-| check                   | 检查单个权限    | Function          | no      | iOS,Android | yes                      |
-| checkNotifications      | 检查通知权限    | Function          | no      | iOS,Android | yes                      |
-| openSettings            | 打开设置页      | Function          | no      | iOS,Android | yes                      |
-| request                 | 设置单个权限    | Function          | no      | iOS,Android | yes                      |
-| requestNotifications    | 设置通知权限    | Function          | no      | iOS,Android | yes                      |
-| checkMultiple           | 检查多个权限    | Function          | no      | Android     | yes                      |
-| requestMultiple         | 设置多个权限    | Function          | no      | Android     | yes                      |
-| checkLocationAccuracy   | 检查设备位置权限  | Function          | no      | iOS         | no(使用 check()查询权限) |
-| requestLocationAccuracy | 请求访问设备位置的权限  | Function          | no      | iOS         | no(使用 request()设置权限) |
-| openPhotoPicker         | 打开图片选择 | Function          | no      | iOS         | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
-| canUseFullScreenIntent  | 检查全屏通知功能是否可用    | Function          | no      | Android     | no 
-
+| Name                      | Description    | Type           | Required | Platform | HarmonyOS Support                                               |
+|---------------------------| ------------------|----|---------|----------|-----------------------------------------------------------------|
+| check                     | 检查单个权限    | Function          | no      | iOS,Android | yes                                                             |
+| checkNotifications        | 检查通知权限    | Function          | no      | iOS,Android | yes                                                             |
+| openSettings              | 打开设置页      | Function          | no      | iOS,Android | yes                                                             |
+| request                   | 设置单个权限    | Function          | no      | iOS,Android | yes                                                             |
+| requestNotifications      | 设置通知权限    | Function          | no      | iOS,Android | yes                                                             |
+| checkMultiple             | 检查多个权限    | Function          | no      | Android  | yes                                                             |
+| requestMultiple           | 设置多个权限    | Function          | no      | Android  | yes                                                             |
+| checkLocationAccuracy     | 检查设备位置权限  | Function          | no      | iOS      | no(使用 check()查询权限)                                              |
+| requestLocationAccuracy   | 请求访问设备位置的权限  | Function          | no      | iOS      | no(使用 request()设置权限)                                            |
+| openPhotoPicker           | 打开图片选择 | Function          | no      | iOS      | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
+| canUseFullScreenIntent    | 检查全屏通知功能是否可用    | Function          | no      | Android  | no                                                              
+| requestPermission         | 设置单个权限    | Function          | no      | iOS,Android | yes (支持权限二次弹窗，ios，android上效果等同request)                          |
+| requestMultiplePermission | 设置多个权限    | Function          | no      | iOS,Android | yes (支持权限二次弹窗，ios，android上效果等同requestMultiple)  
 ## 遗留问题
 
 ## 其他
