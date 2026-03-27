@@ -13,14 +13,15 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/async-storage)
+> [!TIP] [Gitcode 地址](https://gitcode.com/openharmony-sig/rntpc_async-storage)
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/async-storage`，具体版本所属关系如下：
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 1.21.0-0.2.2@deprecated | @react-native-oh-tpl/async-storage | [Github(deprecated)](https://github.com/react-native-oh-library/async-storage) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) |
-| >= 1.21.1                        | @react-native-ohos/async-storage       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_async-storage) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/async-storage | 2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.77.* | 否 | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
+| @react-native-ohos/async-storage | 1.21.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.72.* | 是 | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/1.21.1) | 
+| @react-native-oh-tpl/async-storage | <= 1.21.0-0.2.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) | 0.72.* | 否 | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/async-storage) | 
 
 ## 安装与使用
 
