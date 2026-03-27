@@ -1,22 +1,20 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-modal</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-modal/react-native-modal">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-modal/react-native-modal/blob/master/LICENSE.md">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-modal)
+This project is based on [react-native-modal](https://github.com/react-native-modal/react-native-modal) .
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-modal`, The version correspondence details are as follows:
 
-Find the matching version information in the release address of a third-party library：[@react-native-oh-tpl/react-native-modal Releases](https://github.com/react-native-oh-library/react-native-modal/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+| Name                                    | Version  | Release Information                                          | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                  |
+| --------------------------------------- | -------- | ------------------------------------------------------------ | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------------------------------------------------ |
+| @react-native-ohos/react-native-modal   | ~ 14.0.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.82.*               | No                 | API12+              | 14.0.0-rc.0                | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modal) |
+| @react-native-ohos/react-native-modal   | ~ 14.0.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.77.*               | No                 | API12+              | 14.0.0-rc.0                | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modal) |
+| @react-native-oh-tpl/react-native-modal | ~ 13.0.1 | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-modal/releases) | 0.72.*               | No                 | API12+              | 13.0.1                     | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-modal) |
+
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -26,13 +24,21 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
+# V13.0.1
 npm install @react-native-oh-tpl/react-native-modal
+
+# V14.0.1
+npm install @react-native-ohos/react-native-modal
 ```
 
 #### **yarn**
 
 ```bash
+# V13.0.1
 yarn add @react-native-oh-tpl/react-native-modal
+
+# V14.0.1
+yarn add @react-native-ohos/react-native-modal
 ```
 
 <!-- tabs:end -->
@@ -121,15 +127,27 @@ const styles = StyleSheet.create({
 export default DefaultModal;
 ```
 
-## Constraints
+## 2. Link
 
-### Compatibility
+|         | Supported Autolink | Supported RN Version |
+| ------- | ------------------ | -------------------- |
+| ~14.0.1 | No                 | 0.82                 |
+| ~14.0.1 | No                 | 0.77                 |
+| ~13.0.1 | No                 | 0.72                 |
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+## 3. Constraints
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-modal Releases](https://github.com/react-native-oh-library/react-native-modal/releases)
+### 3.1 Compatibility
 
-## Properties
+Check the release version information in the release address of the third-party library: 
+
+| Version | Release Information                                          | Supported RN Version |
+| ------- | ------------------------------------------------------------ | -------------------- |
+| 14.0.1  | [@react-native-ohos/react-native-modal Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.82                 |
+| 14.0.1  | [@react-native-ohos/react-native-modal Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.77                 |
+| 13.0.1  | [@react-native-oh-tpl/react-native-modal Releases](https://github.com/react-native-oh-library/react-native-modal/releases) | 0.72                 |
+
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -172,15 +190,21 @@ Check the release version information in the release address of the third-party 
 | swipeDirection | Defines the direction where the modal can be swiped. Can be 'up', 'down', 'left, or 'right', or a combination of them like `['up','down']` | `string` or `array` | null | no | all | yes |
 | useNativeDriver | Defines if animations should use native driver | `bool` | false | no | all | yes |
 | useNativeDriverForBackdrop | Defines if animations for backdrop should use native driver (to avoid flashing on android) | `bool` | null | no | all | yes |
-| hideModalContentWhileAnimating | Enhances the performance by hiding the modal content until the animations complete | `bool` | false | no | all | yes |
+| hideModalContentWhileAnimating | Enhances the performance by hiding the modal content until the animations complete | `bool` | false | no | all | no |
 | propagateSwipe | Allows swipe events to propagate to children components (eg a ScrollView inside a modal) | `bool` or `func` | false | no | all | yes |
 | style | Style applied to the modal | `any` | null | no | all | yes |
 
-## Known Issues
+## 5. Static Methods
 
-## Others
+## 6. APIs
 
-## License
+## 7. Known Issues
+
+- [ ] The hideModalContentWhileAnimating property has no effect; it’s an upstream community bug.
+
+## 8. Others
+
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-modal/react-native-modal/blob/master/LICENSE.md).
 
