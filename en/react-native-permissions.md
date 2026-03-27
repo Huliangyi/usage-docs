@@ -18,12 +18,12 @@
 
 Please refer to the Releases page of the third-party library for the corresponding version information
 
-| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
-| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-permissions | ~ 5.4.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.82.* | No | API12+ | 5.4.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-ohos/react-native-permissions |  ~ 5.3.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.77.* | No | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | Yes | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
-| @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | No | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) |
+| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-permissions | ~ 5.4.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.82.* | Yes      | API12+ | 5.4.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-ohos/react-native-permissions |  ~ 5.3.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.77.* | No       | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | Yes      | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
+| @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | No       | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -127,12 +127,12 @@ const styles = StyleSheet.create({
 
 ## Link
 
-|                                      | Is supported autolink  | Supported RN Version |
+|                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
-| ~5.4.3                               |  No                   |  0.82                |
-| ~5.3.1                               |  No                   |  0.77                |
-| ~4.1.3                               |  Yes                  |  0.72                |
-| <= 4.1.2-0.1.7@deprecated            |  No                   |  0.72                |
+| ~5.4.3                               | Yes                   |  0.82                |
+| ~5.3.1                               | No                    |  0.77                |
+| ~4.1.3                               | Yes                   |  0.72                |
+| <= 4.1.2-0.1.7@deprecated            | No                    |  0.72                |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -452,20 +452,21 @@ The permission is granted to the application if the user selects **Always allow*
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                    | Description            | Type     | Required | Platform    | HarmonyOS Support                                            |
-| ----------------------- | ---------------------- | -------- | -------- | ----------- | ------------------------------------------------------------ |
-| check                   | Checks a single permission.          | Function | no       | iOS, Android| yes                                                          |
-| checkNotifications      | Checks the notification permission.          | Function | no       | iOS, Android| yes                                                          |
-| openSettings            | Opens the settings page.            | Function | no       | iOS, Android| yes                                                          |
-| request                 | Sets a single permission.          | Function | no       | iOS, Android| yes                                                          |
-| requestNotifications    | Set the notification permission.          | Function | no       | iOS, Android| yes                                                          |
-| checkMultiple           | Checks multiple permissions.          | Function | no       | Android     | yes                                                          |
-| requestMultiple         | Sets multiple permissions.          | Function | no       | Android     | yes                                                          |
-| checkLocationAccuracy   | Checks the device location permission.      | Function | no       | iOS         | no (Use **check()** to query permissions.)                                    |
-| requestLocationAccuracy | Requests the permission to access the device location.| Function | no       | iOS         | no (Use **request()** to set permissions.)                                  |
-| openPhotoPicker         | Opens the photo picker.          | Function | no       | iOS         | yes (For iOS, the API can be called only when the `PhotoLibrary` permission is `limited`. For HarmonyOS, the API can be directly called without any permission.)|
-| canUseFullScreenIntent  | Check if the full-screen notification feature is available   | Function          | no      | Android     | no 
-
+| Name                    | Description            | Type     | Required | Platform    | HarmonyOS Support                                                                                                                                                |
+| ----------------------- | ---------------------- | -------- | -------- | ----------- |------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| check                   | Checks a single permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
+| checkNotifications      | Checks the notification permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
+| openSettings            | Opens the settings page.            | Function | no       | iOS, Android| yes                                                                                                                                                              |
+| request                 | Sets a single permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
+| requestNotifications    | Set the notification permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
+| checkMultiple           | Checks multiple permissions.          | Function | no       | Android     | yes                                                                                                                                                              |
+| requestMultiple         | Sets multiple permissions.          | Function | no       | Android     | yes                                                                                                                                                              |
+| checkLocationAccuracy   | Checks the device location permission.      | Function | no       | iOS         | no (Use **check()** to query permissions.)                                                                                                                       |
+| requestLocationAccuracy | Requests the permission to access the device location.| Function | no       | iOS         | no (Use **request()** to set permissions.)                                                                                                                       |
+| openPhotoPicker         | Opens the photo picker.          | Function | no       | iOS         | yes (For iOS, the API can be called only when the `PhotoLibrary` permission is `limited`. For HarmonyOS, the API can be directly called without any permission.) |
+| canUseFullScreenIntent  | Check if the full-screen notification feature is available   | Function          | no      | Android     | no                                                                                                                                                               
+| requestPermission         | Sets a single permission.   | Function          | no      | iOS,Android | yes (when refused ,support apply again，on ios，android the effect is equal in request)                                                                            |
+| requestMultiplePermission | Sets multiple permissions.   | Function          | no      | iOS,Android | yes (when refused ,support apply again，on ios，android the effect is equal in requestMultiple)                                                                                                                   
 ## Known Issues
 
 ## Others

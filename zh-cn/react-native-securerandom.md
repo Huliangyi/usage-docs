@@ -261,9 +261,9 @@ ohpm install
 
 > [!Tip] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-|Name|Description|Type|Required|Platform|HarmonyOS Support|
+|名称|描述|类型|是否必填|支持平台|HarmonyOS 支持状态|
 |--|--|--|--|--|--|
-|generateSecureRandom|A library to generate cryptographically-secure random byte.|Function|No|ios/Android|yes|
+|generateSecureRandom|用于生成密码学安全随机字节的库|函数|否|ios/Android|是|
 
 ## 6.其他
 
