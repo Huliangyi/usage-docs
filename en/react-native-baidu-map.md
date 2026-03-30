@@ -22,7 +22,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | ---------- | ------------------------------------------------------------ | ---------- |
 | <= 1.0.37-0.0.5@deprecated  | [@react-native-oh-tpl/react-native-baidu-map Releases(deprecated)](https://github.com/react-native-oh-library/react-native-baidu-map/releases) | 0.72       |
 | 1.0.38             | [@react-native-ohos/react-native-baidu-map Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-baidu-map/releases)   | 0.72       |
-| 1.1.0              | [@react-native-ohos/react-native-baidu-map Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-baidu-map/releases)   | 0.77       |
+| 1.1.0              | [@react-native-ohos/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)   | 0.77       |
 
 For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 

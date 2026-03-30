@@ -229,21 +229,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4. 在 ArkTs 侧引入 MaskedPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-+ import {MaskedPackage} from '@react-native-ohos/masked-view/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new MaskedPackage(ctx)
-  ];
-}
-```
-
 ### 2.5. 运行
 
 点击右上角的 `sync` 按钮

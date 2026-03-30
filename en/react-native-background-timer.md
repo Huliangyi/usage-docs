@@ -287,7 +287,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-+ #include "BackgroundTimerPackage.h"
++ #include "ReactNativeOhosReactNativeBackgroundTimerPackage.h"
 
 using namespace rnoh;
 

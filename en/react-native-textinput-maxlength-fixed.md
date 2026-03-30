@@ -198,7 +198,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNTextinputMaxlengthFixedPackage.h"
++ #include "TextinputMaxlengthFixedPackage.h"
 
 using namespace rnoh;
 
@@ -206,7 +206,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<RNTextinputMaxlengthFixedPackage>(ctx),
++       std::make_shared<TextinputMaxlengthFixedPackage>(ctx),
     };
 }
 ```
