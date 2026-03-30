@@ -244,7 +244,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_image_rotate)
++ target_link_libraries(rnoh_app PUBLIC rnoh_imageRotate)
 # RNOH_END: manual_package_linking_2
 ```
 Open `entry/src/main/cpp/PackageProvider.cpp`, and add the following code:

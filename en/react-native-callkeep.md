@@ -157,7 +157,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing RNCallKeepPackage
+### 3.Configuring CMakeLists and Introducing CallKeepPackage
 
 > If you are using version <= 4.3.14-0.0.1, please skip this chapter.
 
@@ -187,7 +187,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_callkeep)
++ target_link_libraries(rnoh_app PUBLIC rnoh_call_keep)
 # RNOH_BEGIN: manual_package_linking_2
 ```
 
@@ -195,13 +195,13 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+ #include "RNCallKeepPackage.h"
++ #include "CallKeepPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-+        std::make_shared<RNCallKeepPackage>(ctx)
++        std::make_shared<CallKeepPackage>(ctx)
 }
 ```
 

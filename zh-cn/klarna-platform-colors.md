@@ -261,7 +261,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.配置 CMakeLists 和引入 RNPlatformColorsPackage
+### 4.配置 CMakeLists 和引入 PlatformColorsPackage
 
 > 若使用的是 <= 0.4.0-0.0.1 版本，请跳过本章。
 
@@ -310,7 +310,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNPlatformColorsPackage.h"
++ #include "PlatformColorsPackage.h"
 
 using namespace rnoh;
 
@@ -318,7 +318,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<RNPlatformColorsPackage>(ctx)
++     std::make_shared<PlatformColorsPackage>(ctx)
     };
 }
 ```
