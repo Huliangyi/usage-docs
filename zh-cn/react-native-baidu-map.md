@@ -22,7 +22,7 @@
 |--------| ------------------------------------------------------------ | ---------- |
 | <= 1.0.37-0.0.5@deprecated  | [@react-native-oh-tpl/react-native-baidu-map Releases(deprecated)](https://github.com/react-native-oh-library/react-native-baidu-map/releases) | 0.72       |
 | 1.0.38             | [@react-native-ohos/react-native-baidu-map Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-baidu-map/releases)   | 0.72       |
-| 1.1.0              | [@react-native-ohos/react-native-baidu-map Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-baidu-map/releases)   | 0.77       |
+| 1.1.0              | [@react-native-ohos/react-native-baidu-map Releases](https://github.com/react-native-oh-library/react-native-baidu-map/releases)   | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 

@@ -228,7 +228,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_rn_image_capinsets)
++ target_link_libraries(rnoh_app PUBLIC rnoh_rn-image-capinsets)
 # RNOH_END: manual_package_linking_2
 ```
 

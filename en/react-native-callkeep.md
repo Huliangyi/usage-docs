@@ -157,56 +157,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing RNCallKeepPackage
-
-> If you are using version <= 4.3.14-0.0.1, please skip this chapter.
-
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
-
-```diff
-...
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_END: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-callkeep/src/main/cpp" ./callkeep)
-# RNOH_END: manual_package_linking_1
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_callkeep)
-# RNOH_BEGIN: manual_package_linking_2
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
-
-```diff
-#include "RNOH/PackageProvider.h"
-+ #include "RNCallKeepPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-+        std::make_shared<RNCallKeepPackage>(ctx)
-}
-```
-
-
-### 4.Introducing RNCallKeepPackage to ArkTS
+### 2.Introducing RNCallKeepPackage to ArkTS
 
 Open `entry/src/main/ets/RNPackagesFactory.ts`，add：
 

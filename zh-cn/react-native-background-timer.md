@@ -290,7 +290,7 @@ ohpm install
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-+ #include "BackgroundTimerPackage.h"
++ #include "ReactNativeOhosReactNativeBackgroundTimerPackage.h"
 
 using namespace rnoh;
 

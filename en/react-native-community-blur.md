@@ -312,39 +312,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-
-### 4.Introducing BlurView Component to ArkTS
-
-Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
-
-```diff
-+ import {  BlurView, BLUR_TYPE } from "@react-native-ohos/blur"
-
-@Builder
-function buildCustomRNComponent(ctx: ComponentBuilderContext) {
- ...
-+  if (ctx.componentName === BLUR_TYPE) {
-+   BlurView({
-+     ctx: ctx.rnohContext,
-+     tag: ctx.tag,
-+   })
-+ }
- ...
-}
-```
-
-> [!TIP] If the repository uses a mixed solution, the component name needs to be added.
-
-Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array.
-
-```diff
-const arkTsComponentNames: Array<string> = [
-  SampleView.NAME,
-  GeneratedSampleView.NAME,
-  PropsDisplayer.NAME,
-+ BLUR_TYPE
-  ];
-```
 </details>
 
 ## Running
