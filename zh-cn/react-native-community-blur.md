@@ -314,42 +314,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-
-### 4.在 ArkTs 侧引入 BlurView 组件
-
-找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
-
-
-```diff
-+ import {  BlurView, BLUR_TYPE } from "@react-native-ohos/blur"
-
-@Builder
-function buildCustomRNComponent(ctx: ComponentBuilderContext) {
- ...
-+  if (ctx.componentName === BLUR_TYPE) {
-+   BlurView({
-+     ctx: ctx.rnohContext,
-+     tag: ctx.tag,
-+   })
-+ }
- ...
-}
-```
-
-
-在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
-
->[!TIP] 本库使用了混合方案，需要添加组件名。
-
-
-```diff
-const arkTsComponentNames: Array<string> = [
-  SampleView.NAME,
-  GeneratedSampleView.NAME,
-  PropsDisplayer.NAME,
-+ BLUR_TYPE
-  ];
-```
 </details>
 
 ## 运行

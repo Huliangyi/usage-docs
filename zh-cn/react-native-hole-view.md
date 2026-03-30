@@ -263,20 +263,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNOHHoleViewPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-+ import {RNOHHoleViewPackage} from '@react-native-ohos/react-native-audio-recorder-player/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new RNOHHoleViewPackage(ctx)
-  ];
-}
-```
 </details>
 
 ## 运行

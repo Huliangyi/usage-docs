@@ -639,13 +639,13 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+ #include "SQLitePluginPackage.h"
++ #include "SqliteStoragePackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-+        std::make_shared<SQLitePluginPackage>(ctx)
++        std::make_shared<SqliteStoragePackage>(ctx)
 }
 ```
 
