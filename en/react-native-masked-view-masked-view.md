@@ -225,21 +225,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4. Introducing MaskedPackage to ArkTS
-
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
-
-```diff
-+ import {MaskedPackage} from '@react-native-ohos/masked-view/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new MaskedPackage(ctx)
-  ];
-}
-```
-
 ### 2.5. Running
 
 Click the `sync` button in the upper right corner.

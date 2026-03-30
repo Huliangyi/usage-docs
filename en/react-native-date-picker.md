@@ -175,14 +175,14 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
-+ #include "DatePickerPackage.h"
++ #include "BaseDatePickerPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<DatePickerPackage>(ctx), 
++     std::make_shared<BaseDatePickerPackage>(ctx), 
     };
 }
 ```

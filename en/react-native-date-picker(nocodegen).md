@@ -215,12 +215,12 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 ```diff
 import type { RNPackageContext, RNPackage } from 'rnoh/ts';
 ...
-+ import { RNDatePickerPackage} from '@react-native-oh-tpl/react-native-date-picker/ts';
++ import { BaseDatePickerPackage} from '@react-native-oh-tpl/react-native-date-picker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+   new RNDatePickerPackage(ctx)
++   new BaseDatePickerPackage(ctx)
   ];
 }
 ```
