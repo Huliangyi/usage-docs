@@ -1,34 +1,24 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-udp</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/tradle/react-native-udp">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/tradle/react-native-udp/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
+本项目基于 [react-native-udp](https://github.com/tradle/react-native-udp) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-udp)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-udp` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-udp | ~ 4.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.82.* | 是 | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-udp) | 
+| @react-native-ohos/react-native-udp | ~ 4.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.77.* | 否 | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-udp) | 
+| @react-native-ohos/react-native-udp | ~ 4.1.8    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.72.* | 是 | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-udp) | 
+| @react-native-oh-tpl/react-native-udp | <= 4.1.7-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-udp/releases) | 0.72.* | 否 | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-udp) | 
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本  | 发布信息                                                     | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <=4.1.7-0.0.2@deprecated | [@react-native-oh-tpl/react-native-udp Releases(deprecated)](https://github.com/react-native-oh-library/react-native-udp/releases) | 0.72       |
-| 4.1.8             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.72       |
-| 4.2.0             | [@react-native-ohos/react-native-udp Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
+
+<!-- tabs:start -->
 
 #### **npm**
 
@@ -41,6 +31,8 @@ npm install @react-native-ohos/react-native-udp
 ```bash
 yarn add @react-native-ohos/react-native-udp
 ```
+
+<!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -164,17 +156,14 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 使用 Codegen
+## 2. Link
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
-
-|                           | 是否支持autolink | RN框架版本 |
-|---------------------------|-----------------|------------|
-| ~4.2.0                    |  No              |  0.77     |
-| ~4.1.8                    |  Yes             |  0.72     |
-| <= 4.1.7-0.0.2@deprecated |  No              |  0.72     |
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|------------------|-----------|
+| ~4.3.0                               |  Yes             |  0.82     |
+| ~4.2.0                               |  No              |  0.77     |
+| ~4.1.8                               |  Yes             |  0.72     |
+| <= 4.1.7-0.0.2@deprecated            |  No              |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -184,23 +173,32 @@ export default App;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+此步骤为手动配置原生依赖项的指导。
+
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
+
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -210,14 +208,13 @@ export default App;
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-udp": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
+    "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
   }
 ```
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -228,44 +225,20 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 UdpPackage
+### 2.3. 配置 CMakeLists 和引入 UdpPackage
 
 > [!TIP] 若使用的是 <=4.1.7-0.0.2版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-udp/src/main/cpp" ./rnoh_udp)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_udp)
 # RNOH_END: manual_package_linking_2
 ```
@@ -275,7 +248,6 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "UdpPackage.h"
 
 using namespace rnoh;
@@ -283,35 +255,34 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<UdpPackage>(ctx),
     };
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNUdpPackage
+在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
+
+### 2.4. 在 ArkTs 侧引入 RNUdpPackage Package
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-...
-
+  ...
 + import {RNUdpPackage} from '@react-native-ohos/react-native-udp/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
 +   new RNUdpPackage(ctx)
   ];
 }
 ```
 </details>
 
-## 运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -320,19 +291,26 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
+### 3.2. 权限要求
+
+### 3.3. 编译运行API要求
+
+## 4. 属性
+
+## 5. 静态方法
+
+## 6. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -340,23 +318,19 @@ ohpm install
 
 | Name           | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
 | -------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| createSocket   | Creates a Socket object.                                     | Function | false    | Android/iOS | yes               |
-| close          | Close the underlying socket and stop listening for data on it. If a callback is provided.                                     | Function | false    | Android/iOS | yes               |
-| bind           | For UDP sockets, causes the `UdpSocket` to listen for datagram messages on a named `port`. | Function | false    | Android/iOS | yes               |
-| send           | Broadcasts a datagram on the socket.                         | Function | false    | Android/iOS | yes               |
-| address        | Returns an object containing the address information for a socket. | Function | false    | Android/iOS | yes               |
-| setBroadcast   | Sets or clears the `SO_BROADCAST` socket option.             | Function | false    | Android/iOS | yes               |
-| addMembership  | Tells the kernel to join a multicast group at the given `multicastAddress` and `multicastInterface` using the `IP_ADD_MEMBERSHIP` socket option. | Function | false    | Android/iOS | yes               |
-| dropMembership | Instructs the kernel to leave a multicast group at `multicastAddress` using the `IP_DROP_MEMBERSHIP` socket option. | Function | false    | Android/iOS | yes               |
+| createSocket   | 创建一个套接字对象。                                     | Function | false    | Android/iOS | yes               |
+| close          | 关闭底层套接字，并停止监听其上的数据。如果提供了回调函数，则在关闭完成后调用。                                     | Function | false    | Android/iOS | yes               |
+| bind           | 对于UDP套接字，使其在指定端口上监听数据报消息。 | Function | false    | Android/iOS | yes               |
+| send           | 在该套接字上发送（广播）一个数据报。                         | Function | false    | Android/iOS | yes               |
+| address        | 返回一个对象，包含该套接字的地址信息。 | Function | false    | Android/iOS | yes               |
+| setBroadcast   | 设置或清除SO_BROADCAST套接字选项。             | Function | false    | Android/iOS | yes               |
+| addMembership  | 通过IP_ADD_MEMBERSHIP套接字选项，通知内核加入指定的多播组（multicastAddress 和 multicastInterface）。 | Function | false    | Android/iOS | yes               |
+| dropMembership | 通过IP_DROP_MEMBERSHIP套接字选项，通知内核离开指定的多播组（multicastAddress）。 | Function | false    | Android/iOS | yes               |
 
+## 7. 遗留问题
 
+## 8. 其他
 
+## 9. 开源协议
 
-
-## 遗留问题
-
-## 其他
-
-## 开源协议
-
-本项目基于 [The MIT License (MIT)](https://github.com/tradle/react-native-udp/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/blob/master/LICENSE) ，请自由地享受和参与开源。
