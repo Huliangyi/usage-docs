@@ -15,9 +15,9 @@
 
 ## 1. 安装与使用
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-reanimated和 @react-native-oh-tpl/react-native-gesture-handler的原生端代码，如已在 HarmonyOS 工程中引入过这些库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖@react-native-ohos/react-native-reanimated和 @react-native-ohos/react-native-gesture-handler的原生端代码，如已在 HarmonyOS 工程中引入过这些库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参考[@react-native-oh-tpl/react-native-reanimated文档](/react-native-reanimated.md)和[@react-native-oh-tpl/react-native-gesture-handler文档](/react-native-gesture-handler.md)进行引入。
+如未引入请参考[@react-native-ohos/react-native-reanimated文档](/react-native-reanimated.md)和[@react-native-ohos/react-native-gesture-handler文档](/react-native-gesture-handler.md)进行引入。
 
 下面是根据使用组件情况按需引入依赖项:
 
