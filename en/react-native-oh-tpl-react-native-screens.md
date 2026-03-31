@@ -416,6 +416,7 @@ Verified in the following versions.
 | statusBarTranslucent                         | Sets whether the status bar is translucent                   | `boolean`                                                    | No       | All         | Yes               |
 | transitionDuration                           | Changes the duration (in milliseconds) of `slide_from_bottom`, `fade_from_bottom`, `fade`, and `simple_push` transitions on iOS, defaults to `500` | `number`                                                     | No       | iOS         | Yes               |
 | onGestureCancel                              | Callback called after swipe back is cancelled                | function                                                     | No       | All         | Yes               |
+| activityState                                | When `activityState` is set to `0`, the parent container will detach its views from the native view hierarchy. When `activityState` is set to `1` or `2`, the `Screen` will stay attached. | `number`                                                     | No       | All         | partially         |
 
 # ScreenStackHeaderSubviewProps Property List
 
