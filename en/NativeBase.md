@@ -1,37 +1,40 @@
-> 模板版本：v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>NativeBase</code> </h1>
 </p>
-<p align="center">
-   <a href="https://github.com/GeekyAnts/NativeBase">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/GeekyAnts/NativeBase/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/NativeBase)
+This project is based on [native-base](https://github.com/GeekyAnts/NativeBase).
 
-## Installation and Usage
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/native-base | ~3.4.29  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_nativebase/releases) | 0.77.* | No | API12+ | 3.4.28 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-base) | 
+ @react-native-oh-tpl/native-base | ~3.4.28| [Github Releases](https://github.com/react-native-oh-library/NativeBase/releases) | 0.72.* | No | API12+ | 3.4.28| [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/native-base) | 
+
+## 1. Installation and Usage
 
 Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/native-base Releases](https://github.com/react-native-oh-library/NativeBase/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
-Go to the project directory and execute the following instruction：
+Go to the project directory and run the following command:
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+# 72
 npm install @react-native-oh-tpl/native-base
+# 77
+npm install @react-native-ohos/native-base
 ```
 
 #### **yarn**
 
 ```bash
+#72
 yarn add @react-native-oh-tpl/native-base
+#77
+yarn add @react-native-ohos/native-base
 ```
 
 <!-- tabs:end -->
@@ -89,21 +92,31 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
-The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The HarmonyOS implementation of this library depends on the native code from `@react-native-oh-tpl/react-native-reanimated` and `@react-native-oh-tpl/react-native-gesture-handler`. If these libraries have already been included in your HarmonyOS application, there is no need to include them again; you can skip the steps in this section and use this library directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-gesture-handler docs](/zh-cn/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated docs](/zh-cn/react-native-reanimated.md#link)、[@react-native-oh-library/react-native-safe-area-context docs](/zh-cn/react-native-safe-area-context.md#link)、[@react-native-oh-tpl/react-native-svg docs](/zh-cn/react-native-svg.md#link)、[@react-native-oh-tpl/react-navigation-drawer docs](/zh-cn/react-navigation-drawer.md#link)、[@react-native-oh-tpl/react-native-tab-view docs](/zh-cn/react-native-tab-view.md#link)、[@react-native-oh-tpl/react-native-pager-view docs](/zh-cn/react-native-pager-view.md#link)、[@react-native-oh-tpl/react-native-swipe-list-view docs](/zh-cn/react-native-swipe-list-view.md) to add it to your project.
+If they are not included, follow the guides in [@react-native-oh-tpl/react-native-gesture-handler docs](/zh-cn/react-native-gesture-handler.md#link), [@react-native-oh-tpl/react-native-reanimated docs](/zh-cn/react-native-reanimated.md#link), [@react-native-oh-library/react-native-safe-area-context docs](/zh-cn/react-native-safe-area-context.md#link), [@react-native-oh-tpl/react-native-svg docs](/zh-cn/react-native-svg.md#link), [@react-native-oh-tpl/react-navigation-drawer docs](/zh-cn/react-navigation-drawer.md#link), [@react-native-oh-tpl/react-native-tab-view docs](/zh-cn/react-native-tab-view.md#link), [@react-native-oh-tpl/react-native-pager-view docs](/zh-cn/react-native-pager-view.md#link), and [@react-native-oh-tpl/react-native-swipe-list-view docs](/zh-cn/react-native-swipe-list-view.md) to add them to your project.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+This document is verified based on the following versions:
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-oh-tpl-native-base Releases](https://github.com/react-native-oh-library/NativeBase/releases)
+### 3.2. API requirements
+> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
 
-## Components
+> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+
+The following features will be invalid when the device API level is lower than 14:
+The font color setting does not take effect when isReadOnly is set to true for the input component.
+The color attribute cannot be applied to custom select controls.
+
+
+## 4. Properties
 
 For details about component usage, see. [NativeBase](https://docs.nativebase.io)
 
@@ -161,7 +174,7 @@ The following component attributes are currently supported:
 | divider | The divider element to use between elements. | ReactElement | No | All | Yes |
 | space | The space between each stack item. Accepts Responsive values. This parameter is optional sm,2xs,xs,md,xl,lg,2xl,gutter,SpaceType | ReactElement | No | All | Yes |
 | reversed | Determines whether to reverse the direction of Stack Items. | Boolean | No | All | Yes |
-| direction | The direction of the Stack Items,This parameter is optional row，column，column-reverse，row-reverse | String | No | All | Yes |
+| direction | The direction of the Stack items. Options: `row`, `column`, `column-reverse`, `row-reverse` | String | No | All | Yes |
 | isHovered | If true, the Stack will be in hovered state | Boolean | No | Web | No |
 | isFocused | If true, the Stack will be focused | Boolean | No | No | No |
 | isDisabled | If true, the Stack will be disabled. | Boolean | No | No | No |
@@ -181,9 +194,9 @@ The following component attributes are currently supported:
 **Button**: The Button component triggers an event or an action. Examples can be submitting forms and deleting a data point.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
-| variant | The variant of the button style to use.This parameter is optional link，subtle，solid，ghost，outline，unstyled | String | No | All | Yes |
+| variant | The variant of the button style to use. Options: `link`, `subtle`, `solid`, `ghost`, `outline`, `unstyled` | String | No | All | Yes |
 | colorScheme | The color of the radio when it's checked. This should be one of the color keys in the theme (e.g."green", "red"). | String | No | All | Yes |
-| size | The size of the button.This parameter is optional s）、md、lg | String | No | All | Yes |
+| size | The size of the button. Options: `sm`, `md`, `lg` | String | No | All | Yes |
 | isLoading | If true, the button will show a spinner. | Boolean | No | All | Yes |
 | isHovered | If true, the button will be in hovered state. | Boolean | No | Web | No |
 | isPressed | If true, the button will be in pressed state. | Boolean | No | All | Yes |
@@ -197,7 +210,7 @@ The following component attributes are currently supported:
 | \_text | Props to style the child text | Object | No | All | Yes |
 | \_stack |  Props to be passed to the HStack used inside of Button. HStack | Object | No | All | Yes |
 | \_icon | Props to be passed to the Icon used inside of Button. | Object | No | All | Yes |
-| spinnerPlacement | Prop to decide placement of spinner.This parameter is optional start，end | String | No | All | Yes |
+| spinnerPlacement | Determines the placement of the spinner. Options: `start`, `end` | String | No | All | Yes |
 | \_loading | Props to be passed to the button when isLoading is true. | Object | No | All | Yes |
 | \_isDisabled | Props to be passed to the button when button is disabled. | Object | No | All | Yes |
 | \_spinner | Props to be passed to the spinner when isLoading is true. | Object | No | All | Yes |
@@ -256,7 +269,7 @@ The following component attributes are currently supported:
 | leftIcon | The left icon element to use in the FormControl.ErrorMessage. | React.element | No | All | Yes |
 | startIcon | The start icon element to use in the FormControl.ErrorMessage. | React.element | No | All | Yes |
 | endIcon | The end icon element to use in the FormControl.ErrorMessage. | React.element | No | All | Yes |
-| \_stack | Props to be passed to the HStack used inside of FormControl.ErrorMessage. FormControl.ErrorMessage 内部使用的 HStack 的参数 | Object | No | All | Yes |
+| \_stack | Props to be passed to the HStack used inside `FormControl.ErrorMessage` | Object | No | All | Yes |
 | \_invalid | Passed props will be applied on invalid state. | Object | No | All | Yes |
 
 **IconButton**: IconButton consists of the Button component. It is generally used to make an Icon pressable.
@@ -267,7 +280,7 @@ The following component attributes are currently supported:
 | size | The size of the button. | String | No | All | Yes |
 | isDisabled | If true, the button will be disabled. | Boolean | No | All | Yes |
 | icon | The icon to be used. Refer to the Icon section of the docs for the available icon options. | React.element | No | All | Yes |
-| \_icon | Props to be passed to the icon used inside of IconButton. IconButton 内部使用的图标的参数 | Object | No | All | Yes |
+| \_icon | Props to be passed to the icon used inside `IconButton` | Object | No | All | Yes |
 | \_hover |  Style props to be applied when hovered | Object | No | Web | No |
 | \_pressed |  Style props to be applied when pressed | Object | No | All | Yes |
 | \_focus |  Style props to be applied when focus | Object | No | All | Yes |
@@ -276,18 +289,18 @@ The following component attributes are currently supported:
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | isInvalid | If true, the p will be invalid. | Boolean | No | All | Yes |
-| variant |The variant of the Input style to use.This parameter is optional outline，filled，underlined，unstyled，rounded | String | No | All | Yes |
+| variant | The variant of the Input style to use. Options: `outline`, `filled`, `underlined`, `unstyled`, `rounded` | String | No | All | Yes |
 | isDisabled | If true, the button will be disabled. | Boolean | No | All | Yes |
 | isHovered | If true, the Input will be hovered. | Boolean | No | Web | No |
 | isFocused | If true, the Input will be focused. | Boolean | No | All | Yes |
-| size | The size of the button.This parameter is optional sm、md、lg | String | No | All | Yes |
+| size | The size of the input. Options: `sm`, `md`, `lg` | String | No | All | Yes |
 | isRequired | If true, the Input will be required. | Boolean | No | No | No |
 | isReadOnly | If true, the Input will be readOnly. | Boolean | No | All | Yes |
 | InputLeftElement | If given, adds the provided element to the left of the input. | React.element | No | All | Yes |
 | leftElement | If given, adds the provided element to the left of the input. | React.element | No | All | Yes |
 | InputRightElement | If given, adds the provided element to the right of the input. | React.element | No | All | Yes |
 | rightElement | If given, adds the provided element to the right of the input. | React.element | No | All | Yes |
-| type | Using the type password, user can mask the input. This parameter is optional text，password | String | No | All | Yes |
+| type | Using `password` masks the input. Options: `text`, `password` | String | No | All | Yes |
 | isFullWidth | If true, the input element will span the full width of its parent | Boolean | No | No | No |
 | wrapperRef | Ref to be passed to Icon's wrapper Box | Any | No | No | No |
 | \_hover | Passed props will be applied on hovered state. | Object | No | Web | NO |
@@ -305,18 +318,18 @@ The following component attributes are currently supported:
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | isInvalid | If true, the p will be invalid. | Boolean | No | All | Yes |
-| variant | The variant of the Input style to use.This parameter is optional outline，filled，underlined，unstyled，rounded | String | No | All | Yes |
+| variant | The variant of the Input style to use. Options: `outline`, `filled`, `underlined`, `unstyled`, `rounded` | String | No | All | Yes |
 | isDisabled | If true, the button will be disabled. | Boolean | No | All | Yes |
 | isHovered | If true, the Input will be hovered. | Boolean | No | Web | No |
 | isFocused | If true, the Input will be focused. | Boolean | No | All | Yes |
-| size |The size of the button.This parameter is optional sm、md、lg | String | No | All | Yes |
+| size | The size of the textarea. Options: `sm`, `md`, `lg` | String | No | All | Yes |
 | isRequired | If true, the Input will be required. | Boolean | No | No | No |
 | isReadOnly | If true, the Input will be readOnly. | Boolean | No | All | Yes |
 | InputLeftElement | If given, adds the provided element to the left of the input. | React.element | No | All | Yes |
 | leftElement | If given, adds the provided element to the left of the input. | React.element | No | All | Yes |
 | InputRightElement | If given, adds the provided element to the right of the input. | React.element | No | All | Yes |
 | rightElement | If given, adds the provided element to the right of the input. | React.element | No | All | Yes |
-| type |  Using the type password, user can mask the input.This parameter is optional text，password | String | No | All | Yes |
+| type | Using `password` masks the input. Options: `text`, `password` | String | No | All | Yes |
 | isFullWidth | If true, the input element will span the full width of its parent | Boolean | No | No | No |
 | wrapperRef | Ref to be passed to Icon's wrapper Box | Any | No | All | Yes |
 | \_hover | Passed props will be applied on hovered state. | Object | No | Web | NO |
@@ -333,7 +346,7 @@ The following component attributes are currently supported:
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | href | URL that should be opened on Link press | String | No | All | Yes |
-| size | Size of the link.This parameter is optional 2xl，xl，lg，md，sm，xsm | String | No | All | Yes |
+| size | Size of the link. Options: `2xl`, `xl`, `lg`, `md`, `sm`, `xsm` | String | No | All | Yes |
 | isUnderlined | Whether Link text should be underlined | Boolean | No | All | Yes |
 | isHovered | Whether Link text should be hovered | Boolean | No | Web | No |
 | onPress | Callback that will be invoked on Link press | () => void | No | All | Yes |
@@ -353,7 +366,7 @@ The following component attributes are currently supported:
 | isInvalid | If true, the radio is marked as invalid. Changes style of unchecked state. | Boolean | No | All | Yes |
 | onChange | The callback fired when any children radio is checked or unchecked. | () => void | No | All | Yes |
 | isFocusVisible | If true, the radio focus ring will be visible | Boolean | No | No | No |
-| size | The size (width and height) of the radio. lg，md，sm | String | No | All | Yes |
+| size | The size (width and height) of the radio. Options: `lg`, `md`, `sm` | String | No | All | Yes |
 | icon | If given, will use this icon instead of the default. | React.element | No | All | Yes |
 | wrapperRef | Ref to be passed to Icon's wrapper Box | Any | No | All | Yes |
 | \_stack | Props to be passed to the Stack used inside. | Object | No | All | Yes |
@@ -386,12 +399,12 @@ The following component attributes are currently supported:
 | dropdownIcon | If given, updates the dropdown Icon | React.element | No | All | Yes |
 | dropdownOpenIcon | If given, updates the dropdown Icon when opened | React.element | No | All | Yes |
 | dropdownCloseIcon | If given, updates the dropdown Icon when closed | React.element | No | All | Yes |
-| variant |The variant of the button style to use.This parameter is optional outline，filled，underlined，unstyled，rounded | String | No | All | Yes |
+| variant | The variant of the button style to use. Options: `outline`, `filled`, `underlined`, `unstyled`, `rounded` | String | No | All | Yes |
 | onOpen | Callback to be invoked when Select Dropdown or BottomSheet is opened. | () => void | No | All | Yes |
 | onClose | Callback to be invoked when Select Dropdown or BottomSheet is closed. | () => void | No | All | Yes |
 | \_actionSheet | props to be passed to underlying ActionSheet. Select uses ActionSheet underneath. | Object | No | All | Yes |
 | \_actionSheetContent | props to be passed to underlying ActionSheet.Content. Select uses ActionSheet underneath. | Object | No | All | Yes |
-| \_actionSheetBody | props to be passed to underlying Flatlist in ActionSheet.Content. Body 的参数 | Object | No | All | Yes |
+| \_actionSheetBody | Props to be passed to the underlying FlatList in `ActionSheet.Content` | Object | No | All | Yes |
 | wrapperRef | Ref to be attached to the Select wrapper | Any | No | No | No |
 | accessibilityLabel | Text read when the user interacts with the element | String | No | No | No |
 
@@ -401,10 +414,10 @@ The following component attributes are currently supported:
 | label | The label which will be displayed. | String | No | All | Yes |
 | value | The value to be used for the item. This is the value that will be returned on form submission. | String | No | All | Yes |
 
-**Switch**: 开关
+**Switch**: Switch
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
-| size | The size (width and height) of the switch.This parameter is optional lg，md，sm | String | No | All | Yes |
+| size | The size (width and height) of the switch. Options: `lg`, `md`, `sm` | String | No | All | Yes |
 | isDisabled | If true, set the disabled to the invalid state. | Boolean | No | All | Yes |
 | isHovered | If true, set the hovered state. | Boolean | No | Web | No |
 | name | The input name of the Switch when used in a form. | String | No | All | Yes |
@@ -426,7 +439,7 @@ The following component attributes are currently supported:
 | defaultValue | The default value (uncontrolled). | Number | No | All | Yes |
 | onChange | Handler that is called when the value changes. | () => void | No | All | Yes |
 | colorScheme | Color scheme of the slider | String | No | All | Yes |
-| orientation | The orientation of the Slider.This parameter is optional horizontal，vertical' | String | No | All | Yes |
+| orientation | The orientation of the Slider. Options: `horizontal`, `vertical` | String | No | All | Yes |
 | accessibilityLabel | Text description of slider. This will be announced by screen reader/ | String | No | No | No |
 | isReversed | If true, the value will be incremented or decremented in reverse. | Boolean | No | All | Yes |
 | isDisabled | Whether the Thumb is disabled | Boolean | No | All | Yes |
@@ -441,11 +454,11 @@ The following component attributes are currently supported:
 | thumbSize | Prop applied to change size of slider thumb | Number | No | All | Yes |
 | \_interactionBox | You can style interaction box around the checkbox using this. | Object | No | All | Yes |
 
-**Badge**: Badges allow the highlighting of an item’s status. This provides quick recognition.
+**Badge**: Badges allow the highlighting of an item's status. This provides quick recognition.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | variant | The style variant of the badge. | String | No | All | Yes |
-| colorScheme | The color scheme to use for the badge. Must be a key in theme.colors.This parameter is optional success，danger，info，coolGray | String | No | All | Yes |
+| colorScheme | The color scheme to use for the badge. Options: `success`, `danger`, `info`, `coolGray` | String | No | All | Yes |
 | rightIcon | The right icon element to use in the button. | React.element | No | All | Yes |
 | leftIcon | The left icon element to use in the button. | React.element | No | All | Yes |
 | startIcon | The start icon element to use in the button. | React.element | No | All | Yes |
@@ -456,13 +469,13 @@ The following component attributes are currently supported:
 **Divider**: Divider can visually separate content in a given list or group.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
-| orientation | The orientation of the divider.,This parameter is optional vertical，horizontal | Number | No | All | Yes |
+| orientation | The orientation of the divider. Options: `vertical`, `horizontal` | Number | No | All | Yes |
 | thickness | The thickness of the divider. | String | No | All | Yes |
 
 **Alert**: Alerts convey a state that can influence a system, feature, or page.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
-| status | The status of the alert.This parameter is optional info，warning，success，error | String | No | All | Yes |
+| status | The status of the alert. Options: `info`, `warning`, `success`, `error` | String | No | All | Yes |
 | variant | The variant of the alert style to use. | String | No | All | Yes |
 | colorScheme | The color scheme of the Alert. | String | No | All | Yes |
 
@@ -502,7 +515,7 @@ The following component attributes are currently supported:
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | color | The foreground color of the spinner (default is gray). | String | No | All | Yes |
-| size | Size of the indicator. This parameter is optional lg，md，sm | String | No | All | Yes |
+| size | Size of the indicator. Options: `lg`, `md`, `sm` | String | No | All | Yes |
 
 **Toast**: Toast displays alerts on top of an overlay.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
@@ -512,15 +525,15 @@ The following component attributes are currently supported:
 | closeAll | Close all | () => void | No | All | Yes |
 | isActive | Anti shake design | (id: any) => boolean; | No | All | Yes |
 
-**Toast.show**: 轻提示消息体
+**Toast.show**: Toast message body
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | title | The title to be rendered in the Toast | ReactNode | No | All | Yes |
 | description | The description of the toast | ReactNode | No | All | Yes |
-| duration | The delay before the toast hides (in milliseconds). If set to `null`, toast will never dismiss. | Number 或 null | No | All | Yes |
+| duration | The delay before the toast hides in milliseconds. If set to `null`, the toast will never dismiss. | Number or null | No | All | Yes |
 | id | The `id` of the toast. Mostly used when you need to prevent duplicate. By default, we generate a unique `id` for each toast | any | No | All | Yes |
 | onCloseComplete | Callback function to run side effects after the toast has closed. | () => void | No | All | Yes |
-| placement | The placement of the toast. Defaults to bottom.This parameter is optional top，top-right，top-left，bottom，bottom-left，bottom-right | String | No | All | Yes |
+| placement | The placement of the toast. Defaults to `bottom`. Options: `top`, `top-right`, `top-left`, `bottom`, `bottom-left`, `bottom-right` | String | No | All | Yes |
 | render | Render a component toast component. Any component passed will receive 2 props: `id` and `onClose`. | (props: any) => ReactNode | No | All | Yes |
 | \_title | For providing props to Title inside Toast | Object | No | All | Yes |
 | \_description | For providing props to Description inside Toast | Object | No | All | Yes |
@@ -549,7 +562,7 @@ The following component attributes are currently supported:
 **Heading**: Heading composes Text so one can use all the style props to render headlines.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
-| size | Sizes for Heading. This parameter is optional lg，md，sm | String | No | All | Yes |
+| size | Sizes for Heading. Options: `lg`, `md`, `sm` | String | No | All | Yes |
 
 **AlertDialog**: AlertDialog is used when a user needs to be interrupted with a mandatory confirmation or call-to-action. AlertDialog composes Modal so you can use all its props.
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
@@ -694,7 +707,7 @@ The following component attributes are currently supported:
 | ignoreFallback | Opt out of the fallbackSource logic and show alternative text. | Boolean | No | All | Yes |
 | fallbackElement | In the event of an error loading the src, specify a fallback JSX Element. | JSX.Element | No | All | Yes |
 
-**ActionSheet**: 操作表
+**ActionSheet**: Action sheet
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | isOpen | If true, the ActionSheet will open. Useful for controllable state behavior. | Boolean | No | All | Yes |
@@ -704,7 +717,7 @@ The following component attributes are currently supported:
 | \_backdrop | Props applied on Overlay. | any | No | All | Yes |
 | useRNModal | If true, renders react-native native modal | Boolean | No | All | Yes |
 
-**Actionsheet.Content**: 操作表内容
+**Actionsheet.Content**: Action sheet content
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :------------------: | :----------------------------------------------------------: | :-------------------: | :------: | :------: | :---------------: |
 | \_dragIndicatorWrapperOffSet | Props applied on area above actionsheet content. | Object | No | All | Yes |
@@ -778,12 +791,12 @@ The following component attributes are currently supported:
 | \_contentContainerStyle | Pass props to contentContainerStyle, and this also resolves NB tokens. | Object | No | All | Yes |
 | ref | Obtain node data | Object | No | All | Yes |
 
-**Other and hooks**：包含 hooks 和外用组件
+**Other and hooks**: Includes hooks and externally usable components
 | Name | Description | Required | Platform | HarmonyOS Support |
 | ---------------------- | ----------- | -------- | ----------------- | ----------------- |
 | useDisclose | useDisclose handles common open, close, or toggle scenarios and can control feedback components such as Modal, AlertDialog, Drawer, etc. | NO | All | YES |
 | useBreakpointValue | useBreakpointValue returns the value for the current breakpoint based on the provided responsive values object. It is also responsive to window resizing and returning the appropriate value according to the new window size. | NO | NO | NO |
-| SectionList | 导出的是 RN 原生的 SectionList，可直接用 RN 的 SectionList | NO | All | YES |
+| SectionList | Exports the native React Native `SectionList`, so you can use RN's `SectionList` directly | NO | All | YES |
 | useClipboard | useClipboard controls and regulates the copying of content to the clipboard. | NO | All | YES |
 | useMediaQuery | useMediaQuery is a custom hook that helps detect matches between a single media query or multiple media queries. React Native does not natively support media queries, so useMediaQuery is still limited. | NO | All | YES |
 | useToken | useTheme is a custom hook to call theme object from the context. | NO | All | YES |
@@ -792,30 +805,30 @@ The following component attributes are currently supported:
 | useColorModeValue | useColorModeValue is a custom hook that can retrieve a value from parameters passed based on active color mode value. | NO | NO | NO |
 | useContrastText | useContrastText is a custom hook that provides color contrast text color (either lightText or darkText) against the background color that is passed as a parameter. | NO | All | YES |
 | useAccessibleColors | useContrastText is a custom hook that provides color contrast text color (either lightText or darkText) against the background color that is passed as a parameter. | NO | All | YES |
-| Todo-List | 用本库的组件写的案例，如有业务需要可自行编写适合的组件 | NO | All | YES |
-| AppBar | 用本库的组件写的案例，如有业务需要可自行编写适合的组件 | NO | All | YES |
-| Card |用本库的组件写的案例，如有业务需要可自行编写适合的组件| NO | All | YES |
-| Drawer Navigation | 快速地使用 [@react-native-oh-tpl/react-navigation-drawer](/zh-cn/react-navigation-drawer.md) | NO | All | YES |
-| Tab View | 快速地使用 [@react-native-oh-tpl/react-native-tab-view 文档](/zh-cn/react-native-tab-view.md) in NB | NO | All | YES |
-| Swipe List | 快速地使用 [@react-native-oh-tpl/react-native-swipe-list-view](/zh-cn/react-native-swipe-list-view.md) | NO | All | YES |
-| Form with Validation | 用本库的组件写的案例，如有业务需要可自行编写适合的组件 | NO | All | YES |
-| Login/Signup Forms | 用本库的组件写表单登录的案例，如有业务需要可自行编写适合的组件| NO | All | YES |
-| SearchBar | 用本库的组件写的搜索案例，如有业务需要可自行编写适合的组件 | NO | All | YES |
-| App drawer | 使用 FlatList 创建类似应用程序抽屉的布局非常常见，如有业务需要可自行编写适合的组件 | NO | All | YES |
-| Footer |用本库的组件写的 Footer 案例，如有业务需要可自行编写适合的组件 | NO | All | YES |
+| Todo-List | An example built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| AppBar | An example built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| Card | An example built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| Drawer Navigation | Quickly use [@react-native-oh-tpl/react-navigation-drawer](/zh-cn/react-navigation-drawer.md) | NO | All | YES |
+| Tab View | Quickly use [@react-native-oh-tpl/react-native-tab-view docs](/zh-cn/react-native-tab-view.md) in NativeBase | NO | All | YES |
+| Swipe List | Quickly use [@react-native-oh-tpl/react-native-swipe-list-view](/zh-cn/react-native-swipe-list-view.md) | NO | All | YES |
+| Form with Validation | An example built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| Login/Signup Forms | An example of login/signup forms built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| SearchBar | An example of a search bar built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| App drawer | Building an app-drawer-style layout with `FlatList` is common. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
+| Footer | An example of a footer built with components from this library. If needed, you can implement a version that fits your business scenario. | NO | All | YES |
 
-## Known Issues
+## 5. Known Issues
 
-- [ ] FormControl 组件 isDisabled 属性无效: [issue#1](https://github.com/GeekyAnts/NativeBase/issues/5707)
-- [ ] Select 组件 placeholderTextColor 属性无效: [issue#16](https://github.com/react-native-oh-library/NativeBase/issues/16)
-- [X] Modal,AlertDialog,组件avoidKeyboard属性无效: [issue#17](https://github.com/react-native-oh-library/NativeBase/issues/17)
+- [ ] `FormControl` component `isDisabled` prop does not work: [issue#1](https://github.com/GeekyAnts/NativeBase/issues/5707)
+- [ ] `Select` component `placeholderTextColor` prop does not work: [issue#16](https://github.com/react-native-oh-library/NativeBase/issues/16)
+- [ ] `Modal` and `AlertDialog` component `avoidKeyboard` prop does not work: [issue#17](https://github.com/react-native-oh-library/NativeBase/issues/17)
 
-## Others
+## 6. Others
 
-- 网站文档图标要用@expo/vector-icons（需要用到 expo 脚手架才可以），如果没有用到 expo 脚手架的可以用[react-native-vector-icons 文档](/zh-cn/react-native-vector-icons.md)平替
-- Tooltip 当用户与元素交互时，工具提示会提供简短的信息性消息。工具提示的启动方法包括：通过鼠标悬停手势或键盘悬停手势。这个组件是在 web 端用的
+- The icons used in the website documentation rely on `@expo/vector-icons`, which requires the Expo scaffolding. If you are not using Expo, you can use [react-native-vector-icons docs](/zh-cn/react-native-vector-icons.md) as an alternative.
+- Tooltip provides brief informational messages when users interact with elements. It is triggered by mouse hover or keyboard focus, and this component is intended for web usage.
 - AlertDialog warns that the pop-up animation will flash after upgrading the new RN architecture. This scene has the same performance on iOS and Android.
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/GeekyAnts/NativeBase/blob/master/LICENSE).

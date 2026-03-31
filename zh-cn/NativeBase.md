@@ -1,25 +1,19 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>NativeBase</code> </h1>
 </p>
-<p align="center">
-   <a href="https://github.com/GeekyAnts/NativeBase">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/GeekyAnts/NativeBase/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/NativeBase)
+本项目基于 [native-base](https://github.com/GeekyAnts/NativeBase) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/native-base` 版本所属关系如下：
 
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/native-base | ~3.4.29  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_nativebase/releases) | 0.77.* | 否 | API12+ | 3.4.28 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-base) | 
+ @react-native-oh-tpl/native-base | ~3.4.28 | [Github Releases](https://github.com/react-native-oh-library/NativeBase/releases) | 0.72.* | 否 | API12+ | 3.4.28| [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/native-base) | 
 
-
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/native-base Releases](https://github.com/react-native-oh-library/NativeBase/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
-
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -28,18 +22,26 @@
 #### **npm**
 
 ```bash
+# 72
 npm install @react-native-oh-tpl/native-base
+# 77
+npm install @react-native-ohos/native-base
 ```
 
 #### **yarn**
 
 ```bash
+#72
 yarn add @react-native-oh-tpl/native-base
+#77
+yarn add @react-native-ohos/native-base
 ```
 
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 `import` 的库名不变，仍然为 `native-base`。
 
 ```tsx
 // NativeBaseProvider 是一个使主题可在整个应用中使用的组件。它使用 React 的 Context API。将 NativeBaseProvider 添加到应用的根目录并更新 App.js,要按如下所示使用.
@@ -91,9 +93,9 @@ const styles = StyleSheet.create({
   },
 });
 ```
-## Link
+## 2. Link
 
-本库依赖以下三方库，请查看对应文档：
+NativeBase 本身以 JS 组件封装为主，HarmonyOS 侧能力依赖以下三方库，请查看对应文档：
 + [@react-native-oh-tpl/react-native-gesture-handler](/react-native-gesture-handler.md)
 + [@react-native-oh-tpl/react-native-reanimated](/react-native-reanimated.md)
 + [@react-native-oh-library/react-native-safe-area-context](/react-native-safe-area-context.md)
@@ -104,22 +106,31 @@ const styles = StyleSheet.create({
 + [@react-native-oh-tpl/react-native-pager-view](/react-native-pager-view.md)
 + [@react-native-oh-tpl/react-native-swipe-list-view](/react-native-swipe-list-view.md)
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-reanimated、@react-native-oh-library/react-native-safe-area-context、@react-native-oh-tpl/react-native-svg、@react-native-oh-tpl/react-navigation-drawer、@react-native-oh-tpl/react-native-tab-view、@react-native-oh-tpl/react-native-vector-icons、@react-native-oh-tpl/react-native-pager-view的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖 `@react-native-oh-tpl/react-native-gesture-handler`、`@react-native-oh-tpl/react-native-reanimated`、`@react-native-oh-library/react-native-safe-area-context`、`@react-native-oh-tpl/react-native-svg`、`@react-native-oh-tpl/react-navigation-drawer`、`@react-native-oh-tpl/react-native-tab-view`、`@react-native-oh-tpl/react-native-vector-icons`、`@react-native-oh-tpl/react-native-pager-view` 的原生端代码，如已在 HarmonyOS 工程中引入过这些库，则无需再次引入，可跳过本章节步骤直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/react-native-reanimated.md#link)、[@react-native-oh-library/react-native-safe-area-context 文档的 Link 章节](/react-native-safe-area-context.md#link)、[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/react-native-svg.md#link)、[@react-native-oh-tpl/react-navigation-drawer 文档的 Link 章节](/react-navigation-drawer.md#link)、[@react-native-oh-tpl/react-native-tab-view 文档的 Link 章节](/react-native-tab-view.md#link)、[@react-native-oh-tpl/react-native-vector-icons 文档的 Link 章节](/react-native-vector-icons.md#link)、[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/react-native-pager-view.md#link)进行引入
+如未引入，请参照 [@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/react-native-reanimated.md#link)、[@react-native-oh-library/react-native-safe-area-context 文档的 Link 章节](/react-native-safe-area-context.md#link)、[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](/react-native-svg.md#link)、[@react-native-oh-tpl/react-navigation-drawer 文档的 Link 章节](/react-navigation-drawer.md#link)、[@react-native-oh-tpl/react-native-tab-view 文档的 Link 章节](/react-native-tab-view.md#link)、[@react-native-oh-tpl/react-native-vector-icons 文档的 Link 章节](/react-native-vector-icons.md#link)、[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](/react-native-pager-view.md#link)进行引入。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+本文档内容基于以下版本验证通过：
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-oh-tpl-native-base Releases](https://github.com/react-native-oh-library/NativeBase/releases)
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
 
+### 3.2 编译运行API要求
+> [!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
 
-## 组件
+> [!TIP] 以下功能依赖特定版本的API，使用 `低于指定API版本的工程编译` 或 `低于指定API版本的ROM运行` 均可能导致部分功能受限。
 
-组件使用详情见 [NativeBase 的文档介绍](https://docs.nativebase.io)
+在设备镜像小于api14时，以下功能会失效：
+1. input设置isReadOnly为true时，设置文字颜色不生效
+2. select自定义控件，设置color属性不生效
+
+## 4. 属性
+
+组件使用详情见 [NativeBase 的文档介绍](https://docs.nativebase.io)。
 
 以下为目前已支持的组件属性：
 
@@ -819,17 +830,17 @@ const styles = StyleSheet.create({
 | App drawer     | 使用FlatList创建类似应用程序抽屉的布局非常常见，如有业务需要可自行编写适合的组件 | NO        | All               | YES               |
 | Footer     |用本库的组件写的Footer案例，如有业务需要可自行编写适合的组件 | NO        | All               | YES               |
 
-## 遗留问题
+## 5. 遗留问题
 - [ ] FormControl组件isDisabled属性无效: [issue#1](https://github.com/GeekyAnts/NativeBase/issues/5707)
 - [ ] Select组件placeholderTextColor属性无效: [issue#16](https://github.com/react-native-oh-library/NativeBase/issues/16)
-- [X] Modal,AlertDialog,组件 avoidKeyboard 属性无效: [issue#17](https://github.com/react-native-oh-library/NativeBase/issues/17)
+- [ ] Modal,AlertDialog,组件 avoidKeyboard 属性无效: [issue#17](https://github.com/react-native-oh-library/NativeBase/issues/17)
 
-## 其他
+## 6. 其他
 
 - 网站文档图标要用@expo/vector-icons（需要用到expo脚手架才可以），如果没有用到expo脚手架的可以用[react-native-vector-icons 文档](/react-native-vector-icons.md)平替
 - Tooltip 当用户与元素交互时，工具提示会提供简短的信息性消息。工具提示的启动方法包括：通过鼠标悬停手势或键盘悬停手势。这个组件是在web端用的
 - AlertDialog警告弹框动画在升级RN新架构后会有闪动现象，该场景在ios和android上有相同表现。
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/GeekyAnts/NativeBase/blob/master/LICENSE) ，请自由地享受和参与开源。
