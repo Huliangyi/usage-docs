@@ -380,6 +380,8 @@ ohpm install
 
 # ScreenProps 属性列表
 
+
+
 | Name                                         | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support |
 | -------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
 | onClose                                      | 关闭搜索                                                     | function                                                     | No       | iOS Android | Yes               |
@@ -420,6 +422,7 @@ ohpm install
 | statusBarTranslucent                         | 设置状态栏是否半透明                                         | `boolean`                                                    | No       | All         | Yes               |
 | transitionDuration                           | 更改 iOS 上 `slide_from_bottom`、`fade_from_bottom`、`fade` 和 `simple_push` 过渡的持续时间（毫秒），默认为 `500` | `number`                                                     | No       | iOS         | Yes               |
 | onGestureCancel                              | 滑动返回被取消后调用的回调                                   | function                                                     | No       | All         | Yes               |
+| activityState                                | 当`activityState`设置为`0`时，父容器会将其视图从原生视图层次结构中分离。当`activityState`设置为`1`或`2`时，`Screen`会保持附加状态。 | `number`                                                       | No       | All         | partially         |
 
 # ScreenStackHeaderSubviewProps 属性列表
 
