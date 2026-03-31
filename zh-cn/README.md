@@ -2,7 +2,7 @@
 
 # 简介
 
-> 如果你在找如何搭建环境的文档，请移步开发文档的 [搭建开发环境](https://gitee.com/openharmony-sig/ohos_react_native/blob/7284558e030998b113b1437ab8cad597e2e0213a/docs/zh-cn/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA.md) 章节。
+> 如果你在找如何搭建环境的文档，请移步开发文档的 [搭建开发环境](https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA.md) 章节。
 
 ## 概述
 
