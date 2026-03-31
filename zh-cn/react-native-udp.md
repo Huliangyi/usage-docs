@@ -208,7 +208,7 @@ export default App;
 
 ```json
 "dependencies": {
-    "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
+    "@react-native-ohos/react-native-udp": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
   }
 ```
 
@@ -259,8 +259,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-
-在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
 
 ### 2.4. 在 ArkTs 侧引入 RNUdpPackage Package
 
