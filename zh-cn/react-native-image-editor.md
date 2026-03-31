@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/image-editor</code> </h1>
@@ -8,15 +8,14 @@
 
 ## 1. 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/image-editor Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-editor/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-| 三方库版本               | 发布信息                                                                                                                                            | 支持RN版本 |
-|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <= 3.2.0-nc.0.1.3@deprecated | [@react-native-oh-tpl/image-editor Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-editor/releases) | 0.72       |
-| 3.2.1               | [@react-native-ohos/image-editor Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-editor/releases)               | 0.72       |
-| 4.3.1               | [@react-native-ohos/image-editor Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-editor/releases)               | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/image-editor | ~4.4.0    | [@react-native-ohos/image-editor Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-editor/releases) | 0.82 | 是 | API12+ | 4.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/image-editor?activeTab=versions) |
+| @react-native-ohos/image-editor | ~4.3.1    | [@react-native-ohos/image-editor Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-editor/releases) | 0.77 | 否 | API12+ | 4.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/image-editor?activeTab=versions) |
+| @react-native-ohos/image-editor | ~3.2.1    | [@react-native-ohos/image-editor Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-editor/releases) | 0.72 | 是 | API12+ | 3.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/image-editor?activeTab=versions) |
+| @react-native-oh-tpl/image-editor | <= 3.2.0-nc.0.1.3@deprecated  | [@react-native-oh-tpl/image-editor Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-editor/releases) | 0.72      | 否 | API12+ | 3.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/image-editor?activeTab=versions) |
 
 进入到工程目录并输入以下命令：
 
@@ -189,9 +188,10 @@ const styles = StyleSheet.create({
 
 |                              | 是否支持autolink | RN框架版本 |
 |------------------------------|-----------------|------------|
-| ~4.3.1                       |  No              |  0.77     |
-| ~3.2.1                       |  Yes             |  0.72     |
-| <= 3.2.0-nc.0.1.3@deprecated |  No              |  0.72     |
+| ~4.4.0                       |  是              |  0.82     |
+| ~4.3.1                       |  否              |  0.77     |
+| ~3.2.1                       |  是             |  0.72     |
+| <= 3.2.0-nc.0.1.3@deprecated |  否              |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -325,6 +325,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
 ## 5. 属性
 
@@ -332,15 +333,14 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 | 描述 | 类型 | 是否必需 | 平台 | HarmonyOS 支持  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| `offset`      | The top-left corner of the cropped image, specified in the original image's coordinate space                 | object | yes      | All      | yes               |
-| `size`        | Size (dimensions) of the cropped image  | object | yes      | All      | yes               |
-| `displaySize` | Size to which you want to scale the cropped image     | object | no       | All      | yes               |
-| `resizeMode`  | Resizing mode to use when scaling the image**Default value**: `'cover'` | string     | no       | All      | yes              |
-| `quality`     | A value in range `0.0` - `1.0` specifying compression level of the result image. `1` means no compression (highest quality) and `0` the highest compression (lowest quality)<br/>**Default value**: `0.9` | number | no       | All      | yes               |
-| `format`      | The format of the resulting image.<br/>**Default value**: based on the provided image;<br/>if value determination is not possible, `'jpeg'` will be used as a fallback.         | string | no       | All      | yes               |
+| `offset`      | 裁剪图像的左上角坐标，在原图像坐标系中指定                 | object | 是      | 所有平台      | 支持               |
+| `size`        | 裁剪图像的尺寸（宽高）  | object | 是      | 所有平台      | 支持               |
+| `displaySize` | 缩放裁剪图像的目标尺寸     | object | 否       | 所有平台      | 支持               |
+| `resizeMode`  | 缩放图像时使用的调整模式 **默认值**: `'cover'` | string     | 否       | 所有平台      | 支持              |
+| `quality`     | 取值范围 0.0 - 1.0，指定结果图像的压缩级别。1 表示无压缩（最高质量），0 表示最高压缩（最低质量）<br/>**默认值**: `0.9` | number | 否       | 所有平台      | 支持               |
+| `format`      | 结果图像的格式.<br/>**默认值**: 基于所提供的图像;<br/>如果无法确定格式，则使用 'jpeg' 作为回退格式。         | string | 否       | 所有平台      | 支持               |
 
 ## 6. API
 
@@ -348,9 +348,9 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 | 描述 | 类型 | 是否必需 | 平台 | HarmonyOS 支持  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| cropImage | Crop the image specified by the URI param. If URI points to a remote image, it will be downloaded automatically. If the image cannot be loaded/downloaded, the promise will be rejected.<br/><br/>If the cropping process is successful, the resultant cropped image will be stored in the cache path, and the CropResult returned in the promise will point to the image in the cache path. ⚠️ Remember to delete the cropped image from the cache path when you are done with it. | function | yes | ios/Android | yes               |
+| cropImage | 对 URI 参数指定的图像进行裁剪。如果 URI 指向远程图像，则会自动下载。如果图像无法加载或下载，Promise 将被拒绝。<br/><br/>如果裁剪过程成功，生成的裁剪图像将存储在缓存路径中，Promise 返回的 CropResult 将指向缓存路径中的图像。⚠️ 使用完毕后，请记得从缓存路径中删除裁剪后的图像。 | function | 是 | ios/Android | 是               |
 
 ## 7. 遗留问题
 
