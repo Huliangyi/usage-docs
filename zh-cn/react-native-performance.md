@@ -1,32 +1,21 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-performance</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/oblador/react-native-performance">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/oblador/react-native-performance/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-performance)
+本项目基于 [react-native-performance](https://github.com/react-native-oh-library/react-native-performance) 开发。
 
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-performance。 版本所属关系如下：
+
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-performance | ~ 5.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases) | 0.82.* | 是 | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-performance) | 
+| @react-native-ohos/react-native-performance | ~ 5.2.0    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-datepicker/releases) | 0.77.* | 否 | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-performance) | 
+| @react-native-ohos/react-native-performance | ~ 5.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-datepicker/releases) | 0.72.* | 是 | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-performance) | 
+| @react-native-oh-tpl/react-native-performance | <=5.1.2-0.0.3@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72.* | 否 | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-performance) | 
 
 ## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=5.1.2-0.0.3@deprecated | [@react-native-oh-tpl/react-native-performance Releases(deprecated)](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72       |
-| 5.1.3      | [@react-native-ohos/react-native-performance Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases)     | 0.72       |
-| 5.2.0      | [@react-native-ohos/react-native-performance Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases)     | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -201,17 +190,15 @@ const styles = StyleSheet.create({
 });
 
 ```
-## 使用 Codegen
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
-|--------------------------------------|-----------------|------------|
-| ~5.2.0                               |  No              |  0.77     |
-| ~5.1.3                             |  Yes             |  0.72     |
-| <= 5.1.2-0.0.3@deprecated            |  No              |  0.72     |
+|--------------------------------------|-----------------|-----------|
+| ~5.3.0                               |  Yes             |  0.82     |
+| ~5.2.0                               |  No             |  0.77     |
+| ~5.1.3                               |  Yes            |  0.72     |
+| <= 5.1.2-0.0.3@deprecated            |  No             |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -221,7 +208,11 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
@@ -232,12 +223,12 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -265,23 +256,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RNPerformancePackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-  ...
-+ import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new RNPerformancePackage(ctx)
-  ];
-}
-```
-
-### 4.配置 CMakeLists 和引入 PerformancePackage
+### 2.3. 配置 CMakeLists 和引入 PerformancePackage
 
 > 若使用的是 <=5.1.2-0.0.3 版本，请跳过本章
 
@@ -343,9 +318,24 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
+### 2.4. 在 ArkTs 侧引入 RNPerformancePackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+  ...
++ import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new RNPerformancePackage(ctx)
+  ];
+}
+```
 </details>
 
-## 运行
+## 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -358,29 +348,30 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
-1. 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+### 3.1. 兼容性
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-   在以下版本验证通过：
+在以下版本验证通过：
 
    1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
    2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
    3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+   4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Performance
+## 4. Performance
 
 默认导出Performance对象
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-#### Performance 属性
+#### 4.1. Performance 属性
 
 | Name | Description | Type  | Required | Platform   | HarmonyOS Support  |
 | ---- | ----------- | ----- | -------- | -----------| ------------------ |
 |timeOrigin             | 返回Performance用作性能相关时间戳基线的高分辨率时间戳         | number          | no      | IOS/Android     |      yes           |
-#### Performance 方法
+#### 4.2. Performance 方法
 
 | Name              | Description                                                                                                                                                                   | Type            | Required | Platform        | HarmonyOS Support  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
@@ -394,20 +385,20 @@ ohpm install
 | clearMarks | 从缓存中移除声明的标记。如果调用这个方法时没有传递参数，则所有带有entry type这类标记的performance entries 将从 performance entry 缓存区中被移除。                                                                                                                                               | function | no      | IOS/Android     |      yes           |
 | clearMeasures  | 从缓存区中移除声明的测量记录。如果这个方法被调用时没有传入参数，则所有 entry type 标记值为"measure" 的性能实体将被从性能入口缓存区中移除。                                                                                                                                                 | function | no      | IOS/Android     |      yes           |                                                                                                                                             | function | no      | IOS/Android     |      yes
 
-## PerformanceObserver
+## 4.3. PerformanceObserver
 
 给定的观察者 callback 生成一个新的 PerformanceObserver 对象。当通过 observe() 方法注册的 条目类型 的 性能条目事件 被记录下来时，调用该观察者回调。
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-#### PerformanceObserver 方法
+#### 4.3.1. PerformanceObserver 方法
 
 | Name              | Description                                                                                                                                                                   | Type            | Required | Platform        | HarmonyOS Support  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
 | observe  | observe() 方法用于指定PerformanceObserver对象观察的性能条目类型。当记录一个指定类型的性能条目时，性能监测对象的回调函数将会被调用。                                                                                                                                                 | function | no      | IOS/Android     |      yes|
 
-## API
+## 4.4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -417,12 +408,10 @@ ohpm install
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- | ----------------| ------------------ |
 |setResourceLoggingEnabled             | 默认情况下禁用资源日志记录，并且当前仅fetch/XMLHttpRequest使用,使用时需设置开启。        | function          | no      | IOS/Android     |      yes           |
 
-## 遗留问题
+## 5. 遗留问题
 
+## 6. 其他
 
-
-## 其他
-
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/oblador/react-native-performance/blob/master/LICENSE) ，请自由地享受和参与开源。
