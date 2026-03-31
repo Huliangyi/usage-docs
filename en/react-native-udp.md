@@ -206,7 +206,7 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
+    "@react-native-ohos/react-native-udp": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
   }
 ```
 
