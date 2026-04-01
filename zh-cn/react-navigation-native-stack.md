@@ -175,7 +175,7 @@ export default function App() {
 | layout<sup>7.3.11+</sup>          | 布局是一个包裹导航器的包装器。它可以通过包装器为导航器增强额外的用户界面。与手动在导航器外部添加包装器不同，布局回调中的代码可以访问导航器的状态、配置选项等信息。 | object | no       | all      | yes               |
 | screenLayout<sup>7.3.11+</sup>    | 屏幕布局是导航器中每个屏幕的包装器。它可以更便捷地为导航器中的所有屏幕提供错误边界和 Suspense 回退内容，或者为每个屏幕包裹额外的用户界面。 | object | no       | all      | yes               |
 | screenListeners<sup>7.3.11+</sup> | 你可以向导航器组件传递一个名为 screenListeners 的属性，在此处可以为此导航器中所有屏幕的事件指定监听器。 | object | no       | all      | yes               |
-| isPreventKeyboardPopUp<sup>7.3.13+</sup> | 你可以向导航器组件Stack.Navigator传递一个名为 isPreventKeyboardPopUp 的属性，用于控制键盘弹起时内容是否避让。默认为 false，设置为 true 时内容会进行避让。 | boolean | no       | harmony      | yes               |
+| isPreventKeyboardPopUp<sup>7.3.13+</sup> | 你可以向导航器组件Stack.Navigator传递一个名为 isPreventKeyboardPopUp 的属性，用于控制键盘弹起时内容是否避让。默认为 false，设置为 true 时内容不会进行避让。 | boolean | no       | harmony      | yes               |
 
 **Options & screenOptions**
 
