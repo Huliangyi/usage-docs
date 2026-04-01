@@ -1,4 +1,4 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-splash-screen</code> </h1>
@@ -6,17 +6,18 @@
 
 > [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-splash-screen)
 
-## 1. Installation and Usage
+This project is based on [@react-native-ohos/react-native-splash-screen](https://gitcode.com/openharmony-sig/rntpc_react-native-splash-screen)。
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-splash-screen`, The version correspondence details are as follows:
 
-| Third-party Library Version | Release Information                                                                                                                                    | Supported RN Version |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <= 3.3.0-0.0.2@deprecated            | [@react-native-oh-tpl/react-native-splash-screen Releases(deprecated)](https://github.com/react-native-oh-library/react-native-splash-screen/releases) | 0.72       |
-| 3.3.2                       | [@react-native-ohos/react-native-splash-screen Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-splash-screen/releases)                | 0.72       |
-| 3.4.0                       | [@react-native-ohos/react-native-splash-screen Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-splash-screen/releases)                | 0.77       |
+| Name    | Version    | Release Information     | Supported RN Version    | Supported Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-splash-screen | ~3.5.0    | [@react-native-ohos/react-native-splash-screen Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-splash-screen/releases) | 0.82 | Yes | API12+ | 3.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-splash-screen?activeTab=versions) |
+| @react-native-ohos/react-native-splash-screen | ~3.4.0    | [@react-native-ohos/react-native-splash-screen Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-splash-screen/releases) | 0.77 | No | API12+ | 3.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-splash-screen?activeTab=versions) |
+| @react-native-ohos/react-native-splash-screen | ~3.3.2    | [@react-native-ohos/react-native-splash-screen Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-splash-screen/releases) | 0.72 | Yes | API12+ | 3.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-splash-screen?activeTab=versions) |
+| @react-native-oh-tpl/react-native-splash-screen | <= 3.3.0-0.0.2@deprecated  | [@react-native-oh-tpl/react-native-splash-screen Releases(deprecated)](https://github.com/react-native-oh-library/react-native-react-native-splash-screen/releases) | 0.72      | No | API12+ | 3.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-splash-screen?activeTab=versions) |
 
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
+## 1.Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -93,14 +94,11 @@ export default class WelcomePage extends Component {
 }
 ```
 
-## 2. Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## 3. Link
+## 2. Link
 
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~3.5.0                              |  Yes                  |  0.82                |
 | ~3.4.0                               |  No                   |  0.77                |
 | ~3.3.2                              |  Yes                  |  0.72                |
 | <= 3.3.0-0.0.2@deprecated            |  No                   |  0.72                |
@@ -113,7 +111,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 3.1. Overrides RN SDK
+### 2.1 Overrides RN SDK
 
 To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
@@ -129,7 +127,7 @@ For more information about the purpose of this field, please refer to the [offic
 }
 ```
 
-### 3.2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -161,7 +159,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.3. Configuring CMakeLists and Introducing SplashScreenPackage
+### 2.3 Configuring CMakeLists and Introducing SplashScreenPackage
 
 > If you are using version <= 3.3.0-0.0.2, please skip this chapter.
 
@@ -211,7 +209,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 3.4. Introducing  SplashScreenPackage to ArkTS
+### 2.4 Introducing  SplashScreenPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -228,7 +226,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 4. Running
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -270,9 +268,9 @@ export default App;
 
 ```
 
-## 5. Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -281,8 +279,9 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-## 6. API
+## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -304,15 +303,15 @@ Verified in the following versions.
 | windowStage | 窗口管理器 | window.WindowStage |
 | iconResource | 启动页图片 | Resource |
 | backgroundColor | 启动页背景色 | string |
-| pageUrl | 首页路由 | bool |
+| pageUrl | 首页路由 | string |
 
-## 7. Known Issues
+## 5. Known Issues
 
-## 8. Others
+## 6. Others
 
 - In iOS, the working principle of the show() method is as follows: In the entry application method, the home page of the App is first loaded, and then a while loop is used to keep the interface on the App's splash screen. During this time, the home page still loads asynchronously. Once the loading is complete, stopping the while loop will hide the splash screen and display the home page.
   In HarmonyOS, the home page is loaded by calling windowStage.loadContent in the entry onWindowStageCreate method. If a while loop is used at this point, the home page cannot be loaded asynchronously.
 
-## 9. License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/crazycodeboy/react-native-splash-screen/blob/v3.3.0/LICENSE).
