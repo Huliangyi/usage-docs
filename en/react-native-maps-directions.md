@@ -19,7 +19,15 @@
 
 > [!TIP] This library depends on react-native-maps，Can be referred to [react-native-maps documentation](./react-native-maps.md) install
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library: 
+
+| Third-party Library Version  | Release Information | Supported RN Version |
+|--------| ----- | ---------- |
+| 1.9.0-0.0.2  | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72 |
+| 1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77 |
+| 1.10.0-rc1 | [@react-native-ohos/react-native-maps-directions](https://github.com/react-native-oh-library/react-native-maps-directions/tree/br_rnoh0.82) | 0.82 |
+
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -187,6 +195,8 @@ Check the release version information in the release address of the third-party 
 | precision                | The precision level of detail of the drawn polyline. Allowed values are "high", and "low". Setting to "low" will yield a polyline that is an approximate (smoothed) path of the resulting directions. Setting to "high" may cause a hit in performance in case a complex route is returned.                                                                                                               | String                 | false    | "low"       | iOS/Android | no                                                          |
 | timePrecision            | The timePrecision to get Realtime traffic info. Allowed values are "none", and "now". Defaults to "none".                                                                                                                                                                                                                                                                                                 | String                 | false    | "none"      | iOS/Android | no                                                          |
 | channel                  | If you include the channel parameter in your requests, you can generate a Successful Requests report that shows a breakdown of your application's API requests across different applications that use the same client ID (such as externally facing access vs. internally facing access).                                                                                                                 | String                 | false    | null        | iOS/Android | no                                                          |
+| strokeColor | Set the color of the route drawn on the map. | String | false |    | iOS/Android | yes |
+| strokeWidth | Set the width of the route drawn on the map. | number | false |    | iOS/Android | yes |
 
 ### Event and Returns
 
