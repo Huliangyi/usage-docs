@@ -240,8 +240,9 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
-## 属性
-
+## 组件
+### ColorMatrix
+#### 属性
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
@@ -250,49 +251,183 @@ ohpm install
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | matrix  | 图像滤镜设置的矩阵参数      | number[]  | yes | iOS/Android      | yes |
 
+### RGBA
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-### Supported filters
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Component        | Additional props                                                                                                | function                                                                                                                           |
-| ---------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| ColorMatrix      | matrix: Matrix                                                                                                  | -                                                                                                                                  |
-| Normal           | -                                                                                                               | normal(): Matrix                                                                                                                   |
-| RGBA             | red: number = 1, green: number = 1, blue: number = 1, alpha: number = 1                                         | rgba(red: number = 1, green: number = 1, blue: number = 1, alpha: number = 1): Matrix                                              |
-| Saturate         | amount: number = 1                                                                                              | saturate(amount: number = 1): Matrix                                                                                               |
-| HueRotate        | amount: number = 0                                                                                              | hueRotate(amount: number = 0): Matrix                                                                                              |
-| LuminanceToAlpha | -                                                                                                               | luminanceToAlpha(): Matrix                                                                                                         |
-| Invert           | -                                                                                                               | invert(): Matrix                                                                                                                   |
-| Grayscale        | amount: number = 1                                                                                              | grayscale(amount: number = 1): Matrix                                                                                              |
-| Sepia            | amount: number = 1                                                                                              | sepia(amount: number = 1): Matrix                                                                                                  |
-| Nightvision      | -                                                                                                               | nightvision(): Matrix                                                                                                              |
-| Warm             | -                                                                                                               | warm(): Matrix                                                                                                                     |
-| Cool             | -                                                                                                               | cool(): Matrix                                                                                                                     |
-| Brightness       | amount: number = 1                                                                                              | brightness(amount: number = 1): Matrix                                                                                             |
-| Contrast         | amount: number = 1                                                                                              | contrast(amount: number = 1): Matrix                                                                                               |
-| Temperature      | amount: number = 1                                                                                              | temperature(amount: number = 1): Matrix                                                                                            |
-| Tint             | amount: number = 0                                                                                              | tint(amount: number = 0): Matrix                                                                                                   |
-| Threshold        | amount: number = 0                                                                                              | threshold(amount: number = 0): Matrix                                                                                              |
-| Technicolor      | -                                                                                                               | technicolor(): Matrix                                                                                                              |
-| Polaroid         | -                                                                                                               | polaroid(): Matrix                                                                                                                 |
-| ToBGR            | -                                                                                                               | toBGR(): Matrix                                                                                                                    |
-| Kodachrome       | -                                                                                                               | kodachrome(): Matrix                                                                                                               |
-| Browni           | -                                                                                                               | browni(): Matrix                                                                                                                   |
-| Vintage          | -                                                                                                               | vintage(): Matrix                                                                                                                  |
-| Night            | amount: number = 0.1                                                                                            | night(amount: number = 0.1): Matrix                                                                                                |
-| Predator         | amount: number = 1                                                                                              | predator(amount: number = 1): Matrix                                                                                               |
-| Lsd              | -                                                                                                               | lsd(): Matrix                                                                                                                      |
-| ColorTone        | desaturation: number = 0.2, toned: number = 0.15, lightColor: string = "#FFE580", darkColor: string = "#338000" | colorTone(desaturation: number = 0.2, toned: number = 0.15, lightColor: string = "#FFE580", darkColor: string = "#338000"): Matrix |
-| DuoTone          | firstColor: string = "#FFE580", secondColor: string = "#338000"                                                 | duoTone(firstColor: string = "#FFE580", secondColor: string = "#338000"): Matrix                                                   |
-| Protanomaly      | -                                                                                                               | protanomaly(): Matrix                                                                                                              |
-| Deuteranomaly    | -                                                                                                               | deuteranomaly(): Matrix                                                                                                            |
-| Tritanomaly      | -                                                                                                               | tritanomaly(): Matrix                                                                                                              |
-| Protanopia       | -                                                                                                               | protanopia(): Matrix                                                                                                               |
-| Deuteranopia     | -                                                                                                               | deuteranopia(): Matrix                                                                                                             |
-| Tritanopia       | -                                                                                                               | tritanopia(): Matrix                                                                                                               |
-| Achromatopsia    | -                                                                                                               | achromatopsia(): Matrix                                                                                                            |
-| Achromatomaly    | -                                                                                                               | achromatomaly(): Matrix                          
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| red | 红色通道值 | number | no | iOS/Android | yes |
+| green | 绿色通道值 | number | no | iOS/Android | yes |
+| blue | 蓝色通道值 | number | no | iOS/Android | yes |
+| alpha | 透明度值 | number | no | iOS/Android | yes |
 
+### Saturate
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 饱和度值 | number | no | iOS/Android | yes |
+
+### HueRotate
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 色相旋转角度 | number | no | iOS/Android | yes |
+
+### Grayscale
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 灰度值 | number | no | iOS/Android | yes |
+
+### Sepia
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount |  sepia 值 | number | no | iOS/Android | yes |
+
+### Brightness
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 亮度值 | number | no | iOS/Android | yes |
+
+### Contrast
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 对比度值 | number | no | iOS/Android | yes |
+
+### Temperature
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 色温值 | number | no | iOS/Android | yes |
+
+### Tint
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 色调值 | number | no | iOS/Android | yes |
+
+### Threshold
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 阈值 | number | no | iOS/Android | yes |
+
+### Night
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 夜晚效果强度 | number | no | iOS/Android | yes |
+
+### Predator
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | 捕食者效果强度 | number | no | iOS/Android | yes |
+
+### ColorTone
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| desaturation | 去饱和度值 | number | no | iOS/Android | yes |
+| toned | 色调强度 | number | no | iOS/Android | yes |
+| lightColor | 亮色 | string | no | iOS/Android | yes |
+| darkColor | 暗色 | string | no | iOS/Android | yes |
+
+### DuoTone
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| firstColor | 第一种颜色 | string | no | iOS/Android | yes |
+| secondColor | 第二种颜色 | string | no | iOS/Android | yes |
+
+### 公共组件
+#### 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| Normal | 正常效果，无滤镜 | Component | NO | iOS/Android | yes |
+| LuminanceToAlpha | 将亮度转换为透明度 | Component | NO | iOS/Android | yes |
+| Invert | 反色效果 | Component | NO | iOS/Android | yes |
+| Nightvision | 夜视效果 | Component | NO | iOS/Android | yes |
+| Warm | 暖色调效果 | Component | NO | iOS/Android | yes |
+| Cool | 冷色调效果 | Component | NO | iOS/Android | yes |
+| Technicolor | 特艺彩色效果 | Component | NO | iOS/Android | yes |
+| Polaroid | 宝丽来相机效果 | Component | NO | iOS/Android | yes |
+| ToBGR | 将 RGB 转换为 BGR | Component | NO | iOS/Android | yes |
+| Kodachrome | 柯达彩色胶片效果 | Component | NO | iOS/Android | yes |
+| Browni | 棕色效果 | Component | NO | iOS/Android | yes |
+| Vintage | 复古效果 | Component | NO | iOS/Android | yes |
+| Lsd | LSD 迷幻效果 | Component | NO | iOS/Android | yes |
+| Protanomaly | 红色盲模拟效果 | Component | NO | iOS/Android | yes |
+| Deuteranomaly | 绿色盲模拟效果 | Component | NO | iOS/Android | yes |
+| Tritanomaly | 蓝色盲模拟效果 | Component | NO | iOS/Android | yes |
+| Protanopia | 红色盲效果 | Component | NO | iOS/Android | yes |
+| Deuteranopia | 绿色盲效果 | Component | NO | iOS/Android | yes |
+| Tritanopia | 蓝色盲效果 | Component | NO | iOS/Android | yes |
+| Achromatopsia | 全色盲效果 | Component | NO | iOS/Android | yes |
+| Achromatomaly | 全色盲模拟效果 | Component | NO | iOS/Android | yes |
+                    
 ## 遗留问题
 
 ## 其他
@@ -300,4 +435,3 @@ ohpm install
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/iyegoroff/react-native-color-matrix-image-filters/blob/master/LICENSE) ，请自由地享受和参与开源。
-
