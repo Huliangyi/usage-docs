@@ -21,8 +21,8 @@ This third-party library has been migrated to Gitcode and is now available for d
 | Name                                           | Version                   | Release Information                                                                                          | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                                                 |
 | ---------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------------------------------------------------------------------------------- |
 | @react-native-ohos/react-native-image-picker   | ~ 8.3.0                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.82.*               | 是                  | API12+              | 8.2.1                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
-| @react-native-ohos/react-native-image-picker   | ~ 8.2.2                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.77.*               | No                 | API12+              | 8.2.1                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
-| @react-native-ohos/react-native-image-picker   | ~ 7.0.4                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.72.*               | Yes                | API12+              | 7.0.3                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-ohos/react-native-image-picker   | ~ 8.2.3                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.77.*               | No                 | API12+              | 8.2.1                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-ohos/react-native-image-picker   | ~ 7.0.5                 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)             | 0.72.*               | Yes                | API12+              | 7.0.3                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
 | @react-native-oh-tpl-native-image-picker | <=7.0.3-0.1.8@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72.*               | No                 | API12+              | 7.0.0                      | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-picker) |
 
 ## 1. Installation and Usage
@@ -87,8 +87,8 @@ export default App;
 | <br />                     | Supported Autolink | Supported RN Version |
 | -------------------------- | ------------------ | -------------------- |
 | ~8.3.0                    | Yes                | 0.82                 |
-| ~8.2.2                    | No                 | 0.77                 |
-| ~7.0.4                    | Yes                | 0.72                 |
+| ~8.2.3                    | No                 | 0.77                 |
+| ~7.0.5                    | Yes                | 0.72                 |
 | <=7.0.3-0.1.8 (@deprecated) | No                 | 0.72                 |
 
 Projects using AutoLink need to be configured according to this document, AutoLink framework guide: <https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
@@ -289,7 +289,7 @@ Open `entry/src/main/resources/base/element/string.json`, and add:
 | maxHeight                          | To resize the image.                                                                                                                                                             | number    | no       | iOS Android     | no                |
 | videoQuality                       | low, medium, or high on iOS, low or high on Android.                                                                                                                             | string    | no       | iOS Android     | no                |
 | durationLimit                      | Video max duration (in seconds).                                                                                                                                                 | number    | no       | iOS Android     | no                |
-| quality                            | 0 to 1, photos.                                                                                                                                                                  | number    | no       | iOS Android     | no                |
+| quality                            | 0 to 1, photos.                                                                                                                                                                  | number    | no       | iOS Android     | yes                |
 | cameraType                         | 'back' or 'front' (May not be supported in few android devices).                                                                                                                 | string    | no       | iOS Android     | yes               |
 | includeBase64                      | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                                               | boolean   | no       | iOS Android Web | yes               |
 | includeExtra                       | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                                            | boolean   | no       | iOS Android     | no                |
@@ -324,6 +324,8 @@ Open `entry/src/main/resources/base/element/string.json`, and add:
 | bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no                |
 | timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | no                |
 | id           |  local identifier of the photo or video. On Android & HarmonyOS, this corresponds to the system-assigned media ID.                                                                                                                                                         | string | no       | iOS Android     | yes               |
+
+[!Note] It is normal for the compressed image size to be larger than the original image when the quality attribute is less than 1. The quality is affected by multiple factors, including the high compression of the original image, the complexity of the image content, metadata, and encoder differences.
 
 ## 5. Static Methods
 

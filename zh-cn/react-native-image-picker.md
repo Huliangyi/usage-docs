@@ -21,8 +21,8 @@
 | 三方库名称                                          | 三方库版本              | 发布信息                                                                                                  | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                                                                                       |
 | ---------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------- | ------ | -------- | ------- | ------ | ------------------------------------------------------------------------------------------- |
 | @react-native-ohos/react-native-image-picker   | ~ 8.3.0           | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)      | 0.82.* | 是        | API12+  | 8.2.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
-| @react-native-ohos/react-native-image-picker   | ~ 8.2.2           | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)      | 0.77.* | 否        | API12+  | 8.2.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
-| @react-native-ohos/react-native-image-picker   | ~ 7.0.4           | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)      | 0.72.* | 是        | API12+  | 7.0.3  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-ohos/react-native-image-picker   | ~ 8.2.3           | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)      | 0.77.* | 否        | API12+  | 8.2.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
+| @react-native-ohos/react-native-image-picker   | ~ 7.0.5           | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-picker/releases)      | 0.72.* | 是        | API12+  | 7.0.3  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-picker)   |
 | @react-native-oh-tpl-native-image-picker | <=7.0.3-0.1.8（已弃用） | [Github Releases（已弃用）](https://github.com/react-native-oh-library/react-native-image-picker/releases) | 0.72.* | 否        | API12+  | 7.0.0  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-picker) |
 
 ## 1. 安装与使用
@@ -87,8 +87,8 @@ export default App;
 |                           | 是否支持autolink | RN框架版本 |
 | --------------------------| --------  | ------ |
 | ~8.3.0                    | Yes      | 0.82   |
-| ~8.2.2                    | No       | 0.77   |
-| ~7.0.4                    | Yes      | 0.72   |
+| ~8.2.3                    | No       | 0.77   |
+| ~7.0.5                    | Yes      | 0.72   |
 | <=7.0.3-0.1.8（已弃用）    | No       | 0.72   |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：<https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
@@ -289,7 +289,7 @@ ohpm install
 | maxHeight                          | To resize the image.                                                                                                                                                                 | number    | no       | iOS Android     | no                |
 | videoQuality                       | low, medium, or high on iOS, low or high on Android.                                                                                                                                 | string    | no       | iOS Android     | no                |
 | durationLimit                      | Video max duration (in seconds).                                                                                                                                                     | number    | no       | iOS Android     | no                |
-| quality                            | 0 to 1, photos.                                                                                                                                                                      | number    | no       | iOS Android     | no                |
+| quality                            | 0 to 1, photos.                                                                                                                                                                      | number    | no       | iOS Android     | yes                |
 | cameraType                         | 'back' or 'front' (May not be supported in few android devices).                                                                                                                     | string    | no       | iOS Android     | yes               |
 | includeBase64                      | If true, creates base64 string of the image (Avoid using on large image files due to performance).                                                                                   | boolean   | no       | iOS Android Web | yes               |
 | includeExtra                       | If true, will include extra data which requires library permissions to be requested (i.e. exif data).                                                                                | boolean   | no       | iOS Android     | no                |
@@ -324,6 +324,8 @@ ohpm install
 | bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no                |
 | timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | no                |
 | id           | local identifier of the photo or video. On Android & HarmonyOS, this is the same as                                                                                                                                                                                        | string | no       | iOS Android     | yes               |
+
+> [!注意事项] quality 属性在小于1的时候压缩后的图片大小会大于原图，属于正常现象，quality 受原图已高度压缩、图片内容复杂度、元数据影响、编码器差异多重因素影响。
 
 ## 5. 静态方法
 
