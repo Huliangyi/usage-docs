@@ -10,7 +10,7 @@
 
 | 三方库名称                                | 三方库版本                        | 发布信息                                                                                               | 支持RN版本  | Autolink | 编译API版本 | 社区基线版本 | npm地址                                                                             |
 | ------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------- | ------- | -------- | ------- | ------ | --------------------------------------------------------------------------------- |
-| @react-native-ohos/react-native-fs   | ~2.22.0                    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.82.* | 否        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
+| @react-native-ohos/react-native-fs   | ~2.22.0                    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.82.* | 是        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-ohos/react-native-fs   | ~2.21.0                    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.77.* | 否        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-ohos/react-native-fs   | ~2.20.1                    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.72.* | 是        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-oh-tpl/react-native-fs | <= 2.20.0-0.1.14\@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72.* | 否        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-fs) |
@@ -124,7 +124,7 @@ export default App;
 
 | <br />                       | 是否支持autolink | RN框架版本 |
 | ---------------------------- | ------------ | ------ |
-| ~2.22.0                     | 否            | 0.82   |
+| ~2.22.0                     | 是            | 0.82   |
 | ~2.21.0                     | 否            | 0.77   |
 | ~2.20.1                     | 是           | 0.72   |
 | <= 2.20.0-0.1.14\@deprecated | 否            | 0.72   |
