@@ -5,14 +5,14 @@
 </p>
 
 
-This project is developed based on the [original npm package](original repository link).
+This project is developed based on the [react-native-file-viewer](https://github.com/vinzscam/react-native-file-viewer).
 
 The repository for this third-party library has been migrated to Gitcode and can be downloaded directly from npm. The new package name is: `@react-native-ohos/react-native-file-viewer`. The version compatibility is as follows:
 | Package Name    | Package Version    | Release Information     | Supported RN Version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-file-viewer | 2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
-| @react-native-ohos/react-native-file-viewer | 2.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.77.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
-| @react-native-ohos/react-native-file-viewer | 2.1.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | ~2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | ~2.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.77.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | ~2.1.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
 | @react-native-oh-tpl/react-native-file-viewer | <= 2.1.6@deprecated | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
 
 
