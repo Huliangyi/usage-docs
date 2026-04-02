@@ -35,20 +35,20 @@
 #### **npm**
 
 ```bash
-# RN0.72
+# Version 0.72
 npm install @react-native-oh-tpl/react-native-ble-manager
 
-# RN0.77
+# Version 0.77
 npm install @react-native-ohos/react-native-ble-manager
 ```
 
 #### **yarn**
 
 ```bash
-# RN0.72
+# Version 0.72
 yarn add @react-native-oh-tpl/react-native-ble-manager
 
-# RN0.77
+# Version 0.77
 yarn add @react-native-ohos/react-native-ble-manager
 ```
 
@@ -476,10 +476,10 @@ const styles = StyleSheet.create({
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    // RN0.72
+    // Version 0.72
     "@react-native-oh-tpl/react-native-ble-manager": "file:../../node_modules/@react-native-oh-tpl/react-native-ble-manager/harmony/ble_manager.har",
 
-    // RN0.77
+    // Version 0.77
     "@react-native-ohos/react-native-ble-manager": "file:../../node_modules/@react-native-ohos/react-native-ble-manager/harmony/ble_manager.har",
   }
 ```
@@ -521,9 +521,9 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# RN0.72
+# Version 0.72
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
-# RN0.77
+# Version 0.77
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
 
 
@@ -569,9 +569,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-# RN0.72
+# Version 0.72
 + import { BlePackage } from '@react-native-oh-tpl/react-native-ble-manager/ts';
-# RN0.77
+# Version 0.77
 + import { BlePackage } from '@react-native-ohos/react-native-ble-manager/ts';
 
 
