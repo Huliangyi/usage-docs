@@ -32,20 +32,20 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V11.5.2 for RN0.72
+# RN0.72
 npm install @react-native-oh-tpl/react-native-ble-manager
 
-# V12.1.5 for RN0.77
+# RN0.77
 npm install @react-native-ohos/react-native-ble-manager
 ```
 
 #### **yarn**
 
 ```bash
-# V11.5.2 for RN0.72
+# RN0.72
 yarn add @react-native-oh-tpl/react-native-ble-manager
 
-# V12.1.5 for RN0.77
+# RN0.77
 yarn add @react-native-ohos/react-native-ble-manager
 ```
 
@@ -470,10 +470,10 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    // V11.5.2 for RN0.72
+    // RN0.72
     "@react-native-oh-tpl/react-native-ble-manager": "file:../../node_modules/@react-native-oh-tpl/react-native-ble-manager/harmony/ble_manager.har",
 
-    // V12.1.5 for RN0.77
+    // RN0.77
     "@react-native-ohos/react-native-ble-manager": "file:../../node_modules/@react-native-ohos/react-native-ble-manager/harmony/ble_manager.har",
   }
 ```
@@ -515,9 +515,9 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# V11.5.2 for RN0.72
+# RN0.72
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
-# V12.1.5 for RN0.77
+# RN0.77
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
 # RNOH_END: manual_package_linking_1
 
@@ -561,9 +561,9 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-# V11.5.2 for RN0.72
+# RN0.72
 + import { BlePackage } from '@react-native-oh-tpl/react-native-ble-manager/ts';
-# V12.1.5 for RN0.77
+# RN0.77
 + import { BlePackage } from '@react-native-ohos/react-native-ble-manager/ts';
 
 
