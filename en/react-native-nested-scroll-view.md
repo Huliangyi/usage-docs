@@ -132,7 +132,7 @@ Android's ScrollView does not support nested scrolling like iOS's ScrollView. Wh
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | contentContainerStyle  | Set the style of the scroll view content container.  | ViewStyleProp  | no       | Android/IOS  | yes                |
 | disableIntervalMomentum  | If true, the scroll view will stop at the next index regardless of how fast the gesture is (relative to the scroll position at release) | boolean | no | Android/IOS | yes  |
-| decelerationRate  | Set the scroll deceleration rate. | ('fast' or 'normal' or number)  | no | Android/IOS  | yes  |
+| decelerationRate  | Set the scroll deceleration rate. | ('fast' or 'normal' or number)<br/> normal:0.998 on IOS，0.985 on Android<br/> fast:0.99 on IOS，0.9 on Android  | no | Android/IOS  | yes  |
 | horizontal  | Specifies whether the scroll view is horizontal, default is vertical. | boolean  | no   | Android/IOS  | yes                |
 | invertStickyHeaders  | Whether sticky headers should stick to the bottom of the ScrollView instead of the top. | boolean  | no       | Android/IOS  | yes                |
 | keyboardDismissMode  | Set keyboard dismiss mode, optional values are "none", "interactive" and "on-drag"(Interactive only works on IOS) | string  | no       | Android/IOS  | yes                |

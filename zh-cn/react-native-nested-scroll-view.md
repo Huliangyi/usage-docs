@@ -132,7 +132,7 @@ Android的ScrollView并不支持像iOS的ScrollView那样的嵌套滚动，在Re
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | contentContainerStyle  | 设置滚动视图内容容器的样式.  | ViewStyleProp  | no       | Android/IOS  | yes                |
 | disableIntervalMomentum  | 如果为 true，则无论手势有多快，滚动视图都会停止在下一个索引处（相对于释放时的滚动位置）| boolean | no | Android/IOS | yes  |
-| decelerationRate  | 设置滚动减速速率。| ('fast' 或 'normal' 或 number)  | no | Android/IOS  | yes  |
+| decelerationRate  | 设置滚动减速速率。| ('fast' 或 'normal' 或 number) <br/> normal:IOS上为0.998，Android上为0.985<br/> fast:IOS上为0.99，Android上为0.9| no | Android/IOS  | yes  |
 | horizontal  | 指定滚动视图是否为水平方向，默认为垂直方向。 | boolean  | no   | Android/IOS  | yes                |
 | invertStickyHeaders  | 粘性标题是否应粘在 ScrollView 的底部而不是顶部。| boolean  | no       | Android/IOS  | yes                |
 | keyboardDismissMode  | 设置键盘消失模式，可选值为"none"、“interactive"和"on-drag”(interactive仅在IOS上生效) | string  | no       | Android/IOS  | yes                |
