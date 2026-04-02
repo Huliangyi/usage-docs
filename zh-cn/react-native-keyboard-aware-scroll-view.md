@@ -1,19 +1,23 @@
-> 模板版本：v0.2.2
+<br/>
+
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-keyboard-aware-scroll-view</code> </h1>
 </p>
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+> 本项目基于 [react-native-keyboard-aware-scroll-view](https://github.com/APSL/react-native-keyboard-aware-scroll-view) 名称 开发。
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
-| <= 0.9.5@deprecated | @react-native-oh-tpl/react-native-keyboard-aware-scroll-view  | [Github@deprecated](https://github.com/react-native-oh-library/react-native-keyboard-aware-scroll-view) | [Github Releases@deprecated](https://github.com/react-native-oh-library/react-native-keyboard-aware-scroll-view/releases) | 0.72       |
-| 0.9.5                        | @react-native-ohos/react-native-keyboard-aware-scroll-view | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view/releases) | 0.72       |
-| 0.10.0                        | @react-native-ohos/react-native-keyboard-aware-scroll-view | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view/releases) | 0.77       |
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-keyboard-aware-scroll-view 版本所属关系如下：
 
-## 安装与使用
+|三方库名称|三方库版本|发布信息|支持RN版本|Autolink|编译API版本|社区基线版本|npm地址|
+|--|--|--|--|--|--|--|--|
+|@react-native-ohos/react-native-keyboard-aware-scroll-view|~ 0.10.1|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view/tree/br_rnoh0.77)|0.82.*|是|API12+|0.9.5|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-aware-scroll-view)|
+|@react-native-ohos/react-native-keyboard-aware-scroll-view|~ 0.10.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view/tree/br_rnoh0.77)|0.77.*|否|API12+|0.9.5|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-aware-scroll-view)|
+|@react-native-ohos/react-native-keyboard-aware-scroll-view|~ 0.9.5|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view/tree/br_rnoh0.72)|0.72.*|是|API12+|0.9.5|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-aware-scroll-view)|
+|@react-native-oh-tpl/react-native-keyboard-aware-scroll-view|<= 0.9.5-0.0.4@deprecated|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-keyboard-aware-scroll-view/tree/br_rnoh0.72)|0.72.*|否|API12+|0.9.5|[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-keyboard-aware-scroll-view)|
 
+## 1.安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -21,13 +25,13 @@
 
 #### **npm**
 
-```bash
+```sh
 npm install @react-native-ohos/react-native-keyboard-aware-scroll-view
 ```
 
 #### **yarn**
 
-```bash
+```sh
 yarn add @react-native-ohos/react-native-keyboard-aware-scroll-view
 ```
 
@@ -42,7 +46,7 @@ import React, { useState, useRef } from "react";
 import ReactNative, { TextInput, StyleSheet, Button, View, Text } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
-const Labels = ['Username', 'Password', 'Firstname', 'Lastname', 'Address', 'Phone', 'Email', 'QQ', 'WeChat', 'Webo'];
+const Labels = ['Username', 'Password', 'Firstname', 'Lastname', 'Address', 'Phone', 'Email', 'QQ', 'WeChat', 'Weibo'];
 
 export const ReactNativeKeyboardAwareScrollView: React.FC = (): JSX.Element => {
 
@@ -54,7 +58,7 @@ export const ReactNativeKeyboardAwareScrollView: React.FC = (): JSX.Element => {
 
     return <KeyboardAwareScrollView
         style={styles.scroll}
-       resetScrollToCoords={resetScrollToCoords}
+        resetScrollToCoords={resetScrollToCoords}
         enableAutomaticScroll={enableAutomaticScroll}
         extraHeight={extraHeight}
         extraScrollHeight={extraScrollHeight}
@@ -90,15 +94,17 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 约束与限制
+## 2.约束与限制
 
 ### 兼容性
 
 本文档内容基于以下版本验证通过：
-1. RNOH：0.72.29; SDK：HarmonyOS NEXT Developer Beta6 SDK; IDE: DevEco Studio 5.0.3.706; ROM：3.0.0.65;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
-## 属性
+1. RNOH:0.72.29; SDK:HarmonyOS NEXT Developer Beta6 SDK; IDE: DevEco Studio 5.0.3.706; ROM:3.0.0.65;
+2. RNOH:0.77.18; SDK:HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM:6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
+
+## 3.属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -106,32 +112,32 @@ const styles = StyleSheet.create({
 
 详情见 [react-native-keyboard-aware-scroll-view 源库地址](https://github.com/APSL/react-native-keyboard-aware-scroll-view)
 
-| Name                      | Description                                                                                    | Type                                                                                                                                                             | Required | Platform | HarmonyOS Support |
-| ------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
-| viewIsInsideTabBar        | 添加一个额外的偏移量，代表 `TabBarIOS` 的高度                                           | boolean                                                                                                                                                          | NO       | iOS      | YES                |
-| resetScrollToCoords       | 当键盘隐藏时用于重置滚动的坐标                                                               | Object: {x: number, y: number}                                                                                                                                   | NO       | All      | YES               |
-| enableAutomaticScroll     | 当焦点在 `TextInput` 中时将滚动位置，默认启用                                           | boolean                                                                                                                                                          | NO       | All      | YES               |
-| extraHeight               | 在焦点设置在 `TextInput` 时添加额外偏移                                                   | number                                                                                                                                                           | NO       | All      | YES               |
-| extraScrollHeight         | 添加额外偏移到键盘。如果要在键盘上方放置元素很有用                                       | number                                                                                                                                                           | NO       | All      | YES               |
-| enableResetScrollToCoords | 让用户启用或禁用自动 resetScrollToCoords                                                   | boolean                                                                                                                                                          | NO       | All      | YES               |
-| keyboardOpeningTime       | 设置滚动到新位置之前的延迟时间，默认为 250                                               | number                                                                                                                                                           | NO       | iOS      | YES                |
-| onKeyboardWillShow          | 键盘即将出现时执行的操作                                                                   | (event?) => void                                                                                                                                                 | NO       | iOS      | NO                |
-| onKeyboardDidShow           | 键盘出现时执行的操作                                                                       | (event?) => void                                                                                                                                                 | NO       | All      | YES               |
-| onKeyboardWillHide          | 键盘即将隐藏时执行的操作                                                                   | (event?) => void                                                                                                                                                 | NO       | iOS      | NO                |
-| onKeyboardDidHide           | 键盘隐藏时执行的操作                                                                       | (event?) => void                                                                                                                                                 | NO       | All      | YES               |
-| onKeyboardWillChangeFrame   | 键盘状态即将更改时执行的操作                                                               | (event?) => void                                                                                                                                                 | NO       | iOS      | NO                |
-| onKeyboardDidChangeFrame    | 键盘状态改变时执行的操作                                                                   | (event?) => void                                                                                                                                                 | NO       | iOS      | NO                |
-| scrollToPosition          | 滚动到特定位置，可带有或不带动画                                                           | (x: number, y: number, animated: bool = true) => void                                                                                                            | NO       | All      | YES               |
-| scrollToEnd               | 滚动到末尾，可带有或不带动画                                                               | (animated?: bool = true) => void                                                                                                                                 | NO       | All      | YES               |
-| scrollIntoView            | 将 KeyboardAwareScrollView 内的元素滚动到视图中                                            | (element: React.Element<\*>, options: { getScrollPosition: ?(parentLayout, childLayout, contentOffset) => { x: number, y: number, animated: boolean } }) => void | NO       | All      | YES                |
+|名称|描述|类型|是否必填|支持平台|HarmonyOS 支持状态|
+|--|--|--|--|--|--|
+|viewIsInsideTabBar|添加一个额外的偏移量，代表 `TabBarIOS` 的高度|boolean|NO|iOS|YES|
+|resetScrollToCoords|当键盘隐藏时用于重置滚动的坐标|Object: {x: number, y: number}|NO|All|YES|
+|enableAutomaticScroll|当焦点在 `TextInput` 中时将滚动位置，默认启用|boolean|NO|All|YES|
+|extraHeight|在焦点设置在输入框时添加额外偏移|number|NO|All|YES|
+|extraScrollHeight|输入框与键盘之间的偏移|number|NO|All|YES|
+|enableResetScrollToCoords|让用户启用或禁用自动 resetScrollToCoords|boolean|NO|All|YES|
+|keyboardOpeningTime|设置滚动到新位置之前的延迟时间，默认为 250|number|NO|iOS|YES|
+|onKeyboardWillShow|键盘即将出现时执行的操作|(event?) => void|NO|iOS|NO|
+|onKeyboardDidShow|键盘出现时执行的操作|(event?) => void|NO|All|YES|
+|onKeyboardWillHide|键盘即将隐藏时执行的操作|(event?) => void|NO|iOS|NO|
+|onKeyboardDidHide|键盘隐藏时执行的操作|(event?) => void|NO|All|YES|
+|onKeyboardWillChangeFrame|键盘状态即将更改时执行的操作|(event?) => void|NO|iOS|NO|
+|onKeyboardDidChangeFrame|键盘状态改变时执行的操作|(event?) => void|NO|iOS|NO|
+|scrollToPosition|滚动到特定位置，可带有或不带动画|(x: number, y: number, animated: bool = true) => void|NO|All|YES|
+|scrollToEnd|滚动到末尾，可带有或不带动画|(animated?: bool = true) => void|NO|All|YES|
+|scrollIntoView|将 KeyboardAwareScrollView 内的元素滚动到视图中|(element: React.Element<\*>, options: { getScrollPosition: ?(parentLayout, childLayout, contentOffset) => { x: number, y: number, animated: boolean } }) => void|NO|All|YES|
 
-## 遗留问题
+## 4.遗留问题
 
 - [ ] RN0.72.28版本新架构暂未支持UIManager.viewIsDescendantOf() API，该API功能为：判断组件节点嵌套关系，并在callback中返回boolean类型参数: [issue#12](https://github.com/react-native-oh-library/react-native-keyboard-aware-scroll-view/issues/12)
-- [ ] 键盘抬起部分生命周期未HarmonyOS化，功能不受影响 问题:[issue#17](https://github.com/react-native-oh-library/react-native-keyboard-aware-scroll-view/issues/17)
+- [ ] 键盘抬起部分生命周期未HarmonyOS化，功能不受影响。问题:[issue#17](https://github.com/react-native-oh-library/react-native-keyboard-aware-scroll-view/issues/17)
 
-## 其他
+## 5.其他
 
-## 开源协议
+## 6.开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/APSL/react-native-keyboard-aware-scroll-view/blob/master/LICENSE) ，请自由地享受和参与开源。
