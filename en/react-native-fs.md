@@ -10,7 +10,7 @@ The repository of this third-party library has been migrated to Gitcode and supp
 
 | Name                                 | Version                      | Release Information                                                                                | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                                       |
 | ------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------- | -------------------- | ------------------ | ------------------- | -------------------------- | --------------------------------------------------------------------------------- |
-| @react-native-ohos/react-native-fs   | \~2.22.0                     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.82.\*              | No                 | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
+| @react-native-ohos/react-native-fs   | \~2.22.0                     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.82.\*              | Yes                | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-ohos/react-native-fs   | \~2.21.0                     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.77.\*              | No                 | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-ohos/react-native-fs   | \~2.20.1                     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.72.\*              | Yes                | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-oh-tpl/react-native-fs | <= 2.20.0-0.1.14\@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72.\*              | No                 | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-fs) |
@@ -125,7 +125,7 @@ export default App;
 
 | <br />                       | Supported Autolink | Supported RN Version |
 | ---------------------------- | ------------------ | -------------------- |
-| \~2.22.0                     | No                 | 0.82                 |
+| \~2.22.0                     | Yes                | 0.82                 |
 | \~2.21.0                     | No                 | 0.77                 |
 | \~2.20.1                     | Yes                | 0.72                 |
 | <= 2.20.0-0.1.14\@deprecated | No                 | 0.72                 |
