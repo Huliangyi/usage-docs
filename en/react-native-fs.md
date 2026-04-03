@@ -15,29 +15,222 @@ The repository of this third-party library has been migrated to Gitcode and supp
 | @react-native-ohos/react-native-fs   | \~2.20.1                     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.72.\*              | Yes                | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-oh-tpl/react-native-fs | <= 2.20.0-0.1.14\@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72.\*              | No                 | API12+              | 2.20.0                     | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-fs) |
 
-## 1. Installation and Usage
+## Introduction
+
+Native filesystem access for react-native.
+
+## Installation
 
 Go to the project directory and execute the following instruction:
 
-<!-- tabs:start -->
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-fs
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-fs
 ```
 
-<!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+## Link
 
-> \[!WARNING] The name of the imported repository remains unchanged.
+| <br />                       | Supported Autolink | Supported RN Version |
+| ---------------------------- | ------------------ | -------------------- |
+| \~2.22.0                     | Yes                | 0.82                 |
+| \~2.21.0                     | No                 | 0.77                 |
+| \~2.20.1                     | Yes                | 0.72                 |
+| <= 2.20.0-0.1.14\@deprecated | No                 | 0.72                 |
+
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：<https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
+
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies</summary>
+
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+
+### 1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm online version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // path pointing to local har package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // pointing to source code path
+  }
+}
+```
+
+### 2. Introducing Native Code
+
+Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code。
+
+Method 1 (recommended): Use the HAR file.
+
+> \[!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+
+Open `entry/oh-package.json5` file and add the following dependencies:
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-fs": "file:../../node_modules/@react-native-ohos/react-native-fs/harmony/fs.har"
+  }
+```
+
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method 2: Directly link source code
+
+> \[!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+
+### 3. Configure CMakeLists and introduce RNFSPackage
+
+> \[!TIP] Required for version v2.20.1 and above
+
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fs/src/main/cpp" ./fs)
+# RNOH_END: manual_package_linking_1
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_fs)
+# RNOH_END: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "RNFSPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<RNFSPackage>(ctx)
+    };
+}
+```
+
+### 4. Introduce FsPackage on ArkTs side
+
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+```diff
+import type { RNPackageContext, RNPackage } from 'rnoh/ts';
+  ...
++ import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new FsPackage(ctx)
+  ];
+}
+```
+
+</details>
+
+### Run
+
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then build and run the code.
+
+## Constraints
+
+### 1. Compatibility
+
+Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-fs Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)
+
+This document is verified based on the following versions:
+
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15.
+
+### 2. Permission Requirements
+
+Need to configure the following permissions in `module.json5`:
+
+```json
+"requestPermissions": [
+  {
+    "name": "ohos.permission.READ_MEDIA",
+    "reason": "$string:read_media_permission",
+    "usedScene": {
+      "abilities": [".MainAbility"],
+      "when": "inuse"
+    }
+  },
+  {
+    "name": "ohos.permission.WRITE_MEDIA",
+    "reason": "$string:write_media_permission",
+    "usedScene": {
+      "abilities": [".MainAbility"],
+      "when": "inuse"
+    }
+  }
+]
+```
+
+### 3. API Requirements
+
+> \[!TIP] All versions of the current third-party library have implemented version isolation and support compilation in `API12+` projects and running on `API12+` ROM.
+
+## Example
+
+> \[!WARNING] The imported package name remains react-native-fs.
 
 ```tsx
 // react-native-fs is used as an example.
@@ -121,198 +314,17 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 2. Manual Link
+## How to Use
 
-| <br />                       | Supported Autolink | Supported RN Version |
-| ---------------------------- | ------------------ | -------------------- |
-| \~2.22.0                     | Yes                | 0.82                 |
-| \~2.21.0                     | No                 | 0.77                 |
-| \~2.20.1                     | Yes                | 0.72                 |
-| <= 2.20.0-0.1.14\@deprecated | No                 | 0.72                 |
+`react-native-fs` mainly provides file-system path constants and file read/write APIs. Prefer `DocumentDirectoryPath` and `CachesDirectoryPath` for business data and avoid platform-specific paths that are not supported on HarmonyOS.
 
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：<https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
+Before calling `appendFile`, check whether the target file exists with `exists`. If the file does not exist, create it first with `writeFile` or `mkdir` to avoid the common "file does not exist" append error.
 
-If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+For large file upload and download scenarios, use progress callbacks from `uploadFiles` and `downloadFile` to display runtime status, and log error codes in failure branches for troubleshooting.
 
-<details>
-  <summary>ManualLink: This step provides guidance for manually configuring native dependencies</summary>
+## API Reference
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
-
-### 2.1. Overrides RN SDK
-
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
-
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm online version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // path pointing to local har package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // pointing to source code path
-  }
-}
-```
-
-### 2.2. Introducing Native Code
-
-Currently, two methods are available:
-
-- Use the HAR file.
-- Directly link to the source code。
-
-Method 1 (recommended): Use the HAR file.
-
-> \[!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
-
-Open `entry/oh-package.json5` file and add the following dependencies:
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-fs": "file:../../node_modules/@react-native-ohos/react-native-fs/harmony/fs.har"
-  }
-```
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Directly link source code
-
-> \[!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
-
-### 2.3. Configure CMakeLists and introduce RNFSPackage
-
-> \[!TIP] Required for version v2.20.1 and above
-
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fs/src/main/cpp" ./fs)
-# RNOH_END: manual_package_linking_1
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_fs)
-# RNOH_END: manual_package_linking_2
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "RNFSPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<RNFSPackage>(ctx)
-    };
-}
-```
-
-### 2.4. Introduce FsPackage on ArkTs side
-
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
-
-```diff
-import type { RNPackageContext, RNPackage } from 'rnoh/ts';
-  ...
-+ import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new FsPackage(ctx)
-  ];
-}
-```
-
-</details>
-
-### 2.5. Run
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Then build and run the code.
-
-## 3. Constraints
-
-### 3.1. Compatibility
-
-Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-fs Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)
-
-This document is verified based on the following versions:
-
-1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
-3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15.
-
-### 3.2. Permission Requirements
-
-Need to configure the following permissions in `module.json5`:
-
-```json
-"requestPermissions": [
-  {
-    "name": "ohos.permission.READ_MEDIA",
-    "reason": "$string:read_media_permission",
-    "usedScene": {
-      "abilities": [".MainAbility"],
-      "when": "inuse"
-    }
-  },
-  {
-    "name": "ohos.permission.WRITE_MEDIA",
-    "reason": "$string:write_media_permission",
-    "usedScene": {
-      "abilities": [".MainAbility"],
-      "when": "inuse"
-    }
-  }
-]
-```
-
-### 3.3. API Requirements
-
-> \[!TIP] All versions of the current third-party library have implemented version isolation and support compilation in `API12+` projects and running on `API12+` ROM.
-
-## 4. Static Methods
+### Properties (Static Path Constants)
 
 > \[!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -348,7 +360,7 @@ Need to configure the following permissions in `module.json5`:
 
 /data/storage/el2/base/preferences
 
-## 5. APIs
+### APIs
 
 > \[!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -503,13 +515,34 @@ Need to configure the following permissions in `module.json5`:
 | ------- | ----------- | ------ | -------- | ----------- | ----------------- |
 | dirpath | Folder path | string | yes      | iOS/Android | yes               |
 
-## 6. Known Issues
+## Known Issues
 
 - [ ] The algorithm parameter algorithm in the hash API of HarmonyOS currently only supports "md5", "sha1", and "sha256". Other related algorithm parameters are currently not supported. Problem: [issue#1](https://github.com/react-native-oh-library/react-native-fs/issues/1)
 - [ ] Some interfaces in the original library do not have corresponding file path constants and interface processing related logic in HarmonyOS. Problem:[issue#2](https://github.com/react-native-oh-library/react-native-fs/issues/2)
 
-## 7. Others
+## Others
 
-## 8. License
+## Directory Structure
 
-This project is licensed under [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/blob/master/LICENSE). Feel free to enjoy and participate in open source.
+```text
+rntpc_react-native-fs/
+├── example/                         # example
+├── harmony/                         # Products and native implementation
+│   ├── fs.har                       #  HAR package consumed by app projects
+│   ├── fs                           # Adapt source code
+│      └── src/main/cpp/             # C++ component registration and rendering
+├── src/                             # TS/JS Implementation on React Native Side
+├── FS.common.js                     # React Native Side TS/JS Entry
+├── README.md                        # English documentation
+└── README_zh.md                     # Chinese documentation
+└── LICENSE                          # LICENSE
+└── README.OpenSource                # OpenSource Description
+```
+
+## How to Contribute
+
+If you find any issues while using this library, submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/issues). Pull requests are also welcome via [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/pulls).
+
+## License
+
+This project is licensed under [The MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/blob/master/LICENSE). Feel free to enjoy and participate in open source.
