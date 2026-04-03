@@ -1,4 +1,4 @@
-> 模板版本：v0.4.0
+> 模板版本：v0.4.1
 
 <p align="center">
   <h1 align="center"> <code>react-native-fs</code> </h1>
@@ -15,19 +15,23 @@
 | @react-native-ohos/react-native-fs   | ~2.20.1                    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)             | 0.72.* | 是        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-fs)   |
 | @react-native-oh-tpl/react-native-fs | <= 2.20.0-0.1.14\@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-fs/releases) | 0.72.* | 否        | API12+  | 2.20.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-fs) |
 
-## 1. 安装与使用
+## 简介
+
+React Native 的原生文件系统访问。
+
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-fs
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-fs
@@ -35,7 +39,198 @@ yarn add @react-native-ohos/react-native-fs
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+## Link
+
+| <br />                       | 是否支持autolink | RN框架版本 |
+| ---------------------------- | ------------ | ------ |
+| ~2.22.0                     | 是            | 0.82   |
+| ~2.21.0                     | 否            | 0.77   |
+| ~2.20.1                     | 是           | 0.72   |
+| <= 2.20.0-0.1.14\@deprecated | 否            | 0.72   |
+
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：<https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
+
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
+
+### 1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+  }
+}
+```
+
+### 2. 引入原生端代码
+
+目前有两种方法：
+
+- 通过 har 包引入；
+- 直接链接源码。
+
+方法一：通过 har 包引入（推荐）
+
+> \[!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
+
+打开 `entry/oh-package.json5`，添加以下依赖
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-fs": "file:../../node_modules/@react-native-ohos/react-native-fs/harmony/fs.har"
+  }
+```
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+方法二：直接链接源码
+
+> \[!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
+
+### 3. 配置 CMakeLists 和引入 RNFSPackage
+
+> \[!TIP] 版本 v2.20.1 及以上需要
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fs/src/main/cpp" ./fs)
+# RNOH_END: manual_package_linking_1
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_fs)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "RNFSPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<RNFSPackage>(ctx)
+    };
+}
+```
+
+### 4. 在 ArkTs 侧引入 FsPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+import type { RNPackageContext, RNPackage } from 'rnoh/ts';
+  ...
++ import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new FsPackage(ctx)
+  ];
+}
+```
+
+### 运行
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+然后编译、运行即可。
+
+</details>
+
+## 约束与限制
+
+### 1. 兼容性
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-fs Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15.
+
+### 2. 权限要求
+
+需要在 `module.json5` 中配置以下权限：
+
+```json
+"requestPermissions": [
+  {
+    "name": "ohos.permission.READ_MEDIA",
+    "reason": "$string:read_media_permission",
+    "usedScene": {
+      "abilities": [".MainAbility"],
+      "when": "inuse"
+    }
+  },
+  {
+    "name": "ohos.permission.WRITE_MEDIA",
+    "reason": "$string:write_media_permission",
+    "usedScene": {
+      "abilities": [".MainAbility"],
+      "when": "inuse"
+    }
+  }
+]
+```
+
+### 3. 编译运行API要求
+
+> \[!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
+
+## 使用示例
 
 > \[!WARNING] 使用时 import 的库名不变。
 
@@ -120,198 +315,17 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 2. Link
+## 使用说明
 
-| <br />                       | 是否支持autolink | RN框架版本 |
-| ---------------------------- | ------------ | ------ |
-| ~2.22.0                     | 是            | 0.82   |
-| ~2.21.0                     | 否            | 0.77   |
-| ~2.20.1                     | 是           | 0.72   |
-| <= 2.20.0-0.1.14\@deprecated | 否            | 0.72   |
+`react-native-fs` 主要提供文件系统路径常量与文件读写 API。建议优先使用 `DocumentDirectoryPath` 与 `CachesDirectoryPath` 作为业务目录，避免使用 HarmonyOS 未支持的平台特有目录。
 
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：<https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
+调用 `appendFile` 前建议先通过 `exists` 检查目标文件，若文件不存在可先调用 `writeFile` 或 `mkdir` 创建，避免出现“文件不存在无法追加”的常见问题。
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+对于大文件上传和下载，可结合 `uploadFiles`、`downloadFile` 的进度回调实现可视化状态提示，并在失败分支中记录错误码，便于问题排查。
 
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+## 接口说明
 
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
-
-### 2.1. Overrides RN SDK
-
-为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
-
-关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
-  }
-}
-```
-
-### 2.2. 引入原生端代码
-
-目前有两种方法：
-
-- 通过 har 包引入；
-- 直接链接源码。
-
-方法一：通过 har 包引入（推荐）
-
-> \[!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-fs": "file:../../node_modules/@react-native-ohos/react-native-fs/harmony/fs.har"
-  }
-```
-
-点击右上角的 `sync` 按钮
-
-或者在终端执行：
-
-```bash
-cd entry
-ohpm install
-```
-
-方法二：直接链接源码
-
-> \[!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
-
-### 2.3. 配置 CMakeLists 和引入 RNFSPackage
-
-> \[!TIP] 版本 v2.20.1 及以上需要
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-fs/src/main/cpp" ./fs)
-# RNOH_END: manual_package_linking_1
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_fs)
-# RNOH_END: manual_package_linking_2
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "RNFSPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<RNFSPackage>(ctx)
-    };
-}
-```
-
-### 2.4. 在 ArkTs 侧引入 FsPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-import type { RNPackageContext, RNPackage } from 'rnoh/ts';
-  ...
-+ import { FsPackage } from '@react-native-ohos/react-native-fs/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new FsPackage(ctx)
-  ];
-}
-```
-
-### 2.5. 运行
-
-点击右上角的 `sync` 按钮
-
-或者在终端执行：
-
-```bash
-cd entry
-ohpm install
-```
-
-然后编译、运行即可。
-
-</details>
-
-## 3. 约束与限制
-
-### 3.1. 兼容性
-
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-fs Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/releases)
-
-本文档内容基于以下版本验证通过：
-
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
-3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15.
-
-### 3.2. 权限要求
-
-需要在 `module.json5` 中配置以下权限：
-
-```json
-"requestPermissions": [
-  {
-    "name": "ohos.permission.READ_MEDIA",
-    "reason": "$string:read_media_permission",
-    "usedScene": {
-      "abilities": [".MainAbility"],
-      "when": "inuse"
-    }
-  },
-  {
-    "name": "ohos.permission.WRITE_MEDIA",
-    "reason": "$string:write_media_permission",
-    "usedScene": {
-      "abilities": [".MainAbility"],
-      "when": "inuse"
-    }
-  }
-]
-```
-
-### 3.3. 编译运行API要求
-
-> \[!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
-
-## 4. 静态方法
+### 属性（静态路径常量）
 
 > \[!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -347,7 +361,7 @@ ohpm install
 
 /data/storage/el2/base/preferences
 
-## 5. API
+### API
 
 > \[!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -502,13 +516,32 @@ ohpm install
 | ------- | -------------- | ------ | -------- | ----------- | ----------------- |
 | dirpath | 文件夹所在路径 | string | yes      | iOS/Android | yes               |
 
-## 6. 遗留问题
+## 遗留问题
 
 - [ ] HarmonyOS 的 hash 哈希 API 中关于算法参数 algorithm 目前仅支持"md5"、"sha1"、 "sha256"，其他相关算法参数目前不支持，问题: [issue#1](https://github.com/react-native-oh-library/react-native-fs/issues/1)
 - [ ] 原库部分接口在 HarmonyOS 中没有对应文件路径常量及接口处理相关逻辑，问题: [issue#2](https://github.com/react-native-oh-library/react-native-fs/issues/2)
 
-## 7. 其他
+## 目录结构
 
-## 8. 开源协议
+```text
+rntpc_react-native-fs/
+├── example/                         # 示例工程
+├── harmony/                         # 适配实现与产物
+│   ├── fs.har                       # 应用侧引用的 HAR 包
+│   ├── fs                           # 适配源码
+│      └── src/main/cpp/             # C++ 侧模块注册与实现
+├── src/                             # React Native 侧 TS/JS 实现
+├── FS.common.js                     # React Native 侧 TS/JS 入口
+├── README.md                        # 英文文档
+└── README_zh.md                     # 中文文档
+└── LICENSE                          # 开源协议
+└── README.OpenSource                # 开源说明
+```
 
-本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/blob/master/LICENSE) ，请自由地享受和参与开源。
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/issues)，也欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/pulls)。
+
+## 开源协议
+
+本项目基于 [The MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-fs/blob/master/LICENSE) ，请自由地享受和参与开源。
