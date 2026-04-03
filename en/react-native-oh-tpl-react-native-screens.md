@@ -502,13 +502,13 @@ Verified in the following versions.
 | Name                      | Description        | Type                          | Required | Platform | HarmonyOS Support |
 | ------------------------- | ------------------ | ----------------------------- | -------- | -------- | ----------------- |
 | push                      | Standard push presentation       | `'push'`                      | No       | All      | Yes               |
-| modal                     | Modal presentation           | `'modal'`                     | No       | All      | No                |
+| modal                     | Modal presentation           | `'modal'`                     | No       | All      | Yes             |
 | transparentModal          | Transparent modal presentation       | `'transparentModal'`          | No       | All      | Yes               |
 | containedModal            | Contained modal presentation     | `'containedModal'`            | No       | All      | Yes               |
 | containedTransparentModal | Contained transparent modal presentation | `'containedTransparentModal'` | No       | All      | Yes               |
 | fullScreenModal           | Full screen modal presentation       | `'fullScreenModal'`           | No       | All      | Yes               |
 | formSheet                 | Form sheet presentation       | `'formSheet'`                 | No       | All      | No                |
-| pageSheet                 | Page sheet presentation       | `'pageSheet'`                 | No       | All      | No                |
+| pageSheet                 | Page sheet presentation       | `'pageSheet'`                 | No       | All      | Yes             |
 
 # ScreenReplaceTypes Value List
 

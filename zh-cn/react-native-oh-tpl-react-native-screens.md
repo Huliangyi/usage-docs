@@ -506,13 +506,13 @@ ohpm install
 | Name                      | Description        | Type                          | Required | Platform | HarmonyOS Support |
 | ------------------------- | ------------------ | ----------------------------- | -------- | -------- | ----------------- |
 | push                      | 标准推送呈现       | `'push'`                      | No       | All      | Yes               |
-| modal                     | 模态呈现           | `'modal'`                     | No       | All      | No                |
+| modal                     | 模态呈现           | `'modal'`                     | No       | All      | Yes               |
 | transparentModal          | 透明模态呈现       | `'transparentModal'`          | No       | All      | Yes               |
 | containedModal            | 包含式模态呈现     | `'containedModal'`            | No       | All      | Yes               |
 | containedTransparentModal | 包含式透明模态呈现 | `'containedTransparentModal'` | No       | All      | Yes               |
 | fullScreenModal           | 全屏模态呈现       | `'fullScreenModal'`           | No       | All      | Yes               |
 | formSheet                 | 表单表单呈现       | `'formSheet'`                 | No       | All      | No                |
-| pageSheet                 | 页面表单呈现       | `'pageSheet'`                 | No       | All      | No                |
+| pageSheet                 | 页面表单呈现       | `'pageSheet'`                 | No       | All      | Yes               |
 
 # ScreenReplaceTypes 类型值列表
 
