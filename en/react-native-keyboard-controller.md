@@ -1,28 +1,23 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-keyboard-controller</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/kirillzyusko/react-native-keyboard-controller">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/kirillzyusko/react-native-keyboard-controller/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-keyboard-controller)
+This project is based on [react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller)
 
-## Installation and Usage
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+This third-party library is now available for direct download from npm, the new package name is: @react-native-ohos/react-native-keyboard-controller, The version correspondence details are as follows:
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-|-----------------------------| ------------------------------------------------------------ | ---------- |
-| <= 1.12.7-0.0.5@deprecated | [@react-native-oh-tpl/react-native-keyboard-controller Releases(deprecated)](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.72       |
-| 1.12.8               | [@react-native-ohos/react-native-keyboard-controller Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases)               | 0.72       |
-| 1.16.6               | [@react-native-ohos/react-native-keyboard-controller Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases)               | 0.77       |
+ | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+ | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+ | @react-native-ohos/react-native-keyboard-controller | ~1.17.0   | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.82 | no | API12+ | 1.16.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-controller) |
+ | @react-native-ohos/react-native-keyboard-controller | ~1.16.6   | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.77 | no | API12+ | 1.16.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-controller) |
+ | @react-native-ohos/react-native-keyboard-controller | ~1.12.8   | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.72 | yes | API12+ | 1.12.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-controller) |
+ | @react-native-oh-tpl/react-native-keyboard-controller | <= 1.12.7-0.0.5@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.72 | no | API12+ | 1.12.7 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-keyboard-controller) |
+
+
+## 1. Installation and Usage
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -133,34 +128,41 @@ function App() {
 export default App;
 ```
 
-## Link
+## 2. Link
 
-|                            | Is supported autolink  | Supported RN Version |
-|----------------------------|-----------------------|----------------------|
-| ~1.16.6                    |  No                   |  0.77                |
-| ~1.12.8                    |  Yes                  |  0.72                |
-| <= 1.12.7-0.0.5@deprecated |  No                   |  0.72                |
+|                               | Supported Autolink | Supported RN Version |
+|-------------------------------|--------------------|----------------------|
+| ~1.17.0                       |  No                |  0.82                |
+| ~1.16.6                       |  No                |  0.77                |
+| ~1.12.8                       |  Yes               |  0.72                |
+| <= 1.12.7-0.0.5@deprecated    |  No                |  0.72                |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-     "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -192,7 +194,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNKeyboardControllerPackage
+### 2.3 Configuring CMakeLists and Introducing RNKeyboardControllerPackage
 
 > If you are using version <= 1.12.7-0.0.5, please skip this chapter.
 
@@ -253,7 +255,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNKeyboardControllerPackage and RNStatusBarManagerCompatPackage to ArkTS
+### 2.4 Introducing RNKeyboardControllerPackage and RNStatusBarManagerCompatPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 > [!TIP] After integrating autolink, RNKeyboardControllerPackage and RNStatusBarManagerCompatPackage are merged and exported as RNKeyboardControllerPackage class, no changes needed on the user side.
@@ -272,7 +274,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+## 2.5Running
 
 Click the `sync` button in the upper right corner.
 
@@ -285,9 +287,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -296,8 +298,19 @@ Verified successfully in the following versions:
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
-## API
+### 3.2 API requirements
+
+> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
+
+> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+
+1. Version >=1.12.8 for 0.72 introduced [OH_ArkUI_FocusRequest](https://developer.huawei.com/consumer/en/doc/harmonyos-references/capi-native-interface-focus-h#oh_arkui_focusrequest), achieves  onNextCallback?: () => void and onPrevCallback?: () => void functionalities . This API requires compilation in a project that supports `API15+` and must run on a ROM that supports `API15+` to take effect.
+2. Version >=1.16.7 for 0.77 introduced [OH_ArkUI_FocusRequest](https://developer.huawei.com/consumer/en/doc/harmonyos-references/capi-native-interface-focus-h#oh_arkui_focusrequest), achieves onNextCallback?: () => void and onPrevCallback?: () => void functionalities . This API requires compilation in a project that supports `API15+` and must run on a ROM that supports `API15+` to take effect.
+2. Version >=1.17.0 for 0.82 introduced [OH_ArkUI_FocusRequest](https://developer.huawei.com/consumer/en/doc/harmonyos-references/capi-native-interface-focus-h#oh_arkui_focusrequest), achieves onNextCallback?: () => void and onPrevCallback?: () => void functionalities . This API requires compilation in a project that supports `API15+` and must run on a ROM that supports `API15+` to take effect.
+
+## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -354,7 +367,7 @@ Verified successfully in the following versions:
 | --------------- | --------------------------- | ------ | -------- | -------- | ----------------- |
 | windowDidResize | Listening for window events | string | no       | Android  | no                |
 
-## Component
+## 5. Component
 
 **KeyboardControllerView**: Keyboard controller View
 
@@ -424,11 +437,11 @@ Verified successfully in the following versions:
 | showArrows                  | Whether to show next and previous buttons. Can be useful to set it to `false` if you have only one input and want to show only `Done` button. Default to `true` | boolean                      | no       | iOS,Android | yes               |
 | blur                        | A component that applies blur effect to the toolbar          | JSX.Element                  | no       | iOS,Android | yes               |
 | opacity                     | A value for container opacity in hexadecimal format (e.g. `ff`). Default value is `ff` | HEX                          | no       | iOS,Android | yes               |
-| onNextCallback?: () => void | A callback that is called when the user presses the next button along with the default action | function                     | no       | iOS,Android | no                |
-| onPrevCallback?: () => void | A callback that is called when the user presses the previous button along with the default action | function                     | no       | iOS,Android | no                |
+| onNextCallback?: () => void | A callback that is called when the user presses the next button along with the default action | function                     | no       | iOS,Android | yes                |
+| onPrevCallback?: () => void | A callback that is called when the user presses the previous button along with the default action | function                     | no       | iOS,Android | yes                |
 | onDoneCallback?: () => void | A callback that is called when the user presses the done button along with the default action | function                     | no       | iOS,Android | yes               |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] onKeyboardMoveStart, onKeyboardMove, and onKeyboardMoveInteractive in KeyboardControllerView and keyboardWillShow and keyboardWillHide in KeyboardEvents are not supported: [ issue#1 ](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/1)
 - [ ] KeyboardGestureArea is not supported: [issue#2 ](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/2)
@@ -436,8 +449,8 @@ Verified successfully in the following versions:
 - [ ] The bottomOffset, enabled, disableScrollOnKeyboardHide, and extraKeyboardSpace properties of the KeyboardAwareScrollView component cannot be set: [#issue#16](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/16)
 - [ ] The behavior property of KeyboardAvoidingView supports position, but does not support style properties like height or padding: [#issue#13](https://github.com/react-native-oh-library/react-native-harmony-reanimated/issues/13)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/main/LICENSE).
