@@ -1,28 +1,26 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-keyboard-controller</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/kirillzyusko/react-native-keyboard-controller">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/kirillzyusko/react-native-keyboard-controller/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+
+本项目基于 [react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) 开发。
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-keyboard-controller)
 
-## 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本               | 发布信息                                                                                                                                            | 支持RN版本 |
-|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <= 1.12.7-0.0.5@deprecated | [@react-native-oh-tpl/react-native-keyboard-controller Releases(deprecated)](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.72       |
-| 1.12.8               | [@react-native-ohos/react-native-keyboard-controller Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases)               | 0.72       |
-| 1.16.6               | [@react-native-ohos/react-native-keyboard-controller Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases)               | 0.77       |
+
+该第三方库支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-keyboard-controller` 版本所属关系如下：
+
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+ | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+ | @react-native-ohos/react-native-keyboard-controller | ~1.17.0   | [GGithub Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.82 | no | API12+ | 1.16.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-controller) |
+ | @react-native-ohos/react-native-keyboard-controller | ~1.16.6   | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.77 | no | API12+ | 1.16.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-controller) |
+ | @react-native-ohos/react-native-keyboard-controller | ~1.12.8   | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.72 | yes | API12+ | 1.12.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-controller) |
+ | @react-native-oh-tpl/netinfo | <= 1.12.7-0.0.5@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-keyboard-controller/releases) | 0.72 | no | API12+ | 1.12.7 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-keyboard-controller) |
+
+ ## 安装与使用
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -116,10 +114,11 @@ export default App;
 
 ```
 
-## Link
+## 2. Link
 
-|                            | 是否支持autolink | RN框架版本 |
-|----------------------------|-----------------|------------|
+|                            | 是否支持autolink  | RN框架版本 |
+|----------------------------|------------------|-----------|
+| ~1.17.0                    |  No              |  0.82     |
 | ~1.16.6                    |  No              |  0.77     |
 | ~1.12.8                    |  Yes             |  0.72     |
 | <= 1.12.7-0.0.5@deprecated |  No              |  0.72     |
@@ -132,18 +131,23 @@ export default App;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1. 在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-     "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2. 引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -179,7 +183,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3. 配置 CMakeLists 和引入 RNKeyboardControllerPackage
+### 2.3 配置 CMakeLists 和引入 RNKeyboardControllerPackage
 
 > 若使用的是 <= 1.12.7-0.0.5 版本，请跳过本章
 
@@ -242,7 +246,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. 在 ArkTs 侧引入 RNKeyboardControllerPackage，RNStatusBarManagerCompatPackage
+### 2.4 在 ArkTs 侧引入 RNKeyboardControllerPackage，RNStatusBarManagerCompatPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 > [!TIP] 接入autolink后，RNKeyboardControllerPackage,RNStatusBarManagerCompatPackage合为RNKeyboardControllerPackage类导出，用户侧无需改动。
@@ -261,7 +265,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 </details>
 
 
-## 运行
+## 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -274,9 +278,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -286,7 +290,7 @@ ohpm install
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
+## 4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -348,7 +352,7 @@ ohpm install
 
 
 
-## 组件
+## 5. 组件
 
 **KeyboardControllerView**：键盘控制器
 
@@ -427,8 +431,8 @@ ohpm install
 |  showArrows  |  是否显示下一个和上一个按钮  | boolean   | no | iOS,Android      | yes |
 |  blur  |  工具栏聚焦时标题组件   | JSX.Element    | no | iOS,Android      | yes |
 |  opacity  |  十六进制格式的容器不透明度值（例如`ff`）。默认值为`ff`   | HEX   | no | iOS,Android      | yes |
-| onNextCallback?: () => void | 当用户按下“下一步”按钮时调用的回调以及默认操作。  | function   | no | iOS,Android      | no |
-|  onPrevCallback?: () => void | 用户按下“上一步”按钮时调用的回调以及默认操作。  | function   | no | iOS,Android      | no |
+| onNextCallback?: () => void | 当用户按下“下一步”按钮时调用的回调以及默认操作。  | function   | no | iOS,Android      | yes |
+|  onPrevCallback?: () => void | 用户按下“上一步”按钮时调用的回调以及默认操作。  | function   | no | iOS,Android      | yes |
 | onDoneCallback?: () => void | 当用户按下“完成”按钮时调用的回调以及默认操作。  | function   | no | iOS,Android      | yes |
 
 **OverKeyboardView**<sup>1.16.6+</sup>：覆盖在键盘上的容器组件
@@ -437,7 +441,7 @@ ohpm install
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 |  visible  | 是否显示组件   | boolean   | no | iOS,Android      | No |
 
-## 遗留问题
+## 6. 遗留问题
 
 - [ ] 暂不支持KeyboardControllerView中onKeyboardMoveStart，onKeyboardMove，onKeyboardMoveInteractive和KeyboardEvents中keyboardWillShow、keyboardWillHide键盘事件的回调：[ issue#1 ](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/1)
 - [ ] 暂不支持KeyboardGestureArea组件：[issue#2 ](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/2)
@@ -445,10 +449,10 @@ ohpm install
 - [ ] 暂不支持KeyboardAwareScrollView组件属性bottomOffset、enabled、disableScrollOnKeyboardHide、extraKeyboardSpace的设置[#issue#16](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/16)
 - [ ] KeyboardAvoidingView属性behavior支持position， 不支持高度height、padding的样式[#issue#13](https://github.com/react-native-oh-library/react-native-harmony-reanimated/issues/13)
 - [ ] 暂不支持OverKeyboardView接口：[issue#27](https://github.com/react-native-oh-library/react-native-keyboard-controller/issues/27)
-## 其他
+## 7. 其他
 
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/main/LICENSE) ，请自由地享受和参与开源。
 
