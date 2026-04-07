@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-maps-directions</code> </h1>
@@ -13,19 +13,21 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-maps-directions)
+This project is based on [react-native-maps-directions](https://github.com/bramus/react-native-maps-directions).
 
-## Installation and Usage
+This third-party library the new package name is: `@react-native-ohos/react-native-maps-directions`, The version correspondence details are as follows:
 
-> [!TIP] This library depends on react-native-maps，Can be referred to [react-native-maps documentation](./react-native-maps.md) install
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| @react-native-ohos/react-native-maps-directions | ~1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77/0.82 | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
+| @react-native-oh-tpl/react-native-maps-directions | ~1.9.0-0.0.2 | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72 | 否 | API12+ | v1.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-maps-directions) |
 
-Find the matching version information in the release address of a third-party library: 
 
-| Third-party Library Version  | Release Information | Supported RN Version |
-|--------| ----- | ---------- |
-| 1.9.0-0.0.2  | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72 |
-| 1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77 |
-| 1.10.0-rc1 | [@react-native-ohos/react-native-maps-directions](https://github.com/react-native-oh-library/react-native-maps-directions/tree/br_rnoh0.82) | 0.82 |
+## 1. Installation and Usage
+
+> This library depends on react-native-maps，Can be referred to [react-native-maps documentation](./react-native-maps.md) install
+
+Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -157,13 +159,13 @@ const styles = StyleSheet.create({
 export default MapExample;
 ```
 
-## Link
+## 2. Link
 
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-maps. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
 If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-maps](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-maps.md#link) to add it to your project.
 
-## Constraints
+## 3. Constraints
 
 ### Compatibility
 
@@ -175,7 +177,7 @@ Verified in the following versions.
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 3. RNOH: 0.82.21; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.1.116;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -240,7 +242,7 @@ Verified in the following versions.
 | ------------ | --------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
 | errorMessage | 回调函数返回值，访问 directions rest api 的报错信息 | Object | True     | iOS/Android | yes               |
 
-## Known Issues
+## 5. Known Issues
 
 - [ ] waypointsProperties 不支持，不支持的原因是由于华为侧 Directions API 不支持中间点参数查询：[issue#13](https://github.com/react-native-oh-library/react-native-maps-directions/issues/13)
 - [ ] languageProperties 不支持，不支持的原因是由于华为侧 Directions API 只支持文字指引的语种和谷歌地图 api 的语言本地化本地化功能不一样：[issue#14](https://github.com/react-native-oh-library/react-native-maps-directions/issues/14)
@@ -251,10 +253,10 @@ Verified in the following versions.
 - [ ] timePrecisionProperties 不支持，不支持的原因是由于华为侧 Directions API 不支持实时查询路线：[issue#19](https://github.com/react-native-oh-library/react-native-maps-directions/issues/19)
 - [ ] channelProperties 不支持，不支持的原因是由于华为侧 Directions API 不支持渠道查询：[issue#20](https://github.com/react-native-oh-library/react-native-maps-directions/issues/20)
 
-## Others
+## 6. Others
 
 - 华为地图 apikey 申请参见[获取 API key](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428) ，其中说明的内容请重点关注。
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/bramus/react-native-maps-directions/blob/master/LICENSE.md).

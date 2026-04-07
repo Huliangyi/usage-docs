@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-maps-directions</code> </h1>
@@ -13,18 +13,21 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-maps-directions)
+本项目基于 [react-native-maps-directions](https://github.com/bramus/react-native-maps-directions) 开发。
 
-## 安装与使用
+该第三方库新的包名为：`@react-native-ohos/react-native-maps-directions` 版本所属关系如下：
 
-> [!TIP] 该库依赖react-native-maps，可参考[react-native-maps文档](./react-native-maps.md)安装
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| @react-native-ohos/react-native-maps-directions | ~1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77/0.82 | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
+| @react-native-oh-tpl/react-native-maps-directions | ~1.9.0-0.0.2 | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72 | 否 | API12+ | v1.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-maps-directions) |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-| 三方库版本  | 发布信息 | 支持RN版本 |
-|--------| ----- | ---------- |
-| 1.9.0-0.0.2  | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72 |
-| 1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77 |
-| 1.10.0-rc1 | [@react-native-ohos/react-native-maps-directions](https://github.com/react-native-oh-library/react-native-maps-directions/tree/br_rnoh0.82) | 0.82 |
+
+## 1. 安装与使用
+
+> 该库依赖react-native-maps，可参考[react-native-maps文档](./react-native-maps.md)安装
+
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -156,13 +159,13 @@ export default MapExample;
 
 ```
 
-## Link
+## 2. Link
 
 本库在HarmonyOS NEXT侧实现依赖@react-native-oh-tpl/react-native-maps 的原生端代码，如已在HarmonyOS NEXT工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[@react-native-oh-tpl/react-native-maps 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-maps.md#link)进行引入
 
-## 约束与限制
+## 3. 约束与限制
 
 ### 兼容性
 
@@ -174,7 +177,7 @@ export default MapExample;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 3. RNOH: 0.82.21; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.1.116;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -239,7 +242,7 @@ export default MapExample;
 | ------------ | ------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
 | errorMessage | 回调函数返回值，访问directions rest api的报错信息 | Object | 是 | iOS/Android | 是 |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] waypoints属性不支持，不支持的原因是由于华为侧Directions API不支持中间点参数查询：[issue#13](https://github.com/react-native-oh-library/react-native-maps-directions/issues/13)
 - [ ] language属性不支持，不支持的原因是由于华为侧Directions API只支持文字指引的语种和谷歌地图api的语言本地化本地化功能不一样：[issue#14](https://github.com/react-native-oh-library/react-native-maps-directions/issues/14)
@@ -250,10 +253,10 @@ export default MapExample;
 - [ ] timePrecision属性不支持，不支持的原因是由于华为侧Directions API不支持实时查询路线：[issue#19](https://github.com/react-native-oh-library/react-native-maps-directions/issues/19)
 - [ ] channel属性不支持，不支持的原因是由于华为侧Directions API不支持渠道查询：[issue#20](https://github.com/react-native-oh-library/react-native-maps-directions/issues/20)
 
-## 其他
+## 6. 其他
 
 - 华为地图apikey申请参见[获取API key](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428)，其中说明的内容请重点关注。
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/bramus/react-native-maps-directions/blob/master/LICENSE.md) ，请自由地享受和参与开源。
