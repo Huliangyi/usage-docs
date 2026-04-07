@@ -493,8 +493,6 @@ Method 2: Directly link to the source code.
 
 ### 3. Configuring CMakeLists and Introducing BleManagerPackage 0.77）
 
-> If you are using version <= 3.2.0-0.0.4, please skip this chapter.
-
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff

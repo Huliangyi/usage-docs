@@ -499,8 +499,6 @@ ohpm install
 
 ### 3.配置 CMakeLists 和引入 BleManagerPackage（Version 0.77）
 
-> 若使用的是 <= 3.2.0-0.0.4 版本，请跳过本章。
-
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
