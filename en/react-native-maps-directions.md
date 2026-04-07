@@ -20,7 +20,7 @@ This third-party library the new package name is: `@react-native-ohos/react-nati
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
 | @react-native-ohos/react-native-maps-directions | ~1.10.0 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.82 | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
-| @react-native-ohos/react-native-maps-directions | ~1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77/0.82 | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
+| @react-native-ohos/react-native-maps-directions | ~1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77 | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
 | @react-native-oh-tpl/react-native-maps-directions | ~1.9.0-0.0.2 | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72 | 否 | API12+ | v1.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-maps-directions) |
 
 
