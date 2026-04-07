@@ -189,7 +189,7 @@ export default MapExample;
 | apikey | 用于验证身份并授权应用调用 Google Maps Directions API 服务 [点击查看相关文档](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428) | String | 是 |             | iOS/Android | 是 |
 | waypoints | 路线中的途经点 | [`LatLng` or `String`] | 否 | [] | iOS/Android | 否 |
 | language | 路线规划结果中导航指示的语言 [点击查看相关文档](https://developers.google.com/maps/documentation/javascript/localization) for more info. | String | 否 | en | iOS/Android | 否 |
-| mode | 指定出行方式，有 `"DRIVING"`, `"BICYCLING"`, `"WALKING"`, 和 `"TRANSIT"` 三种模式 | String | false | "DRIVING" | iOS/Android | 部分支持 (仅支持 `"DRIVING"`, `"BICYCLING"`, `"WALKING"`) |
+| mode | 指定出行方式，有 `"DRIVING"`, `"BICYCLING"`, `"WALKING"`, 和 `"TRANSIT"` 四种模式 | String | false | "DRIVING" | iOS/Android | 部分支持 (仅支持 `"DRIVING"`, `"BICYCLING"`, `"WALKING"`) |
 | resetOnChange | 用于控制当组件的属性（如起点、终点）发生变化时，是否立即清除地图上已绘制的旧路线。true 为立即清除，false 为不清除，默认为 true | boolean | 否 | true | iOS/Android | 是 |
 | optimizeWaypoints | 用于自动优化途经点的访问顺序 [点击查看相关文档](https://developers.google.com/maps/documentation/javascript/directions#Waypoints) | boolean | 否 | false | iOS/Android | 否 |
 | splitWaypoints | 用于途经的地点非常多（超过 10 个）时，自动把路线分成好几段来计算，以避免报错 [点击查看相关文档](https://developers.google.com/maps/documentation/directions/usage-and-billing#directions-advanced) | boolean | 否 | false | iOS/Android | 否 |
