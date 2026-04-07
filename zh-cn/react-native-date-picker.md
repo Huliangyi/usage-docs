@@ -136,7 +136,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 2.3. 配置 CMakeLists 和引入 DatePickerPackage
+### 2.3. 配置 CMakeLists 和引入 RNDatePickerPackage
 
 > 若使用的是 <= 5.0.5 版本，请跳过本章
 
@@ -176,14 +176,14 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
-+ #include "DatePickerPackage.h"
++ #include "RNDatePickerPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<DatePickerPackage>(ctx), 
++     std::make_shared<RNDatePickerPackage>(ctx), 
     };
 }
 ```
