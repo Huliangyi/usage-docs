@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@baronha/ting</code> </h1>
@@ -12,31 +12,30 @@
     </a>
 </p>
 
-> [!TIP] [Github Address](https://github.com/react-native-oh-library/ting)
+This project is based on [@baronha/ting](https://github.com/baronha/ting).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm. The new package name is: `@react-native-ohos/ting`. The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/ting | ~1.4.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ting/releases) | 0.82.* | Yes | API12+ | 1.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/ting) |
+| @react-native-ohos/ting | ~1.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ting/releases) | 0.77.* | No | API12+ | 1.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/ting) |
+| @react-native-ohos/ting | ~1.2.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ting/releases) | 0.72.* | Yes | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/ting) |
+| @react-native-oh-tpl/ting | <= 1.2.2-0.0.3 | [Github Releases(deprecated)](https://github.com/react-native-oh-library/ting/releases) | 0.72.* | No | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/ting) |
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.2.2-0.0.3@deprecated  | [@react-native-oh-tpl/ting Releases(deprecated)](https://github.com/react-native-oh-library/ting/releases) | 0.72       |
-| 1.2.3             | [@react-native-ohos/ting Releases](https://gitcode.com/openharmony-sig/rntpc_ting/releases)   | 0.72       |
-| 1.3.0             | [@react-native-ohos/ting Releases](https://gitcode.com/openharmony-sig/rntpc_ting/releases)   | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/ting
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/ting
@@ -48,7 +47,7 @@ The following code demonstrates basic usage scenarios of this library:
 
 > [!WARNING] The library name in the import statement remains unchanged.
 
-```js
+```tsx
 import { View, Button } from "react-native";
 import {
     ToastOptions,
@@ -79,14 +78,11 @@ const App = () => {
 export default App;
 ```
 
-## Using Codegen
+## 2. Link
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
-
-|                                      | Is supported autolink | Supported RN Version |
+|                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~1.4.0                               |  Yes                  |  0.82                |
 | ~1.3.0                               |  No                   |  0.77                |
 | ~1.2.3                               |  Yes                  |  0.72                |
 | <= 1.2.2-0.0.3@deprecated            |  No                   |  0.72                |
@@ -99,7 +95,11 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Add the overrides field to the root `oh-package.json5`
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
@@ -110,14 +110,14 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Import Native Code
+### 2.2. Introducing Native Code
 
 There are currently two methods:
 
-1. Import via har package (This method will be deprecated after IDE features are improved; currently the preferred method);
-2. Link source code directly.
+- Use the HAR file.
+- Directly link to the source code.
 
-Method 1: Import via har package (Recommended)
+Method 1 (recommended): Use the HAR file.
 
 > [!TIP] The har package is located in the `harmony` folder of the third-party library installation path.
 
@@ -132,18 +132,18 @@ Open `entry/oh-package.json5` and add the following dependencies:
 
 Click the `sync` button in the top right corner.
 
-Or execute in the terminal:
+Or run the following command in the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Method 2: Link Source Code Directly
+Method 2: Directly link to the source code.
 
-> [!TIP] If you need to link source code directly, please refer to the [Direct Link Source Code Instructions](/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configure CMakeLists and Import RNTingPackage
+### 2.3. Configuring CMakeLists and Introducing RNTingPackage
 
 > If you are using version <=1.2.2-0.0.3, please skip this chapter.
 
@@ -192,7 +192,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Import RNTingPackage on the ArkTs Side
+### 2.4. Introducing RNTingPackage to ArkTS
 
 Open `entry/src/main/ets/RNPackagesFactory.ets` and add:
 
@@ -207,13 +207,12 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-</details>
 
-## Running
+## 2.5. Running
 
 Click the `sync` button in the top right corner.
 
-Or execute in the terminal:
+Or run the following command in the terminal:
 
 ```bash
 cd entry
@@ -221,20 +220,22 @@ ohpm install
 ```
 
 Then compile and run.
+</details>
 
-## Constraints and Limitations
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Verified in the following versions.
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -276,7 +277,7 @@ Verified in the following versions.
 | icon               | A custom icon for the toast                                                                                                    | object  | no       | All      | yes               |
 | progressColor      | The color of the progress spinner for the spinner preset style                                                                 | string  | no       | Android  | yes               |
 
-## API
+## 5. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -289,14 +290,14 @@ Verified in the following versions.
 | dismissAlert | Closes the currently displayed Alert dialog    | function | yes      | All      | yes               |
 | setup        | Configures global settings for Toast and Alert | function | yes      | All      | yes               |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] preset in AlertOptions and ToastOptions: The animation effect for 'done' is not implemented. [issue#3](https://github.com/react-native-oh-library/ting/issues/3)
 
-## Others
+## 7. Others
 
 - After configuring the blurBackdrop parameter in AlertOptions, it is not supported on iOS and has no effect on Android.
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/baronha/ting/blob/main/LICENSE).
