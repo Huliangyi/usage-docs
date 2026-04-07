@@ -30,8 +30,8 @@ This third-party library the new package name is: `@react-native-ohos/react-nati
 
 | Name | RN Version | depends Information |
 | -------- | -------- | -------- |
-| @react-native-ohos/react-native-maps-directions | 0.82.* | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) |
-| @react-native-ohos/react-native-maps-directions | 0.77.* | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) |
+| @react-native-ohos/react-native-maps-directions | 0.82.* | [@react-native-ohos/react-native-maps Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-maps/releases) |
+| @react-native-ohos/react-native-maps-directions | 0.77.* | [@react-native-ohos/react-native-maps Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-maps/releases) |
 | @react-native-oh-tpl/react-native-maps-directions | 0.72.* | [@react-native-oh-tpl/react-native-maps Releases(deprecated)](https://github.com/react-native-oh-library/react-native-maps/releases) |
 
 Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。

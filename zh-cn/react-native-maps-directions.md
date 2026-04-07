@@ -30,8 +30,8 @@
 
 | 三方库名称 | RN版本 | 依赖库 |
 | -------- | -------- | -------- |
-| @react-native-ohos/react-native-maps-directions | 0.82.* | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) |
-| @react-native-ohos/react-native-maps-directions | 0.77.* | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) |
+| @react-native-ohos/react-native-maps-directions | 0.82.* | [@react-native-ohos/react-native-maps Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-maps/releases) |
+| @react-native-ohos/react-native-maps-directions | 0.77.* | [@react-native-ohos/react-native-maps Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-maps/releases) |
 | @react-native-oh-tpl/react-native-maps-directions | 0.72.* | [@react-native-oh-tpl/react-native-maps Releases(deprecated)](https://github.com/react-native-oh-library/react-native-maps/releases) |
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
