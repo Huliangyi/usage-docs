@@ -1,22 +1,21 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-background-timer</code> </h1>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-background-timer)
+This project is based on [react-native-background-timer](https://github.com/react-native-oh-library/react-native-background-timer).
+
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-background-timer`, The version correspondence details are as follows:
+
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-background-timer | ~ 2.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/releases) | 0.82.* | No | API12+ | 3.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-timer) |  
+| @react-native-ohos/react-native-background-timer | ~ 2.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/releases) | 0.77.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-timer) | 
+| @react-native-ohos/react-native-background-timer | ~ 2.4.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/releases) | 0.72.* | Yes | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-timer) | 
+| @react-native-ohos/react-native-background-timer | <= 2.4.1-0.0.2@deprecated | [Github Releases(deprecated)](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/releases) | 0.72.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-background-timer) | 
 
 ## 1. Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 2.4.1-0.0.2@deprecated | [@react-native-oh-tpl/react-native-background-timer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-background-timer/releases) | 0.72       |
-| 2.4.2 | [@react-native-ohos/react-native-background-timer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/releases) | 0.72       |
-| 2.5.0 | [@react-native-ohos/react-native-background-timer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/releases) | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -47,34 +46,37 @@ import BackgroundTimer from "react-native-background-timer";
 export function BackgroundTimerExample() {
   let [count, setCount] = useState(0);
   let [text, setText] = useState("");
+  // BackgroundTimer延时
   let [delay, setDelay] = useState("1000");
+  // setTimeout延时
   let [timeoutDelay, setTimeoutDelay] = useState("1000");
+  // setInterval延时
   let [intervalDelay, setIntervalDelay] = useState("1000");
   let timeoutList:number[] = []
   let [intervalList, setIntervalList] = useState<number[]>([]);
-
+ 
   // runBackgroundTimer
   function onPressStart(){
-    setText("Turn on the timer...")
+    setText("开启定时器...")
     BackgroundTimer.runBackgroundTimer(()=>{
       setCount(count+=1)
     },parseInt(delay))
   }
   function onPressStop(){
-    setText("Turn off the timer")
+    setText("结束定时器")
     BackgroundTimer.stopBackgroundTimer()
   }
 
   // setTimeout
   function setTimeoutStart(){
-    setText("Turn on the timer...")
+    setText("开启定时器...")
     let timeoutId = BackgroundTimer.setTimeout(()=>{
       setCount(count+=1)
     },parseInt(timeoutDelay))
     timeoutList.push(timeoutId)
   }
   function setTimeoutStop(){
-    setText("Turn off the timer")
+    setText("结束定时器")
     if(timeoutList.length>0){
       BackgroundTimer.clearTimeout(timeoutList[0])
       timeoutList.shift()
@@ -83,14 +85,14 @@ export function BackgroundTimerExample() {
 
   // setInterval
   function setIntervalStart(){
-    setText("Turn on the timer...")
+    setText("开启定时器...")
     let intervalId = BackgroundTimer.setInterval(()=>{
       setCount(count+=1)
     },parseInt(intervalDelay))
     setIntervalList([...intervalList,intervalId])
   }
   function setIntervalStop(){
-    setText("Turn off the timer")
+    setText("结束定时器")
     if(intervalList.length>0){
       BackgroundTimer.clearInterval(intervalList[0])
       intervalList.shift()
@@ -110,7 +112,7 @@ export function BackgroundTimerExample() {
           />
           <TextInput
             style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
-            placeholder="BackgroundTimer delay"
+            placeholder="BackgroundTimer延时"
             onChangeText={(value)=>{setDelay(value)}}
             value={delay}
           />
@@ -122,7 +124,7 @@ export function BackgroundTimerExample() {
           />
         </View>
       </View>
-
+      
       <View style={styles.container}>
         <View style={styles.viewStyle}>
           <Button
@@ -131,7 +133,7 @@ export function BackgroundTimerExample() {
           />
           <TextInput
             style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
-            placeholder="setTimeout delay"
+            placeholder="setTimeout延时"
             onChangeText={(value)=>{setTimeoutDelay(value)}}
             value={timeoutDelay}
           />
@@ -143,7 +145,7 @@ export function BackgroundTimerExample() {
           />
         </View>
       </View>
-
+      
       <View style={styles.container}>
         <View style={styles.viewStyle}>
           <Button
@@ -152,7 +154,7 @@ export function BackgroundTimerExample() {
           />
           <TextInput
             style={{ height: 40, borderColor: 'gray', borderWidth: 1 }}
-            placeholder="setInterval delay"
+            placeholder="setInterval延时"
             onChangeText={(value)=>{setIntervalDelay(value)}}
             value={intervalDelay}
           />
@@ -164,7 +166,7 @@ export function BackgroundTimerExample() {
           />
         </View>
       </View>
-
+      
       <View style={[styles.viewStyle,styles.resetStyle]}>
         <Button
           onPress={resetNumber}
@@ -196,25 +198,25 @@ const styles = StyleSheet.create({
     fontSize: 30,
   },
 });
-
-
 ```
 
-## 2. Link
+## 2. Manual Link
 
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~2.5.0                               |  No                   |  0.77                |
-| ~2.4.2                               |  Yes                  |  0.72                |
-| <= 2.4.1-0.0.2@deprecated            |  No                   |  0.72                |
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|------------------|-----------|
+| ~2.6.0                               |  Yes             |  0.82     |
+| ~2.5.0                               |  No              |  0.77     |
+| ~2.4.2                               |  Yes             |  0.72     |
+| <= 2.4.1-0.0.2@deprecated            |  No              |  0.72     |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 ### 2.1 Overrides RN SDK
 
@@ -225,7 +227,7 @@ For more information about the purpose of this field, please refer to the [offic
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.77.17" // ohpm version
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
@@ -262,9 +264,9 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-**For details, see [Directly Linking Source Code](/link-source-code.md).**
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 2.3 Configuring CMakeLists and Introducing BackgroundTimerPackage
+### 2.3 Configuring CMakeLists and Introducing ReactNativeOhosReactNativeBackgroundTimerPackage
 
 > If you are using version <= 2.4.1-0.0.2, please skip this chapter.
 
@@ -287,19 +289,19 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-+ #include "BackgroundTimerPackage.h"
++ #include "ReactNativeOhosReactNativeBackgroundTimerPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-+       std::make_shared<BackgroundTimerPackage>(ctx),
++       std::make_shared<ReactNativeOhosReactNativeBackgroundTimerPackage>(ctx),
     };
 }
 ```
 
-### 2.4. Introducing BackgroundTimerPackage to ArkTS
+### 2.4 Introducing BackgroundTimerTurboModulePackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -314,9 +316,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-</details>
-
-## 3.Necessary configuration items
+### 2.5 Necessary configuration items
 
 > [!TIP] The content of this module cannot be automatically generated by autolink and must always be manually configured.
 
@@ -362,8 +362,9 @@ Right click on the ETS path and select the `New` option. Expand the menu on the 
      }
    })
    ```
+</details>
 
-## 4. Running
+### 2.6 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -376,17 +377,22 @@ ohpm install
 
 Then build and run the code.
 
-## 5. Constraints
+## 3. Constraints
 
-### 5.1 Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+### 3.1 Compatibility
 
 Verified in the following versions.
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+### 3.2 Permission Requirements
+
+## 4. Properties
+
+## 5. Static Methods
 
 ## 6. APIs
 
@@ -394,16 +400,16 @@ Verified in the following versions.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                | Description                                                                    | Required | Platform | HarmonyOS Support |
-| ------------------- | ------------------------------------------------------------------------------ | -------- | -------- | ----------------- |
-| runBackgroundTimer  | Starts a timer to repeatedly execute specified code at a fixed interval.       | no       | all      | yes               |
-| stopBackgroundTimer | Stops the timer started by **runBackgroundTimer**.                             | no       | all      | yes               |
-| start               | Starts a new task in the background.                                           | no       | all      | no                |
-| stop                | Stops a background task.                                                       | no       | all      | no                |
-| setTimeout          | Starts a timer to execute the specified code only once when the timer expires. | no       | Android  | yes               |
-| clearTimeout        | Stops the timer started by **setTimeout**.                                     | no       | Android  | yes               |
-| setInterval         | Starts a timer to repeatedly execute specified code at a fixed interval.       | no       | Android  | yes               |
-| clearInterval       | Stops the timer started by **setInterval**.                                    | no       | Android  | yes               |
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| runBackgroundTimer  | Starts a timer to repeatedly execute specified code at a fixed interval.       | Function | no | all      | yes |
+| stopBackgroundTimer | Stops the timer started by **runBackgroundTimer**.                             | Function | no | all      | yes |
+| start               | Starts a new task in the background.                                           | Function | no | all      | no  |
+| stop                | Stops a background task.                                                       | Function | no | all      | no  |
+| setTimeout          | Starts a timer to execute the specified code only once when the timer expires. | Function | no | Android  | yes |
+| clearTimeout        | Stops the timer started by **setTimeout**.                                     | Function | no | Android  | yes |
+| setInterval         | Starts a timer to repeatedly execute specified code at a fixed interval.       | Function | no | Android  | yes |
+| clearInterval       | Stops the timer started by **setInterval**.                                    | Function | no | Android  | yes |
 
 ## 7. Known Issues
 
@@ -413,4 +419,4 @@ Verified in the following versions.
 
 ## 9. License
 
-This project is licensed under (https://GitCode.com/openharmony-sig/rntpc_react-native-background-timer/blob/master/LICENSE).
+This project is licensed under [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-background-timer/blob/master/LICENSE).
