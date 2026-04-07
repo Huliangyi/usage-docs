@@ -26,9 +26,15 @@
 
 ## 1. 安装与使用
 
-> 该库依赖react-native-maps，可参考[react-native-maps文档](./react-native-maps.md)安装
+> 该库依赖 react-native-maps，可参考[react-native-maps文档](./react-native-maps.md)安装，依赖信息如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
+| 三方库名称 | RN版本 | 依赖库 |
+| -------- | -------- | -------- |
+| @react-native-ohos/react-native-maps-directions | 0.82.* | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) |
+| @react-native-ohos/react-native-maps-directions | 0.77.* | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) |
+| @react-native-oh-tpl/react-native-maps-directions | 0.72.* | [@react-native-oh-tpl/react-native-maps Releases(deprecated)](https://github.com/react-native-oh-library/react-native-maps/releases) |
+
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -37,13 +43,21 @@
 #### **npm**
 
 ```bash
+# V0.72
 npm install @react-native-oh-tpl/react-native-maps-directions
+
+# V0.77/0.82
+npm install @react-native-ohos/react-native-maps-directions
 ```
 
 #### **yarn**
 
 ```bash
+# V0.72
 yarn add @react-native-oh-tpl/react-native-maps-directions
+
+# V0.77/0.82
+yarn add @react-native-ohos/react-native-maps-directions
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -162,9 +176,9 @@ export default MapExample;
 
 ## 2. Link
 
-本库在HarmonyOS NEXT侧实现依赖@react-native-oh-tpl/react-native-maps 的原生端代码，如已在HarmonyOS NEXT工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库在HarmonyOS NEXT侧实现依赖 react-native-maps 的原生端代码，依赖信息参考安装与使用章节，如已在HarmonyOS NEXT工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-maps 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-maps.md#link)进行引入
+如未引入请参照[react-native-maps 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-maps.md#link)进行引入
 
 ## 3. 约束与限制
 
