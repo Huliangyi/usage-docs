@@ -497,9 +497,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 BlePlxPackage
-
-> 若使用的是 <= 3.2.0-0.0.4 版本，请跳过本章。
+### 3.配置 CMakeLists 和引入 BleManagerPackage（Version 0.77）
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -521,9 +519,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# Version 0.72
-+ add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
-# Version 0.77
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
 
 

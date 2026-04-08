@@ -491,9 +491,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/en/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing BlePlxPackage
-
-> If you are using version <= 3.2.0-0.0.4, please skip this chapter.
+### 3. Configuring CMakeLists and Introducing BleManagerPackage 0.77）
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -515,9 +513,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-# Version 0.72
-+ add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
-# Version 0.77
 + add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-ble-manager/src/main/cpp" ./rnoh_ble_manager)
 # RNOH_END: manual_package_linking_1
 
