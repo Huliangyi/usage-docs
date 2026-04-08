@@ -26,14 +26,6 @@ This third-party library the new package name is: `@react-native-ohos/react-nati
 
 ## 1. Installation and Usage
 
-> This library depends on react-native-maps，Can be referred to [react-native-maps documentation](./react-native-maps.md) install, Dependency details:
-
-| Name | RN Version | depends Information |
-| -------- | -------- | -------- |
-| @react-native-ohos/react-native-maps-directions | 0.82.* | [@react-native-ohos/react-native-maps Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-maps/releases) |
-| @react-native-ohos/react-native-maps-directions | 0.77.* | [@react-native-ohos/react-native-maps Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-maps/releases) |
-| @react-native-oh-tpl/react-native-maps-directions | 0.72.* | [@react-native-oh-tpl/react-native-maps Releases(deprecated)](https://github.com/react-native-oh-library/react-native-maps/releases) |
-
 Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
@@ -59,6 +51,8 @@ yarn add @react-native-oh-tpl/react-native-maps-directions
 # V0.77/0.82
 yarn add @react-native-ohos/react-native-maps-directions
 ```
+
+> This library depends on the third-party library react-native-maps. Please follow the [react-native-maps documentation](./react-native-maps.md) to install this dependency.
 
 The following code shows the basic use scenario of the repository:
 
@@ -176,7 +170,7 @@ export default MapExample;
 
 ## 2. Link
 
-The HarmonyOS implementation of this library depends on the native code from react-native-maps, for dependency details, see the Installation and Usage section. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The HarmonyOS implementation of this library depends on the native code from react-native-maps. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
 If it is not included, follow the guide provided in [The "Link" section of the react-native-maps documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-maps.md#link) to add it to your project.
 
