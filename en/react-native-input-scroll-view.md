@@ -1,26 +1,19 @@
-> Template version: v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-input-scroll-view</code> </h1>
 </p>
-<p align="center">
-    <a href=https://github.com/baijunjie/react-native-input-scroll-view>
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/baijunjie/react-native-input-scroll-view/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
+This project is based on [react-native-input-scroll-view](https://github.com/baijunjie/react-native-input-scroll-view).
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-input-scroll-view)
 
 Please refer to the Releases page of the third-party library for the corresponding version information:
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ------------ | ------------------------------------------------------------ | ---------- |
-| 1.11.0 | [@react-native-oh-tpl/react-native-input-scroll-view Releases](https://github.com/react-native-oh-library/react-native-input-scroll-view/releases) | 0.72       |
-| 1.12.0   | [@react-native-ohos/react-native-input-scroll-view Releases]() | 0.77       |
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address              |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-input-scroll-view | ~ 1.12.0    | [Gitcode](https://github.com/react-native-oh-library/react-native-input-scroll-view/releases) | 0.82.* | 否 | API12+ | 1.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-input-scroll-view) | 
+| @react-native-ohos/react-native-input-scroll-view | ~ 1.12.0    | [Gitcode](https://github.com/react-native-oh-library/react-native-input-scroll-view/releases) | 0.77.* | 否 | API12+ | 1.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-input-scroll-view) | 
+| @react-native-oh-tpl/react-native-input-scroll-view | ~ 1.11.0    | [Gitcode](https://github.com/react-native-oh-library/react-native-input-scroll-view/releases) | 0.72.* | 否 | API12+ |1.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-input-scroll-view) | 
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -31,20 +24,22 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/react-native-input-scroll-view
-
-# 0.77
+ # 0.72 
+npm install @react-native-oh-tpl/react-native-input-scroll-view 
+ 
+ 
+ # 0.77
 npm install @react-native-ohos/react-native-input-scroll-view
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/react-native-input-scroll-view
-
-# 0.77
+ # 0.72 
+yarn add @react-native-oh-tpl/react-native-input-scroll-view 
+ 
+ 
+ # 0.77
 yarn add @react-native-ohos/react-native-input-scroll-view
 ```
 
@@ -105,6 +100,7 @@ This document is verified based on the following versions:
 
 1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
 ## Properties
 
