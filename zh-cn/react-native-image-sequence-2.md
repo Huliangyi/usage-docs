@@ -1,21 +1,21 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-sequence</code> </h1>
 </p>
 
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-image-sequence)
 
 ## 1. 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息，并下载适用版本的 tgz 包：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-image-sequence-2 版本所属关系如下：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 0.9.1-0.0.3@deprecated     | [@react-native-oh-tpl/react-native-image-sequence-2 Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-sequence/releases) | 0.72       |
-| 0.9.2                | [@react-native-ohos/react-native-image-sequence-2 Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases) | 0.72       |
-| 0.10.0                | [@react-native-ohos/react-native-image-sequence-2 Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases) | 0.77       |
+|三方库名称|三方库版本|发布信息|支持RN版本|Autolink|编译API版本|社区基线版本|npm地址|
+|--|--|--|--|--|--|--|--|
+|@react-native-ohos/react-native-image-sequence-2|~0.11.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/tree/br_rnoh0.82)|0.82.*|是|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-sequence-2)|
+|@react-native-ohos/react-native-image-sequence-2|~0.10.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/tree/br_rnoh0.77)|0.77.*|否|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-sequence-2)|
+|@react-native-ohos/react-native-image-sequence-2|~0.9.2|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/tree/br_rnoh0.72)|0.72.*|是|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-sequence-2)|
+|@react-native-oh-tpl/react-native-image-sequence-2|<= 0.9.1-0.0.3@deprecated|[Github Releases](https://github.com/react-native-oh-library/react-native-image-sequence/releases)|0.72.*|否|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-sequence-2)|
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -41,7 +41,7 @@ yarn add @react-native-ohos/react-native-image-sequence-2
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```javascript
 import { StyleSheet, View } from "react-native";
 import ImageSequence from 'react-native-image-sequence-2'
 const images = [
@@ -82,15 +82,17 @@ export default TestDemo
 
 ## 3. Link
 
-|                           | 是否支持autolink | RN框架版本 |
-|---------------------------|-----------------|------------|
-| ~0.10.0                   |  No              |  0.77     |
-| ~0.9.2                    |  Yes             |  0.72     |
-| <= 0.9.1-0.0.3@deprecated |  No              |  0.72     |
+||是否支持autolink|RN框架版本|
+|--|--|--|
+|~0.11.0|Yes|0.82|
+|~0.10.0|No|0.77|
+|~0.9.2|Yes|0.72|
+|<= 0.9.1-0.0.3@deprecated|No|0.72|
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+
 <details>
   <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
@@ -248,6 +250,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## 6. 属性
 
@@ -255,14 +258,14 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name             | Description                                                  | Type    | Required | Platform | HarmonyOS Support |
-| ---------------- | ------------------------------------------------------------ | ------- | -------- | -------- | ----------------- |
-| images           | 源图像数组。数组的每个元素应该是调用require(imagePath)的结果 | any[]   | Yes      | All      | Yes               |
-| startFrameIndex  | 序列应从图像数组的哪个索引开始。默认值: 0                    | number  | No       | All      | Yes               |
-| framesPerSecond  | 图像序列的播放速度。默认值: 24                               | number  | No       | All      | Yes               |
-| loop             | 序列是否循环播放。默认值: true                               | boolean | No       | All      | Yes               |
-| downsampleWidth  | 用于可选降采样的宽度。必须将`downsampleWidth`和`downsampleHeight`都设置为正数才能启用降采样。默认值: -1 | number  | No       | All      | Yes               |
-| downsampleHeight | 用于可选降采样的高度。必须将`downsampleWidth`和`downsampleHeight`都设置为正数才能启用降采样。默认值: -1 | number  | No       | All      | Yes               |
+|Name|Description|Type|Required|Platform|HarmonyOS Support|
+|--|--|--|--|--|--|
+|images|源图像数组。数组的每个元素应该是调用require(imagePath)的结果|any[]|Yes|All|Yes|
+|startFrameIndex|序列应从图像数组的哪个索引开始。默认值: 0|number|No|All|Yes|
+|framesPerSecond|图像序列的播放速度。默认值: 24|number|No|All|Yes|
+|loop|序列是否循环播放。默认值: true|boolean|No|All|Yes|
+|downsampleWidth|用于可选降采样的宽度。必须将`downsampleWidth`和`downsampleHeight`都设置为正数才能启用降采样。默认值: -1|number|No|All|Yes|
+|downsampleHeight|用于可选降采样的高度。必须将`downsampleWidth`和`downsampleHeight`都设置为正数才能启用降采样。默认值: -1|number|No|All|Yes|
 
 ## 7. 遗留问题
 
