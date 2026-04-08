@@ -1,28 +1,21 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-navigation/native-stack</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/native-stack">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/native-stack/LICENSE">
-         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/native-stack)
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/native-stack`，具体版本所属关系如下：
+本项目基于 [@react-navigation/native-stack](https://github.com/react-navigation/react-navigation/tree/main/packages/native-stack) 开发。
+！！！后续主推新的鸿蒙版 [@react-native-ohos/native-stack](https://gitcode.com/openharmony-sig/rntpc_react-navigation) 和 [@react-native-ohos/react-native-screens](https://gitcode.com/openharmony-sig/rntpc_react-native-screens) 组合，其余的组合方式不再支持。
 
-| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+该第三方库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/native-stack`，具体版本所属关系如下：
+| 三方库名称                                    | 三方库版本          | 发布信息                                                     | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                                                      |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/native-stack | ~7.4.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.82 | 否 | API12+ | 7.3.22 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-stack) | 
-| @react-native-ohos/native-stack | ~7.3.11    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77 | 否 | API12+ | 7.3.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-stack) | 
-| @react-native-oh-tpl/native-stack |  6.9.26-0.0.2   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 6.9.26 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/native-stack) |
+| @react-native-ohos/native-stack | ~7.4.0 | [@react-native-ohos/native-stack Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.82.* | 否 | API12+ | 7.3.22 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-stack) |
+| @react-native-ohos/native-stack | ~7.3.11 | [@react-native-ohos/native-stack Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77.* | 否 | API12+ | 7.3.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-stack) |
+| @react-native-ohos/native-stack | ~6.9.26 | [@react-native-ohos/native-stack Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.72.* | 否 | API12+ | 6.9.26 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/native-stack) |
+| @react-native-oh-tpl/native-stack | 6.9.26-0.0.2@deprecated | [@react-native-oh-tpl/native-stack Releases(deprecated)](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72.* | 否 | API12+ | 6.9.26 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/native-stack) |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 ## 安装与使用
 
@@ -33,20 +26,14 @@
 ### **npm**
 
 ```bash
-# for RN0.72
-npm install @react-native-oh-tpl/native-stack
 
-# for RN0.77/82
 npm install @react-native-ohos/native-stack
 ```
 
 ### **yarn**
 
 ```bash
-# for RN0.72
-yarn install @react-native-oh-tpl/native-stack
 
-# for RN0.77/82
 yarn install @react-native-ohos/native-stack
 ```
 
@@ -137,7 +124,8 @@ export default function App() {
 ## Link
 
 本库依赖以下三方库，请查看对应文档：
-+ [react-native-screens](/react-native-screens.md)
++ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)（HarmonyOS适配版本）
++ [react-native-screens](/react-native-screens.md)（社区版react-native-screens，其结合@react-navigation/native-stack使用后续不在维护）
 + [native](/react-navigation-native.md)
 + [elements](/react-navigation-elements.md)
 + [react-native-safe-area-context](/react-native-safe-area-context.md)
@@ -164,9 +152,96 @@ export default function App() {
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-以下属性已验证，更多属性详情请查看 [react-navigation/native-stack 的文档介绍](https://reactnavigation.org/docs/native-stack-navigator)
+以下为@react-native-ohos/native-stack结合鸿蒙化[@react-native-ohos/react-native-screens](https://gitcode.com/openharmony-sig/rntpc_react-native-screens)使用的基本属性，属性已验证，更多属性详情请查看 [react-navigation/native-stack 的文档介绍](https://reactnavigation.org/docs/native-stack-navigator)
 
 **Props**
+
+| Name                              | Description                                                  | Type   | Required | Platform | HarmonyOS Support |
+| --------------------------------- | ------------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| id                                | 为导航器设置一个可选的唯一标识符。该 ID 可用于在子导航器中通过 navigation.getParent 方法引用此导航器 | string | no       | all      | no             |
+| initialRouteName                  | 指定导航器首次加载时要渲染的初始路由名称. | string | no       | all      | no             |
+| screenOptions                     | 为此导航器中所有屏幕配置默认的选项对象，用于统一设置屏幕的呈现方式.     | object | no       | all      | no             |
+| layout<sup>7.3.11+</sup>          | 布局是一个包裹导航器的包装器。它可以通过包装器为导航器增强额外的用户界面。与手动在导航器外部添加包装器不同，布局回调中的代码可以访问导航器的状态、配置选项等信息。 | object | no       | all      | no             |
+| screenLayout<sup>7.3.11+</sup>    | 屏幕布局是导航器中每个屏幕的包装器。它可以更便捷地为导航器中的所有屏幕提供错误边界和 Suspense 回退内容，或者为每个屏幕包裹额外的用户界面。 | object | no       | all      | yes               |
+| screenListeners<sup>7.3.11+</sup> | 你可以向导航器组件传递一个名为 screenListeners 的属性，在此处可以为此导航器中所有屏幕的事件指定监听器。 | object | no       | all      | no           |
+| isPreventKeyboardPopUp<sup>7.3.13+</sup> | 可以向导航器组件Stack.Navigator传递一个名为 isPreventKeyboardPopUp 的属性，用于控制键盘弹起时内容是否避让。默认为 false，设置为 true 时内容不会进行避让。 | boolean | no       | harmony      | no             |
+
+**Options & screenOptions**
+
+| Name                                                       | Description                                                  | Type                                                         | Required | Platform     | HarmonyOS Support |
+| ---------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ------------ | ----------------- |
+| title                                                      | 可用作headerTitle回退的字符串.                               | string                                                       | no       | all          | no                |
+| headerBackButtonMenuEnabled                                | 布尔值，指示在长按 iOS 14 及以上版本的返回按钮时是否显示菜单，默认为 true | boolean                                                      | no       | iOS          | no                |
+| headerBackVisible                                          | 返回按钮在标题栏中是否可见。如果已指定 headerLeft，可以使用此属性在 headerLeft 旁边显示返回按钮. | boolean                                                      | no       | Android,iOS  | no                |
+| headerBackTitle                                            | iOS 上返回按钮使用的标题字符串。默认为上一个场景的标题，如果空间不足则为 "Back"。使用 headerBackTitleVisible: false 可隐藏. | string                                                       | no       | iOS          | no                |
+| headerBackTitleStyle                                       | 标题栏返回标题的样式对象.                                    | object                                                       | no       | iOS          | no                |
+| headerBackImageSource                                      | 在标题栏中显示为返回按钮图标的图像.                          | string                                                       | no       | all          | no                |
+| headerLargeStyle                                           | 显示大标题时的标题栏样式.                                    | object                                                       | no       | iOS          | no                |
+| headerLargeTitle                                           | 是否启用大标题，滚动时折叠为常规标题.                        | string                                                       | no       | iOS          | no                |
+| headerLargeTitleShadowVisible                              | 显示大标题时标题栏的投影是否可见.                            | boolean                                                      | no       | iOS          | no                |
+| headerLargeTitleStyle                                      | 标题栏中大标题的样式对象.                                    | object                                                       | no       | iOS          | no                |
+| headerShown                                                | 是否显示标题栏。默认显示标题栏。设置为 false 可隐藏标题栏.   | boolean                                                      | no       | all          | yes               |
+| headerStyle                                                | 标题栏的样式对象.                                            | object                                                       | no       | all          | no                |
+| headerShadowVisible                                        | 是否隐藏标题上的标高阴影 (Android) 或底部边框 (iOS)。        | object                                                       | no       | Android，iOS | no                |
+| headerTransparent                                          | 指示导航栏是否半透明的布尔值.                                | boolean                                                      | no       | all          | no                |
+| headerBlurEffect                                           | 半透明标题的模糊效果。 headerTransparent 选项需要设置为 true 才能正常工作. | string                                                       | no       | iOS          | no                |
+| headerBackground                                           | 返回一个 React 元素以呈现为标题背景的函数。这对于使用图像或渐变等背景非常有用. | function                                                     | no       | all          | no                |
+| headerTintColor                                            | 标题的色调颜色。更改后退按钮和标题的颜色.                    | string                                                       | no       | all          | no                |
+| headerLeft                                                 | 返回一个 React 元素以显示在标题左侧的函数。这取代了后退按钮。请参阅 headerBackVisible 以显示左侧元素的后退按钮. | function                                                     | no       | all          | no                |
+| headerRight                                                | 返回一个 React 元素以显示在标题右侧的函数.                   | function                                                     | no       | all          | no                |
+| headerTitle                                                | 字符串或返回要由标头使用的 React 元素的函数。默认为屏幕的标题或名称. | string&#124;function                                         | no       | all          | yes               |
+| headerTitleAlign                                           | 如何对齐标题标题。在 iOS 以外的平台上默认为左对齐。iOS 不支持。它始终以 iOS 为中心，无法更改. | 'left'&#124;'right'                                          | no       | Android      | yes               |
+| headerTitleStyle                                           | 标题的样式对象.                                              | object                                                       | no       | all          | no                |
+| headerSearchBarOptions                                     | 在 iOS 上呈现本机搜索栏的选项.                               | object                                                       | no       | Android，iOS | no                |
+| header                                                     | 使用自定义标头代替默认标头.                                  | function                                                     | no       | all          | no               |
+| statusBarAnimation                                         | 设置状态栏动画（类似于 StatusBar 组件）。默认在 iOS 上淡入淡出，在 Android 上不淡入淡出. | 'fade'&#124;'none'&#124;'slide'                              | no       | Android，iOS | no                |
+| statusBarHidden                                            | 状态栏是否应在此屏幕上隐藏.                                  | boolean                                                      | no       | Android，iOS | no                |
+| statusBarStyle                                             | 设置状态栏颜色（类似于 StatusBar 组件）。默认为自动.         | string                                                       | no       | Android，iOS | no                |
+| statusBarColor                                             | 设置状态栏颜色（类似于 StatusBar 组件）。默认为初始状态栏颜色。 | string                                                       | no       | Android      | no                |
+| statusBarTranslucent                                       | 设置状态栏的半透明度（类似于StatusBar组件）。默认为 false.   | boolean                                                      | no       | Android      | no                |
+| contentStyle                                               | 场景内容的样式对象.                                          | object                                                       | no       | all          | no                |
+| customAnimationOnGesture<sup>deprecated from 7.3.11 </sup> | 关闭手势是否应使用提供给动画道具的动画。默认为 false         | boolean                                                      | no       | iOS          | no                |
+| fullScreenGestureEnabled                                   | 关闭手势是否适用于整个屏幕。使用手势来关闭此选项会产生与 simple_push 相同的过渡动画。可以通过设置 customAnimationOnGesture 属性来更改此行为。由于平台限制，无法实现默认的 iOS 动画。默认为 false。 | boolean                                                      | no       | iOS          | no                |
+| gestureEnabled                                             | 是否可以使用手势关闭此屏幕。默认为 true。                    | boolean                                                      | no       | iOS          | no                |
+| animationTypeForReplace                                    | 当此屏幕替换另一个屏幕时要使用的动画类型。默认为弹出。       | 'push'&#124;'pop'                                            | no       | Android，iOS | no                |
+| animation                                                  | 按下或弹出时屏幕应如何呈现动画。(ios_from_left,ios_from_right，6.9.26版本不支持) | 'default'&#124;'fade'&#124;'fade_from_bottom'&#124;'simple_push'&#124;'slide_from_bottom'&#124;'slide_from_right'&#124;'slide_from_left'&#124;'none'\|'flip'\|&#124;\|'ios_from_left'\|'ios_from_right'\| | no       | Android，iOS | yes               |
+| presentation                                               | 画面应该如何呈现。                                           | 'card'&#124;'modal'&#124;'transparentModal'&#124;'containedModal'&#124;'fullScreenModal'&#124;'formSheet' | no       | Android，iOS | no                |
+| orientation                                                | 屏幕使用的显示方向。                                         | 'default'&#124;'all'&#124;'portrait'&#124;'portrait_up'&#124;'portrait_down'&#124;'landscape'&#124;'landscape_left'&#124;'landscape_left' | no       | Android，iOS | no                |
+| autoHideHomeIndicator                                      | 指示主页指示器是否应该保持隐藏的布尔值。默认为 false。       | boolean                                                      | no       | iOS          | no                |
+| gestureDirection                                           | 设置滑动以关闭屏幕的方向。                                   | 'vertical '&#124;'horizontal '                               | no       | iOS          | no                |
+| animationDuration                                          | slip_from_bottom、fade_from_bottom、fade 和 simple_push 过渡的持续时间（以毫秒为单位）。默认为 350。 | number                                                       | no       | iOS          | yes               |
+| navigationBarColor                                         | 设置导航栏颜色。默认为初始状态栏颜色。                       | string                                                       | no       | Android      | no                |
+| navigationBarHidden                                        | 指示是否应隐藏导航栏的布尔值。默认为 false。                 | boolean                                                      | no       | Android      | no                |
+| freezeOnBlur                                               | 布尔值，指示是否阻止非活动屏幕重新渲染。默认为 false。当react-native-screens包中的enableFreeze()在应用程序顶部运行时，默认为true。 | boolean                                                      | no       | Android,iOS  | no                |
+| headerBackButtonDisplayMode<sup>7.3.11+</sup>              | 后退按钮如何显示图标和标题。                                 | 'default' \| 'generic' \| 'minimal '                         | no       | iOS          | no                |
+| animationMatchesGesture<sup>7.3.11+</sup>                  | 要解除的手势是否应使用提供给动画道具的动画。默认为false。不会影响以模式呈现的屏幕的行为。 | boolean                                                      | no       | iOS          | no                |
+| sheetElevation<sup>7.3.11+</sup>                           | 仅当演示文稿设置为formSheet时才有效。<br/>描述底部工作表阴影高度的整数值，影响底部工作表的阴影高度 | number                                                       | no       | Android      | no                |
+| sheetExpandsWhenScrolledToEdge<sup>7.3.11+</sup>           | 仅当演示文稿设置为formSheet时才有效。<br/>控制工作表在滚动时是否应展开到更大的悬停位置。 | boolean                                                      | no       | iOS          | no                |
+| sheetCornerRadius<sup>7.3.11+</sup>                        | 仅当演示文稿设置为formSheet时才有效。<br/>工作表尝试渲染时使用的圆角半径。 | number                                                       | no       | Android,iOS  | no                |
+| sheetInitialDetentIndex<sup>7.3.11+</sup>                  | 仅当演示文稿设置为formSheet时才有效。<br/>工作表打开后应展开到的悬停位置的索引。 | number                                                       | no       | Android,iOS  | no                |
+| sheetGrabberVisible<sup>7.3.11+</sup>                      | 仅当演示文稿设置为formSheet时才有效。<br/>布尔值，指示工作表顶部是否显示抓取器。 | boolean                                                      | no       | iOS          | no                |
+| sheetLargestUndimmedDetentIndex<sup>7.3.11+</sup>          | 仅当演示文稿设置为formSheet时才有效。<br/>工作表下方视图不会被调暗的最大悬停位置索引。 | 'none' \| 'last'                                             | no       | Android,iOS  | no                |
+
+**Events**
+
+| Name            | Description                                                                      | Type     | Required | Platform | HarmonyOS Support |
+|-----------------|----------------------------------------------------------------------------------|----------|----------|----------|-------------------|
+| transitionStart | 当当前屏幕的过渡动画开始时，会触发此事件。 | function | no       | all      | no                |
+| transitionEnd   | 当当前屏幕的过渡动画结束时，会触发此事件。   | function | no       | all      | no                |
+
+**Hooks<sup>7.3.11+</sup>**
+
+| Name                    | Description                        | Type     | Required | Platform | HarmonyOS Support |
+| ----------------------- | ---------------------------------- | -------- | -------- | -------- | ----------------- |
+| useAnimatedHeaderHeight | 钩子返回一个表示标题高度的动画值。 | function | no       | all      | no                |
+
+----------------------------------------------------------
+
+<details>
+  <summary>以下为@react-navigation/native-stack结合社区版[react-native-screens](https://github.com/software-mansion/react-native-screens)使用的基本属性，属性已验证，更多属性详情请查看 [react-navigation/native-stack 的文档介绍](https://reactnavigation.org/docs/native-stack-navigator)，后续该使用场景不在维护。</summary>
+
+**Props**
+
 | Name                              | Description                                                  | Type   | Required | Platform | HarmonyOS Support |
 | --------------------------------- | ------------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
 | id                                | 为导航器设置一个可选的唯一标识符。该 ID 可用于在子导航器中通过 navigation.getParent 方法引用此导航器 | string | no       | all      | yes               |
