@@ -203,7 +203,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add:
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+#include "generated/UserAgentPackage.h"
++#include "UserAgentPackage.h"
 
 using namespace rnoh;
 

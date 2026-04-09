@@ -307,13 +307,13 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-+ import {RNImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
++ import {ImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+    new RNImageMarkerPackage(ctx)
++    new ImageMarkerPackage(ctx)
   ];
 }
 ```

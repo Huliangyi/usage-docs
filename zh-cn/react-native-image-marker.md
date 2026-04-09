@@ -298,12 +298,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-+ import {RNImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
++ import {ImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+    new RNImageMarkerPackage(ctx)
++    new ImageMarkerPackage(ctx)
   ];
 }
 ```

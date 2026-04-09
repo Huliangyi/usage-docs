@@ -201,7 +201,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+#include "generated/UserAgentPackage.h"
++#include "UserAgentPackage.h"
 
 using namespace rnoh;
 

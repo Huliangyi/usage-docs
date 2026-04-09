@@ -653,12 +653,12 @@ Open the  `entry/src/main/ets/RNPackagesFactory.ts` file and add the following c
 
 ```diff
   ...
-+ import {SQLitePluginPackage} from '@react-native-ohos/react-native-sqlite-storage/ts';
++ import {SqliteStoragePackage} from '@react-native-ohos/react-native-sqlite-storage/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+   new SQLitePluginPackage(ctx)
++   new SqliteStoragePackage(ctx)
   ];
 }
 ```
