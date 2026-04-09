@@ -404,7 +404,7 @@ ohpm install
 | onWillDisappear                              | 页面将消失                                                   | function                                                     | No       | All         | Yes               |
 | preventNativeDismiss                         | 指示是否阻止当前屏幕被 dismiss，默认为 `false`               | `boolean`                                                    | No       | iOS         | Yes               |
 | replaceAnimation                             | 进出栈类型                                                   | `ScreenReplaceTypes`                                         | No       | All         | Yes               |
-| screenId                                     | 在原生代码中标识屏幕的方式                                   | `string \| undefined`                                        | No       | iOS         | Yes               |
+| screenId<sup>4.9.0</sup>                     | 在原生代码中标识屏幕的方式                                   | `string \| undefined`                                        | No       | iOS         | Yes               |
 | screenOrientation                            | 屏幕显示方向                                                 | `ScreenOrientationTypes`                                     | No       | All         | Yes               |
 | sheetAllowedDetents                          | 描述 sheet 可以停留的高度，仅在 `presentation` 设置为 `formSheet` 时有效 | `number[] \| 'fitToContents' \| 'medium' \| 'large' \| 'all'` | No       | All         | No                |
 | sheetElevation                               | 描述 sheet 的 elevation，影响 sheet 顶部边缘的阴影           | `number`                                                     | No       | Android     | No                |
@@ -466,12 +466,12 @@ ohpm install
 | Name                                      | Description                                                  | Type                                                         | Required | Platform | HarmonyOS Support |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | ----------------- |
 | autoCapitalize<sup>4.8.1</sup>            | 自动大写行为，默认为 `systemDefault`                         | `'systemDefault' \| 'none' \| 'words' \| 'sentences' \| 'characters'` | No       | All      | No                |
-| autoFocus<sup>4.9.0</sup>                 | 挂载时自动聚焦搜索栏                                         | `boolean`                                                    | No       | Android  | Yes               |
+| autoFocus<sup>4.8.1</sup>                 | 挂载时自动聚焦搜索栏                                         | `boolean`                                                    | No       | Android  | Yes               |
 | barTintColor                              | 搜索字段背景颜色                                             | `ColorValue`                                                 | No       | All      | Yes               |
 | tintColor                                 | 光标插入符号和取消按钮文本的颜色                             | `ColorValue`                                                 | No       | iOS      | Yes               |
 | cancelButtonText                          | 用于替代默认 `Cancel` 按钮文本的文本                         | `string`                                                     | No       | iOS      | Yes               |
 | disableBackButtonOverride<sup>4.8.1</sup> | 指定返回按钮是否应该关闭搜索栏的文本输入                     | `boolean`                                                    | No       | Android  | No                |
-| hideNavigationBar<sup>4.8.1</sup>         | 指示是否应该隐藏导航栏                                       | `boolean`                                                    | No       | iOS      | No                |
+| hideNavigationBar<sup>4.8.1</sup>         | 指示是否应该隐藏导航栏                                       | `boolean`                                                    | No       | iOS      | Yes               |
 | hideWhenScrolling<sup>4.8.1</sup>         | 指示滚动时是否应该隐藏搜索栏                                 | `boolean`                                                    | No       | iOS      | No                |
 | inputType                                 | 设置输入类型，默认为 `text`                                  | `'text' \| 'phone' \| 'number' \| 'email'`                   | No       | Android  | Yes               |
 | obscureBackground<sup>4.8.1</sup>         | 指示是否应该模糊底层内容                                     | `boolean`                                                    | No       | iOS      | No                |
@@ -506,13 +506,13 @@ ohpm install
 | Name                      | Description        | Type                          | Required | Platform | HarmonyOS Support |
 | ------------------------- | ------------------ | ----------------------------- | -------- | -------- | ----------------- |
 | push                      | 标准推送呈现       | `'push'`                      | No       | All      | Yes               |
-| modal                     | 模态呈现           | `'modal'`                     | No       | All      | No                |
+| modal                     | 模态呈现           | `'modal'`                     | No       | All      | Yes               |
 | transparentModal          | 透明模态呈现       | `'transparentModal'`          | No       | All      | Yes               |
 | containedModal            | 包含式模态呈现     | `'containedModal'`            | No       | All      | Yes               |
 | containedTransparentModal | 包含式透明模态呈现 | `'containedTransparentModal'` | No       | All      | Yes               |
 | fullScreenModal           | 全屏模态呈现       | `'fullScreenModal'`           | No       | All      | Yes               |
 | formSheet                 | 表单表单呈现       | `'formSheet'`                 | No       | All      | No                |
-| pageSheet                 | 页面表单呈现       | `'pageSheet'`                 | No       | All      | No                |
+| pageSheet<sup>4.9.0</sup> | 页面表单呈现       | `'pageSheet'`                 | No       | All      | Yes               |
 
 # ScreenReplaceTypes 类型值列表
 

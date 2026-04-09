@@ -400,7 +400,7 @@ Verified in the following versions.
 | onWillDisappear                              | Page will disappear                                          | function                                                     | No       | All         | Yes               |
 | preventNativeDismiss                         | Indicates whether to prevent the current screen from being dismissed, defaults to `false` | `boolean`                                                    | No       | iOS         | Yes               |
 | replaceAnimation                             | Stack entry/exit type                                        | `ScreenReplaceTypes`                                         | No       | All         | Yes               |
-| screenId                                     | Way to identify the screen in native code                    | `string \| undefined`                                        | No       | iOS         | Yes               |
+| screenId<sup>4.9.0</sup>                     | Way to identify the screen in native code                    | `string \| undefined`                                        | No       | iOS         | Yes               |
 | screenOrientation                            | Screen display direction                                     | `ScreenOrientationTypes`                                     | No       | All         | Yes               |
 | sheetAllowedDetents                          | Describes the heights at which the sheet can rest, only valid when `presentation` is set to `formSheet` | `number[] \| 'fitToContents' \| 'medium' \| 'large' \| 'all'` | No       | All         | No                |
 | sheetElevation                               | Describes the elevation of the sheet, affecting the shadow on the top edge of the sheet | `number`                                                     | No       | Android     | No                |
@@ -461,23 +461,23 @@ Verified in the following versions.
 
 | Name                                      | Description                                                  | Type                                                         | Required | Platform | HarmonyOS Support |
 | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | ----------------- |
-| autoCapitalize<sup>4.8.1</sup>            | Auto-capitalization behavior, defaults to `systemDefault`                         | `'systemDefault' \| 'none' \| 'words' \| 'sentences' \| 'characters'` | No       | All      | No                |
-| autoFocus<sup>4.9.0</sup>                 | Auto-focus search bar when mounted                                         | `boolean`                                                    | No       | Android  | Yes               |
-| barTintColor                              | Search field background color                                             | `ColorValue`                                                 | No       | All      | Yes               |
-| tintColor                                 | Color of cursor caret and cancel button text                             | `ColorValue`                                                 | No       | iOS      | Yes               |
-| cancelButtonText                          | Text used to replace default `Cancel` button text                         | `string`                                                     | No       | iOS      | Yes               |
-| disableBackButtonOverride<sup>4.8.1</sup> | Specifies whether the back button should close text input in search bar                     | `boolean`                                                    | No       | Android  | No                |
-| hideNavigationBar<sup>4.8.1</sup>         | Indicates whether navigation bar should be hidden                                       | `boolean`                                                    | No       | iOS      | No                |
-| hideWhenScrolling<sup>4.8.1</sup>         | Indicates whether search bar should be hidden when scrolling                                 | `boolean`                                                    | No       | iOS      | No                |
-| inputType                                 | Sets input type, defaults to `text`                                  | `'text' \| 'phone' \| 'number' \| 'email'`                   | No       | Android  | Yes               |
-| obscureBackground<sup>4.8.1</sup>         | Indicates whether underlying content should be blurred                                     | `boolean`                                                    | No       | iOS      | No                |
-| placeholder                               | Text displayed when search field is empty                                   | `string`                                                     | No       | All      | Yes               |
-| placement<sup>4.8.1</sup>                 | Position of search bar                                                 | `SearchBarPlacement`                                         | No       | iOS      | No                |
+| autoCapitalize<sup>4.8.1</sup>            | Auto-capitalization behavior, defaults to `systemDefault`    | `'systemDefault' \| 'none' \| 'words' \| 'sentences' \| 'characters'` | No       | All      | No                |
+| autoFocus<sup>4.8.1</sup>                 | Auto-focus search bar when mounted                           | `boolean`                                                    | No       | Android  | Yes               |
+| barTintColor                              | Search field background color                                | `ColorValue`                                                 | No       | All      | Yes               |
+| tintColor                                 | Color of cursor caret and cancel button text                 | `ColorValue`                                                 | No       | iOS      | Yes               |
+| cancelButtonText                          | Text used to replace default `Cancel` button text            | `string`                                                     | No       | iOS      | Yes               |
+| disableBackButtonOverride<sup>4.8.1</sup> | Specifies whether the back button should close text input in search bar | `boolean`                                                    | No       | Android  | No                |
+| hideNavigationBar<sup>4.8.1</sup>         | Indicates whether navigation bar should be hidden            | `boolean`                                                    | No       | iOS      | Yes               |
+| hideWhenScrolling<sup>4.8.1</sup>         | Indicates whether search bar should be hidden when scrolling | `boolean`                                                    | No       | iOS      | No                |
+| inputType                                 | Sets input type, defaults to `text`                          | `'text' \| 'phone' \| 'number' \| 'email'`                   | No       | Android  | Yes               |
+| obscureBackground<sup>4.8.1</sup>         | Indicates whether underlying content should be blurred       | `boolean`                                                    | No       | iOS      | No                |
+| placeholder                               | Text displayed when search field is empty                    | `string`                                                     | No       | All      | Yes               |
+| placement<sup>4.8.1</sup>                 | Position of search bar                                       | `SearchBarPlacement`                                         | No       | iOS      | No                |
 | allowToolbarIntegration<sup>4.9.0</sup>   | Indicates whether system can place search bar between other toolbar items on iPhone | `boolean`                                                    | No       | iOS      | No                |
-| textColor                                 | Search field text color                                             | `ColorValue`                                                 | No       | All      | Yes               |
-| hintTextColor                             | Search hint text color                                             | `ColorValue`                                                 | No       | Android  | Yes               |
-| headerIconColor                           | Color of search and close icons displayed in header                               | `ColorValue`                                                 | No       | Android  | Yes               |
-| shouldShowHintSearchIcon                  | Show search hint icon when search bar is focused                               | `boolean`                                                    | No       | Android  | Yes               |
+| textColor                                 | Search field text color                                      | `ColorValue`                                                 | No       | All      | Yes               |
+| hintTextColor                             | Search hint text color                                       | `ColorValue`                                                 | No       | Android  | Yes               |
+| headerIconColor                           | Color of search and close icons displayed in header          | `ColorValue`                                                 | No       | Android  | Yes               |
+| shouldShowHintSearchIcon                  | Show search hint icon when search bar is focused             | `boolean`                                                    | No       | Android  | Yes               |
 
 # StackAnimationTypes Value List
 
@@ -502,13 +502,13 @@ Verified in the following versions.
 | Name                      | Description        | Type                          | Required | Platform | HarmonyOS Support |
 | ------------------------- | ------------------ | ----------------------------- | -------- | -------- | ----------------- |
 | push                      | Standard push presentation       | `'push'`                      | No       | All      | Yes               |
-| modal                     | Modal presentation           | `'modal'`                     | No       | All      | No                |
+| modal                     | Modal presentation           | `'modal'`                     | No       | All      | Yes             |
 | transparentModal          | Transparent modal presentation       | `'transparentModal'`          | No       | All      | Yes               |
 | containedModal            | Contained modal presentation     | `'containedModal'`            | No       | All      | Yes               |
 | containedTransparentModal | Contained transparent modal presentation | `'containedTransparentModal'` | No       | All      | Yes               |
 | fullScreenModal           | Full screen modal presentation       | `'fullScreenModal'`           | No       | All      | Yes               |
 | formSheet                 | Form sheet presentation       | `'formSheet'`                 | No       | All      | No                |
-| pageSheet                 | Page sheet presentation       | `'pageSheet'`                 | No       | All      | No                |
+| pageSheet<sup>4.9.0</sup> | Page sheet presentation       | `'pageSheet'`                 | No       | All      | Yes              |
 
 # ScreenReplaceTypes Value List
 
