@@ -215,6 +215,11 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
+> [!注意事项] quality 属性在小于1的时候压缩后的图片大小会大于原图，属于正常现象，quality 受原图已高度压缩、图片内容复杂度、元数据影响、编码器差异多重因素影响。
+
+> [!注意事项] quality 属性不传递或者传递1的时候，默认不做压缩处理，直接将图库的图片copy一份到沙箱路径然后返回，目前heic、heif 格式的图片，当在图库中选中图片后图库会对这两个格式的图片进行转码保存到一个重定向的uri返回给用户，当前媒体库的处理策略是维护了一个白名单，白名单之外的格式会进行转码成jpg,由于heic、heif的压缩率比较高，所以会导致转码后的图片比原图大，所以返回给用户的图片也会比原图大，属于正常现象。
+
+
 ### 3.2. 权限要求
 
 在 `entry` 目录下的 `module.json5` 中添加权限
@@ -314,8 +319,6 @@ ohpm install
 | bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no                |
 | timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | no                |
 | id           | local identifier of the photo or video. On Android & HarmonyOS, this is the same as                                                                                                                                                                                        | string | no       | iOS Android     | yes               |
-
-> [!注意事项] quality 属性在小于1的时候压缩后的图片大小会大于原图，属于正常现象，quality 受原图已高度压缩、图片内容复杂度、元数据影响、编码器差异多重因素影响。
 
 ## 5. 静态方法
 
