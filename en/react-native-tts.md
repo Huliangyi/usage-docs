@@ -22,7 +22,7 @@ Please refer to the Releases page of the third-party library for the correspondi
 | Third-party Library Version | Release Information                                                     | Supported RN Version |
 |-----------------------------| ------------------------------------------------------------ | ---------- |
 | <= 4.1.1-0.0.3@deprecated   | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72       |
-| 4.1.3                       | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases)                        | 0.72       |
+| 4.1.3                       | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases)                        | 0.72       |
 | 4.2.0                       | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases)                        | 0.77       |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
