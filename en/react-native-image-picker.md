@@ -215,6 +215,11 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
+> [!Note] It is normal for the compressed image size to be larger than the original image when the quality attribute is less than 1. The quality is affected by multiple factors, including the high compression of the original image, the complexity of the image content, metadata, and encoder differences.
+
+> [!Note] When the "quality" attribute is not passed or passed as 1, no compression processing is performed by default. Instead, a copy of the image from the gallery is directly copied to the sandbox path and returned. Currently, for images in the heic and heif formats, after selecting an image in the gallery, the gallery will transcode these two formats of images and save them to a redirected URI before returning them to the user. The current media library's processing strategy maintains a whitelist. Formats not on the whitelist will be transcoded into jpg. Due to the high compression ratio of heic and heif, the transcoded images will be larger than the original images, so the images returned to the user will also be larger than the original images, which is a normal phenomenon.
+
+
 ### 3.2 Permission Requirements
 
 Add permissions in the `module.json5` file located in the `entry` directory.
@@ -314,8 +319,6 @@ Open `entry/src/main/resources/base/element/string.json`, and add:
 | bitrate      | The average bitrate (in bits/sec) of the selected video, if available. (Android only)                                                                                                                                                                                      | number | no       | Android         | no                |
 | timestamp    | Timestamp of the asset. Only included if 'includeExtra' is true                                                                                                                                                                                                            | string | no       | iOS Android     | no                |
 | id           |  local identifier of the photo or video. On Android & HarmonyOS, this corresponds to the system-assigned media ID.                                                                                                                                                         | string | no       | iOS Android     | yes               |
-
-[!Note] It is normal for the compressed image size to be larger than the original image when the quality attribute is less than 1. The quality is affected by multiple factors, including the high compression of the original image, the complexity of the image content, metadata, and encoder differences.
 
 ## 5. Static Methods
 
