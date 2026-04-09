@@ -1,43 +1,33 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-background-fetch</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/transistorsoft/react-native-background-fetch">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20|%20expo%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/transistorsoft/react-native-background-fetch/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-background-fetch)
+本项目基于 [react-native-background-fetch](https://github.com/transistorsoft/react-native-background-fetch) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-background-fetch。 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-background-fetch | ~ 4.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.82.* | 是 | API12+ | 4.2.8 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-fetch) | 
+| @react-native-ohos/react-native-background-fetch | ~ 4.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.77.* | 否 | API12+ | 4.2.8 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-fetch) | 
+| @react-native-ohos/react-native-background-fetch | ~ 4.2.6    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.72.* | 是 | API12+ | 4.2.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-fetch) | 
+| @react-native-oh-tpl/react-native-background-fetch | <= 4.2.5-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-background-fetch/releases) | 0.72.* | 否 | API12+ | 4.2.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-background-fetch) | 
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 4.2.5-0.0.2@deprecated      | [@react-native-oh-tpl/react-native-background-fetch Releases(deprecated)](https://github.com/react-native-oh-library/react-native-background-fetch/releases) | 0.72       |
-| 4.2.6      | [@react-native-ohos/react-native-background-fetch Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.72       |
-| 4.3.0      | [@react-native-ohos/react-native-background-fetch Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-background-fetch
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/react-native-background-fetch
@@ -204,14 +194,11 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~4.4.0                               |  Yes             |  0.82     |
 | ~4.3.0                               |  No              |  0.77     |
 | ~4.2.6                               |  Yes             |  0.72     |
 | <= 4.2.5-0.0.2@deprecated            |  No              |  0.72     |
@@ -224,7 +211,11 @@ export default App;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
@@ -235,12 +226,12 @@ export default App;
 }
 ```
 
-### 引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -257,7 +248,7 @@ export default App;
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -268,44 +259,20 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 配置 CMakeLists 和引入 RNBackgroundFetchPackage
+### 2.3. 配置 CMakeLists 和引入 RNBackgroundFetchPackage
 
 > 若使用的是 <= 4.2.5-0.0.2 版本，请跳过本章。
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-background-fetch/src/main/cpp" ./background_fetch)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_background_fetch)
 # RNOH_END: manual_package_linking_2
 ```
@@ -314,6 +281,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
 + #include "RNBackgroundFetchPackage.h"
 
 using namespace rnoh;
@@ -321,12 +289,13 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx)
 {
     return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
 +     std::make_shared<RNBackgroundFetchPackage>(ctx)
     };
 }
 ```
 
-### 在 ArkTs 侧引入 RNBackgroundFetchPackage
+### 2.4. 在 ArkTs 侧引入 RNBackgroundFetchPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -344,11 +313,11 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## 必要的配置项
+### 2.5. 必要的配置项
 
 > [!TIP] 该模块的内容无法通过autolink自动生成，始终需要手动配置。
 
-### 在 ArkTs 侧引入 RNBackgroundFetchExtensionAbility（该模块始终需要手动配置）
+#### 2.5.1. 在 ArkTs 侧引入 RNBackgroundFetchExtensionAbility（该模块始终需要手动配置）
 
 1. 打开 `entry/src/main/ets`，新建目录及 ArkTS 文件，新建一个目录并命名为 WorkSchedulerExtension。在 WorkSchedulerExtension 目录下，新建一个 ArkTS 文件并命名为 WorkSchedulerExtension.ets，用以实现延迟任务回调接口。
 
@@ -385,11 +354,11 @@ export default class MyWorkSchedulerExtensionAbility extends RNBackgroundFetchEx
 }
 ```
 
-## 运行
+## 2.6 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -398,36 +367,35 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
-
-### BackgroundFetch
+## 4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name         | Description                                                                                                                                 | Type     | Params | Required | Platform | HarmonyOS Support |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------ | -------- | -------- | ----------------- |
-| configure    | Initial configuration of BackgroundFetch, including config-options and Fetch-callback. The [[start]] method will automatically be executed. | Function | no     | yes      | all      | partially         |
-| scheduleTask | Add an extra fetch event listener in addition to the one initially provided to [[configure]].                                               | Function | no     | no       | all      | partially         |
-| start        | Start subscribing to fetch events.                                                                                                          | Function | no     | no       | all      | yes               |
-| stop         | Stop subscribing to fetch events.                                                                                                           | Function | no     | no       | all      | yes               |
-| finish       | You must execute [[finish]] within your fetch-callback to signal completion of your task.                                                   | Function | no     | no       | all      | yes               |
-| status       | Query the BackgroundFetch API status                                                                                                        | Function | no     | no       | all      | yes               |
+**BackgroundFetch**
 
-### BackgroundFetch.configure()
+| Name         | Description                                                                                                                                 | Type     | Required | Platform | HarmonyOS Support |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------ | -------- | -------- | ----------------- |
+| configure    | 初始化BackgroundFetch配置，包括配置选项和回调。[[start]]方法将自动执行。 | Function | yes      | all      | partially         |
+| scheduleTask | 在最初提供给 configure 的监听器之外，添加额外的后台事件监听器。                                             | Function | no       | all      | partially         |
+| start        | 开始订阅后台事件。                                                                                                          | Function | no       | all      | yes               |
+| stop         | 停止订阅后台事件。                                                                                                          | Function | no       | all      | yes               |
+| finish       | 你必须在回调中执行 finish 来表示任务完成。                                                   | Function | no       | all      | yes               |
+| status       | 查询后台任务状态。                                                                                                        | Function | no       | all      | yes               |
+
+**BackgroundFetch.configure()**
 
 ```js
 BackgroundFetch.configure(config: BackgroundFetchConfig, onEvent: (taskId:string) => void, onTimeout?:(taskId:string) => void): Promise<BackgroundFetchStatus>;
@@ -435,18 +403,18 @@ BackgroundFetch.configure(config: BackgroundFetchConfig, onEvent: (taskId:string
 
 | Name                                          | Description                                                                                                                                                                                                  | Type          | Required | Platform | HarmonyOS Support |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | -------- | -------- | ----------------- |
-| `BackgroundFetchConfig.minimumFetchInterval`  | The minimum interval in minutes to execute background fetch events. Defaults to 15 minutes. Minimum is 15 minutes.                                                                                           | `number`      | no       | all      | yes               |
-| `BackgroundFetchConfig.stopOnTerminate`       | [Android only] Set false to continue background-fetch events after user terminates the app. Default to true.                                                                                                 | `boolean`     | no       | Android  | no                |
-| `BackgroundFetchConfig.startOnBoot`           | [Android only] Set true to initiate background-fetch events when the device is rebooted. Defaults to false.                                                                                                  | `boolean`     | no       | Android  | no                |
-| `BackgroundFetchConfig.enableHeadless`        | [Android only] Set true to enable Headless mechanism for handling fetch events after app termination.                                                                                                        | `boolean`     | no       | Android  | no                |
-| `BackgroundFetchConfig.forceAlarmManager`     | [Android only] By default, the plugin will use Android's JobScheduler when possible. The JobScheduler API prioritizes for battery-life, throttling task-execution based upon device usage and battery level. | `boolean`     | no       | Android  | no                |
-| `BackgroundFetchConfig.requiredNetworkType`   | [Android only] Set detailed description of the kind of network your job requires.                                                                                                                            | `NetworkType` | no       | Android  | partially         |
-| `BackgroundFetchConfig.requiresBatteryNotLow` | [Android only] Specify that to run this job, the device's battery level must not be low.                                                                                                                     | `boolean`     | no       | Android  | yes               |
-| `BackgroundFetchConfig.requiresStorageNotLow` | [Android only] Specify that to run this job, the device's available storage must not be low.                                                                                                                 | `boolean`     | no       | Android  | yes               |
-| `BackgroundFetchConfig.requiresCharging`      | [Android only] Specify that to run this job, the device must be charging (or be a non-battery-powered device connected to permanent power, such as Android TV devices).                                      | `boolean`     | no       | Android  | yes               |
-| `BackgroundFetchConfig.requiresDeviceIdle`    | [Android only] When set true, ensure that this job will not run if the device is in active use.                                                                                                              | `boolean`     | no       | Android  | yes               |
+| `BackgroundFetchConfig.minimumFetchInterval`  | 执行后台任务的最小时间间隔（分钟）。默认为 15 分钟。最小值为 15 分钟。                                                                                           | `number`      | no       | all      | yes               |
+| `BackgroundFetchConfig.stopOnTerminate`       | [仅 Android] 设置为 false 以在用户终止应用后继续后台任务。默认为 true。                                                                                                 | `boolean`     | no       | Android  | no                |
+| `BackgroundFetchConfig.startOnBoot`           | [仅 Android] 设置为 true 以在设备重启时启动后台任务。默认为 false。                                                                                                  | `boolean`     | no       | Android  | no                |
+| `BackgroundFetchConfig.enableHeadless`        | [仅 Android] 设置为 true 以启用 Headless 机制，用于在应用终止后处理 后台任务。                                                                                                        | `boolean`     | no       | Android  | no                |
+| `BackgroundFetchConfig.forceAlarmManager`     | [仅 Android] 默认情况下，插件会在可能时使用 Android 的 JobScheduler。JobScheduler API 优先考虑电池寿命，根据设备使用情况和电池水平调节任务执行。 | `boolean`     | no       | Android  | no                |
+| `BackgroundFetchConfig.requiredNetworkType`   | [仅 Android] 设置所需网络类型的详细描述。                                                                                                                            | `NetworkType` | no       | Android  | partially         |
+| `BackgroundFetchConfig.requiresBatteryNotLow` | [仅 Android] 指定要运行此作业，设备电池电量不得过低。                                                                                                                     | `boolean`     | no       | Android  | yes               |
+| `BackgroundFetchConfig.requiresStorageNotLow` | [仅 Android] 指定要运行此作业，设备可用存储空间不得过低。                                                                                                                 | `boolean`     | no       | Android  | yes               |
+| `BackgroundFetchConfig.requiresCharging`      | [仅 Android] 指定要运行此任务，设备必须正在充电（或为连接到永久电源的非电池供电设备，如 Android TV 设备）。                                      | `boolean`     | no       | Android  | yes               |
+| `BackgroundFetchConfig.requiresDeviceIdle`    | [仅 Android] 设置为 true 时，确保设备在活跃使用时不会运行此作业。                                                                                                              | `boolean`     | no       | Android  | yes               |
 
-### BackgroundFetch.scheduleTask()
+**BackgroundFetch.scheduleTask()**
 
 ```js
 BackgroundFetch.scheduleTask(config: TaskConfig): Promise<boolean>;
@@ -454,21 +422,21 @@ BackgroundFetch.scheduleTask(config: TaskConfig): Promise<boolean>;
 
 | Name                                     | Description                                                                                                                                                                                                  | Type          | Required | Platform | HarmonyOS Support |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | -------- | -------- | ----------------- |
-| `TaskConfig.taskId`                      | The name of the task.                                                                                                                                                                                        | `string`      | yes      | all      | yes               |
-| `TaskConfig.delay`                       | The minimum interval in milliseconds to execute this task.                                                                                                                                                   | `number`      | yes      | all      | yes               |
-| `TaskConfig.periodic`                    | Whether this task will continue executing or just a "one-shot".                                                                                                                                              | `boolean`     | no       | all      | yes               |
-| `TaskConfig.requiresNetworkConnectivity` | When set true, ensure that this job will run if the device has network connection                                                                                                                            | `boolean`     | no       | all      | no                |
-| `TaskConfig.stopOnTerminate`             | [Android only] Set false to continue background-fetch events after user terminates the app. Default to true.                                                                                                 | `boolean`     | no       | Android  | no                |
-| `TaskConfig.startOnBoot`                 | [Android only] Set true to initiate background-fetch events when the device is rebooted. Defaults to false.                                                                                                  | `boolean`     | no       | Android  | no                |
-| `TaskConfig.enableHeadless`              | [Android only] Set true to enable Headless mechanism for handling fetch events after app termination.                                                                                                        | `boolean`     | no       | Android  | no                |
-| `TaskConfig.forceAlarmManager`           | [Android only] By default, the plugin will use Android's JobScheduler when possible. The JobScheduler API prioritizes for battery-life, throttling task-execution based upon device usage and battery level. | `boolean`     | no       | Android  | no                |
-| `TaskConfig.requiredNetworkType`         | [Android only] Set detailed description of the kind of network your job requires.                                                                                                                            | `NetworkType` | no       | Android  | partially         |
-| `TaskConfig.requiresBatteryNotLow`       | [Android only] Specify that to run this job, the device's battery level must not be low.                                                                                                                     | `boolean`     | no       | Android  | yes               |
-| `TaskConfig.requiresStorageNotLow`       | [Android only] Specify that to run this job, the device's available storage must not be low.                                                                                                                 | `boolean`     | no       | Android  | yes               |
-| `TaskConfig.requiresCharging`            | [Android only] Specify that to run this job, the device must be charging (or be a non-battery-powered device connected to permanent power, such as Android TV devices).                                      | `boolean`     | no       | Android  | yes               |
-| `TaskConfig.requiresDeviceIdle`          | [Android only] When set true, ensure that this job will not run if the device is in active use.                                                                                                              | `boolean`     | no       | Android  | yes               |
+| `TaskConfig.taskId`                      | 任务名称                                                                                                                                                                                        | `string`      | yes      | all      | yes               |
+| `TaskConfig.delay`                       | 执行此任务的最小时间间隔（毫秒）。                                                                                                                                                   | `number`      | yes      | all      | yes               |
+| `TaskConfig.periodic`                    | 设置此任务是周期执行还是仅执行一次。                                                                                                                                              | `boolean`     | no       | all      | yes               |
+| `TaskConfig.requiresNetworkConnectivity` | 设置为 true 时，确保设备有网络连接时才运行此作业。                                                                                                                            | `boolean`     | no       | all      | no                |
+| `TaskConfig.stopOnTerminate`             | [仅 Android] 设置为 false 以在用户终止应用后继续后台任务。默认为 true。                                                                                                | `boolean`     | no       | Android  | no                |
+| `TaskConfig.startOnBoot`                 | [仅 Android] 设置为 true 以在设备重启时启动后台任务。默认为 false。                                                                                                  | `boolean`     | no       | Android  | no                |
+| `TaskConfig.enableHeadless`              | [仅 Android] 设置为 true 以启用 Headless 机制，用于在应用终止后处理后台任务。                                                                                                        | `boolean`     | no       | Android  | no                |
+| `TaskConfig.forceAlarmManager`           | [仅 Android] 默认情况下，插件会在可能时使用 Android 的 JobScheduler。JobScheduler API 优先考虑电池寿命，根据设备使用情况和电池水平调节任务执行。 | `boolean`     | no       | Android  | no                |
+| `TaskConfig.requiredNetworkType`         | [仅 Android] 设置所需网络类型的详细描述。                                                                                                                            | `NetworkType` | no       | Android  | partially         |
+| `TaskConfig.requiresBatteryNotLow`       | [仅 Android] 指定要运行此任务，设备电池电量不得过低。                                                                                                                     | `boolean`     | no       | Android  | yes               |
+| `TaskConfig.requiresStorageNotLow`       | [仅 Android] 指定要运行此任务，设备可用存储空间不得过低。                                                                                                                 | `boolean`     | no       | Android  | yes               |
+| `TaskConfig.requiresCharging`            | [仅 Android] 指定要运行此任务，设备必须正在充电（或为连接到永久电源的非电池供电设备，如 Android TV 设备）。                                      | `boolean`     | no       | Android  | yes               |
+| `TaskConfig.requiresDeviceIdle`          | [仅 Android] 设置为 true 时，确保设备在活跃使用时不会运行此任务。                                                                                                              | `boolean`     | no       | Android  | yes               |
 
-### BackgroundFetch.stop()
+**BackgroundFetch.stop()**
 
 ```js
 BackgroundFetch.stop(taskId?: string): Promise<boolean>;
@@ -476,9 +444,9 @@ BackgroundFetch.stop(taskId?: string): Promise<boolean>;
 
 | Name     | Description           | Type     | Required | Platform | HarmonyOS Support |
 | -------- | --------------------- | -------- | -------- | -------- | ----------------- |
-| `taskId` | The name of the task. | `string` | no       | all      | yes               |
+| `taskId` | 任务名称             | `string` | no       | all      | yes               |
 
-### BackgroundFetch.finish()
+**BackgroundFetch.finish()**
 
 ```js
 BackgroundFetch.finish(taskId: string): void;
@@ -486,9 +454,9 @@ BackgroundFetch.finish(taskId: string): void;
 
 | Name     | Description           | Type     | Required | Platform | HarmonyOS Support |
 | -------- | --------------------- | -------- | -------- | -------- | ----------------- |
-| `taskId` | The name of the task. | `string` | yes      | all      | yes               |
+| `taskId` | 任务名称 | `string` | yes      | all      | yes               |
 
-### BackgroundFetch.status()
+**BackgroundFetch.status()**
 
 ```js
 BackgroundFetch.status(callback?: (status: BackgroundFetchStatus) => void): Promise<BackgroundFetchStatus>;
@@ -496,28 +464,28 @@ BackgroundFetch.status(callback?: (status: BackgroundFetchStatus) => void): Prom
 
 | Name       | Description                           | Type       | Required | Platform | HarmonyOS Support |
 | ---------- | ------------------------------------- | ---------- | -------- | -------- | ----------------- |
-| `callback` | Query the BackgroundFetch API status. | `Function` | no       | all      | yes               |
+| `callback` | 后台任务状态回调。 | `Function` | no       | all      | yes               |
 
-### BackgroundFetchStatus
+**BackgroundFetchStatus**
 
 | Name                                      | Description                                                                                                                                                                   | Type                    | Required | Platform | HarmonyOS Support |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------- | -------- | ----------------- |
-| `BackgroundFetchStatus.STATUS_RESTRICTED` | Background fetch updates are unavailable and the user cannot enable them again. For example, this status can occur when parental controls are in effect for the current user. | `BackgroundFetchStatus` | yes      | iOS      | no                |
-| `BackgroundFetchStatus.STATUS_DENIED`     | The user explicitly disabled background behavior for this app or for the whole system.                                                                                        | `BackgroundFetchStatus` | yes      | iOS      | no                |
-| `BackgroundFetchStatus.STATUS_AVAILABLE`  | Background fetch is available and enabled.                                                                                                                                    | `BackgroundFetchStatus` | yes      | all      | yes               |
+| `BackgroundFetchStatus.STATUS_RESTRICTED` | 后台任务更新不可用，用户无法再次启用。例如，当当前用户启用了家长控制时，可能会出现此状态。 | `BackgroundFetchStatus` | yes      | iOS      | no                |
+| `BackgroundFetchStatus.STATUS_DENIED`     | 用户明确禁用了此应用或整个系统的后台行为。                                                                                        | `BackgroundFetchStatus` | yes      | iOS      | no                |
+| `BackgroundFetchStatus.STATUS_AVAILABLE`  | 后台任务可用且已启用。                                                                                                                                    | `BackgroundFetchStatus` | yes      | all      | yes               |
 
-## 遗留问题
+## 5. 遗留问题
 
-- [ ] configure 接口部分参数不支持harmonyOS。[issue#2](https://github.com/react-native-oh-library/react-native-background-fetch/issues/2)
-- [ ] scheduleTask 接口部分参数不支持harmonyOS。[issue#4](https://github.com/react-native-oh-library/react-native-background-fetch/issues/4)
+- [ ] configure 接口部分参数不支持harmonyOS: [issue#2](https://github.com/react-native-oh-library/react-native-background-fetch/issues/2)
+- [ ] scheduleTask 接口部分参数不支持harmonyOS: [issue#4](https://github.com/react-native-oh-library/react-native-background-fetch/issues/4)
 
-## 其他
+## 6. 其他
 
 - iOS可能需要数天的时间才能启动机器学习算法并开始触发常规事件。同时，您应该定期将应用程序带到前台，以使用用户的行为训练iOS机器学习算法。之后iOS才会定期执行任务。
 - Android中，不需要机器算法介入，configure函数可以每15分钟调用一次，scheduleTask可以最低每隔1分钟调用一次。
 - HarmonyOS中，系统会根据内存、功耗、设备温度、用户使用习惯等统一调度，如当系统内存资源不足或温度达到一定挡位时，系统将延迟调度该任务。假如你设置20分钟后执行，第一次任务不一定是20分钟就会执行，有可能十几分钟就执行了，往后的任务得起码2小时以后才会执行，更多详情请查看下面的链接内容。https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/work-scheduler-V5
 
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/transistorsoft/react-native-background-fetch/blob/master/LICENSE) ，请自由地享受和参与开源。
