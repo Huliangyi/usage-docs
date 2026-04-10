@@ -9,6 +9,7 @@ This project is based on [react-native-orientation-locker](https://github.com/wo
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is：`@react-native-ohos/react-native-orientation-locker` The version correspondence details are as follows：
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-orientation-locker |  1.9.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation-locker/releases) | 0.82 | Yes | API12+ | 1.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation-locker) |
 | @react-native-ohos/react-native-orientation-locker |  1.8.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation-locker/releases) | 0.77 | No | API12+ | 1.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation-locker) |
 | @react-native-ohos/react-native-orientation-locker | 1.7.1   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation-locker/releases) | 0.72 | Yes | API12+ | 1.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation-locker) |
 | @react-native-oh-tpl/react-native-orientation-locker | <= 1.7.0-0.0.7@deprecated    | [Github Releases](https://github.com/react-native-oh-library/react-native-orientation-locker/releases) | 0.72 | No | API12+ | 1.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation-locker) |
@@ -210,6 +211,7 @@ const styles = StyleSheet.create({
 
 |                                      | Supported Autolink | Supported RN Version |
 |--------------------------------------|--------------|--------|
+| ~1.9.0                     | Yes          | 0.82   |
 | ~1.8.0                     | No           | 0.77   |
 | ~1.7.1                     | Yes          | 0.72   |
 | <= 1.7.0-0.0.7@deprecated | No           | 0.72   |
@@ -342,6 +344,7 @@ This document is verified based on the following versions:
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP52;
 
 ### 3.2. Permission Requirements
 
@@ -370,9 +373,15 @@ The permissions need to be configured in the entry/src/main directory and added 
 | lockToLandscape  |    Lock the orientation of the application to landscape (landscape)         | function | No       | IOS/Android | yes               |
 | lockToLandscapeLeft  | Lock the orientation of the app to landscape and rotated to the left         | function | No       | IOS/Android | yes               |
 | lockToLandscapeRight  | Lock the orientation of the app to landscape and rotated to the right         | function | No       | IOS/Android | yes               |
+| lockToPortraitUpsideDown  | Locks the app orientation to portrait upside down.         | function | No       | IOS/Android | yes               |
+| lockToAllOrientationsButUpsideDown  | Locks to all orientations except portrait upside down.         | function | No       | IOS/Android | yes               |
 | unlockAllOrientations  | Unlocks the orientation of the app, allowing the device to rotate freely          | function | No       | IOS/Android | yes               |
 | getOrientation  | Get the direction of the current device        | callback | No       | IOS/Android | yes               |
 | getDeviceOrientation  | Obtains the direction of the current device        | callback | No       | IOS/Android | yes               |
+| getInitialOrientation  | Gets the initial orientation of the app.        | function | No       | IOS/Android | yes               |
+| isLocked  | Returns whether the orientation is currently locked.        | function | No       | IOS/Android | yes               |
+| getAutoRotateState  | Gets the device auto-rotate state.        | function | No       | Android | yes               |
+| configure  | Configures options for orientation detection.        | function | No       | IOS | yes               |
 
 ## 5. Events
 
@@ -391,10 +400,38 @@ The permissions need to be configured in the entry/src/main directory and added 
 | removeAllListeners  |  Remove all listening events     | callback | No       | IOS/Android | yes              |
 
 
-## 6. Known Issues
+## 6. Hooks
 
-## 7. Others
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-## 8. License
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name   | Description                              | Type   | Required | Platform    | HarmonyOS Support |
+| -------------- | ---------------------------------------- | ------ | -------- | ----------- | ----------------- |
+| useOrientationChange  | A Hook that listens for UI orientation changes. The callback runs for the initial orientation and every subsequent UI orientation change. | hook | No       | IOS/Android | yes               |
+| useDeviceOrientationChange  | A Hook that listens for device physical orientation changes. The callback runs for the initial orientation and every subsequent device orientation change. | hook | No       | IOS/Android | yes               |
+| useLockListener  | A Hook that listens for orientation lock state changes. The callback runs whenever lockToXXX or unlockAllOrientations is called. | hook | No       | IOS/Android | yes               |
+
+## 7. Components
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+### 7.1 OrientationLocker
+
+A declarative orientation lock component that controls screen orientation locking through props.
+
+| Props   | Description                              | Type   | Required | Platform    | HarmonyOS Support |
+| -------------- | ---------------------------------------- | ------ | -------- | ----------- | ----------------- |
+| orientation  | The target orientation to lock to. Available values: UNLOCK, PORTRAIT, LANDSCAPE, LANDSCAPE_LEFT, LANDSCAPE_RIGHT, PORTRAIT_UPSIDE_DOWN, ALL_ORIENTATIONS_BUT_UPSIDE_DOWN. | string | No       | IOS/Android | yes               |
+| onChange  | Callback when the UI orientation changes. | function | No       | IOS/Android | yes               |
+| onDeviceChange  | Callback when the device physical orientation changes. | function | No       | IOS/Android | yes               |
+
+## 8. Known Issues
+
+## 9. Others
+
+## 10. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/wonday/react-native-orientation-locker/blob/master/LICENSE).
