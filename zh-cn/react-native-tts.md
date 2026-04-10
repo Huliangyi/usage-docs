@@ -24,7 +24,7 @@
 | 三方库版本                     | 发布信息                                                     | 支持RN版本 |
 |---------------------------| ------------------------------------------------------------ | ---------- |
 | <= 4.1.1-0.0.3@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72       |
-| 4.1.3                     | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases)                        | 0.72       |
+| 4.1.3                     | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases)                        | 0.72       |
 | 4.2.0                     | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases)                        | 0.77       |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
