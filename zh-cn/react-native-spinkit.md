@@ -130,10 +130,9 @@ ohpm install
 
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
-
 ### 3.配置 CMakeLists 和引入 SpinKitPackage
-
-> 若使用的是 <= 1.5.1-0.0.2 版本，请跳过本章。
+  <details>
+    <summary>若使用RN框架版本是0.72,且>=1.5.3版本需配置 CMakeLists 和引入 SpinKitPackage，其他版本可跳过本章</summary>
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -191,6 +190,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+</details>
 
 ### 4.在 ArkTs 侧引入 SpinKitView 组件
 

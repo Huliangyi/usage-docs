@@ -1,29 +1,19 @@
-模板版本：v0.2.2
+模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-charts-wrapper</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/wuxudong/react-native-charts-wrapper">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://mitlicense.org/">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+本项目基于 [react-native-charts-wrapper](https://github.com/wuxudong/react-native-charts-wrapper) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-charts-wrapper)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-charts-wrapper 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-charts-wrapper | ~ 0.7.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-charts-wrapper/releases) | 0.77.* | 否 | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-charts-wrapper) | 
+| @react-native-ohos/react-native-charts-wrapper | ~ 0.6.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-charts-wrapper/releases) | 0.72.* | 是 | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-charts-wrapper) | 
+| @react-native-oh-tpl/react-native-charts-wrapper | <= 0.6.0-0.0.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-charts-wrapper/releases) | 0.72.* | 否 | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-charts-wrapper) | 
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-charts-wrapper`，具体版本所属关系如下：
 
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
-| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
-| 0.6.0  | @react-native-oh-tpl/react-native-charts-wrapper | [Github](https://github.com/react-native-oh-library/react-native-charts-wrapper) | [Github Releases](https://github.com/react-native-oh-library/react-native-charts-wrapper/releases) | 0.72 |
-| 0.7.0 | @react-native-ohos/react-native-charts-wrapper   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-charts-wrapper) | [GitCode Releases]() | 0.77 |
-
-## 安装与使用
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -32,20 +22,12 @@
 #### **npm**
 
 ```bash
-# 0.6.0
-npm install @react-native-oh-tpl/react-native-charts-wrapper
-
-# 0.7.0
 npm install @react-native-ohos/react-native-charts-wrapper
 ```
 
 #### **yarn**
 
 ```bash
-# 0.6.0
-yarn add @react-native-oh-tpl/react-native-charts-wrapper
-
-# 0.7.0
 yarn add @react-native-ohos/react-native-charts-wrapper
 ```
 
@@ -56,6 +38,7 @@ yarn add @react-native-ohos/react-native-charts-wrapper
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
+import { StyleSheet } from 'react-native';
 import { BarChart } from "react-native-charts-wrapper";
 const BarChartDemo = () => {
   const data = [
@@ -83,20 +66,36 @@ const BarChartDemo = () => {
     />
   );
 };
+const styles = StyleSheet.create({
+  chart: {
+    flex: 1,
+    height: 400,
+  },
+});
 export default BarChartDemo;
 ```
 
-## 使用 Codegen
+## 2. 使用 Codegen
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
-## Link
+## 3. Link
 
-目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+|                                      | 是否支持autolink       | RN框架版本           |
+|--------------------------------------|-----------------------|----------------------|
+| ~0.7.0                               |  No                   |  0.77                |
+| ~0.6.1                               |  Yes                  |  0.72                |
+| <= 0.6.0-0.0.7@deprecated                  |  No                   |  0.72                |
+
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 3.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -107,7 +106,7 @@ export default BarChartDemo;
 }
 ```
 
-### 2.引入原生端代码
+### 3.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -119,15 +118,7 @@ export default BarChartDemo;
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
 打开 `entry/oh-package.json5`，添加以下依赖
-- 0.6.0
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-charts-wrapper": "file:../../node_modules/@react-native-oh-tpl/react-native-charts-wrapper/harmony/charts_wrapper.har"
-  }
-```
 
-- 0.7.0
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
@@ -147,26 +138,79 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 BarCharts、LineCharts、HorizontalBarCharts 、BubbleCharts、PieCharts、RadarCharts、ScatterCharts、CandleStickCharts、CombinedCharts 组件
+### 3.3. 配置 CMakeLists 和引入 ChartsWrapperPackage
+
+  <details>
+    <summary>若使用RN框架版本是0.72,且>=0.6.1版本需配置 CMakeLists 和引入 ChartsWrapperPackage，其他版本可跳过本章</summary>
+
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
++ set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-charts-wrapper/src/main/cpp" ./charts-wrapper)
+
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_charts_wrapper)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+#include "SamplePackage.h"
++ #include "ChartsWrapperPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
++       std::make_shared<ChartsWrapperPackage>(ctx),
+    };
+}
+```
+</details>
+
+### 3.4. 在 ArkTs 侧引入 BarCharts、LineCharts、HorizontalBarCharts 、BubbleCharts、PieCharts、RadarCharts、ScatterCharts、CandleStickCharts、CombinedCharts 组件
 
 找到 **function buildCustomComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
   ...
-  // 0.6.0
-+ import {
-+  BarCharts,
-+  LineCharts,
-+  HorizontalBarCharts,
-+  BubbleCharts,
-+  PieCharts,
-+  RadarCharts,
-+  ScatterCharts,
-+  CandleStickCharts,
-+  CombinedCharts
-+ } from "@react-native-oh-tpl/react-native-charts-wrapper"
-
-  // 0.7.0
 + import {
 +  BarCharts,
 +  LineCharts,
@@ -261,16 +305,12 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-### 4.在 ArkTs 侧引入 ChartsWrapperPackage
+### 3.5. 在 ArkTs 侧引入 ChartsWrapperPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
-  // 0.6.0
-+ import {ChartsWrapperPackage} from '@react-native-oh-tpl/react-native-charts-wrapper/ts';
-
-  // 0.7.0
 + import {ChartsWrapperPackage} from '@react-native-ohos/react-native-charts-wrapper/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -280,8 +320,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5.运行
+### 3.6. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -293,18 +334,19 @@ ohpm install
 ```
 
 然后编译、运行即可。
-## 约束与限制
+## 4. 约束与限制
 
-### 兼容性
+### 4.1. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
 在以下版本验证通过：
 
-1. RNOH：0.72.96; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 属性
+## 5. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -706,9 +748,9 @@ ohpm install
 | ----- | ----------- | ------ | -------- | ----------- | ----------------- |
 | value | 数据        | number | Yes      | iOS/Android | Yes               |
 
-## 遗留问题
+## 6. 遗留问题
 
-## 其他
+## 7. 其他
 - 图例的maxSizePercent最大百分比属性在Android和iOS不生效， HarmonyOS与Android,iOS表现一致。[原库 issue](https://github.com/wuxudong/react-native-charts-wrapper/issues/995)
 - 图例的custom属性，设置后会覆盖原有的图例，但自定义图例也不显示在Android和iOS中，属性不生效， HarmonyOS与Android,iOS表现一致。[原库 issue](https://github.com/wuxudong/react-native-charts-wrapper/issues/996)
 - logEnabled 会开启安卓特有的日志logcat和 highlights属性在Android和iOS不生效， HarmonyOS与Android,iOS表现一致。[原库 issue](https://github.com/wuxudong/react-native-charts-wrapper/issues/998)
@@ -718,6 +760,6 @@ ohpm install
 - valueFormatter格式化数据属性在Android和iOS不生效， HarmonyOS与Android,iOS表现一致。[原库 issue](https://github.com/wuxudong/react-native-charts-wrapper/issues/935)
 - chartBackgroundColor图表背景颜色在原库中不生效，在原库中网格背景颜色与图表背景颜色设置的内容一样，则已不支持图表背景 HarmonyOS与Android,iOS表现一致。[原库 issue](https://github.com/wuxudong/react-native-charts-wrapper/issues/1001)
 - Legend中的text与data中label效果相同，原库中已不支持该属性。HarmonyOS与Android，ios表现一致。[原库 issue](https://github.com/wuxudong/react-native-charts-wrapper/issues/1003)
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://mitlicense.org/) ，请自由地享受和参与开源。
