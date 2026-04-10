@@ -136,8 +136,8 @@ Method 2: Directly link to the source code.
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 ### 3. Configuring CMakeLists and Introducing SpinKitPackage
-
-> If you are using version <= 1.5.1-0.0.2, please skip this chapter.
+<details>
+    <summary>If you are using React Native framework version 0.72 and the version is >=1.5.3, you need to configure CMakeLists and import the SpinKitPackage; other versions can skip this chapter.</summary>
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -195,6 +195,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+</details>
 
 ### 4. Introducing SpinKitView Component to ArkTS
 
