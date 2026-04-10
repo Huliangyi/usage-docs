@@ -38,6 +38,7 @@ The following code shows the basic use scenario of the repository:
 > [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
+import { StyleSheet } from 'react-native';
 import { BarChart } from "react-native-charts-wrapper";
 const BarChartDemo = () => {
   const data = [
@@ -65,6 +66,12 @@ const BarChartDemo = () => {
     />
   );
 };
+const styles = StyleSheet.create({
+  chart: {
+    flex: 1,
+    height: 400,
+  },
+});
 export default BarChartDemo;
 ```
 

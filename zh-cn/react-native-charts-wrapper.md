@@ -38,6 +38,7 @@ yarn add @react-native-ohos/react-native-charts-wrapper
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
+import { StyleSheet } from 'react-native';
 import { BarChart } from "react-native-charts-wrapper";
 const BarChartDemo = () => {
   const data = [
@@ -65,6 +66,12 @@ const BarChartDemo = () => {
     />
   );
 };
+const styles = StyleSheet.create({
+  chart: {
+    flex: 1,
+    height: 400,
+  },
+});
 export default BarChartDemo;
 ```
 
