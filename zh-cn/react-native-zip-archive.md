@@ -535,7 +535,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+#include "generated/ZipArchivePackage.h"
++#include "ZipArchivePackage.h"
 
 using namespace rnoh;
 

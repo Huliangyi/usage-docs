@@ -524,7 +524,7 @@ open `entry/src/main/cpp/PackageProvider.cpp` and add：
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+#include "generated/ZipArchivePackage.h"
++#include "ZipArchivePackage.h"
 
 using namespace rnoh;
 
