@@ -159,7 +159,9 @@ Method 2: Directly link to the source code.
 
 ### 3.Configuring CMakeLists and Introducing CallKeepPackage
 
-> If you are using version <= 4.3.14-0.0.1, please skip this chapter.
+<details>
+    <summary>If you are using React Native framework version 0.72 and the version is >=4.3.15, you need to configure CMakeLists and import the CallKeepPackage; other versions can skip this chapter.</summary>
+
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -204,7 +206,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 +        std::make_shared<CallKeepPackage>(ctx)
 }
 ```
-
+</details>
 
 ### 4.Introducing RNCallKeepPackage to ArkTS
 
