@@ -40,77 +40,96 @@ The following code shows the basic use scenario of the repository:
 
 > [!TIP] The name of the imported repository remains unchanged.
 
-1、Select from gallery
 ```
+import React, {Component} from 'react';
+import {
+  Alert,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 
-...
+export class ImageCropPickerDemo extends Component {
+  constructor(props: {}) {
+    super(props);
+    this.state = {
+      image: null,
+      images: null,
+    };
+  }
 
-//Call single image picker with cropping
-ImagePicker.openPicker({
-  width: 300,
-  height: 400,
-  cropping: true,
-}).then((image) => {
-  console.log(image);
-});
+  pickSingleWithCamera(
+    cropping: boolean,
+    mediaType: 'photo' | 'video' = 'photo',
+  ) {
+    ImagePicker.openCamera({
+      cropping: cropping,
+      width: 500,
+      height: 500,
+      includeExif: true,
+      mediaType,
+    })
+      .then(image => {
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
 
-...
-
-//Call multiple image picker
-ImagePicker.openPicker({
-  multiple: true,
-}).then((images) => {
-  console.log(images);
-});
-
-...
-
-//Select video only from gallery
-ImagePicker.openPicker({
-  mediaType: "video",
-}).then((video) => {
-  console.log(video);
-});
-```
-2、Select from camera
-
-```
-import ImagePicker from 'react-native-image-crop-picker';
-
-...
-
-//Image
-ImagePicker.openCamera({
-  width: 300,
-  height: 400,
-  cropping: true,
-}).then((image) => {
-  console.log(image);
-});
-
-...
-
-//Video
-ImagePicker.openCamera({
-  mediaType: "video",
-}).then((image) => {
-  console.log(image);
-});
-
-```
-3、Crop picture
-```
-import ImagePicker from 'react-native-image-crop-picker';
-
-...
-
-ImagePicker.openCropper({
-  path: "my-file-path.jpg",
-  width: 300,
-  height: 400,
-}).then((image) => {
-  console.log(image);
+  renderImage(image) {
+    return (
+      <Image
+        style={{width: 300, height: 300, resizeMode: 'contain'}}
+        source={image}
+      />
+    );
+  }
+  render() {
+    return (
+      <View style={styles.container}>
+        <ScrollView>
+          {this.state.image ? this.renderImage(this.state.image) : null}
+          {this.state.images
+            ? this.state.images.map(i => (
+                <View key={i.uri}>{this.renderImage(i)}</View>
+              ))
+            : null}
+        </ScrollView>
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Image With Camera</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+}
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  button: {
+    backgroundColor: 'blue',
+    marginBottom: 10,
+  },
+  text: {
+    color: 'white',
+    fontSize: 20,
+    textAlign: 'center',
+  },
 });
 
 ```
