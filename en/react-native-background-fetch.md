@@ -1,43 +1,33 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-background-fetch</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/transistorsoft/react-native-background-fetch">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20|%20expo%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/transistorsoft/react-native-background-fetch/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-background-fetch)
+This project is based on [react-native-background-fetch](https://github.com/transistorsoft/react-native-background-fetch).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-background-fetch`.The version correspondence details are as follows：
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-background-fetch | ~ 4.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.82.* | Yes | API12+ | 4.2.8 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-fetch) | 
+| @react-native-ohos/react-native-background-fetch | ~ 4.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.77.* | No | API12+ | 4.2.8 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-fetch) | 
+| @react-native-ohos/react-native-background-fetch | ~ 4.2.6    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.72.* | Yes | API12+ | 4.2.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-background-fetch) | 
+| @react-native-oh-tpl/react-native-background-fetch | <= 4.2.5-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-background-fetch/releases) | 0.72.* | No | API12+ | 4.2.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-background-fetch) | 
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 4.2.5-0.0.2@deprecated      | [@react-native-oh-tpl/react-native-background-fetch Releases(deprecated)](https://github.com/react-native-oh-library/react-native-background-fetch/releases) | 0.72       |
-| 4.2.6      | [@react-native-ohos/react-native-background-fetch Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.72       |
-| 4.3.0      | [@react-native-ohos/react-native-background-fetch Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-background-fetch/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-background-fetch
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/react-native-background-fetch
@@ -204,27 +194,29 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
+## 2. Link
 
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~4.4.0                               |  Yes                  |  0.82                |
 | ~4.3.0                               |  No                   |  0.77                |
 | ~4.2.6                               |  Yes                  |  0.72                |
 | <= 4.2.5-0.0.2@deprecated            |  No                   |  0.72                |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
@@ -235,9 +227,12 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -265,52 +260,29 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### Configure CMakeLists and import RNBackgroundFetchPackage
+### 2.3. Configure CMakeLists and Introducing RNBackgroundFetchPackage
 
 > If you are using version <= 4.2.5-0.0.2, please skip this chapter.
 
 open `entry/src/main/cpp/CMakeLists.txt`，add：
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-background-fetch/src/main/cpp" ./background_fetch)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_background_fetch)
 # RNOH_END: manual_package_linking_2
 ```
 
-open `entry/src/main/cpp/PackageProvider.cpp`，add：
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
 #include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
 + #include "RNBackgroundFetchPackage.h"
 
 using namespace rnoh;
@@ -318,12 +290,13 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx)
 {
     return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
 +     std::make_shared<RNBackgroundFetchPackage>(ctx)
     };
 }
 ```
 
-### Introducing RNBackgroundFetchPackage to ArkTS
+### 2.4. Introducing RNBackgroundFetchPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -341,11 +314,11 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Necessary configuration items
+### 2.5. Necessary configuration items
 
 > [!TIP] The content of this module cannot be automatically generated by autolink and must always be manually configured.
 
-### Introducing RNBackgroundFetchExtensionAbility to ArkTS(This module always requires manual configuration)
+#### 2.5.1. Introducing RNBackgroundFetchExtensionAbility to ArkTS(This module always requires manual configuration)
 
 1. Open'entry/src/main/ets', create a new directory and ArkTS file, and create a new directory and name it WorkSchedulerExtension. In the WorkSchedulerExtension directory, create an ArkTS file and name it WorkSchedulerExtension.ets to implement the delayed task callback interface.
 
@@ -380,7 +353,7 @@ export default class MyWorkSchedulerExtensionAbility extends RNBackgroundFetchEx
 }
 ```
 
-## Running
+## 2.6 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -393,36 +366,37 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
-
-### BackgroundFetch
+## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name         | Description                                                                                                                                 | Type     | Params | Required | Platform | HarmonyOS Support |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------ | -------- | -------- | ----------------- |
-| configure    | Initial configuration of BackgroundFetch, including config-options and Fetch-callback. The [[start]] method will automatically be executed. | Function | no     | yes      | all      | partially         |
-| scheduleTask | Add an extra fetch event listener in addition to the one initially provided to [[configure]].                                               | Function | no     | no       | all      | partially         |
-| start        | Start subscribing to fetch events.                                                                                                          | Function | no     | no       | all      | yes               |
-| stop         | Stop subscribing to fetch events.                                                                                                           | Function | no     | no       | all      | yes               |
-| finish       | You must execute [[finish]] within your fetch-callback to signal completion of your task.                                                   | Function | no     | no       | all      | yes               |
-| status       | Query the BackgroundFetch API status                                                                                                        | Function | no     | no       | all      | yes               |
+**BackgroundFetch**
 
-### BackgroundFetch.configure()
+| Name         | Description                                                                                                                                 | Type     | Required | Platform | HarmonyOS Support |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
+| configure    | Initial configuration of BackgroundFetch, including config-options and Fetch-callback. The [[start]] method will automatically be executed. | Function | yes      | all      | partially         |
+| scheduleTask | Add an extra fetch event listener in addition to the one initially provided to [[configure]].                                               | Function | no       | all      | partially         |
+| start        | Start subscribing to fetch events.                                                                                                          | Function | no       | all      | yes               |
+| stop         | Stop subscribing to fetch events.                                                                                                           | Function | no       | all      | yes               |
+| finish       | You must execute [[finish]] within your fetch-callback to signal completion of your task.                                                   | Function | no       | all      | yes               |
+| status       | Query the BackgroundFetch API status                                                                                                        | Function | no       | all      | yes               |
+
+> [!NOTE] This table lists all interfaces. For detailed parameter descriptions, please refer to the sections below.
+
+**BackgroundFetch.configure()**
 
 ```js
 BackgroundFetch.configure(config: BackgroundFetchConfig, onEvent: (taskId:string) => void, onTimeout?:(taskId:string) => void): Promise<BackgroundFetchStatus>;
@@ -435,13 +409,13 @@ BackgroundFetch.configure(config: BackgroundFetchConfig, onEvent: (taskId:string
 | `BackgroundFetchConfig.startOnBoot`           | [Android only] Set true to initiate background-fetch events when the device is rebooted. Defaults to false.                                                                                                  | `boolean`     | no       | Android  | no                |
 | `BackgroundFetchConfig.enableHeadless`        | [Android only] Set true to enable Headless mechanism for handling fetch events after app termination.                                                                                                        | `boolean`     | no       | Android  | no                |
 | `BackgroundFetchConfig.forceAlarmManager`     | [Android only] By default, the plugin will use Android's JobScheduler when possible. The JobScheduler API prioritizes for battery-life, throttling task-execution based upon device usage and battery level. | `boolean`     | no       | Android  | no                |
-| `BackgroundFetchConfig.requiredNetworkType`   | [Android only] Set detailed description of the kind of network your job requires.                                                                                                                            | `NetworkType` | no       | Android  | partially         |
+| `BackgroundFetchConfig.requiredNetworkType`   | [Android only] Set detailed description of the kind of network your job requires.                                                                                                                            | `NetworkType` | no       | Android  | partially (NETWORK_TYPE_ANY, NETWORK_TYPE_CELLULAR, NETWORK_TYPE_UNMETERED)         |
 | `BackgroundFetchConfig.requiresBatteryNotLow` | [Android only] Specify that to run this job, the device's battery level must not be low.                                                                                                                     | `boolean`     | no       | Android  | yes               |
 | `BackgroundFetchConfig.requiresStorageNotLow` | [Android only] Specify that to run this job, the device's available storage must not be low.                                                                                                                 | `boolean`     | no       | Android  | yes               |
 | `BackgroundFetchConfig.requiresCharging`      | [Android only] Specify that to run this job, the device must be charging (or be a non-battery-powered device connected to permanent power, such as Android TV devices).                                      | `boolean`     | no       | Android  | yes               |
 | `BackgroundFetchConfig.requiresDeviceIdle`    | [Android only] When set true, ensure that this job will not run if the device is in active use.                                                                                                              | `boolean`     | no       | Android  | yes               |
 
-### BackgroundFetch.scheduleTask()
+**BackgroundFetch.scheduleTask()**
 
 ```js
 BackgroundFetch.scheduleTask(config: TaskConfig): Promise<boolean>;
@@ -457,13 +431,13 @@ BackgroundFetch.scheduleTask(config: TaskConfig): Promise<boolean>;
 | `TaskConfig.startOnBoot`                 | [Android only] Set true to initiate background-fetch events when the device is rebooted. Defaults to false.                                                                                                  | `boolean`     | no       | Android  | no                |
 | `TaskConfig.enableHeadless`              | [Android only] Set true to enable Headless mechanism for handling fetch events after app termination.                                                                                                        | `boolean`     | no       | Android  | no                |
 | `TaskConfig.forceAlarmManager`           | [Android only] By default, the plugin will use Android's JobScheduler when possible. The JobScheduler API prioritizes for battery-life, throttling task-execution based upon device usage and battery level. | `boolean`     | no       | Android  | no                |
-| `TaskConfig.requiredNetworkType`         | [Android only] Set detailed description of the kind of network your job requires.                                                                                                                            | `NetworkType` | no       | Android  | partially         |
+| `TaskConfig.requiredNetworkType`         | [Android only] Set detailed description of the kind of network your job requires.                                                                                                                            | `NetworkType` | no       | Android  | partially (NETWORK_TYPE_ANY, NETWORK_TYPE_CELLULAR, NETWORK_TYPE_UNMETERED)         |
 | `TaskConfig.requiresBatteryNotLow`       | [Android only] Specify that to run this job, the device's battery level must not be low.                                                                                                                     | `boolean`     | no       | Android  | yes               |
 | `TaskConfig.requiresStorageNotLow`       | [Android only] Specify that to run this job, the device's available storage must not be low.                                                                                                                 | `boolean`     | no       | Android  | yes               |
 | `TaskConfig.requiresCharging`            | [Android only] Specify that to run this job, the device must be charging (or be a non-battery-powered device connected to permanent power, such as Android TV devices).                                      | `boolean`     | no       | Android  | yes               |
 | `TaskConfig.requiresDeviceIdle`          | [Android only] When set true, ensure that this job will not run if the device is in active use.                                                                                                              | `boolean`     | no       | Android  | yes               |
 
-### BackgroundFetch.stop()
+**BackgroundFetch.stop()**
 
 ```js
 BackgroundFetch.stop(taskId?: string): Promise<boolean>;
@@ -473,7 +447,7 @@ BackgroundFetch.stop(taskId?: string): Promise<boolean>;
 | -------- | --------------------- | -------- | -------- | -------- | ----------------- |
 | `taskId` | The name of the task. | `string` | no       | all      | yes               |
 
-### BackgroundFetch.finish()
+**BackgroundFetch.finish()**
 
 ```js
 BackgroundFetch.finish(taskId: string): void;
@@ -483,7 +457,7 @@ BackgroundFetch.finish(taskId: string): void;
 | -------- | --------------------- | -------- | -------- | -------- | ----------------- |
 | `taskId` | The name of the task. | `string` | yes      | all      | yes               |
 
-### BackgroundFetch.status()
+**BackgroundFetch.status()**
 
 ```js
 BackgroundFetch.status(callback?: (status: BackgroundFetchStatus) => void): Promise<BackgroundFetchStatus>;
@@ -493,7 +467,7 @@ BackgroundFetch.status(callback?: (status: BackgroundFetchStatus) => void): Prom
 | ---------- | ------------------------------------- | ---------- | -------- | -------- | ----------------- |
 | `callback` | Query the BackgroundFetch API status. | `Function` | no       | all      | yes               |
 
-### BackgroundFetchStatus
+**BackgroundFetchStatus**
 
 | Name                                      | Description                                                                                                                                                                   | Type                    | Required | Platform | HarmonyOS Support |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------- | -------- | ----------------- |
@@ -501,17 +475,17 @@ BackgroundFetch.status(callback?: (status: BackgroundFetchStatus) => void): Prom
 | `BackgroundFetchStatus.STATUS_DENIED`     | The user explicitly disabled background behavior for this app or for the whole system.                                                                                        | `BackgroundFetchStatus` | yes      | iOS      | no                |
 | `BackgroundFetchStatus.STATUS_AVAILABLE`  | Background fetch is available and enabled.                                                                                                                                    | `BackgroundFetchStatus` | yes      | all      | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-- [ ] configure 接口部分参数不支持 harmonyOS。[issue#2](https://github.com/react-native-oh-library/react-native-background-fetch/issues/2)
-- [ ] scheduleTask 接口部分参数不支持 harmonyOS。[issue#4](https://github.com/react-native-oh-library/react-native-background-fetch/issues/4)
+- [ ] Some parameters of the configure interface do not support HarmonyOS: [issue#2](https://github.com/react-native-oh-library/react-native-background-fetch/issues/2)
+- [ ] Some parameters of the scheduleTask interface do not support HarmonyOS: [issue#4](https://github.com/react-native-oh-library/react-native-background-fetch/issues/4)
 
-## Others
+## 6. Others
 
-- iOS 可能需要数天的时间才能启动机器学习算法并开始触发常规事件。同时，您应该定期将应用程序带到前台，以使用用户的行为训练 iOS 机器学习算法。之后 iOS 才会定期执行任务。
-- Android 中，不需要机器算法介入，configure 函数可以每 15 分钟调用一次，scheduleTask 可以最低每隔 1 分钟调用一次。
-- HarmonyOS 中，系统会根据内存、功耗、设备温度、用户使用习惯等统一调度，如当系统内存资源不足或温度达到一定挡位时，系统将延迟调度该任务。假如你设置 20 分钟后执行，第一次任务不一定是 20 分钟就会执行，有可能十几分钟就执行了，往后的任务得起码 2 小时以后才会执行，更多详情请查看下面的链接内容。https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/work-scheduler-V5
+- On iOS, it may take several days for the machine learning algorithm to start and begin triggering regular events. Meanwhile, you should regularly bring the app to the foreground to train the iOS machine learning algorithm with user behavior. Only then will iOS execute tasks regularly.
+- On Android, no machine learning algorithm is involved; the configure function can be called every 15 minutes, and scheduleTask can be called every 1 minute at minimum.
+- On HarmonyOS, the system schedules tasks uniformly based on factors such as memory, power consumption, device temperature, and user usage habits. For example, if system memory resources are insufficient or the temperature reaches a certain level, the system will delay scheduling the task. If you set it to execute after 20 minutes, the first task may not execute exactly at 20 minutes—it could execute in around a dozen minutes, and subsequent tasks will only execute after at least 2 hours. For more details, please refer to the link below: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/work-scheduler-V5
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/transistorsoft/react-native-background-fetch/blob/master/LICENSE).

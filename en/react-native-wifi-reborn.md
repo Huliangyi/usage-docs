@@ -1,30 +1,32 @@
-> Template Version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-wifi-reborn</code> </h1>
 </p>
 
-This project is based on [react-native-wifi-reborn](https://github.com/JuanSeBestia/react-native-wifi-reborn)
+This project is based on [react-native-wifi-reborn](https://github.com/JuanSeBestia/react-native-wifi-reborn).
 
-| Third-Party Library Version | Release Information                                              | Supported RN Version |
-| --------------------------- | --------------------------------------------------------------- | -------------------- |
-| 0.6.1                       | [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.72                 |
-| 0.7.0                       | [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.77                 |
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-wifi-reborn`, The version correspondence details are as follows:
 
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-wifi-reborn | ~ 4.14.0 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.82.* | Yes | API12+ | 4.13.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-wifi-reborn) |
+| @react-native-ohos/react-native-wifi-reborn | ~ 4.13.7 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.77.* | No | API12+ | 4.13.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-wifi-reborn) |
+| @react-native-ohos/react-native-wifi-reborn | ~ 4.13.7 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn) | 0.72.* | No | API12+ | 4.13.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-wifi-reborn) |
 
-## Installation and Usage
+## 1. Installation and Usage
 
-Navigate to the project directory and enter the following command:
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
-#### npm
+#### **npm**
 
 ```bash
 npm install @react-native-ohos/react-native-wifi-reborn
 ```
 
-#### yarn
+#### **yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-wifi-reborn
@@ -32,11 +34,11 @@ yarn add @react-native-ohos/react-native-wifi-reborn
 
 <!-- tabs:end -->
 
-The following code demonstrates the basic usage scenarios of this library:
+The following code shows the basic use scenario of the repository:
 
-> [!WARNING] The library name used in the import remains unchanged.
+> [!WARNING] The name of the imported repository remains unchanged.
 
-> [!TIP] # The demo uses third-party library permissions: [react-native-permissions](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-permissions.md)
+> [!TIP] The demo uses third-party library permissions: [react-native-permissions](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-permissions.md)
 
 ### wifi-reborn example
 
@@ -199,13 +201,13 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="Connection">
                     <TestCase title="connectToProtectedSSID">
                         <View style={styles.testCaseContent}>
-                            <Description text="Connect to a protected SSID" />
+                            <Description text="Connect to a protected SSID." />
                             <CustomButton
                                 title="connectToProtectedSSID"
                                 onPress={() => {
                                     addLog(`Connecting to ${ssid}...`);
                                     if (password.length < 8) {
-                                        Alert.alert('Password must be greater than 8 characters')
+                                        Alert.alert('Password must be at least 8 characters')
                                         return
                                     } else {
                                         WifiManager.connectToProtectedSSID(ssid, password, false, false)
@@ -223,7 +225,7 @@ export const TurboLogDemoTest = () => {
                 <TestSuite name="Disconnect">
                     <TestCase title="disconnect">
                         <View style={styles.testCaseContent}>
-                            <Description text="Disconnect the currently connected WiFi network." />
+                            <Description text="Disconnect from the current WiFi network." />
                             <CustomButton
                                 title="Disconnect"
                                 color={COLORS.error}
@@ -377,36 +379,49 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Manual Link
 
-This step provides guidance for manually configuring native dependencies.
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|------------------|-----------|
+| ~ 4.14.0                             | Yes              | 0.82      |
+| ~ 4.13.7                             | No               | 0.77      |
+| ~ 4.13.7                             | No               | 0.72      |
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in your project.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-### 1. Add the `overrides` field to the `oh-package.json` file in the root directory of the project.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
+
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
     "@rnoh/react-native-openharmony" : "./react_native_openharmony"
   }
-  ...
 }
 ```
 
-### 2. Introduce Native Code
+### 2.2 Introducing Native Code
 
-Currently, there are two methods:
+Currently, two methods are available:
 
-1. Import via har package (this method will be deprecated after the IDE improves related features; currently, it is the preferred method);
-2. Directly link the source code.
+- Use the HAR file.
+- Directly link to the source code.
 
-Method 1: Import via har package (Recommended)
+Method 1 (recommended): Use the HAR file.
 
-> [!TIP] The har package is located in the `harmony` folder under the third-party library installation path.
+> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
-Open `entry/oh-package.json5` and add the following dependencies.
+Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
@@ -415,22 +430,22 @@ Open `entry/oh-package.json5` and add the following dependencies.
   }
 ```
 
-Click the `sync` button in the top right corner
+Click the `sync` button in the upper right corner.
 
-Or execute in the terminal:
+Alternatively, run the following instruction on the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Method 2: Directly link the source code
+Method 2: Directly link to the source code.
 
-> [!TIP] If you need to use direct source code linking, refer to [Direct Source Code Linking Instructions](/zh-cn/link-source-code.md)
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configure CMakeLists and introduce turbo_log
+### 2.3 Configuring CMakeLists and Introducing WifiRebornPackage
 
-Open `entry/src/main/cpp/CMakeLists.txt` and add:
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
 include(FetchContent)
@@ -451,7 +466,7 @@ set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
 set(LOG_VERBOSITY_LEVEL 1)
 set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
 set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+set(WITH_HITRACE_SYSTRACE 1)
 add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 
@@ -461,7 +476,7 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-wifi-reborn/src/main/cpp" ./wifi_reborn)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp") # this line is needed by codegen v1
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
@@ -474,9 +489,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 # RNOH_END: manual_package_linking_2
 ```
 
-Import the TurboLogPackage on the ArkTS side
-
-open `entry/src/main/cpp/PackageProvider.cpp`，add：
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -495,9 +508,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Import the WifiRebornPackage component on the ArkTS side.
+### 2.4 Introducing WifiRebornPackage Component to ArkTS
 
-open `entry/src/main/ets/RNPackagesFactory.ets`，add：
+Find `entry/src/main/ets/RNPackagesFactory.ets`, and add:
 
 ```diff
 ...
@@ -506,42 +519,46 @@ import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/t
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 return [
-+    new WifiRebornPackage(ctx)
++    new WifiRebornPackage (ctx)
   ];
  }
 ...
-...
 ```
 
-### 5. Run
+</details>
 
-Click the `sync` button in the top right corner.
+### 2.5 Running
 
-Or execute the following in the terminal:
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Then compile and run.
+Then build and run the code.
 
-## Constraints and Limitations
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
-The content of this document has been verified with the following versions:
+Check the release version information in the release address of the third-party library: [@react-native-ohos/react-native-wifi-reborn Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-wifi-reborn)
+
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.90; SDK: HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM: NEXT.0.0.105;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
-### Permission requirements
+### 3.2 Permission Requirements
 
-Among the following permissions, there is a 'system_masic' permission, while the default application permission is' normal ', which can only be used at the' normal 'level. Therefore, when installing the HAP package, an error may occur * * 9568289 * *, please refer to the [document]( https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/bm-tool-V5#ZH -CN_TOPIC_0000001884757326__%E5%AE%89%E8%A3%85hap%E6%97%B6%E6%8F%90%E7%A4%BAcode9568289-error-install-failed-due-to-grant-request-permissions-failed)  Change the application level to 'system_masic'`
+The following permissions include `system_basic` level permissions. The default application permission level is `normal`, which only allows `normal` level permissions. Therefore, error **9568289** may occur when installing the hap package. Please refer to the [documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/bm-tool-V5#ZH-CN_TOPIC_0000001884757326__%E5%AE%89%E8%A3%85hap%E6%97%B6%E6%8F%90%E7%A4%BAcode9568289-error-install-failed-due-to-grant-request-permissions-failed) to modify the application level to `system_basic`.
 
-#### Add permissions to module.json5 in the entry directory
+#### Add permissions in module.json5 under entry directory
 
-Open 'entry/src/main/module. json5' and add:
+Open `entry/src/main/module.json5`, add:
 
 ```diff
 ...
@@ -581,9 +598,9 @@ Open 'entry/src/main/module. json5' and add:
 		],
 ```
 
-#### Add the reason for applying for the above permissions in the entry directory
+#### Add reasons for applying for the above permissions under the entry directory
 
-Open 'entry/src/main/resources/base/element/string. json' and add:
+Open `entry/src/main/resources/base/element/string.json`, add:
 
 ```diff
 ...
@@ -591,25 +608,25 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
   "string": [
     {
       "name": "wifi_info_reason",
-      "value": "Need to obtain WiFi information to display the current network status of the connection"
+      "value": "Required to obtain WiFi information to display the current network status"
     },
     {
       "name": "wifi_set_reason",
-      "value": "Need to configure WiFi network to connect to the specified wireless network"
+      "value": "Required to configure WiFi networks to connect to specified wireless networks"
     },
     {
       "name": "location_reason",
-      "value": "Location permission is required to scan nearby WiFi networks (system requirement)"
+      "value": "Required location permission to scan nearby WiFi networks (system requirement)"
     },
     {
       "name": "location_approx_reason",
-      "value": "Need approximate location permission to scan WiFi networks"
+      "value": "Required approximate location permission to scan WiFi networks"
     }
   ]
 }
 ```
 
-## Attributes
+## 4. Properties
 
 > [!TIP] The "Platform" column indicates the platforms supported by the original third-party library.
 
@@ -643,17 +660,12 @@ Open 'entry/src/main/resources/base/element/string. json' and add:
 | forceWifiUsage | Force the current application's network requests to go through the WIFI channel that the device is already connected to, ignoring mobile data     | function | no       | Android | yes               |
 | forceWifiUsageWithOptions | Force the current application's network requests to go through the WIFI channel that the device is already connected to, ignoring mobile data (which can be passed into the configuration object)     | function | no       | Android | yes               |
 
-## Static method
+## 5. Others
 
-## outstanding issues
+The methods connectToProtectedSSIDOnce and connectToProtectedSSIDPrefixOnce cannot be implemented. These two methods are specifically designed for the iOS platform. On iOS systems, the NEHotspotConfigurationManager is used with the joinOnce parameter to implement one-time connection functionality, which is not supported on the HarmonyOS side.
+setEnabled on HarmonyOS only supports jumping to WiFi settings page.
+For connectToProtectSSID, connectToProtectedWifiSSID, connectToProtectedSSIDPrefix, when the parameter isWEP is true, there will be a prompt message indicating it is not supported.
 
-## other
+## 6. License
 
-•The connectToProtectdSSIDOnce and connectToProtectdSSIDPriorityOnce methods cannot be implemented. These two methods are specifically designed for the iOS platform and use the NEHotspotConfiguring Manager to pass the joinOnce parameter in the iOS system to achieve one-time connection functionality. However, HarmonyOS does not support this feature.<br>
-•setEnabled HarmonyOS only supports jumping to the Wi-Fi settings page<br>
-•connectToProtectSSID,connectToProtectedWifiSSID,connectToProtectedSSIDPrefix,Setting the isWEP parameter to true returns an unsupported prompt message.<br>
-
-## open source license
-
-This project is based on [The MIT License (MIT)]（ https://github.com/JuanSeBestia/react-native-wifi-reborn/blob/master/LICENSE ）Please enjoy and participate freely in open source.
-
+This project is licensed under [The MIT License (MIT)](https://github.com/JuanSeBestia/react-native-wifi-reborn/blob/master/LICENSE).

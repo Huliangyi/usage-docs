@@ -1,28 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> @react-native-community/geolocation</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/michalchudziak/react-native-geolocation">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/michalchudziak/react-native-geolocation/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License"/>
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-geolocation/tree/sig)
+This project is based on [@react-native-community/geolocation](https://github.com/michalchudziak/react-native-geolocation).
+
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/geolocation`, The version correspondence details are as follows:
+
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/geolocation | ~ 3.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.82.* | Yes | API12+ | 3.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) | 
+| @react-native-ohos/geolocation | ~ 3.4.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.77.* | NO | API12+ | 3.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) |
+| @react-native-ohos/geolocation | ~ 3.1.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.72.* | Yes | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) |
+| @react-native-oh-tpl/react-native-geolocation | <= 3.1.0-0.0.7@deprecated    | [Github Releases](https://github.com/react-native-oh-library/react-native-geolocation/releases) | 0.72.* | NO | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-geolocation) |
 
 ## Installation and Usage
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 3.1.0-0.0.7@deprecated     | [@react-native-oh-tpl/react-native-geolocation Releases(deprecated)](https://github.com/react-native-oh-library/react-native-geolocation/releases) | 0.72       |
-| 3.1.1                | [@react-native-ohos/react-native-geolocation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.72       |
-| 3.4.1                | [@react-native-ohos/react-native-geolocation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -72,6 +65,7 @@ export function GeolocationDemo(): JSX.Element {
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~3.5.0                              |  Yes              |  0.82     |
 | ~3.4.1                              |  No              |  0.77     |
 | ~3.1.1                              |  Yes             |  0.72     |
 | <= 3.1.0-0.0.7@deprecated            |  No              |  0.72     |
@@ -226,6 +220,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 
 ### Permission Requirements

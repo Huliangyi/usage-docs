@@ -1,35 +1,23 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-marker</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/JimmyDaddy/react-native-image-marker">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/JimmyDaddy/react-native-image-marker/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
+本项目基于 [react-native-image-marker](https://github.com/JimmyDaddy/react-native-image-marker) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-image-marker)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-image-marker。 版本所属关系如下：
 
-## 安装与使用
+| 三方库名称                                         | 三方库版本                     | 发布信息     | 支持RN版本    | Autolink | 编译API版本     | 社区基线版本 | npm地址                                                                                      |
+|-----------------------------------------------|---------------------------| ------------------------------ | ------------- |----------|------------------------ |--------|--------------------------------------------------------------------------------------------|
+| @react-native-ohos/react-native-image-marker  | ~ 1.4.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-marker/releases) | 0.82.* | 是        | API12+ | 1.2.6  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-marker)  | 
+| @react-native-ohos/react-native-image-marker   | ~ 1.3.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-marker/releases) | 0.77.* | 否        | API12+ | 1.2.6  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-marker)   | 
+| @react-native-ohos/react-native-image-marker   | ~ 1.2.7                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-marker/releases) | 0.72.* | 是        | API12+ | 1.2.6  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-marker)   | 
+| @react-native-oh-tpl/react-native-image-marker | <= 1.2.6-0.0.9@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-marker/releases) | 0.72.* | 否        | API12+ | 1.2.6  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-marker) | 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 1.2.6-0.0.9@deprecated | [@react-native-oh-tpl/react-native-image-marker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-marker/releases) | 0.72         |
-| 1.2.7             | [@react-native-ohos/react-native-image-marker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-marker/releases)   | 0.72       |
-| 1.3.0             | [@react-native-ohos/react-native-image-marker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-marker/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1.  安装与使用
 
 进入到工程目录并输入以下命令：
-
-
 
 <!-- tabs:start -->
 
@@ -194,17 +182,14 @@ export const ImageMarkerText = () => {
   });
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                           | 是否支持autolink | RN框架版本 |
-|---------------------------|-----------------|------------|
-| ~1.3.0                    |  No              |  0.77     |
-| ~1.2.7                    |  Yes             |  0.72     |
-| <= 1.2.6-0.0.9@deprecated |  No              |  0.72     |
+|---------------------------|-----------------|--------|
+| ~1.4.0                    |  Yes              | 0.82   |
+| ~1.3.0                    |  No              | 0.77   |
+| ~1.2.7                    |  Yes             | 0.72   |
+| <= 1.2.6-0.0.9@deprecated |  No              | 0.72   |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -258,7 +243,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 RNImageMarkerPackage
+### 3.配置 CMakeLists 和引入 ImageMarkerPackage
 
 > 若使用的是 <= 1.2.6-0.0.9 版本，请跳过本章。
 
@@ -297,13 +282,13 @@ Open `entry/src/main/cpp/PackageProvider.cpp`，and add：
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+ #include "RNImageMarkerPackage.h"
++ #include "ImageMarkerPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-+        std::make_shared<RNImageMarkerPackage>(ctx)
++        std::make_shared<ImageMarkerPackage>(ctx)
 }
 ```
 
@@ -313,12 +298,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 ```diff
   ...
-+ import {ImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
++ import {RNImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+    new ImageMarkerPackage(ctx)
++    new RNImageMarkerPackage(ctx)
   ];
 }
 ```
@@ -338,9 +323,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -349,8 +334,9 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-### 权限要求
+### 3.2 权限要求
 
 如果用到了网络图片，需要在 entry 目录下的 module.json5 中添加网络信息权限
 
@@ -370,8 +356,7 @@ ohpm install
 
 ![alt text](../img/react-natvie-image-marker/fonts.PNG)
 
-
-##  API
+## 4.  API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -535,15 +520,11 @@ extends Padding
 | x      | X轴圆角值     | number / string | no      | iOS/Android | yes               |
 | y      | Y轴圆角值  | number / string  | no      | iOS/Android | yes               |
 
-## 遗留问题
-- [ ] Harmony OS is not support backgroundImage-ImageOptions-alpha feature now: [issue#30](https://github.com/react-native-oh-library/react-native-image-marker/issues/30)
-- [x] Harmony OS is not support font name feature now: [issue#7](https://github.com/react-native-oh-library/react-native-image-marker/issues/7) 
-- [x] Harmony OS is not support font skewX feature  now: [issue#8](https://github.com/react-native-oh-library/react-native-image-marker/issues/8)
-- [x] Harmony OS is not support font italic feature now: [issue#9](https://github.com/react-native-oh-library/react-native-image-marker/issues/9)
+## 5. 遗留问题
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于[The MIT License(MIT)](https://github.com/JimmyDaddy/react-native-image-marker/blob/master/LICENSE) ，请自由地享受和参与开源。
 

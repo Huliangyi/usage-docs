@@ -134,7 +134,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNScreenShotPreventPackage
+### 3. Configuring CMakeLists and Introducing ScreenshotPreventPackage
 
 > If you are using version <= 1.2.1-0.0.2, please skip this chapter.
 
@@ -182,7 +182,7 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNScreenShotPreventPackage.h"
++ #include "ScreenshotPreventPackage.h"
 
 using namespace rnoh;
 
@@ -190,7 +190,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<RNScreenShotPreventPackage>(ctx)
++     std::make_shared<ScreenshotPreventPackage>(ctx)
     };
 }
 ```

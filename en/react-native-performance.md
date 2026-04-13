@@ -3,29 +3,19 @@
 <p align="center">
   <h1 align="center"> <code>react-native-performance</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/oblador/react-native-performance">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/oblador/react-native-performance/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-performance)
+This project is based on [react-native-performance](https://github.com/oblador/react-native-performance).
+
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-performance. The version mapping is as follows:
+
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-performance | ~ 5.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases) | 0.82.* | Yes | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-performance) | 
+| @react-native-ohos/react-native-performance | ~ 5.2.0    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases) | 0.77.* | No | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-performance) | 
+| @react-native-ohos/react-native-performance | ~ 5.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases) | 0.72.* | Yes | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-performance) | 
+| @react-native-oh-tpl/react-native-performance | <=5.1.2-0.0.3@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72.* | No | API12+ | 5.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-performance) | 
 
 ## Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information:
-
-| Third-party Library Version | Release Information                                 | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=5.1.2-0.0.3@deprecated | [@react-native-oh-tpl/react-native-performance Releases(deprecated)](https://github.com/react-native-oh-library/react-native-performance/releases) | 0.72       |
-| 5.1.3      | [@react-native-ohos/react-native-performance Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases)     | 0.72       |
-| 5.2.0      | [@react-native-ohos/react-native-performance Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-performance/releases)     | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -205,17 +195,14 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Use Codegen
+## 2. Link
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
-
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~5.2.0                               |  No                   |  0.77                |
-| ~5.1.3                              |  Yes                  |  0.72                |
-| <= 5.1.2-0.0.3@deprecated            |  No                   |  0.72                |
+|                                  | Is supported autolink | Supported RN Version |
+|--------------------------------------|-----------------|-----------|
+| ~5.3.0                               |  Yes             |  0.82     |
+| ~5.2.0                               |  No             |  0.77     |
+| ~5.1.3                               |  Yes            |  0.72     |
+| <= 5.1.2-0.0.3@deprecated            |  No             |  0.72     |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -225,7 +212,11 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+ 	 
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
@@ -236,7 +227,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -266,23 +257,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Introducing RNPerformancePackage to ArkTS
-
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
-
-```diff
-  ...
-+ import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new RNPerformancePackage(ctx)
-  ];
-}
-```
-
-### 4.Configure CMakeLists and import PerformancePackage
+### 2.3. Configure CMakeLists and import PerformancePackage
 
 > If using version <=5.1.2-0.0.3, please skip this chapter
 
@@ -344,9 +319,24 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
+### 2.4. Introducing RNPerformancePackage to ArkTS
+
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+```diff
+  ...
++ import {RNPerformancePackage} from '@react-native-ohos/react-native-performance/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new RNPerformancePackage(ctx)
+  ];
+}
+```
 </details>
 
-## Running
+## 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -359,18 +349,19 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
-1. To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+### 3.1. Compatibility
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-   Verified in the following versions.
+Verified in the following versions.
 
-   1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-   2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-   3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Performance
+## 4. Performance
 
 Exports the **Performance** object by default.
 
@@ -378,13 +369,13 @@ Exports the **Performance** object by default.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-#### Performance property
+#### 4.1. Performance property
 
 | Name       | Description                                             | Type   | Required | Platform    | HarmonyOS Support |
 | ---------- | ------------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
 | timeOrigin | Returns the high-resolution timestamp used by **Performance** as the performance-related baseline timestamp.| number | no      | IOS/Android | yes               |
 
-#### Performance method
+#### 4.2. Performance method
 
 | Name             | Description                                                                                                                                                                                                                                                                                                                        | Type     | Required | Platform    | HarmonyOS Support |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
@@ -398,7 +389,7 @@ Exports the **Performance** object by default.
 | clearMarks       | Removes the declared marks from the cache. If no parameter is passed, all performance entries with the **entry type** mark are removed from the performance entry cache.                                                                                                                                                                              | function | no      | IOS/Android | yes               |
 | clearMeasures    | Removes the declared measure records from the cache. If no parameter is passed, all performance entities whose **entry type** is **measure** are removed from the performance entry cache.                                                                                                                                                                                        | function | no      | IOS/Android | yes               |
 
-## PerformanceObserver
+## 4.3. PerformanceObserver
 
 Generates a **PerformanceObserver** object based on the specified observer callback, which is called when the performance entry event of the **entry type** registered through **observe()** is recorded.
 
@@ -406,13 +397,13 @@ Generates a **PerformanceObserver** object based on the specified observer callb
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-#### PerformanceObserver method
+#### 4.3.1. PerformanceObserver method
 
 | Name    | Description                                                                                                                           | Type     | Required | Platform    | HarmonyOS Support |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | observe | Specifies the performance entry type for the **PerformanceObserver** object. When a performance entry of a specified type is recorded, the callback of the performance observer object is called.| function | no      | IOS/Android | yes               |
 
-## API
+## 4.4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -422,10 +413,10 @@ Generates a **PerformanceObserver** object based on the specified observer callb
 | ------------------------- | ----------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
 | setResourceLoggingEnabled | Enables resource logging, which is disabled by default and is used only by **fetch** and **XMLHttpRequest**.| function | no      | IOS/Android | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [MIT License](https://github.com/oblador/react-native-performance/blob/master/LICENSE).

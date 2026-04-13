@@ -524,6 +524,9 @@ open `entry/src/main/cpp/PackageProvider.cpp` and add：
 
 ```diff
 #include "RNOH/PackageProvider.h"
+>If the RN framework version is 0.77 and the header file path for versions >=7.1.0 is as follows:
++#include "generated/ZipArchivePackage.h"
+>If the RN framework version is 0.72 and>=6.1.2, the header file path is as follows:
 +#include "ZipArchivePackage.h"
 
 using namespace rnoh;
