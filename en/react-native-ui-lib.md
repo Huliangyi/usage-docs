@@ -15,9 +15,9 @@ The repository for this third-party library has been migrated to Gitcode and sup
 
 ## 1. Installation and Usage
 
-The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-reanimated、@react-native-oh-tpl/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The HarmonyOS implementation of this library depends on the native code from @react-native-ohos/react-native-reanimated、@react-native-ohos/react-native-gesture-handler. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-reanimated docs](/react-native-reanimated.md)、[@react-native-oh-tpl/react-native-gesture-handler docs](/react-native-gesture-handler.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-ohos/react-native-reanimated docs](/react-native-reanimated.md)、[@react-native-ohos/react-native-gesture-handler docs](/react-native-gesture-handler.md) to add it to your project.
 
 The following describes how to introduce dependencies as needed based on the component usage:
 

@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-markdown-renderer</code> </h1>
@@ -12,24 +12,20 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-markdown-renderer)
+This project is based on [react-native-markdown-renderer](https://github.com/mientjan/react-native-markdown-renderer)。
 
-Find the matching version information in the release address of a third-party library:
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-markdown-renderer `, The version correspondence details are as follows:
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 3.2.8      | [@react-native-oh-tpl/react-native-markdown-renderer Releases](https://github.com/react-native-oh-library/react-native-markdown-renderer/releases) | 0.72       |
-| 3.3.0      | [@react-native-ohos/react-native-markdown-renderer Releases]() | 0.77       |
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/react-native-markdown-renderer| ~3.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-markdown-renderer/releases) | 0.77.*  / 0.82.* |No|API12+|3.2.8 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-markdown-renderer)|
+|@react-native-oh-tpl/react-native-markdown-renderer| ~3.2.8 | [Github Releases](https://github.com/react-native-oh-library/react-native-markdown-renderer/releases) | 0.72.*     |No|API12+|3.2.8 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-markdown-renderer)|
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
-## Installation and Usage
 
-Go to the project directory and execute the following instruction:
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 # 0.72
@@ -46,8 +42,6 @@ yarn add @react-native-oh-tpl/react-native-markdown-renderer
 # 0.77
 yarn add @react-native-ohos/react-native-markdown-renderer
 ```
-
-<!-- tabs:end -->
 
 The following code shows the basic use scenario of the repository:
 
@@ -77,25 +71,38 @@ export default class Page extends PureComponent {
 }
 ```
 
-## Constraints
+## 2. Link
 
-### Compatibility
+|                                      | Is supported autolink | Supported RN Versio |
+|--------------------------------------|-----------------|------------|
+| ~3.3.0                          |  No              |  0.77/0.82     |
+| ~3.2.8                           |  No              |  0.72  |
+
+
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+This library is a JS library. There is no need for native configuration. Just install it and use it directly.
+
+## 3. Constraints
+
+### 3.1. Compatibility
 
 This document is verified based on the following versions:
 
 1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
-## Markdown components
+## 4. Markdown components
 
-默认导出 Markdown 组件
+The default export is the Markdown component.
 
-Markdown 组件核心功能就是支持 Markdowm 语法格式的渲染，语法格式为（说明:`copy`为符合 Markdown 语法的字符串）：`<Markdown>{copy}</Markdown>`。
-说明：`copy`为组件支持的满足 Markdown 语法格式的字符串，具体支持的语法格式，详见：[Syntax Support](https://github.com/mientjan/react-native-markdown-renderer/blob/master/README.md)
+The core functionality of the Markdown component is rendering Markdown syntax. Usage format (note: `copy` is a string that conforms to Markdown syntax): `<Markdown>{copy}</Markdown>`.
+Note: `copy` must be a Markdown-formatted string supported by the component. For detailed supported syntax, see: [Syntax Support](https://github.com/mientjan/react-native-markdown-renderer/blob/master/README.md)
 
-### Components Properties
+## 5. Components Properties
 
-Markdown 组件的 Props
+Props of the Markdown component
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -105,48 +112,48 @@ Markdown 组件的 Props
 | ---------- | ------------------------------------------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
 | style      | Overrides the built-in style of the original Markdown component                                  | object   | no       | iOS/Android | yes               |
 | rules      | Rendering rule of the markdowm syntax tag in the Markdown component.                             | function | yes      | iOS/Android | yes               |
-| markdownit | MarkdownIt 类的 md 实例，用于覆盖默认的 MarkdownIt 实例（默认：MarkdownIt({typographer: true})） | object   | yes      | iOS/Android | yes               |
+| markdownit | The `md` instance of the `MarkdownIt` class, used to override the default MarkdownIt instance (default: `MarkdownIt({typographer: true})`) | object   | yes      | iOS/Android | yes               |
 
-## 库相关变量、封装类及工具函数
+## 6. Library Variables, Wrapper Classes, and Utility Functions
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-该库导出了一系列内部定义的常量、封装类及工具函数
+This library exports a series of internally defined constants, wrapper classes, and utility functions.
 
-### 内部定义的常量
+### 6.1. Internally Defined Constants
 
 | Name        | Description            | Type   | Required | Platform    | HarmonyOS Support |
 | ----------- | ---------------------- | ------ | -------- | ----------- | ----------------- |
-| renderRules | 内部定义的渲染规则对象 | object | no       | iOS/Android | yes               |
-| styles      | 内部定义的样式对象     | object | no       | iOS/Android | yes               |
+| renderRules | Internally defined rendering rules object | object | no       | iOS/Android | yes               |
+| styles      | Internally defined style object            | object | no       | iOS/Android | yes               |
 
-### 封装类
+### 6.2. Wrapper Classes
 
 | Name            | Description                           | Type   | Required | Platform    | HarmonyOS Support |
 | --------------- | ------------------------------------- | ------ | -------- | ----------- | ----------------- |
-| AstRenderer     | 内部封装的 AST 抽象树渲染类           | object | no       | iOS/Android | yes               |
-| PluginContainer | 内部定义的 blockPlugin 插件容器类     | object | no       | iOS/Android | yes               |
-| MarkdownIt      | 内部依赖库 markdown-it 默认导出的对象 | object | no       | iOS/Android | yes               |
+| AstRenderer     | Internally wrapped AST rendering class                  | object | no       | iOS/Android | yes               |
+| PluginContainer | Internally defined plugin container class for `blockPlugin` | object | no       | iOS/Android | yes               |
+| MarkdownIt      | Default exported object from the internally used `markdown-it` library | object | no       | iOS/Android | yes               |
 
-### 工具函数
+### 6.3. Utility Functions
 
 | Name           | Description                                                                                    | Type     | Required | Platform    | HarmonyOS Support |
 | -------------- | ---------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| applyStyle     | 用于将给指定的 displayName 组件转换为 Text 组件并应用 style 样式                               | function | no       | iOS/Android | yes               |
-| getUniqueID    | 获取 uuid 时间戳字符串作为唯一标识                                                             | function | yes      | iOS/Android | yes               |
-| openUrl        | 打开默认应用，跳转指定链接地址                                                                 | function | yes      | iOS/Android | yes               |
-| hasParents     | 判断指定 parents 数组中是否存在指定 type 的元素 （内部方法，不应直接调用）                     | function | yes      | iOS/Android | yes               |
-| parser         | 将指定的 source 通过 renderer 方法及 MarkdownIt 对象转换为 View 组件（内部方法，不应直接调用） | function | yes      | iOS/Android | yes               |
-| stringToTokens | 将指定的 source 通过 MarkdownIt 对象的 parse 方法转换为 token 数组（内部方法，不应直接调用）   | function | yes      | iOS/Android | yes               |
-| tokensToAST    | 将 token 数组转换为 AST 抽象树（内部方法，不应直接调用）                                       | function | yes      | iOS/Android | yes               |
-| blockPlugin    | js 插件方法,用于提供对 Markdown 中 Blockquotes 语法的支持                                      | function | yes      | iOS/Android | yes               |
+| applyStyle     | Converts the specified `displayName` component to a `Text` component and applies `style`       | function | no       | iOS/Android | yes               |
+| getUniqueID    | Gets a UUID timestamp string as a unique identifier                                             | function | yes      | iOS/Android | yes               |
+| openUrl        | Opens the default app and navigates to the specified URL                                        | function | yes      | iOS/Android | yes               |
+| hasParents     | Checks whether the specified `parents` array contains an element of the specified `type` (internal method, should not be called directly) | function | yes      | iOS/Android | yes               |
+| parser         | Converts the specified `source` into a `View` component using the renderer method and `MarkdownIt` object (internal method, should not be called directly) | function | yes      | iOS/Android | yes               |
+| stringToTokens | Converts the specified `source` into a token array using the `parse` method of the `MarkdownIt` object (internal method, should not be called directly) | function | yes      | iOS/Android | yes               |
+| tokensToAST    | Converts a token array into an AST (abstract syntax tree) (internal method, should not be called directly) | function | yes      | iOS/Android | yes               |
+| blockPlugin    | JavaScript plugin method that provides support for Blockquotes syntax in Markdown               | function | yes      | iOS/Android | yes               |
 
-## Known Issues
+## 7. Known Issues
 
-## Others
+## 8. Others
 
-## License
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/killserver/react-native-markdown-renderer/blob/main/LICENSE).

@@ -136,7 +136,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing RNBarsPackage
+### 3.Configuring CMakeLists and Introducing BarsPackage
 
 > If you are using version <=  2.4.3-0.0.3, please skip this chapter.
 
@@ -180,14 +180,14 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
-+ #include "RNBarsPackage.h"
++ #include "BarsPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx)
 {
      return {
-+    std::make_shared<RNBarsPackage>(ctx)
++    std::make_shared<BarsPackage>(ctx)
     };
 }
 ```

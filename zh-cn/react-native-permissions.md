@@ -1,22 +1,12 @@
-> 模板版本：v0.2.2
+>  模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-permissions</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/zoontek/react-native-permissions">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/zoontek/react-native-permissions/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-permissions)
+本项目基于 [react-native-permissions](https://github.com/zoontek/react-native-permissions) 开发。
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-permissions。 版本所属关系如下：
 
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ | ------------- | ------------- |
@@ -25,7 +15,7 @@
 | @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | 是        | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
 | @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | 否        | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) | 
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1.  安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -123,7 +113,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|--------------|------------|
@@ -279,9 +269,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+###  兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -453,30 +443,40 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 当用户点击弹窗授予前台位置权限后，应用通过弹窗、提示窗等形式告知用户前往设置界面授予后台位置权限。
 用户在设置界面中的选择“始终允许”应用访问位置信息权限，完成手动授予。
 
-## API
+## 4.  API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                      | Description    | Type           | Required | Platform | HarmonyOS Support                                               |
-|---------------------------| ------------------|----|---------|----------|-----------------------------------------------------------------|
-| check                     | 检查单个权限    | Function          | no      | iOS,Android | yes                                                             |
-| checkNotifications        | 检查通知权限    | Function          | no      | iOS,Android | yes                                                             |
-| openSettings              | 打开设置页      | Function          | no      | iOS,Android | yes                                                             |
-| request                   | 设置单个权限    | Function          | no      | iOS,Android | yes                                                             |
-| requestNotifications      | 设置通知权限    | Function          | no      | iOS,Android | yes                                                             |
-| checkMultiple             | 检查多个权限    | Function          | no      | Android  | yes                                                             |
-| requestMultiple           | 设置多个权限    | Function          | no      | Android  | yes                                                             |
-| checkLocationAccuracy     | 检查设备位置权限  | Function          | no      | iOS      | no(使用 check()查询权限)                                              |
-| requestLocationAccuracy   | 请求访问设备位置的权限  | Function          | no      | iOS      | no(使用 request()设置权限)                                            |
-| openPhotoPicker           | 打开图片选择 | Function          | no      | iOS      | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
-| canUseFullScreenIntent    | 检查全屏通知功能是否可用    | Function          | no      | Android  | no                                                              
-| requestPermission         | 设置单个权限    | Function          | no      | iOS,Android | yes (支持权限二次弹窗，ios，android上效果等同request)                          |
-| requestMultiplePermission | 设置多个权限    | Function          | no      | iOS,Android | yes (支持权限二次弹窗，ios，android上效果等同requestMultiple)  
-## 遗留问题
+| Name                       | Description   | Type           | Required | Platform    | HarmonyOS Support                                              |
+|----------------------------|---------------|----|---------|-------------|----------------------------------------------------------------|
+| check                      | 检查单个权限        | Function          | no      | iOS,Android | yes                                                            |
+| checkNotifications         | 检查通知权限        | Function          | no      | iOS,Android | yes                                                            |
+| openSettings               | 打开设置页         | Function          | no      | iOS,Android | yes                                                            |
+| request                    | 设置单个权限        | Function          | no      | iOS,Android | yes                                                            |
+| requestNotifications       | 设置通知权限        | Function          | no      | iOS,Android | yes                                                            |
+| checkMultiple              | 检查多个权限        | Function          | no      | Android     | yes                                                            |
+| requestMultiple            | 设置多个权限        | Function          | no      | Android     | yes                                                            |
+| checkLocationAccuracy      | 检查设备位置权限      | Function          | no      | iOS         | no(使用 check()查询权限)                                             |
+| requestLocationAccuracy    | 请求访问设备位置的权限   | Function          | no      | iOS         | no(使用 request()设置权限)                                           |
+| openPhotoPicker            | 打开图片选择        | Function          | no      | iOS         | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
+| canUseFullScreenIntent     | 检查全屏通知功能是否可用  | Function          | no      | Android     | no                                                             
+| requestPermissionOnSetting | 设置单个权限,支持二次弹窗 | Function          | no      | HarmonyOS   | yes                          |
 
-## 其他
+####  Permissions statuses  权限状态
+权限checks和request会被解析为以下状态之一：
+
+| 返回值 | 描述                                                     |
+|--------------------|--------------------------------------------------------|
+| `RESULTS.UNAVAILABLE` | 不可用。                                                   |
+| `RESULTS.DENIED` | 尚未被请求/被拒绝，但可请求                                         |
+| `RESULTS.BLOCKED` | 已经申请，但被拒绝( 如果是鸿蒙平台，用requestPermissionOnSetting 可以再次请求) |
+| `RESULTS.GRANTED` | 已获批准                                                   |
+
+## 5. 遗留问题
+
+## 6.  其他
 
 1. 设备发现和连接
 
@@ -485,6 +485,6 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
     * ohos.permission.ACCESS_NEARLINK
     * ohos.permission.DISTRIBUTED_DATASYNC
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/zoontek/react-native-permissions/blob/master/LICENSE) ，请自由地享受和参与开源。
