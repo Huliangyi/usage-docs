@@ -259,6 +259,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
+>若使用RN框架版本是0.77,头文件路径如下：
++#include "generated/EmailLinkGeneratedPackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
 + #include "EmailLinkGeneratedPackage.h"
 
 using namespace rnoh;

@@ -1,25 +1,17 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-navigation/stack</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/stack">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/stack/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
 </p>
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/stack)
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/stack`，具体版本所属关系如下：
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | Version for RN |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------- |
-| 6.4.0 | @react-native-oh-tpl/stack  | [Github](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/stack) | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
-| 7.2.11                        | @react-native-ohos/stack | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77/packages/stack) | [GitCode Releases]() | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/stack | ~7.2.11    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77/0.82 | 否 | API12+ | 7.2.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/stack) | 
+| @react-native-oh-tpl/stack |  ~6.4.0-0.0.5   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 6.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/stack) |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -36,7 +28,7 @@
 # for RN0.72
 npm install @react-native-oh-tpl/stack
 
-# for RN0.77
+# for RN0.77/82
 npm install @react-native-ohos/stack
 ```
 
@@ -46,7 +38,7 @@ npm install @react-native-ohos/stack
 # for RN0.72
 yarn install @react-native-oh-tpl/stack
 
-# for RN0.77
+# for RN0.77/82
 yarn install @react-native-ohos/stack
 ```
 <!-- tabs:end -->
@@ -122,7 +114,7 @@ export default function App() {
 
 1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
 2. RNOH：0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
-
+3. RNOH：0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## 属性
 
@@ -141,10 +133,10 @@ export default function App() {
 | initialRouteName                              | 设置导航器首次加载时要渲染的路由名称 | string                              | no       | all         | yes               |
 | screenOptions                                 | 为导航器中的屏幕设置默认选项     | object                              | no       | all         | yes               |
 | detachInactiveScreens                         | 布尔值，用于指示是否应从视图层次结构中分离非活动屏幕以节省内存，默认为true. | boolean                             | no       | Android,iOS | no                |
-| layout<sup>7.2.10+</sup>                      | 布局是导航器的包装。它可以用于通过包装器添加额外的UI来增强导航器。与手动在导航器周围添加包装器的不同之处在于，布局回调中的代码可以访问导航器的状态、选项等。 | object                              | no       | all         | yes               |
-| screenLayout<sup>7.2.10+</sup>                | 屏幕布局是导航器中每个屏幕的包装。它可以更容易地为导航器中的所有屏幕提供错误边界和悬念回退等功能，或者用额外的UI包裹每个屏幕。 | object                              | no       | all         | yes               |
-| screenListeners<sup>7.2.10+</sup>             | 可以将名为“screenListeners”的道具传递给导航器组件，在那里可以为此导航器的所有屏幕中的事件指定监听器。 | object                              | no       | all         | yes               |
-| headerBackButtonDisplayMode<sup>7.2.10+</sup> | 后退按钮如何显示图标和标题。                | 'default' \| 'generic' \| 'minimal' | no       | all         | yes               |
+| layout<sup>7.2.11+</sup>                      | 布局是导航器的包装。它可以用于通过包装器添加额外的UI来增强导航器。与手动在导航器周围添加包装器的不同之处在于，布局回调中的代码可以访问导航器的状态、选项等。 | object                              | no       | all         | yes               |
+| screenLayout<sup>7.2.11+</sup>                | 屏幕布局是导航器中每个屏幕的包装。它可以更容易地为导航器中的所有屏幕提供错误边界和悬念回退等功能，或者用额外的UI包裹每个屏幕。 | object                              | no       | all         | yes               |
+| screenListeners<sup>7.2.11+</sup>             | 可以将名为“screenListeners”的道具传递给导航器组件，在那里可以为此导航器的所有屏幕中的事件指定监听器。 | object                              | no       | all         | yes               |
+| headerBackButtonDisplayMode<sup>7.2.11+</sup> | 后退按钮如何显示图标和标题。                | 'default' \| 'generic' \| 'minimal' | no       | all         | yes               |
 
 **Options & screenOptions**
 
@@ -156,7 +148,7 @@ export default function App() {
 | cardOverlay                                              | 函数返回一个React元素，以显示为卡片的覆盖层。使用此功能时，请确保将cardOverlayEnabled设置为true。 | fucntion                                    | no       | all         | yes               |
 | cardStyle                                                | 堆栈中卡片的样式对象。您可以在此处提供自定义背景颜色来代替默认背景。 | object                                      | no       | all         | yes               |
 | presentation                                             | 这是一个快捷方式选项，它配置了几个选项来配置渲染和过渡的样式。 | 'card'&#124;'modal'&#124;'transparentModal' | no       | all         | yes               |
-| animationEnabled<sup>deprecated  from 7.2.10</sup>       | 是否应在屏幕上启用过渡动画。如果将其设置为false，则推或弹出时屏幕将不会动画。在iOS和Android上默认为true，在Web上默认为false。 | boolean                                     | no       | all         | yes               |
+| animationEnabled<sup>deprecated  from 7.2.11</sup>       | 是否应在屏幕上启用过渡动画。如果将其设置为false，则推或弹出时屏幕将不会动画。在iOS和Android上默认为true，在Web上默认为false。 | boolean                                     | no       | all         | yes               |
 | animationTypeForReplace                                  | 当此屏幕替换另一个屏幕时使用的动画类型。 | 'push'&#124;'pop'                           | no       | all         | yes               |
 | gestureEnabled                                           | 是否可以使用手势关闭此屏幕。         | boolean                                     | no       | Android,iOS | yes               |
 | gestureResponseDistance                                  | 用于覆盖从屏幕边缘开始的触摸距离的数字，以识别手势。 | number                                      | no       | Android,iOS | yes               |
@@ -175,7 +167,7 @@ export default function App() {
 | headerBackAccessibilityLabel                             | 返回按钮的无障碍访问标签文本              | string                                      | no       | all         | yes               |
 | headerBackImage                                          | 返回自定义返回按钮图片的函数，接收 tintColor 参数，默认使用平台特定的返回图标 | function                                    | no       | all         | yes               |
 | headerBackTitle                                          | iOS平台上返回按钮显示的标题文字，默认为上一个页面的 headerTitle | string                                      | no       | all         | yes               |
-| headerBackTitleVisible<sup>deprecated  from 7.2.10</sup> | 控制返回按钮标题是否可见，可覆盖系统默认设置 | boolean                                     | no       | all         | yes               |
+| headerBackTitleVisible<sup>deprecated  from 7.2.11</sup> | 控制返回按钮标题是否可见，可覆盖系统默认设置 | boolean                                     | no       | all         | yes               |
 | headerTruncatedBackTitle                                 | 当 headerBackTitle 文字过长无法完整显示时使用的截断标题，默认为 "Back"  | string                                      | no       | all         | yes               |
 | headerBackTitleStyle                                     | 返回按钮标题的样式对象                             | object                                      | no       | all         | yes               |
 
@@ -187,7 +179,7 @@ export default function App() {
 | gestureStart                       | 在当前页面的滑动手势‌开始‌时触发 | function | no       | all      | yes               |
 | gestureEnd                         | 在当前页面的滑动手势‌结束‌时触发（例如：页面成功被滑动手势关闭） | function | no       | all      | yes               |
 | gestureCancel                      | 在当前页面的滑动手势被‌取消‌时触发（例如：页面没有被滑动手势关闭） | function | no       | all      | yes               |
-| useCardAnimation<sup>7.2.10+</sup> | 此挂钩返回与屏幕动画相关的值。  | function | no       | all      | yes               |
+| useCardAnimation<sup>7.2.11+</sup> | 此挂钩返回与屏幕动画相关的值。  | function | no       | all      | yes               |
 
 ## 遗留问题
 

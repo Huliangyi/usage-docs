@@ -172,6 +172,9 @@ Open `entry/src/main/cpp/PackageProvider.cpp`，add：
 
 ```diff
 #include "RNOH/PackageProvider.h"
+>若使用RN框架版本是0.77,头文件路径如下：
++#include "generated/MixpanelPackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
 + #include "MixpanelPackage.h"
 
 using namespace rnoh;
