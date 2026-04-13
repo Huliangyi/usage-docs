@@ -1,33 +1,24 @@
-> Template version: v0.2.2
+> Template version：v0.4.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-file-viewer
-</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/vinzscam/react-native-file-viewer">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/vinzscam/react-native-file-viewer/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
+  <h1 align="center"> <code>react-native-file-viewer</code> </h1>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-file-viewer)
 
-## Installation and Usage
+This project is developed based on the [react-native-file-viewer](https://github.com/vinzscam/react-native-file-viewer).
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+The repository for this third-party library has been migrated to Gitcode and can be downloaded directly from npm. The new package name is: `@react-native-ohos/react-native-file-viewer`. The version compatibility is as follows:
+| Package Name    | Package Version    | Release Information     | Supported RN Version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-file-viewer | ~2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | ~2.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.77.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-ohos/react-native-file-viewer | ~2.1.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
+| @react-native-oh-tpl/react-native-file-viewer | <= 2.1.6@deprecated | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 2.1.6@deprecated | [@react-native-oh-tpl/react-native-file-viewer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-viewer/releases) | 0.72       |
-| 2.1.7 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.72       |
-| 2.2.0 | [@react-native-ohos/react-native-file-viewer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases)                        | 0.77       |
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
-Go to the project directory and execute the following instruction:
+Navigate to your project directory and run the following command:
 
 <!-- tabs:start -->
 
@@ -45,9 +36,9 @@ yarn add @react-native-ohos/react-native-file-viewer
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+The following code demonstrates the basic usage of this library:
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> [!WARNING] The import library name remains unchanged when using this library.
 
 ```js
 import { StyleSheet, ScrollView, Text, TouchableOpacity } from "react-native";
@@ -165,11 +156,12 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 ## Link
 
-|                                      | Is supported autolink | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~2.2.0                               |  No                   |  0.77                |
-| ~2.1.7                               |  Yes                  |  0.72                |
-| <= 2.1.6@deprecated                  |  No                   |  0.72                |
+|                                      | Autolink Supported | RN Framework Version |
+|--------------------------------------|------------------|-----------|
+| ~2.3.0                         |  Yes           |  0.82     |
+| ~2.2.0               |  No              |  0.77     |
+| ~2.1.7                         |  Yes             |  0.72     |
+| <= 2.1.6@deprecated |  No              |  0.72     |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -220,12 +212,11 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
+### 3. Configure CMakeLists and import FileViewerPackage
 
-### 3.configuring CMakeLists and introducing FileViewerPackage
+If you are using version <= 2.1.6, skip this section.
 
-> If you are using version <= 2.1.6, please skip this chapter.
-
-Open `entry/src/main/cpp/CMakeLists.txt`，add：  
+Open `entry/src/main/cpp/CMakeLists.txt` and add:
 
 ```cmake
 project(rnapp)
@@ -263,7 +254,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: manual_package_linking_2
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp`，add：
+Open `entry/src/main/cpp/CMakeLists.txt`，add：  
 
 ```c++
 #include "RNOH/PackageProvider.h"
@@ -282,10 +273,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-
 ### 4. Introducing RNFileViewerTurboModule Package to ArkTS
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
 ```diff
   ...
@@ -324,6 +314,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ## API
 
@@ -357,4 +348,3 @@ Verified in the following versions.
 ## License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/vinzscam/react-native-file-viewer/blob/master/LICENSE).
-

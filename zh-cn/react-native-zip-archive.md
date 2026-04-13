@@ -28,7 +28,6 @@
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 
-
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -535,6 +534,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
+>若使用RN框架版本是0.77,头文件路径如下：
++#include "generated/ZipArchivePackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
 +#include "ZipArchivePackage.h"
 
 using namespace rnoh;

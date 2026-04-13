@@ -220,7 +220,11 @@ react-native-calendar-events
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
-## Properties 
+## Component
+
+### ColorMatrix
+
+#### Properties 
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -230,48 +234,210 @@ react-native-calendar-events
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | matrix  | Matrix parameter transfer for image filter settings         | number[]  | yes | iOS/Android      | yes |
 
+### RGBA
 
-### Supported filters
+#### Properties 
 
-| Component        | Additional props                                                                                                | function                                                                                                                           |
-| ---------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| ColorMatrix      | matrix: Matrix                                                                                                  | -                                                                                                                                  |
-| Normal           | -                                                                                                               | normal(): Matrix                                                                                                                   |
-| RGBA             | red: number = 1, green: number = 1, blue: number = 1, alpha: number = 1                                         | rgba(red: number = 1, green: number = 1, blue: number = 1, alpha: number = 1): Matrix                                              |
-| Saturate         | amount: number = 1                                                                                              | saturate(amount: number = 1): Matrix                                                                                               |
-| HueRotate        | amount: number = 0                                                                                              | hueRotate(amount: number = 0): Matrix                                                                                              |
-| LuminanceToAlpha | -                                                                                                               | luminanceToAlpha(): Matrix                                                                                                         |
-| Invert           | -                                                                                                               | invert(): Matrix                                                                                                                   |
-| Grayscale        | amount: number = 1                                                                                              | grayscale(amount: number = 1): Matrix                                                                                              |
-| Sepia            | amount: number = 1                                                                                              | sepia(amount: number = 1): Matrix                                                                                                  |
-| Nightvision      | -                                                                                                               | nightvision(): Matrix                                                                                                              |
-| Warm             | -                                                                                                               | warm(): Matrix                                                                                                                     |
-| Cool             | -                                                                                                               | cool(): Matrix                                                                                                                     |
-| Brightness       | amount: number = 1                                                                                              | brightness(amount: number = 1): Matrix                                                                                             |
-| Contrast         | amount: number = 1                                                                                              | contrast(amount: number = 1): Matrix                                                                                               |
-| Temperature      | amount: number = 1                                                                                              | temperature(amount: number = 1): Matrix                                                                                            |
-| Tint             | amount: number = 0                                                                                              | tint(amount: number = 0): Matrix                                                                                                   |
-| Threshold        | amount: number = 0                                                                                              | threshold(amount: number = 0): Matrix                                                                                              |
-| Technicolor      | -                                                                                                               | technicolor(): Matrix                                                                                                              |
-| Polaroid         | -                                                                                                               | polaroid(): Matrix                                                                                                                 |
-| ToBGR            | -                                                                                                               | toBGR(): Matrix                                                                                                                    |
-| Kodachrome       | -                                                                                                               | kodachrome(): Matrix                                                                                                               |
-| Browni           | -                                                                                                               | browni(): Matrix                                                                                                                   |
-| Vintage          | -                                                                                                               | vintage(): Matrix                                                                                                                  |
-| Night            | amount: number = 0.1                                                                                            | night(amount: number = 0.1): Matrix                                                                                                |
-| Predator         | amount: number = 1                                                                                              | predator(amount: number = 1): Matrix                                                                                               |
-| Lsd              | -                                                                                                               | lsd(): Matrix                                                                                                                      |
-| ColorTone        | desaturation: number = 0.2, toned: number = 0.15, lightColor: string = "#FFE580", darkColor: string = "#338000" | colorTone(desaturation: number = 0.2, toned: number = 0.15, lightColor: string = "#FFE580", darkColor: string = "#338000"): Matrix |
-| DuoTone          | firstColor: string = "#FFE580", secondColor: string = "#338000"                                                 | duoTone(firstColor: string = "#FFE580", secondColor: string = "#338000"): Matrix                                                   |
-| Protanomaly      | -                                                                                                               | protanomaly(): Matrix                                                                                                              |
-| Deuteranomaly    | -                                                                                                               | deuteranomaly(): Matrix                                                                                                            |
-| Tritanomaly      | -                                                                                                               | tritanomaly(): Matrix                                                                                                              |
-| Protanopia       | -                                                                                                               | protanopia(): Matrix                                                                                                               |
-| Deuteranopia     | -                                                                                                               | deuteranopia(): Matrix                                                                                                             |
-| Tritanopia       | -                                                                                                               | tritanopia(): Matrix                                                                                                               |
-| Achromatopsia    | -                                                                                                               | achromatopsia(): Matrix                                                                                                            |
-| Achromatomaly    | -                                                                                                               | achromatomaly(): Matrix                          
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| red | Red channel value | number | no | iOS/Android | yes |
+| green | Green channel value | number | no | iOS/Android | yes |
+| blue | Blue channel value | number | no | iOS/Android | yes |
+| alpha | Alpha channel value | number | no | iOS/Android | yes |
+
+### Saturate
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Saturation value | number | no | iOS/Android | yes |
+
+### HueRotate
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Hue rotation angle | number | no | iOS/Android | yes |
+
+### Grayscale
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Grayscale value | number | no | iOS/Android | yes |
+
+### Sepia
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Sepia value | number | no | iOS/Android | yes |
+
+### Brightness
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Brightness value | number | no | iOS/Android | yes |
+
+### Contrast
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Contrast value | number | no | iOS/Android | yes |
+
+### Temperature
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Temperature value | number | no | iOS/Android | yes |
+
+### Tint
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Tint value | number | no | iOS/Android | yes |
+
+### Threshold
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Threshold value | number | no | iOS/Android | yes |
+
+### Night
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Night effect intensity | number | no | iOS/Android | yes |
+
+### Predator
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| amount | Predator effect intensity | number | no | iOS/Android | yes |
+
+### ColorTone
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| desaturation | Desaturation value | number | no | iOS/Android | yes |
+| toned | Toned intensity | number | no | iOS/Android | yes |
+| lightColor | Light color | string | no | iOS/Android | yes |
+| darkColor | Dark color | string | no | iOS/Android | yes |
+
+### DuoTone
+
+#### Properties 
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| firstColor | First color | string | no | iOS/Android | yes |
+| secondColor | Second color | string | no | iOS/Android | yes |
+
+### Common Component
+#### Properties
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| Normal | Normal effect, no filter | Component | NO | iOS/Android | yes |
+| LuminanceToAlpha | Convert luminance to alpha | Component | NO | iOS/Android | yes |
+| Invert | Invert colors effect | Component | NO | iOS/Android | yes |
+| Nightvision | Night vision effect | Component | NO | iOS/Android | yes |
+| Warm | Warm color tone effect | Component | NO | iOS/Android | yes |
+| Cool | Cool color tone effect | Component | NO | iOS/Android | yes |
+| Technicolor | Technicolor effect | Component | NO | iOS/Android | yes |
+| Polaroid | Polaroid camera effect | Component | NO | iOS/Android | yes |
+| ToBGR | Convert RGB to BGR | Component | NO | iOS/Android | yes |
+| Kodachrome | Kodachrome film effect | Component | NO | iOS/Android | yes |
+| Browni | Brown color effect | Component | NO | iOS/Android | yes |
+| Vintage | Vintage effect | Component | NO | iOS/Android | yes |
+| Lsd | LSD psychedelic effect | Component | NO | iOS/Android | yes |
+| Protanomaly | Red-green color blindness simulation | Component | NO | iOS/Android | yes |
+| Deuteranomaly | Green-red color blindness simulation | Component | NO | iOS/Android | yes |
+| Tritanomaly | Blue-yellow color blindness simulation | Component | NO | iOS/Android | yes |
+| Protanopia | Red-green color blindness | Component | NO | iOS/Android | yes |
+| Deuteranopia | Green-red color blindness | Component | NO | iOS/Android | yes |
+| Tritanopia | Blue-yellow color blindness | Component | NO | iOS/Android | yes |
+| Achromatopsia | Complete color blindness | Component | NO | iOS/Android | yes |
+| Achromatomaly | Complete color blindness simulation | Component | NO | iOS/Android | yes |
 
 ## Known Issues
 

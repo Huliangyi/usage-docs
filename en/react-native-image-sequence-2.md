@@ -1,4 +1,6 @@
-> Template version: v0.3.0
+<br/>
+
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-sequence</code> </h1>
@@ -8,15 +10,16 @@
 
 ## 1. Installation and Usage
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-image-sequence-2. The version correspondence is as follows:
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 0.9.1-0.0.3@deprecated     | [@react-native-oh-tpl/react-native-image-sequence-2 Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-sequence/releases) | 0.72       |
-| 0.9.2                | [@react-native-ohos/react-native-image-sequence-2 Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases) | 0.72       |
-| 0.10.0                | [@react-native-ohos/react-native-image-sequence-2 Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases) | 0.77       |
+|Third-party Library Name|Third-party Library Version|Release Information|Supported RN Version|Autolink|API Version|Community Baseline Version|NPM Address|
+|--|--|--|--|--|--|--|--|
+|@react-native-ohos/react-native-image-sequence-2|~0.11.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases)|0.82.*|Yes|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-sequence-2)|
+|@react-native-ohos/react-native-image-sequence-2|~0.10.0|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases)|0.77.*|No|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-sequence-2)|
+|@react-native-ohos/react-native-image-sequence-2|~0.9.2|[Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-sequence/releases)|0.72.*|Yes|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-sequence-2)|
+|@react-native-oh-tpl/react-native-image-sequence-2|<= 0.9.1-0.0.3@deprecated|[Github Releases](https://github.com/react-native-oh-library/react-native-image-sequence/releases)|0.72.*|No|API12+|0.9.1|[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-sequence-2)|
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -40,7 +43,7 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-```js
+```javascript
 import { StyleSheet, View } from "react-native";
 import ImageSequence from 'react-native-image-sequence-2'
 const images = [
@@ -81,15 +84,17 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 ## 3. Link
 
-|                           | Is supported autolink | Supported RN Version |
-|---------------------------|-----------------------|----------------------|
-| ~0.10.0                   | No                    |  0.77                |
-| ~0.9.2                    | Yes                   |  0.72                |
-| <= 0.9.1-0.0.3@deprecated | No                    |  0.72                |
+||Is supported autolink|RN Framework Version|
+|--|--|--|
+|~0.11.0|Yes|0.82|
+|~0.10.0|No|0.77|
+|~0.9.2|Yes|0.72|
+|<= 0.9.1-0.0.3@deprecated|No|0.72|
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document. Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you use supports Autolink and the project has been connected to Autolink, you can skip the ManualLink configuration.
+
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
@@ -119,7 +124,6 @@ Currently, two methods are available:
 - Directly link to the source code.
 
 1. Method 1 (recommended): Use the HAR file.
-
 
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
@@ -239,13 +243,14 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+To use this library, you need to use the correct React-Native and RNOH versions. In addition, you also need to use the matching DevEco Studio and phone ROM.
 
-Verified in the following versions.
+Verified in the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
 ## 6. Properties
 
@@ -253,14 +258,14 @@ Verified in the following versions.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name             | Description                                                  | Type    | Required | Platform | HarmonyOS Support |
-| ---------------- | ------------------------------------------------------------ | ------- | -------- | -------- | ----------------- |
-| images           | An array of source images. Each element of the array should be the result of a call to require(imagePath) | any[]   | Yes      | All      | Yes               |
-| startFrameIndex  | Which index of the images array should the sequence start at. Default: 0 | number  | No       | All      | Yes               |
-| framesPerSecond  | Playback speed of the image sequence. Default: 24            | number  | No       | All      | Yes               |
-| loop             | Should the sequence loop. Default: true                      | boolean | No       | All      | Yes               |
-| downsampleWidth  | The width to use for optional downsampling. Both `downsampleWidth` and `downsampleHeight` must be set to a positive number to enable downsampling. Default: -1 | number  | No       | All      | Yes               |
-| downsampleHeight | The height to use for optional downsampling. Both `downsampleWidth` and `downsampleHeight` must be set to a positive number to enable downsampling. Default: -1 | number  | No       | All      | Yes               |
+|Name|Description|Type|Required|Platform|HarmonyOS Support|
+|--|--|--|--|--|--|
+|images|An array of source images. Each element of the array should be the result of a call to require(imagePath)|any[]|Yes|All|Yes|
+|startFrameIndex|Which index of the images array should the sequence start at. Default: 0|number|No|All|Yes|
+|framesPerSecond|Playback speed of the image sequence. Default: 24|number|No|All|Yes|
+|loop|Should the sequence loop. Default: true|boolean|No|All|Yes|
+|downsampleWidth|The width to use for optional downsampling. Both `downsampleWidth` and `downsampleHeight` must be set to a positive number to enable downsampling. Default: -1|number|No|All|Yes|
+|downsampleHeight|The height to use for optional downsampling. Both `downsampleWidth` and `downsampleHeight` must be set to a positive number to enable downsampling. Default: -1|number|No|All|Yes|
 
 ## 7. Known Issues
 
@@ -268,4 +273,4 @@ Verified in the following versions.
 
 ## 9. License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/bwindsor/react-native-image-sequence/blob/aee3d372d7960234721e32d2b02432fb5d0fa98b/LICENSE), Please enjoy and participate freely in open source.
+This project is based on [The MIT License (MIT)](https://github.com/bwindsor/react-native-image-sequence/blob/aee3d372d7960234721e32d2b02432fb5d0fa98b/LICENSE), please feel free to enjoy and participate in open source.
