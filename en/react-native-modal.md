@@ -181,8 +181,8 @@ Check the release version information in the release address of the third-party 
 | onSwipeMove | Called on each swipe event | `func` | (percentageShown) => null | no | all | yes |
 | onSwipeComplete | Called when the `swipeThreshold` has been reached | `func` | ({ swipingDirection }) => null | no | all | yes |
 | onSwipeCancel | Called when the `swipeThreshold` has not been reached | `func` | () => null | no | all | yes |
-| panResponderThreshold | The threshold for when the panResponder should pick up swipe events | `number` | 4 | no | all | yes |
-| scrollOffset | When > 0, disables swipe-to-close, in order to implement scrollable content | `number` | 0 | no | all | yes |
+| panResponderThreshold | The threshold for when the panResponder should pick up swipe events | `number` | 4 | no | all | no |
+| scrollOffset | When > 0, disables swipe-to-close, in order to implement scrollable content | `number` | 0 | no | all | no |
 | scrollOffsetMax | Used to implement overscroll feel when content is scrollable. See `/example` directory | `number` | 0 | no | all | yes |
 | scrollTo | Used to implement scrollable modal. See `/example` directory for reference on how to use it | `func` | null | no | all | yes |
 | scrollHorizontal | Set to true if your scrollView is horizontal (for a correct scroll handling) | `bool` | false | no | all | yes |
@@ -191,7 +191,7 @@ Check the release version information in the release address of the third-party 
 | useNativeDriver | Defines if animations should use native driver | `bool` | false | no | all | yes |
 | useNativeDriverForBackdrop | Defines if animations for backdrop should use native driver (to avoid flashing on android) | `bool` | null | no | all | yes |
 | hideModalContentWhileAnimating | Enhances the performance by hiding the modal content until the animations complete | `bool` | false | no | all | no |
-| propagateSwipe | Allows swipe events to propagate to children components (eg a ScrollView inside a modal) | `bool` or `func` | false | no | all | yes |
+| propagateSwipe | Allows swipe events to propagate to children components (eg a ScrollView inside a modal) | `bool` or `func` | false | no | all | no |
 | style | Style applied to the modal | `any` | null | no | all | yes |
 
 ## 5. Static Methods
@@ -201,6 +201,7 @@ Check the release version information in the release address of the third-party 
 ## 7. Known Issues
 
 - [ ] The hideModalContentWhileAnimating property has no effect; it’s an upstream community bug.
+- [ ] Consistent behavior across all three platforms. There are sliding conflict issues, and scrollOffset, propagateSwipe, and panResponderThreshold are not supported in this scenario.
 
 ## 8. Others
 

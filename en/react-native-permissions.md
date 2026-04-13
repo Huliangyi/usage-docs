@@ -1,22 +1,12 @@
-> Template version: v0.2.2
+>  模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-permissions</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/zoontek/react-native-permissions">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/zoontek/react-native-permissions/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-permissions)
+This project is based on [react-native-permissions](https://github.com/zoontek/react-native-permissions).
 
-## Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-permissions. The version mapping is as follows:
 
 | Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version    | npm Address                |
 | ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ | ------------- | ------------- |
@@ -25,11 +15,8 @@ Please refer to the Releases page of the third-party library for the correspondi
 | @react-native-ohos/react-native-permissions | ~ 4.1.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-permissions/releases) | 0.72.* | Yes      | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-permissions) | 
 | @react-native-oh-tpl/react-native-permissions | <= 4.1.2-0.1.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-permissions/releases) | 0.72.* | No       | API12+ | 4.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-permissions) |
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
+## 1. Installation and Usage
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -125,7 +112,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
@@ -273,7 +260,7 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
 ### Compatibility
 
@@ -446,7 +433,7 @@ Request **ohos.permission.APPROXIMATELY_LOCATION** and **ohos.permission.LOCATIO
 After the user grants the foreground location permissions, display a message to direct the user to go to the **Settings** screen to grant the **ohos.permission.LOCATION_IN_BACKGROUND** permission.
 The permission is granted to the application if the user selects **Always allow** on the **Settings** screen.
 
-## API
+## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -467,9 +454,21 @@ The permission is granted to the application if the user selects **Always allow*
 | canUseFullScreenIntent  | Check if the full-screen notification feature is available   | Function          | no      | Android     | no                                                                                                                                                               
 | requestPermission         | Sets a single permission.   | Function          | no      | iOS,Android | yes (when refused ,support apply again，on ios，android the effect is equal in request)                                                                            |
 | requestMultiplePermission | Sets multiple permissions.   | Function          | no      | iOS,Android | yes (when refused ,support apply again，on ios，android the effect is equal in requestMultiple)                                                                                                                   
-## Known Issues
 
-## Others
+#### Permissions statuses
+
+Permission checks and requests resolve into one of these statuses:
+
+| Return value           | Notes                                                                                                                     |
+|------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| `RESULTS.UNAVAILABLE`  | This feature is not available (on this device / in this context)                                                          |
+| `RESULTS.DENIED`       | The permission has not been requested / is denied but requestable                                                         |
+| `RESULTS.BLOCKED`      | The permission is denied and not requestable  (if harmony platform if use requestPermissionOnSetting <br/> can request again ) |
+| `RESULTS.GRANTED`      | The permission is granted                                                                                                 |
+
+## 5. Known Issues
+
+## 6. Others
 
 1. Device discovery and connection 
 
@@ -478,6 +477,6 @@ The permission is granted to the application if the user selects **Always allow*
     * ohos.permission.ACCESS_NEARLINK
     * ohos.permission.DISTRIBUTED_DATASYNC
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/zoontek/react-native-permissions/blob/master/LICENSE).

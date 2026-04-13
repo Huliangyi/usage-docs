@@ -62,7 +62,7 @@ interface NetworkInfoState {
   frequency: number | null;
 }
 
-export default NetworkInfoDemo(): JSX.Element {
+export function NetworkInfoDemo() {
   const [info, setInfo] = useState<NetworkInfoState>({
     ipAddress: '',
     ipv4Address: '',

@@ -180,8 +180,8 @@ export default DefaultModal;
 | onSwipeMove                    | 每次滑动事件触发时调用                                       | `func`               | (percentageShown) => null      | no       | all      | yes               |
 | onSwipeComplete                | 达到滑动阈值时触发                                           | `func`               | ({ swipingDirection }) => null | no       | all      | yes               |
 | onSwipeCancel                  | 未达到滑动阈值时触发                                         | `func`               | () => null                     | no       | all      | yes               |
-| panResponderThreshold          | 触摸响应器开始识别滑动事件的阈值                             | `number`             | 4                              | no       | all      | yes               |
-| scrollOffset                   | 大于 0 时禁用滑动关闭功能，用于实现可滚动内容                | `number`             | 0                              | no       | all      | yes               |
+| panResponderThreshold          | 触摸响应器开始识别滑动事件的阈值                             | `number`             | 4                              | no       | all      | no                |
+| scrollOffset                   | 大于 0 时禁用滑动关闭功能，用于实现可滚动内容                | `number`             | 0                              | no       | all      | no                |
 | scrollOffsetMax                | 用于实现内容可滚动时的越界滚动效果                           | `number`             | 0                              | no       | all      | yes               |
 | scrollTo                       | 用于实现可滚动弹窗                                           | `func`               | null                           | no       | all      | yes               |
 | scrollHorizontal               | 滚动视图为横向滚动时设为 true（保证滚动逻辑正常）            | `bool`               | false                          | no       | all      | yes               |
@@ -190,7 +190,7 @@ export default DefaultModal;
 | useNativeDriver                | 是否使用原生驱动执行动画                                     | `bool`               | false                          | no       | all      | yes               |
 | useNativeDriverForBackdrop     | 遮罩层动画是否使用原生驱动（避免安卓端闪烁问题）             | `bool`               | null                           | no       | all      | yes               |
 | hideModalContentWhileAnimating | 动画完成前隐藏弹窗内容以提升性能                             | `bool`               | false                          | no       | all      | no                |
-| propagateSwipe                 | 允许滑动事件传递给子组件（如弹窗内的滚动视图）               | `bool` or `func`     | false                          | no       | all      | yes               |
+| propagateSwipe                 | 允许滑动事件传递给子组件（如弹窗内的滚动视图）               | `bool` or `func`     | false                          | no       | all      | no                |
 | style                          | 应用到弹窗的样式                                             | `any`                | null                           | no       | all      | yes               |
 
 ## 5. 静态方法
@@ -200,6 +200,7 @@ export default DefaultModal;
 ## 7. 遗留问题
 
 - [ ] hideModalContentWhileAnimating属性无效果，上游社区bug。
+- [ ] 三端表现一致，存在滑动冲突问题，在此场景下不支持scrollOffset，propagateSwipe，panResponderThreshold。
 
 ## 8. 其他
 
