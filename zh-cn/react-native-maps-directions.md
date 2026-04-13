@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-maps-directions</code> </h1>
@@ -13,27 +13,46 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-maps-directions)
+本项目基于 [react-native-maps-directions](https://github.com/bramus/react-native-maps-directions) 开发。
 
-## 安装与使用
+该第三方库新的包名为：`@react-native-ohos/react-native-maps-directions` 版本所属关系如下：
 
-> [!TIP] 该库依赖react-native-maps，可参考[react-native-maps文档](./react-native-maps.md)安装
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| @react-native-ohos/react-native-maps-directions | ~1.10.0 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.82.* | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
+| @react-native-ohos/react-native-maps-directions | ~1.9.1 | [@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.77.* | 否 | API12+ | v1.9.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-maps-directions) |
+| @react-native-oh-tpl/react-native-maps-directions | ~1.9.0-0.0.2 | [@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases) | 0.72.* | 否 | API12+ | v1.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-maps-directions) |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)，并下载适用版本的 tgz 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+
+## 1. 安装与使用
+
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)。
+
+对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
 ```bash
+# V0.72
 npm install @react-native-oh-tpl/react-native-maps-directions
+
+# V0.77/0.82
+npm install @react-native-ohos/react-native-maps-directions
 ```
 
 #### **yarn**
 
 ```bash
+# V0.72
 yarn add @react-native-oh-tpl/react-native-maps-directions
+
+# V0.77/0.82
+yarn add @react-native-ohos/react-native-maps-directions
 ```
+
+> 该库依赖三方库 react-native-maps，请按照[react-native-maps文档](./react-native-maps.md)引入此依赖库
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -149,21 +168,25 @@ export default MapExample;
 
 ```
 
-## Link
+## 2. Link
 
-本库在HarmonyOS NEXT侧实现依赖@react-native-oh-tpl/react-native-maps 的原生端代码，如已在HarmonyOS NEXT工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库在HarmonyOS NEXT侧实现依赖 react-native-maps 的原生端代码，如已在HarmonyOS NEXT工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-maps 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-maps.md#link)进行引入
+如未引入请参照[react-native-maps 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-maps.md#link)进行引入
 
-## 约束与限制
+## 3. 约束与限制
 
 ### 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-maps-directions Releases](https://github.com/react-native-oh-library/react-native-maps-directions/releases)
+在以下版本验证通过：
 
-## 属性
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.82.21; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.1.116;
+
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -171,30 +194,32 @@ export default MapExample;
 >
 > 由于渲染在屏幕上的结果是 `MapView.Polyline` 组件，因此也支持 `MapView.Polyline` 属性，`MapView.Polyline`属性参见[**react-native-maps**](/react-native-maps.md#polyline)。
 
-| Name                     | **Description**                                              | Type                   | Required | **Default** | Platform    | HarmonyOS Support                                           |
+| 名称 | **描述** | 类型 | 是否必填 | **默认值** | 平台 | 鸿蒙是否支持 |
 | ------------------------ | ------------------------------------------------------------ | ---------------------- | -------- | ----------- | ----------- | ----------------------------------------------------------- |
-| `origin`                 | The origin location to start routing from.                   | LatLng` or `String     | true     |             | iOS/Android | yes                                                         |
-| destination              | The destination location to start routing to.                | LatLng` or `String     | true     |             | iOS/Android | yes                                                         |
-| apikey                   | Your Google Maps API Key or HUWEI Map API Key. HUWEI Map API Key see [here](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428) | String                 | true     |             | iOS/Android | yes                                                         |
-| waypoints                | Array of waypoints to use between origin and destination.    | [`LatLng` or `String`] | false    | []          | iOS/Android | no                                                          |
-| language                 | The language to use when calculating directions. See [here](https://developers.google.com/maps/documentation/javascript/localization) for more info. | String                 | false    | en          | iOS/Android | no                                                          |
-| mode                     | Which transportation mode to use when calculating directions. Allowed values are `"DRIVING"`, `"BICYCLING"`, `"WALKING"`, and `"TRANSIT"`. | String                 | false    | "DRIVING"   | iOS/Android | partially (Support `"DRIVING"`, `"BICYCLING"`, `"WALKING"`) |
-| resetOnChange            | Tweak if the rendered `MapView.Polyline` should reset or not when calculating the route between `origin` and `destionation`. Set to `false` if you see the directions line glitching. | boolean                | false    | true        | iOS/Android | yes                                                         |
-| optimizeWaypoints        | Set it to true if you would like Google Maps to re-order all the waypoints to optimize the route for the fastest route. Please be aware that if this option is enabled, you will be billed at a higher rate by Google as stated [here](https://developers.google.com/maps/documentation/javascript/directions#Waypoints). | boolean                | false    | false       | iOS/Android | no                                                          |
-| splitWaypoints           | Directions API has a [limit](https://developers.google.com/maps/documentation/directions/usage-and-billing#directions-advanced) of 10 or 25 (depends on the billing plan) waypoints per route. When exceeding this limit you will be billed at a higher reate by Google. Set this to `true` if you would like to automatically split waypoints into multiple routes, thus bypassing this waypoints limit. | boolean                | false    | false       | iOS/Android | no                                                          |
-| directionsServiceBaseUrl | Base URL of the Directions Service (API) you are using.      | string                 | false    | (Google's)  | iOS/Android | yes                                                         |
-| region                   | If you are using strings for **origin** or **destination**, sometimes you will get an incorrect route because Google Maps API needs the region where this places belong to. See [here](https://developers.google.com/maps/documentation/javascript/localization#Region) for more info. | String                 | false    |             | iOS/Android | no                                                          |
-| precision                | The precision level of detail of the drawn polyline. Allowed values are "high", and "low". Setting to "low" will yield a polyline that is an approximate (smoothed) path of the resulting directions. Setting to "high" may cause a hit in performance in case a complex route is returned. | String                 | false    | "low"       | iOS/Android | no                                                          |
-| timePrecision            | The timePrecision to get Realtime traffic info. Allowed values are "none", and "now". Defaults to "none". | String                 | false    | "none"      | iOS/Android | no                                                          |
-| channel                  | If you include the channel parameter in your requests, you can generate a Successful Requests report that shows a breakdown of your application's API requests across different applications that use the same client ID (such as externally facing access vs. internally facing access). | String                 | false    | null        | iOS/Android | no                                                          |
+| `origin` | 设置路线的起点 | LatLng` or `String | 是 |             | iOS/Android | 是 |
+| destination  | 设置路线的终点 | LatLng` or `String | 是 |             | iOS/Android | 是 |
+| apikey | 用于验证身份并授权应用调用 Google Maps Directions API 服务 [点击查看相关文档](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428) | String | 是 |             | iOS/Android | 是 |
+| waypoints | 路线中的途经点 | [`LatLng` or `String`] | 否 | [] | iOS/Android | 否 |
+| language | 路线规划结果中导航指示的语言 [点击查看相关文档](https://developers.google.com/maps/documentation/javascript/localization) for more info. | String | 否 | en | iOS/Android | 否 |
+| mode | 指定出行方式，有 `"DRIVING"`, `"BICYCLING"`, `"WALKING"`, 和 `"TRANSIT"` 四种模式 | String | false | "DRIVING" | iOS/Android | 部分支持 (仅支持 `"DRIVING"`, `"BICYCLING"`, `"WALKING"`) |
+| resetOnChange | 用于控制当组件的属性（如起点、终点）发生变化时，是否立即清除地图上已绘制的旧路线。true 为立即清除，false 为不清除，默认为 true | boolean | 否 | true | iOS/Android | 是 |
+| optimizeWaypoints | 用于自动优化途经点的访问顺序 [点击查看相关文档](https://developers.google.com/maps/documentation/javascript/directions#Waypoints) | boolean | 否 | false | iOS/Android | 否 |
+| splitWaypoints | 用于途经的地点非常多（超过 10 个）时，自动把路线分成好几段来计算，以避免报错 [点击查看相关文档](https://developers.google.com/maps/documentation/directions/usage-and-billing#directions-advanced) | boolean | 否 | false | iOS/Android | 否 |
+| directionsServiceBaseUrl | 自定义路线规划 API 的请求地址 | string | 否 | (Google's) | iOS/Android | 是 |
+| region | 指定路线规划服务的地理区域偏好 [点击查看相关文档](https://developers.google.com/maps/documentation/javascript/localization#Region) | String | 否 |             | iOS/Android | 否 |
+| precision | 控制路线的绘制精度与性能之间的平衡 | String | 否    | "low" | iOS/Android | 否 |
+| timePrecision | 指定计算路线时所使用的出发时间或到达时间 | String | 否 | "none" | iOS/Android | 否 |
+| channel | 标识发出 API 请求的特定渠道或应用程序 | String | 否 |    | iOS/Android | 否 |
+| strokeColor | 设置地图上绘制的路线的颜色 | String | 否 |    | iOS/Android | 是 |
+| strokeWidth | 设置地图上绘制的路线的粗细 | number | 否 |    | iOS/Android | 是 |
 
 ### 事件和返回
 
-| Event Name | **Description**                                              | Type     | Required | Platform    | HarmonyOS Support |
+| 事件名称 | **描述** | 类型 | 是否必填 | 平台 | 鸿蒙是否支持 |
 | ---------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| `onStart`  | Callback that is called when the routing has started.        | Function | false    | iOS/Android | yes               |
-| `onReady`  | Callback that is called when the routing has succesfully finished. note: distance returned in kilometers and duration in minutes. | Function | false    | iOS/Android | yes               |
-| `onError`  | Callback that is called in case the routing has failed.      | Function | false    | iOS/Android | yes               |
+| `onStart` | 回调函数，在路线请求刚刚开始时触发 | Function | 否 | iOS/Android | 是 |
+| `onReady` | 回调函数，当路线数据成功从 API 获取、计算完成并准备在地图上绘制时触发 | Function | 否 | iOS/Android | 是 |
+| `onError` | 回调函数，当路线请求失败或发生异常时触发 | Function | 否 | iOS/Android | 是 |
 
 #### onStart
 
@@ -202,9 +227,9 @@ export default MapExample;
  onStart(params:Object):void
 ```
 
-| Name   | **Description**                                              | Type   | Required | Platform    | HarmonyOS Support |
+| 名称 | **描述** | 类型 | 是否必填 | 平台 | 鸿蒙是否支持 |
 | ------ | ------------------------------------------------------------ | ------ | -------- | ----------- | ----------------- |
-| params | 回调函数返回值，包含起点、终点和中间点的经纬度信息。数据格式为：{ origin, destination, waypoints: [] } | Object | True     | iOS/Android | yes               |
+| params | 回调函数返回值，包含起点、终点和中间点的经纬度信息。数据格式为：{ origin, destination, waypoints: [] } | Object | 是 | iOS/Android | 是 |
 
 #### onReady
 
@@ -212,9 +237,9 @@ export default MapExample;
  onReady(result:Object):void
 ```
 
-| Name   | **Description**                                              | Type   | Required | Platform    | HarmonyOS Support |
+| 名称 | **描述** | 类型 | 是否必填 | 平台 | 鸿蒙是否支持 |
 | ------ | ------------------------------------------------------------ | ------ | -------- | ----------- | ----------------- |
-| result | 回调函数返回值，包含起点到终点的距离、路程时间、和途径路径的经纬度等信息。数据格式：{ distance: Number, duration: Number, coordinates: [], fare: Object, waypointOrder: [[]] } | Object | True     | iOS/Android | yes               |
+| result | 回调函数返回值，包含起点到终点的距离、路程时间、和途径路径的经纬度等信息。数据格式：{ distance: Number, duration: Number, coordinates: [], fare: Object, waypointOrder: [[]] } | Object | 是 | iOS/Android | 是 |
 
 #### onError
 
@@ -222,11 +247,11 @@ export default MapExample;
  onError(errorMessage:Object):void
 ```
 
-| Name         | **Description**                                   | Type   | Required | Platform    | HarmonyOS Support |
+| 名称 | **描述** | 类型 | 是否必填 | 平台 | 鸿蒙是否支持 |
 | ------------ | ------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
-| errorMessage | 回调函数返回值，访问directions rest api的报错信息 | Object | True     | iOS/Android | yes               |
+| errorMessage | 回调函数返回值，访问directions rest api的报错信息 | Object | 是 | iOS/Android | 是 |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] waypoints属性不支持，不支持的原因是由于华为侧Directions API不支持中间点参数查询：[issue#13](https://github.com/react-native-oh-library/react-native-maps-directions/issues/13)
 - [ ] language属性不支持，不支持的原因是由于华为侧Directions API只支持文字指引的语种和谷歌地图api的语言本地化本地化功能不一样：[issue#14](https://github.com/react-native-oh-library/react-native-maps-directions/issues/14)
@@ -237,10 +262,10 @@ export default MapExample;
 - [ ] timePrecision属性不支持，不支持的原因是由于华为侧Directions API不支持实时查询路线：[issue#19](https://github.com/react-native-oh-library/react-native-maps-directions/issues/19)
 - [ ] channel属性不支持，不支持的原因是由于华为侧Directions API不支持渠道查询：[issue#20](https://github.com/react-native-oh-library/react-native-maps-directions/issues/20)
 
-## 其他
+## 6. 其他
 
 - 华为地图apikey申请参见[获取API key](https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/preparations-0000001185174404#section169441820428)，其中说明的内容请重点关注。
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/bramus/react-native-maps-directions/blob/master/LICENSE.md) ，请自由地享受和参与开源。

@@ -12,14 +12,15 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/async-storage)
+> [!TIP] [Gitcode address](https://gitcode.com/openharmony-sig/rntpc_async-storage)
 
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/async-storage`, After introducing the new version of the third-party library, The version correspondence details are as follows:
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <= 1.21.0-0.2.2@deprecated | @react-native-oh-tpl/async-storage | [Github(deprecated)](https://github.com/react-native-oh-library/async-storage) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) |
-| >= 1.21.1                        | @react-native-ohos/async-storage       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_async-storage) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) |
+| Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | 	Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/async-storage | 2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.77.* | No | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
+| @react-native-ohos/async-storage | 1.21.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.72.* | Yes | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/1.21.1) | 
+| @react-native-oh-tpl/async-storage | <= 1.21.0-0.2.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) | 0.72.* | No | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/async-storage) | 
 
 ## Installation and Usage
 

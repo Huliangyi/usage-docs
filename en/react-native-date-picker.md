@@ -135,7 +135,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 2.3. Configure CMakeLists and introduce DatePickerPackage
+### 2.3. Configure CMakeLists and introduce RNDatePickerPackage
 
 > If you are using version <= 5.0.5, please skip this chapter.
 

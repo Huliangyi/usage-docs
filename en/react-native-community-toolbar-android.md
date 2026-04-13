@@ -1,22 +1,21 @@
-> Template Version: v0.3.0
+> Template Version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/toolbar-android</code> </h1>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/toolbar-android)
+This project is based on [@react-native-community/toolbar-android](https://github.com/react-native-community/toolbar-android).
 
-## 1. Installation & Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/toolbar-android`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/toolbar-android | ~ 0.4.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.82.* | Yes | API12+ | 0.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/toolbar-android) |
+| @react-native-ohos/toolbar-android | ~ 0.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.77.* | No | API12+ | 0.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/toolbar-android) |
+| @react-native-ohos/toolbar-android | ~ 0.2.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases) | 0.72.* | Yes | API12+ | 0.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/toolbar-android) |
+| @react-native-oh-tpl/toolbar-android | <= 0.2.1-0.0.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases) | 0.72.* | No | API12+ | 0.2.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/toolbar-android) |
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-|-------| ------------------------------------------------------------ | ---------- |
-| <= 0.2.1-0.0.4@deprecated | [@react-native-oh-tpl/toolbar-android Releases(deprecated)](https://github.com/react-native-oh-library/toolbar-android/releases) | 0.72       |
-| 0.2.2 | [@react-native-ohos/toolbar-android Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases)                        | 0.72       |
-| 0.3.0 | [@react-native-ohos/toolbar-android Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases)                        | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -36,9 +35,9 @@ yarn add @react-native-ohos/toolbar-android
 
 <!-- tabs:end -->
 
-The following code demonstrates basic usage scenarios of this library:
+The following code shows the basic use scenario of the repository:
 
-> [!WARNING] The import library name remains unchanged during use.
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
 import React, { useState } from "react";
@@ -117,54 +116,54 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 2. Link
+## 2. Manual Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~0.4.0                              |  Yes              |  0.82     |
 | ~0.3.0                              |  No              |  0.77     |
 | ~0.2.2                              |  Yes             |  0.72     |
 | <= 0.2.1-0.0.4@deprecated            |  No              |  0.72     |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, you need to open the HarmonyOS project `harmony` within your project using DevEco Studio.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 2.1. Overrides RN SDK
+### 2.1 Overrides RN SDK
 
-To ensure the project depends on the same version of RN SDK, you need to add the overrides field to the root `oh-package.json5`, pointing to the RN SDK version required by the project. The replaced version can be a specific version number, a fuzzy version, or a locally existing HAR package or source code directory.
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
-For details about this field, please read the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm online version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // path to local har package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // path to source code
+    "@rnoh/react-native-openharmony": "^0.72.38"
   }
 }
 ```
 
-### 2.2. Import Native Code
+### 2.2 Introducing Native Code
 
-There are currently two methods:
+Currently, two methods are available:
 
-- Import via har package;
-- Link source code directly.
+- Use the HAR file.
+- Directly link to the source code.
 
-Method 1: Import via har package (Recommended)
+Method 1 (recommended): Use the HAR file.
 
-> [!TIP] The har package is located in the `harmony` folder of the installed third-party library path.
+> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
-Open `entry/oh-package.json5` and add the following dependencies:
+Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/toolbar-android": "file:../../node_modules/@react-native-ohos/toolbar-android/harmony/toolbar_android.har"
   }
 ```
@@ -178,17 +177,17 @@ cd entry
 ohpm install
 ```
 
-Method 2: Link Source Code Directly
+Method 2: Directly link to the source code.
 
-> [!TIP] If you need to link source code directly, please refer to the [Direct Link Source Code Guide](/zh-cn/link-source-code.md)
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 2.3. Configure CMakeLists and Import ToolbarAndroidPackage
+### 2.3 Configuring CMakeLists and Introducing ToolbarAndroidPackage
 
-> If you are using version <= 0.2.1-0.0.4, please skip this chapter.
+> [!TIP] If you are using version <= 0.2.1-0.0.4, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add:
 
-```cmake
+```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
@@ -199,7 +198,7 @@ set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-har
 set(LOG_VERBOSITY_LEVEL 1)
 set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
 set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+set(WITH_HITRACE_SYSTRACE 1)
 add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 # RNOH_BEGIN: manual_package_linking_1
@@ -220,44 +219,47 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: link_packages
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp` and add:
+Open `entry/src/main/cpp/PackageProvider.cpp`, add:
 
-```c++
-...
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
 + #include "ToolbarAndroidPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-      ...
+      std::make_shared<SamplePackage>(ctx),
 +     std::make_shared<ToolbarAndroidPackage>(ctx),
     };
 }
 ```
 
-### 2.4. Import ToolbarAndroidPackage on the ArkTS Side
+### 2.4. Introducing ToolbarAndroidPackage to ArkTS Side
 
 > [!TIP] Required for version v0.2.22 and above
 
-Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
+Open `entry/src/main/ets/RNPackagesFactory.ts`, add:
 
-```typescript
+```diff
+import type { RNPackageContext, RNPackage } from 'rnoh/ts';
   ...
 + import {ToolbarAndroidPackage} from '@react-native-ohos/toolbar-android/src/main/ets/ToolbarAndroidPackage';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-+   return [new ToolbarAndroidPackage(ctx)];
+    new SamplePackage(ctx),
++   new ToolbarAndroidPackage(ctx)
   ];
 }
 ```
 
-### 2.5. Import RNCToolbarAndroid Component on the ArkTS Side
+### 2.5. Introducing RNCToolbarAndroid Component to ArkTS Side
 
 Find **function buildCustomRNComponent()**, usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add:
 
-```typescript
+```diff
   ...
 + import { RNCToolbarAndroid} from '@react-native-ohos/toolbar-android/src/main/ets/RNCToolbarAndroid'
 
@@ -279,15 +281,14 @@ Find **function buildCustomRNComponent()**, usually located in `entry/src/main/e
 
 Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array:
 
-```typescript
+```diff
 const arkTsComponentNames: Array<string> = [
-  ...
+  SampleView.NAME,
 + RNCToolbarAndroid.NAME
 ];
 ```
-</details>
 
-## 3. Running
+### 2.6 Running
 
 Click the `sync` button in the top right corner.
 
@@ -300,23 +301,26 @@ ohpm install
 
 Then compile and run.
 
-## 4. Constraints & Limitations
+</details>
 
-### 4.1 Compatibility
+## 3. Constraints
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+### 3.1 Compatibility
 
-Verified in the following versions.
+Check the release version information in the release address of the third-party library: [@react-native-ohos/toolbar-android Releases](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/releases)
+
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
-## 5. Props
+## 4. Properties
 
-> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for that property.
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] The "HarmonyOS Support" column: 'Yes' means the property is supported on the HarmonyOS platform; 'No' means it is not supported; 'partially' means partial support. The usage method is consistent across platforms, with effects benchmarked against iOS or Android.
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 Inherits [View Props](https://reactnative.dev/docs/view#props).
 
@@ -336,7 +340,7 @@ Inherits [View Props](https://reactnative.dev/docs/view#props).
 | title | Sets the toolbar title. | string | No | Android | Yes |
 | titleColor | Sets the toolbar title color. | string | No | Android | Yes |
 
-#### 5.1. Props of ImageSource
+#### 4.1. Props of ImageSource
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 |------|---------------------------------------------------------------------------------------------------------------------------------------|--------|----------|----------|-------------------|
@@ -344,10 +348,10 @@ Inherits [View Props](https://reactnative.dev/docs/view#props).
 | width | the width of the image | number | No | android | Yes |
 | height | the height of the image | number | No | android | Yes |
 
-## 6. Known Issues
+## 5. Known Issues
 
-## 7. Others
+## 6. Others
 
-## 8. License
+## 7. License
 
-This project is based on [The MIT License (MIT)](https://gitee.com/openharmony-sig/rntpc_toolbar-android/blob/master/LICENSE). Feel free to enjoy and contribute to open source.
+This project is licensed under [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_toolbar-android/blob/master/LICENSE). Feel free to enjoy and contribute to open source.

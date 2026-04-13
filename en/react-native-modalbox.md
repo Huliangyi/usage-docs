@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-modalbox</code> </h1>
@@ -12,18 +12,16 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-modalbox)
+This project is based on [react-native-modalbox](https://github.com/react-native-oh-library/react-native-modalbox)
 
 Find the matching version information in the release address of a third-party library:
 
-| Version                   | Releases info                                      |  Support RN version                    |
-| ----------- | ------------------------------------------------------------ | ---------- |
-| 2.0.2 | [@react-native-oh-tpl/react-native-modalbox Releases](https://github.com/react-native-oh-library/react-native-modalbox/releases) | 0.72       |
-| 2.1.0   | [@react-native-ohos/react-native-modalbox Releases]()        | 0.77       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-modalbox | ~2.1.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-modalbox/releases) | 0.77/0.82 | No | API12+ | 2.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modalbox) |
+| @react-native-oh-tpl/react-native-modalbox | ~2.0.2-0.0.1 | [Github Releases](https://github.com/react-native-oh-library/react-native-modalbox/releases) | 0.72 | No | API12+ | 2.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modalbox) |
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -35,7 +33,7 @@ Go to the project directory and execute the following instruction:
 # 0.72
 npm install @react-native-oh-tpl/react-native-modalbox
 
-# 0.77
+# 0.77/0.82
 npm install @react-native-ohos/react-native-modalbox
 ```
 
@@ -45,7 +43,7 @@ npm install @react-native-ohos/react-native-modalbox
 # 0.72
 yarn add @react-native-oh-tpl/react-native-modalbox
 
-# 0.77
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-modalbox
 ```
 
@@ -488,16 +486,19 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+### 2.1 Compatibility
 
-This document is verified based on the following versions:
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+Verified in the following versions.
 
-## Properties
+1. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
+2. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+
+## 3. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -528,7 +529,7 @@ This document is verified based on the following versions:
 | onOpened       |                                           When the modal is open and the animation is done                                           | `function` |    no    | iOS/Android |        yes        |
 | onClosingState | When the state of the swipe to close feature has changed (usefull to change the content of the modal, display a message for example) | `function` |    no    | iOS/Android |        yes        |
 
-## Static Methods
+## 4. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -539,10 +540,10 @@ This document is verified based on the following versions:
 | open  | Open the modal  | `function` |    no    | iOS/Android |        yes        |
 | close | Close the modal | `function` |    no    | iOS/Android |        yes        |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/maxs15/react-native-modalbox/blob/master/License.txt).
