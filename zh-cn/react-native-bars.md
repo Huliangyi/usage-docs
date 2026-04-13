@@ -144,7 +144,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 RNBarsPackage
+### 3.配置 CMakeLists 和引入 BarsPackage
 
 > 若使用的是 <= 2.4.3-0.0.3 版本，请跳过本章。
 
@@ -190,14 +190,14 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+ #include "RNBarsPackage.h"
++ #include "BarsPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx)
 {
      return {
-+    std::make_shared<RNBarsPackage>(ctx)
++    std::make_shared<BarsPackage>(ctx)
     };
 }
 ```

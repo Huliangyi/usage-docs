@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-progress</code> </h1>
@@ -12,14 +12,16 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-progress)
+本项目基于 [react-native-progress](https://github.com/oblador/react-native-progress) 开发。
 
-| 三方库版本 |   包 名  |   仓库地址  | 发布信息 | 支持RN版本 |
-| -------- | -------- | --------- |---------|----------|
-| 5.0.1    | @react-native-oh-tpl/react-native-progress |[Github](https://github.com/react-native-oh-library/react-native-progress) | [Github Releases](https://github.com/react-native-oh-library/react-native-progress/releases) | 0.72       |
-| 5.1.0    | @react-native-ohos/react-native-progress |[GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-progress) |[GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.77   |
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-progress` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-progress | ~5.1.0 | [@react-native-ohos/react-native-progress Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.77/0.82 | 否 | API12+ | v5.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-progress) |
+| @react-native-oh-tpl/react-native-progress | ~5.0.1-0.0.3 | [@react-native-oh-tpl/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases) | 0.72 | 否 | API12+ | v5.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-progress) |
 
-## 安装与使用
+
+## 1. 安装与使用
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases)。
 
@@ -35,7 +37,7 @@
 # V0.72
 npm install @react-native-oh-tpl/react-native-progress
 
-# V0.77
+# V0.77/0.82
 npm install @react-native-ohos/react-native-progress
 ```
 
@@ -45,7 +47,7 @@ npm install @react-native-ohos/react-native-progress
 # V0.72
 yarn install @react-native-oh-tpl/react-native-progress
 
-# V0.77
+# V0.77/0.82
 yarn install @react-native-ohos/react-native-progress
 ```
 
@@ -141,15 +143,15 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[react-native-svg-capi](/react-native-svg-capi.md) 进行引入 
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -157,9 +159,10 @@ const styles = StyleSheet.create({
 
 1. RNOH: 0.72.27; SDK: HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE: DevEco Studio 5.0.3.403; ROM: 3.0.0.25;
 2. RNOH: 0.77.1;SDK:HarmonyOS  5.1.1.208 (API Version 19 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 6.0.0.112 SP12;
+3. RNOH: 0.82.7 ; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
 
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -167,7 +170,7 @@ const styles = StyleSheet.create({
 
 详情见[react-native-progress](https://github.com/oblador/react-native-progress?tab=readme-ov-file#properties-for-all-progress-components)
 
-### 属性，用于所有进度组件:
+### 4.1 属性，用于所有进度组件:
 
 | Name                           | Description                                                                  | Type    | Required | Platform | HarmonyOS Support |
 | ------------------------------ | ---------------------------------------------------------------------------- | ------- | -------- | -------- | ----------------- |
@@ -180,7 +183,7 @@ const styles = StyleSheet.create({
 | borderWidth                    | 外边框的宽度，设置为“0”以移除。                                | number  | No       | All      | Yes               |
 | borderColor                    | 外边框的颜色。                                                     | string  | No       | All      | Yes               |
 
-### `Progress.Bar`:
+### 4.2 `Progress.Bar`:
 
 All of the props under _Properties_ in addition to the following:
 
@@ -193,7 +196,7 @@ All of the props under _Properties_ in addition to the following:
 | animationConfig | 传入‘ Animated ’函数的配置。                            | function                        | No       | All      | Yes               |
 | animationType   | 动画类型：`decay`， `timing`, `spring`。   | 'decay' \| 'timing' \| 'spring' | No       | All      | Yes               |
 
-### `Progress.Circle`:
+### 4.3 `Progress.Circle`:
 
 All of the props under _Properties_ in addition to the following:
 
@@ -210,7 +213,7 @@ All of the props under _Properties_ in addition to the following:
 | strokeCap        | 圆形的笔画样式为‘ butt ’， ‘ square ’或‘ round ’。                                                               | 'butt' \| 'square' \| 'round'      | No       | All      | Yes               |
 | fill             | 填充内圆的颜色。                                                                                            | string                             | No       | All      | Yes               |
 
-### `Progress.Pie`:
+### 4.4 `Progress.Pie`:
 
 All of the props under _Properties_ in addition to the following:
 
@@ -218,7 +221,7 @@ All of the props under _Properties_ in addition to the following:
 | ---- | -------------------- | ------ | -------- | -------- | ----------------- |
 | size | 饼图的直径。 | number | No       | All      | Yes               |
 
-### `Progress.CircleSnail`:
+### 4.5 `Progress.CircleSnail`:
 
 | Name             | Description                                                                               | Type                               | Required | Platform | HarmonyOS Support |
 | ---------------- | ----------------------------------------------------------------------------------------- | ---------------------------------- | -------- | -------- | ----------------- |
@@ -232,7 +235,7 @@ All of the props under _Properties_ in addition to the following:
 | strokeCap        | 圆形的笔画样式为‘ butt ’， ‘ square ’或‘ round ’。                            | 'butt' \| 'square' \| 'round'      | No       | All      | Yes               |
 | direction        | 圆旋转的方向，“顺时针”或“逆时针”（默认）。 | 'clockwise' \| 'counter-clockwise' | No       | All      | Yes               |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [x] 已解决：1、Progress.Circle 中的属性 fill 在 HarmonyOS 上默认显示黑色和默认无色不一致，定位是 svg 的属性配置有问题，当前通过修改 Circle.js 中默认 fill 的属性进行规避，后续 svg 修复该问题[issue#6](https://github.com/react-native-oh-library/react-native-svg/issues/6)后，修改的代码会移除。
 
@@ -240,8 +243,8 @@ All of the props under _Properties_ in addition to the following:
 
 - [x] 已解决：3、Progress.pie中的属性color,borderWith,borderColor中内圆的颜色，在进行静态配置的时候颜色显示正常，在使用Button进行动态改变的时候，中间的圆会显示黑色和默认的颜色不一致，定位是svg的属性有问题，pie传入给svg的值是正常的，svg处理逻辑有问题，修改svg修复该问题[issue#8](https://github.com/react-native-oh-library/react-native-svg/issues/8)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [MIT License](https://github.com/oblador/react-native-progress/blob/master/LICENSE) ，请自由地享受和参与开源。

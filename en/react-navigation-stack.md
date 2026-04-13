@@ -1,25 +1,17 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-navigation/stack</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/react-navigation/react-navigation/tree/main/packages/stack">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-navigation/react-navigation/blob/main/packages/stack/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
 </p>
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/stack)
 
 The repository for this third-party library has been migrated to Gitcode, and it now supports direct download from npm. The new package name is: `@react-native-ohos/stack`. The specific version relationships are as follows:
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | Version for RN |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------- |
-| 6.4.0 | @react-native-oh-tpl/stack  | [Github](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/stack) | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
-| 7.2.11                        | @react-native-ohos/stack | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77/packages/stack) | [GitCode Releases]() | 0.77       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/stack | ~7.2.11    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77/0.82 | 否 | API12+ | 7.2.10 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/stack) | 
+| @react-native-oh-tpl/stack |  ~6.4.0-0.0.5   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 6.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/stack) |
 
 For older versions that have not been released to npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package
 
@@ -33,7 +25,7 @@ For older versions that have not been released to npm, please refer to the [Inst
 # for RN0.72
 npm install @react-native-oh-tpl/stack
 
-# for RN0.77
+# for RN0.77/82
 npm install @react-native-ohos/stack
 ```
 
@@ -43,7 +35,7 @@ npm install @react-native-ohos/stack
 # for RN0.72
 yarn install @react-native-oh-tpl/stack
 
-# for RN0.77
+# for RN0.77/82
 yarn install @react-native-ohos/stack
 ```
 
@@ -121,6 +113,7 @@ Verified in the following version:
 
 1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
 2. RNOH：0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH：0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## Properties
 
@@ -139,10 +132,10 @@ For details, see [react-navigation/stack](https://reactnavigation.org/docs/stack
 | initialRouteName      | The name of the route to render on first load of the navigator.                                                                                                                    | string  | no       | all         | yes               |
 | screenOptions         | Default options to use for the screens in the navigator.                                                                                                                           | object  | no       | all         | yes               |
 | detachInactiveScreens | Boolean used to indicate whether inactive screens should be detached from the view hierarchy to save memory. This enables integration with react-native-screens. Defaults to true. | boolean | no       | Android,iOS | no                |
-| layout<sup>7.2.10+</sup>                      | A layout is a wrapper around the navigator. It can be useful for augmenting the navigators with additional UI with a wrapper.The difference from adding a wrapper around the navigator manually is that the code in a layout callback has access to the navigator's state, options etc. | object                              | no       | all         | yes               |
-| screenLayout<sup>7.2.10+</sup>                | A screen layout is a wrapper around each screen in the navigator. It makes it easier to provide things such as an error boundary and suspense fallback for all screens in the navigator, or wrap each screen with additional UI. | object                              | no       | all         | yes               |
-| screenListeners<sup>7.2.10+</sup>             | You can pass a prop named `screenListeners` to the navigator component, where you can specify listeners for events from all screens for this navigator. | object                              | no       | all         | yes               |
-| headerBackButtonDisplayMode<sup>7.2.10+</sup> | How  the back button displays icon and title.                | 'default' \| 'generic' \| 'minimal' | no       | all         | yes               |
+| layout<sup>7.2.11+</sup>                      | A layout is a wrapper around the navigator. It can be useful for augmenting the navigators with additional UI with a wrapper.The difference from adding a wrapper around the navigator manually is that the code in a layout callback has access to the navigator's state, options etc. | object                              | no       | all         | yes               |
+| screenLayout<sup>7.2.11+</sup>                | A screen layout is a wrapper around each screen in the navigator. It makes it easier to provide things such as an error boundary and suspense fallback for all screens in the navigator, or wrap each screen with additional UI. | object                              | no       | all         | yes               |
+| screenListeners<sup>7.2.11+</sup>             | You can pass a prop named `screenListeners` to the navigator component, where you can specify listeners for events from all screens for this navigator. | object                              | no       | all         | yes               |
+| headerBackButtonDisplayMode<sup>7.2.11+</sup> | How  the back button displays icon and title.                | 'default' \| 'generic' \| 'minimal' | no       | all         | yes               |
 
 **Options & screenOptions**
 
@@ -154,7 +147,7 @@ For details, see [react-navigation/stack](https://reactnavigation.org/docs/stack
 | cardOverlay                  | Function which returns a React Element to display as the overlay for the card. Make sure to set cardOverlayEnabled to true when using this.                                                                                                                                                                               | fucntion                                    | no       | all         | yes               |
 | cardStyle                    | Style object for the card in stack. You can provide a custom background color to use instead of the default background here.                                                                                                                                                                                              | object                                      | no       | all         | yes               |
 | presentation                 | This is shortcut option which configures several options to configure the style for rendering and transitions.                                                                                                                                                                                                            | 'card'&#124;'modal'&#124;'transparentModal' | no       | all         | yes               |
-| animationEnabled<sup>deprecated  from 7.2.10</sup>       | Whether transition animation should be enabled on the screen. If you set it to false, the screen won't animate when pushing or popping. Defaults to true on iOS and Android, false on Web. | boolean                                     | no       | all         | yes               |
+| animationEnabled<sup>deprecated  from 7.2.11</sup>       | Whether transition animation should be enabled on the screen. If you set it to false, the screen won't animate when pushing or popping. Defaults to true on iOS and Android, false on Web. | boolean                                     | no       | all         | yes               |
 | animationTypeForReplace      | The type of animation to use when this screen replaces another screen.                                                                                                                                                                                                                                                    | 'push'&#124;'pop'                           | no       | all         | yes               |
 | gestureEnabled               | Whether you can use gestures to dismiss this screen.                                                                                                                                                                                                                                                                      | boolean                                     | no       | Android,iOS | yes               |
 | gestureResponseDistance      | Number to override the distance of touch start from the edge of the screen to recognize gestures.                                                                                                                                                                                                                         | number                                      | no       | Android,iOS | yes               |
@@ -173,7 +166,7 @@ For details, see [react-navigation/stack](https://reactnavigation.org/docs/stack
 | headerBackAccessibilityLabel | Accessibility label for the header back button.                                                                                                                                                                                                                                                                           | string                                      | no       | all         | yes               |
 | headerBackImage              | Function which returns a React Element to display custom image in header's back button. When a function is used, it receives the tintColor in it's argument object. Defaults to Image component with back image source, which is the default back icon image for the platform (a chevron on iOS and an arrow on Android). | function                                    | no       | all         | yes               |
 | headerBackTitle              | Title string used by the back button on iOS. Defaults to the previous scene's headerTitle.                                                                                                                                                                                                                                | string                                      | no       | all         | yes               |
-| headerBackTitleVisible<sup>deprecated  from 7.2.10</sup> | A reasonable default is supplied for whether the back button title should be visible or not, but if you want to override that you can use true or false in this option. | boolean                                     | no       | all         | yes               |
+| headerBackTitleVisible<sup>deprecated  from 7.2.11</sup> | A reasonable default is supplied for whether the back button title should be visible or not, but if you want to override that you can use true or false in this option. | boolean                                     | no       | all         | yes               |
 | headerTruncatedBackTitle     | Title string used by the back button when headerBackTitle doesn't fit on the screen. "Back" by default.                                                                                                                                                                                                                   | string                                      | no       | all         | yes               |
 | headerBackTitleStyle         | Style object for the back title.                                                                                                                                                                                                                                                                                          | object                                      | no       | all         | yes               |
 
@@ -185,7 +178,7 @@ For details, see [react-navigation/stack](https://reactnavigation.org/docs/stack
 | gestureStart    | This event is fired when the swipe gesture starts for the current screen.                                                      | function | no       | all      | yes               |
 | gestureEnd      | This event is fired when the swipe gesture ends for the current screen. e.g. a screen was successfully dismissed.              | function | no       | all      | yes               |
 | gestureCancel   | This event is fired when the swipe gesture is cancelled for the current screen. e.g. a screen wasn't dismissed by the gesture. | function | no       | all      | yes               |
-| useCardAnimation<sup>7.2.10+</sup> | This hook returns values related to the screen's animation.  | function | no       | all      | yes               |
+| useCardAnimation<sup>7.2.11+</sup> | This hook returns values related to the screen's animation.  | function | no       | all      | yes               |
 ## Known Issues
 - [ ] The TextInput component can allow click events to pass through to the underlying elements.[issues#37](https://github.com/react-native-oh-library/react-navigation/issues/37)
 

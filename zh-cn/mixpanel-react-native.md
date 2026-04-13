@@ -176,6 +176,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
+>If the React Native framework version is 0.77, the header file path as follows:
++#include "generated/MixpanelPackage.h"
+>If the React Native framework version is 0.72, the header file path is as follows:
 + #include "MixpanelPackage.h"
 
 using namespace rnoh;
