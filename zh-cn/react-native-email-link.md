@@ -262,6 +262,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
+>If the RN framework version is 0.77, the header file path as follows:
++#include "generated/EmailLinkGeneratedPackage.h"
+>If the RN framework version is 0.72, the header file path is as follows:
 + #include "EmailLinkGeneratedPackage.h"
 
 using namespace rnoh;

@@ -252,7 +252,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] or details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configure CMakeLists and import RNImageMarkerPackage
+### 3.Configure CMakeLists and import ImageMarkerPackage
 
 > If you are using version <= 1.2.6-0.0.9, please skip this chapter.
 
@@ -291,13 +291,13 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
-+ #include "RNImageMarkerPackage.h"
++ #include "ImageMarkerPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-+        std::make_shared<RNImageMarkerPackage>(ctx)
++        std::make_shared<ImageMarkerPackage>(ctx)
 }
 ```
 
@@ -307,13 +307,13 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 ```diff
   ...
-+ import {ImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
++ import {RNImageMarkerPackage} from '@react-native-ohos/react-native-image-marker/ts';
 
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
     new SamplePackage(ctx),
-+    new ImageMarkerPackage(ctx)
++    new RNImageMarkerPackage(ctx)
   ];
 }
 ```
