@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-system-setting</code> </h1>
@@ -14,21 +14,20 @@
 </p>
 
 
-
-
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-system-setting)
 
-## 安装与使用
+本项目基于 [@react-native-ohos/react-native-system-setting](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting) 开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-system-setting  版本所属关系如下：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.7.6-0.0.1@deprecated      | [@react-native-oh-tpl/react-native-system-setting Releases(deprecated)](https://github.com/react-native-oh-library/react-native-system-setting/releases) | 0.72       |
-| 1.7.7     | [@react-native-ohos/react-native-system-setting Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/releases)                        | 0.72       |
-| 1.8.0     | [@react-native-ohos/react-native-system-setting Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/releases)                        | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-system-setting | ~1.9.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/release) | 0.82.* | 是 | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
+| @react-native-ohos/react-native-system-setting | ~1.8.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/release) | 0.77.* | 否 | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
+| @react-native-ohos/react-native-system-setting | ~1.7.7    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/release) | 0.72.* | 是 | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
+| @react-native-oh-tpl/react-native-system-setting | <= 1.7.6-0.0.1@deprecated  | [@react-native-oh-tpl/react-native-system-setting Releases(deprecated)](https://github.com/react-native-oh-library/react-native-system-setting/releases) | 0.72.*      | 否 | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-system-setting) |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -171,10 +170,11 @@ export default SystemSettingDemo
 
 本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen 文档](/codegen.md)。
 
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~1.9.0                               |  Yes              |  0.82     |
 | ~1.8.0                               |  No              |  0.77     |
 | ~1.7.7                               |  Yes             |  0.72     |
 | <= 1.7.6-0.0.1@deprecated            |  No              |  0.72     |
@@ -187,7 +187,7 @@ export default SystemSettingDemo
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -198,7 +198,7 @@ export default SystemSettingDemo
 }
 ```
 
-### 2.引入原生端代码
+### 2.2 引入原生端代码
 
 目前有两种方法：
 
@@ -232,7 +232,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置CMakeLists和引入RNSystemSettingPackage
+### 2.3 配置CMakeLists和引入RNSystemSettingPackage
 
 > 若使用的是 <= 1.7.6-0.0.1 版本，请跳过本章。
 
@@ -289,7 +289,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNSystemSettingPackage
+### 2.4 在 ArkTs 侧引入 RNSystemSettingPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -306,7 +306,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 运行
+### 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -319,9 +319,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -330,7 +330,9 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-### 权限要求
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
+
+### 3.2 权限要求
 
 由于此库涉及蓝牙、亮度等系统控制功能，使用对应接口时则需要配置对应的权限，权限需配置在entry/src/main目录下module.json5文件中。其中部分权限需弹窗向用户申请授权。具体权限配置见文档：[程序访问控制](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/security/AccessToken/Readme-CN.md#/openharmony/docs/blob/master/zh-cn/application-dev/security/AccessToken/app-permission-mgmt-overview.md)。
 
@@ -338,7 +340,7 @@ ohpm install
 
 此库部分功能与接口需要full sdk与system_basic权限：ohos.permission.MANAGE_SECURE_SETTINGS、ohos.permission.MANAGE_WIFI_CONNECTION等，[full sdk获取地址](https://eco-betaclub.rnd.huawei.com/#/download/DevEco%20Studio/newest)，[system_basic权限获取方式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/determine-application-mode-0000001774120042-V5)。
 
-## API
+## 4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -348,45 +350,41 @@ ohpm install
 
 | Name                        | Description                                                  | Type                     | Required | Platform    | HarmonyOS Support |
 | --------------------------- | ------------------------------------------------------------ | ------------------------ | -------- | ----------- | ----------------- |
-| getVolume                   | Get the system volume.                                       | (type:string) => Promise | No       | iOS/Android | yes               |
-| setVolume                   | Set the system volume by specified value, from 0 to 1. 0 for mute, and 1 is max volume. | (val:float, config:object) => void | No       | iOS/Android | no                |
-| addVolumeListener           | Listen the volume changing, and it will return the listener. | callback                 | No       | iOS/Android | yes               |
-| removeVolumeListener        | Remove listener when it no longer needed.                    | listener                 | No       | iOS/Android | no                |
-| getBrightness               | Get the system brightness.                                   | () => Promise            | No       | iOS/Android | no                |
-| setBrightness               | Set the system brightness by specified value, from 0 to 1. 0 for brightless, and 1 is max. | (val:float) => Promise   | No       | iOS/Android | no                |
-| setBrightnessForce          | In Android, if the screen mode is auto, SystemSetting.setBrightness() will not work. You can call this to change the screen mode to MANUAL first. | (val:float) => Promise   | No       | Android     | no                |
-| setAppBrightness            | For Android and Harmony, `setBrightness()` or `setBrightnessForce()` will change the system's brightness, while this just changes the app's brightness, and it has no permission trouble. | (val:float) => boolean   | No       | Android     | yes               |
-| getAppBrightness            | Get the app brightness, and it will returns system brightness if you haven't call `setAppBrightness(val)` yet. (iOS allways returns system brightness) | () => Promise            | No       | Android     | yes               |
-| getScreenMode               | (Only for Android, iOS and Harmony will return -1). Get the screen mode, 0 is manual, while 1 is automatic. | () => Promise            | No       | Android     | no                |
-| setScreenMode               | (Only for Android, iOS and Harmony cannot change it). Change the screen mode, 0 is manual, while 1 is automatic. | (mode:int) => Promise    | No       | Android     | no                |
-| grantWriteSettingPermission | open app setting page. It's user-friendly when you need some permission. Normally, you can call it if `setScreenMode()`, `setBrightness()` or `setBrightnessForce()` return false | callback                 | No       | iOS/Android | no                |
-| saveBrightness              | It will save current brightness and screen mode.             | callback                 | No       | iOS/Android | yes               |
-| restoreBrightness           | Restore brightness and screen mode back to saveBrightness(). While iOS only restore the brightness, Android will restore both, Harmony will restore the app's rightness. | () => Promise            | No       | iOS/Android | yes               |
-| isWifiEnabled               | Get wifi state, true if wifi is on.                          | () => Promise            | No       | iOS/Android | yes               |
-| switchWifi                  | It will open **Wifi Setting Page**, and you can change it by yourself. When come back to the app, the `complete` will be call. | (complete) => void       | No       | iOS/Android | yes               |
-| switchWifiSilence           | It will open wifi if the wifi is off, and close wifi when the wifi is on now. When it has done, the `complete` will be call. | (complete) => void       | No       | Android     | no                |
-| addWifiListener             | Listen the wifi state changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| isLocationEnabled           | Get location state, true if location is on.                  | () => Promise            | No       | iOS/Android | yes               |
-| switchLocation              | It will open **System Location Setting Page**, and you can change it by yourself. When come back to the app, the `complete` will be call. | (complete) => void       | No       | iOS/Android | yes               |
-| addLocationListener         | Listen the location state changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| getLocationMode             | Get current location mode code: `0` - 'off', `1` - 'gps', `2` - 'network', `3` - 'gps & network'. (Android only) | () => Promise            | No       | Android     | no                |
-| addLocationModeListener     | Listen the location mode changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| isBluetoothEnabled          | Get bluetooth state, true if bluetooth is on.                | () => Promise            | No       | iOS/Android | yes               |
-| switchBluetooth             | It will open **System Bluetooth Setting Page**, and you can change it by yourself. When come back to the app, the `complete` will be call. | (complete) => void       | No       | iOS/Android | yes               |
-| switchBluetoothSilence      | It will open bluetooth if the bluetooth is off, and close bluetooth when the bluetooth is on now. When it has done, the `complete` will be call. In android, it's done programmatically. | (complete) => void       | No       | Android     | yes               |
-| addBluetoothListener        | Listen the bluetooth state changing, and it will return the listener. | (callback) => Promise    | No       | iOS/Android | yes               |
-| isAirplaneEnabled           | Get airplane state, true if airplane is on.                  | () => Promise            | No       | iOS/Android | no                |
-| switchAirplane              | It will open **System Setting Page**, and you can change it by yourself. | (complete) => void       | No       | iOS/Android | yes               |
-| addAirplaneListener         | Listen the airplane state changing, and it will return the listener. (Android only) | (callback) => Promise    | No       | Android     | no                |
-| setAppStore                 | `true` means that you'll submit your app to App Store,`false` means that your app will not upload to App Store, and you can use any APIs at will. | (isAppStore:bool) => void| No       | iOS         | no                |
-| removeListener              | you can use this to remove the listener which return by `add*Listener(callback)` | (listener) => void       | No       | iOS/Android | yes               |
-| openAppSystemSettings       | open app's setting page                                      | callback                 | No       | iOS/Android | yes               |
+| getVolume                   | 获取系统音量。                                               | (type:string) => Promise | No       | iOS/Android | yes               |
+| setVolume                   | 按指定值设置系统音量，范围为 0 到 1。0 表示静音，1 表示最大音量。 | (val:float, config:object) => void | No       | iOS/Android | no                |
+| addVolumeListener           | 监听音量变化，并返回监听器。                                 | callback                 | No       | iOS/Android | yes               |
+| removeVolumeListener        | 在不再需要时移除监听器。                                     | listener                 | No       | iOS/Android | yes                |
+| getBrightness               | 获取系统亮度。                                               | () => Promise            | No       | iOS/Android | no                |
+| setBrightness               | 按指定值设置系统亮度，范围为 0 到 1。0 为最暗，1 为最亮。     | (val:float) => Promise   | No       | iOS/Android | no                |
+| setBrightnessForce          | 在 Android 中，如果屏幕模式为自动，`SystemSetting.setBrightness()` 将不会生效。可调用此方法先将屏幕模式改为手动。 | (val:float) => Promise   | No       | Android     | no                |
+| setAppBrightness            | 对于 Android 和 Harmony，`setBrightness()` 或 `setBrightnessForce()` 会修改系统亮度，而该方法只修改应用亮度，且无需权限。 | (val:float) => boolean   | No       | Android     | yes               |
+| getAppBrightness            | 获取应用亮度；如果尚未调用 `setAppBrightness(val)`，则返回系统亮度。（iOS 始终返回系统亮度） | () => Promise            | No       | Android     | yes               |
+| getScreenMode               | （仅 Android 支持，iOS 和 Harmony 返回 -1）获取屏幕模式：0 为手动，1 为自动。 | () => Promise            | No       | Android     | no                |
+| setScreenMode               | （仅 Android 支持，iOS 和 Harmony 无法修改）设置屏幕模式：0 为手动，1 为自动。 | (mode:int) => Promise    | No       | Android     | no                |
+| grantWriteSettingPermission | 打开应用设置页面。当你需要某些权限时更友好。通常可在 `setScreenMode()`、`setBrightness()` 或 `setBrightnessForce()` 返回 false 时调用。 | callback                 | No       | iOS/Android | no                |
+| saveBrightness              | 保存当前亮度和屏幕模式。                                     | callback                 | No       | iOS/Android | yes               |
+| restoreBrightness           | 将亮度和屏幕模式恢复到 `saveBrightness()` 保存时的状态。iOS 仅恢复亮度，Android 恢复两者，Harmony 恢复应用亮度。 | () => Promise            | No       | iOS/Android | yes               |
+| isWifiEnabled               | 获取 WiFi 状态，若 WiFi 开启则返回 true。                    | () => Promise            | No       | iOS/Android | yes               |
+| switchWifi                  | 打开 WiFi 设置页面，你可以自行修改。返回应用后会调用 `complete`。 | (complete) => void       | No       | iOS/Android | yes               |
+| switchWifiSilence           | 若当前 WiFi 关闭则打开，若当前 WiFi 开启则关闭。完成后会调用 `complete`。 | (complete) => void       | No       | Android     | no                |
+| addWifiListener             | 监听 WiFi 状态变化，并返回监听器。（仅 Android）             | (callback) => Promise    | No       | Android     | no                |
+| isLocationEnabled           | 获取定位状态，若定位开启则返回 true。                        | () => Promise            | No       | iOS/Android | yes               |
+| switchLocation              | 打开系统定位设置页面，你可以自行修改。返回应用后会调用 `complete`。 | (complete) => void       | No       | iOS/Android | yes               |
+| addLocationListener         | 监听定位状态变化，并返回监听器。（仅 Android）               | (callback) => Promise    | No       | Android     | no                |
+| getLocationMode             | 获取当前定位模式代码：`0` - 'off'，`1` - 'gps'，`2` - 'network'，`3` - 'gps & network'。（仅 Android） | () => Promise            | No       | Android     | no                |
+| addLocationModeListener     | 监听定位模式变化，并返回监听器。（仅 Android）               | (callback) => Promise    | No       | Android     | no                |
+| isBluetoothEnabled          | 获取蓝牙状态，若蓝牙开启则返回 true。                        | () => Promise            | No       | iOS/Android | yes               |
+| switchBluetooth             | 打开系统蓝牙设置页面，你可以自行修改。返回应用后会调用 `complete`。 | (complete) => void       | No       | iOS/Android | yes               |
+| switchBluetoothSilence      | 若当前蓝牙关闭则打开，若当前蓝牙开启则关闭。完成后会调用 `complete`。在 Android 中，该过程以编程方式完成。 | (complete) => void       | No       | Android     | yes               |
+| addBluetoothListener        | 监听蓝牙状态变化，并返回监听器。                             | (callback) => Promise    | No       | iOS/Android | yes               |
+| isAirplaneEnabled           | 获取飞行模式状态，若飞行模式开启则返回 true。                | () => Promise            | No       | iOS/Android | no                |
+| switchAirplane              | 打开系统设置页面，你可以自行修改。                      | (complete) => void       | No       | iOS/Android | yes               |
+| addAirplaneListener         | 监听飞行模式状态变化，并返回监听器。（仅 Android）           | (callback) => Promise    | No       | Android     | no                |
+| setAppStore                 | `true` 表示你将把应用提交到 App Store，`false` 表示应用不会上传到 App Store，你可以自由使用任意 API。 | (isAppStore:bool) => void| No       | iOS         | no                |
+| removeListener              | 你可以使用该方法移除由 `add*Listener(callback)` 返回的监听器。 | (listener) => void       | No       | iOS/Android | yes               |
+| openAppSystemSettings       | 打开应用的系统设置页面。                                     | callback                 | No       | iOS/Android | yes               |
 
-## 其他
-
-由于仅支持Android/iOS特有功能，HarmonyOS暂无法实现的接口：[issue#11](https://github.com/react-native-oh-library/react-native-system-setting/issues/11)
-
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] 由于系统音量权限问题，HarmonyOS暂无法实现的接口：[issue#3](https://github.com/react-native-oh-library/react-native-system-setting/issues/3)
 - [ ] 由于系统亮度与亮度模式权限问题，HarmonyOS暂无法实现的接口：[issue#4](https://github.com/react-native-oh-library/react-native-system-setting/issues/4)
@@ -397,6 +395,10 @@ ohpm install
 - [ ] 由于系统未支持获取飞行模式状态相关接口，HarmonyOS暂无法实现的接口：[issue#9](https://github.com/react-native-oh-library/react-native-system-setting/issues/9)
 - [ ] 由于系统未支持飞行模式开关监听器相关接口，HarmonyOS暂无法实现的接口：[issue#10](https://github.com/react-native-oh-library/react-native-system-setting/issues/10)
 
-## 开源协议
+## 6. 其他
+
+由于仅支持Android/iOS特有功能，HarmonyOS暂无法实现的接口：[issue#11](https://github.com/react-native-oh-library/react-native-system-setting/issues/11)
+
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/c19354837/react-native-system-setting/blob/master/LICENSE.md) ，请自由地享受和参与开源。
