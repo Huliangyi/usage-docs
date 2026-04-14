@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-search-bar</code> </h1>
@@ -13,19 +13,19 @@
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-search-bar)
+本项目基于 [原库react-native-search-bar](https://github.com/umhan35/react-native-search-bar) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-search-bar 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=3.5.1-0.0.3@deprecated | [@react-native-oh-tpl/react-native-search-bar Releases(deprecated)](https://github.com/react-native-oh-library/react-native-search-bar/releases) | 0.72       |
-| 3.5.2             | [@react-native-ohos/react-native-search-bar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.72       |
-| 3.6.0             | [@react-native-ohos/react-native-search-bar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.77       |
+|三方库名称| 三方库版本 | 发布信息 | 支持RN版本 |Autolink|编译API版本|社区基线版本|npm地址|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/react-native-search-bar| ~3.7.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.82.*     |是|API12+|3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-search-bar)|
+|@react-native-ohos/react-native-search-bar| ~3.6.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.77.*     |否|API12+|3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-search-bar)|
+|@react-native-ohos/react-native-search-bar| ~3.5.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.72.*     |是|API12+|3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-search-bar)|
+|@react-native-oh-tpl/react-native-search-bar| <=3.5.1-0.0.3@deprecated | [ Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-search-bar/releases) | 0.72.*     | 否|API12+| 3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-search-bar)|
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -108,10 +108,11 @@ const styles = StyleSheet.create({
 export default SearchBarDemo;
 ```
 
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|--------------|----------|
+| ~3.7.0                               | Yes           |  0.82    |
 | ~3.6.0                               | No           |  0.77    |
 | ~3.5.2                              | Yes          |  0.72    |
 | <= 3.5.1-0.0.3@deprecated            | No           |  0.72    |
@@ -124,7 +125,7 @@ export default SearchBarDemo;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -135,7 +136,7 @@ export default SearchBarDemo;
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -169,7 +170,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 SearchBarPackage
+### 2.3. 配置 CMakeLists 和引入 SearchBarPackage
 
 > 若使用的是 <=3.5.1-0.0.3 版本，请跳过本章。
 
@@ -220,7 +221,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNCSearchBar 组件
+### 2.4. 在 ArkTs 侧引入 RNCSearchBar 组件
 
 找到 `function buildCustomComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
@@ -257,7 +258,7 @@ const arkTsComponentNames: Array<string> = [
 
 </details>
 
-## 运行
+## 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -270,19 +271,18 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
-
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+### 3.1. 兼容性
 
 在以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -290,33 +290,33 @@ ohpm install
 
 | Name                | Description                                                                                                                                                                                   | Type     | Required | Platform    | HarmonyOS Support |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| -------- | -------- |-------------|------------------|
-| `placeholder`  | Text for the placeholder.                                                                            | string | No       | Android、iOS | yes              |
-| `textColor`   | Textfield text color.                                                                                                                             | string   | No       | Android、iOS | yes              |
-| `barTintColor` | Background color of the search bar.                                                                              | string | No       | Android、iOS | yes              |
-| `tintColor` | Color of the Cancel button, highlight and cursor.                                                                                                   | string | No       | Android、iOS | yes              |
-| `text`     | Text in the search bar.                                                                                                                  | string | No       | Android、iOS | yes              |
-| `textFieldBackgroundColor` | Textfield background color.                                                                                   | string | No       | Android、iOS | yes              |
-| `returnKeyType` | Return key type for the keyboard. | string | No       | IOS     | yes              |
-| `keyboardType` | The type of keyboard to display.                    | string | No       | IOS     | yes              |
-| `showsCancelButtonWhileEditing` | Only shows the cancel button while the search bar has focus.                                                                                                        | boolean | No       | IOS     | yes              |
-| `hideBackground` | Indicates whether just to show the text input only.                                                                          | boolean | No       | Android、iOS | yes            |
-| `barStyle`   | Style of the bar.                                                                                                                | string | No       | Android、iOS | yes           |
-| `editable` | Toggles if the user can interact with the search bar.                                                                | boolean | No       | Android、iOS | yes           |
-| `showsCancelButton` | Toggles whether to show the cancel button or not.                                                                    | boolean | No       | Android、iOS | yes           |
-| `searchBarStyle` | Style of the search bar.                                                                                                            | string | No       | Android、iOS | yes           |
-| `cancelButtonText` | String for the cancel button.                                                                                 | string | No       | Android、iOS | yes           |
-| `onBlur` | Event fired the input is blurred.                                                 | Function | No       | Android、iOS | yes           |
-| `onChange` | Event fired when.                                                                 | Function | No       | Android、iOS | yes           |
-| `onChangeText` | Event fired when the text in the input changes.                                   | Function | No       | Android、iOS | yes           |
-| `onFocus` | Event fired when the text input is focused.                                       | Function | No       | Android、iOS | yes           |
-| `onSearchButtonPress` | Event fired when the search button is pressed.                                    | Function | No       | Android、iOS | yes           |
-| `onCancelButtonPress` | Event fired when the cancel button is pressed.                                    | Function | No       | Android、iOS | yes           |
-| `keyboardAppearance` | The appearance of the keyboard.      | 'default' 、 'dark' 、 'light' | No       | iOS          | no          |
-| `enablesReturnKeyAutomatically` | Indicates whether the Return key is automatically enabled when the user is entering text. | boolean | No       | Android、iOS | no          |
-| `autoCorrect` | If autoCorrect is enabled.           | boolean | No       | iOS | no         |
-| `spellCheck` | If red underline is shown for misspelt words. | boolean | No       | iOS | no         |
-| `autoCapitalize` | The auto-capitalization behavior.    | 'none' 、 'sentences' 、 'words' 、 'characters' | No       | iOS | no         |
-## 静态方法
+| `placeholder`  | 占位提示文本。                                                                            | string | No       | Android、iOS | yes              |
+| `textColor`   | 输入框文本颜色。                                                                                                                             | string   | No       | Android、iOS | yes              |
+| `barTintColor` | 搜索栏背景颜色。                                                                              | string | No       | Android、iOS | yes              |
+| `tintColor` | 取消按钮、高亮和光标颜色。                                                                                                   | string | No       | Android、iOS | yes              |
+| `text`     | 搜索栏中的文本内容。                                                                                                                  | string | No       | Android、iOS | yes              |
+| `textFieldBackgroundColor` | 输入框背景颜色。                                                                                   | string | No       | Android、iOS | yes              |
+| `returnKeyType` | 键盘回车键类型。 | string | No       | IOS     | yes              |
+| `keyboardType` | 要显示的键盘类型。                    | string | No       | IOS     | yes              |
+| `showsCancelButtonWhileEditing` | 仅在搜索栏获得焦点时显示取消按钮。                                                                                                        | boolean | No       | IOS     | yes              |
+| `hideBackground` | 是否仅显示文本输入区域。                                                                          | boolean | No       | Android、iOS | yes            |
+| `barStyle`   | 搜索栏样式。                                                                                                                | string | No       | Android、iOS | yes           |
+| `editable` | 是否允许用户与搜索栏交互。                                                                | boolean | No       | Android、iOS | yes           |
+| `showsCancelButton` | 是否显示取消按钮。                                                                    | boolean | No       | Android、iOS | yes           |
+| `searchBarStyle` | 搜索栏风格。                                                                                                            | string | No       | Android、iOS | yes           |
+| `cancelButtonText` | 取消按钮文本。                                                                                 | string | No       | Android、iOS | yes           |
+| `onBlur` | 输入框失去焦点时触发。                                                 | Function | No       | Android、iOS | yes           |
+| `onChange` | 输入内容变化时触发。                                                                 | Function | No       | Android、iOS | yes           |
+| `onChangeText` | 输入框文本变化时触发。                                   | Function | No       | Android、iOS | yes           |
+| `onFocus` | 输入框获得焦点时触发。                                       | Function | No       | Android、iOS | yes           |
+| `onSearchButtonPress` | 点击搜索按钮时触发。                                    | Function | No       | Android、iOS | yes           |
+| `onCancelButtonPress` | 点击取消按钮时触发。                                    | Function | No       | Android、iOS | yes           |
+| `keyboardAppearance` | 键盘外观主题。      | 'default' 、 'dark' 、 'light' | No       | iOS          | no          |
+| `enablesReturnKeyAutomatically` | 输入文本时是否自动启用回车键。 | boolean | No       | Android、iOS | no          |
+| `autoCorrect` | 是否启用自动纠错。           | boolean | No       | iOS | no         |
+| `spellCheck` | 拼写错误时是否显示红色下划线。 | boolean | No       | iOS | no         |
+| `autoCapitalize` | 自动大写行为。    | 'none' 、 'sentences' 、 'words' 、 'characters' | No       | iOS | no         |
+## 5. 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -324,12 +324,12 @@ ohpm install
 
 | Name        | Description         | Type     | Required | Platform     | HarmonyOS Support |
 | ----------- | ------------------- | -------- | -------- | ------------ | ----------------- |
-| `focus`     | Get focus.          | function | No       | Android、iOS | yes               |
-| `blur`      | Lose focus.         | function | No       | Android、iOS | yes               |
-| `unFocus`   | Lose focus.         | function | No       | Android、iOS | yes               |
-| `clearText` | Clean up the input. | function | No       | Android、iOS | yes               |
+| `focus`     | 获取焦点。          | function | No       | Android、iOS | yes               |
+| `blur`      | 失去焦点。         | function | No       | Android、iOS | yes               |
+| `unFocus`   | 取消焦点。         | function | No       | Android、iOS | yes               |
+| `clearText` | 清空输入内容。 | function | No       | Android、iOS | yes               |
 
-## 遗留问题
+## 6. 遗留问题
 - [ ] autoCapitalize属性，该属性用来控制自动大写风格，单词首字母/句子首字母/整体大写，ArkUI 不支持此属性: [issue#2](https://github.com/react-native-oh-library/react-native-search-bar/issues/2)
 - [ ] spellCheck属性，该属性用来控制错误的单词，是否显示红色下划线，ArkUI 不支持此属性: [issue#3](https://github.com/react-native-oh-library/react-native-search-bar/issues/3)
 - [ ] autoCorrect属性，该属性用来控制是否开启错误单词自动更正功能，ArkUI 不支持此属性: [issue#4](https://github.com/react-native-oh-library/react-native-search-bar/issues/4)
@@ -337,8 +337,8 @@ ohpm install
 - [ ] keyboardAppearance属性，该属性用来控制键盘主题风格，ArkUI 不支持此属性: [issue#6](https://github.com/react-native-oh-library/react-native-search-bar/issues/6)
 
   
-## 其他
+## 7. 其他
 
-## 开源协议
+## 8. 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-search-bar/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/blob/master/LICENSE) ，请自由地享受和参与开源。
