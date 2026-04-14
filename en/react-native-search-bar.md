@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-search-bar</code> </h1>
@@ -12,23 +12,20 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-search-bar)
+This project is based on [react-native-search-bar](https://github.com/umhan35/react-native-search-bar)。
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-search-bar`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/react-native-search-bar| ~3.7.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.82.*     |Yes|API12+|3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-search-bar)|
+|@react-native-ohos/react-native-search-bar| ~3.6.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.77.*     |No|API12+|3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-search-bar)|
+|@react-native-ohos/react-native-search-bar| ~3.5.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.72.*     |Yes|API12+|3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-search-bar)|
+|@react-native-oh-tpl/react-native-search-bar| <=3.5.1-0.0.3@deprecated | [ Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-search-bar/releases) | 0.72.*     | No |API12+| 3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-search-bar)|
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=3.5.1-0.0.3@deprecated | [@react-native-oh-tpl/react-native-search-bar Releases(deprecated)](https://github.com/react-native-oh-library/react-native-search-bar/releases) | 0.72       |
-| 3.5.2             | [@react-native-ohos/react-native-search-bar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.72       |
-| 3.6.0             | [@react-native-ohos/react-native-search-bar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-search-bar/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -109,10 +106,11 @@ const styles = StyleSheet.create({
 export default SearchBarDemo;
 ```
 
-## Link
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~3.7.0                               |  Yes                   |  0.82                |
 | ~3.6.0                               |  No                   |  0.77                |
 | ~3.5.2                              |  Yes                  |  0.72                |
 | <= 3.5.1-0.0.3@deprecated            |  No                   |  0.72                |
@@ -125,7 +123,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -136,7 +134,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -168,7 +166,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing SearchBarPackage
+### 2.3. Configuring CMakeLists and Introducing SearchBarPackage
 
 > If you are using version <=3.5.1-0.0.3, please skip this chapter.
 
@@ -219,7 +217,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.Introducing RNCSearchBar Component to ArkTS
+### 2.4. Introducing RNCSearchBar Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
@@ -256,7 +254,7 @@ const arkTsComponentNames: Array<string> = [
 
 </details>
 
-## Running
+## 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -269,19 +267,18 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+### 3.1. Compatibility
 
 Verified successfully in the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -316,7 +313,7 @@ Verified successfully in the following versions:
 | `spellCheck` | If red underline is shown for misspelt words. | boolean | No       | iOS | no         |
 | `autoCapitalize` | The auto-capitalization behavior.    | 'none' 、 'sentences' 、 'words' 、 'characters' | No       | iOS | no         |                                                                                                                      | 'stroke' or 'fill' or 'bounce' or 'flat' or 'one-stroke' or 'fade'   | No       | iOS     | No              |
 
-## Static Methods
+## 5. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -329,7 +326,7 @@ Verified successfully in the following versions:
 | `unFocus`   | Lose focus.         | function | No       | Android、iOS | yes               |
 | `clearText` | Clean up the input. | function | No       | Android、iOS | yes               |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] autoCapitalize属性，该属性用来控制自动大写风格，单词首字母/句子首字母/整体大写，ArkUI 不支持此属性: [issue#2](https://github.com/react-native-oh-library/react-native-search-bar/issues/2)
 - [ ] spellCheck属性，该属性用来控制错误的单词，是否显示红色下划线，ArkUI 不支持此属性: [issue#3](https://github.com/react-native-oh-library/react-native-search-bar/issues/3)
@@ -337,9 +334,9 @@ Verified successfully in the following versions:
 - [ ] enablesReturnKeyAutomatically属性，该属性用来控制编辑时键盘返回键是否显示，ArkUI 不支持此属性: [issue#5](https://github.com/react-native-oh-library/react-native-search-bar/issues/5)
 - [ ] keyboardAppearance属性，该属性用来控制键盘主题风格，ArkUI 不支持此属性: [issue#6](https://github.com/react-native-oh-library/react-native-search-bar/issues/6)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-search-bar/blob/master/LICENSE).
