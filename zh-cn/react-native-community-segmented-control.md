@@ -1,25 +1,18 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-segmented-control/segmented-control</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-segmented-control/segmented-control">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-segmented-control/segmented-control/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+本项目基于 [react-native-segmented-control/segmented-control](https://github.com/react-native-segmented-control/segmented-control) 开发。
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/segmented-control)
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.5.2      | [@react-native-oh-tpl/segmented-control Releases](https://github.com/react-native-oh-library/segmented-control/releases) | 0.72       |
-| 2.6.0     | [@react-native-ohos/segmented-control Releases]()            | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/segmented-control | ~ 2.6.0    | [Github](https://github.com/react-native-oh-library/segmented-control/releases) | 0.77/0.82 | 否 | API12+ | 2.5.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/segmented-control) | 
+| @react-native-oh-tpl/segmented-control | ~ 2.5.2    | [Github](https://github.com/react-native-oh-library/segmented-control/releases) | 0.72 | 否 | API12+ |2.5.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/segmented-control) | 
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -35,7 +28,7 @@
 # 0.72
 npm install @react-native-oh-tpl/segmented-control
 
-# 0.77
+# 0.77/0.82
 npm install @react-native-ohos/segmented-control
 ```
 
@@ -45,7 +38,7 @@ npm install @react-native-ohos/segmented-control
 # 0.72
 yarn add @react-native-oh-tpl/segmented-control
 
-# 0.77
+# 0.77/0.82
 yarn add @react-native-ohos/segmented-control
 ```
 
@@ -77,7 +70,7 @@ export const MSegmentedControl: React.FC = (): JSX.Element => {
 }
 ```
 
-- 0.77 示例
+- 0.77/0.82 示例
 
 ```js
 import React, { useState } from "react";
@@ -129,6 +122,7 @@ const styles = StyleSheet.create({
 
 1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
 ## 属性
 
