@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-navigation/drawer</code> </h1>
@@ -14,13 +14,18 @@
 
 > [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-navigation/tree/sig/packages/drawer)
 
-## 安装与使用
+The repository for this third-party library has been migrated to Gitcode, and it now supports direct download from npm. The new package name is: `@react-native-ohos/drawer`. The specific version relationships are as follows:
 
-> [!TIP] drawer的tgz包在react-navigation Releases。
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/drawer | ~7.3.10    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77/82 | 否 | API12+ | 7.3.9 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/drawer) | 
+| @react-native-oh-tpl/drawer |  6.7.1-0.0.2   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 6.7.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/drawer) |
 
-Find the matching version information in the release address of a third-party library：[@react-native-oh-library/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+For older versions that have not been released to npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package
 
-进入到工程目录并输入以下命令：
+## Installation and Usage
+
+Go to the project directory and execute the following instruction:
 
 
 <!-- tabs:start -->
@@ -28,20 +33,26 @@ Find the matching version information in the release address of a third-party li
 #### **npm**
 
 ```bash
+# for RN0.72
 npm install @react-native-oh-tpl/drawer
+
+# for RN0.77/82
+npm install @react-native-ohos/drawer
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/drawer
+# for RN0.72
+yarn install @react-native-oh-tpl/drawer
+
+# for RN0.77/82
+yarn install @react-native-ohos/drawer
 ```
 
 <!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
+The following code demonstrates the basic usage scenarios of this library:
 
 ```js
 import * as React from 'react';
@@ -114,34 +125,37 @@ export { NavigationDrawer }
 ```
 
 ## Link
-本库依赖以下三方库，请查看对应文档：
-+ [@react-navigation/native](/zh-cn/react-navigation-native.md)
-+ [@react-native-oh-tpl/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
-+ [@react-native-oh-tpl/react-native-reanimated](/zh-cn/react-native-reanimated.md)
-+ [@react-native-oh-library/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
+This library relies on the following third-party libraries, please refer to the corresponding documentation:
++ [@react-navigation/native](/react-navigation-native.md)
++ [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)
++ [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md)
++ [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md)
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-gesture-handler、@react-native-oh-tpl/react-native-reanimated、@react-native-oh-library/react-native-safe-area-context 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+The HarmonyOS implementation of this library relies on the native code of @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-reanimated、@react-native-ohos/react-native-safe-area-context. If the library has already been introduced in the HarmonyOS project, there is no need to introduce it again. You can skip the steps in this chapter and use it directly.
 
-如未引入请参照[@react-native-oh-tpl/react-native-gesture-handler 文档的 Link 章节](/zh-cn/react-native-gesture-handler.md#link)、[@react-native-oh-tpl/react-native-reanimated 文档的 Link 章节](/zh-cn/react-native-reanimated.md#link)、[@react-native-oh-library/react-native-safe-area-context 文档的 Link 章节](/zh-cn/react-native-safe-area-context.md#link)进行引入
+If not introduced, please refer to [Link chapter of document @react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md#link)、[Link chapter of document @react-native-ohos/react-native-reanimated](/react-native-reanimated.md#link)、[Link chapter of document @react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md#link)for introduction
 
-## 约束与限制
+## Constraints
 
-### 兼容性
+### Compatibility
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-library/react-navigation Releases](https://github.com/react-native-oh-library/react-navigation/releases)
+Verified in the following version:
+
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+2. RNOH：0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH：0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
   
-## 属性
+## Properties
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-以下属性已验证，更多使用详情请查看 [@react-navigation/drawer 的文档介绍](https://reactnavigation.org/docs/drawer-navigator)
+The following attributes have been verified. For more details on the attributes, please refer to [document  react-navigation/drawer](https://reactnavigation.org/docs/drawer-navigator/)
 
 **Props**
-
 | Name                    | Description                                                                                                                                                                                                           | Type                                                                    | Required | Platform    | HarmonyOS Support |
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|----------|-------------|-------------------|
 | id                      | Optional unique ID for the navigator. This can be used with navigation.getParent to refer to this navigator in a child navigator.                                                                                     | string                                                                  | no       | all         | yes               |
@@ -150,8 +164,11 @@ export { NavigationDrawer }
 | backBehavior            | This controls what happens when goBack is called in the navigator. This includes pressing the device's back button or back gesture on Android.                                                                        | 'firstRoute'&#124;'initialRoute'&#124;'order'&#124;'history'&#124;'none' | no       | all         | yes               |
 | defaultStatus           | The default status of the drawer                                                                                                                                                                                      | 'open'&#124;'close'                                                      | no       | all         | yes               |
 | detachInactiveScreens   | Boolean used to indicate whether inactive screens should be detached from the view hierarchy to save memory. This enables integration with react-native-screens. Defaults to true.                                    | boolean                                                                 | no       | Android，iOS | no                |
-| useLegacyImplementation | Whether to use the legacy implementation based on Reanimated 1. The new implementation based on Reanimated 2 will perform better, but you need additional configuration and need to use Hermes with Flipper to debug. | boolean                                                                 | no       | all         | no                |
+| useLegacyImplementation<sup>deprecated from 7.3.10 </sup> | Whether to use the legacy implementation based on Reanimated 1. The new implementation based on Reanimated 2 will perform better, but you need additional configuration and need to use Hermes with Flipper to debug. | boolean                                                                 | no       | all         | no                |
 | drawerContent           | Function that returns React element to render as the content of the drawer, for example, navigation items                                                                                                             | function                                                                | no       | all         | yes               |
+| screenListeners  | A  screen layout is a wrapper around each screen in the navigator. It makes it  easier to provide things such as an error boundary and suspense fallback for  all screens in the navigator, or wrap each screen with additional UI. | object   | no       | all         | yes   |
+| layout<sup>7.3.10+</sup>           | A  layout is a wrapper around the navigator. It can be useful for augmenting the  navigators with additional UI with a wrapper.The difference from adding a  wrapper around the navigator manually is that the code in a layout callback  has access to the navigator's state, options etc. | object   | no       | all         | yes   |
+| screenLayout<sup>7.3.10+</sup>         | You can pass a prop named `screenListeners` to the navigator component, where you can specify listeners for events from all screens for this navigator. | object   | no       | all         | yes   |
 
 **Options & screenOptions**
 | Name                          | Description                                                                                                                                                                                               | Type                                             | Required | Platform    | HarmonyOS Support |
@@ -174,19 +191,30 @@ export { NavigationDrawer }
 | drawerHideStatusBarOnOpen     | When set to true, Drawer will hide the OS status bar whenever the drawer is pulled or when it's in an "open" state.                                                                                       | boolean                                          | no       | all         | yes               |
 | drawerStatusBarAnimation      | Animation of the statusbar when hiding it. use in combination with hideStatusBar.                                                                                                                         | 'slide'&#124;'fade'&#124;'none'                  | no       | iOS         | no                |
 | overlayColor                  | Color overlay to be displayed on top of the content view when drawer gets open. The opacity is animated from 0 to 1 when the drawer opens.                                                                | string                                           | no       | all         | yes               |
-| sceneContainerStyle           | Style object for the component wrapping the screen content.                                                                                                                                               | string                                           | no       | all         | yes               |
-| gestureHandlerProps           | Props to pass to the underlying pan gesture handler.                                                                                                                                                      | object                                           | no       | Android，iOS | no               |
+| sceneContainerStyle<sup>deprecated from 7.3.10 </sup>           | Style object for the component wrapping the screen content.                                                                                                                                               | string                                           | no       | all         | yes               |
+| gestureHandlerProps<sup>deprecated from 7.3.10 </sup>           | Props to pass to the underlying pan gesture handler.                                                                                                                                                      | object                                           | no       | Android，iOS | no               |
 | swipeEnabled                  | Whether you can use swipe gestures to open or close the drawer. Defaults to true.                                                                                                                         | boolean                                          | no       | Android，iOS | no               |
 | swipeEdgeWidth                | Allows for defining how far from the edge of the content view the swipe gesture should activate.                                                                                                          | number                                           | no       | Android，iOS | no               |
 | swipeMinDistance              | Minimum swipe distance threshold that should activate opening the drawer.                                                                                                                                 | number                                           | no       | Android，iOS | no               |
 | keyboardDismissMode           | Whether the keyboard should be dismissed when the swipe gesture begins. Defaults to 'on-drag'. Set to 'none' to disable keyboard handling.                                                                | 'on-drag'&#124;'none'                             | no       | all         | no               |
-| unmountOnBlur                 | Whether this screen should be unmounted when navigating away from it. Unmounting a screen resets any local state in the screen as well as state of nested navigators in the screen. Defaults to false.    |                boolean                                  | no       | all         | yes               |
+| unmountOnBlur<sup>deprecated from 7.3.10 </sup>                 | Whether this screen should be unmounted when navigating away from it. Unmounting a screen resets any local state in the screen as well as state of nested navigators in the screen. Defaults to false.    |                boolean                                  | no       | all         | yes               |
 | freezeOnBlur                  | Boolean indicating whether to prevent inactive screens from re-rendering. Defaults to false. Defaults to true when enableFreeze() from react-native-screens package is run at the top of the application. | boolean                                          | no       | Android，iOS | no                |
+| sceneStyle<sup>7.3.10+</sup>           | Component style object for wrapping screen content | object                                          | no       | all | yes                |
+| popToTopOnBlur<sup>7.3.10+</sup>           | Should all nested stacks be popped to the top level when leaving the tab? Default value is false. | boolean                                          | no       | all | yes                |
+| configureGestureHandler<sup>7.3.10+</sup>           | Functionality to modify the pan gesture handler via the RNGH property API | function                                          | no       | all | yes                |
+| header          | A function for displaying React elements as headings | function                                          | no       | all | yes                |
+| headerShown           | Whether to display the header. Setting to `false` will hide the header; the default value is `true`.` | boolean                                          | no       | all | yes                |
 
 **Events**
 | Name            | Description                                                                         | Type     | Required | Platform | HarmonyOS Support |
 |-----------------|-------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
 | drawerItemPress | This event is fired when the user presses the button for the screen in the drawer.  | function | no       | all      | yes               |
+
+**Hooks**
+| Name            | Description                                                                         | Type     | Required | Platform | HarmonyOS Support |
+|-----------------|-------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
+| useDrawerStatus | A hook for detecting the drawer state within the parent navigator. If the drawer is open, return 'open'; if closed, return 'closed'.  | function | no       | all      | yes               |
+| useDrawerProgress | A hook for obtaining the progress of drawer opening and closing animations. When the drawer closes, the progress approaches 0; when fully opened, it approaches 1. This can be utilised to drive linked animation effects.  | function | no       | all      | yes               |
 
 
 ## 遗留问题
