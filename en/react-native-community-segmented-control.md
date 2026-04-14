@@ -1,25 +1,18 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-segmented-control/segmented-control</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-segmented-control/segmented-control">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-segmented-control/segmented-control/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+This project is based on [react-native-segmented-control/segmented-control](https://github.com/react-native-segmented-control/segmented-control).
 
 > [!TIP] [GitHub address](https://github.com/react-native-oh-library/segmented-control)
 
 please check the release version information in the release address of the third-party library:
 
-| Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.5.2      | [@react-native-oh-tpl/segmented-control Releases](https://github.com/react-native-oh-library/segmented-control/releases) | 0.72       |
-| 2.6.0     | [@react-native-ohos/segmented-control Releases]()            | 0.77       |
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address              |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/segmented-control | ~ 2.6.0    | [Github](https://github.com/react-native-oh-library/segmented-control/releases) | 0.77/0.82 | No | API12+ | 2.5.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/segmented-control) | 
+| @react-native-oh-tpl/segmented-control | ~ 2.5.2    | [Github](https://github.com/react-native-oh-library/segmented-control/releases) | 0.72 | No | API12+ |2.5.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/segmented-control) | 
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -35,7 +28,7 @@ Go to the project directory and execute the following instruction:
 # 0.72
 npm install @react-native-oh-tpl/segmented-control
 
-# 0.77
+# 0.77/0.82
 npm install @react-native-ohos/segmented-control
 ```
 
@@ -45,7 +38,7 @@ npm install @react-native-ohos/segmented-control
 # 0.72
 yarn add @react-native-oh-tpl/segmented-control
 
-# 0.77
+# 0.77/0.82
 yarn add @react-native-ohos/segmented-control
 ```
 
