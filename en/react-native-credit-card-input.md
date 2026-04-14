@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-credit-card-input</code> </h1>
@@ -15,14 +15,14 @@
 
 This project is based on [react-native-credit-card-input](https://github.com/sbycrosz/react-native-credit-card-input).
 
-Please visit the Release release address of the third-party library to view the corresponding version information：
+This third-party library the new package name is: `@react-native-ohos/react-native-credit-card-input`, The version correspondence details are as follows:
 
-| Version                   | Package Name                                      | Repository         | Release                    |Support RN version|
-| ------------------------- | ------------------------------------------------- | ------------------ | -------------------------- |-------------------|
-| 0.4.1  | @react-native-oh-tpl/react-native-credit-card-input | [Github](https://github.com/react-native-oh-library/react-native-credit-card-input) | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) |0.72       |
-| 1.0.1     | @react-native-ohos/react-native-credit-card-input   | [Github](https://github.com/react-native-oh-library/react-native-credit-card-input/tree/br_rnoh0.77) | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/tree/br_rnoh0.77) |0.77       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| @react-native-ohos/react-native-credit-card-input | ~1.0.1 | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) | 0.82.* / 0.77.* | no | API12+ | v1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-credit-card-input) |
+| @react-native-oh-tpl/react-native-credit-card-input | ~0.4.1-0.0.2 | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) | 0.72.* | no | API12+ | v0.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-credit-card-input) |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 #### **npm**
 
@@ -31,7 +31,7 @@ Please visit the Release release address of the third-party library to view the 
 # 0.72
 npm install @react-native-oh-tpl/react-native-credit-card-input
 
-# 0.77
+# 0.77/0.82
 npm install @react-native-ohos/react-native-credit-card-input
 ```
 
@@ -41,7 +41,7 @@ npm install @react-native-ohos/react-native-credit-card-input
 # 0.72
 yarn install @react-native-oh-tpl/react-native-credit-card-input
 
-# 0.77
+# 0.77/0.82
 yarn install @react-native-ohos/react-native-credit-card-input
 ```
 
@@ -126,7 +126,7 @@ export default class Example extends Component {
 }
 
 ```
-## Constraints
+## 2. Constraints
 
 ### Compatibility
 
@@ -134,8 +134,9 @@ This document is verified based on the following versions:
 
 1. RNOH: 0.72.27; SDK: HarmonyOS 5.1.1 Release SDK; IDE: DevEco Studio 5.1.1 Release; ROM: 5.0.1.120;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.82.21; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.1.116;
 
-## Properties
+## 3. Properties
 
 >[!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -201,10 +202,10 @@ For details, see [react-native-credit-card-input](https://github.com/sbycrosz/re
 | imageBack  | Image for the credit-card | PropTypes.number  | no | Android/iOS  | yes |
 | customIcons | brand icons for CardView. see ./src/Icons.js for details | PropTypes.object  | no | Android/iOS  | yes |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
-## License
+## 6. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/sbycrosz/react-native-credit-card-input/blob/master/LICENSE).
