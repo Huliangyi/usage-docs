@@ -1,32 +1,21 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-sqlite-storage</code> </h1>
-</p>  
-<p align="center">
-    <a href="https://github.com/andpor/react-native-sqlite-storage">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20web|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/andpor/react-native-sqlite-storage/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-sqlite-storage)
+本项目基于 [react-native-sqlite-storage](https://github.com/andpor/react-native-sqlite-storage) 开发。
+
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-sqlite-storage` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-sqlite-storage |  ~6.2.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.82 | 是 | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) |
+| @react-native-ohos/react-native-sqlite-storage |  ~6.1.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.77 | 否 | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) |
+| @react-native-ohos/react-native-sqlite-storage | ~6.0.2   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.72 | 是 | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) | 
+| @react-native-oh-tpl/react-native-sqlite-storage | <= 6.0.1-0.1.1@deprecated      | [Github Releases](https://github.com/react-native-oh-library/react-native-sqlite-storage/releases) | 0.72 | 否 | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-sqlite-storage) | 
 
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 6.0.1-0.1.1@deprecated      | [@react-native-oh-tpl/react-native-sqlite-storage Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sqlite-storage/releases) | 0.72       |
-| 6.0.2      | [@react-native-ohos/react-native-sqlite-storage Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases)                        | 0.72       |
-| 6.1.0      | [@react-native-ohos/react-native-sqlite-storage Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases)                        | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -49,503 +38,172 @@ yarn add @react-native-ohos/react-native-sqlite-storage
 > [!WARNING] 使用时 import 的库名不变。
 
 ```js
-/**
- * @format
- */
-import React, {Component} from 'react';
-import { StyleSheet, Text, View, FlatList} from 'react-native';
+import React, { Component } from 'react';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import SQLite from 'react-native-sqlite-storage';
+
+// 全局基础配置
 SQLite.DEBUG(true);
 SQLite.enablePromise(false);
 
-const database_name = 'Test.db';
-const database_version = '1.0';
-const database_displayname = 'SQLite Test Database';
-const database_size = 200000;
-let db: any;
-const Item = (props: any) => {
-  const { title } = props;
-  return(
-    <View>
-      <Text>{title}</Text>
-    </View>
-  )
-};
+const db_name = 'Test.db';
+const db_version = '1.0';
+const db_displayname = 'SQLite Test Database';
+const db_size = 200000;
+let db;
 
-interface SQLiteDemo {
-  progress: string[]
-}
-
-interface State {
-  progress: string[]
-}
-
-interface rowsType {
-  item: any,
-  length: number
-}
-
-interface ResultType {
-  rows: rowsType
-}
-
-class SQLiteDemo extends Component<{}, State> {
-  constructor(props: any) {
+class SQLiteDemo extends Component {
+  constructor(props) {
     super(props);
-    this.progress = [];
     this.state = {
       progress: [],
     };
   }
 
-  updateProgress = (text: string, resetState?: boolean) => {
-    let progress: string[] = [];
-    if (!resetState) {
-      progress = [...this.progress];
-    }
-    progress.push(text);
-    this.progress = progress;
-    this.setState({
-      progress,
+  updateProgress = (text) => {
+    this.setState((prevState) => ({
+      progress: [...prevState.progress, text],
+    }));
+  };
+
+  // 1. 打开/初始化数据库
+  loadDB = () => {
+    this.updateProgress('Opening database...');
+    db = SQLite.openDatabase(
+      db_name, db_version, db_displayname, db_size,
+      () => { this.updateProgress('Database OPENED successfully'); },
+      (err) => { this.updateProgress('Database OPEN Error: ' + err.message); }
+    );
+  };
+
+  // 2. 事务分发与写操作 (执行建表、表插入等)
+  populateDB = () => {
+    if (!db) return this.updateProgress('Error: Please Open DB first');
+    this.updateProgress('Populating database...');
+    db.transaction((tx) => {
+      tx.executeSql('DROP TABLE IF EXISTS Users;');
+      tx.executeSql(
+        'CREATE TABLE IF NOT EXISTS Users(id INTEGER PRIMARY KEY NOT NULL, name VARCHAR(55))',
+        [],
+        () => this.updateProgress('Table created successfully'),
+        (err) => this.updateProgress('Table create failed: ' + err.message)
+      );
+      tx.executeSql('INSERT INTO Users (name) VALUES ("HarmonyOS");', []);
+      tx.executeSql('INSERT INTO Users (name) VALUES ("React Native");', []);
+      this.updateProgress('Insert queries executed');
     });
   };
 
-  componentWillUnmount = () => {
-    this.closeDatabase();
-  };
-
-  errorCB = (err: any) => {
-    console.log('error: ', err);
-    this.updateProgress('Error: ' + (err.message || err));
-    return false;
-  };
-
-  successCB = () => {
-    console.log('SQL executed ...');
-  };
-
-  openCB = () => {
-    this.updateProgress('Database OPEN');
-  };
-
-  closeCB = () => {
-    this.updateProgress('Database CLOSED');
-  };
-
-  deleteCB = () => {
-    console.log('Database DELETED');
-    this.updateProgress('Database DELETED');
-  };
-
-  // eslint-disable-next-line no-shadow
-  populateDatabase = (db: any) => {
-    this.updateProgress('Database integrity check');
-    db.executeSql(
-      'SELECT 1 FROM Version LIMIT 1',
-      [],
-      () => {
-        this.updateProgress('Database is ready ... executing query ...');
-        db.transaction(this.queryEmployees, this.errorCB, () => {
-          this.updateProgress('Processing completed');
-        });
-      },
-      (error: any) => {
-        console.log('received version error:', error);
-        this.updateProgress('Database not yet ready ... populating data');
-        db.transaction(this.populateDB, this.errorCB, () => {
-          this.updateProgress('Database populated ... executing query ...');
-          db.transaction(this.queryEmployees, this.errorCB, () => {
-            console.log('Transaction is now finished');
-            this.updateProgress('Processing completed');
-            // this.closeDatabase();
-          });
-        });
-      },
-    );
-  };
-
-  populateDB = (tx: any) => {
-    this.updateProgress('Executing DROP stmts');
-
-    tx.executeSql('DROP TABLE IF EXISTS Employees;');
-    tx.executeSql('DROP TABLE IF EXISTS Offices;');
-    tx.executeSql('DROP TABLE IF EXISTS Departments;');
-
-    this.updateProgress('Executing CREATE stmts');
-
-    tx.executeSql(
-      'CREATE TABLE IF NOT EXISTS Version( ' +
-        'version_id INTEGER PRIMARY KEY NOT NULL); ',
-      [],
-      this.successCB,
-      this.errorCB,
-    );
-
-    tx.executeSql(
-      'CREATE TABLE IF NOT EXISTS Departments( ' +
-        'department_id INTEGER PRIMARY KEY NOT NULL, ' +
-        'name VARCHAR(30) ); ',
-      [],
-      this.successCB,
-      this.errorCB,
-    );
-
-    tx.executeSql(
-      'CREATE TABLE IF NOT EXISTS Offices( ' +
-        'office_id INTEGER PRIMARY KEY NOT NULL, ' +
-        'name VARCHAR(20), ' +
-        'longtitude FLOAT, ' +
-        'latitude FLOAT ) ; ',
-      [],
-      this.successCB,
-      this.errorCB,
-    );
-
-    tx.executeSql(
-      'CREATE TABLE IF NOT EXISTS Employees( ' +
-        'employe_id INTEGER PRIMARY KEY NOT NULL, ' +
-        'name VARCHAR(55), ' +
-        'office INTEGER, ' +
-        'department INTEGER, ' +
-        'custom_info TEXT DEFAULT "",' +
-        'FOREIGN KEY ( office ) REFERENCES Offices ( office_id ) ' +
-        'FOREIGN KEY ( department ) REFERENCES Departments ( department_id ));',
-      [],
-    );
-
-    this.updateProgress('Executing INSERT stmts');
-
-    tx.executeSql(
-      'INSERT INTO Departments (name) VALUES ("Client Services");',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Departments (name) VALUES ("Investor Services");',
-      [],
-    );
-    tx.executeSql('INSERT INTO Departments (name) VALUES ("Shipping");', []);
-    tx.executeSql(
-      'INSERT INTO Departments (name) VALUES ("Direct Sales");',
-      [],
-    );
-
-    tx.executeSql(
-      'INSERT INTO Offices (name, longtitude, latitude) VALUES ("ZhangSan", 59.8,  34.);',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Offices (name, longtitude, latitude) VALUES ("Lisi", 15.7, 54.);',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Offices (name, longtitude, latitude) VALUES ("Wangwu", 35.3, 12.);',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Offices (name, longtitude, latitude) VALUES ("Zhaoliu", 10.7, 14.);',
-      [],
-    );
-
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("haha", 2, 4, \'{"known": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("yueyue", 2, 4, \'{"known": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("linlin", 3, 4, \'{"known": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("huahua", 3, 3, \'{"known": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("yangyang", 1, 3, \'{"known": false}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("zaza", 1, 3, \'{"known": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("lulu", 2, 4, \'{"known": true, "impeached": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("luoluo", 2, 2, \'{"known": true}\')',
-      [],
-    );
-    tx.executeSql(
-      'INSERT INTO Employees (name, office, department, custom_info) VALUES ("bubu", 2, 1, \'{"known": true}\')',
-      [],
-    );
-
-    console.log('all config SQL done');
-  };
-
-  queryEmployees = async (tx: any) => {
-    console.log('Executing JSON1 queries...');
-
-    // 1. JSON_OBJECT
-    await tx.executeSql(
-      "SELECT JSON_OBJECT('name', e.name, 'office_id', e.office, 'department_id', e.department) AS data FROM Employees e",
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 2. JSON_ARRAY
-    // Expected: [1,2,"3",4]
-    await tx.executeSql(
-      "SELECT JSON_ARRAY(1, 2, '3', 4) AS data ",
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 3. JSON_ARRAY_LENGTH
-    // Expected: 4
-    await tx.executeSql(
-      "SELECT JSON_ARRAY_LENGTH('[1, 2, 3, 4]') AS data",
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 4. JSON_EXTRACT
-    await tx.executeSql(
-      "SELECT JSON_EXTRACT(e.custom_info, '$.known')  AS data FROM Employees e",
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 5. JSON_INSERT
-    // Expected: {"a":1,"b":2,"c":3}
-    await tx.executeSql(
-      'SELECT JSON_INSERT(\'{"a": 1, "b": 2}\', \'$.c\', 3)  AS data',
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 6. JSON_REPLACE
-    // Expected: {"a":1,"b":3}
-    await tx.executeSql(
-      'SELECT JSON_REPLACE(\'{"a": 1, "b": 2}\', \'$.b\', 3)  AS data',
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 7. JSON_SET
-    // Expected: {"a":1,"b":123}
-    await tx.executeSql(
-      'SELECT JSON_SET(\'{"a": 1, "b": 2}\', \'$.b\', 123)  AS data',
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 8. JSON_REMOVE
-    // Expected: {"a":1"}
-    await tx.executeSql(
-      'SELECT JSON_REMOVE(\'{"a": 1, "b": 2}\', \'$.b\')  AS data',
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 9. JSON_TYPE
-    // Expected: integer
-    await tx.executeSql(
-      'SELECT JSON_TYPE(\'{"a": 1, "b": 2}\', \'$.a\')  AS data',
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 10. JSON_VALID
-    // Expected: 0
-    await tx.executeSql(
-      'SELECT JSON_VALID(\'{"a": 1, "b": 2\')  AS data',
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-
-    // 11. JSON_QUOTE
-    // Expected: "value"
-    await tx.executeSql(
-      "SELECT JSON_QUOTE('value')  AS data",
-      [],
-      this.querySuccess,
-      this.errorCB,
-    );
-  };
-
-  querySuccess = (tx: any, results: ResultType) => {
-    this.updateProgress('Query completed');
-    var len = results.rows.length;
-    for (let i = 0; i < len; i++) {
-      let row = results.rows.item(i);
-      this.updateProgress(`${row.data}`);
-    }
-  };
-
-  loadAndQueryDB = () => {
-    this.updateProgress('Opening database ...', true);
-    this.updateProgress('Database OPEN');
-    db = SQLite.openDatabase(
-      database_name,
-      database_version,
-      database_displayname,
-      database_size,
-      this.openCB,
-      this.errorCB,
-    );
-    this.populateDatabase(db);
-  };
-
-  deleteDatabase = () => {
-    this.updateProgress('Deleting database');
-    SQLite.deleteDatabase(database_name, this.deleteCB, this.errorCB);
-  };
-
-  closeDatabase = () => {
-    if (db) {
-      console.log('Closing database ...');
-      this.updateProgress('Closing database');
-      db.close(this.closeCB, this.errorCB);
-    } else {
-      this.updateProgress('Database CLOSE callback function error');
-      // this.updateProgress('Database was not OPENED');
-    }
-  };
-
-  runDemo = () => {
-    this.updateProgress('Starting SQLite Callback Demo', true);
-    this.loadAndQueryDB();
-  };
-
-  attachDatabase = () =>{
-    if (db!=null) {
-      this.updateProgress('Attach database ...');
-      let dbMaster = SQLite.openDatabase('test2.db',database_version,database_displayname,database_size,
-        () => {
-          dbMaster.attach( database_name, database_displayname, () => console.log("Database attached successfully"), () => console.log("ERROR"))
-          this.updateProgress('Attach database successfully');
+  // 3. 执行查询操作并解析结果集
+  queryData = () => {
+    if (!db) return this.updateProgress('Error: Please Open DB first');
+    this.updateProgress('Querying data...');
+    db.transaction((tx) => {
+      tx.executeSql(
+        'SELECT * FROM Users',
+        [],
+        (tx, results) => {
+          let len = results.rows.length;
+          this.updateProgress('Query completed, total rows: ' + len);
+          for (let i = 0; i < len; i++) {
+            let row = results.rows.item(i);
+            this.updateProgress('Record ' + i + ': ' + row.name);
+          }
         },
-        this.errorCB,
+        (err) => this.updateProgress('Query error: ' + err.message)
+      );
+    });
+  };
+
+  // 4. 重置与清理操作 (关闭与删除)
+  closeDB = () => {
+    if (db) {
+      db.close(
+        () => {
+          this.updateProgress('Database CLOSED');
+          db = null;
+        },
+        (err) => this.updateProgress('Database CLOSE Error: ' + err.message)
       );
     } else {
-      this.updateProgress('Database not open');
-    } 
+      this.updateProgress('Database is already closed');
+    }
+  };
 
+  deleteDB = () => {
+    this.updateProgress('Deleting database...');
+    this.closeDB(); 
+    SQLite.deleteDatabase(
+      db_name,
+      () => this.updateProgress('Database DELETED'),
+      (err) => this.updateProgress('Database DELETE Error: ' + err.message)
+    );
+    SQLite.deleteDatabase(
+      'test2.db',
+      () => this.updateProgress('test2.db DELETED'),
+      (err) => this.updateProgress('test2.db DELETE Error: ' + err.message)
+    );
   }
 
-  render = () => {
+  // 5. 附加其他数据库
+  attachDB = () => {
+    if (db) {
+       this.updateProgress('Attaching test2.db...');
+       let dbMaster = SQLite.openDatabase('test2.db', db_version, db_displayname, db_size, () => {
+          dbMaster.attach(
+            db_name, 
+            'aliasName', 
+            () => this.updateProgress('Database Attached successfully'), 
+            (err) => this.updateProgress('Attach ERROR: ' + err.message)
+          );
+       });
+    } else {
+      this.updateProgress('Error: Master DB not open');
+    }
+  }
+
+  render() {
     return (
-      <View style={styles.mainContainer}>
+      <View style={styles.container}>
         <View style={styles.toolbar}>
-          <Text style={styles.toolbarButton} onPress={this.runDemo}>
-            Run Demo
-          </Text>
-          <Text style={styles.toolbarButton} onPress={this.attachDatabase}>
-            Attach DB
-          </Text>
-          <Text style={styles.toolbarButton} onPress={this.closeDatabase}>
-            Close DB
-          </Text>
-          <Text style={styles.toolbarButton} onPress={this.deleteDatabase}>
-            Delete DB
-          </Text>
+          <TouchableOpacity style={styles.btn} onPress={this.loadDB}><Text style={styles.btnText}>Open DB</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.btn} onPress={this.populateDB}><Text style={styles.btnText}>Populate</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.btn} onPress={this.queryData}><Text style={styles.btnText}>Query</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.btn} onPress={this.attachDB}><Text style={styles.btnText}>Attach</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.btnDanger} onPress={this.closeDB}><Text style={styles.btnText}>Close DB</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.btnDanger} onPress={this.deleteDB}><Text style={styles.btnText}>Delete DB</Text></TouchableOpacity>
         </View>
-        <FlatList
-          data={this.state.progress}
-          renderItem={({item}) => <Item title={item} />}
-          keyExtractor={(item: any )=> item.i}
-        />
+        <ScrollView style={styles.logContainer}>
+          {this.state.progress.map((item, index) => (
+            <Text key={index} style={styles.logText}>{item}</Text>
+          ))}
+        </ScrollView>
       </View>
     );
-  };
+  }
 }
 
-var listStyles = StyleSheet.create({
-  li: {
-    borderBottomColor: '#c8c7cc',
-    borderBottomWidth: 0.5,
-    paddingTop: 15,
-    paddingRight: 15,
-    paddingBottom: 15,
-  },
-  liContainer: {
-    backgroundColor: '#fff',
-    flex: 1,
-    paddingLeft: 15,
-  },
-  liIndent: {
-    flex: 1,
-  },
-  liText: {
-    color: '#333',
-    fontSize: 17,
-    fontWeight: '400',
-    marginBottom: -3.5,
-    marginTop: -3.5,
-  },
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 10 },
+  toolbar: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10 },
+  btn: { paddingHorizontal: 10, paddingVertical: 8, margin: 5, borderWidth: 1, borderColor: '#ccc' },
+  btnDanger: { paddingHorizontal: 10, paddingVertical: 8, margin: 5, borderWidth: 1, borderColor: '#ccc' },
+  btnText: { color: '#333', fontSize: 14 },
+  logContainer: { flex: 1, backgroundColor: '#f5f5f5', padding: 10, borderWidth: 1, borderColor: '#eee' },
+  logText: { color: '#333', fontSize: 13, marginBottom: 5 }
 });
 
-var styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F5FCFF',
-  },
-  welcome: {
-    fontSize: 20,
-    textAlign: 'center',
-    margin: 10,
-  },
-  instructions: {
-    textAlign: 'center',
-    color: '#333333',
-    marginBottom: 5,
-  },
-  toolbar: {
-    backgroundColor: '#51c04d',
-    paddingTop: 30,
-    paddingBottom: 10,
-    flexDirection: 'row',
-  },
-  toolbarButton: {
-    color: 'blue',
-    textAlign: 'center',
-    flex: 1,
-  },
-  mainContainer: {
-    flex: 1,
-  },
-});
 export default SQLiteDemo;
-
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                       | 是否支持autolink | RN框架版本 |
-|---------------------------------------|-----------------|------------|
-| ~6.1.0                                |  No              |  0.77     |
-| ~6.0.2                                |  Yes             |  0.72     |
-| <= 6.0.1-0.1.1@deprecated             |  No              |  0.72     |
+|---------------------------------------|-----------------|-----------|
+| ~6.2.0                                |  Yes            |  0.82     |
+| ~6.1.0                                |  No             |  0.77     |
+| ~6.0.2                                |  Yes            |  0.72     |
+| <= 6.0.1-0.1.1@deprecated             |  No             |  0.72     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -555,18 +213,21 @@ export default SQLiteDemo;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony"
   }
 }
 ```
 
-### 2.引入原生端代码
+### 2.2.引入原生端代码
 
 目前有两种方法：
 
@@ -582,6 +243,9 @@ export default SQLiteDemo;
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    # 0.77
+    "@react-native-ohos/react-native-sqlite-storage": "file:../../node_modules/@react-native-ohos/react-native-sqlite-storage/platforms/harmony/sqlite_storage.har"
+    # 0.72/0.82
     "@react-native-ohos/react-native-sqlite-storage": "file:../../node_modules/@react-native-ohos/react-native-sqlite-storage/harmony/sqlite_storage.har"
   }
 ```
@@ -600,7 +264,7 @@ ohpm install
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 
-### 3. 配置 CMakeLists 和引入 SQLitePluginPackage
+### 2.3. 配置 CMakeLists 和引入 SQLitePluginPackage
 
 > 若使用的是 <= 6.0.1-0.1.1 版本，请跳过本章。
 
@@ -649,7 +313,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. 在 ArkTs 侧引入 SQLitePluginPackage
+### 2.4. 在 ArkTs 侧引入 SQLitePluginPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -667,7 +331,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## 运行
+## 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -680,33 +344,35 @@ ohpm install
 
 然后编译、运行即可。
 
-## 兼容性
+## 3. 约束与限制
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP52;
 
-## 静态方法
+## 4. 静态方法
+
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| openDatabase  | Opens or initializes        | void  | yes |All     |  yes |
-| transaction  | SQL transaction distribution        | void  | yes |All     |  yes |
-| close  |Closes or releases a previously opened resource      | void  |  yes |All     |  yes |
-| deleteDatabase  |Deletes a resource       |void   |  yes | All   |  yes |
-| attach  | Connects or associates with an external resource or database  |  void  |  yes | All   |  yes|
-| executeSql  |Executes a batch of SQL statements in the background without blocking the current thread or process | void   |  yes |All     |  yes |
+| openDatabase  | 打开或初始化        | void  | yes |All     |  yes |
+| transaction  | SQL事务分发        | void  | yes |All     |  yes |
+| close  |关闭或释放先前打开的资源      | void  |  yes |All     |  yes |
+| deleteDatabase  |删除资源       |void   |  yes | All   |  yes |
+| attach  | 连接或关联外部资源或数据库  |  void  |  yes | All   |  yes|
+| executeSql  |在后台执行一批SQL语句，不阻塞当前线程或进程 | void   |  yes |All     |  yes |
 
-## 遗留问题
+## 5. 遗留问题
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/andpor/react-native-sqlite-storage/blob/master/LICENSE) ，请自由地享受和参与开源。
