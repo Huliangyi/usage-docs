@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-default-preference</code> </h1>
@@ -12,20 +12,21 @@
     </a>
 </p>
 
-> [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-default-preference)
+This project is based on [react-native-default-preference](https://github.com/kevinresol/react-native-default-preference).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-default-preference`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information                                          | Supported RN Version |
-| --------------------------- | ------------------------------------------------------------ | -------------------- |
-| <= 1.4.4-0.0.1@deprecated      | [@react-native-oh-tpl/react-native-default-preference Releases](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72       |
-| 1.4.5      | [@react-native-ohos/react-native-default-preference Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference/releases)     | 0.72       |
-| 1.5.0      | [@react-native-ohos/react-native-default-preference Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference/releases) | 0.77       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-default-preference | ~ 1.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.82.* | yes | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
+| @react-native-ohos/react-native-default-preference | ~ 1.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.77.* | no | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
+| @react-native-ohos/react-native-default-preference | ~ 1.4.5    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.72.* | yes | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
+| @react-native-oh-tpl/react-native-default-preference | <= 1.4.4-0.0.1@deprecated    | [@react-native-oh-tpl/react-native-default-preference Releases](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72.* | no | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-default-preference) | 
 
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -82,10 +83,11 @@ export default App;
 
 This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
-## Link
+## 2. Link
 
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~1.6.0                               |  Yes                  |  0.82                |
 | ~1.5.0                               |  No                   |  0.77                |
 | ~1.4.5                               |  Yes                  |  0.72                |
 | <= 1.4.4-0.0.1@deprecated            |  No                   |  0.72                |
@@ -245,7 +247,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 ## API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
