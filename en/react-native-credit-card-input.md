@@ -19,8 +19,8 @@ This third-party library the new package name is: `@react-native-ohos/react-nati
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| @react-native-ohos/react-native-credit-card-input | ~1.0.1 | [@react-native-ohos/react-native-credit-card-input Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) | 0.82.* / 0.77.* | no | API12+ | v1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-credit-card-input) |
-| @react-native-oh-tpl/react-native-credit-card-input | ~0.4.1-0.0.2 | [@react-native-oh-tpl/react-native-credit-card-input Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) | 0.72.* | no | API12+ | v0.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-credit-card-input) |
+| @react-native-ohos/react-native-credit-card-input | ~1.0.1 | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) | 0.82.* / 0.77.* | no | API12+ | v1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-credit-card-input) |
+| @react-native-oh-tpl/react-native-credit-card-input | ~0.4.1-0.0.2 | [Github Releases](https://github.com/react-native-oh-library/react-native-credit-card-input/releases) | 0.72.* | no | API12+ | v0.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-credit-card-input) |
 
 ## 1. Installation and Usage
 
