@@ -1,26 +1,18 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-qrcode-svg</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/awesomejerry/react-native-qrcode-svg">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/awesomejerry/react-native-qrcode-svg/blob/master/LICENSE">
-        <img src="https://img.shields.io/npm/l/react-native-qrcode-svg.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/awesomejerry/react-native-qrcode-svg)
+本项目基于 [react-native-qrcode-svg](https://github.com/awesomejerry/react-native-qrcode-svg) 开发。
 
 | Version  | Supported RN Version  |
 | -----    | -------------------- |
 | 6.2.0  |  0.72 |
 | 6.3.20 |  0.77 |
+| 6.3.21 | 0.82 |
 
-## 安装与使用
-
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -34,6 +26,9 @@ npm install react-native-qrcode-svg@6.2.0
 
 # V6.3.20
 npm install react-native-qrcode-svg@6.3.20
+
+# V6.3.21
+npm install react-native-qrcode-svg@6.3.21
 ```
 
 #### **yarn**
@@ -44,6 +39,9 @@ yarn add react-native-qrcode-svg@6.2.0
 
 # V6.3.20
 yarn add react-native-qrcode-svg@6.3.20
+
+# V6.3.21
+yarn add react-native-qrcode-svg@6.3.21
 ```
 
 <!-- tabs:end -->
@@ -70,25 +68,24 @@ export const SvgDemo = () => {
 }
 ```
 
-## Link
+## 2. Link
 
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+本库 HarmonyOS 侧实现依赖@react-native-ohos/react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照[@react-native-oh-tpl/react-native-svg-capi 文档的 Link 章节](/react-native-svg-capi.md)进行引入
+如未引入请参照[@react-native-ohos/react-native-svg 文档的 Link 章节](/react-native-svg-capi.md)进行引入。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在下述版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH：0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE：DevEco Studio 5.0.3.400; ROM：3.0.0.25;
 2. RNOH：0.72.96; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
 3. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release SDK; IDE：DevEco Studio 5.1.1.840; ROM：6.0.0;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -103,7 +100,7 @@ export const SvgDemo = () => {
 | `enableLinearGradient` | 启用或禁用线性渐变                                                                                                        | boolean  | No       | iOS,Android      | yes                |
 | `linearGradient`       | 用于创建线性渐变的2个RGB颜色数组                                                                                          | string[] | No       | iOS,Android      | yes                |
 | `gradientDirection`    | 线性渐变的方向                                                                                                            | string   | No       | iOS,Android      | yes                |
-| `logo`                 | 图像源对象。例如：{uri: 'base64string'} 或 {require('pathToImage')}                                                       | V6.2.0 : `ImageSourcePropType` <br/> v6.3.20 :  `ImageSourcePropType  \| string`  | No       | iOS,Android      | yes               |
+| `logo`                 | 图像源对象。例如：{uri: 'base64string'} 或 {require('pathToImage')}                                                       | V6.2.0 : `ImageSourcePropType` <br/> v6.3.20+ :  `ImageSourcePropType \| string` | No       | iOS,Android      | yes               |
 | `logoSize`             | 嵌入logo的尺寸。较大的logo = 二维码中较少的纠错能力                                                                       | number   | No       | iOS,Android      | yes               |
 | `logoBackgroundColor`  | logo会获得一个以此颜色填充的正方形背景。如果您的logo已有自己的背景，请使用'transparent'                                    | string   | No       | iOS,Android      | yes               |
 | `logoMargin`           | logo与其包装器的距离                                                                                                      | number   | No       | iOS,Android      | yes               |
@@ -116,11 +113,15 @@ export const SvgDemo = () => {
 | `logoColor`<sup>6.3.20+</sup> | 如果通过`logoSVG` prop提供logo，此颜色将设置为其`fill`属性，否则无效 | string | No | All | yes |
 | `testID`<sup>6.3.20+</sup> | 用于测试的testID | string | No | All | yes |
 
-## 遗留问题
+## 5. 静态方法
 
-## 其他
+## 6. API
 
-## 开源协议
+## 7. 遗留问题
+
+## 8. 其他
+
+## 9. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/awesomejerry/react-native-qrcode-svg/blob/master/LICENSE) ，请自由地享受和参与开源。
 
