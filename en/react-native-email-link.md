@@ -1,30 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-email-link</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/tschoffelen/react-native-email-link">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-        <a href="https://github.com/tschoffelen/react-native-email-link/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-email-link)
+This project is based on [react-native-email-link](https://github.com/react-native-oh-library/react-native-email-link).
 
-## Installation and Usage
+The version correspondence details are as follows:
 
-Find the matching version information in the release address of a third-party library: 
+| Name                                           | Version                   | Release Information                                                                                          | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                                                 |
+| ---------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------- |--------------------| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------- |
+| @react-native-ohos/react-native-email-link   | ~ 1.17.0                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-email-link/releases)             | 0.82.* | Yes                | API12+  | 1.16.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-email-link)   |
+| @react-native-ohos/react-native-email-link   | ~ 1.16.2                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-email-link/releases)             | 0.77.* | No                 | API12+  | 1.16.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-email-link)   |
+| @react-native-ohos/react-native-email-link   | ~ 1.15.1                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-email-link/releases)             | 0.72.* | Yes                | API12+  | 1.15.0-0.0.2  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-email-link)   |
+| @react-native-oh-tpl-native-email-link | <=1.15.0-0.0.2@deprecated | [Github Releases（deprecated）](https://github.com/react-native-oh-library/react-native-email-link/releases) | 0.72.* | No                 | API12+  | 1.15.0-0.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-email-link) |
 
-| Third-party Library Version | Release Information    | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=1.15.0-0.0.2@deprecated | [@react-native-oh-tpl/react-native-email-link Releases(deprecated)](https://github.com/react-native-oh-library/react-native-email-link/releases) | 0.72       |
-| 1.15.1     | [@react-native-ohos/react-native-email-link Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-email-link/releases) | 0.72       |
-| 1.16.2     | [@react-native-ohos/react-native-email-link Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-email-link/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -46,9 +37,9 @@ yarn add @react-native-ohos/react-native-email-link
 
 The following code shows the basic use scenario of the repository:
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> \[!WARNING] The name of the imported repository remains unchanged.
 
-```js
+```tsx
 import React, { useState } from "react";
 import {
   SafeAreaView,
@@ -66,7 +57,7 @@ import {
 
 export function EmailLinkExample() {
   const [emailClients, setEmailClients] = useState(
-    "click button getEmailClients to get email information"
+    "getEmailClients"
   );
   return (
     <SafeAreaView style={styles.container}>
@@ -153,52 +144,57 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Use Codegen
+## 2.Link
 
+| <br />                     | Supported Autolink | Supported RN Version |
+| -------------------------- | ------------------ | -------------------- |
+| ~ 1.17.0                  | Yes      | 0.82   |
+| ~ 1.16.2                  | No       | 0.77   |
+| ~ 1.15.1                  | Yes      | 0.72   |
+| <=1.15.0-0.0.2@deprecated | No       | 0.72   |
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide: <https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md>
 
-## Link
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 
-|                                      | Is supported autolink | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~1.16.2                              |  No                   |  0.77                |
-| ~1.15.1                              |  Yes                  |  0.72                |
-| <=1.15.0-0.0.2@deprecated            |  No                   |  0.72                |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the HarmonyOS project directory (`harmony`) in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides React Native SDK
+
+To ensure the project relies on the same version of the React Native SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the React Native SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
+- Use the HAR file.
+- Directly link to the source code。
+
 Method 1 (recommended): Use the HAR file.
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+> \[!TIP] The HAR file is stored in the `harmony` directory of the third-party library installation path.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-email-link": "file:../../node_modules/@react-native-ohos/react-native-email-link/harmony/email_link.har"
+"@react-native-ohos/react-native-email-link": "file:../../node_modules/@react-native-ohos/react-native-email-link/harmony/email_link.har"
   }
 ```
 
@@ -213,67 +209,45 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> \[!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing RNEmailLinkPackage Package
+### 2.3 Configuring CMakeLists and Introducing RNEmailLinkPackage
 
-> If you are using version <= 1.15.0-0.0.2, please skip this chapter.
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
-This library embeds the code generated by codegen in the library file.
-
-Open entry/src/main/cpp/CMakeLists.txt，and add the following code：
 ```diff
-{
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(OH_MODULE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 
-set(RNOH_CPP_DIR "${OH_MODULE_DIR}/@rnoh/react-native-openharmony/src/main/cpp")
-set(RNOH_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+# RNOH_BEGIN: manual_package_linking_1
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-email-link/src/main/cpp" ./email_link)
+# RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
+# RNOH_BEGIN: manual_package_linking_2
 + target_link_libraries(rnoh_app PUBLIC rnoh_email_link)
-}
+# RNOH_END: manual_package_linking_2
 ```
 
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
->若使用RN框架版本是0.77,头文件路径如下：
+>If the RN framework version is 0.77, the header file path as follows:
 +#include "generated/EmailLinkGeneratedPackage.h"
->若使用RN框架版本是0.72,头文件路径如下：
+>If the RN framework version is 0.72, the header file path is as follows:
 + #include "EmailLinkGeneratedPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-+     std::make_shared<EmailLinkRNOHGeneratedPackage>(ctx)
+        std::make_shared<RNOHGeneratedPackage>(ctx),
++       std::make_shared<EmailLinkRNOHGeneratedPackage>(ctx)
     };
 }
 ```
 
-### 4. Introducing RNEmailLinkPackage to ArkTS
+### 2.4 Introducing RNEmailLinkPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -283,14 +257,14 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
-+   new RNEmailLinkPackage(ctx)
++    new RNEmailLinkPackage(ctx)
   ];
 }
 ```
+
 </details>
 
-## Running
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -303,23 +277,24 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-The following combinations have been verified:
+Verified in the following versions.
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
-## API
+## 4. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **not supported** means the opposite; **partial support** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name              | Description                                                                                            | Type     | Required | Platform | HarmonyOS Support |
 | ----------------- | ------------------------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
@@ -353,14 +328,14 @@ The following combinations have been verified:
 | `body` | Email's body | string | no | All | yes |
 | `encodeBody` | Apply encodeURIComponent to the email's body | boolean | no | All | yes |
 
-## Known Issues
+## 5. Known Issues
 
 - [ ] 目前只支持 harmonyOS 系统自带邮箱，本库支持邮箱均未适配 harmonyOS Next。[issues#5](https://github.com/react-native-oh-library/react-native-email-link/issues/5)
-
-## Others
+- 
+## 6. Others
 
 - title、message、cancelLabel、 removeText、defaultEmailLabel、newTaskProperties 暂不支持，与 iOS 表现一致。[issue#141](https://github.com/tschoffelen/react-native-email-link/issues/141)。
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/tschoffelen/react-native-email-link/blob/master/LICENSE).
