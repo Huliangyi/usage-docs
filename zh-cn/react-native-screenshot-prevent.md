@@ -185,7 +185,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "ScreenShotPreventPackage.h"
++ #include "ScreenshotPreventPackage.h"
 
 using namespace rnoh;
 
@@ -193,7 +193,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<ScreenShotPreventPackage>(ctx)
++     std::make_shared<ScreenshotPreventPackage>(ctx)
     };
 }
 ```
