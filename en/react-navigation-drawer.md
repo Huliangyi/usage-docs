@@ -129,11 +129,11 @@ This library relies on the following third-party libraries, please refer to the 
 + [@react-navigation/native](/zh-cn/react-navigation-native.md)
 + [@react-native-ohos/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md)
 + [@react-native-ohos/react-native-reanimated](/zh-cn/react-native-reanimated.md)
-+ [@react-native-oh-library/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
++ [@react-native-ohos/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
 
-The HarmonyOS implementation of this library relies on the native code of @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-reanimated、@react-native-oh-library/react-native-safe-area-context. If the library has already been introduced in the HarmonyOS project, there is no need to introduce it again. You can skip the steps in this chapter and use it directly.
+The HarmonyOS implementation of this library relies on the native code of @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-reanimated、@react-native-ohos/react-native-safe-area-context. If the library has already been introduced in the HarmonyOS project, there is no need to introduce it again. You can skip the steps in this chapter and use it directly.
 
-If not introduced, please refer to [Link chapter of document @react-native-ohos/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md#link)、[Link chapter of document @react-native-ohos/react-native-reanimated](/zh-cn/react-native-reanimated.md#link)、[Link chapter of document @react-native-oh-library/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md#link)for introduction
+If not introduced, please refer to [Link chapter of document @react-native-ohos/react-native-gesture-handler](/zh-cn/react-native-gesture-handler.md#link)、[Link chapter of document @react-native-ohos/react-native-reanimated](/zh-cn/react-native-reanimated.md#link)、[Link chapter of document @react-native-ohos/react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md#link)for introduction
 
 ## Constraints
 
