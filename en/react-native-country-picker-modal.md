@@ -1,31 +1,21 @@
-> Template version: v0.2.2
+<br/>
+
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-country-picker-modal</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-country-picker-modal">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-oh-library/react-native-country-picker-modal/blob/master/LICENSE.md">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
 This project is based on [react-native-country-picker-modal](https://github.com/xcarpentier/react-native-country-picker-modal).
 
-Find the matching version information in the release address of a third-party library：
+|Third-party library name|Third-party library version|Release information|Supported RN version|Autolink|Compile API version|Community baseline version|npm address|
+|--|--|--|--|--|--|--|--|
+|@react-native-ohos/react-native-country-picker-modal|~2.1.0|[GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-country-picker-modal)|`0.77.*/0.82.*`|No|API12+|2.0.0|[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-country-picker-modal)|
+|@react-native-oh-tpl/react-native-country-picker-modal|<= 2.0.0-0.0.1|[Github Releases](https://github.com/xcarpentier/react-native-country-picker-modal/releases)|`0.72.*`|No|API12+|2.0.0|[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-country-picker-modal)|
 
-| Version | Package name                                           | Repository                                                                              | Release                                                                                                  | Support RN version |
-|---------|--------------------------------------------------------|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------|
-| 2.0.0   | @react-native-oh-tpl/react-native-country-picker-modal | [Github](https://github.com/react-native-oh-library/react-native-country-picker-modal/) | [Github Releases](https://github.com/react-native-oh-library/react-native-country-picker-modal/releases) | 0.72               |
-| 2.1.0   | @react-native-ohos/react-native-country-picker-modal   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-country-picker-modal)  | [GitCode Releases]()                                                                                     | 0.77               |
+## 1. Installation and Usage
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-## Installation and Usage
-
-Go to the project directory and execute the following instruction:
+Go to the project directory and run the following command:
 
 <!-- tabs:start -->
 
@@ -51,9 +41,9 @@ yarn add @react-native-ohos/react-native-country-picker-modal
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+The following code shows the basic usage scenario of this library:
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> [!WARNING] Keep the imported package name unchanged.
 
 ```jsx
 import React, {useState} from 'react';
@@ -266,7 +256,7 @@ export function CountryPickerTest() {
 
 ```
 
-## Constraints
+## 2. Constraints and Limitations
 
 ### Compatibility
 
@@ -274,58 +264,59 @@ This document is verified based on the following versions:
 
 1. RNOH: 0.72.27; SDK: HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE: DevEco Studio 5.0.3.403; ROM: 3.0.0.25;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
-## Properties
+## 3. Properties
 
-For details, see [react-native-country-picker-modal](https://github.com/xcarpentier/react-native-country-picker-modal)
+For details, see [react-native-country-picker-modal documentation](https://github.com/xcarpentier/react-native-country-picker-modal)
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name          | Description                           | Type                                      | Required | Platform                                | HarmonyOS Support                                        |
-| ------------------ | ----------------------------------------------- | --------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| countryCode    | Country or area code. | [CountryCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L252)       | Yes     | All | Yes |
-| region         | region code                                                  | [Region](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L272)                                           | No       | All                                         | Yes                                            |
-| subregion         | subregion code | [Subregion](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L282) | No     | All                          | Yes                             |
-| countryCodes         | Country Code | [CountryCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L252) | No     | All | Yes |
-| theme        | theme | [Theme](https://github.com/xcarpentier/react-native-country-picker-modal/blob/7611d34fa35744dbec3fbcdd9b4401494b1ba8c4/src/CountryTheme.ts#L5) | No       | All | Yes |
-| translation           | Translation Language Code                                    | [TranslationLanguageCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L309) | No     | All | Yes |
-| modalProps       | ModalProps | [ModalProps](https://facebook.github.io/react-native/docs/modal#props) | No       | All | Yes |
-| filterProps              | CountryFilterProps | [CountryFilterProps](https://facebook.github.io/react-native/docs/textinput#props) | No        | All | Yes |
-| flatListProps        | extends flatListProps | [FlatListProps<Country>](https://facebook.github.io/react-native/docs/flatlist#props) | No        | All | Yes |
-| withAlphaFilter   | Use AlphaFilter                        | boolean                                       | No        | All | Yes |
-| withCallingCode  | Using the CallingCode                  | boolean                                       | No        | All | Yes |
-| withCurrency  | Use Currency                                          | boolean                                                      | No        | All | Yes |
-| withEmoji              | Use Emoji                       | boolean                                | No        | All | Yes |
-| withCountryNameButton     | Use the button with the country name                  | boolean                                                      | No        | All | Yes |
-| withCurrencyButton          | Using the With Currency Button     | boolean                                   | No        | All | Yes |
-| withCallingCodeButton          | Using the With Call Code Button    | boolean                                   | No        | All | Yes |
-| withFlagButton         | Using Flagged Buttons              | boolean                                   | No        | All | Yes |
-| withCloseButton          | Using the Close Button         | boolean                               | No        | All | Yes |
-| withFilter          | withFilter                         | boolean                                   | No        | All | Yes |
-| withFlag | withFlag                     | boolean                                | No        | All | Yes |
-| withModal      | withModal                              | boolean                                | No        | All | Yes |
-| visible        | visible                                               | boolean                                                      | No        | All | Yes |
-| containerButtonStyle             | containerButtonStyle | StyleProp<ViewStyle>                     | No        | All | Yes |
-| renderFlagButton        | renderFlagButton | (props: (FlagButton['props'])): ReactNode ([FlagButton props](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/FlagButton.tsx#L73)) | No        | All | Yes |
-| renderCountryFilter   | renderCountryFilter | (props: CountryFilter['props']): ReactNode ([CountryFilter props is TextInputProps](https://facebook.github.io/react-native/docs/textinput#props)) | No        | All | Yes |
-| onSelect  | onSelect | (country: Country): void ([Country](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L263)) | Yes     | All | Yes |
-| onOpen  | onOpen | (): void | Yes  | All | Yes |
-| onClose            | onClose                          | (): void                                 | Yes     | All | Yes |
-| closeButtonImage   | Source of the close button | [ImageSourcePropType](https://facebook.github.io/react-native/docs/image#props) | No        | All | Yes |
-| closeButtonStyle         | closeButtonStyle    | StyleProp<ViewStyle>                    | No        | All | Yes |
-| closeButtonImageStyle | closeButtonImageStyle | StyleProp<ViewStyle>          | No        | All | Yes |
-| disableNativeModal     | you have to wrap your all app with CountryModalProvider | boolean | No        | All | Yes |
-| preferredCountries    | preferredCountries | [CountryCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L254) preferred countries they appear first (`withAlphaFilter` must be false) | No        | All | Yes |
+|Name|Description|Type|Required|Platform|HarmonyOS Support|
+|--|--|--|--|--|--|
+|countryCode|Country or region code|[CountryCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L252)|Yes|All|Yes|
+|region|Region code|[Region](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L272)|No|All|Yes|
+|subregion|Subregion code|[Subregion](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L282)|No|All|Yes|
+|countryCodes|Country codes|[CountryCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L252)|No|All|Yes|
+|theme|Theme|[Theme](https://github.com/xcarpentier/react-native-country-picker-modal/blob/7611d34fa35744dbec3fbcdd9b4401494b1ba8c4/src/CountryTheme.ts#L5)|No|All|Yes|
+|translation|Language code|[TranslationLanguageCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L309)|No|All|Yes|
+|modalProps|Modal props|[ModalProps](https://facebook.github.io/react-native/docs/modal#props)|No|All|Yes|
+|filterProps|Country filter props|[CountryFilterProps](https://facebook.github.io/react-native/docs/textinput#props)|No|All|Yes|
+|flatListProps|Inherited FlatList props|[FlatListProps<Country>](https://facebook.github.io/react-native/docs/flatlist#props)|No|All|Yes|
+|withAlphaFilter|Enable alphabetic index filter|boolean|No|All|Yes|
+|withCallingCode|Show calling code|boolean|No|All|Yes|
+|withCurrency|Show currency info|boolean|No|All|Yes|
+|withEmoji|Show flag|boolean|No|All|Yes|
+|withCountryNameButton|Use button with country name|boolean|No|All|Yes|
+|withCurrencyButton|Use button with currency info|boolean|No|All|Yes|
+|withCallingCodeButton|Use button with calling code|boolean|No|All|Yes|
+|withFlagButton|Use button with flag|boolean|No|All|Yes|
+|withCloseButton|Show close button|boolean|No|All|Yes|
+|withFilter|Enable filtering|boolean|No|All|Yes|
+|withFlag|Show flag|boolean|No|All|Yes|
+|withModal|Use modal mode|boolean|No|All|Yes|
+|visible|Component visible/hidden|boolean|No|All|Yes|
+|containerButtonStyle|Button container style|StyleProp<ViewStyle>|No|All|Yes|
+|renderFlagButton|Custom render for flag button|(props: (FlagButton['props'])): ReactNode ([FlagButton props](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/FlagButton.tsx#L73))|No|All|Yes|
+|renderCountryFilter|Custom render for country filter|(props: CountryFilter['props']): ReactNode ([CountryFilter props is TextInputProps](https://facebook.github.io/react-native/docs/textinput#props))|No|All|Yes|
+|onSelect|Callback after selecting a country|(country: Country): void ([Country](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L263))|Yes|All|Yes|
+|onOpen|Callback when component opens|(): void|Yes|All|Yes|
+|onClose|Callback when component closes|(): void|Yes|All|Yes|
+|closeButtonImage|Image source for close button|[ImageSourcePropType](https://facebook.github.io/react-native/docs/image#props)|No|All|Yes|
+|closeButtonStyle|Close button container style|StyleProp<ViewStyle>|No|All|Yes|
+|closeButtonImageStyle|Close button image style|StyleProp<ViewStyle>|No|All|Yes|
+|disableNativeModal|Requires wrapping the whole app with CountryModalProvider|boolean|No|All|Yes|
+|preferredCountries|Preferred country list|[CountryCode](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/src/types.ts#L254) preferred countries they appear first (`withAlphaFilter` must be false)|No|All|Yes|
 
 
-## Known Issues
+## 4. Known Issues
 
 - [ ] The search criteria were not filtered according to the translation attribute [issue#534](https://github.com/xcarpentier/react-native-country-picker-modal/issues/534) 
 
-## Others
+## 5. Others
 
-## License
+## 6. Open Source License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/LICENSE.md).
+This project is based on [The MIT License (MIT)](https://github.com/xcarpentier/react-native-country-picker-modal/blob/master/LICENSE.md). Feel free to use and contribute.
