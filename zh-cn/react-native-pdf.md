@@ -291,7 +291,7 @@ ohpm install
 | spacing                                 | 各页之间的间距                               | number                                                       | NO       | iOS / Android | yes               |
 | password                                | PDF 密码，错误时会触发 onError 并提示 “Password required or incorrect password.” | string                                                       | NO       | iOS / Android | yes               |
 | style                                   | 常规 View 样式，可用于设置边框、间距颜色等 | object                                                       | NO       | iOS / Android | yes               |
-| renderActivityIndicator                 | 加载过程中显示的自定义指示器组件 | (progress) => Component                                      | NO       | iOS / Android | no                |
+| renderActivityIndicator                 | 加载过程中显示的自定义指示器组件 | (progress) => Component                                      | NO       | iOS / Android | yes                |
 | enableAntialiasing                      | 在低分辨率屏幕上提升渲染质量（Android 4.4 可能出现问题） | bool                                                         | NO       | iOS / Android | no                |
 | enablePaging                            | 仅在屏幕上显示一页                                 | bool                                                         | NO       | iOS / Android | no                |
 | enableRTL                               | 以 “page3, page2, page1” 方式反向滚动                         | bool                                                         | NO       | iOS / Android | no                |
@@ -307,16 +307,16 @@ ohpm install
 | onScaleChanged                          | 缩放变化时的回调                                     | function(scale)                                              | NO       | iOS / Android | yes               |
 | onPressLink                             | 点击 PDF 内链接时的回调                                    | function(uri)                                                | NO       | iOS / Android | yes               |
 | scrollEnabled<sup>6.7.7+</sup>          | 启用或禁用滚动                                     | bool                                                         | NO       | iOS           | yes               |
-| progressContainerStyle<sup>6.7.7+</sup> | 进度容器的样式，可设置边框或间距颜色 | object                                                       | NO       | iOS / Android | no                |
+| progressContainerStyle<sup>6.7.7+</sup> | 进度容器的样式，可设置边框或间距颜色 | object                                                       | NO       | iOS / Android | yes                |
 
 #### Source
 
 | Name          | Description                                   | Type   | Required | Platform      | HarmonyOS Support |
 | ------------- | --------------------------------------------- | ------ | -------- | ------------- | ----------------- |
 | uri           | 详细说明见下文                 | object | YES      | iOS / Android | yes               |
-| cache         | 是否使用缓存                              | bool   | NO       | iOS / Android | no                |
-| cacheFileName | 缓存 PDF 使用的文件名        | string | NO       | iOS / Android | no                |
-| expiration    | 缓存文件过期秒数（0 表示不过期） | number | NO       | iOS / Android | no                |
+| cache         | 是否使用缓存                              | bool   | NO       | iOS / Android | yes                |
+| cacheFileName | 缓存 PDF 使用的文件名        | string | NO       | iOS / Android | yes                |
+| expiration    | 缓存文件过期秒数（0 表示不过期） | number | NO       | iOS / Android | yes                |
 | method        | 当 uri 为 URL 时的请求方法              | string | NO       | iOS / Android | no                |
 | headers       | 当 uri 为 URL 时的请求头             | object | NO       | iOS / Android | no                |
 
@@ -327,8 +327,8 @@ ohpm install
 | {uri:"http://xxx/xxx.pdf"}                                         | 从 URL 加载 PDF                                                                     | object        | NO       | iOS / Android | yes               |
 | {require("./test.pdf")}                                            | 加载与 JS 文件关联的本地资源（无需在 Xcode 中额外添加）                                   | require(path) | NO       | iOS           | yes               |
 | {uri:"bundle-assets://path/to/xxx.pdf"}                            | 从 Android 项目 assets 目录加载 PDF | object        | NO       | iOS           | no                |
-| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | 通过 Base64 字符串加载 PDF                                                             | object        | NO       | iOS / Android | no                |
-| {uri:"file:///absolute/path/to/xxx.pdf"}                           | 从本地文件系统加载 PDF                                                         | object        | NO       | iOS / Android | no                |
+| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | 通过 Base64 字符串加载 PDF                                                             | object        | NO       | iOS / Android | yes                |
+| {uri:"file:///absolute/path/to/xxx.pdf"}                           | 从本地文件系统加载 PDF                                                         | object        | NO       | iOS / Android | yes               |
 | {uri:"ms-appx:///xxx.pdf"}                                         | 从 UWP 应用内置资源加载 PDF                                                           | object        | NO       | Windows       | no                |
 | {uri:"content://com.example.blobs/xxxxxxxx-...?offset=0&size=xxx"} | 通过 content URI 加载 PDF                                                               | object        | NO       | iOS           | no                |
 | {uri:"blob:xxxxxxxx-...?offset=0&size=xxx"}                        | 从 blob URL 加载 PDF                                                                  | object        | NO       | Android       | no                |
