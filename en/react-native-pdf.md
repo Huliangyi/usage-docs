@@ -101,6 +101,10 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
+The HarmonyOS implementation of this library depends on the native code of @react-native-ohos/react-native-blob-util. If you have already integrated this library into your HarmonyOS project, you do not need to integrate it again; you can skip the steps in this section and use it directly.
+
+If you haven't integrated it yet, please refer to the [Link section of the @react-native-ohos/react-native-blob-util documentation](/react-native-blob-util.md#link) for integration.
+
 ### 2.1. Overrides RN SDK
 
 To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
@@ -291,7 +295,7 @@ This document is verified based on the following versions:
 | spacing                         | the breaker size between pages                                                                                                                                                                  | number                                                        | NO       | iOS / Android | yes               |
 | password                        | pdf password, if password error, will call OnError() with message "Password required or incorrect password."                                                                                    | string                                                        | NO       | iOS / Android | yes               |
 | style                           | support normal view style, you can use this to set border/spacing color...                                                                                                                      | object                                                        | NO       | iOS / Android | yes               |
-| renderActivityIndicator         | when loading show it as an indicator, you can use your component                                                                                                                                | (progress) => Component                                       | NO       | iOS / Android | no                |
+| renderActivityIndicator         | when loading show it as an indicator, you can use your component                                                                                                                                | (progress) => Component                                       | NO       | iOS / Android | yes                |
 | enableAntialiasing              | improve rendering a little bit on low-res screens, but maybe course some problem on Android 4.4, so add a switch                                                                                | bool                                                          | NO       | iOS / Android | no                |
 | enablePaging                    | only show one page in screen                                                                                                                                                                    | bool                                                          | NO       | iOS / Android | no                |
 | enableRTL                       | scroll page as "page3, page2, page1"                                                                                                                                                            | bool                                                          | NO       | iOS / Android | no                |
@@ -307,16 +311,16 @@ This document is verified based on the following versions:
 | onScaleChanged                  | callback when scale page                                                                                                                                                                        | function(scale)                                               | NO       | iOS / Android | yes               |
 | onPressLink                     | callback when link tapped                                                                                                                                                                       | function(uri)                                                 | NO       | iOS / Android | yes               |
 | scrollEnabled (6.7.7+)          | enable or disable scrolling                                                                                                                                                                     | bool                                                          | NO       | iOS           | yes               |
-| progressContainerStyle (6.7.7+) | support normal view style, you can use this to set border/spacing color                                                                                                                         | object                                                        | NO       | iOS / Android | no                |
+| progressContainerStyle (6.7.7+) | support normal view style, you can use this to set border/spacing color                                                                                                                         | object                                                        | NO       | iOS / Android | yes                |
 
 #### Source
 
 | Name          | Description                                   | Type   | Required | Platform      | HarmonyOS Support |
 | ------------- | --------------------------------------------- | ------ | -------- | ------------- | ----------------- |
 | uri           | see the following for detail.                 | object | YES      | iOS / Android | yes               |
-| cache         | use cache or not                              | bool   | NO       | iOS / Android | no                |
-| cacheFileName | specific file name for cached pdf file        | string | NO       | iOS / Android | no                |
-| expiration    | cache file expired seconds (0 is not expired) | number | NO       | iOS / Android | no                |
+| cache         | use cache or not                              | bool   | NO       | iOS / Android | yes               |
+| cacheFileName | specific file name for cached pdf file        | string | NO       | iOS / Android | yes               |
+| expiration    | cache file expired seconds (0 is not expired) | number | NO       | iOS / Android | yes               |
 | method        | request method when uri is a url              | string | NO       | iOS / Android | no                |
 | headers       | request headers when uri is a url             | object | NO       | iOS / Android | no                |
 
@@ -327,8 +331,8 @@ This document is verified based on the following versions:
 | {uri:"http://xxx/xxx.pdf"}                                         | load pdf from a url                                                                     | object        | NO       | iOS / Android | yes               |
 | {require("./test.pdf")}                                            | load pdf relate to js file (do not need add by xcode)                                   | require(path) | NO       | iOS           | yes               |
 | {uri:"bundle-assets://path/to/xxx.pdf"}                            | load pdf from assets, the file should be at Android/app/src/main/assets/path/to/xxx.pdf | object        | NO       | iOS           | no                |
-| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | load pdf from base64 string                                                             | object        | NO       | iOS / Android | no                |
-| {uri:"file:///absolute/path/to/xxx.pdf"}                           | load pdf from local file system                                                         | object        | NO       | iOS / Android | no                |
+| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | load pdf from base64 string                                                             | object        | NO       | iOS / Android | yes               |
+| {uri:"file:///absolute/path/to/xxx.pdf"}                           | load pdf from local file system                                                         | object        | NO       | iOS / Android | yes               |
 | {uri:"ms-appx:///xxx.pdf"}                                         | load pdf bundled with UWP app                                                           | object        | NO       | Windows       | no                |
 | {uri:"content://com.example.blobs/xxxxxxxx-...?offset=0&size=xxx"} | load pdf from content URI                                                               | object        | NO       | iOS           | no                |
 | {uri:"blob:xxxxxxxx-...?offset=0&size=xxx"}                        | load pdf from blob URL                                                                  | object        | NO       | Android       | no                |
