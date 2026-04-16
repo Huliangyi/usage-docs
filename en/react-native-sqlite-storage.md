@@ -10,7 +10,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
 | @react-native-ohos/react-native-sqlite-storage |  ~6.2.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.82 | Yes | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) |
-| @react-native-ohos/react-native-sqlite-storage |  ~6.1.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.77 | No | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) |
+| @react-native-ohos/react-native-sqlite-storage |  ~6.1.1   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.77 | No | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) |
 | @react-native-ohos/react-native-sqlite-storage | ~6.0.3   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sqlite-storage/releases) | 0.72 | Yes | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sqlite-storage) | 
 | @react-native-oh-tpl/react-native-sqlite-storage | <= 6.0.1-0.1.1@deprecated      | [Github Releases](https://github.com/react-native-oh-library/react-native-sqlite-storage/releases) | 0.72 | No | API12+ | 6.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-sqlite-storage) | 
 
@@ -199,7 +199,7 @@ export default SQLiteDemo;
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
 | ~6.2.0                               |  Yes                  |  0.82                |
-| ~6.1.0                               |  No                   |  0.77                |
+| ~6.1.1                               |  No                   |  0.77                |
 | ~6.0.2                               |  Yes                  |  0.72                |
 | <= 6.0.1-0.1.1@deprecated            |  No                   |  0.72                |
 
