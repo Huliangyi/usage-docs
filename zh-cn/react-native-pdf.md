@@ -101,6 +101,10 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
+本库 HarmonyOS 侧实现依赖@react-native-ohos/react-native-blob-util 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+
+如未引入请参照[@react-native-ohos/react-native-blob-util 文档的 Link 章节](/react-native-blob-util.md#link)进行引入
+
 ### 2.1. Overrides RN SDK
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
@@ -286,12 +290,12 @@ ohpm install
 | horizontal                              | 页面横向滚动，若需监听方向变化可配合 [[react-native-orientation-locker\]](https://github.com/react-native-oh-library/react-native-orientation-locker) | bool                                                         | NO       | iOS / Android | no                |
 | showsHorizontalScrollIndicator          | 控制 iOS 上横向滚动条指示器的显示与隐藏    | bool                                                         | NO       | iOS           | no                |
 | showsVerticalScrollIndicator            | 控制 iOS 上纵向滚动条指示器的显示与隐藏      | bool                                                         | NO       | iOS           | no                |
-| fitWidth                                | 为 true 时内容自适应宽度，且不可与 scale 同时使用 | bool                                                         | NO       | iOS / Android | no                |
+| fitWidth                                | 为 true 时内容自适应宽度，且不可与 scale 同时使用 | bool                                                         | NO       | iOS / Android | yes                |
 | fitPolicy                               | 0 表示按宽度适配，1 表示按高度，2 表示同时适配（默认）               | number                                                       | NO       | iOS / Android | yes               |
 | spacing                                 | 各页之间的间距                               | number                                                       | NO       | iOS / Android | yes               |
 | password                                | PDF 密码，错误时会触发 onError 并提示 “Password required or incorrect password.” | string                                                       | NO       | iOS / Android | yes               |
 | style                                   | 常规 View 样式，可用于设置边框、间距颜色等 | object                                                       | NO       | iOS / Android | yes               |
-| renderActivityIndicator                 | 加载过程中显示的自定义指示器组件 | (progress) => Component                                      | NO       | iOS / Android | no                |
+| renderActivityIndicator                 | 加载过程中显示的自定义指示器组件 | (progress) => Component                                      | NO       | iOS / Android | yes                |
 | enableAntialiasing                      | 在低分辨率屏幕上提升渲染质量（Android 4.4 可能出现问题） | bool                                                         | NO       | iOS / Android | no                |
 | enablePaging                            | 仅在屏幕上显示一页                                 | bool                                                         | NO       | iOS / Android | no                |
 | enableRTL                               | 以 “page3, page2, page1” 方式反向滚动                         | bool                                                         | NO       | iOS / Android | no                |
@@ -307,16 +311,16 @@ ohpm install
 | onScaleChanged                          | 缩放变化时的回调                                     | function(scale)                                              | NO       | iOS / Android | yes               |
 | onPressLink                             | 点击 PDF 内链接时的回调                                    | function(uri)                                                | NO       | iOS / Android | yes               |
 | scrollEnabled<sup>6.7.7+</sup>          | 启用或禁用滚动                                     | bool                                                         | NO       | iOS           | yes               |
-| progressContainerStyle<sup>6.7.7+</sup> | 进度容器的样式，可设置边框或间距颜色 | object                                                       | NO       | iOS / Android | no                |
+| progressContainerStyle<sup>6.7.7+</sup> | 进度容器的样式，可设置边框或间距颜色 | object                                                       | NO       | iOS / Android | yes                |
 
 #### Source
 
 | Name          | Description                                   | Type   | Required | Platform      | HarmonyOS Support |
 | ------------- | --------------------------------------------- | ------ | -------- | ------------- | ----------------- |
 | uri           | 详细说明见下文                 | object | YES      | iOS / Android | yes               |
-| cache         | 是否使用缓存                              | bool   | NO       | iOS / Android | no                |
-| cacheFileName | 缓存 PDF 使用的文件名        | string | NO       | iOS / Android | no                |
-| expiration    | 缓存文件过期秒数（0 表示不过期） | number | NO       | iOS / Android | no                |
+| cache         | 是否使用缓存                              | bool   | NO       | iOS / Android | yes                |
+| cacheFileName | 缓存 PDF 使用的文件名        | string | NO       | iOS / Android | yes                |
+| expiration    | 缓存文件过期秒数（0 表示不过期） | number | NO       | iOS / Android | yes                |
 | method        | 当 uri 为 URL 时的请求方法              | string | NO       | iOS / Android | no                |
 | headers       | 当 uri 为 URL 时的请求头             | object | NO       | iOS / Android | no                |
 
@@ -327,8 +331,8 @@ ohpm install
 | {uri:"http://xxx/xxx.pdf"}                                         | 从 URL 加载 PDF                                                                     | object        | NO       | iOS / Android | yes               |
 | {require("./test.pdf")}                                            | 加载与 JS 文件关联的本地资源（无需在 Xcode 中额外添加）                                   | require(path) | NO       | iOS           | yes               |
 | {uri:"bundle-assets://path/to/xxx.pdf"}                            | 从 Android 项目 assets 目录加载 PDF | object        | NO       | iOS           | no                |
-| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | 通过 Base64 字符串加载 PDF                                                             | object        | NO       | iOS / Android | no                |
-| {uri:"file:///absolute/path/to/xxx.pdf"}                           | 从本地文件系统加载 PDF                                                         | object        | NO       | iOS / Android | no                |
+| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | 通过 Base64 字符串加载 PDF                                                             | object        | NO       | iOS / Android | yes                |
+| {uri:"file:///absolute/path/to/xxx.pdf"}                           | 从本地文件系统加载 PDF                                                         | object        | NO       | iOS / Android | yes               |
 | {uri:"ms-appx:///xxx.pdf"}                                         | 从 UWP 应用内置资源加载 PDF                                                           | object        | NO       | Windows       | no                |
 | {uri:"content://com.example.blobs/xxxxxxxx-...?offset=0&size=xxx"} | 通过 content URI 加载 PDF                                                               | object        | NO       | iOS           | no                |
 | {uri:"blob:xxxxxxxx-...?offset=0&size=xxx"}                        | 从 blob URL 加载 PDF                                                                  | object        | NO       | Android       | no                |
@@ -343,7 +347,7 @@ ohpm install
 
 - [ ] onLoadComplete 回调函数参数返回目前仅支持 numberOfPages, path参数：[issue#47](https://github.com/react-native-oh-library/react-native-pdf/issues/47)
 - [ ] 原库部分接口在 HarmonyOS 中没有对应属性及接口处理相关逻辑: [issue#48](https://github.com/react-native-oh-library/react-native-pdf/issues/48)
-- [ ] V0.77 部分属性未实现 HarmonyOS 化:  [issue#1](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/issues/1)
+- [x] V0.77 部分属性未实现 HarmonyOS 化:  [issue#1](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/issues/1)
 
 ## 6. 其他
 
