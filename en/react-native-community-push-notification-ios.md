@@ -1,21 +1,23 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/push-notification-ios</code> </h1>
 </p>
 
 
-> [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-push-notification-ios)
+This project is based on [@react-native-community/push-notification-ios](https://gitcode.com/openharmony-sig/rntpc_ios)。
+
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/push-notification-ios`, The version correspondence details are as follows:
+
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/push-notification-ios| ~1.13.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.82.*     |Yes|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
+|@react-native-ohos/push-notification-ios| ~1.12.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.77.*     |No|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
+|@react-native-ohos/push-notification-ios| ~1.11.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72.*     |Yes|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
+|@react-native-oh-tpl/push-notification-ios| <= 1.11.0-0.1.3@deprecated | [ Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases) | 0.72.*     | No |API12+| 3.5.1 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/push-notification-ios)|
+
 
 ## 1. Installation and Usage
-
-| Third-party Library Version | Release Information    | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.11.0-0.1.3@deprecated     | [@react-native-oh-tpl/push-notification-ios Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases) | 0.72       |
-| 1.11.2      | [@react-native-ohos/push-notification-ios Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72       |
-| 1.12.0      | [@react-native-ohos/push-notification-ios Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -167,6 +169,7 @@ export const App = () => {
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~1.13.0                              |  Yes              |  0.82     |
 | ~1.12.0                              |  No              |  0.77     |
 | ~1.11.2                              |  Yes             |  0.72     |
 | <= 1.11.0-0.1.3@deprecated            |  No              |  0.72     |
@@ -320,6 +323,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
 
 ## 6. API
