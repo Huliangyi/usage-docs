@@ -1,21 +1,23 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/push-notification-ios</code> </h1>
 </p>
 
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-push-notification-ios)
+本项目基于 [原库@react-native-community/push-notification-ios](https://gitcode.com/openharmony-sig/rntpc_ios) 开发。
+
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/push-notification-ios 版本所属关系如下：
+
+|三方库名称| 三方库版本 | 发布信息 | 支持RN版本 |Autolink|编译API版本|社区基线版本|npm地址|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/push-notification-ios| ~1.13.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.82.*     |是|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
+|@react-native-ohos/push-notification-ios| ~1.12.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.77.*     |否|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
+|@react-native-ohos/push-notification-ios| ~1.11.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72.*     |是|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
+|@react-native-oh-tpl/push-notification-ios| <= 1.11.0-0.1.3@deprecated | [ Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases) | 0.72.*     | 否|API12+| 1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/push-notification-ios)|
+
 
 ## 1. 安装与使用
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.11.0-0.1.3@deprecated     | [@react-native-oh-tpl/push-notification-ios Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases) | 0.72       |
-| 1.11.2      | [@react-native-ohos/push-notification-ios Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72       |
-| 1.12.0      | [@react-native-ohos/push-notification-ios Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -167,6 +169,7 @@ export const App = () => {
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~1.13.0                              |  Yes              |  0.82     |
 | ~1.12.0                              |  No              |  0.77     |
 | ~1.11.2                              |  Yes             |  0.72     |
 | <= 1.11.0-0.1.3@deprecated            |  No              |  0.72     |
@@ -312,13 +315,12 @@ ohpm install
 
 ### 5.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
 在以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
 ## 6. API
 
