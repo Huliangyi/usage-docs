@@ -69,7 +69,7 @@ const App = () => {
 export default App;
 ```
 
-## 2. Manual Link
+## 2. Link
 
 |                                      | Supported Autolink | Supported RN Version |
 |--------------------------------------|------------------|-----------|
