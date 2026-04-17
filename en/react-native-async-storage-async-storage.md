@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-async-storage/async-storage</code> </h1>
@@ -12,14 +12,15 @@
     </a>
 </p>
 
-> [!TIP] [Gitcode address](https://gitcode.com/openharmony-sig/rntpc_async-storage)
+This project is based on [@react-native-async-storage/async-storage](https://github.com/react-native-async-storage/async-storage).
 
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/async-storage`, After introducing the new version of the third-party library, The version correspondence details are as follows:
 
 | Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | 	Compile API Version     | Community Baseline Version    | npm Address                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/async-storage | 2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.77.* | No | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
-| @react-native-ohos/async-storage | 1.21.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.72.* | Yes | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/1.21.1) | 
+| @react-native-ohos/async-storage | ~2.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.82.* | Yes | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
+| @react-native-ohos/async-storage | ~2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.77.* | No | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
+| @react-native-ohos/async-storage | ~1.21.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.72.* | Yes | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/1.21.1) | 
 | @react-native-oh-tpl/async-storage | <= 1.21.0-0.2.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) | 0.72.* | No | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/async-storage) | 
 
 ## Installation and Usage
@@ -118,8 +119,14 @@ export default function App() {
 ```
 
 ## Link
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|------------------|-----------|
+| ~2.3.0                               |  Yes             |  0.82     |
+| ~2.2.1                               |  No              |  0.77     |
+| ~1.21.1                              |  Yes             |  0.72     |
+| <= 1.21.0-0.2.2@deprecated           |  No              |  0.72     |
 
-Version >= @react-native-ohos/async-storage@1.21.1 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
+Version >= @react-native-ohos/async-storage@1.21.1 now supports Autolink without requiring manual configuration, currently supports 72 and 82 frameworks.
 Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 Currently, Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
@@ -264,7 +271,7 @@ This document is verified based on the following versions:
 
 1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release; IDE: DevEco Studio 5.1.1.830; ROM：NEXT 5.1.0.150;
-
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
 ## APIs
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
