@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-autoheight-webview</code> </h1>
@@ -16,7 +16,13 @@
 
 ## Installation and Usage
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-autoheight-webview Releases](https://github.com/react-native-oh-library/react-native-autoheight-webview/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+Find the matching version information in the release address of a third-party library:
+| Name | Version   | Release Information                                                                         | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                      
+| ------------ |-----------|---------------------------------------------------------------------------------------------|----------------------|--------------------|--------------------|----------------------------|----------------------------------|
+| @react-native-ohos/react-native-autoheight-webview | ~13.7.1-rc.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-autoheight-webview) | 0.82.* | 否                  | API12+   | 1.6.5  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-autoheight-webview)|
+| @react-native-ohos/react-native-autoheight-webview | ~13.6.6-rc.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-autoheight-webview) | 0.77.* | 否                  | API12+   | 1.6.5  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-autoheight-webview)|
+| @react-native-oh-tpl/react-native-autoheight-webview| <=1.6.6-rc.1  | [Github Releases(deprecated)](https://gitcode.com/openharmony-sig/rntpc_react-native-autoheight-webview) | 0.72.*        | 否                  | API12+            | 1.6.5                  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-autoheight-webview) |
+
 
 Go to the project directory and execute the following instruction:
 
@@ -77,6 +83,12 @@ export function WebviewExample() {
 
 ## Link
 
+|                                  | Is supported autolink | Supported RN Version |
+|----------------------------------|-----------------------|----------------------|
+| ~1.7.1-rc.1                      | No                    | 0.82                 |
+| ~1.6.6-rc.1                      | No                    | 0.77                 |
+| <=1.6.6-rc.1                     | No                    | 0.72                 |
+
 The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-webview. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly. 
 If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-webview](/react-native-webview.md) to add it to your project.
 
@@ -86,8 +98,12 @@ If it is not included, follow the guide provided in [@react-native-oh-tpl/react-
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [ @react-native-oh-tpl/react-native-autoheight-webview Releases](https://github.com/react-native-oh-library/react-native-autoheight-webview/releases)
+Verified in the following versions:
 
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 ## Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
