@@ -45,7 +45,6 @@ import Marker, {
   } from 'react-native-image-marker'
 import React, { useState } from "react";
 import { StyleSheet, ScrollView, Text, View, Button, Image } from "react-native";
-import { Colors } from 'react-native/Libraries/NewAppScreen';
 
 export const ImageMarkerText = () => {
     const [texturl, setTextMarkUrl] = useState('');
@@ -167,7 +166,7 @@ export const ImageMarkerText = () => {
   }
   const styles = StyleSheet.create({
     body: {
-      backgroundColor: Colors.dark,
+      backgroundColor: "#282C34",
     },
     sectionContainer: {
       marginTop: 32,
@@ -177,7 +176,7 @@ export const ImageMarkerText = () => {
       marginBottom: 30,
       fontSize: 12,
       fontWeight: '600',
-      color: Colors.white,
+      color: "#FFFFFF",
     }
   });
 ```
