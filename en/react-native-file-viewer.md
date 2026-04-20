@@ -171,7 +171,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -182,7 +182,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -212,7 +212,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configure CMakeLists and import FileViewerPackage
+### 2.3. Configure CMakeLists and import FileViewerPackage
 
 If you are using version <= 2.1.6, skip this section.
 
@@ -273,7 +273,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNFileViewerTurboModule Package to ArkTS
+### 2.4. Introducing RNFileViewerTurboModule Package to ArkTS
 
 Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
@@ -288,6 +288,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+
 </details>
 
 ## Running
