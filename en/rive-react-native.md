@@ -4,13 +4,12 @@
   <h1 align="center"> <code>rive-react-native</code> </h1>
 </p>
 
-This project is based on [rive-react-native@v9.7.0](https://github.com/rive-app/rive-react-native/tree/v9.7.0)。
-
-Please check the corresponding version information in the Releases section of the third-party library's repository:
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 9.8.0 | [@react-native-ohos/rive-react-native Releases](https://github.com/react-native-oh-library/rive-react-native/releases)                        | 0.72/0.77       |
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is：`@react-native-ohos/rive-react-native` The version correspondence details are as follows：
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/rive-react-native |  ~9.9.0   | [GitHub Releases](https://github.com/react-native-oh-library/rive-react-native/releases) | 0.82 | Yes | API12+ | 9.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/rive-react-native) |
+| @react-native-ohos/rive-react-native |  ~9.8.0   | [GitHub Releases](https://github.com/react-native-oh-library/rive-react-native/releases) | 0.77 | No | API12+ | 9.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/rive-react-native) |
+| @react-native-ohos/rive-react-native |  ~9.8.0   | [GitHub Releases](https://github.com/react-native-oh-library/rive-react-native/releases) | 0.72 | No | API12+ | 9.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/rive-react-native) |
 
 ## 1. Installation and Usage
 
@@ -72,11 +71,22 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 2. Manual Link
+## 2. Link
 
-This section provides guidance for manually linking native dependencies.
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|--------------|--------|
+| ~9.9.0                               |  Yes              |  0.82     |
+| ~9.8.0                               |  No              |  0.77     |
+| ~9.8.0                               |  No             |  0.72     |
 
-First, you need to open the HarmonyOS project `harmony` in your project with DevEco Studio.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
+
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 ### 2.1. Overrides RN SDK
 
@@ -203,7 +213,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-
+</details>
 
 ### 2.6.Run
 
