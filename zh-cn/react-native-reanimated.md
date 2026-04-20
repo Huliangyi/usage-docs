@@ -470,7 +470,7 @@ ohpm install
 ## 6. 遗留问题
 
 ## 7. 其他
-
+- [React Native中LayoutAnimation与react-native-reanimated存在不兼容，推荐使用react-native-reanimated](https://github.com/software-mansion/react-native-reanimated/issues/6751)
 ## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/software-mansion/react-native-reanimated/blob/main/LICENSE) ，请自由地享受和参与开源。
