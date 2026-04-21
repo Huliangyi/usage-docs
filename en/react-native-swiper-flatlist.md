@@ -1,22 +1,18 @@
-> Template version：v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-swiper-flatlist</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/gusgard/react-native-swiper-flatlist">
-        <img src="https://img.shields.io/badge/platforms-ios%20|%20android%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/gusgard/react-native-swiper-flatlist/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
 > [!Tip] [GitHub address](https://github.com/gusgard/react-native-swiper-flatlist)
 
-## Installation and Usage
+| Third-party library name | Third-party library version | Release information | Supported RN version | Autolink | Build API version | Community baseline version | npm address |
+| -- | -- | -- | -- | -- | -- | -- | -- |
+| @react-native-ohos/react-native-swiper-flatlist | ~3.2.6 | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper-flatlist/releases) | `0.72.*`/`0.77.*`/`0.82.*` | No | API12+ | 3.2.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper-flatlist) |
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-swiper-flatlist Releases](https://github.com/react-native-oh-library/react-native-swiper-flatlist/releases/).
+## 1. Installation and Usage
+
+Find the matching version information in the release address of a third-party library: [@react-native-ohos/react-native-swiper-flatlist Releases](https://github.com/react-native-oh-library/react-native-swiper-flatlist/releases/).
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
@@ -24,18 +20,18 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install --save @react-native-oh-tpl/react-native-swiper-flatlist
+npm install --save @react-native-ohos/react-native-swiper-flatlist
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-swiper-flatlist
+yarn add @react-native-ohos/react-native-swiper-flatlist
 ```
 
 <!-- tabs:end -->
 
-### Example
+### 2. Example
 
 The following code demonstrates a use case of this library:
 
@@ -76,7 +72,7 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## Link
+## 3. Link
 
 The HarmonyOS-side implementation of this library relies on the native code of @react-native-oh-tpl/react-native-safe-area-context and @react-native-oh-tpl/react-native-gesture-handler. If these libraries have already been introduced in your HarmonyOS project, there is no need to reintroduce them. You can skip the steps in this section and proceed directly to usage.
 
@@ -85,15 +81,15 @@ If you have not introduced react-native-safe-area-context, please refer to the [
 If you have not introduced react-native-gesture-handler, please refer to the [@react-native-oh-tpl/react-native-gesture-handler documentation](/react-native-gesture-handler.md) for installation instructions.
 
 
-## Compatibility
+## 4. Compatibility
 
 This document is verified based on the following versions:
 
-react-native-harmony：0.72.86; SDK：HarmonyOS 5.1.0.125; IDE：DevEco Studio 5.1.0.849; ROM：5.0.0.150;
+1. RNOH: 0.72.86; SDK: HarmonyOS 5.1.0.125; IDE: DevEco Studio 5.1.0.849; ROM: 5.0.0.150;
+2. RNOH: 0.77.18; SDK: HarmonyOS 5.1.0.125; IDE: DevEco Studio 5.1.0.849; ROM: 5.0.0.150;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
-react-native-harmony：0.77.18; SDK：HarmonyOS 5.1.0.125; IDE：DevEco Studio 5.1.0.849; ROM：5.0.0.150;
-
-## Props
+## 5. Props
 
 > [!TIP] The "Platform" column indicates the platforms supported by the original third-party library.
 
@@ -191,11 +187,11 @@ react-native-harmony：0.77.18; SDK：HarmonyOS 5.1.0.125; IDE：DevEco Studio 5
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `scrollToIndex` | Scroll to the index | ({ index: number}) => void | Yes | All | Yes |
 
-## Known Issues
+## 6. Known Issues
 
-## Others
+## 7. Others
 
 paginationAccessibilityLabels: native platform test has no effect
 
-## License
+## 8. License
 This project is licensed under [The MIT License (MIT)](https://github.com/gusgard/react-native-swiper-flatlist/blob/master/LICENSE).
