@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-snackbar</code> </h1>
@@ -12,31 +12,30 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-snackbar)
+本项目基于 [react-native-snackbar](https://github.com/cooperka/react-native-snackbar) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-snackbar` 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-snackbar | ~2.10.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases) | 0.82.* | 是 | API12+ | 2.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-snackbar) |
+| @react-native-ohos/react-native-snackbar | ~2.9.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases) | 0.77.* | 否 | API12+ | 2.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-snackbar) |
+| @react-native-ohos/react-native-snackbar | ~2.7.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases) | 0.72.* | 是 | API12+ | 2.7.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-snackbar) |
+| @react-native-oh-tpl/react-native-snackbar | <= 2.7.1-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-snackbar/releases) | 0.72.* | 否 | API12+ | 2.7.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-snackbar) |
 
-| 三方库版本                     | 发布信息                                                  | 支持RN版本 |
-|---------------------------| ------------------------------------------------------------ | ---------- |
-| <= 2.7.1-0.0.2@deprecated | [@react-native-oh-tpl/react-native-snackbar Releases(deprecated)](https://github.com/react-native-oh-library/react-native-snackbar/releases) | 0.72       |
-| 2.7.2                     | [@react-native-ohos/react-native-snackbar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases)   | 0.72       |
-| 2.9.1                     | [@react-native-ohos/react-native-snackbar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-snackbar
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/react-native-snackbar
@@ -48,7 +47,7 @@ yarn add @react-native-ohos/react-native-snackbar
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```tsx
 import React from "react";
 import { View, StyleSheet, Button, ScrollView } from "react-native";
 import Snackbar from "react-native-snackbar";
@@ -99,14 +98,11 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~2.10.0                              |  Yes             |  0.82     |
 | ~2.9.1                               |  No              |  0.77     |
 | ~2.7.2                               |  Yes             |  0.72     |
 | <= 2.7.1-0.0.2@deprecated            |  No              |  0.72     |
@@ -119,7 +115,11 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
@@ -130,12 +130,12 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -163,7 +163,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RNSnackbarPackage
+### 2.3. 在 ArkTs 侧引入 RNSnackbarPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -179,7 +179,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.配置 CMakeLists 和引入 SnackbarPackage
+### 2.4. 配置 CMakeLists 和引入 SnackbarPackage
 
 > 若使用的是 <= 2.7.1-0.0.2 版本，请跳过本章
 
@@ -229,13 +229,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-</details>
 
-## 运行
+## 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -243,20 +242,22 @@ ohpm install
 ```
 
 然后编译、运行即可。
+</details>
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.25; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.328;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -266,34 +267,34 @@ ohpm install
 
 | Name                               | Description                                                  | Type                       | Required | Platform    | HarmonyOS Support |
 | ---------------------------------- | ------------------------------------------------------------ | -------------------------- | -------- | ----------- | ----------------- |
-| `text`                             | The message to show.                                         | `string`                   | yes      | Android iOS | yes               |
-| `textAlignCenter`<sup>2.9.0+</sup> | If true, text aligns center.                                 | `boolean`                  | no       | Android iOS | yes               |
-| `duration`                         | How long to display the Snackbar                             | See below                  | no       | Android iOS | no                |
-| `numberOfLines`                    | The max number of text lines to allow before ellipsizing     | `number`                   | no       | Android iOS | no                |
-| `marginBottom`                     | Margin from bottom                                           | `number`                   | no       | Android iOS | yes               |
-| `textColor`                        | The color of the message text.                               | `string` or `style`        | no       | Android iOS | no                |
-| `backgroundColor`                  | The background color for the whole Snackbar                  | `string` or `style`        | no       | Android iOS | no                |
-| `fontFamily`                       | [Android only] The basename of a .ttf font from assets/fonts/ | `string`                   | no       | Android     | no                |
-| `rtl`                              | [Android only, API 17+] Whether the Snackbar should render right-to-left (requires android:supportsRtl="true"). | `boolean`                  | no       | Android     | no                |
-| `action`                           | Optional config for the action button (described below)      | `object` (described below) | no       | Android iOS | no                |
+| `text`                             | 要显示的文本信息。                                           | `string`                   | yes      | Android iOS | yes               |
+| `textAlignCenter`<sup>2.9.0+</sup> | 如果为 true，文本居中对齐。                                  | `boolean`                  | no       | Android iOS | yes               |
+| `duration`                         | Snackbar 显示持续的时间。                                    | See below                  | no       | Android iOS | no                |
+| `numberOfLines`                    | 在出现省略号之前允许的最大文本行数。                         | `number`                   | no       | Android iOS | no                |
+| `marginBottom`                     | 距离底部的边距。                                             | `number`                   | no       | Android iOS | yes               |
+| `textColor`                        | 消息文本的颜色。                                             | `string` or `style`        | no       | Android iOS | no                |
+| `backgroundColor`                  | 整个 Snackbar 的背景颜色。                                   | `string` or `style`        | no       | Android iOS | no                |
+| `fontFamily`                       | [仅限 Android] 来自 assets/fonts/ 的 .ttf 字体文件的基本名称。 | `string`                   | no       | Android     | no                |
+| `rtl`                              | [仅限 Android, API 17+] Snackbar 是否应该从右向左渲染（需要 android:supportsRtl="true"）。 | `boolean`                  | no       | Android     | no                |
+| `action`                           | 动作按钮的可选配置（如下所述）。                             | `object` (described below) | no       | Android iOS | no                |
 
-Where `duration` can be one of the following (timing may vary based on device):
+`duration` 可以是以下值之一（时间可能因设备而异）：
 
-- `Snackbar.LENGTH_SHORT` (just over a second)
-- `Snackbar.LENGTH_LONG` (about three seconds)
-- `Snackbar.LENGTH_INDEFINITE` (stays on screen until dismissed, replaced, or action button is tapped)
+- `Snackbar.LENGTH_SHORT` (一秒多一点)
+- `Snackbar.LENGTH_LONG` (约三秒)
+- `Snackbar.LENGTH_INDEFINITE` (停留在屏幕上，直到被手动关闭、被替换或点击动作按钮)
 
-The optional `action` object can contain the following options:
+可选的 `action` 对象可以包含以下选项：
 
 | Key         | Type                      | Description                                   | Platform    | HarmonyOS Support |
 | ----------- | ------------------------- | --------------------------------------------- | ----------- | ----------------- |
-| `text`      | `string` The button text. | The button text.                              | Android iOS | no                |
-| `textColor` | `string` or `style`       | The color of the button text.                 | Android iOS | no                |
-| `onPress`   | `function`                | A callback for when the user taps the button. | Android iOS | no                |
+| `text`      | `string`                  | 按钮文本。                                    | Android iOS | no                |
+| `textColor` | `string` or `style`       | 按钮文本的颜色。                              | Android iOS | no                |
+| `onPress`   | `function`                | 当用户点击按钮时的回调函数。                  | Android iOS | no                |
 
 ### Snackbar events
 
-You can have information on snackbar visibility.
+您可以获取有关 Snackbar 可见性的状态信息。
 
 ```js
   componentDidMount() {
@@ -310,7 +311,7 @@ You can have information on snackbar visibility.
   }
 ```
 
-Or, with functional components:
+或者，使用函数式组件：
 
 ```js
 useEffect(() => {
@@ -325,18 +326,18 @@ useEffect(() => {
 }, []);
 ```
 
-Where event is one of the following options :
+其中 `event` 是以下选项之一：
 
 | Key                                  | Type     | Value | Description                                                                | Platform    | HarmonyOS Support |
 | ------------------------------------ | -------- | ----- | -------------------------------------------------------------------------- | ----------- | ----------------- |
-| `Snackbar.DISMISS_EVENT_SWIPE`       | `number` | 0     | Indicates that the Snackbar was dismissed via a swipe.                     | Android iOS | no                |
-| `Snackbar.DISMISS_EVENT_ACTION`      | `number` | 1     | Indicates that the Snackbar was dismissed via an action click.             | Android iOS | no                |
-| `Snackbar.DISMISS_EVENT_TIMEOUT`     | `number` | 2     | Indicates that the Snackbar was dismissed via a timeout.                   | Android iOS | no                |
-| `Snackbar.DISMISS_EVENT_MANUAL`      | `number` | 3     | Indicates that the Snackbar was dismissed via Snackbar.dismiss() call.     | Android iOS | no                |
-| `Snackbar.DISMISS_EVENT_CONSECUTIVE` | `number` | 4     | Indicates that the Snackbar was dismissed from a new Snackbar being shown. | Android iOS | no                |
-| `Snackbar.SHOW_EVENT`                | `number` | 5     | Indicates that Snackbar appears                                            | Android iOS | no                |
+| `Snackbar.DISMISS_EVENT_SWIPE`       | `number` | 0     | 表示 Snackbar 是通过滑动消除的。                                           | Android iOS | no                |
+| `Snackbar.DISMISS_EVENT_ACTION`      | `number` | 1     | 表示 Snackbar 是通过点击动作按钮消除的。                                   | Android iOS | no                |
+| `Snackbar.DISMISS_EVENT_TIMEOUT`     | `number` | 2     | 表示 Snackbar 是因超时而自动消除的。                                       | Android iOS | no                |
+| `Snackbar.DISMISS_EVENT_MANUAL`      | `number` | 3     | 表示 Snackbar 是通过调用 Snackbar.dismiss() 消除的。                       | Android iOS | no                |
+| `Snackbar.DISMISS_EVENT_CONSECUTIVE` | `number` | 4     | 表示 Snackbar 是因显示新的 Snackbar 而消除的。                             | Android iOS | no                |
+| `Snackbar.SHOW_EVENT`                | `number` | 5     | 表示 Snackbar 已出现。                                                     | Android iOS | no                |
 
-## 静态方法
+## 5. 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -344,23 +345,23 @@ Where event is one of the following options :
 
 | Name    | Description                       | Type     | Required | Platform    | HarmonyOS Support |
 | ------- | --------------------------------- | -------- | -------- | ----------- | ----------------- |
-| show    | Shows a Snackbar                  | function | yes      | Android iOS | yes               |
-| dismiss | Dismisses any existing Snackbars. | function | yes      | Android iOS | no                |
+| show    | 显示一个 Snackbar                 | function | yes      | Android iOS | yes               |
+| dismiss | 消除任何现有的 Snackbar。         | function | yes      | Android iOS | no                |
 
 ### show()
 
 | Name    | Description | Type   | Required | Platform    | HarmonyOS Support |
 | ------- | ----------- | ------ | -------- | ----------- | ----------------- |
-| options | options     | object | yes      | Android iOS | partially         |
+| options | 选项     | object | yes      | Android iOS | partially         |
 
-## 遗留问题
+## 6. 遗留问题
 
 - [ ] 不支持 duration、numberOfLines、textColor、backgroundColor、fontFamily、rtl、action 等参数以及 dismiss()接口: [issue#1](https://github.com/react-native-oh-library/react-native-snackbar/issues/1)
 - [ ] 与 Android 和 iOS 的样式有一定的差异: [issue#2](https://github.com/react-native-oh-library/react-native-snackbar/issues/2)
 - [ ] 无法实现 Snackbar events：[issue#3](https://github.com/react-native-oh-library/react-native-snackbar/issues/3)
 
-## 其他
+## 7. 其他
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/cooperka/react-native-snackbar/blob/main/LICENSE) ，请自由地享受和参与开源。
