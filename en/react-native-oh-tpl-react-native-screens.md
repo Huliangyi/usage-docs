@@ -15,14 +15,11 @@ Please refer to the Releases page of the third-party library for the correspondi
 | @react-native-ohos/react-native-screens | ~ 3.34.1             | [@react-native-ohos/react-native-screens Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screens/releases)   | 0.72.*       | Yes | API12+ | 3.34.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-screens) |
 | @react-native-oh-tpl/react-native-screens | <= 3.34.0-0.0.2@deprecated | [@react-native-oh-tpl/react-native-screens Releases(deprecated)](https://github.com/react-native-oh-library/react-native-harmony-screens/releases) | 0.72.* | 否 | API12+ | 3.34.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-screens) |
 
-## Installation and Usage
+## 1. Installation and Usage
 
-### 3.34.1
-The implementation of this library depends on the native  code from @react-navigation/native and @react-navigation/native-stack and @react-native-ohos/react-native-safe-area-context and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-reanimated. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The implementation of this library depends on the native  code from @react-navigation/native and @react-native-ohos/native-stack and @react-native-ohos/react-native-safe-area-context and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-reanimated. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-Note: If the `@react-native-oh-tpl/native-stack，@react-native-ohos/native-stack` library has been introduced, please uninstall it. Otherwise, this library will fail to be referenced and cannot be used.
-
-If it is not included, follow the guide provided in [@react-navigation/native](/react-navigation-native.md) and [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md) and [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)  and [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-navigation/native](/react-navigation-native.md) and [@react-native-ohos/native-stack](/react-navigation-native-stack.md) and [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md) and [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)  and [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md) to add it to your project.
 
 
 
@@ -31,18 +28,18 @@ Go to the project directory and execute the following instruction:
 
 ```bash
 # 0.72
-npm install @react-native-ohos/react-native-screens@3.34.1-X.X.X
-npm install @react-navigation/native-stack@6.9.13
+npm install @react-native-ohos/react-native-screens@^3.34.1-rc.2
+npm install @react-native-ohos/native-stack@^6.9.27-rc.1
 npm install @react-native-screens@3.34.0
 
 # 0.77
-npm install @react-native-ohos/react-native-screens@4.8.1-X.X.X
-npm install @react-navigation/native-stack@7.2.0
+npm install @react-native-ohos/react-native-screens@^4.8.2-rc.1
+npm install @react-native-ohos/native-stack@^7.3.12-rc.1
 npm install @react-native-screens@4.8.0
 
 # 0.82
-npm install @react-native-ohos/react-native-screens@4.9.0-X.X.X
-npm install @react-navigation/native-stack@7.3.10
+npm install @react-native-ohos/react-native-screens@^4.9.0-rc.4
+npm install @react-native-ohos/native-stack@^7.4.0-rc.2
 npm install @react-native-screens@4.17.1
 ```
 
@@ -50,18 +47,18 @@ npm install @react-native-screens@4.17.1
 
 ```bash
 # 0.72
-yarn add @react-native-ohos/react-native-screens@3.34.1-X.X.X
-yarn add @react-navigation/native-stack@6.9.13
+yarn add @react-native-ohos/react-native-screens@^3.34.1-rc.2
+yarn add @react-navigation/native-stack@^6.9.27-rc.1
 yarn add @react-native-screens@3.34.0
 
 # 0.77
-yarn add @react-native-ohos/react-native-screens@4.8.1-X.X.X
-yarn add @react-navigation/native-stack@7.2.0
+yarn add @react-native-ohos/react-native-screens@^4.8.2-rc.1
+yarn add @react-navigation/native-stack@^7.3.12-rc.1
 yarn add @react-native-screens@4.8.0
 
 # 0.82
-yarn add @react-native-ohos/react-native-screens@4.9.0-X.X.X
-yarn add @react-navigation/native-stack@7.3.10
+yarn add @react-native-ohos/react-native-screens@^4.9.0-rc.4
+yarn add @react-navigation/native-stack@7.4.0-rc.2+
 yarn add @react-native-screens@4.17.1
 ```
 
@@ -150,11 +147,7 @@ export default function App() {
 ```
 
 
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
+## 2. Link
 
 |                                      | Supported Autolink | Supported RN Version |
 |--------------------------------------|------------------|------------|
@@ -171,7 +164,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -181,7 +174,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
   }
 }
 ```
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -212,7 +205,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing Package
+### 2.3. Configuring CMakeLists and Introducing Package
 
 > If you are using version <= 3.34.0-0.0.2, please skip this chapter.
 
@@ -273,7 +266,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing Component to ArkTS
+### 2.4. Introducing Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
@@ -310,7 +303,7 @@ const arkTsComponentNames: Array<string> = [
 ];
 ```
 
-### 5. Introducing Package to ArkTS
+### 2.5. Introducing Package to ArkTS
 
 Open `src/main/ets/RNOHPackagesFactory.ets`, add:
 
@@ -328,7 +321,7 @@ export function createRNOHPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+### 2.6 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -341,7 +334,7 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
 ### Compatibility
 
@@ -354,7 +347,7 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -686,7 +679,7 @@ Verified in the following versions.
 | `onWillDisappear`                | Triggered when page is about to leave foreground and become invisible (but not yet disappeared) | `BottomTabsScreenEventHandler<EmptyObject>` | No       | Android, iOS | No                |
 | `onDidDisappear`                 | Triggered after page is completely invisible (exited foreground)             | `BottomTabsScreenEventHandler<EmptyObject>` | No       | Android, iOS | No                |
 
-## Known Issues
+## 5. Known Issues
 
 - [ ] The formSheet page is currently using a regular page, and the Context.openBindSheet system method used on this page has a misalignment of the binding position of the JS page, resulting in unresponsive button events. Need to be supplemented after system correction.  [issue#4](https://github.com/react-native-oh-library/react-native-harmony-screens/issues/4)
 
@@ -706,8 +699,8 @@ Verified in the following versions.
 - [ ] onSheetDetentChanged: A callback that gets called when the current screen is in `formSheet` presentation and its detent has changed. Callback for formsheet function. Not implemented
 - [ ] scrollEdgeEffects，BottomTabThe current architecture is not supported. Not implemented
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/software-mansion/react-native-screens/blob/main/LICENSE).
