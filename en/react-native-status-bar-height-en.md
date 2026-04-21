@@ -1,31 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-status-bar-height</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/ovr/react-native-status-bar-height">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/ovr/react-native-status-bar-height/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-status-bar-height)
+This project is based on [react-native-status-bar-height](https://github.com/ovr/react-native-status-bar-height)
 
-## Installation and Usage
 
-Find the matching version information in the release address of a third-party library：
+ The version correspondence details are as follows:
 
-| Third-party library version | release information | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.6.1      | [@react-native-ohos/react-native-status-bar-height Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.72，0.77     |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-status-bar-height | ~ 2.6.1   | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.82.\*/0.77.\*/0.72.* | No | API12+ | 2.6.0| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-status-bar-height) | 
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
+## 1. Installation and Usage
 Go to the project directory and execute the following instruction:
-
 
 <!-- tabs:start -->
 
@@ -84,18 +74,17 @@ const App = (props) => {
 export default App
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+### 2.1 Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+This document is verified based on the following versions:
 
-Check the release version information in the release address of the third-party library: 
-| Third-party library version | release information | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.6.1      | [@react-native-ohos/react-native-status-bar-height Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.72，0.77       |
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Properties
+## 3. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -103,7 +92,7 @@ Check the release version information in the release address of the third-party 
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | --- | --- | --- | --- | --- | --- |
-| getStatusBarHeight | Called on each swipe event | `func` | yes | iOS,Android | yes |
+| getStatusBarHeight | Get the status bar height of the current device | `func` | yes | iOS,Android | yes |
 | isIPhoneX | Whether it is an iPhoneX. | `function` |  yes | iOS | no |
 | isIPhoneXMax | Whether it is an iPhoneX Max. | `function` |  yes | iOS | no |
 | isIPhone12 | Whether it is an iPhone12. | `function` |  yes | IOS | no |
@@ -111,13 +100,13 @@ Check the release version information in the release address of the third-party 
 | isIPhoneWithMonobrow | Whether it is an iPhone with Monobrow. | `function` |  yes | IOS | no |
 | isExpo | whether to use Expo. | `function` |  yes | iOS,Android | no |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 isIPhoneX, isIPhoneXMax, isIPhone12, isIPhone12Max, and isIPhoneWithMonobrow are interfaces used to determine iPhone models, but HarmonyOS does not support them and they are not implemented. 
 
 isExpo is used to determine whether the Expo framework is being used, but HarmonyOS does not support using the Expo framework and it is not implemented.
-## License
+## 6. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/ovr/react-native-status-bar-height/blob/master/LICENSE).
 
