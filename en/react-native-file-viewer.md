@@ -13,7 +13,7 @@ The repository for this third-party library has been migrated to Gitcode and can
 | @react-native-ohos/react-native-file-viewer | ~2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
 | @react-native-ohos/react-native-file-viewer | ~2.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.77.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
 | @react-native-ohos/react-native-file-viewer | ~2.1.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
-| @react-native-oh-tpl/react-native-file-viewer | <= 2.1.6@deprecated | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
+| @react-native-oh-tpl/react-native-file-viewer | <= 2.1.6@deprecated | [Gitcode Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-viewer/releases) | 0.72.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
 
 
 ## 1. Installation and Usage
@@ -151,10 +151,9 @@ const styles = StyleSheet.create({
 
 ## Use Codegen
 
-
 This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
-## Link
+## 2. Link
 
 |                                      | Autolink Supported | RN Framework Version |
 |--------------------------------------|------------------|-----------|
@@ -291,7 +290,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -304,9 +303,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -317,7 +316,20 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
+## 4. Properties
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name             | Description  | Type   | Required | Platform | HarmonyOS Support |
+| ---------------- | ------------ | ------ | -------- | -------- | ----------------- |
+| displayName (optional)      | Customize the QuickLook title. | string | no      | iOS      | yes               |
+| onDismiss (optional)      | Callback invoked when the viewer is being dismissed. | function | no      | All      | partially               |
+| showOpenWithDialog (optional)    | If there is more than one app that can open the file, show an _Open With_ dialogue box.     | boolean | no      | Android      | yes               |
+| showAppsSuggestions (optional) | If there is not an installed app that can open the file, open the Play Store with suggested apps.   | boolean | no      | Android      | partially               |
+
+## 5. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -327,25 +339,16 @@ Verified in the following versions.
 
 | Name                   | Description                                                                                                                                                                                                                                        | Type   | Required | Platform | HarmonyOS Support |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | -------- | ----------------- |
-| **filepath**           | The absolute path where the file is stored. The file needs to have a valid extension to be successfully detected. Use [react-native-fs constants](https://github.com/itinance/react-native-fs#constants) to determine the absolute path correctly. | string | yes      | All      | yes               |
-| **options** (optional) | Some options to customize the behaviour. See below.                                                                                                                                                                                                | Object | no       | All      | yes               |
+| filepath           | The absolute path where the file is stored. The file needs to have a valid extension to be successfully detected. Use [react-native-fs constants](https://github.com/itinance/react-native-fs#constants) to determine the absolute path correctly. | string | yes      | All      | yes               |
+| options (optional) | Some options to customize the behaviour. See below.                                                                                                                                                                                                | Object | no       | All      | yes               |
 
-#### Options
-
-| Name                               | Description                                                                                       | Type     | Required | Platform | HarmonyOS Support |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| **displayName** (optional)         | Customize the QuickLook title.                                                                    | string   | no       | iOS      | yes               |
-| **onDismiss** (optional)           | Callback invoked when the viewer is being dismissed.                                              | function | no       | All      | partially         |
-| **showOpenWithDialog** (optional)  | If there is more than one app that can open the file, show an _Open With_ dialogue box.           | boolean  | no       | Android  | yes               |
-| **showAppsSuggestions** (optional) | If there is not an installed app that can open the file, open the Play Store with suggested apps. | boolean  | no       | Android  | partially         |
-
-## Known Issues
+## 6. Known Issues
 
 - [x] HarmonyOS not support close preview window callback: [issue#1](https://github.com/react-native-oh-library/react-native-file-viewer/issues/4)
 - [x] HarmonyOS not support jump to app market recommended apps page: [issue#2](https://github.com/react-native-oh-library/react-native-file-viewer/issues/5)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/vinzscam/react-native-file-viewer/blob/master/LICENSE).
