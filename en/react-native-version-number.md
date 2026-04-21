@@ -224,9 +224,9 @@ Verified in the following versions:
 
 | Name             | Description  | Type   | Required | Platform | HarmonyOS Support |
 | ---------------- | ------------ | ------ | -------- | -------- | ----------------- |
-| appVersion       | 应用程序版本 | string | yes      | all      | yes               |
-| buildVersion     | 构建版本     | string | yes      | all      | yes               |
-| bundleIdentifier | 应用标识符   | string | yes      | all      | yes               |
+| appVersion       | App Version | string | yes      | all      | yes               |
+| buildVersion     | Build Version     | string | yes      | all      | yes               |
+| bundleIdentifier | App Identifier   | string | yes      | all      | yes               |
 
 ## 5. Known Issues
 
