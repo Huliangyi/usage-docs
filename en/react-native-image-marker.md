@@ -55,7 +55,6 @@ import {
   Button,
   Image,
 } from "react-native";
-import { Colors } from "react-native/Libraries/NewAppScreen";
 
 export const ImageMarkerText = () => {
   const [texturl, setTextMarkUrl] = useState("");
@@ -179,7 +178,7 @@ export const ImageMarkerText = () => {
 };
 const styles = StyleSheet.create({
   body: {
-    backgroundColor: Colors.dark,
+    backgroundColor: "#282C34",
   },
   sectionContainer: {
     marginTop: 32,
@@ -189,7 +188,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
     fontSize: 12,
     fontWeight: "600",
-    color: Colors.white,
+    color: "#FFFFFF",
   },
 });
 ```
