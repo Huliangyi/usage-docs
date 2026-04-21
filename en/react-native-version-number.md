@@ -23,7 +23,7 @@ This third-party library supports direct installation from npm, the new package 
 | @react-native-ohos/react-native-version-number | ~0.5.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-version-number/releases) | 0.82.* | Yes | API12+ | 0.3.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-version-number) |
 | @react-native-ohos/react-native-version-number | ~0.4.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-version-number/releases) | 0.77.* | No | API12+ | 0.3.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-version-number) |
 | @react-native-ohos/react-native-version-number | ~0.3.7 | [Github Releases](https://github.com/react-native-oh-library/react-native-version-number/releases) | 0.72.* | Yes | API12+ | 0.3.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-version-number) |
-| @react-native-oh-tpl/react-native-version-number | <= 0.3.6-0.0.1@deprecated | [Gitcode Releases(deprecated)](https://github.com/react-native-oh-library/react-native-version-number/releases) | 0.72.* | No | API12+ | 0.3.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-version-number) |
+| @react-native-oh-tpl/react-native-version-number | <= 0.3.6-0.0.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-version-number/releases) | 0.72.* | No | API12+ | 0.3.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-version-number) |
 
 ## 1. Installation and Usage
 
@@ -224,9 +224,9 @@ Verified in the following versions:
 
 | Name             | Description  | Type   | Required | Platform | HarmonyOS Support |
 | ---------------- | ------------ | ------ | -------- | -------- | ----------------- |
-| appVersion       | 应用程序版本 | string | yes      | all      | yes               |
-| buildVersion     | 构建版本     | string | yes      | all      | yes               |
-| bundleIdentifier | 应用标识符   | string | yes      | all      | yes               |
+| appVersion       | App Version | string | yes      | all      | yes               |
+| buildVersion     | Build Version     | string | yes      | all      | yes               |
+| bundleIdentifier | App Identifier   | string | yes      | all      | yes               |
 
 ## 5. Known Issues
 
