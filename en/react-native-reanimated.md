@@ -466,9 +466,9 @@ Open `entry/src/main/resources/base/element/string.json`, and add:
 
 
 ## 6. Known Issues
-- [ ]  [LayoutAnimation in React Native is incompatible with react-native-reanimated; using react-native-reanimated is recommended](https://github.com/software-mansion/react-native-reanimated/issues/6751)
-## 7. Others
 
+## 7. Others
+- [LayoutAnimation in React Native is incompatible with react-native-reanimated; using react-native-reanimated is recommended](https://github.com/software-mansion/react-native-reanimated/issues/6751)
 ## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/software-mansion/react-native-reanimated/blob/main/LICENSE).
