@@ -16,12 +16,10 @@
 | @react-native-oh-tpl/react-native-screens | <= 3.34.0-0.0.2@deprecated | [@react-native-oh-tpl/react-native-screens Releases(deprecated)](https://github.com/react-native-oh-library/react-native-harmony-screens/releases) | 0.72.* | 否 | API12+ | 3.34.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-screens) |
 
 ## 安装与使用
-### 3.34.1
-本库实现依赖 @react-navigation/native 、 @react-navigation/native-stack 、 @react-native-ohos/react-native-safe-area-context 、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-reanimated 的原生端代码，如已在工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-注：若已引入 `@react-native-oh-tpl/native-stack，@react-native-ohos/native-stack` 库，请务必卸载，否则本库将无法正确指向，导致无法使用。
+本库实现依赖 @react-navigation/native 、 @react-native-ohos/native-stack 、 @react-native-ohos/react-native-safe-area-context 、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-reanimated 的原生端代码，如已在工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-如未引入请参照 [@react-navigation/native 文档的 Link 章节](/react-navigation-native.md) ，[@react-native-ohos/react-native-gesture-handler 文档的 Link 章节](/react-native-gesture-handler.md) ，[@react-native-ohos/react-native-safe-area-context 文档的 Link 章节](/react-native-safe-area-context.md)，[@react-native-ohos/react-native-reanimated 文档的 Link 章节](/react-native-reanimated.md)进行引入。
+如未引入请参照 [@react-navigation/native 文档的 Link 章节](/react-navigation-native.md) ，[@react-native-ohos/native-stack 文档的 Link 章节](/react-navigation-native-stack.md) ，[@react-native-ohos/react-native-gesture-handler 文档的 Link 章节](/react-native-gesture-handler.md) ，[@react-native-ohos/react-native-safe-area-context 文档的 Link 章节](/react-native-safe-area-context.md)，[@react-native-ohos/react-native-reanimated 文档的 Link 章节](/react-native-reanimated.md)进行引入。
 
 
 
@@ -31,18 +29,18 @@
 
 ```bash
 # 0.72
-npm install @react-native-ohos/react-native-screens@3.34.1-X.X.X
-npm install @react-navigation/native-stack@6.9.13
+npm install @react-native-ohos/react-native-screens@^3.34.1-rc.2
+npm install @react-native-ohos/native-stack@^6.9.27-rc.1
 npm install @react-native-screens@3.34.0
 
 # 0.77
-npm install @react-native-ohos/react-native-screens@4.8.1-X.X.X
-npm install @react-navigation/native-stack@7.2.0
+npm install @react-native-ohos/react-native-screens@^4.8.2-rc.1
+npm install @react-native-ohos/native-stack@^7.3.12-rc.1
 npm install @react-native-screens@4.8.0
 
 # 0.82
-npm install @react-native-ohos/react-native-screens@4.9.0-X.X.X
-npm install @react-navigation/native-stack@7.3.10
+npm install @react-native-ohos/react-native-screens@^4.9.0-rc.4
+npm install @react-native-ohos/native-stack@^7.4.0-rc.2
 npm install @react-native-screens@4.17.1
 ```
 
@@ -50,18 +48,18 @@ npm install @react-native-screens@4.17.1
 
 ```bash
 # 0.72
-yarn add @react-native-ohos/react-native-screens@3.34.1-X.X.X
-yarn add @react-navigation/native-stack@6.9.13
+yarn add @react-native-ohos/react-native-screens@^3.34.1-rc.2
+yarn add @react-native-ohos/native-stack@^6.9.27-rc.1
 yarn add @react-native-screens@3.34.0
 
 # 0.77
-yarn add @react-native-ohos/react-native-screens@4.8.1-X.X.X
-yarn add @react-navigation/native-stack@7.2.0
+yarn add @react-native-ohos/react-native-screens@^4.8.2-rc.1
+yarn add @react-native-ohos/native-stack@^7.3.12-rc.1
 yarn add @react-native-screens@4.8.0
 
 # 0.82
-yarn add @react-native-ohos/react-native-screens@4.9.0-X.X.X
-yarn add @react-navigation/native-stack@7.3.10
+yarn add @react-native-ohos/react-native-screens@^4.9.0-rc.4
+yarn add @react-native-ohos/native-stack@^7.4.0-rc.2
 yarn add @react-native-screens@4.17.1
 ```
 

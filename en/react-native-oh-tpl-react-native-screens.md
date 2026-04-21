@@ -17,12 +17,9 @@ Please refer to the Releases page of the third-party library for the correspondi
 
 ## Installation and Usage
 
-### 3.34.1
-The implementation of this library depends on the native  code from @react-navigation/native and @react-navigation/native-stack and @react-native-ohos/react-native-safe-area-context and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-reanimated. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The implementation of this library depends on the native  code from @react-navigation/native and @react-native-ohos/native-stack and @react-native-ohos/react-native-safe-area-context and @react-native-ohos/react-native-gesture-handler and @react-native-ohos/react-native-reanimated. If this library is included into your application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-Note: If the `@react-native-oh-tpl/native-stack，@react-native-ohos/native-stack` library has been introduced, please uninstall it. Otherwise, this library will fail to be referenced and cannot be used.
-
-If it is not included, follow the guide provided in [@react-navigation/native](/react-navigation-native.md) and [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md) and [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)  and [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-navigation/native](/react-navigation-native.md) and [@react-native-ohos/native-stack](/react-navigation-native-stack.md) and [@react-native-ohos/react-native-safe-area-context](/react-native-safe-area-context.md) and [@react-native-ohos/react-native-gesture-handler](/react-native-gesture-handler.md)  and [@react-native-ohos/react-native-reanimated](/react-native-reanimated.md) to add it to your project.
 
 
 
@@ -31,18 +28,18 @@ Go to the project directory and execute the following instruction:
 
 ```bash
 # 0.72
-npm install @react-native-ohos/react-native-screens@3.34.1-X.X.X
-npm install @react-navigation/native-stack@6.9.13
+npm install @react-native-ohos/react-native-screens@^3.34.1-rc.2
+npm install @react-native-ohos/native-stack@^6.9.27-rc.1
 npm install @react-native-screens@3.34.0
 
 # 0.77
-npm install @react-native-ohos/react-native-screens@4.8.1-X.X.X
-npm install @react-navigation/native-stack@7.2.0
+npm install @react-native-ohos/react-native-screens@^4.8.2-rc.1
+npm install @react-native-ohos/native-stack@^7.3.12-rc.1
 npm install @react-native-screens@4.8.0
 
 # 0.82
-npm install @react-native-ohos/react-native-screens@4.9.0-X.X.X
-npm install @react-navigation/native-stack@7.3.10
+npm install @react-native-ohos/react-native-screens@^4.9.0-rc.4
+npm install @react-native-ohos/native-stack@^7.4.0-rc.2
 npm install @react-native-screens@4.17.1
 ```
 
@@ -50,18 +47,18 @@ npm install @react-native-screens@4.17.1
 
 ```bash
 # 0.72
-yarn add @react-native-ohos/react-native-screens@3.34.1-X.X.X
-yarn add @react-navigation/native-stack@6.9.13
+yarn add @react-native-ohos/react-native-screens@^3.34.1-rc.2
+yarn add @react-navigation/native-stack@^6.9.27-rc.1
 yarn add @react-native-screens@3.34.0
 
 # 0.77
-yarn add @react-native-ohos/react-native-screens@4.8.1-X.X.X
-yarn add @react-navigation/native-stack@7.2.0
+yarn add @react-native-ohos/react-native-screens@^4.8.2-rc.1
+yarn add @react-navigation/native-stack@^7.3.12-rc.1
 yarn add @react-native-screens@4.8.0
 
 # 0.82
-yarn add @react-native-ohos/react-native-screens@4.9.0-X.X.X
-yarn add @react-navigation/native-stack@7.3.10
+yarn add @react-native-ohos/react-native-screens@^4.9.0-rc.4
+yarn add @react-navigation/native-stack@7.4.0-rc.2+
 yarn add @react-native-screens@4.17.1
 ```
 
