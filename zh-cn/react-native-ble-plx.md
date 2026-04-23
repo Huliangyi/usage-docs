@@ -323,6 +323,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
+>若使用RN框架版本是0.77,头文件路径如下：
++ #include "generated/BlePlxRNOHGeneratedPackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
 + #include "BlePlxPackage.h"
 
 using namespace rnoh;
@@ -331,6 +334,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
+>若使用RN框架版本是0.77：
++     std::make_shared<BlePlxRNOHGeneratedPackage>(ctx)
+>若使用RN框架版本是0.72：
 +     std::make_shared<BlePlxPackage>(ctx)
     };
 }

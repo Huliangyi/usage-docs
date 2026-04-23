@@ -253,7 +253,10 @@ open `entry/src/main/cpp/PackageProvider.cpp`，add：
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
+>If the RN framework version is 0.77, the header file path as follows:
 + #include "generated/SignatureCapturePackage.h"
+>If the RN framework version is 0.72, the header file path is as follows:
++ #include "SignatureCapturePackage.h"
 
 using namespace rnoh;
 
