@@ -1,27 +1,21 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-keyboard-accessory</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/ardaogulcan/react-native-keyboard-accessory/tree/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-keyboard-accessory)
+本项目基于 [react-native-keyboard-accessory](https://github.com/ardaogulcan/react-native-keyboard-accessory) 开发。
 
-## 安装与使用
+请到三方库的 Releases 发布地址查看配套的版本信息：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-keyboard-accessory Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-keyboard-accessory | ~ 0.1.18    | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases) | 0.77.* | 否 | API12+ | 0.1.16 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-accessory) | 
+| @react-native-oh-tpl/react-native-keyboard-accessory | ~ 0.1.16-0.0.2    | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases) | 0.72.* | 否 | API12+ | 0.1.16 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-keyboard-accessory) | 
+
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
-
-。
 
 #### **npm**
 
@@ -124,15 +118,15 @@ const styles = StyleSheet.create({
 export default ViewExample;
 ```
 
-## 约束与限制
+## 2. 约束与限制
 
-### 兼容性
+### 2.1 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-keyboard-accessory Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases)
-
-## 属性
+## 3. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -194,9 +188,9 @@ export default ViewExample;
 | ----------------- | ------------------------------------------------------------ | ------------------ | -------- | ----------- | ----------- | ----------------- |
 | `TabBarComponent` | Provide TabBarComponent to render. Usually from `react-navigation` | `node`, `function` | no       |             | iOS/Android | yes               |
 
-## 遗留问题
+## 4. 遗留问题
 
-## 其他
+## 5. 其他
 
 - inSafeAreaView 是专为适配ios的刘海和底部横条布局设计的，HarmonyOS没有此类问题，只支持默认设置false。
 
@@ -208,6 +202,6 @@ export default ViewExample;
 
 - hiddenOpacity属性在iOS,Android不生效，HarmonyOS与其表现一致: [issue#101](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/101)
 
-## 开源协议
+## 6. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE) ，请自由地享受和参与开源。
