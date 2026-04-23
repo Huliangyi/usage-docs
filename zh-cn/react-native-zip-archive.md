@@ -611,6 +611,18 @@ ohpm install
 ## 遗留问题
 
 ## 其他
+1. 编译报错“Duplicated files found in module entry. This may cause unexpected errors at runtime. ERROR: 2 file found in 'lin\arm64-v8a\libz.so.1'...”
+
+解决方案：该报错是从不同的包中收集到了相同名称的so包，名称为libz.so.1，导致so包冲突，可在模块级build-profile.json5文件中添加以下配置：
+```typescript
+"buildOption": {
+  "nativeLib": {
+    "filter": {
+      "pickFirsts": ["**/libz.so.1"]
+    }
+  }
+}
+```
 
 ## 开源协议
 
