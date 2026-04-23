@@ -611,6 +611,18 @@ ohpm install
 ## 遗留问题
 
 ## 其他
+1.编译构建时，报错“Duplicated files found in module entry. This may cause unexpected errors at runtime”。
+
+解决方案：该报错是从不同的包中收集到了相同名称的so包，导致so包冲突，可在模块级build-profile.json5文件中添加enableOverride字段并设置true。[参考FAQ](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-compiling-and-building-107)
+```
+"buildOption": {
+  "nativeLib": {
+    "filter": {
+      "enableOverride": true
+    }
+  }
+},
+```
 
 ## 开源协议
 
