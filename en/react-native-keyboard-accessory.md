@@ -3,36 +3,36 @@
 <p align="center">
   <h1 align="center"> <code>react-native-keyboard-accessory</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/ardaogulcan/react-native-keyboard-accessory/tree/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-keyboard-accessory)
+This project is based on [react-native-version-number](https://github.com/ardaogulcan/react-native-keyboard-accessory)。
 
-## Installation and Usage
+Please refer to the Releases page of the third-party library for the corresponding version information:
 
-Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-keyboard-accessory Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases).
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address              |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-keyboard-accessory | ~ 0.1.17    | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases) | 0.77.* | No | API12+ | 0.1.16 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-accessory) | 
+| @react-native-oh-tpl/react-native-keyboard-accessory | ~ 0.1.16-0.0.2    | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases) | 0.72.* | No | API12+ | 0.1.16 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-keyboard-accessory) | 
 
-Go to the project directory and execute the following instruction:
-
-。
+## 1. Installation and Usage
 
 #### **npm**
 
 ```bash
+ # 0.72
 npm install @react-native-oh-tpl/react-native-keyboard-accessory
+
+ # 0.77
+npm install @react-native-ohos/react-native-keyboard-accessory
 ```
 
 #### **yarn**
 
 ```bash
+ # 0.72
 yarn add @react-native-oh-tpl/react-native-keyboard-accessory
+
+ # 0.77
+yarn add @react-native-ohos/react-native-keyboard-accessory
 ```
 
 The following code shows the basic use scenario of the repository:
@@ -125,15 +125,15 @@ const styles = StyleSheet.create({
 export default ViewExample;
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+### 2.1 Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-keyboard-accessory Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases)
-
-## Properties
+## 3. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -195,9 +195,9 @@ Check the release version information in the release address of the third-party 
 | ----------------- | ------------------------------------------------------------------ | ------------------ | -------- | ----------- | ----------- | ----------------- |
 | `TabBarComponent` | Provide TabBarComponent to render. Usually from `react-navigation` | `node`, `function` | no       |             | iOS/Android | yes               |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
 - inSafeAreaView 是专为适配 ios 的刘海和底部横条布局设计的，HarmonyOS 没有此类问题，只支持默认设置 false。
 
@@ -209,6 +209,6 @@ Check the release version information in the release address of the third-party 
 
 - hiddenOpacity属性在iOS,Android不生效，HarmonyOS与其表现一致: [issue#101](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/101)
 
-## License
+## 6. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE).
