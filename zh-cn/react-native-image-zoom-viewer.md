@@ -1,45 +1,41 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-zoom-viewer</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/ascoders/react-native-image-viewer">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/ascoders/react-native-image-viewer/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
+本项目基于 [react-native-image-zoom-viewer](https://github.com/ascoders/react-native-image-viewer) 开发。
 
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-image-zoom-viewer` 版本所属关系如下：
 
+| 三方库名称                                          | 三方库版本          | 发布信息                                                     | 支持RN版本              | Autolink | 编译API版本 | 社区基线版本 | npm地址                                                      |
+| --------------------------------------------------- | ------------------- | ------------------------------------------------------------ | ----------------------- | -------- | ----------- | ------------ | ------------------------------------------------------------ |
+| @react-native-ohos/react-native-image-zoom-viewer   | ~ 3.0.2             | [Github Releases](https://github.com/react-native-oh-library/react-native-image-viewer/releases) | 0.72.\*/0.77.\*/0.82.\* | 否       | API12+      | 3.0.1        | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-zoom-viewer) |
+| @react-native-oh-tpl/react-native-image-zoom-viewer | <= 3.0.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-viewer/releases) | 0.72.*                  | 否       | API12+      | 3.0.1        | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-zoom-viewer) |
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-image-viewer)
-
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-image-zoom-viewer Releases](https://github.com/react-native-oh-library/react-native-image-viewer/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### npm
+#### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-image-zoom-viewer
+npm install @react-native-ohos/react-native-image-zoom-viewer
 ```
 
-#### yarn
+#### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-image-zoom-viewer
+yarn add @react-native-ohos/react-native-image-zoom-viewer
 ```
 
 <!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
 
 ```tsx
 import React, { useState } from "react";
@@ -53,7 +49,7 @@ import {
 } from "react-native";
 import ImageViewer from "react-native-image-zoom-viewer";
 
-const ReactImageZoon = () => {
+const ReactImageZoom = () => {
   // 向下滑动的阈值
   const [flipThreshold, setFlipThreshold] = useState(0);
   // 页脚位置
@@ -217,68 +213,79 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ReactImageZoon;
+export default ReactImageZoom;
 ```
 
-## 约束与限制
+## 2. Link
 
-### 兼容性
+|                    | 是否支持autolink | RN框架版本     |
+| ------------------ | ---------------- | -------------- |
+| ~3.0.2             | No               | 0.72/0.77/0.82 |
+| <=3.0.1@deprecated | No               | 0.72           |
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+本库 HarmonyOS 侧实现依赖@react-native-ohos/react-native-image-pan-zoom 及 @react-native-ohos/camera-roll 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-image-zoom-viewer Releases](https://github.com/react-native-oh-library/react-native-image-viewer/releases)
+如未引入请参照 [@react-native-ohos/camera-roll 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-cameraroll.md) 进行引入，同时参照[@react-native-ohos/react-native-image-pan-zoom 文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-image-pan-zoom.md) 进行依赖配置。
 
-## 属性
+## 3. 约束与限制
+
+### 3.1. 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
+
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                   | Description                                                  | Type                                                         | Platform    | HarmonyOS Support | Remark                                   |
-| ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ----------- | ----------------- | ---------------------------------------- |
-| imageUrls              | Image Source                                                 | array                                                        | Android iOS | YES               |                                          |
-| enableImageZoom        | Enable image zoom                                            | boolean                                                      | Android iOS | NO                |                                          |
-| onShowModal            | The callback for show modal                                  | function <br />(content?: JSX.Element) => void               | NO          | NO                | 此属性在HarmonyOS，Android ，iOS均不生效 |
-| onCancel               | The callback for cancel modal                                | function <br />() => void                                    | Android iOS | YES               |                                          |
-| flipThreshold          | Swipe threshold of the next page                             | number                                                       | Android iOS | YES               |                                          |
-| maxOverflow            | The X position maximum, that current page can slide to the next page | number                                                       | Android iOS | YES               |                                          |
-| index                  | Init index of images                                         | number                                                       | Android iOS | YES               |                                          |
-| failImageSource        | placeholder for fail                                         | string, object<br />{url: string}                            | Android iOS | YES               |                                          |
-| loadingRender          | placeholder for loading                                      | function<br />() => React.ReactElement<any>                  | Android iOS | YES               |                                          |
-| onSaveToCamera         | The callback for save to camera                              | function<br />(index?: number => void                        | Android iOS | YES               |                                          |
-| onChange               | When the image changed                                       | function<br />(index?: number => void                        | Android iOS | YES               |                                          |
-| onMove                 | ()=> {}                                                      | ( position: [onMove](https://github.com/ascoders/react-native-image-zoom/blob/master/src/image-zoom/image-zoom.type.ts) )=>void | Android iOS | YES               |                                          |
-| saveToLocalByLongPress | Enable save to camera when long press                        | boolean                                                      | Android iOS | YES               |                                          |
-| onClick                | Onclick                                                      | function<br />(onCancel?: function) => void                  | Android iOS | YES               |                                          |
-| onDoubleClick          | OnDoubleClick                                                | function<br />(onCancel?: function) => void                  | Android iOS | YES               |                                          |
-| onSave                 | The picture is saved to the local method, if you write this method will not call the system default method for Android does not support saveToCameraRoll remote picture, you can call this callback in Android call native interface | function<br />(url: string) => void                          | Android iOS | YES               |                                          |
-| renderHeader           | Custom header                                                | function<br />(currentIndex?: number) => React.ReactElement<any> | Android iOS | YES               |                                          |
-| renderFooter           | Custom footer                                                | function<br />(currentIndex?: number) => React.ReactElement<any> | Android iOS | YES               |                                          |
-| renderIndicator        | Custom indicator                                             | function<br />`(currentIndex?: number, allSize?) => React.ReactElement<any>`: number | Android iOS | YES               |                                          |
-| renderImage            | Custom image component                                       | function<br />(props: any) => React.ReactElement<any>        | Android iOS | YES               |                                          |
-| renderArrowLeft        | Custom left arrow                                            | function<br />() => React.ReactElement<any>                  | Android iOS | YES               |                                          |
-| renderArrowRight       | Custom right arrow                                           | function<br />() => React.ReactElement<any>                  | Android iOS | YES               |                                          |
-| onSwipeDown            | Callback for swipe down                                      | function<br />() => void                                     | Android iOS | YES               |                                          |
-| footerContainerStyle   | custom style props for container that will be holding your footer that you pass | object<br />{someStyle: someValue}                           | Android iOS | YES               |                                          |
-| backgroundColor        | Component background color                                   | string<br />white                                            | Android iOS | YES               |                                          |
-| enableSwipeDown        | Enable swipe down to close image viewer. When swipe down, will trigger onCancel. | boolean                                                      | Android iOS | YES               |                                          |
-| swipeDownThreshold     | Threshold for firing swipe down function                     | number                                                       | Android iOS | YES               |                                          |
-| doubleClickInterval    | Double click interval.                                       | number                                                       | Android iOS | YES               |                                          |
-| pageAnimateTime        | Set the animation time for page flipping.                    | number                                                       | Android iOS | YES               |                                          |
-| enablePreload          | Preload the next image                                       | boolean                                                      | Android iOS | YES               |                                          |
-| useNativeDriver        | Whether to animate using [`useNativeDriver`](https://reactnative.dev/docs/animations#using-the-native-driver) | boolean                                                      | Android iOS | YES               |                                          |
-| menus                  | Custom menus, with 2 methods:`cancel` to hide menus and `saveToLocal` to save image to camera | function<br />({cancel,saveToLocal}) => React.ReactElement<any> | Android iOS | YES               |                                          |
-| menuContext            | Custom menu context.                                         | object<br />{someKey: someValue}                             | Android iOS | YES               |                                          |
+| Name                   | Description                                                  | Type                                                         | Required | Platform    | HarmonyOS Support | Remark                                   |
+| ---------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------- | ----------------- | ---------------------------------------- |
+| imageUrls              | 图片数据源                                                   | array                                                        | yes      | Android iOS | yes               |                                          |
+| enableImageZoom        | 是否启用图片缩放                                             | boolean                                                      | no       | Android iOS | yes               |                                          |
+| onShowModal            | 显示模态框的回调函数                                         | function <br />(content?: JSX.Element) => void               | no       | NO          | no                | 此属性在HarmonyOS，Android ，iOS均不生效 |
+| onCancel               | 关闭模态框的回调函数                                         | function <br />() => void                                    | no       | Android iOS | yes               |                                          |
+| flipThreshold          | 翻页滑动阈值                                                 | number                                                       | no       | Android iOS | yes               |                                          |
+| maxOverflow            | 当前页面可滑动到下一页的 X 轴最大位置                        | number                                                       | no       | Android iOS | yes               |                                          |
+| index                  | 图片初始显示索引                                             | number                                                       | no       | Android iOS | yes               |                                          |
+| failImageSource        | 加载失败占位图                                               | IImageInfo                                                   | no       | Android iOS | yes               |                                          |
+| loadingRender          | 加载中占位图                                                 | function<br />() => React.ReactElement<any>                  | no       | Android iOS | yes               |                                          |
+| onSaveToCamera         | 保存到相册的回调函数                                         | function<br />(index?: number) => void                       | no       | Android iOS | yes               |                                          |
+| onChange               | 图片切换时的回调函数                                         | function<br />(index?: number) => void                       | no       | Android iOS | yes               |                                          |
+| onMove                 | 移动回调                                                     | ( position: [onMove](https://github.com/ascoders/react-native-image-zoom/blob/master/src/image-zoom/image-zoom.type.ts) )=>void | no       | Android iOS | yes               |                                          |
+| saveToLocalByLongPress | 是否启用长按保存到相册                                       | boolean                                                      | no       | Android iOS | yes               |                                          |
+| onClick                | 单击事件回调                                                 | function<br />(onCancel?: function) => void                  | no       | Android iOS | yes               |                                          |
+| onDoubleClick          | 双击事件回调                                                 | function<br />(onCancel?: function) => void                  | no       | Android iOS | yes               |                                          |
+| onSave                 | 图片保存到本地的方法。若自定义此方法，则不会调用系统默认方法。Android 不支持保存远程图片，可在此回调中调用原生接口 | function<br />(url: string) => void                          | no       | Android iOS | yes               |                                          |
+| renderHeader           | 自定义头部布局                                               | function<br />(currentIndex?: number) => React.ReactElement<any> | no       | Android iOS | yes               |                                          |
+| renderFooter           | 自定义底部布局                                               | function<br />(currentIndex?: number) => React.ReactElement<any> | no       | Android iOS | yes               |                                          |
+| renderIndicator        | 自定义指示器                                                 | function<br />`(currentIndex?: number, allSize?) => React.ReactElement<any>`: number | no       | Android iOS | yes               |                                          |
+| renderImage            | 自定义图片组件渲染                                           | function<br />(props: any) => React.ReactElement<any>        | no       | Android iOS | yes               |                                          |
+| renderArrowLeft        | 自定义左箭头                                                 | function<br />() => React.ReactElement<any>                  | no       | Android iOS | yes               |                                          |
+| renderArrowRight       | 自定义右箭头                                                 | function<br />() => React.ReactElement<any>                  | no       | Android iOS | yes               |                                          |
+| onSwipeDown            | 下滑关闭回调函数                                             | function<br />() => void                                     | no       | Android iOS | yes               |                                          |
+| footerContainerStyle   | 底部容器自定义样式                                           | object<br />{someStyle: someValue}                           | no       | Android iOS | yes               |                                          |
+| backgroundColor        | 组件背景色                                                   | string<br />black                                            | no       | Android iOS | yes               |                                          |
+| enableSwipeDown        | 是否启用下滑关闭图片预览。下滑时会触发 onCancel              | boolean                                                      | no       | Android iOS | yes               |                                          |
+| swipeDownThreshold     | 触发下滑关闭的阈值                                           | number                                                       | no       | Android iOS | yes               |                                          |
+| doubleClickInterval    | 双击间隔时间                                                 | number                                                       | no       | Android iOS | yes               |                                          |
+| pageAnimateTime        | 设置页面切换动画时长                                         | number                                                       | no       | Android iOS | yes               |                                          |
+| enablePreload          | 是否预加载下一张图片                                         | boolean                                                      | no       | Android iOS | yes               |                                          |
+| useNativeDriver        | 动画是否使用[`useNativeDriver`](https://reactnative.dev/docs/animations#using-the-native-driver) | boolean                                                      | no       | Android iOS | yes               |                                          |
+| menus                  | 自定义菜单，包含两个方法：`cancel` 隐藏菜单、`saveToLocal` 保存图片到相册 | function<br />({cancel,saveToLocal}) => React.ReactElement<any> | no       | Android iOS | yes               |                                          |
+| menuContext            | 自定义菜单上下文数据                                         | object<br />{someKey: someValue}                             | no       | Android iOS | yes               |                                          |
 
-## 遗留问题
+## 5. 静态方法
 
-- [ ] 本库 CameraRoll.saveToCameraRoll 还未完全 HarmonyOS 化，暂不支持调起相册 （未解决）[issues#1](https://github.com/react-native-oh-library/react-native-image-viewer/issues/1)
-- [ ] 本库依赖 react-native-image-zoom ,enableImageZoom属性还未完全 HarmonyOS 化（未解决）[issues#2](https://github.com/react-native-oh-library/react-native-image-viewer/issues/1)
-- [ ] 本库依赖 react-native-image-zoom ,长按触发框架图片拖拽，应用崩溃（未解决）[issues#3](https://github.com/react-native-oh-library/react-native-image-viewer/issues/1)
+## 6. API
 
-## 其他
+## 7. 遗留问题
 
-## 开源协议
+## 8. 其他
+
+## 9. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/ascoders/react-native-image-viewer/blob/master/LICENSE) ，请自由地享受和参与开源。
 
