@@ -618,7 +618,7 @@ ohpm install
 "buildOption": {
   "nativeLib": {
     "filter": {
-      "enableOverride": true
+      "pickFirsts": ["**/libz.so.1"]
     }
   }
 },
