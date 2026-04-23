@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@shopify/flash-list</code> </h1>
@@ -12,20 +12,18 @@
     </a>
 </p>
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/flash-list)
+This project is based on [@shopify/flash-list](https://github.com/Shopify/flash-list) 
 
-## Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
+Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/flash-list Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
 | Name | Version   | Release Information                                                                         | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                      
 | ------------ |--------|---------------------------------------------------------------------------------------------|----------------------|--------------------|---------|--------|----------------------------------|
-|@react-native-ohos/flash-list| ~2.1.1 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.82.*                | 否                  | API12+  | 2.1.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list)|
-|@react-native-ohos/flash-list| ~1.8.3 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.77.*               | 否                  | API12+  | 1.8.2  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list)|
-|@react-native-ohos/flash-list| ~1.6.4 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.72.*               | 否                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list) |
-|@react-native-oh-tpl/flash-list| 1.6.3-0.2.9@deprecated  | [Github Releases](https://github.com/react-native-oh-library/flash-list/releases) | 0.72       | 否                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/flash-list) |
+|@react-native-ohos/flash-list| ~2.1.1 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.82.*                | No                  | API12+  | 2.1.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list)|
+|@react-native-ohos/flash-list| ~1.8.3 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.77.*               | No                  | API12+  | 1.8.2  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list)|
+|@react-native-ohos/flash-list| ~1.6.4 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.72.*               | Yes                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list) |
+|@react-native-oh-tpl/flash-list| 1.6.3-0.2.9@deprecated  | [Github Releases](https://github.com/react-native-oh-library/flash-list/releases) | 0.72       | No                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/flash-list) |
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -69,7 +67,7 @@ const MyList = () => {
 };
 ```
 
-## Link
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
@@ -86,7 +84,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -98,7 +96,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 > [!TIP] version>=v2.1.1 does not involve native code and this step can be skipped.
 
@@ -130,7 +128,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing FlashListPackage
+### 2.3. Configuring CMakeLists and Introducing FlashListPackage
 
 > [!TIP] version>=v2.1.1 does not involve native code and this step can be skipped.
 
@@ -193,7 +191,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 </details>
 
-## Running
+### 2.4. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -206,9 +204,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -219,7 +217,7 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.130 SP8;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -294,7 +292,7 @@ Verified in the following versions.
 | style<sup>2.1.1</sup>| Style for the RecyclerView parent container. | StyleProp<ViewStyle> | No | All | Yes |
 | props<sup>2.1.1</sup> | Get access to current props. | RecyclerViewProps\<T\> | No | All | Yes |
 
-## HOOKS
+## 5. HOOKS
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -307,7 +305,7 @@ Verified in the following versions.
 | useMappingHelper<sup>2.1.1</sup>| Returns an object containing a `getMappingKey` function, used to generate optimal keys when creating component lists with `.map` operations. Returns `index` inside FlashList to optimize recycling performance, and returns `itemKey` outside to maintain stable keys. | Hook | No | All | Yes |
 | useFlashListContext<sup>2.1.1</sup>| Hook for accessing the current FlashList context. Provides access to methods like `layout()`, `getRef()`, `getParentRef()`, `getScrollViewRef()`, and `getParentScrollViewRef()`. | Hook | No | All | Yes |
 
-## Methods
+## 6. Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -320,7 +318,7 @@ Verified in the following versions.
 | scrollToEnd                     | Scrolls to the end of the content. Supports the `animated` parameter to control whether to use animation.                                                                                                                            | function | No       | All      | Yes               |
 | scrollToIndex<sup>changed in 2.1.1</sup>                  | Scroll to a given index. Supports `index`, `animated`, `viewPosition` (0=top, 0.5=center, 1=bottom), and `viewOffset` parameters. v1 and v2 versions handle the `viewOffset` parameter differently, specifically in opposite directions.                                                                                                                                     | function | No       | All      | Yes               |
 | scrollToItem<sup>changed in 2.1.1</sup>                      | Scroll to a given item. Supports `item`, `animated`, `viewPosition`, and `viewOffset` parameters. v1 and v2 versions handle the `viewOffset` parameter differently, specifically in opposite directions.                                                                                                                                      | function | No       | All      | Yes              |
-| scrollToOffset                  | Scroll to a specific content pixel offset in the list. Supports `offset`, `animated`, and `skipFirstItemOffset` parameters.                                                                                                        | function | No       | All      | Yes              |
+| scrollToOffset<sup>changed in 2.1.1</sup>                  | Scroll to a specific content pixel offset in the list. Supports `offset` and `animated` parameters. In v2, `skipFirstItemOffset` is additionally supported.                                                                                                        | function | No       | All      | Yes              |
 | recomputeViewableItems<sup>1.8.3+</sup> | Retriggers viewability calculations. | function | No | All | Yes |
 | getLayout | Gets layout information for the item at the specified index, including x, y coordinates and dimensions. Returns an RVLayout object. | function | No | All | Yes |
 | getChildContainerDimensions | Returns the dimensions of the child container, containing `width` and `height` properties. | function | No | All | Yes |
@@ -336,11 +334,11 @@ Verified in the following versions.
 | getScrollResponder<sup>2.1.1</sup> | Returns the scroll responder reference. | function | No | All | Yes |
 | scrollToTop<sup>2.1.1</sup> | Scrolls to the top (or start position) of the list. Supports the `animated` parameter to control whether to use animation. | function | No | All | Yes |
 
-## Known Issues
+## 7. Known Issues
 
 - [ ] RNOH's `maintainVisibleContentPosition` implementation does not account for FlashList's element recycling mechanism, causing list scrolling jumps.[Issue#19](https://gitcode.com/openharmony-sig/rntpc_flash-list/issues/19)
-## Others
+## 8. Others
 
-## License
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/Shopify/flash-list/blob/main/LICENSE.md).

@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@shopify/flash-list</code> </h1>
@@ -12,20 +12,19 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/flash-list)
+本项目基于 [@shopify/flash-list](https://github.com/Shopify/flash-list) 开发。
 
-## 安装与使用
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/flash-list Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
 | 三方库名称 | 三方库版本  | 发布信息                                                                         | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                      
 | ------------ |--------|---------------------------------------------------------------------------------------------|----------------------|--------------------|---------|--------|----------------------------------|
 |@react-native-ohos/flash-list| ~2.1.1 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.82.*                | 否                  | API12+  | 2.1.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list)|
 |@react-native-ohos/flash-list| ~1.8.3 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.77.*               | 否                  | API12+  | 1.8.2  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list)|
-|@react-native-ohos/flash-list| ~1.6.4 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.72.*               | 否                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list) |
+|@react-native-ohos/flash-list| ~1.6.4 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_flash-list/releases) | 0.72.*               | 是                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/flash-list) |
 |@react-native-oh-tpl/flash-list| 1.6.3-0.2.9@deprecated  | [Github Releases](https://github.com/react-native-oh-library/flash-list/releases) | 0.72       | 否                  | API12+  | 1.6.3  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/flash-list) |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -69,7 +68,7 @@ const MyList = () => {
 };
 ```
 
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
@@ -86,7 +85,7 @@ const MyList = () => {
 
 首先需要使用 DevEco Studio 打开项目里的HarmonyOS工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -99,7 +98,7 @@ const MyList = () => {
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 > [!TIP] version>=v2.1.1不涉及原生端代码，可跳过此步骤。
 
@@ -133,7 +132,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 FlashListPackage
+### 2.3. 配置 CMakeLists 和引入 FlashListPackage
 
 > [!TIP] version>=v2.1.1不涉及原生端代码，可跳过此步骤。
 
@@ -196,7 +195,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 </details>
 
-## 运行
+### 2.4. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -209,9 +208,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -222,7 +221,7 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.130 SP8;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -299,7 +298,7 @@ ohpm install
 
 
 
-## HOOKS
+## 5. HOOKS
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
@@ -311,7 +310,7 @@ ohpm install
 | useMappingHelper<sup>2.1.1</sup>| 返回包含 `getMappingKey` 函数的对象，用于在 `.map` 操作创建组件列表时生成最优键值。在 FlashList 内部返回 `index` 以优化回收性能，在外部返回 `itemKey` 以保持稳定键。 | Hook | No | All | Yes |
 | useFlashListContext<sup>2.1.1</sup>| 获取当前 FlashList 上下文的 Hook。可访问 `layout()`、`getRef()`、`getParentRef()`、`getScrollViewRef()` 和 `getParentScrollViewRef()` 等方法。 | Hook | No | All | Yes |
 
-## 方法
+## 6. 方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -324,7 +323,7 @@ ohpm install
 | scrollToEnd                     | 滚动至内容末尾。支持 `animated` 参数控制是否使用动画。                                                                                                                    | function | No       | All      | Yes               |
 | scrollToIndex<sup>changed in 2.1.1</sup>                   | 滚动至指定索引位置。支持 `index`、`animated`、`viewPosition`（0=顶部，0.5=居中，1=底部）、`viewOffset` 参数。v1版本和v2版本对 `viewOffset` 参数的处理存在差异，具体表现为方向相反。                                                                                                                            | function | No       | All      | Yes               |
 | scrollToItem<sup>changed in 2.1.1</sup>                       | 滚动至指定项目。支持 `item`、`animated`、`viewPosition`、`viewOffset` 参数。v1版本和v2版本对 `viewOffset` 参数的处理存在差异，具体表现为方向相反。                                                                                                                               | function | No       | All      | Yes              |
-| scrollToOffset                  | 滚动至列表内特定的内容像素偏移量。支持 `offset`、`animated`、`skipFirstItemOffset`参数。                                                                                       | function | No       | All      | Yes              |
+| scrollToOffset<sup>changed in 2.1.1</sup>                  | 滚动至列表内特定的内容像素偏移量。支持 `offset`、`animated`参数。V2版本额外支持`skipFirstItemOffset`参数                                                                                     | function | No       | All      | Yes              |
 | recomputeViewableItems<sup>1.8.3+</sup> | 重新触发可见性计算。 | function | No | All | Yes |
 | getLayout | 获取指定索引项目的布局信息，返回 `RVLayout` 对象（含 `x`、`y`、`width`、`height`）。 | function | No | All | Yes |
 | getChildContainerDimensions | 返回子容器的尺寸，包含 `width` 和 `height` 属性。 | function | No | All | Yes |
@@ -340,12 +339,12 @@ ohpm install
 | getScrollResponder<sup>2.1.1</sup> | 返回滚动响应器引用。 | function | No | All | Yes |
 | scrollToTop<sup>2.1.1</sup> | 滚动至列表顶部（或起始位置）。支持 `animated` 参数控制是否使用动画。 | function | No | All | Yes |
 
-## 遗留问题
+## 7. 遗留问题
 
 - [ ] RNOH 的 `maintainVisibleContentPosition` 实现未考虑 FlashList 元素复用机制，导致列表滑动时出现跳跃。[Issue#19](https://gitcode.com/openharmony-sig/rntpc_flash-list/issues/19)
 
-## 其他
+## 8. 其它
 
-## 开源协议
+## 9. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/Shopify/flash-list/blob/main/LICENSE.md) ，请自由地享受和参与开源。
