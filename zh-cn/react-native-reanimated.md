@@ -14,7 +14,7 @@
 
 本项目基于 [原库react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-reanimatedt 版本所属关系如下：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-reanimated 版本所属关系如下：
 
 
 |三方库名称| 三方库版本 | 发布信息 | 支持RN版本 |Autolink|编译API版本|社区基线版本|npm地址|
