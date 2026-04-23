@@ -201,7 +201,10 @@ open `entry/src/main/cpp/PackageProvider.cpp`，add：
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNIdleTimerPackage.h"
+>If the RN framework version is 0.77, the header file path as follows:
++ #include "generated/IdleTimerRNOHGeneratedPackage.h"
+>If the RN framework version is 0.72, the header file path is as follows:
++ #include "IdleTimerPackage.h"
 
 using namespace rnoh;
 
@@ -209,7 +212,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<RNIdleTimerPackage>(ctx)
+>If the RN framework version is 0.77:
++     std::make_shared<IdleTimerRNOHGeneratedPackage>(ctx)
+>If the RN framework version is 0.72:
++     std::make_shared<IdleTimerPackage>(ctx)
     };
 }
 ```

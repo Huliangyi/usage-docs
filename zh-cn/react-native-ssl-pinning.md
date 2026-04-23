@@ -360,6 +360,9 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
+>若使用RN框架版本是0.77,头文件路径如下：
++ #include "generated/SslPinningPackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
 + #include "SslPinningPackage.h"
 
 using namespace rnoh;

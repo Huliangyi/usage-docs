@@ -349,6 +349,9 @@ Open `entry/src/main/cpp/PackageProvider.cpp`, and add the following code:
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
+>If the RN framework version is 0.77, the header file path as follows:
++ #include "generated/SslPinningPackage.h"
+>If the RN framework version is 0.72, the header file path is as follows:
 + #include "SslPinningPackage.h"
 
 using namespace rnoh;

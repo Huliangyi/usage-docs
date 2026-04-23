@@ -322,6 +322,9 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
+>If the RN framework version is 0.77, the header file path as follows:
++ #include "generated/BlePlxRNOHGeneratedPackage.h"
+>If the RN framework version is 0.72, the header file path is as follows:
 + #include "BlePlxPackage.h"
 
 using namespace rnoh;
@@ -330,6 +333,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
+>If the RN framework version is 0.77:
++     std::make_shared<BlePlxRNOHGeneratedPackage>(ctx)
+>If the RN framework version is 0.72
 +     std::make_shared<BlePlxPackage>(ctx)
     };
 }
