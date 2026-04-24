@@ -1,19 +1,18 @@
-> Template version：v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>watermelondb</code> </h1>
 </p>
 
-This project is developed based on [watermelondb@[v0.28.1-0](https://github.com/Nozbe/WatermelonDB)].
+This project is based on [watermelondb@[v0.28.1-0](https://github.com/Nozbe/WatermelonDB)].
 
-Please go to the Releases page of the third-party library to check the matching version information: ([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags)). For older versions that have not been released to npm, please refer to the Installation [Install Guide](/zh-cn/tgz-usage.md)。
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/watermelondb`, The version correspondence details are as follows:
 
-information:
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/watermelondb | ~0.29.0 | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.82.*  | Yes | API12+ | v0.28.1-0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/watermelondb) |
+| @react-native-ohos/watermelondb | ~0.28.2 | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72.* / 0.77.*  | No | API12+ | v0.28.1-0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/watermelondb) |
 
-
-| Third-party library version | Release information                                                                                    | Supported RN version |
-| --------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------- |
-| v0.28.2                     | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77            |
 
 ## 1. Installation and Usage
 
@@ -637,12 +636,23 @@ const styles = StyleSheet.create({
 export default SchemaExampleT;
 ```
 
-## 2.Manual Link
+## 2. Link
+|                           | is supporte autolink  | Supported RN Version |
+|---------------------------|-----------------------|----------------------|
+| ~0.29.0                   |  Yes                  |  0.82     |
+| ~0.28.2                   |  No                   |  0.77 / 0.72     |
 
-This step is a guide for manually configuring native dependencies.
-First, you need to open the HarmonyOS project harmony in the project using DevEco Studio.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-### 1.Add overrides field to oh-package.json in the project root directory
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+
+
+### 2.1.Add overrides field to oh-package.json in the project root directory
 
 In order to make the project depend on the same version of the RN SDK, you need to add an overrides field to the oh-package.json5 file in the root directory of the project, which points to the version of the RN SDK required by the project. The version to be replaced can be either a specific version number, a version range, or a locally existing HAR package or source code directory.
 For the function of this field, please refer to the official documentation.(https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)：
@@ -655,7 +665,7 @@ For the function of this field, please refer to the official documentation.(http
 }
 ```
 
-### 2. Integrate native code:
+### 2.2. Integrate native code:
 
 There are currently two methods available:
 
@@ -688,7 +698,7 @@ Method 2: Link the source code directly
 
 > [!TIP] For direct source code linking, refer to [Direct Source Code Linking Instructions](/zh-cn/link-source-code.md)
 
-### 3.Configure CMakeLists and import WatermelonDBPackage
+### 2.3.Configure CMakeLists and import WatermelonDBPackage
 
 open `entry/src/main/cpp/CMakeLists.txt`，add：
 
@@ -752,7 +762,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 }
 ```
 
-### 4. Import the watermelondb module on the ArkTS side
+### 2.4. Import the watermelondb module on the ArkTS side
 
 open `entry/src/main/ets/RNPackagesFactory.ets`，add：
 
@@ -770,7 +780,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ...
 ```
 
-### 5.Run
+### 2.5.Run
 
 Click the sync button in the upper right corner.
 
@@ -782,17 +792,19 @@ ohpm install
 ```
 
 Then compile and run the project.
+</details>
 
 ## 3.Constraints and Limitations
 
-### Compatibility Support
+### 3.1.Compatibility Support
 
 The content of this document has been verified based on the following versions：
 
 1. RNOH：0.72.90; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM：NEXT.0.0.105;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
 
-### Permission Requirements
+### 3.2.Permission Requirements
 
 #### Add the reason for applying for the above permissions in the entry directory
 
