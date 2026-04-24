@@ -1,17 +1,18 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>watermelondb</code> </h1>
 </p>
 
+
 本项目基于 [watermelondb@[v0.28.1-0](https://github.com/Nozbe/WatermelonDB)]开发。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：([@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags))。对于未发布到 npm 的旧版本，请参考[安装指南](/tgz-usage.md)安装 tgz 包。
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/watermelondb` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/watermelondb | ~0.29.0 | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.82.*  | 是 | API12+ | v0.28.1-0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/watermelondb) |
+| @react-native-ohos/watermelondb | ~0.28.2 | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72.* / 0.77.*  | 否 | API12+ | v0.28.1-0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/watermelondb) |
 
-
-| 三方库版本 | 发布信息                                                                                               | 支持 RN 版本 |
-| ---------- | ------------------------------------------------------------------------------------------------------ | ------------ |
-| v0.28.2    | [@react-native-ohos/watermelondb Releases](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/tags) | 0.72/0.77    |
 
 ## 1. 安装与使用
 
@@ -654,13 +655,22 @@ const styles = StyleSheet.create({
 export default SchemaExampleT;
 ```
 
-## 2.Manual Link
+## 2. Link
+|                           | 是否支持autolink | RN框架版本 |
+|---------------------------|-----------------|------------|
+| ~0.29.0                    |  Yes             |  0.82     |
+| ~0.28.2                    |  No              |  0.77 / 0.72     |
 
-此步骤为手动配置原生依赖项的指导。
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides字段
+### 2.1.在工程根目录的 `oh-package.json` 添加 overrides字段
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
@@ -674,7 +684,7 @@ export default SchemaExampleT;
 }
 ```
 
-### 2. 引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -707,7 +717,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3. 配置 CMakeLists 和引入 WatermelonDBPackage
+### 2.3. 配置 CMakeLists 和引入 WatermelonDBPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -771,7 +781,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(
 }
 ```
 
-### 4. 在 ArkTs 侧引入 watermelondb 组件
+### 2.4. 在 ArkTs 侧引入 watermelondb 组件
 
 找到 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
 
@@ -789,7 +799,7 @@ return [
 ...
 ```
 
-### 5.运行
+### 2.5.运行
 
 点击右上角的 `sync` 按钮
 
@@ -801,17 +811,19 @@ ohpm install
 ```
 
 然后编译、运行即可。
+</details>
 
 ## 3.约束与限制
 
-### 兼容性
+### 3.1.兼容性
 
 本文档内容基于以下版本验证通过：
 
 1. RNOH：0.72.90; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM：NEXT.0.0.105;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
 
-### 权限要求
+### 3.2.权限要求
 
 #### 在 entry 目录下添加申请以上权限的原因
 
