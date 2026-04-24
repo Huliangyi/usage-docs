@@ -1,20 +1,28 @@
-> > Template version:：v0.3.0
+> > Template version:：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-vlc-media-player</code> </h1>
 </p>
+<p align="center">
+    <a href="https://github.com/razorRun/react-native-vlc-media-player">
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/razorRun/react-native-vlc-media-player/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-This project is based on [react-native-vlc-media-player@1.0.88](https://github.com/razorRun/react-native-vlc-media-player).
+This project is based on [react-native-vlc-media-player](https://github.com/razorRun/react-native-vlc-media-player).
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-vlc-media-player Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
+Find the matching version information in the release address of a third-party library:
 
-| Version | Releases info |  Support RN version |
-| - | - | - |
-| 1.1.0 |[@react-native-ohos/react-native-vlc-media-player Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases) | 0.77 |
-| 1.0.89 | [@react-native-ohos/react-native-vlc-media-player Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases) | 0.72 |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-vlc-media-player | ~1.2.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases) | 0.82 | Yes | API12+ | 1.0.88 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vlc-media-player) |
+| @react-native-ohos/react-native-vlc-media-player | ~1.1.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases) | 0.77 | No | API12+ | 1.0.88 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vlc-media-player) |
+| @react-native-ohos/react-native-vlc-media-player | ~1.0.89 | [Github Releases](https://github.com/react-native-oh-library/react-native-vlc-media-player/releases) | 0.72 | No | API12+ | 1.0.88 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vlc-media-player) |
 
-
-## Installation and Usage
+## 1. Installation and Usage
 
 Run the following command in your project directory:
 
@@ -87,13 +95,25 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## Link
+## 2. Link
+
+| | Is supported autolink | Supported RN Version |
+| - | - | - |
+| ~1.2.0 | Yes | 0.82 |
+| ~1.1.0 | No | 0.77 |
+| ~1.0.89 | No | 0.72 |
+
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 This step provides guidance for manually configuring native dependencies.
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -104,7 +124,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -134,7 +154,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNVlcMediaPlayerPackage
+### 2.3 Configuring CMakeLists and Introducing RNVlcMediaPlayerPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -193,7 +213,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### Introduce the RNVLC component on the ArkTs side
+### 2.4 Introduce the RNVLC component on the ArkTs side
 
 Open the `entry/src/main/ets/pages/index.ets` file and add the following code:
 
@@ -213,8 +233,9 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 }
 ...
 ```
+</details>
 
-### 5. Running
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -227,16 +248,16 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 Verified in the following versions:
 
 1. RNOH: 0.72.90; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0 Release; ROM: 6.0.0.115;
 2. RNOH: 0.77.33; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0 Release; ROM: 5.0.0.208;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -267,7 +288,7 @@ Verified in the following versions:
 | autoplay | Enables autoplay | boolean | no | all | yes |
 
 
-## Function
+## 5. Function
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -295,7 +316,7 @@ Verified in the following versions:
 | onSnapshot?: (event: { success: boolean; path?: string; error?: string; }) => void | Called when a new snapshot is created | function | no | all | yes |
 
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] The functions onRecordingCreated, startRecording, and stopRecording are custom video recording features for Android and iOS. They have not been merged into the mainline version of the libvlc library and therefore will not be implemented.[issues](https://github.com/react-native-oh-library/react-native-vlc-media-player/issues/10)
 - [ ] The repeat property provides loop playback functionality. It is not implemented on either Android or iOS and will not be implemented on HarmonyOS.[issues](https://github.com/react-native-oh-library/react-native-vlc-media-player/issues/10)
@@ -303,8 +324,8 @@ Verified in the following versions:
 - [ ] The resizeMode property controls the video scaling/fill mode. It is not implemented on Android or iOS and will not be implemented on HarmonyOS.[issues](https://github.com/react-native-oh-library/react-native-vlc-media-player/issues/10)
 - [ ] The style field of VLCPlayerProps is not implemented on either Android or ios. It has been aligned with SE and is not implemented on HarmonyOS either.[issues](https://github.com/react-native-oh-library/react-native-vlc-media-player/issues/10)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/razorRun/react-native-vlc-media-player/blob/master/LICENSE).

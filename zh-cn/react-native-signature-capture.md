@@ -251,7 +251,10 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "SamplePackage.h"
+>若使用RN框架版本是0.77,头文件路径如下：
 + #include "generated/SignatureCapturePackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
++ #include "SignatureCapturePackage.h"
 
 using namespace rnoh;
 

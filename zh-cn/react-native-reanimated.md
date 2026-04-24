@@ -14,7 +14,7 @@
 
 本项目基于 [原库react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-reanimatedt 版本所属关系如下：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-reanimated 版本所属关系如下：
 
 
 |三方库名称| 三方库版本 | 发布信息 | 支持RN版本 |Autolink|编译API版本|社区基线版本|npm地址|
@@ -470,7 +470,7 @@ ohpm install
 ## 6. 遗留问题
 
 ## 7. 其他
-
+- [React Native中LayoutAnimation与react-native-reanimated存在不兼容，推荐使用react-native-reanimated](https://github.com/software-mansion/react-native-reanimated/issues/6751)
 ## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/software-mansion/react-native-reanimated/blob/main/LICENSE) ，请自由地享受和参与开源。

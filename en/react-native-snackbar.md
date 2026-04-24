@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-snackbar</code> </h1>
@@ -12,31 +12,30 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-snackbar)
+This project is based on [react-native-snackbar](https://github.com/cooperka/react-native-snackbar).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm. The new package name is: `@react-native-ohos/react-native-snackbar`. The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-snackbar | ~2.10.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases) | 0.82.* | Yes | API12+ | 2.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-snackbar) |
+| @react-native-ohos/react-native-snackbar | ~2.9.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases) | 0.77.* | No | API12+ | 2.9.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-snackbar) |
+| @react-native-ohos/react-native-snackbar | ~2.7.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases) | 0.72.* | Yes | API12+ | 2.7.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-snackbar) |
+| @react-native-oh-tpl/react-native-snackbar | <= 2.7.1-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-snackbar/releases) | 0.72.* | No | API12+ | 2.7.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-snackbar) |
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-|-----------------------------| ------------------------------------------------------------ | ---------- |
-| <= 2.7.1-0.0.2@deprecated   | [@react-native-oh-tpl/react-native-snackbar Releases(deprecated)](https://github.com/react-native-oh-library/react-native-snackbar/releases) | 0.72       |
-| 2.7.2                       | [@react-native-ohos/react-native-snackbar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases)   | 0.72       |
-| 2.9.1                       | [@react-native-ohos/react-native-snackbar Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-snackbar/releases)   | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/react-native-snackbar
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/react-native-snackbar
@@ -48,7 +47,7 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-```js
+```tsx
 import React from "react";
 import { View, StyleSheet, Button, ScrollView } from "react-native";
 import Snackbar from "react-native-snackbar";
@@ -91,14 +90,11 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
+## 2. Link
 
 |                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~2.10.0                               |  Yes                   |  0.82                |
 | ~2.9.1                               |  No                   |  0.77                |
 | ~2.7.2                              |  Yes                  |  0.72                |
 | <= 2.7.1-0.0.2@deprecated            |  No                   |  0.72                |
@@ -111,7 +107,11 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1.Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
@@ -122,9 +122,12 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
-Currently, two methods are available:
+There are currently two methods:
+
+- Use the HAR file.
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -152,7 +155,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Introducing RNSnackbarPackage to ArkTS
+### 2.3. Introducing RNSnackbarPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -168,7 +171,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Configure CMakeLists and Import SnackbarPackage
+### 2.4. Configuring CMakeLists and Introducing SnackbarPackage
 
 > If you are using version <= 2.7.1-0.0.2, please skip this chapter.
 
@@ -218,13 +221,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-</details>
 
-## Running
+## 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
-Alternatively, run the following instruction on the terminal:
+Or run the following command in the terminal:
 
 ```bash
 cd entry
@@ -232,10 +234,11 @@ ohpm install
 ```
 
 Then build and run the code.
+</details>
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -244,8 +247,9 @@ Verified successfully in the following versions:
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.25; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.328;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -324,7 +328,7 @@ Where event is one of the following options :
 | `Snackbar.DISMISS_EVENT_CONSECUTIVE` | `number` | 4     | Indicates that the Snackbar was dismissed from a new Snackbar being shown. | Android iOS | no                |
 | `Snackbar.SHOW_EVENT`                | `number` | 5     | Indicates that Snackbar appears                                            | Android iOS | no                |
 
-## Properties
+## 5. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -341,14 +345,14 @@ Where event is one of the following options :
 | ------- | ----------- | ------ | -------- | ----------- | ----------------- |
 | options | options     | object | yes      | Android iOS | partially         |
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] 不支持 duration、numberOfLines、textColor、backgroundColor、fontFamily、rtl、action 等参数以及 dismiss()接口: [issue#1](https://github.com/react-native-oh-library/react-native-snackbar/issues/1)
 - [ ] 与 Android 和 iOS 的样式有一定的差异: [issue#2](https://github.com/react-native-oh-library/react-native-snackbar/issues/2)
 - [ ] 无法实现 Snackbar events：[issue#3](https://github.com/react-native-oh-library/react-native-snackbar/issues/3)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/cooperka/react-native-snackbar/blob/main/LICENSE).

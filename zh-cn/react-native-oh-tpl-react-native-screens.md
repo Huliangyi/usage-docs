@@ -15,7 +15,7 @@
 | @react-native-ohos/react-native-screens | ~ 3.34.1             | [@react-native-ohos/react-native-screens Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-screens/releases)   | 0.72.*       | 是 | API12+ | 3.34.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-screens) |
 | @react-native-oh-tpl/react-native-screens | <= 3.34.0-0.0.2@deprecated | [@react-native-oh-tpl/react-native-screens Releases(deprecated)](https://github.com/react-native-oh-library/react-native-harmony-screens/releases) | 0.72.* | 否 | API12+ | 3.34.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-screens) |
 
-## 安装与使用
+## 1. 安装与使用
 ### 3.34.1
 本库实现依赖 @react-navigation/native 、 @react-navigation/native-stack 、 @react-native-ohos/react-native-safe-area-context 、 @react-native-ohos/react-native-gesture-handler、@react-native-ohos/react-native-reanimated 的原生端代码，如已在工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
@@ -33,17 +33,17 @@
 # 0.72
 npm install @react-native-ohos/react-native-screens@3.34.1-X.X.X
 npm install @react-navigation/native-stack@6.9.13
-npm install @react-native-screens@3.34.0
+npm install react-native-screens@3.34.0
 
 # 0.77
 npm install @react-native-ohos/react-native-screens@4.8.1-X.X.X
 npm install @react-navigation/native-stack@7.2.0
-npm install @react-native-screens@4.8.0
+npm install react-native-screens@4.8.0
 
 # 0.82
 npm install @react-native-ohos/react-native-screens@4.9.0-X.X.X
 npm install @react-navigation/native-stack@7.3.10
-npm install @react-native-screens@4.17.1
+npm install react-native-screens@4.17.1
 ```
 
 #### **yarn**
@@ -52,17 +52,17 @@ npm install @react-native-screens@4.17.1
 # 0.72
 yarn add @react-native-ohos/react-native-screens@3.34.1-X.X.X
 yarn add @react-navigation/native-stack@6.9.13
-yarn add @react-native-screens@3.34.0
+yarn add react-native-screens@3.34.0
 
 # 0.77
 yarn add @react-native-ohos/react-native-screens@4.8.1-X.X.X
 yarn add @react-navigation/native-stack@7.2.0
-yarn add @react-native-screens@4.8.0
+yarn add react-native-screens@4.8.0
 
 # 0.82
 yarn add @react-native-ohos/react-native-screens@4.9.0-X.X.X
 yarn add @react-navigation/native-stack@7.3.10
-yarn add @react-native-screens@4.17.1
+yarn add react-native-screens@4.17.1
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -149,11 +149,8 @@ export default function App() {
 
 ```
 
-##  使用 Codegen
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
@@ -171,7 +168,7 @@ export default function App() {
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -182,7 +179,7 @@ export default function App() {
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -215,7 +212,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 Package
+### 2.3. 配置 CMakeLists 和引入 Package
 
 > 若使用的是 <= 3.34.0-0.0.2 版本，请跳过本章。
 
@@ -276,7 +273,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在ArkTs侧导入组件
+### 2.4. 在ArkTs侧导入组件
 
 找到 function buildCustomRNComponent()，一般位于 entry/src/main/ets/pages/index.ets 或 entry/src/main/ets/rn/LoadBundle.ets，添加：
 
@@ -313,7 +310,7 @@ const arkTsComponentNames: Array<string> = [
 ];
 ```
 
-### 5.在ArkTs侧引入Package
+### 2.5. 在ArkTs侧引入Package
 
 打开 `src/main/ets/RNOHPackagesFactory.ets`，添加：
 
@@ -332,7 +329,7 @@ export function createRNOHPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 运行
+### 2.6 运行
 
 点击右上角的 `sync` 按钮
 
@@ -345,8 +342,8 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
-### 兼容性
+## 3. 约束与限制
+### 3.1.兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -355,8 +352,9 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.25; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.2.650; ROM: 6.0.0.328;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -690,7 +688,7 @@ ohpm install
 | `onWillDisappear`                | 页面即将离开前台、即将不可见时触发（但尚未消失） | `BottomTabsScreenEventHandler<EmptyObject>` | No       | Android, iOS | No                |
 | `onDidDisappear`                 | 页面已经完全不可见（退出前台）后触发             | `BottomTabsScreenEventHandler<EmptyObject>` | No       | Android, iOS | No                |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] formSheet页面暂使用普通页面，该页面使用的Context.openBindSheet系统方法存在绑定的js页面绑定的位置错乱，造成按钮事件会无法响应。需要系统修正后补充。  [issue#4](https://github.com/react-native-oh-library/react-native-harmony-screens/issues/4)
 
@@ -710,8 +708,8 @@ ohpm install
 - [ ] onSheetDetentChanged 当当前屏幕处于“formSheet”演示状态并且其定位符已更改时调用的回调。formsheet功能的回调。 未实现
 - [ ] scrollEdgeEffects，BottomTabs当前架构不支持。 未实现
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/software-mansion/react-native-screens/blob/main/LICENSE) ，请自由地享受和参与开源。

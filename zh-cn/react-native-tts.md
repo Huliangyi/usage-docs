@@ -1,4 +1,4 @@
->  模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-tts</code> </h1>
@@ -13,21 +13,20 @@
     </a>
 </p>
 
+本项目基于 [react-native-tts](https://github.com/ak1394/react-native-tts) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-tts)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-tts` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-tts | ~4.3.0 | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.82.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-ohos/react-native-tts | ~4.2.0 | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.77.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-ohos/react-native-tts | ~4.1.3  | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.72.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-oh-tpl/react-native-text-size | <= 3.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-randombytes) |
 
-## 安装与使用
 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+## 1. 安装与使用
 
-| 三方库版本                     | 发布信息                                                     | 支持RN版本 |
-|---------------------------| ------------------------------------------------------------ | ---------- |
-| <= 4.1.1-0.0.3@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72       |
-| 4.1.3                     | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases)                        | 0.72       |
-| 4.2.0                     | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases)                        | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 进入到工程目录并输入以下命令：
 
@@ -189,14 +188,12 @@ const styles = StyleSheet.create({
 
 ```
 
-## 使用 Codegen
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                           | 是否支持autolink | RN框架版本 |
 |---------------------------|-----------------|------------|
+| ~4.3.0                    |  Yes             |  0.82     |
 | ~4.2.0                    |  No              |  0.77     |
 | ~4.1.3                    |  Yes             |  0.72     |
 | <= 4.1.1-0.0.3@deprecated |  No              |  0.72     |
@@ -209,7 +206,7 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -220,7 +217,7 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -253,7 +250,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RNTTSPackage
+### 2.3. 在 ArkTs 侧引入 RNTTSPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -271,7 +268,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 
 
-### 4.配置 CMakeLists 和引入 RNTTSPackage
+### 2.4. 配置 CMakeLists 和引入 RNTTSPackage
 
 > 若使用的是 <= 4.1.1-0.0.3 版本，请跳过本章。
 
@@ -319,9 +316,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 +        std::make_shared<TtsPackage>(ctx)
 }
 ```
-</details>
 
-## 运行
+
+### 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -333,10 +330,11 @@ ohpm install
 ```
 
 然后编译、运行即可。
+</details>
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -345,8 +343,9 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
 
-## 静态方法
+## 4. 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -373,7 +372,7 @@ ohpm install
 | addEventListener      | Adding an Event Listener                                                | Function | no     | All      | yes               |
 | removeEventListener   | Remove Event Listener                                                   | Function | no     | All      | yes               |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] 三方引擎相关功能无法实现的问题：[issue#2](https://github.com/react-native-oh-library/react-native-tts/issues/2)
 - [ ] 语言类型只支持中文的问题：[issue#3](https://github.com/react-native-oh-library/react-native-tts/issues/3)
@@ -383,8 +382,8 @@ ohpm install
 - [ ] 边合成边播放的问题：[issue#7](https://github.com/react-native-oh-library/react-native-tts/issues/7)
 - [ ] 参数skipTransform、onWordBoundary无效的问题：[issue#8](https://github.com/react-native-oh-library/react-native-tts/issues/8)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/ak1394/react-native-tts/blob/master/README.md#license)，请自由地享受和参与开源。

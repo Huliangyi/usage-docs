@@ -524,7 +524,10 @@ open `entry/src/main/cpp/PackageProvider.cpp` and add：
 
 ```diff
 #include "RNOH/PackageProvider.h"
+>If the RN framework version is 0.77, the header file path as follows:
 +#include "generated/ZipArchivePackage.h"
+>If the RN framework version is 0.72, the header file path is as follows:
++#include "ZipArchivePackage.h"
 
 using namespace rnoh;
 
@@ -598,6 +601,18 @@ Verified in the following versions.
 ## Known Issues
 
 ## Others
+1. What should I do if "Duplicated files found in module entry. This may cause unexpected errors at runtime.ERROR: 2 file found in 'lin\arm64-v8a\libz.so.1'.." is reported during compilation and build?
+
+Solution: This error message indicates that .so packages with the same name are collected from different packages named libz.so.1, resulting in .so package conflicts. The following configuration can be added to the module-level build-profile.json5 file:
+```typescript
+"buildOption": {
+  "nativeLib": {
+    "filter": {
+      "pickFirsts": ["**/libz.so.1"]
+    }
+  }
+}
+```
 
 ## License
 

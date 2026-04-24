@@ -13,7 +13,7 @@
 | @react-native-ohos/react-native-file-viewer | ~2.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.82.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
 | @react-native-ohos/react-native-file-viewer | ~2.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.77.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
 | @react-native-ohos/react-native-file-viewer | ~2.1.7 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | Yes | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-viewer) |
-| @react-native-oh-tpl/react-native-file-viewer | <= 2.1.6@deprecated | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-viewer/releases) | 0.72.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
+| @react-native-oh-tpl/react-native-file-viewer | <= 2.1.6@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-viewer/releases) | 0.72.* | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-viewer) |
 
 
 ## 1. 安装与使用
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2. 引入原生端代码
+### 2.2.引入原生端代码
 
 目前有两种方法：
 
@@ -194,7 +194,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3. 配置CMakeLists 和引入 FileViewerPackage
+### 2.3. 配置CMakeLists 和引入 FileViewerPackage
 
 若使用的是 <= 2.1.6 版本，请跳过本章。
 
@@ -255,7 +255,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. 在 ArkTs 侧引入 RNFileViewerTurboModule Package
+### 2.4. 在 ArkTs 侧引入 RNFileViewerTurboModule Package
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -271,7 +271,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 运行
+</details>
+
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -284,9 +286,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -297,7 +299,20 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
+## 4. 属性
+
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name             | Description  | Type   | Required | Platform | HarmonyOS Support |
+| ---------------- | ------------ | ------ | -------- | -------- | ----------------- |
+| displayName (optional)      | 自定义QuickLook标题 | string | no      | iOS      | yes               |
+| onDismiss (optional)      | 当查看器被关闭时调用的回调函数。 | function | no      | All      | partially               |
+| showOpenWithDialog (optional)     | 如果有多个应用可以打开文件，显示“打开方式”对话框。     | boolean | no      | Android      | yes               |
+| showAppsSuggestions (optional) | 如果没有安装可以打开文件的应用，打开应用商店并显示推荐应用。   | boolean | no      | Android      | partially               |
+
+## 5. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -305,28 +320,18 @@ ohpm install
 
 ### `open(filepath: string, options?: Object): Promise<void>`
 
-| Name | Description | Type | Required  | Platform | HarmonyOS Support |
-| --- | --- | --- | --- | --- | --- |
-| **filepath** | 文件存储的绝对路径。文件需要有有效的扩展名才能被成功检测。使用 [react-native-fs constants](https://github.com/itinance/react-native-fs#constants) 来正确确定绝对路径。 | string | yes | All | yes |
-| **options** (optional) | 用于自定义行为的一些选项。详见下文。 | Object | no | All | yes |
+| Name             | Description  | Type   | Required | Platform | HarmonyOS Support |
+| ---------------- | ------------ | ------ | -------- | -------- | ----------------- |
+| filepath | 文件存储的绝对路径。文件需要有有效的扩展名才能被成功检测。使用 [react-native-fs constants](https://github.com/itinance/react-native-fs#constants) 来正确确定绝对路径。 | string | yes | All | yes |
+| options (optional) | 用于自定义行为的一些选项。详见下文。 | Object | no | All | yes |
 
-#### 属性
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support |
-| --- | --- | --- | --- | --- | --- |
-| **displayName** (optional) | 自定义QuickLook标题。 | string | no | iOS | yes |
-| **onDismiss** (optional) | 当查看器被关闭时调用的回调函数。 | function | no | All | partially |
-| **showOpenWithDialog** (optional) | 如果有多个应用可以打开文件，显示“打开方式”对话框。 | boolean | no | Android | yes |
-| **showAppsSuggestions** (optional) | 如果没有安装可以打开文件的应用，打开应用商店并显示推荐应用。 | boolean | no | Android | partially |
-
-
-## 遗留问题
+## 6. 遗留问题
 
 - [x] HarmonyOS端暂不支持关闭预览窗口的回调函数调用: [issue#1](https://github.com/react-native-oh-library/react-native-file-viewer/issues/4)
 - [x] HarmonyOS端无法直接跳转到应用市场的推荐应用页，目前只能跳转到应用市场首页: [issue#2](https://github.com/react-native-oh-library/react-native-file-viewer/issues/5)
 
-## 其他
+## 7. 其他
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/vinzscam/react-native-file-viewer/blob/master/LICENSE) ，请自由地享受和参与开源。

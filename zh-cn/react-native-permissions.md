@@ -449,20 +449,20 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                       | Description   | Type           | Required | Platform    | HarmonyOS Support                                              |
-|----------------------------|---------------|----|---------|-------------|----------------------------------------------------------------|
-| check                      | 检查单个权限        | Function          | no      | iOS,Android | yes                                                            |
-| checkNotifications         | 检查通知权限        | Function          | no      | iOS,Android | yes                                                            |
-| openSettings               | 打开设置页         | Function          | no      | iOS,Android | yes                                                            |
-| request                    | 设置单个权限        | Function          | no      | iOS,Android | yes                                                            |
-| requestNotifications       | 设置通知权限        | Function          | no      | iOS,Android | yes                                                            |
-| checkMultiple              | 检查多个权限        | Function          | no      | Android     | yes                                                            |
-| requestMultiple            | 设置多个权限        | Function          | no      | Android     | yes                                                            |
-| checkLocationAccuracy      | 检查设备位置权限      | Function          | no      | iOS         | no(使用 check()查询权限)                                             |
-| requestLocationAccuracy    | 请求访问设备位置的权限   | Function          | no      | iOS         | no(使用 request()设置权限)                                           |
+| Name                       | Description   | Type           | Required | Platform    | HarmonyOS Support                                                |
+|----------------------------|---------------|----|---------|-------------|------------------------------------------------------------------|
+| check                      | 检查单个权限        | Function          | no      | iOS,Android | yes                                                              |
+| checkNotifications         | 检查通知权限        | Function          | no      | iOS,Android | yes                                                              |
+| openSettings               | 打开设置页         | Function          | no      | iOS,Android | yes   (该方法72无参，77及82支持传递参数'type'，如传入'notifications'会打开消息通知设置页面)  |
+| request                    | 设置单个权限        | Function          | no      | iOS,Android | yes                                                              |
+| requestNotifications       | 设置通知权限        | Function          | no      | iOS,Android | yes                                                              |
+| checkMultiple              | 检查多个权限        | Function          | no      | Android     | yes                                                              |
+| requestMultiple            | 设置多个权限        | Function          | no      | Android     | yes                                                              |
+| checkLocationAccuracy      | 检查设备位置权限      | Function          | no      | iOS         | no(使用 check()查询权限)                                               |
+| requestLocationAccuracy    | 请求访问设备位置的权限   | Function          | no      | iOS         | no(使用 request()设置权限)                                             |
 | openPhotoPicker            | 打开图片选择        | Function          | no      | iOS         | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
-| canUseFullScreenIntent     | 检查全屏通知功能是否可用  | Function          | no      | Android     | no                                                             
-| requestPermissionOnSetting | 设置单个权限,支持二次弹窗 | Function          | no      | HarmonyOS   | yes                          |
+| canUseFullScreenIntent     | 检查全屏通知功能是否可用  | Function          | no      | Android     | no                                                               
+| requestPermissionOnSetting | 设置单个权限,支持二次弹窗 | Function          | no      | HarmonyOS   | yes                                                              |
 
 ####  Permissions statuses  权限状态
 权限checks和request会被解析为以下状态之一：

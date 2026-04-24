@@ -1,6 +1,6 @@
 # 文档模板
 
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-idle-timer</code> </h1>
@@ -15,19 +15,17 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-idle-timer)
+本项目基于 [原库react-native-idle-timer](https://github.com/marcshilling/react-native-idle-timer) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-idle-timer  版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-idle-timer | ~2.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idle-timer/releases) | 0.82.* | 是 | API12+ | 2.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-idle-timer?activeTab=versions) |
+| @react-native-ohos/react-native-idle-timer | ~2.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idle-timer/releases) | 0.77 | 否 | API12+ | 2.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-idle-timer?activeTab=versions) |
+| @react-native-ohos/react-native-idle-timer | ~2.2.4    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idle-timer/releases) | 0.72 | 是 | API12+ | 2.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-idle-timer?activeTab=versions) |
+| @react-native-oh-tpl/react-native-idle-timer | <= 2.2.3-0.0.1@deprecated  | [@react-native-oh-tpl/react-native-idle-timer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-idle-timer/releases) | 0.72      | 否 | API12+ | 2.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-idle-timer) |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 2.2.3-0.0.1@deprecated      | [@react-native-oh-tpl/react-native-idle-timer Releases(deprecated)](https://github.com/react-native-oh-library/react-native-idle-timer/releases) | 0.72       |
-| 2.2.4      | [@react-native-ohos/react-native-idle-timer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idle-timer/releases)                        | 0.72       |
-| 2.3.0      | [@react-native-ohos/react-native-idle-timer Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idle-timer/releases)                        | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1.安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -76,14 +74,11 @@ const IdleTimerExample = () => {
 export default IdleTimerExample;
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2.Link
 
 |                           | 是否支持autolink | RN框架版本 |
 |---------------------------|-----------------|------------|
+| ~2.4.0                    |  Yes              |  0.82     |
 | ~2.3.0                    |  No              |  0.77     |
 | ~2.2.4                    |  Yes             |  0.72     |
 | <= 2.2.3-0.0.1@deprecated |  No              |  0.72     |
@@ -96,7 +91,7 @@ export default IdleTimerExample;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -107,7 +102,7 @@ export default IdleTimerExample;
 }
 ```
 
-### 2.引入原生端代码
+### 2.2引入原生端代码
 
 目前有两种方法：
 
@@ -141,7 +136,7 @@ ohpm install
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 
-### 3.在 ArkTs 侧引入 RNIdleTimerPackage
+### 2.3在 ArkTs 侧引入 RNIdleTimerPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -159,7 +154,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.配置 CMakeLists 和引入 RNIdleTimerPackage
+### 2.4配置 CMakeLists 和引入 RNIdleTimerPackage
 
 > 若使用的是 <= 2.2.3-0.0.1 版本，请跳过本章。
 
@@ -208,7 +203,10 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+ #include "RNIdleTimerPackage.h"
+>若使用RN框架版本是0.77,头文件路径如下：
++ #include "generated/IdleTimerRNOHGeneratedPackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
++ #include "IdleTimerPackage.h"
 
 using namespace rnoh;
 
@@ -216,14 +214,17 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
       std::make_shared<RNOHGeneratedPackage>(ctx),
       std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<RNIdleTimerPackage>(ctx)
+>若使用RN框架版本是0.77：
++     std::make_shared<IdleTimerRNOHGeneratedPackage>(ctx)
+>若使用RN框架版本是0.72：
++     std::make_shared<IdleTimerPackage>(ctx)
     };
 }
 ```
 
 </details>
 
-## 运行
+### 2.5运行
 
 点击右上角的 `sync` 按钮
 
@@ -236,9 +237,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3.约束与限制
 
-### 兼容性
+### 3.1兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -247,8 +248,9 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-## API
+## 4.API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -258,10 +260,10 @@ ohpm install
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | setIdleTimerDisabled  | 启用/禁用屏幕空闲计时器         | function  | no | All      | yes |
 
-## 遗留问题
+## 5.遗留问题
 
-## 其他 
+## 6.其他
 
-## 开源协议
+## 7.开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/marcshilling/react-native-idle-timer/blob/master/LICENSE.md) ，请自由地享受和参与开源。

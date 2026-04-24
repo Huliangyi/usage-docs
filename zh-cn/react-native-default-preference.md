@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-default-preference</code> </h1>
@@ -12,18 +12,20 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-default-preference)
+本项目基于 [react-native-default-preference](https://github.com/kevinresol/react-native-default-preference) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-default-preference` 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-default-preference | ~ 1.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.82.* | 是 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
+| @react-native-ohos/react-native-default-preference | ~ 1.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.77.* | 否 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
+| @react-native-ohos/react-native-default-preference | ~ 1.4.5    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.72.* | 是 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
+| @react-native-oh-tpl/react-native-default-preference | <= 1.4.4-0.0.1@deprecated    | [@react-native-oh-tpl/react-native-default-preference Releases](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72.* | 否 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-default-preference) | 
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.4.4-0.0.1@deprecated      | [@react-native-oh-tpl/react-native-default-preference Releases](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72       |
-| 1.4.5      | [@react-native-ohos/react-native-default-preference Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference/releases)     | 0.72       |
-| 1.5.0      | [@react-native-ohos/react-native-default-preference Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference/releases) | 0.77       |
 
+
+## 1. 安装与使用
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -83,10 +85,11 @@ export default App;
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|------------------|-----------|
+| ~1.6.0                               |  Yes              |  0.82     |
 | ~1.5.0                               |  No              |  0.77     |
 | ~1.4.5                               |  Yes             |  0.72     |
 | <= 1.4.4-0.0.1@deprecated            |  No              |  0.72     |
@@ -246,7 +249,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 ## API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。

@@ -28,7 +28,6 @@
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
 
-
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
@@ -535,7 +534,10 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
+>若使用RN框架版本是0.77,头文件路径如下：
 +#include "generated/ZipArchivePackage.h"
+>若使用RN框架版本是0.72,头文件路径如下：
++#include "ZipArchivePackage.h"
 
 using namespace rnoh;
 
@@ -609,6 +611,18 @@ ohpm install
 ## 遗留问题
 
 ## 其他
+1. 编译报错“Duplicated files found in module entry. This may cause unexpected errors at runtime. ERROR: 2 file found in 'lin\arm64-v8a\libz.so.1'...”
+
+解决方案：该报错是从不同的包中收集到了相同名称的so包，名称为libz.so.1，导致so包冲突，可在模块级build-profile.json5文件中添加以下配置：
+```typescript
+"buildOption": {
+  "nativeLib": {
+    "filter": {
+      "pickFirsts": ["**/libz.so.1"]
+    }
+  }
+}
+```
 
 ## 开源协议
 

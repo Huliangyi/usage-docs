@@ -1,25 +1,18 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-qrcode-svg</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/awesomejerry/react-native-qrcode-svg">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/awesomejerry/react-native-qrcode-svg/blob/master/LICENSE">
-        <img src="https://img.shields.io/npm/l/react-native-qrcode-svg.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/awesomejerry/react-native-qrcode-svg)
+This project is based on [react-native-qrcode-svg](https://github.com/awesomejerry/react-native-qrcode-svg).
 
 | Version  | Supported RN Version  |
 | -----    | -------------------- |
 | 6.2.0  |  0.72 |
 | 6.3.20 |  0.77 |
+| 6.3.21 | 0.82 |
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -33,6 +26,9 @@ npm install react-native-qrcode-svg@6.2.0
 
 # V6.3.20
 npm install react-native-qrcode-svg@6.3.20
+
+# V6.3.21
+npm install react-native-qrcode-svg@6.3.21
 ```
 
 #### **yarn**
@@ -43,6 +39,9 @@ yarn add react-native-qrcode-svg@6.2.0
 
 # V6.3.20
 yarn add react-native-qrcode-svg@6.3.20
+
+# V6.3.21
+yarn add react-native-qrcode-svg@6.3.21
 ```
 
 <!-- tabs:end -->
@@ -70,24 +69,25 @@ export const SvgDemo = () => {
 }
 ```
 
-## Link
+## 2. Link
 
-The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The HarmonyOS implementation of this library depends on the native code from @react-native-ohos/react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-svg-capi](/react-native-svg-capi.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-ohos/react-native-svg](/react-native-svg-capi.md) to add it to your project.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 This document is verified based on the following versions:
 
 1. RNOH:0.72.27; SDK:HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE:DevEco Studio 5.0.3.400; ROM:3.0.0.25;
 2. RNOH:0.72.96; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
 3. RNOH:0.77.18; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -102,7 +102,7 @@ This document is verified based on the following versions:
 | `enableLinearGradient` | enables or disables linear gradient                                                                                       | boolean  | No       | iOS,Android      | yes                |
 | `linearGradient`       | array of 2 rgb colors used to create the linear gradient                                                                  | string[] | No       | iOS,Android      | yes                |
 | `gradientDirection`    | the direction of the linear gradient                                                                                      | string   | No       | iOS,Android      | yes                |
-| `logo`                 | Image source object. Ex. {uri: 'base64string'} or {require('pathToImage')}                                                | V6.2.0 : `ImageSourcePropType` <br/> v6.3.20 :  `ImageSourcePropType  \| string`  | No       | iOS,Android      | yes               |
+| `logo`                 | Image source object. Ex. {uri: 'base64string'} or {require('pathToImage')}                                                | V6.2.0 : `ImageSourcePropType` <br/> v6.3.20+ :  `ImageSourcePropType  \| string` | No       | iOS,Android      | yes               |
 | `logoSize`             | Size of the imprinted logo. Bigger logo = less error correction in QR code                                                | number   | No       | iOS,Android      | yes               |
 | `logoBackgroundColor`  | The logo gets a filled quadratic background with this color. Use 'transparent' if your logo already has its own backdrop. | string   | No       | iOS,Android      | yes               |
 | `logoMargin`           | logo's distance to its wrapper                                                                                            | number   | No       | iOS,Android      | yes               |
@@ -115,10 +115,14 @@ This document is verified based on the following versions:
 | `logoColor`<sup>6.3.20+</sup> | If the  logo is provided via `logoSVG` prop, this color will be set as it's `fill`  property, otherwise it does nothing | string | No | All | yes |
 | `testID`<sup>6.3.20+</sup> | testID  for testing | string | No | All | yes |
 
-## Known Issues
+## 5. Static Methods (If Any)
 
-## Others
+## 6. APIs
 
-## License
+## 7. Known Issues
+
+## 8. Others
+
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/awesomejerry/react-native-qrcode-svg/blob/master/LICENSE).
