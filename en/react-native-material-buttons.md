@@ -1,31 +1,21 @@
-> Template version: v0.2.2
+>  模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-material-buttons</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/n4kz/react-native-material-buttons">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/n4kz/react-native-material-buttons/blob/master/license.txt">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-material-buttons)
+This project is based on [react-native-material-buttons](https://github.com/n4kz/react-native-material-buttons).
 
-Check the release notes of the third-party library to choose the matching version:
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-material-buttons. The version mapping is as follows:
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------- |
-| 0.6.0 | @react-native-oh-tpl/react-native-material-buttons | [Github](https://github.com/react-native-oh-library/react-native-material-buttons) | [Github Releases](https://github.com/react-native-oh-library/react-native-material-buttons/releases) | 0.72 |
-| 0.7.0                        | @react-native-ohos/react-native-material-buttons       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons/releases) | 0.77 |
-
-For legacy versions that are not published to npm, follow the [installation guide](/tgz-usage-en.md) to install the TGZ package.
+| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-material-buttons | ~ 0.7.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons/releases) | 0.82.* | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-buttons) | 
+| @react-native-ohos/react-native-material-buttons | ~ 0.7.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons/releases) | 0.77.* | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-buttons) | 
+| @react-native-ohos/react-native-material-buttons | ~ 0.6.0                   | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-material-buttons/releases) | 0.72.* | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-buttons) |
 
 
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and run:
 
@@ -53,7 +43,7 @@ npm install deprecated-react-native-prop-types
 yarn add @react-native-oh-tpl/react-native-material-buttons
 yarn add deprecated-react-native-prop-types
 
-# V0.77
+# V0.77 / V0.82
 yarn add @react-native-ohos/react-native-material-buttons
 yarn add deprecated-react-native-prop-types
 ```
@@ -222,7 +212,7 @@ export default MaterialButtons;
 
 ```
 
-## Constraints
+## 2. Constraints
 
 ### Compatibility
 
@@ -232,8 +222,9 @@ This library has been validated with the following configurations:
 
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0 (API12); DevEco Studio  6.0.0.868; ROM: 5.0.0.107
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
-## Properties
+## 3. Properties
 
 ### This component has the following properties:
 ## **API（TextButton ）**
@@ -278,10 +269,10 @@ This library has been validated with the following configurations:
 |   **onPress**    |   Touch up callback   |                         Function                           |    No    | iOS/Android |        Yes        |
 |   **payload**    |   Payload object for onPress callback   |                         Any                           |    No    | iOS/Android |        Yes        |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
-## License
+## 6. License
 
 This project is licensed under [MIT License](https://github.com/n4kz/react-native-material-buttons/blob/master/license.txt). 
