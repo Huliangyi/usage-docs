@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-keyboard-accessory</code> </h1>
@@ -9,37 +9,52 @@
     </a>
     <a href="https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-keyboard-accessory)
+This project is based on [react-native-keyboard-accessory](https://github.com/ardaogulcan/react-native-keyboard-accessory).
 
-## Installation and Usage
+This third-party library can be installed directly from npm. The version mapping is as follows:
 
-Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/react-native-keyboard-accessory Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases).
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | Compile API Version | Community Baseline Version | npm Address |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| @react-native-ohos/react-native-keyboard-accessory | ~0.1.17 | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases) | `0.77.*/0.82.*` | No | API12+ | 0.1.16 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-keyboard-accessory) |
+| @react-native-oh-tpl/react-native-keyboard-accessory | 0.1.16-0.0.2 | [Github Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases) | `0.72.*` | No | API12+ | 0.1.16 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-keyboard-accessory) |
 
-Go to the project directory and execute the following instruction:
+## 1. Installation and Usage
 
-。
+Go to the project directory and run the following commands:
+
+<!-- tabs:start -->
 
 #### **npm**
 
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/react-native-keyboard-accessory
+
+# 0.77/0.82
+npm install @react-native-ohos/react-native-keyboard-accessory
 ```
 
 #### **yarn**
 
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/react-native-keyboard-accessory
+
+# 0.77/0.82
+yarn add @react-native-ohos/react-native-keyboard-accessory
 ```
 
-The following code shows the basic use scenario of the repository:
+<!-- tabs:end -->
 
-> [!WARNING] The name of the imported repository remains unchanged.
+The following code shows the basic usage scenario of this library:
 
-```js
+> [!WARNING]
+> The imported library name remains unchanged.
+
+```tsx
 import React, { Component } from "react";
 import { StyleSheet, View, TextInput, Button, ScrollView } from "react-native";
 import { KeyboardAccessoryView } from "react-native-keyboard-accessory";
@@ -125,23 +140,27 @@ const styles = StyleSheet.create({
 export default ViewExample;
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+### 2.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+This document is verified based on the following versions:
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-keyboard-accessory Releases](https://github.com/react-native-oh-library/react-native-keyboard-accessory/releases)
+1. RNOH: 0.72.29; SDK: HarmonyOS NEXT Developer Beta6 SDK; IDE: DevEco Studio 5.0.3.706; ROM: 3.0.0.65;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120;
 
-## Properties
+## 3. Properties
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP]
+> The "Platform" column indicates the platforms supported by the original third-party library.
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP]
+> The "HarmonyOS Support" column uses `yes` for supported, `no` for unsupported, and `partially` for partially supported. The usage is consistent across platforms, and the behavior matches the iOS or Android implementation.
 
-### KeyboardAccessoryViewProperties
+### 3.1. KeyboardAccessoryView Properties
 
-用于在键盘上方显示一个自定义的工具栏或附加内容，允许用户在输入内容时操作工具栏中的按钮或 Others 控件
+Used to display a custom toolbar or accessory content above the keyboard so users can interact with buttons or other controls while typing.
 
 | Name                  | **Description**                                                                                                                                                                                                                                                                         | **Type**               | Required | **Default** | Platform    | HarmonyOS Support |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | -------- | ----------- | ----------- | ----------------- |
@@ -158,9 +177,10 @@ Check the release version information in the release address of the third-party 
 | `androidAdjustResize` | Set true in ejected apps to adjust resize                                                                                                                                                                                                                                               | `boolean`              | no       | false       | Android     | no                |
 | `avoidKeyboard`       | Set true if you want accessory to maintain KeyboardAvoidingView behavior. You shouldn't use any other Keyboard Avoiding library when you set this to `true`                                                                                                                             | `boolean`              | no       | false       | iOS/Android | yes               |
 
-### KeyboardAccessoryNavigationProperties
 
-用于处理键盘导航的组件
+### 3.2. KeyboardAccessoryNavigation Properties
+
+Used to handle keyboard navigation.
 
 | Name                      | **Description**                                                                            | **Type**      | Required | **Default**                              | Platform    | HarmonyOS Support |
 | ------------------------- | ------------------------------------------------------------------------------------------ | ------------- | -------- | ---------------------------------------- | ----------- | ----------------- |
@@ -189,26 +209,24 @@ Check the release version information in the release address of the third-party 
 | `onNext`                  | Triggered on Next Button `press`                                                           | `function`    | no       | null                                     | iOS/Android | yes               |
 | `onPrevious`              | Triggered on Previous Button `press`                                                       | `function`    | no       | null                                     | iOS/Android | yes               |
 
-### KeyboardAwareTabBarComponentProperties
+### 3.3. KeyboardAwareTabBarComponent Properties
+
+Used to render a TabBar component that cooperates with keyboard behavior.
 
 | Name              | **Description**                                                    | **Type**           | Required | **Default** | Platform    | HarmonyOS Support |
 | ----------------- | ------------------------------------------------------------------ | ------------------ | -------- | ----------- | ----------- | ----------------- |
 | `TabBarComponent` | Provide TabBarComponent to render. Usually from `react-navigation` | `node`, `function` | no       |             | iOS/Android | yes               |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
-- inSafeAreaView 是专为适配 ios 的刘海和底部横条布局设计的，HarmonyOS 没有此类问题，只支持默认设置 false。
+- `inSafeAreaView` is designed for iOS notch and bottom safe area layouts. HarmonyOS does not have this issue, so only the default value `false` is supported.
+- `androidAdjustResize` is used for Android window layout changes when the keyboard appears. HarmonyOS does not require this property for keyboard popup behavior.
+- `doneDisabled` and `doneHidden` do not work on iOS or Android either, and HarmonyOS matches that behavior: [issue#99](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/99)
+- `heightProperty` does not work on iOS or Android either, and HarmonyOS matches that behavior: [issue#100](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/100)
+- `hiddenOpacity` does not work on iOS or Android either, and HarmonyOS matches that behavior: [issue#101](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/101)
 
-- androidAdjustResize 是为适配安卓键盘弹出时窗口的布局，HarmonyOS 键盘弹出没有该问题，无需设置该 Properties。
+## 6. License
 
-- doneDisabled 和 doneHiddenProperties 在 iOS,Android 不生效，HarmonyOS 与其表现一致: [issue#99](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/99)
-
-- heightProperty属性在iOS,Android不生效，HarmonyOS与其表现一致: [issue#100](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/100)
-
-- hiddenOpacity属性在iOS,Android不生效，HarmonyOS与其表现一致: [issue#101](https://github.com/ardaogulcan/react-native-keyboard-accessory/issues/101)
-
-## License
-
-This project is licensed under [The MIT License (MIT)](https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE).
+This project is licensed under [The MIT License (MIT)](https://github.com/ardaogulcan/react-native-keyboard-accessory/blob/master/LICENSE). Feel free to enjoy and contribute to the open-source community.
