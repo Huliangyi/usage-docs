@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-print</code> </h1>
@@ -12,19 +12,18 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-print)
+本项目基于 [react-native-print](https://github.com/christopherdro/react-native-print) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-print` 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-print | ~0.13.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-print/releases) | 0.82.* | 否 | API12+ | 0.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-print) |
+| @react-native-ohos/react-native-print | ~0.12.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-print/releases) | 0.77.* | 否 | API12+ | 0.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-print) |
+| @react-native-ohos/react-native-print | ~0.11.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-print/releases) | 0.72.* | 是 | API12+ | 0.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-print) |
+| @react-native-oh-tpl/react-native-print | <= 0.11.0-0.0.3@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-print/releases) | 0.72.* | 否 | API12+ | 0.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-print) |
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 0.11.0-0.0.3@deprecated  | [@react-native-oh-tpl/react-native-print Releases(deprecated)](https://github.com/react-native-oh-library/react-native-print/releases) | 0.72       |
-| 0.11.1             | [@react-native-ohos/react-native-print Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-print/releases)   | 0.72       |
-| 0.12.0             | [@react-native-ohos/react-native-print Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-print/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -116,14 +115,11 @@ export default function RNPrint(): JSX.Element {
 
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~0.13.0                               |  Yes              |  0.82     |
 | ~0.12.0                               |  No              |  0.77     |
 | ~0.11.1                              |  Yes             |  0.72     |
 | <= 0.11.0-0.0.3@deprecated            |  No              |  0.72     |
@@ -136,7 +132,11 @@ export default function RNPrint(): JSX.Element {
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
@@ -147,12 +147,12 @@ export default function RNPrint(): JSX.Element {
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -169,7 +169,7 @@ export default function RNPrint(): JSX.Element {
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -180,7 +180,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置CMakeLists 和引入 PrintPackage
+### 2.3. 配置 CMakeLists 和引入 PrintPackage
 
 > 若使用的是 <= 0.11.0-0.0.3 版本，请跳过本章。
 
@@ -241,7 +241,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNPrintPackage
+### 2.4. 在 ArkTs 侧引入 RNPrintPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -257,13 +257,11 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-</details>
-
-## 运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -271,20 +269,22 @@ ohpm install
 ```
 
 然后编译、运行即可。
+</details>
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-### 权限要求
+### 3.2. 权限要求
 
 #### 在 entry 目录下的 module.json5 中添加权限
 
@@ -336,37 +336,37 @@ ohpm install
 }
 ```
 
-## 静态方法
+## 4. API / 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-### print(options: Object)
+### 4.1. print(options: Object)
 
 | Name          | Description                                                   | Type    | Required | Platform     | HarmonyOS Support |
 | ------------- | ------------------------------------------------------------- | ------- | -------- | ------------ | ----------------- |
-| `html`        | HTML string to print(The value must be html or filepath.)     | string  | no       | Android、iOS | no                |
-| `filePath`    | Local or remote file url(The value must be html or filepath.) | string  | no       | Android、iOS | yes               |
-| `printerURL`  | **iOS Only:** URL returned from `selectPrinterMethod()`       | string  | no       | iOS          | no                |
-| `isLandscape` | Landscape print; default value is false                       | boolean | no       | Android、iOS | no                |
-| `jobName`     | Name of printing job; default value is "Document"             | string  | no       | Android、iOS | yes               |
-| `baseUrl`     | Used to resolve relative links in the HTML                    | string  | no       | Android      | no                |
+| `html`        | 用于打印的 HTML 字符串（该值必须为 html 或 filepath。）       | string  | no       | Android、iOS | no                |
+| `filePath`    | 本地或远程文件 url（该值必须为 html 或 filepath。）           | string  | no       | Android、iOS | yes               |
+| `printerURL`  | **仅 iOS：** 由 `selectPrinterMethod()` 返回的 URL            | string  | no       | iOS          | no                |
+| `isLandscape` | 横向打印；默认值为 false                                      | boolean | no       | Android、iOS | no                |
+| `jobName`     | 打印任务名称；默认值为 "Document"                             | string  | no       | Android、iOS | yes               |
+| `baseUrl`     | 用于解析 HTML 中的相对链接                                    | string  | no       | Android      | no                |
 
-### selectPrinter(options: Object)
+### 4.2. selectPrinter(options: Object)
 
 | Name | Description                        | Type   | Required | Platform | HarmonyOS Support |
 | ---- | ---------------------------------- | ------ | -------- | -------- | ----------------- |
-| `x`  | The x position of the popup dialog | number | yes      | iOS      | no                |
-| `y`  | The y position of the popup dialog | number | yes      | iOS      | no                |
+| `x`  | 弹出对话框的 x 坐标                | number | yes      | iOS      | no                |
+| `y`  | 弹出对话框的 y 坐标                | number | yes      | iOS      | no                |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] HarmonyOS NEXT 上不支持 html、printerURL、isLandscape、baseUrl 等参数，并且不支持打印 word 文档: [issue#1](https://github.com/react-native-oh-library/react-native-print/issues/1)
 - [ ] HarmonyOS NEXT 上不支持 selectPrinter()方法 : [issue#2](https://github.com/react-native-oh-library/react-native-print/issues/4)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/christopherdro/react-native-print/blob/master/LICENSE) ，请自由地享受和参与开源。
