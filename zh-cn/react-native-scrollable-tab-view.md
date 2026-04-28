@@ -1,16 +1,18 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-scrollable-tab-view</code> </h1>
 </p>
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| Third-party Library Version | Release Information                                                                                                                              | Supported RN Version |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| 1.0.0  | [@react-native-oh-tpl/react-native-scrollable-tab-view Releases](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases) | 0.72       |
-| 1.1.0             | [@react-native-ohos/react-native-scrollable-tab-view](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases)   | 0.77       |
+本项目基于 [react-native-scrollable-tab-view](https://github.com/ptomasroos/react-native-scrollable-tab-view) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-scrollable-tab-view`，版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-scrollable-tab-view | ~ 1.1.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/srntpc_react-native-scrollable-tab-view/releases) | `0.77.*`/`0.82.*`  | 否 | API12+ | - | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-scrollable-tab-view) |
+| @react-native-oh-tpl/react-native-scrollable-tab-view | 1.0.0-0.2.1 | [Github Releases](https://github.com/react-native-oh-library/react-native-scrollable-tab-view/releases) | 0.72.* | 否 | API12+ | - | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-scrollable-tab-view) |
+
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -19,19 +21,21 @@
 #### **npm**
 
 ```bash
+# 0.77/0.82
+npm install @react-native-ohos/react-native-scrollable-tab-view
+
 # 0.72
 npm install @react-native-oh-tpl/react-native-scrollable-tab-view
-# 0.77
-npm install @react-native-ohos/react-native-scrollable-tab-view
 ```
 
 #### **yarn**
 
 ```bash
+# 0.77/0.82
+yarn add @react-native-ohos/react-native-scrollable-tab-view
+
 # 0.72
 yarn add @react-native-oh-tpl/react-native-scrollable-tab-view
-# 0.77
-yarn add @react-native-ohos/react-native-scrollable-tab-view
 ```
 
 <!-- tabs:end -->
@@ -67,21 +71,30 @@ export default () => {
 }
 ```
 
-## Link
+## 2. Link
 
 本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-pager-view 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 
 如未引入请参照[@react-native-oh-tpl/react-native-pager-view 文档的 Link 章节](react-native-pager-view.md#link)进行引入
 
-## 约束与限制
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|------------------|-----------|
+| ~ 1.1.0                              | 否               | 0.77/0.82 |
+| 1.0.0                                | 否               | 0.72      |
 
-### 兼容性
+## 3. 约束与限制
 
-This document is verified based on the following versions:
+### 3.1. 兼容性
+
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-ohos/react-native-scrollable-tab-view Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-scrollable-tab-view/releases)
+
+本文档内容基于以下版本验证通过：
+
 1. RNOH：0.72.28; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.1.1.830; ROM：NEXT.0.0.105;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH：0.82.1; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -107,12 +120,12 @@ This document is verified based on the following versions:
 | scrollWithoutAnimation     | 设置点击Tab时，视图切换是否有动画，默认为false（即：有动画效果）。 | Bool                 | no       | android,ios  | yes               |
 | prerenderingSiblingsNumber | 预渲染附近的同级，Infinity===渲染所有同级，默认为0===渲染当前页面。 | Integer              | no       | android,ios  | yes               |
 
-## 遗留问题
+## 5. 遗留问题
 
 - [x] `原库已知问题RN组件ScrollView里面的scrollTo()报undefined(已修复)`[#I95OVM](https://gitcode.com/OpenHarmony-RN/usage-docs/issues/I95OVM)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://www.mit-license.org/) ，请自由地享受和参与开源。
