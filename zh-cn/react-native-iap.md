@@ -9,7 +9,7 @@
 
 ## 简介
 
-react-native-iap是一个使用符合Open IAP规范的高性能应用内购买库。
+react-native-iap 是一个使用符合 Open IAP 规范的高性能应用内购买库。
 开发者可以通过该库轻松实现应用内购买功能，包括消耗型商品、非消耗型商品和订阅服务的购买与管理。
 
 ## 下载安装
@@ -36,7 +36,7 @@ yarn add @react-native-ohos/react-native-iap
 | ~ 13.0.5 (RN 0.77)                   |  No              |  0.77     |
 | ~ 13.0.5 (RN 0.72)                   |  No             |  0.72     |
 
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+使用 AutoLink 的工程需要根据该文档配置，Autolink 框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 <details>
   <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
@@ -197,7 +197,7 @@ ohpm install
 ```json
 requestPermissions: [
   {
-    name: "ohos.permission.INTERNET",
+    "name": "ohos.permission.INTERNET",
   },
 ],
 ```
@@ -313,7 +313,7 @@ export default App;
 ## 使用说明
 
 ### 使用前的准备工作
-在接入react-native-iap功能的之前，请根据[开发准备](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/iap-preparations)对商品和应用信息进行配置，测试功能，还需要根据[沙盒测试](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/iap-sandbox)配置沙盒测试环境。
+在接入 react-native-iap 功能的之前，请根据[开发准备](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/iap-preparations)对商品和应用信息进行配置，测试功能，还需要根据[沙盒测试](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/iap-sandbox)配置沙盒测试环境。
 
 ### 初始化连接
 ```javascript
@@ -451,94 +451,94 @@ export default App;
 
 ## 接口说明
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!TIP] "平台"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "OpenHarmony Support"列为 yes 表示 OpenHarmony平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "HarmonyOS 平台支持"列为 yes 表示 HarmonyOS 平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### 核心函数
 
-| 名称 | 参数类型 | 返回值 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 名称 | 参数类型 | 返回值 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|---------|-------|------|------|------------------|-------|
 | initConnection | / | Promise\<boolean\> | No | Android/IOS | Yes | 初始化与 IAP 服务的连接。 |
 | endConnection | / | Promise\<boolean\> | No | Android/IOS | Yes | 断开与 IAP 服务的连接。 |
-| setup | STOREKIT_OPTIONS | / | No | IOS | No | 选择不同版本的StoreKit。 |
+| setup | STOREKIT_OPTIONS | / | No | IOS | No | 选择不同版本的 StoreKit。 |
 | flushFailedPurchasesCachedAsPendingAndroid | / | Promise\<boolean\> | No | IOS | No | 刷新失败购买缓存。 |
-| getSubscriptions | skus: Array\<string\> | Promise\<Subscription[]\> | Yes | Android/IOS | Yes | 获取产品列表（自动续期订阅商品）。 |
-| getProducts | skus: Array\<string\> | Promise\<Product[]\> | Yes | Android/IOS | Yes | 获取产品列表（消耗型商品）。 |
+| getSubscriptions | skus: Array\<string\> | Promise\<Subscription[]\> | Yes | Android/IOS | Yes | 获取产品列表（自动续期订阅和非续期订阅商品，鸿蒙对应自动续期订阅商品）。 |
+| getProducts | skus: Array\<string\> | Promise\<Product[]\> | Yes | Android/IOS | Yes | 获取产品列表（消耗型和非消耗性商品，鸿蒙对应消耗性商品）。 |
 | getAvailablePurchases | { alsoPublishToEventListener:boolean,<br> automaticallyFinishRestoredTransactions:boolean,<br> onlyIncludeActiveItems:boolean} | Promise\<Purchase[]\> | No | Android/IOS | Yes | 获取用户已购买但没消耗的商品。 |
 | getPurchaseHistory | { alsoPublishToEventListener: boolean, <br> automaticallyFinishRestoredTransactions: boolean, <br> onlyIncludeActiveItems: boolean } | Promise\<Purchase[]\> | No | Android/IOS | Yes | 获取用户购买历史记录。 |
-| getStorefront | / | Promise\<ProductPurchase\> | No | Android/IOS | No | 获取App Store和Google Play设备地区。 |
+| getStorefront | / | Promise\<ProductPurchase\> | No | Android/IOS | No | 获取 App Store 和 Google Play 设备地区。 |
 | getAppTransaction | / |{ appTransactionID:string,<br> originalAppVersion:string(鸿蒙不支持),<br> originalPurchaseDate:number(鸿蒙不支持),<br> deviceVerificationNonce:string(鸿蒙不支持),<br>appVersion:string, <br>signedDate:number,<br>environment:string } | No | IOS | Yes | 获取应用交易信息。 |
 | requestPurchase | request:RequestPurchase | Promise\<ProductPurchase\> | Yes | Android/IOS | Yes | 购买商品（消耗型和非消耗型，鸿蒙对应消耗型）。 |
-| requestSubscription | request:RequestPurchase | Promise\<SubscriptionPurchase\> | Yes | Android/IOS | Yes | 购买商品（自动续期订阅和非续期订阅商品，鸿蒙对应自动续期订阅）。 |
-| finishTransaction | { purchase:Purchase,<br> isConsumable:boolean,<br> developerPayloadAndroid:string（鸿蒙不支持）} | Promise\<PurchaseResult \| boolean\> | Yes | Android/IOS | Yes | 确认完成所有订单。 |
+| requestSubscription | request:RequestSubscription | Promise\<SubscriptionPurchase\> | Yes | Android/IOS | Yes | 购买商品（自动续期订阅和非续期订阅商品，鸿蒙对应自动续期订阅）。 |
+| finishTransaction | { purchase:Purchase,<br> isConsumable:boolean,<br> developerPayloadAndroid:string（鸿蒙不支持）} | Promise\<PurchaseResult \| boolean\> | Yes | Android/IOS | Yes | 确认完成订单。 |
 | deepLinkToSubscriptions | { sku: string, isAmazonDevice: boolean } | Promise\<void\> | No | Android/IOS | Yes | 显示订阅管理页面。 |
 | purchaseUpdatedListener | listener: (event: Purchase) => void,<br> errorCallback: (error: unknown) => void | / | No | Android/IOS | Yes | 监听购买更新。 |
 | purchaseErrorListener | listener: (error: PurchaseError) => void | / | No | Android/IOS | Yes | 监听购买过程中发生的错误。 |
 | promotedProductListener | listener: () => void | / | No | IOS | No | 监听推广产品事件。 |
 | transactionListener | listener: (event: TransactionEvent) => void | / | No | IOS | No | 监听交易更新事件。 |
-| useIAP | options:{ onPurchaseSuccess: (purchase: Purchase) => void,<br> onPurchaseError: (error: PurchaseError) => void, <br>onSyncError: (error: Error) => void,<br>shouldAutoSyncPurchases: boolean } | IAP_STATUS | IOS | Android/IOS | Yes | 自定义Hook，用于在React Native应用中集成应用内购买（IAP）功能。 |
-| withIAPContext | Component: React.ComponentType<T> | / | Yes | Android/IOS | Yes | 全局的IAP上下文环境 |
+| useIAP | options:{ onPurchaseSuccess: (purchase: Purchase) => void,<br> onPurchaseError: (error: PurchaseError) => void, <br>onSyncError: (error: Error) => void,<br>shouldAutoSyncPurchases: boolean } | IAP_STATUS | IOS | Android/IOS | Yes | 自定义 Hook，用于在React Native应用中集成应用内购买（IAP）功能。 |
+| withIAPContext | Component: React.ComponentType<T> | / | Yes | Android/IOS | Yes | 全局的 IAP 上下文环境 |
 
 
 #### IAP_STATUS
 
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 | ------ | ------ | ------ | ------ | ------------------ | ------- |
-| connected | boolean | No | Android/IOS | Yes | IAP服务连接状态，是否已初始化成功 |
-| products | Product[] | No | Android/IOS | Yes | inapp商品列表 |
-| promotedProductsIOS | Product[] | No | IOS | No | IOS上被App Store推荐的商品列表 (仅IOS)|
-| subscriptions | Subscription[] | No | Android/IOS | Yes | subs商品列表 |
+| connected | boolean | No | Android/IOS | Yes | IAP 服务连接状态，是否已初始化成功 |
+| products | Product[] | No | Android/IOS | Yes | inapp 商品列表 |
+| promotedProductsIOS | Product[] | No | IOS | No | IOS上 被 App Store 推荐的商品列表（仅IOS）|
+| subscriptions | Subscription[] | No | Android/IOS | Yes | subs 商品列表 |
 | purchaseHistory | Purchase[] | No | Android/IOS | Yes | 用户的购买历史记录（所有交易） |
 | availablePurchases | Purchase[] | No | Android/IOS | Yes | 当前已购买未消耗购买项 |
 | currentPurchase | Purchase \| undefined | No | Android/IOS | Yes | 当前正在进行的购买交易信息 |
 | currentPurchaseError | PurchaseError \| undefined | No | Android/IOS | Yes | 当前购买发生的错误信息 |
-| initConnectionError | Error \| undefined | No | Android/IOS | Yes | 初始化IAP连接时的错误 |
+| initConnectionError | Error \| undefined | No | Android/IOS | Yes | 初始化 IAP 连接时的错误 |
 | clearCurrentPurchase |  () => void | No | Android/IOS | Yes | 清除当前正在进行的购买信息 |
 | clearCurrentPurchaseError | () => void | No | Android/IOS | Yes | 清除当前购买的错误信息 |
 | finishTransaction | ({purchase, isConsumable, developerPayloadAndroid}) => Promise\<string \| PurchaseResult \| boolean \| void\> | No | Android/IOS | Yes | 完成交易 |
-| getAvailablePurchases | () => Promise\<void\> | No | Android/IOS | Yes | 获取所有已购买未消耗购买项，并更新availablePurchases状态 |
-| getPurchaseHistory | () => Promise\<void\> | No | Android/IOS | Yes | 获取购买历史，并更新purchaseHistory 状态 |
-| getProducts | ({skus: string[]}) => Promise\<void\> | No | Android/IOS | Yes | 根据 SKU 列表查询inapp商品，合并到products 状态 |
-| getSubscriptions | ({skus: string[]}) => Promise\<void\> | No | Android/IOS | Yes | 根据SKU 列表查询subs商品，合并到 subscriptions状态 |
-| requestPurchase | RequestPurchase | No | Android/IOS | Yes | 发起inapp商品购买请求 |
-| requestSubscription | RequestSubscription | No | Android/IOS | Yes | 发起subs商品购买请求 |
+| getAvailablePurchases | () => Promise\<void\> | No | Android/IOS | Yes | 获取所有已购买未消耗购买项，并更新 availablePurchases 状态 |
+| getPurchaseHistory | () => Promise\<void\> | No | Android/IOS | Yes | 获取购买历史，并更新 purchaseHistory 状态 |
+| getProducts | ({skus: string[]}) => Promise\<void\> | No | Android/IOS | Yes | 根据 SKU 列表查询 inapp 商品，合并到 products 状态 |
+| getSubscriptions | ({skus: string[]}) => Promise\<void\> | No | Android/IOS | Yes | 根据SKU 列表查询 subs 商品，合并到 subscriptions 状态 |
+| requestPurchase | RequestPurchase | No | Android/IOS | Yes | 发起 inapp 商品购买请求 |
+| requestSubscription | RequestSubscription | No | Android/IOS | Yes | 发起 subs 商品购买请求 |
 | restorePurchases | () => Promise\<void\> | No | Android/IOS | Yes | 恢复用户所有有效购买 |
-| validateReceipt | (sku: string, androidOptions?: {...}) => Promise<any\> | No | Android/IOS | No | 验证购买收据 |
+| validateReceipt | (sku: string, androidOptions?: {...}) => Promise<any\> | No | IOS | No | 验证购买收据 |
 
 #### Product
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | name | string | No | Android | Yes | 产品名称 |
-| type | 'inapp' \| 'iap' \| Yes | Android/IOS | Yes | 产品类型 |
+| type | 'inapp' \| 'iap' | Yes | Android/IOS | Yes | 产品类型 |
 | productld | string | Yes | Android/IOS | Yes | 产品唯一标识符 |
 | id | string | No | Android/IOS | No | productld 的别名 |
-| productlds | string[] | No | Android/IOS | No | 产品描述 |
+| productlds | string[] | No | Android/IOS | No | 产品 ID 数组 |
 | title | string | Yes | Android/IOS | No | 产品标题 |
 | description | string | Yes | Android/IOS | Yes | 产品描述 |
 | price | string | Yes | Android/IOS | Yes | 产品价格（字符串形式，如“1.99"） |
 | currency | string | Yes | Android/IOS | Yes | 货币代码（如"USD"） |
 | localizedPrice | string | Yes | Android/IOS | Yes | 本地化价格字符串（如“S1.99"） |
-| displayPrice | string | No | Android/IOS | No | localizedPrice的别名（expo-iap兼容） |
+| displayPrice | string | No | Android/IOS | No | localizedPrice 的别名（expo-iap 兼容） |
 | originalPrice | string | No | Android/IOS | Yes | 原价（促销时使用）|
 | countryCode | string | No | Android/IOS | No | 国家代码（如"US"）|
 | oneTimePurchaseOfferDetails | object | Yes | Android | Yes | 一次性购买详情对象（仅非订阅商品） |
 | displayName | string | No | IOS | Yes | 产品名称 |
-| isFamilyShareable | boolean | Yes | IOS | Yes | 是否支持家人共享 |
-| JsonRepresentation | string | No | IOS | Yes | 产品的原始JSON数据 |
-| subscription | any | Yes | IOS | Yes | 订阅信息对象（仅当产品为自动续期订阅时存在，类型为SubscriptionInfo）|
+| isFamilyShareable | boolean | Yes | IOS | No | 是否支持家人共享 |
+| JsonRepresentation | string | No | IOS | Yes | 产品的原始 JSON 数据 |
+| subscription | any | Yes | IOS | Yes | 订阅信息对象（仅当产品为自动续期订阅时存在，类型为 SubscriptionInfo）|
 
 #### oneTimePurchaseOfferDetails
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | priceCurrencyCode | string | No | Android | Yes | 价格货币代码 |
 | formattedPrice | string | No | Android | Yes | 格式化后的价格 |
 | priceAmountMicros | objestringct | No | Android | Yes | 价格微单位 |
 
 #### SubscriptionIOS
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
-| platform | SubscriptionPlatform.ios | Yes | IOS | No | 平台类型，固定值'os' |
+| platform | SubscriptionPlatform.ios | Yes | IOS | Yes | 平台类型，固定值'ios'（鸿蒙的固定值为 harmony） |
 | type | string | No | IOS | Yes | 产品类型标识，固定为'subs' |
 | discounts | Discount[] | No | IOS | Yes | 促销优惠列表 |
 | introductoryPrice | string | No | IOS | Yes | 优惠价格字符串 |
@@ -550,7 +550,7 @@ export default App;
 | subscriptionPeriodUnitIOS | 'DAY'\|WEEK'\|'MONTH'\|'YEAR'\|"  | No | IOS | Yes | 正常订阅周期单位 |
 
 #### Discount
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | identifier | string | Yes | IOS | Yes | 优惠标识符 |
 | type | string | Yes | IOS | Yes | 优惠类型 |
@@ -562,20 +562,20 @@ export default App;
 
 #### Purchase
 ###### ProductPurchase
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | productId | string | Yes | Android/IOS | Yes | 产品唯一标识符 |
 | id | string | No | Android/IOS | No | productld 的别名 |
-| ids | string[] | No | Android/IOS | No | 多商品购买时的ID列表 |
+| ids | string[] | No | Android/IOS | No | 多商品购买时的 ID 列表 |
 | transactionld | string | No | Android/IOS | Yes | 交易唯一标识符 |
 | transactionDate | number | Yes | Android/IOS | Yes | 交易时间戳 （毫秒） |
 | transactionReceipt | string | Yes | Android/IOS | Yes | 交易收据数据（原始字符串） |
-| purchaseToken | string | No | Android/IOS | Yes | 购买token |
+| purchaseToken | string | No | Android/IOS | Yes | 购买 token |
 | quantityIOS | number | No | IOS | Yes | 购买数量 |
 | originalTransactionDateIOS | number | No | IOS | No | 原始交易时间戳（用于续订） |
-| originalTransactionldentifierIOS | string | No | IOS | No | 原始交易ID |
-| verificationResultIOS | string | No | IOS | No | StoreKit 2验证结果 |
-| appAccountToken | string | No | IOS | No | 用户账户UUID |
+| originalTransactionldentifierIOS | string | No | IOS | No | 原始交易 ID |
+| verificationResultIOS | string | No | IOS | No | StoreKit 2 验证结果 |
+| appAccountToken | string | No | IOS | NO | 用户账户UUID |
 | jwsRepresentationIos| string | No | IOS | Yes | JWS 格式收据 |
 | environmentIos | string | No | IOS | Yes | 环境：Production/Sandbox/Xcode |
 | storefrontCountryCodeIos | string | No | IOS | Yes | 商店国家代码（如"USA"） |
@@ -584,70 +584,70 @@ export default App;
 | priceIos | number | No | IOS | Yes | 交易时的价格 |
 | currencyIos | string | No | IOS | Yes | 交易时的货币代码价格 |
 | expirationDateIos | number | No | IOS | Yes | 交订阅过期时间戳(仅订阅) |
-| webOrderLineltemldIos | number | No | IOS | No | Web订单ID |
+| webOrderLineltemldIos | number | No | IOS | No | Web 订单 ID |
 | appBundleldIos | string | No | IOS | Yes | App Bundle ID |
 | productTypeIos | string | No | IOS | Yes | 产品类型 |
-| subscriptionGroupldIos | string | No | IOS | Yes | 订阅组ID（仅订阅）|
+| subscriptionGroupldIos | string | No | IOS | Yes | 订阅组 ID（仅订阅）|
 | isUpgradedIos | boolean | No | IOS | No | 是否升级订阅 |
-| ownershipTypeIos | string | No | IOS | No | 所有权类型（PURCHASED主动购买/FAMILY_SHARED家庭共享）|
+| ownershipTypeIos | string | No | IOS | No | 所有权类型（PURCHASED 主动购买 / FAMILY_SHARED 家庭共享）|
 | reasonStringRepresentationIos | string | No | IOS | No | 交易原因可读字符串 |
-| transactionReasonIOS | TransactionReason \|string | No | IOS | No | 交易原因枚举（PURCHASE主动购买/RENEWAL自动续订） |
+| transactionReasonIOS | TransactionReason \|string | No | IOS | No | 交易原因枚举（PURCHASE 主动购买 / RENEWAL 自动续订） |
 | revocationDateIos | number | No | IOS | Yes | 退款/撤销时间戳 |
 | revocationReasonIos | number | No | IOS | Yes | 退款原因（0=其他，1=意外购买） |
-| productlds | string[] | No | Android | No | 产品ID列表（批量购买）|
-| dataAndroid | string | No | Android | No | 原始购买数据JSON 字符串 |
+| productlds | string[] | No | Android | No | 产品 ID 列表（批量购买）|
+| dataAndroid | string | No | Android | No | 原始购买数据 JSON 字符串 |
 | signatureAndroid | string | No | Android | Yes | 是否自动续订（仅订阅） |
 | purchaseStateAndroid | PurchaseStateAndroid | No | Android | No | 购买状态（0=未知，1=已购，2=待处理）|
 | isAcknowledgedAndroid | boolean | No | Android | Yes | 是否已确认（消耗品/非消耗品）|
 | packageNameAndroid | string | No | Android | Yes | 应用包名 |
 | developerPayloadAndroid | string | No | Android | Yes | 开发者自定义字段 |
-| obfuscatedAccountldAndroid | string | No | Android | No | 混淆的账户ID |
-| obfuscatedProfileldAndroid | string | No | Android | No | 混淆的档案ID |
-| userldAmazon | string | No | Android | No | Amazon 用户ID |
+| obfuscatedAccountldAndroid | string | No | Android | No | 混淆的账户 ID |
+| obfuscatedProfileldAndroid | string | No | Android | No | 混淆的档案 ID |
+| userldAmazon | string | No | Android | No | Amazon 用户 ID |
 | userMarketplaceAmazon | string | No | Android | No | Amazon 市场代码 |
-| userlsonAmazon | string | No | Android | No | 用户信息JSON |
+| userlsonAmazon | string | No | Android | No | 用户信息 JSON |
 | isCanceledAmazon | boolean | No | Android | Yes | 订阅是否已取消 |
 
 ###### SubscriptionPurchase
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | autoRenewingAndroid | boolean | No | Android | Yes | 是否自动续订（仅订阅） |
 | originalTransactionDateIOS | number | No | IOS | No | 原始交易时间截（用于续订） |
-| originalTransactionldentifierIOS | string | No | IOS | No | 原始交易ID |
-| verificationResultIOS | string | No | IOS | No | StoreKit 2验证结果 |
-| transactionReasonIOS | TransactionReason \| string | No | IOS | No | 交易原因枚举（PURCHASE主动购买/RENEWAL自动续订） |
+| originalTransactionldentifierIOS | string | No | IOS | No | 原始交易 ID |
+| verificationResultIOS | string | No | IOS | No | StoreKit 2 验证结果 |
+| transactionReasonIOS | TransactionReason \| string | No | IOS | No | 交易原因枚举（PURCHASE 主动购买 / RENEWAL 自动续订） |
 
 #### RequestPurchase
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
-| sku | string | Yes | IOS | Yes | 单个商品SKU(iOS 原生只支持单商品购买) |
+| sku | string | Yes | IOS | Yes | 单个商品 SKU（iOS 原生只支持单商品购买）|
 | andDangerouslyFinishTransactionAutomaticallyIOS | string | No | IOS | No | 是否自动完成交易 |
-| appAccountToken | string | No | IOS | No | UUID格式的用户账户标识，用于将交易关联到特定用户 |
+| appAccountToken | string | No | IOS | Yes | UUID 格式的用户账户标识，用于将交易关联到特定用户 |
 | quantity | string | No | IOS | Yes | 购买数量 |
-| withOffer | string | No | IOS | Yes | 促销优惠或introductory优惠信息，用于应用内优惠码 | 
+| withOffer | string | No | IOS | Yes | 促销优惠或 introductory 优惠信息，用于应用内优惠码 | 
 
 #### RequestSubscription
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
-| sku | string | Yes | IOS | Yes | 单个商品SKU(iOS 原生只支持单商品购买) |
+| sku | string | Yes | IOS | Yes | 单个商品 SKU（iOS 原生只支持单商品购买）|
 | andDangerouslyFinishTransactionAutomaticallyIOS | string | No | IOS | No | 是否自动完成交易 |
-| appAccountToken | string | No | IOS | No | UUID格式的用户账户标识，用于将交易关联到特定用户 |
+| appAccountToken | string | No | IOS | Yes | UUID 格式的用户账户标识，用于将交易关联到特定用户 |
 | quantity | string | No | IOS | Yes | 购买数量 |
-| withOffer | string | No | IOS | Yes | 促销优惠或introductory优惠信息，用于应用内优惠码 | 
+| withOffer | string | No | IOS | Yes | 促销优惠或 introductory 优惠信息，用于应用内优惠码 | 
 
 #### PurchaseError
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | name | string | Yes | Android | Yes | 固定为'[react-native-iap]: PurchaseError' |
 | message | string | Yes | Android | Yes | 错误描述信息 |
 | responseCode | number | No | Android | Yes | 平台相关的响应码 |
 | debugMessage | string | No | Android | Yes | 调试信息，通常为平台原生错误详情 |
 | code | ErrorCode | No | Android | Yes | 标准化的错误码枚举值 |
-| productId | string | No | Android | Yes | 发生错误时关联的商品ID |
-| platform | 'ios'\|'android' | No | Android | No | 发生错误的平台 |
+| productId | string | No | Android | Yes | 发生错误时关联的商品 ID |
+| platform | 'ios'\|'android' | No | Android | Yes | 发生错误的平台（鸿蒙的固定值为 harmony）|
 
 #### ErrorCode
-| 属性 | 类型 | 必填 | 平台 | OpenHarmony平台支持 | 描述 |
+| 属性 | 类型 | 必填 | 平台 | HarmonyOS 平台支持 | 描述 |
 |------|------|------|------|------------------|-------|
 | E_UNKNOWN | enum | No | Android/IOS |Yes| 未知错误 |
 | E_USER_CANCELLED | enum | No | Android/IOS |Yes| 用户主动取消了购买流程|
@@ -691,15 +691,19 @@ export default App;
 │          └─ Index.ets    # 鸿蒙适配代码入口    
 │          └─ src/main/ets  
 │              └─ IapPackage  # IAP包封装   
+│              └─ IapModule  # IAP原生实现 
 ├── src                  # RN代码
 │    └─ index.ts  # 入口文件 
 │    └─ iap.ts  # 核心IAP功能实现
+│    └─ eventEmitter.ts  # 监听事件功能实现 
+│    └─ purchaseError.ts  # IAP错误码
+│    └─ NativeIap.ts # TurboModule文件
 │    └─ types/  # 类型定义
 │    └─ hooks/  # React Hooks
 │    └─ modules/  # 平台特定模块
 │    └─ utils/  # 工具函数
-├── README.md           # 英文安装使用方法    
-├── README_zh.md   # 中文安装使用方法                    
+│    └─ internal/ # 平台选择逻辑
+├── README.md      # README文档                    
 ```
 
 ## 贡献代码

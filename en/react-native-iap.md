@@ -197,7 +197,7 @@ Verified in the following versions.
 ```json
 requestPermissions: [
   {
-    name: "ohos.permission.INTERNET",
+    "name": "ohos.permission.INTERNET",
   },
 ],
 ```
@@ -467,15 +467,15 @@ export default App;
 | endConnection | / | Promise\<boolean\> | No | Android/IOS | Yes | Disconnect from IAP service. |
 | setup | STOREKIT_OPTIONS | / | No | IOS | No | Choose different versions of StoreKit. |
 | flushFailedPurchasesCachedAsPendingAndroid | / | Promise\<boolean\> | No | IOS | No | Refresh failed purchase cache. |
-| getSubscriptions | skus: Array\<string\> | Promise\<Subscription[]\> | Yes | Android/IOS | Yes | Get product list (automatically renewed subscription products). |
-| getProducts | skus: Array\<string\> | Promise\<Product[]\> | Yes | Android/IOS | Yes | Get the product list (consumable goods). |
+| getSubscriptions | skus: Array\<string\> | Promise\<Subscription[]\> | Yes | Android/IOS | Yes | Get product list (automatic renewal subscription and non renewal subscription products, corresponding to HarmonyOS automatic renewal subscription products). |
+| getProducts | skus: Array\<string\> | Promise\<Product[]\> | Yes | Android/IOS | Yes | Get product list (consumable and non consumable products, corresponding to Hongmeng's consumable products). |
 | getAvailablePurchases | { alsoPublishToEventListener:boolean,<br> automaticallyFinishRestoredTransactions:boolean,<br> onlyIncludeActiveItems:boolean} | Promise\<Purchase[]\> | No | Android/IOS | Yes | Retrieve products that the user has purchased but not consumed. |
 | getPurchaseHistory | { alsoPublishToEventListener: boolean, <br> automaticallyFinishRestoredTransactions: boolean, <br> onlyIncludeActiveItems: boolean } | Promise\<Purchase[]\> | No | Android/IOS | Yes | Retrieve user purchase history. |
 | getStorefront | / | Promise\<ProductPurchase\> | No | Android/IOS | No | Obtain the regions of App Store and Google Play devices. |
 | getAppTransaction | / |{ appTransactionID:string,<br> originalAppVersion:string(Harmony not support),<br> originalPurchaseDate:number(Harmony not support),<br> deviceVerificationNonce:string(Harmony not support),<br>appVersion:string, <br>signedDate:number,<br>environment:string } | No | IOS | Yes | Obtain application transaction information. |
 | requestPurchase | request:RequestPurchase | Promise\<ProductPurchase\> | Yes | Android/IOS | Yes | Purchase goods (consumable and non consumable, HarmonyOS corresponds to consumable). |
-| requestSubscription | request:RequestPurchase | Promise\<SubscriptionPurchase\> | Yes | Android/IOS | Yes | Purchase products (automatic renewal subscription and non renewal subscription products, with HarmonyOS corresponding to automatic renewal subscription). |
-| finishTransaction | { purchase:Purchase,<br> isConsumable:boolean,<br> developerPayloadAndroid:string（Harmony not support）} | Promise\<PurchaseResult \| boolean\> | Yes | Android/IOS | Yes | Confirm completion of all orders. |
+| requestSubscription | request:RequestSubscription | Promise\<SubscriptionPurchase\> | Yes | Android/IOS | Yes | Purchase products (automatic renewal subscription and non renewal subscription products, with HarmonyOS corresponding to automatic renewal subscription). |
+| finishTransaction | { purchase:Purchase,<br> isConsumable:boolean,<br> developerPayloadAndroid:string（Harmony not support）} | Promise\<PurchaseResult \| boolean\> | Yes | Android/IOS | Yes | Confirm the completion of the order. |
 | deepLinkToSubscriptions | { sku: string, isAmazonDevice: boolean } | Promise\<void\> | No | Android/IOS | Yes | Display the subscription management page. |
 | purchaseUpdatedListener | listener: (event: Purchase) => void,<br> errorCallback: (error: unknown) => void | / | No | Android/IOS | Yes | Monitor purchase updates. |
 | purchaseErrorListener | listener: (error: PurchaseError) => void | / | No | Android/IOS | Yes | Monitor errors that occur during the purchasing process. |
@@ -507,13 +507,13 @@ export default App;
 | requestPurchase | RequestPurchase | No | Android/IOS | Yes | Initiate an inapp product purchase request |
 | requestSubscription | RequestSubscription | No | Android/IOS | Yes | Initiate a sub product purchase request |
 | restorePurchases | () => Promise\<void\> | No | Android/IOS | Yes | Restore all valid user purchases |
-| validateReceipt | (sku: string, androidOptions?: {...}) => Promise<any\> | No | Android/IOS | No | Verify purchase receipt |
+| validateReceipt | (sku: string, androidOptions?: {...}) => Promise<any\> | No | IOS | No | Verify purchase receipt |
 
 #### Product
 | Name | Type | Required | Platform | HarmonyOS Support | Description |
 |------|------|------|------|------------------|-------|
 | name | string | No | Android | Yes | Product name |
-| type | 'inapp' \| 'iap' \| Yes | Android/IOS | Yes | Product Type |
+| type | 'inapp' \| 'iap' | Yes | Android/IOS | Yes | Product Type |
 | productld | string | Yes | Android/IOS | Yes | Product Unique Identifier |
 | id | string | No | Android/IOS | No | Alias of productld |
 | productlds | string[] | No | Android/IOS | No | Product ID array |
@@ -527,7 +527,7 @@ export default App;
 | countryCode | string | No | Android/IOS | No | Country code (such as "US")|
 | oneTimePurchaseOfferDetails | object | Yes | Android | Yes | Single purchase details object (only for non subscription products) |
 | displayName | string | No | IOS | Yes | Product name |
-| isFamilyShareable | boolean | Yes | IOS | Yes | Does it support family sharing |
+| isFamilyShareable | boolean | Yes | IOS | No | Does it support family sharing |
 | JsonRepresentation | string | No | IOS | Yes | The raw JSON data of the product |
 | subscription | any | Yes | IOS | Yes | Subscription information object (only exists when the product is an automatic renewal subscription, type is SubscriptInfo)|
 
@@ -541,8 +541,8 @@ export default App;
 #### SubscriptionIOS
 | Name | Type | Required | Platform | HarmonyOS Support | Description |
 |------|------|------|------|------------------|-------|
-| platform | SubscriptionPlatform.ios | Yes | IOS | No | Platform type, fixed value 'os' |
-| type | string | No | IOS | Yes | Product type identification, fixed value 'ubs' |
+| platform | SubscriptionPlatform.ios | Yes | IOS | No | Platform type, fixed value 'ios' (The fixed value of the HarmonyOS system is Harmony) |
+| type | string | No | IOS | Yes | Product type identification, fixed value 'subs' |
 | discounts | Discount[] | No | IOS | Yes | Promotion and Discount List |
 | introductoryPrice | string | No | IOS | Yes | Discounted price string |
 | introductoryPriceAsAmountIOS | string | No | IOS | Yes | Discounted price (including currency symbol) |
@@ -625,7 +625,7 @@ export default App;
 |------|------|------|------|------------------|-------|
 | sku | string | Yes | IOS | Yes | Single SKU (iOS native only supports single item purchase) |
 | andDangerouslyFinishTransactionAutomaticallyIOS | string | No | IOS | No | Is the transaction automatically completed |
-| appAccountToken | string | No | IOS | No | User account identifier in UUID format, used to associate transactions with specific users |
+| appAccountToken | string | No | IOS | Yes | User account identifier in UUID format, used to associate transactions with specific users |
 | quantity | string | No | IOS | Yes | Purchase Quantity |
 | withOffer | string | No | IOS | Yes | Promotional or introductory discount information for in app discount codes | 
 
@@ -634,7 +634,7 @@ export default App;
 |------|------|------|------|------------------|-------|
 | sku | string | Yes | IOS | Yes | Single SKU (iOS native only supports single item purchase) |
 | andDangerouslyFinishTransactionAutomaticallyIOS | string | No | IOS | No | Is the transaction automatically completed |
-| appAccountToken | string | No | IOS | No | User account identifier in UUID format, used to associate transactions with specific users |
+| appAccountToken | string | No | IOS | Yes | User account identifier in UUID format, used to associate transactions with specific users |
 | quantity | string | No | IOS | Yes | Purchase Quantity |
 | withOffer | string | No | IOS | Yes | Promotional or introductory discount information for in app discount codes | 
 
@@ -647,7 +647,7 @@ export default App;
 | debugMessage | string | No | Android | Yes | Debugging information, usually platform native error details |
 | code | ErrorCode | No | Android | Yes | Standardized error code enumeration values |
 | productId | string | No | Android | Yes | The associated product ID when an error occurs |
-| platform | 'ios'\|'android' | No | Android | No | The platform where the error occurred |
+| platform | 'ios'\|'android' | No | Android | Yes | The platform where the error occurred (The fixed value of the HarmonyOS system is Harmony)|
 
 #### ErrorCode
 | Name | Type | Required | Platform | HarmonyOS Support | Description |
@@ -692,15 +692,19 @@ Due to the lack of corresponding interfaces and attribute fields on the HarmonyO
 │          └─ Index.ets    # Hongmeng Adaptation Code Entrance    
 │          └─ src/main/ets  
 │              └─ IapPackage  # IAP package encapsulation   
+│              └─ IapModule  # IAP native implementation
 ├── src                  # RN code
 │    └─ index.ts  # entry file 
 │    └─ iap.ts  # Implementation of Core IAP Function
+│    └─ eventEmitter.ts  # Implementation of event monitoring functionality 
+│    └─ purchaseError.ts  # IAP Error Codes
+│    └─ NativeIap.ts # TurboModule file
 │    └─ types/  # type definition
 │    └─ hooks/  # React Hooks
 │    └─ modules/  # Platform specific modules
 │    └─ utils/  # utility function
-├── README.md           # English installation and usage instructions    
-├── README_zh.md   # Chinese installation and usage instructions                    
+│    └─ internal/ # Platform selection logic
+├── README.md   # README Document                  
 ```
 
 ## Contribution code
