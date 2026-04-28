@@ -1,50 +1,45 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>rn-emoji-keyboard</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/TheWidlarzGroup/rn-emoji-keyboard">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/TheWidlarzGroup/rn-emoji-keyboard/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/rn-emoji-keyboard)
+This project is based on [rn-emoji-keyboard](https://github.com/TheWidlarzGroup/rn-emoji-keyboard)。
 
 ## Installation and Usage
 
-Please check the compatible version information at the third-party library's Releases page:
+This third-party library supports direct installation from npm, the new package name is: `@react-native-ohos/react-native-typography`, The version correspondence details are as follows:
 
-| Third-Party Library Version | Release Information                                                     | Supported RN Version |
-| --------------------------- | ----------------------------------------------------------------------- | -------------------- |
-| 1.7.0                       | [@react-native-oh-tpl/rn-emoji-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_rn-emoji-keyboard/releases) | 0.72                 |
-| 1.8.0                       | [@react-native-ohos/rn-emoji-keyboard Releases](https://gitcode.com/openharmony-sig/rntpc_rn-emoji-keyboard/releases) | 0.77                 |
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address              |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/rn-emoji-keyboard | ~ 1.8.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_rn-emoji-keyboard/releases) | 0.77.\*/0.82.\* | No | API12+ | 1.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/rn-emoji-keyboard) | 
+| @react-native-oh-tpl/rn-emoji-keyboard | ~ 1.7.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_rn-emoji-keyboard/releases) | 0.72.* | No | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/rn-emoji-keyboard) |
 
 For older versions not published to npm, please refer to the [Installation Guide](/zh-cn/tgz-usage.md) to install the tgz package.
 
-Navigate to the project directory and enter the following command:
+## 1. Installation and Usage
 
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-//0.72
+# 0.72
 npm install @react-native-oh-tpl/rn-emoji-keyboard
-//0.77
+
+# 0.77/0.82
 npm install @react-native-ohos/rn-emoji-keyboard
 ```
 
 #### **yarn**
 
 ```bash
-//0.72
+# 0.72
 yarn add @react-native-oh-tpl/rn-emoji-keyboard
-//0.77
+
+# 0.77/0.82
 yarn add @react-native-ohos/rn-emoji-keyboard
 ```
 
@@ -54,7 +49,7 @@ The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-> [!TIP] 本示例依赖@react-native-async-storage/async-storage 库，参照[@react-native-async-storage/async-storage](/react-native-async-storage-async-storage.md)进行引入
+> [!TIP] This example depends on the @react-native-async-storage/async-storage library. Please refer to @react-native-async-storage/async-storage for import instructions.
 
 ```ts
 import React from "react";
@@ -152,18 +147,17 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+## 2.1 Compatibility
 
-To use this library, you need to use the correct React-Native and RNOH versions. Additionally, you need to use the compatible DevEco Studio and mobile ROM.
+This document is verified based on the following versions:
 
-The following versions have been verified:
-
-1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-## Properties
+## 3. Properties
 
 For details, see [rn-emoji-keyboard docs](https://github.com/TheWidlarzGroup/rn-emoji-keyboard)
 
@@ -264,7 +258,7 @@ For details, see [rn-emoji-keyboard docs](https://github.com/TheWidlarzGroup/rn-
 | toneEnabled     | EmojiType toneEnabled     | boolean | yes      | iOS/Android | yes               |
 | alreadySelected | EmojiType alreadySelected | boolean | no       | iOS/Android | yes               |
 
-## Properties
+## 4. Static Methods
 
 ### useRecentPicksPersistence
 
@@ -283,13 +277,13 @@ Async storage? - sure. Backend as store - no problem. Choose how you want to han
 | `initialization` | This property is used at the very beginning to restore previous state.                                     | Function | yes      | iOS/Android | yes               |
 | `onStateChange`  | This property is used every time when user selects emoji and keyboard has enabled enableRecentlyUsed props | Function | yes      | iOS/Android | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-- [x] rn-emoji-keyboard 的键盘弹出后回弹默认高度表情键盘无法点击: [issue#1](https://github.com/react-native-oh-library/rn-emoji-keyboard/issues/1)
-- [ ] rn-emoji-keyboard 展开旋钮动画卡顿: [issue#2](https://github.com/react-native-oh-library/rn-emoji-keyboard/issues/2)
+- [x] The rn-emoji-keyboard has bounce issues with its default height and cannot be clicked after opening: [issue#1](https://github.com/react-native-oh-library/rn-emoji-keyboard/issues/1)
+- [ ] The expand toggle animation of rn-emoji-keyboard lags: [issue#2](https://github.com/react-native-oh-library/rn-emoji-keyboard/issues/2)
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/TheWidlarzGroup/rn-emoji-keyboard/blob/master/LICENSE).
