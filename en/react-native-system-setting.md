@@ -21,9 +21,9 @@ This third-party library has been migrated to Gitcode and is now available for d
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-system-setting | ~1.9.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/release) | 0.82.* | Yes | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
-| @react-native-ohos/react-native-system-setting | ~1.8.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/release) | 0.77.* | No | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
-| @react-native-ohos/react-native-system-setting | ~1.7.7    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/release) | 0.72.* | Yes | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
+| @react-native-ohos/react-native-system-setting | ~1.9.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/releases) | 0.82.* | Yes | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
+| @react-native-ohos/react-native-system-setting | ~1.8.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/releases) | 0.77.* | No | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
+| @react-native-ohos/react-native-system-setting | ~1.7.7    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-system-setting/releases) | 0.72.* | Yes | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-system-setting) |
 | @react-native-oh-tpl/react-native-system-setting | <= 1.7.6-0.0.1@deprecated  | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-system-setting/releases) | 0.72.*      | No | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-system-setting) |
 
 ## 1. Installation and Usage
