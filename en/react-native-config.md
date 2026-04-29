@@ -1,20 +1,18 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-config</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/lugg/react-native-config">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/lugg/react-native-config/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-config)
+This project is based on [react-native-config](https://github.com/react-native-config/react-native-config).
 
-## Basic Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-config` , The version correspondence details are as follows:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-config | ~ 1.6.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-config/releases) | 0.77.* | No | API12+ | 1.5.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-config) | 
+| @react-native-oh-tpl/react-native-config | ~ 1.5.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-config/releases) | 0.72.* | No | API20+ | 1.5.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-config) | 
+
+## 1. Installation and Usage
 
 Create an `.env` file in the root directory of the React Native application.
 
@@ -33,8 +31,6 @@ Config.GOOGLE_MAPS_API_KEY; // 'abcdefgh'
 ```
 
 Note that this module does not obfuscate or encrypt secrets for packaging, so do not store sensitive keys in the `.env` file because it is basically impossible to [prevent users from reverse engineering of mobile application secrets](https://rammic.github.io/2015/07/28/hiding-secrets-in-android-apps/). Keep this in mind when designing applications (and APIs).
-
-## Installation and Usage
 
 Find the matching version information in the release address of a third-party library: [@react-native-oh-library/react-native-config Releases](https://github.com/react-native-oh-library/react-native-config/releases). For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -89,28 +85,31 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Use Codegen
-
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/codegen.md).
-
-## Link
-
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+## 2. Link
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|------------------|-----------|
+| ~ 1.6.0                              |  No              |  0.77     |
+| ~ 1.5.3                              |  Yes             |  0.72     |
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 This library can be imported only in the form of source code.
 
@@ -152,7 +151,7 @@ cd entry
 ohpm install
 ```
 
-### 3. Introducing RNConfigPackage to ArkTS
+### 2.3. Introducing RNConfigPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -169,7 +168,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Running
+### 2.4. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -182,7 +181,7 @@ ohpm install
 
 Then build and run the code.
 
-### Multi-environment Configuration
+### 2.5. Multi-environment Configuration
 
 Save the configurations of different environments in different files, such as `.env.staging` and `.env.production`.
 By default, `react-native-config` is read from the `.env` file. The simplest way is to use an environment variable to specify the file to be read. It is not recommended to use `hvigor.js` in DevEco Studio to obtain the file.
@@ -230,15 +229,16 @@ Alternatively, you can add the **buildProfileFields** field in `harmony` > `buil
     ]
 ```
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+This document is verified based on the following versions:
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-library/react-native-config Releases](https://github.com/react-native-oh-library/react-native-config/releases)
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -248,10 +248,10 @@ Check the release version information in the release address of the third-party 
 | ------ | --------------------------------------------- | ------ | -------- | ----------- | ----------------- |
 | Config | The property name and value in the class correspond to the key-value pair defined in the **.env** file.| Object | no       | Android/iOS | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/lugg/react-native-config/blob/master/LICENSE).
