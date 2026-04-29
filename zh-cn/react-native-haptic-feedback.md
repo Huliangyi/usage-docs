@@ -1,31 +1,21 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-haptic-feedback</code> </h1>
 </p>
 
-<p align="center">
-    <a href="https://github.com/mkuczera/react-native-haptic-feedback">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/mkuczera/react-native-haptic-feedback/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+本项目基于 [react-native-haptic-feedback](https://github.com/mkuczera/react-native-haptic-feedback) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-haptic-feedback)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-haptic-feedback。 版本所属关系如下：
 
-## 安装与使用
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-haptic-feedback | ~ 2.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-haptic-feedback/releases) | 0.82.* | 是 | API12+ | 2.3.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-haptic-feedback) | 
+| @react-native-ohos/react-native-haptic-feedback | ~ 2.3.4    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-haptic-feedback/releases) | 0.77.* | 否 | API12+ | 2.3.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-haptic-feedback) | 
+| @react-native-ohos/react-native-haptic-feedback | ~ 2.2.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-haptic-feedback/releases) | 0.72.* | 是 | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-haptic-feedback) | 
+| @react-native-oh-tpl/react-native-haptic-feedback | <=2.2.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-haptic-feedback/releases) | 0.72.* | 否 | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-haptic-feedback) | 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=2.2.1@deprecated  | [@react-native-oh-tpl/react-native-haptic-feedback Releases(deprecated)](https://github.com/react-native-oh-library/react-native-haptic-feedback/releases) | 0.72       |
-| 2.2.2      | [@react-native-ohos/react-native-haptic-feedback Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-haptic-feedback/releases)    | 0.72       |
-| 2.3.4      | [@react-native-ohos/react-native-haptic-feedback Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-haptic-feedback/releases)    | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -127,10 +117,11 @@ export default HapticFeedbackExample;
 
 本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
-## Link
+## 2. Link
 
 |                     | 是否支持autolink | RN框架版本 |
 |---------------------|-----------------|------------|
+| ~2.4.0              |  Yes             |  0.82     |
 | ~2.3.4              |  No              |  0.77     |
 | ~2.2.2              |  Yes             |  0.72     |
 | <= 2.2.1@deprecated |  No              |  0.72     |
@@ -143,7 +134,7 @@ export default HapticFeedbackExample;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -154,7 +145,7 @@ export default HapticFeedbackExample;
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -187,7 +178,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 RNHapticFeedbackPackage
+### 2.3. 配置 CMakeLists 和引入 RNHapticFeedbackPackage
 
 > 若使用的是 <= 2.2.1 版本，请跳过本章。
 
@@ -248,7 +239,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNHapticFeedbackPackage
+### 2.4. 在 ArkTs 侧引入 RNHapticFeedbackPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -265,7 +256,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -278,9 +269,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -289,6 +280,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
 ### 权限要求
 
@@ -299,60 +291,57 @@ ohpm install
 "requestPermissions": [ { "name": "ohos.permission.VIBRATE" }, ]
 ```
 
-## 静态方法
+## 4. 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该方法；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-### Available Methods
+### 4.1. 可用方法
 
 `trigger(method, options)`
 Use this method to trigger haptic feedback
 
 | Name                                  | Description                                                  | Type                             | Required | Platform    | HarmonyOS Support |
 | ------------------------------------- | ------------------------------------------------------------ | -------------------------------- | -------- | ----------- | ----------------- |
-| `method`                              | Specifies the type of haptic feedback. See the list of available methods below. | keyof typeof HapticFeedbackTypes | yes      | iOS/Android | yes               |
-| `options.enableVibrateFallback`       | iOS only. If haptic feedback is unavailable (iOS < 10 OR Device < iPhone6s), vibrate with default method (heavy 1s) (default: false). | boolean                          | no       | iOS         | no                |
-| `options.ignoreAndroidSystemSettings` | Ignoreing phone mute mode setting and triggering haptic feedback. (default: false). | boolean                          | no       | Android     | yes               |
+| `method`                              | 指定触觉反馈的类型。请查看下方提供的可用方法列表。. | keyof typeof HapticFeedbackTypes | yes      | iOS/Android | yes               |
+| `options.enableVibrateFallback`       | 仅适用于 iOS 系统。如果触觉反馈不可用（iOS 版本小于 10 或设备型号小于 iPhone 6s），则采用默认振动方式（持续 1 秒力度较大）（默认值：false）. | boolean                          | no       | iOS         | no                |
+| `options.ignoreAndroidSystemSettings` | 忽略电话静音模式设置并触发触觉反馈。（默认值：false）. | boolean                          | no       | Android     | yes               |
 
-### method Overview
+### 4.2. 方法概述
 
-Here's an overview of the available methods and their compatibility
-
-##### HapticFeedbackTypes
-
+以下是可用方法及其兼容性的概述
 | Name | Description | Type |Required|Platform|HarmonyOS Support|
 | ---- | :-----: | :----: |:---: |:----: |:------: |
-| `impactLight` | impactLight feedback | string |no|iOS/Android|yes|
-| `impactMedium` | impactMedium feedback | string |no|iOS/Android|yes|
-| `impactHeavy` | impactHeavy feedback | string |no|iOS/Android|yes|
-| `rigid` | rigid feedback | string |no|iOS/Android|yes|
-| `soft` | soft feedback | string |no|iOS/Android|yes|
-| `notificationSuccess` | notificationSuccess feedback | string |no|iOS/Android|yes|
-| `notificationWarning` | notificationWarning feedback | string |no|iOS/Android|yes|
-| `notificationError` | notificationError feedback | string |no|iOS/Android|yes|
-| `selection` | selection feedback | string |no|iOS|yes|
-| `clockTick` | clockTick feedback | string |no|Android|yes|
-| `contextClick` | contextClick feedback | string |no|Android|yes|
-| `keyboardPress` | keyboardPress feedback | string |no|Android|yes|
-| `keyboardRelease` | keyboardRelease feedback | string |no|Android|yes|
-| `keyboardTap` | keyboardTap feedback | string |no|Android|yes|
-| `longPress` | longPress feedback | string |no|Android|yes|
-| `textHandleMove` | textHandleMove feedback | string |no|Android|yes|
-| `virtualKey` | virtualKey feedback | string |no|Android|yes|
-| `virtualKeyRelease` | virtualKeyRelease feedback | string |no|Android|yes|
-| `effectClick` | effectClick feedback | string |no|Android|yes|
-| `effectDoubleClick` | effectDoubleClick feedback | string |no|Android|yes|
-| `effectHeavyClick` | effectHeavyClick feedback | string |no|Android|yes|
-| `effectTick` | effectTick feedback | string |no|Android|yes|
+| `impactLight` | 轻触反馈 | string |no|iOS/Android|yes|
+| `impactMedium` | 中压反馈 | string |no|iOS/Android|yes|
+| `impactHeavy` | 重压反馈 | string |no|iOS/Android|yes|
+| `rigid` | 刚性反馈 | string |no|iOS/Android|yes|
+| `soft` | 柔软反馈 | string |no|iOS/Android|yes|
+| `notificationSuccess` | 成功通知反馈 | string |no|iOS/Android|yes|
+| `notificationWarning` | 警告通知反馈 | string |no|iOS/Android|yes|
+| `notificationError` | 错误通知反馈 | string |no|iOS/Android|yes|
+| `selection` | 选择变更反馈 | string |no|iOS|yes|
+| `clockTick` | 时钟滴答反馈 | string |no|Android|yes|
+| `contextClick` | 上下文点击反馈 | string |no|Android|yes|
+| `keyboardPress` | 按键按下反馈 | string |no|Android|yes|
+| `keyboardRelease` | 按键抬起反馈 | string |no|Android|yes|
+| `keyboardTap` | 按键轻点反馈 | string |no|Android|yes|
+| `longPress` | 长按反馈 | string |no|Android|yes|
+| `textHandleMove` | 文本光标/选择柄移动反馈 | string |no|Android|yes|
+| `virtualKey` | 虚拟键按压反馈 | string |no|Android|yes|
+| `virtualKeyRelease` | 虚拟键释放反馈 | string |no|Android|yes|
+| `effectClick` | 单击效果反馈 | string |no|Android|yes|
+| `effectDoubleClick` | 双击效果反馈 | string |no|Android|yes|
+| `effectHeavyClick` | 重击效果反馈 | string |no|Android|yes|
+| `effectTick` | 刻度/滴答效果反馈 | string |no|Android|yes|
 
-## 遗留问题
+## 5. 遗留问题
 
 - [ ] 自定义振动文件配置问题: [issue#6](https://github.com/react-native-oh-library/react-native-haptic-feedback/issues/6)
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/mkuczera/react-native-haptic-feedback/blob/master/LICENSE) ，请自由地享受和参与开源。
