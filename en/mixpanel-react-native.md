@@ -298,6 +298,7 @@ Verified in the following versions.
 
 ## 5. Known Issues
 - [ ] Some interfaces have not been developed yet: [issue#5](https://github.com/react-native-oh-library/mixpanel-react-native/issues/5)
+- [ ] getGroup is currently unusable because the core functionality of Group has not yet been implemented: [issue#31](https://github.com/react-native-oh-library/mixpanel-react-native/issues/31)
 
 ## 6. Others
 
