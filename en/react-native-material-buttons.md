@@ -8,10 +8,10 @@ This project is based on [react-native-material-buttons](https://github.com/n4kz
 
 The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-material-buttons. The version mapping is as follows:
 
-| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version    | npm Address                |
-| ------------ | ------------ | ------------------------------ |---------------------|----------|------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-material-buttons | ~ 0.7.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons/releases) | 0.77.*              | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-buttons) | 
-| @react-native-ohos/react-native-material-buttons | ~ 0.6.0                   | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-material-buttons/releases) | 0.72.*              | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-buttons) |
+| Third-party Library Name                           | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version    | npm Address                                                                                     |
+|----------------------------------------------------| ------------ | ------------------------------ |----------------------|----------|------------------------ | ------------- |-------------------------------------------------------------------------------------------------|
+| @react-native-ohos/react-native-material-buttons   | ~ 0.7.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-buttons/releases) | 0.77.* / 0.82.*             | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-buttons)   | 
+| @react-native-oh-tpl/react-native-material-buttons | ~ 0.6.0-0.0.2                   | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-material-buttons/releases) | 0.72.*               | NO       | API12+ | 0.6.0  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-material-buttons) |
 
 
 ## 1. Installation and Usage
