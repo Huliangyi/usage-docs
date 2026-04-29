@@ -1,31 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-immersive</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/mockingbot/react-native-immersive">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20hormony-blue
-" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/mockingbot/react-native-immersive/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
 
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-immersive)
+This project is based on [react-native-immersive](https://github.com/mockingbot/react-native-immersive)。
 
-Find the matching version information in the release address of the third-party library:：
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-immersive`, The version correspondence details are as follows:
 
-| version | Package name                              | Releases info                                                | Support RN version |
-| ------- | ----------------------------------------- | ------------------------------------------------------------ | ------------------ |
-| 2.1.0   | @react-native-ohos/react-native-immersive | [@react-native-ohos/react-native-immersive Releases](https://github.com/react-native-oh-library/react-native-immersive/releases) | 0.72/0.77          |
+|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
+|@react-native-ohos/react-native-immersive| ~2.2.0 | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-immersive/releases) | 0.82.*    |Yes|API12+|2.0.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-immersive)|
+|@react-native-ohos/react-native-immersive| ~2.1.0 | [ Github Releases](https://github.com/react-native-oh-library/react-native-immersive/releases) | 0.72.* / 0.77.* | No|API12+| 2.0.0 |[Npm Address](https://www.npmjs.com/package/@react-natve-ohos/react-native-immersive)|
 
-Go to the project directory and execute the following instruction:
-
-## Installation and Usage
+## 1. Installation and Usage
 
 
 
@@ -170,13 +160,23 @@ export default testReactNative;
 AppRegistry.registerComponent('testReactNative', () => testReactNative)
 ```
 
-## Link
+## 2. Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+|                                      | Is supported autolink  | Supported RN Version |
+|--------------------------------------|-----------------------|----------------------|
+| ~2.2.0                               |  Yes              |  0.82     |
+| ~2.1.0                               |  No                   |  0.72/0.77                |
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-### 1.Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+
+### 2.1. Overrides RN SDK
 
 ```json
 {
@@ -187,13 +187,7 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2.Introducing Native Code
-
-Currently, two methods are available:
-
-Method 1 (recommended): Use the HAR file.
-
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+### 2.2. Introducing Native Code
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
@@ -218,7 +212,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNCVideoPackage
+### 2.3. Configuring CMakeLists and Introducing RNCVideoPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -278,7 +272,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.Introducing RNCVideoPackage to ArkTS
+### 2.4. Introducing RNCVideoPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -293,8 +287,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
-### 5.Running
+### 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -307,7 +302,7 @@ ohpm install
 
 Then build and run the code.
 
-## 6.Constraints
+## 3. Constraints
 
 Compatibility
 
@@ -317,9 +312,10 @@ Verified in the following versions.
 
 1. RNOH: 0.72.79; SDK: HarmonyOS 5.1.1 Release SDK; IDE: DevEco Studio 5.1.1 Release; ROM: 5.0.1.120;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
 
 
-## Static Methods
+## 4. Static Methods
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -334,10 +330,10 @@ Verified in the following versions.
 | `addImmersiveListener()`  | Add listening           | function | No       | Android  | yes               |
 | removeImmersiveListener() | Cancel monitoring       | function | No       | Android  | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under  [The MIT License (MIT)](https://github.com/mockingbot/react-native-immersive/blob/master/LICENSE) .
