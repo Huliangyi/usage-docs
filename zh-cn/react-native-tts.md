@@ -18,10 +18,10 @@
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-tts` 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-tts | ~4.3.0 | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.82.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
-| @react-native-ohos/react-native-tts | ~4.2.0 | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.77.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-ohos/react-native-tts | ~4.3.0 | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.82.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-ohos/react-native-tts | ~4.2.0 | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.77.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
 | @react-native-ohos/react-native-tts | ~4.1.3  | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.72.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
-| @react-native-oh-tpl/react-native-text-size | <= 3.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-randombytes) |
+| @react-native-oh-tpl/react-native-tts | <= 3.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-randombytes) |
 
 
 

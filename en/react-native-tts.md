@@ -19,10 +19,10 @@ This third-party library has been migrated to Gitcode and is now available for d
 
 |Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-tts | ~4.3.0 | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.82.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
-| @react-native-ohos/react-native-tts | ~4.2.0 | [@react-native-ohos/react-native-tts Releases](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.77.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-ohos/react-native-tts | ~4.3.0 | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.82.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
+| @react-native-ohos/react-native-tts | ~4.2.0 | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.77.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
 | @react-native-ohos/react-native-tts | ~4.1.3  | [@react-native-ohos/react-native-tts Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-tts/releases) | 0.72.* | Yes | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tts) |
-| @react-native-oh-tpl/react-native-text-size | <= 3.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-randombytes) |
+| @react-native-oh-tpl/react-native-tts | <= 3.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-tts Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tts/releases) | 0.72.* | No | API12+ | v4.1.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-randombytes) |
 
 
 ## 1. Installation and Usage
