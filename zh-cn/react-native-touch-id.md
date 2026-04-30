@@ -264,7 +264,15 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-### 3.1. 权限要求
+### 3.2. 编译运行API要求
+> [!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
+
+> [!TIP] 以下功能依赖特定版本的API，使用 `低于指定API版本的工程编译` 或 `低于指定API版本的ROM运行` 均可能导致部分功能受限。
+1. v4.5.0版本开始使用 [UserAuthInstance.on('authTip')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-useriam-userauth#onauthtip20)接口来返回认证中间结果。例如：
+   tipCode = 1表示Authentication failed对应12500001，tipCode = 7表示 authenticator locked对应 12500009
+   此API需要在支持`API12+`的工程编译，并在支持`API20+`的ROM上运行，方可生效。
+
+### 3.3. 权限要求
 
 （填入相关权限配置）
 

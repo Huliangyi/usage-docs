@@ -264,7 +264,17 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-### 3.2. Permission Requirements
+### 3.2. API requirements
+
+> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
+
+> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+
+1. v4.5.0 version start to use [UserAuthInstance.on('authTip')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-useriam-userauth#onauthtip20)interface to return intermediate authentication results. such as
+   tipCode = 1 means Authentication failed equal 12500001，tipCode = 7 means authenticator locked equal 12500009
+   This API requires compilation in a project that supports `API12+` and must run on a ROM that supports `API20+` to take effect.
+
+### 3.3. Permission Requirements
 
 (Enter the related permission configuration.)
 
