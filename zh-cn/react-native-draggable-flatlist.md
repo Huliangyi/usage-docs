@@ -40,7 +40,7 @@ import DraggableFlatList, {
     ScaleDecorator,
     RenderItemParams,
 } from "react-native-draggable-flatlist";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import { runOnJS } from "react-native-reanimated";
 
 export function getColor(i: number, numItems: number) {
@@ -60,7 +60,7 @@ export type Item = ReturnType<typeof mapIndexToData>;
 const NUM_ITEMS = 10;
 const initialData: Item[] = [...Array(NUM_ITEMS)].map(mapIndexToData);
 
-export default function Basic() {
+export function Basic() {
     const [data, setData] = useState(initialData);
     const draggableListRef = useRef(null);
 
@@ -95,35 +95,37 @@ export default function Basic() {
     };
     const renderPlaceholderFunction = ({ item, index }: { item: Item; index: number }) => {
         return (
-        <View style={[
-            { backgroundColor: `${item.backgroundColor}30` } // 30% 透明度
-        ]}>
-            <Text>拖动 "{item.text}"</Text>
-        </View>
+            <View style={[
+                { backgroundColor: `${item.backgroundColor}30` } // 30% 透明度
+            ]}>
+                <Text>拖动 "{item.text}"</Text>
+            </View>
         );
     };
     return (
-        <DraggableFlatList
-            data = {data}
-            ref = {draggableListRef}
-            onDragBegin = {(index) => {
-                console.log("onDragBegin", { index });
-            }}
-            onPlaceholderIndexChange = {(index) => {
-                console.log("onPlaceholderIndexChange", { index });
-            }}
-            onDragEnd = {({ data, from, to }) => {
-                console.log("onDragEnd", { from, to });
-            }}
-            keyExtractor = {(item) => item.key}
-            renderItem = {renderItem}
-            onScrollOffsetChange = {(offset) => {
-                console.log('onScrollOffsetChange:', offset);
-            }}
-            onRelease = {(index) => {
-                console.log('onRelease:', index);
-            }}
-        />
+        <GestureHandlerRootView>
+            <DraggableFlatList
+                data={data}
+                ref={draggableListRef}
+                onDragBegin={(index) => {
+                    console.log("onDragBegin", { index });
+                }}
+                onPlaceholderIndexChange={(index) => {
+                    console.log("onPlaceholderIndexChange", { index });
+                }}
+                onDragEnd={({ data, from, to }) => {
+                    console.log("onDragEnd", { from, to });
+                }}
+                keyExtractor={(item) => item.key}
+                renderItem={renderItem}
+                onScrollOffsetChange={(offset) => {
+                    console.log('onScrollOffsetChange:', offset);
+                }}
+                onRelease={(index) => {
+                    console.log('onRelease:', index);
+                }}
+            />
+        </GestureHandlerRootView>
     );
 }
 
@@ -144,7 +146,6 @@ const styles = StyleSheet.create({
         textAlign: "center",
     },
 });
-
 
 ```
 
