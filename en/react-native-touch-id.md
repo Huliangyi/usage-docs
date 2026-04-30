@@ -13,7 +13,7 @@ The repository of this third-party library has been migrated to Gitcode, and it 
 | @react-native-ohos/react-native-touch-id |   ~ 4.6.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases) | 0.82.* | Yes      | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-touch-id) |
 | @react-native-ohos/react-native-touch-id |   ~ 4.5.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases) | 0.77.* | No       | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-touch-id) |
 | @react-native-ohos/react-native-touch-id | ~ 4.4.2   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-touch-id/releases) | 0.72.* | Yes      | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-touch-id) |
-| @react-native-oh-tpl/react-native-touch-id | <= 4.4.1-0.0.3@deprecated     | [Github Releases](https://github.com/react-native-oh-library/react-native-touch-id/releases) | 0.72.* | No       | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-touch-id) |
+| @react-native-oh-tpl/react-native-touch-id | <= 4.4.1-0.0.3@deprecated     | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-touch-id/releases) | 0.72.* | No       | API12+ | 4.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-touch-id) |
 
 
 ## 1. Installation and Usage
@@ -264,7 +264,17 @@ Verified in the following versions.
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-### 3.2. Permission Requirements
+### 3.2. API requirements
+
+> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
+
+> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+
+1. v4.5.0(0.77), v4.6.2(0.82)  version start to use [UserAuthInstance.on('authTip')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-useriam-userauth#onauthtip20)interface to return intermediate authentication results. such as
+   tipCode = 1 means Authentication failed equal 12500001，tipCode = 7 means authenticator locked equal 12500009
+   This API requires compilation in a project that supports `API12+` and must run on a ROM that supports `API20+` to take effect.
+
+### 3.3. Permission Requirements
 
 (Enter the related permission configuration.)
 
