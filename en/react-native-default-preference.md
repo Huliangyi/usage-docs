@@ -21,7 +21,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 | @react-native-ohos/react-native-default-preference | ~ 1.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.82.* | yes | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
 | @react-native-ohos/react-native-default-preference | ~ 1.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.77.* | no | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
 | @react-native-ohos/react-native-default-preference | ~ 1.4.5    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.72.* | yes | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
-| @react-native-oh-tpl/react-native-default-preference | <= 1.4.4-0.0.1@deprecated    | [@react-native-oh-tpl/react-native-default-preference Releases](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72.* | no | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-default-preference) | 
+| @react-native-oh-tpl/react-native-default-preference | <= 1.4.4-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72.* | no | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-default-preference) | 
 
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.

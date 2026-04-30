@@ -21,7 +21,7 @@
 | @react-native-ohos/react-native-default-preference | ~ 1.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.82.* | 是 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
 | @react-native-ohos/react-native-default-preference | ~ 1.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.77.* | 否 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
 | @react-native-ohos/react-native-default-preference | ~ 1.4.5    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-default-preference) | 0.72.* | 是 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/react-native-default-preference) | 
-| @react-native-oh-tpl/react-native-default-preference | <= 1.4.4-0.0.1@deprecated    | [@react-native-oh-tpl/react-native-default-preference Releases](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72.* | 否 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-default-preference) | 
+| @react-native-oh-tpl/react-native-default-preference | <= 1.4.4-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-default-preference/releases) | 0.72.* | 否 | API12+ | 1.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-default-preference) | 
 
 
 
