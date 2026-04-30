@@ -118,7 +118,7 @@ This document is verified based on the following versions:
 |`disableGesture`|Disable swipe gesture|boolean|No|All|Yes|
 |`e2eID`|TestID for automation testing|string|No|All|Yes|
 |`viewabilityConfig`|TestID for automation testing|ViewabilityConfig|No|All|Yes|
-|`useReactNativeGestureHandler`|Use react-native-gesture-handler FlatList instead of the native FlatList|boolean|No|All|Yes|
+|`useReactNativeGestureHandler`|Use react-native-gesture-handler FlatList instead of the native FlatList.This feature is not supported for now.|boolean|No|All|No|
 |`paginationAccessibilityLabels`|Accessibility labels for the pagination items.This is optional and used for screen readers.|string[]|No|All|No|
 
 ### SwiperFlatListWithGestureHandler Props
