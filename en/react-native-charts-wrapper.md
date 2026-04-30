@@ -375,13 +375,13 @@ This document is verified based on the following versions:
 | verticalAlignment   | Sets the vertical alignment mode of Legend.        | one of `'TOP', 'CENTER', 'BOTTOM'`           | No       | iOS/Android | Yes               |
 | orientation         | Sets the legend orientation.          | one of `'HORIZONTAL', 'VERTICAL'`            | No       | iOS/Android | Yes               |
 | drawInside          | Sets whether to draw Legend inside.  | bool                                         | No       | iOS/Android | Yes               |
-| direction           | Sets the text direction of the legend.      | one of `LEFT_TO_RIGHT', 'RIGHT_TO_LEFT`      | No       | iOS/Android | Yes               |
+| direction           | Sets the text direction of the legend.      | one of `'LEFT_TO_RIGHT', 'RIGHT_TO_LEFT'`   | No       | iOS/Android | Yes               |
 | form                | Sets the legend form or shape. | string                                       | No       | iOS/Android | Yes               |
 | formSize            | Sets the form size of the legend.      | number                                       | No       | iOS/Android | Yes               |
 | xEntrySpace         | Sets the space between legends on the horizontal axis.| number                                       | No       | iOS/Android | Yes               |
 | yEntrySpace         | Sets the space between legends on the vertical axis.| number                                       | No       | iOS/Android | Yes               |
 | formToTextSpace     | Sets the space between Legend icon and text.| number                                       | No       | iOS/Android | Yes               |
-| custom              | Sets the item array of the custom legend.| {` `colors: [number],` `labels: [string]` `} | No       | iOS/Android | NO                |
+| custom              | Sets the item array of the custom legend.| `{ colors: number[], labels: string[] }`     | No       | iOS/Android | NO                |
 
 #### xAxis and yAxis
 
@@ -394,11 +394,11 @@ This document is verified based on the following versions:
 | textColor                | Sets the text color for labels.                  | number                                                       | No       | iOS/Android | Yes               |
 | textSize                 | Sets the text size for labels.                  | number                                                       | No       | iOS/Android | Yes               |
 | fontFamily               | Sets the fonts of X-axis and Y-axis labels.                     | string                                                       | No       | iOS/Android | Yes               |
-| gridColor                | Sets the grid line (horizontal line) color of this axis.    | bool                                                         | No       | iOS/Android | Yes               |
-| gridLineWidth            | Sets the width of the grid line drawn away from each axis.        | bool                                                         | No       | iOS/Android | Yes               |
-| axisLineColor            | Sets the color of the chart border.                  | bool                                                         | No       | iOS/Android | Yes               |
-| axisLineWidth            | Sets the width of the chart border.                  | bool                                                         | No       | iOS/Android | Yes               |
-| gridDashedLine           | Sets to draw the grid with dashed lines.                | {` `lineLength: number,` `spaceLength: number,` `phase: number` `}` ` | No       | iOS/Android | Yes               |
+| gridColor                | Sets the grid line (horizontal line) color of this axis.    | number                                                       | No       | iOS/Android | Yes               |
+| gridLineWidth            | Sets the width of the grid line drawn away from each axis.        | number                                                       | No       | iOS/Android | Yes               |
+| axisLineColor            | Sets the color of the chart border.                  | number                                                       | No       | iOS/Android | Yes               |
+| axisLineWidth            | Sets the width of the chart border.                  | number                                                       | No       | iOS/Android | Yes               |
+| gridDashedLine           | Sets to draw the grid with dashed lines.                | `{ lineLength: number, spaceLength: number, phase: number }` | No       | iOS/Android | Yes               |
 | limitLines               | Sets the limit line.                              | array[]                                                      | No       | iOS/Android | Yes               |
 | drawLimitLinesBehindData | Sets to draw the limit line behind data.            | bool                                                         | No       | iOS/Android | Yes               |
 | axisMaximum              | Sets the maximum number of labels for the axis.                      | number                                                       | No       | iOS/Android | Yes               |
@@ -415,20 +415,20 @@ This document is verified based on the following versions:
 | ---------------------- | --------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
 | labelRotationAngle     | Sets the angle (in degrees) at which the X-axis label is drawn.              | number | No       | iOS/Android | Yes               |
 | avoidFirstLastClipping | If it is set to **true**, the chart will avoid the first and last labels.| bool   | No       | iOS/Android | Yes               |
-| position               | Sets the position of the X-axis label.                                | string | No       | iOS/Android | Yes               |
-| yOffset                | Sets the Y-axis offset for the label on this axis.                | string | No       | iOS/Android | Yes               |
+| position               | Sets the position of the X-axis label.                                | one of `'TOP', 'BOTTOM', 'BOTH_SIDED', 'TOP_INSIDE', 'BOTTOM_INSIDE'` | No       | iOS/Android | Yes               |
+| yOffset                | Sets the Y-axis offset for the label on this axis.                | number | No       | iOS/Android | Yes               |
 
 ### yAxis
 
 | Name        | Description                                        | Type                                                         | Required | Platform    | HarmonyOS Support |
 | ----------- | -------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------- | ----------------- |
-| inverted    | If it is set to **true**, the Y axis is inverted, which means that the low value is at the bottom of the chart.| number                                                       | No       | iOS/Android | Yes               |
-| spaceTop    | Sets the top axis space, in percentage of the full scale.            | bool                                                         | No       | iOS/Android | Yes               |
+| inverted    | If it is set to **true**, the Y axis is inverted, which means that the low value is at the bottom of the chart.| bool                                                         | No       | iOS/Android | Yes               |
+| spaceTop    | Sets the top axis space, in percentage of the full scale.            | number                                                       | No       | iOS/Android | Yes               |
 | spaceBottom | Sets the bottom axis space, in percentage of the full scale.            | number                                                       | No       | iOS/Android | Yes               |
-| position    | Sets the position of the Y label.                                 | number                                                       | No       | iOS/Android | Yes               |
-| maxWidth    | Sets the maximum width of the axis.                          | bool                                                         | No       | iOS/Android | Yes               |
-| minWidth    | Sets the minimum width of the axis.                          | string                                                       | No       | iOS/Android | Yes               |
-| zeroLine    | Sets the grid line.                                        | {` `enabled: bool,` `lineWidth: number,` `lineColor: number` `} | No       | iOS/Android | Yes               |
+| position    | Sets the position of the Y label.                                 | `'OUTSIDE_CHART', 'INSIDE_CHART'`                            | No       | iOS/Android | Yes               |
+| maxWidth    | Sets the maximum width of the axis.                          | number                                                       | No       | iOS/Android | Yes               |
+| minWidth    | Sets the minimum width of the axis.                          | number                                                       | No       | iOS/Android | Yes               |
+| zeroLine    | Sets the zero line.                                        | `{ enabled?: bool, lineWidth?: number, lineColor?: number }` | No       | iOS/Android | Yes               |
 
 ### Chart Base
 
@@ -441,11 +441,11 @@ This document is verified based on the following versions:
 | noDataTextColor              | Sets the color of the text without data.  | number      | No       | iOS/Android | Yes               |
 | touchEnabled                 | Enables touch.            | bool        | No       | iOS/Android | Yes               |
 | dragDecelerationEnabled      | Sets the drag deceleration.        | bool        | No       | iOS/Android | Yes               |
-| dragDecelerationFrictionCoef | Sets the friction coefficient of resistance deceleration.| function    | No       | iOS/Android | Yes               |
-| chartDescription             | Sets the description component.        | Description | No       | iOS/Android | Yes               |
-| legend                       | Sets the legend.            | Legend      | No       | iOS/Android | Yes               |
-| xAxis                        | Sets the X axis.           | Xaxis       | No       | iOS/Android | Yes               |
-| highlights                   | Sets the highlight.            | object      | No       | iOS/Android | NO                |
+| dragDecelerationFrictionCoef | Sets the friction coefficient of resistance deceleration.| number (0–1) | No       | iOS/Android | Yes               |
+| chartDescription             | Sets the description component.        | object (Description) | No       | iOS/Android | Yes               |
+| legend                       | Sets the legend.            | object (Legend)      | No       | iOS/Android | Yes               |
+| xAxis                        | Sets the X axis.           | object (xAxis)       | No       | iOS/Android | Yes               |
+| highlights                   | Sets the highlight.            | `Array<{ x: number, dataSetIndex?: number, dataIndex?: number, y?: number, stackIndex?: number }>` | No       | iOS/Android | NO                |
 
 ### BarLineChartBase
 
@@ -504,8 +504,8 @@ This document is verified based on the following versions:
 
 | Name       | Description | Type | Required | Platform    | HarmonyOS Support |
 | ---------- | ----------- | ---- | -------- | ----------- | ----------------- |
-| fillColor  | Fill color.   | bool | No       | iOS/Android | Yes               |
-| fillAlpha  | Sets the fill transparency. | bool | No       | iOS/Android | Yes               |
+| fillColor  | Fill color.   | number | No       | iOS/Android | Yes               |
+| fillAlpha  | Sets the fill transparency. | number | No       | iOS/Android | Yes               |
 | drawFilled | Sets whether to enable fill.   | bool | No       | iOS/Android | Yes               |
 
 #### PieRadarChartBase
@@ -636,7 +636,7 @@ This document is verified based on the following versions:
 | lineRadar                  | Common data of line chart and radar chart.                                      | Data Config Type.lineRadar                                   | No       | iOS/Android | Yes               |
 | circleRadius               | Sets the radius of the drawn circle.                                          | number                                                       | No       | iOS/Android | Yes               |
 | drawCircles                | Set to **true** to enable the drawing dataset of this circle indicator. The default value is **true**.| bool                                                         | No       | iOS/Android | Yes               |
-| mode                       | Sets the drawing mode of lineDataSet.                                 | object                                                       | No       | iOS/Android | Yes               |
+| mode                       | Sets the drawing mode of lineDataSet.                                 | `'LINEAR', 'STEPPED', 'CUBIC_BEZIER', 'HORIZONTAL_BEZIER'`   | No       | iOS/Android | Yes               |
 | lineWidth                  | Sets the line width.                                                    | number                                                       | No       | iOS/Android | Yes               |
 | drawCubicIntensity         | Sets the curve radian.                                                | number                                                       | No       | iOS/Android | NO                |
 | circleColor                | Sets the unique color applied for this dataset.                              | number                                                       | No       | iOS/Android | Yes               |
@@ -714,14 +714,14 @@ This document is verified based on the following versions:
 | Name  | Description | Type   | Required | Platform    | HarmonyOS Support |
 | ----- | ----------- | ------ | -------- | ----------- | ----------------- |
 | value | Data       | number | Yes      | iOS/Android | Yes               |
-| label | Alpha tag.       | number | No       | iOS/Android | Yes               |
+| label | Label.       | string | No       | iOS/Android | Yes               |
 
 ### RadarChart
 
 | Name              | Description                                          | Type                               | Required | Platform    | HarmonyOS Support |
 | ----------------- | ---------------------------------------------------- | ---------------------------------- | -------- | ----------- | ----------------- |
 | yAxis             | Y axis.                                                | YAxis                              | No       | iOS/Android | Yes               |
-| drawWeb           | Sets pie chart and radar chart data.                                    | Data Config Type.PieRadarChartBase | No       | iOS/Android | Yes               |
+| drawWeb           | Sets pie chart and radar chart data.                                    | bool                               | No       | iOS/Android | Yes               |
 | skipWebLineCount  | Sets the number of web rows that should be skipped on the chart web before next operations.| number                             | No       | iOS/Android | Yes               |
 | webLineWidth      | Sets the web line width in the center.                          | number                             | No       | iOS/Android | Yes               |
 | webLineWidthInner | Sets the web line width in the \*center.     | number                             | No       | iOS/Android | Yes               |

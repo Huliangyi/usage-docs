@@ -398,12 +398,12 @@ ohpm install
 | textColor                | 设置用于标签的文本颜色                   | number                                                                | No       | iOS/Android | Yes               |
 | textSize                 | 设置用于标签的文本大小                   | number                                                                | No       | iOS/Android | Yes               |
 | fontFamily               | X 轴 Y 轴标签的字体                      | string                                                                | No       | iOS/Android | Yes               |
-| gridColor                | 设置此坐标轴的网格线（水平线）的颜色     | bool                                                                  | No       | iOS/Android | Yes               |
-| gridLineWidth            | 设置远离每个轴绘制的栅格线的宽度         | bool                                                                  | No       | iOS/Android | Yes               |
-| axisLineColor            | 设置图表周围边框的颜色                   | bool                                                                  | No       | iOS/Android | Yes               |
-| axisLineWidth            | 设置图表周围边框的宽度                   | bool                                                                  | No       | iOS/Android | Yes               |
-| gridDashedLine           | 设置以虚线模式绘制网格线                 | {` `lineLength: number,` `spaceLength: number,` `phase: number` `}` ` | No       | iOS/Android | Yes               |
-| limitLines               | 设置限制线                               | array[]                                                               | No       | iOS/Android | Yes               |
+| gridColor                | 设置此坐标轴的网格线（水平线）的颜色     | number                                                                | No       | iOS/Android | Yes               |
+| gridLineWidth            | 设置远离每个轴绘制的栅格线的宽度         | number                                                                | No       | iOS/Android | Yes               |
+| axisLineColor            | 设置图表周围边框的颜色                   | number                                                                | No       | iOS/Android | Yes               |
+| axisLineWidth            | 设置图表周围边框的宽度                   | number                                                                | No       | iOS/Android | Yes               |
+| gridDashedLine           | 设置以虚线模式绘制网格线                 | `{ lineLength: number, spaceLength: number, phase: number }`         | No       | iOS/Android | Yes               |
+| limitLines               | 设置限制线                               | array[]                       | No       | iOS/Android | Yes               |
 | drawLimitLinesBehindData | 设置在实际数据之后绘制限制线             | bool                                                                  | No       | iOS/Android | Yes               |
 | axisMaximum              | 设置轴的最大标签数                       | number                                                                | No       | iOS/Android | Yes               |
 | axisMinimum              | 设置轴的最小标签数                       | number                                                                | No       | iOS/Android | Yes               |
@@ -419,20 +419,20 @@ ohpm install
 | ---------------------- | --------------------------------------------------- | ------ | -------- | ----------- | ----------------- |
 | labelRotationAngle     | 设置绘制 X 轴标签的角度（以度为单位）               | number | No       | iOS/Android | Yes               |
 | avoidFirstLastClipping | 如果设置为 true，图表将避免第一个和最后一个标签条目 | bool   | No       | iOS/Android | Yes               |
-| position               | 设置 X 轴标签的位置                                 | string | No       | iOS/Android | Yes               |
-| yOffset                | 为该轴上的标签设置使用的 y 轴偏移量                 | string | No       | iOS/Android | Yes               |
+| position               | 设置 X 轴标签的位置                                 | one of `'TOP', 'BOTTOM', 'BOTH_SIDED', 'TOP_INSIDE', 'BOTTOM_INSIDE'` | No       | iOS/Android | Yes               |
+| yOffset                | 为该轴上的标签设置使用的 y 轴偏移量                 | number | No       | iOS/Android | Yes               |
 
 ### yAxis
 
 | Name        | Description                                        | Type                                                            | Required | Platform    | HarmonyOS Support |
 | ----------- | -------------------------------------------------- | --------------------------------------------------------------- | -------- | ----------- | ----------------- |
-| inverted    | 设置为 true，则反转 y 轴，这意味着低值位于图表底部 | number                                                          | No       | iOS/Android | Yes               |
-| spaceTop    | 设置顶轴间距，以占满量程的百分比为单位             | bool                                                            | No       | iOS/Android | Yes               |
+| inverted    | 设置为 true，则反转 y 轴，这意味着低值位于图表底部 | bool                                                            | No       | iOS/Android | Yes               |
+| spaceTop    | 设置顶轴间距，以占满量程的百分比为单位             | number                                                          | No       | iOS/Android | Yes               |
 | spaceBottom | 设置底轴间距，以占满量程的百分比为单位             | number                                                          | No       | iOS/Android | Yes               |
-| position    | 设置 y 标签的位置                                  | number                                                          | No       | iOS/Android | Yes               |
-| maxWidth    | 设置轴可以采用的最大宽度                           | bool                                                            | No       | iOS/Android | Yes               |
-| minWidth    | 设置轴可以采用的最小宽度                           | string                                                          | No       | iOS/Android | Yes               |
-| zeroLine    | 设置网格线                                         | {` `enabled: bool,` `lineWidth: number,` `lineColor: number` `} | No       | iOS/Android | Yes               |
+| position    | 设置 y 标签的位置                                  | `'OUTSIDE_CHART', 'INSIDE_CHART'`                        | No       | iOS/Android | Yes               |
+| maxWidth    | 设置轴可以采用的最大宽度                           | number                                                          | No       | iOS/Android | Yes               |
+| minWidth    | 设置轴可以采用的最小宽度                           | number                                                          | No       | iOS/Android | Yes               |
+| zeroLine    | 设置零轴线                                         | `{ enabled?: bool, lineWidth?: number, lineColor?: number }`    | No       | iOS/Android | Yes               |
 
 ### Chart Base
 
@@ -445,11 +445,11 @@ ohpm install
 | noDataTextColor              | 设置无数据文本颜色   | number      | No       | iOS/Android | Yes               |
 | touchEnabled                 | 设置触摸             | bool        | No       | iOS/Android | Yes               |
 | dragDecelerationEnabled      | 设置拖拽减速         | bool        | No       | iOS/Android | Yes               |
-| dragDecelerationFrictionCoef | 设置阻力减速摩擦系数 | function    | No       | iOS/Android | Yes               |
-| chartDescription             | 设置描述部件         | Description | No       | iOS/Android | Yes               |
-| legend                       | 设置图例             | Legend      | No       | iOS/Android | Yes               |
-| xAxis                        | 设置 X 轴            | Xaxis       | No       | iOS/Android | Yes               |
-| highlights                   | 设置高亮             | object      | No       | iOS/Android | NO                |
+| dragDecelerationFrictionCoef | 设置阻力减速摩擦系数 | number (0–1) | No       | iOS/Android | Yes               |
+| chartDescription             | 设置描述部件         | object (Description) | No       | iOS/Android | Yes               |
+| legend                       | 设置图例             | object (Legend)      | No       | iOS/Android | Yes               |
+| xAxis                        | 设置 X 轴            | object (xAxis)       | No       | iOS/Android | Yes               |
+| highlights                   | 设置高亮             | `Array<{ x: number, dataSetIndex?: number, dataIndex?: number, y?: number, stackIndex?: number }>` | No       | iOS/Android | NO                |
 
 ### BarLineChartBase
 
@@ -508,8 +508,8 @@ ohpm install
 
 | Name       | Description | Type | Required | Platform    | HarmonyOS Support |
 | ---------- | ----------- | ---- | -------- | ----------- | ----------------- |
-| fillColor  | 填充颜色    | bool | No       | iOS/Android | Yes               |
-| fillAlpha  | 填充透明度  | bool | No       | iOS/Android | Yes               |
+| fillColor  | 填充颜色    | number | No       | iOS/Android | Yes               |
+| fillAlpha  | 填充透明度  | number | No       | iOS/Android | Yes               |
 | drawFilled | 是否填充    | bool | No       | iOS/Android | Yes               |
 
 #### PieRadarChartBase
@@ -640,7 +640,7 @@ ohpm install
 | lineRadar                  | 折线图、雷达图公共数据                                          | Data Config Type.lineRadar                                   | No       | iOS/Android | Yes               |
 | circleRadius               | 设置绘制的圆的半径                                              | number                                                       | No       | iOS/Android | Yes               |
 | drawCircles                | 将此值设置为 true 以启用此的圆圈指示器的绘制数据集，默认为 true | bool                                                         | No       | iOS/Android | Yes               |
-| mode                       | 设置 lineDataSet 的绘制模式                                     | object                                                       | No       | iOS/Android | Yes               |
+| mode                       | 设置 lineDataSet 的绘制模式                                     | `'LINEAR', 'STEPPED', 'CUBIC_BEZIER', 'HORIZONTAL_BEZIER'` | No       | iOS/Android | Yes               |
 | lineWidth                  | 折线宽度                                                        | number                                                       | No       | iOS/Android | Yes               |
 | drawCubicIntensity         | 设置曲线弧度                                                    | number                                                       | No       | iOS/Android | NO                |
 | circleColor                | 设置应该用于此数据集的唯一颜色                                  | number                                                       | No       | iOS/Android | Yes               |
@@ -718,14 +718,14 @@ ohpm install
 | Name  | Description | Type   | Required | Platform    | HarmonyOS Support |
 | ----- | ----------- | ------ | -------- | ----------- | ----------------- |
 | value | 数据        | number | Yes      | iOS/Android | Yes               |
-| label | 标签        | number | No       | iOS/Android | Yes               |
+| label | 标签        | string | No       | iOS/Android | Yes               |
 
 ### RadarChart
 
 | Name              | Description                                          | Type                               | Required | Platform    | HarmonyOS Support |
 | ----------------- | ---------------------------------------------------- | ---------------------------------- | -------- | ----------- | ----------------- |
-| yAxis             | Y 轴                                                 | YAxis                              | No       | iOS/Android | Yes               |
-| drawWeb           | 饼图、雷达图数据                                     | Data Config Type.PieRadarChartBase | No       | iOS/Android | Yes               |
+| yAxis             | Y 轴                                                 | YAxis                  | No       | iOS/Android | Yes               |
+| drawWeb           | 饼图、雷达图数据                                     | bool                                | No       | iOS/Android | Yes               |
 | skipWebLineCount  | 设置在执行以下操作之前应在图表 Web 上跳过的 Web 行数 | number                             | No       | iOS/Android | Yes               |
 | webLineWidth      | 设置来自中心的腹板线的宽度                           | number                             | No       | iOS/Android | Yes               |
 | webLineWidthInner | 设置 Web 线的宽度，这些 Web 线位于来自 \*中心。      | number                             | No       | iOS/Android | Yes               |
