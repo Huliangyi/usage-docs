@@ -28,7 +28,7 @@
 #### **npm**
 
 ```bash
-npm intstall react-native-worklets@0.7.1
+npm install react-native-worklets@0.7.1
 npm install @react-native-ohos/react-native-worklets
 ```
 
