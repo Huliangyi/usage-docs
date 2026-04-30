@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-switch-pro</code> </h1>
@@ -8,22 +8,22 @@
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://github.com/poberwong/react-native-switch-pro/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" /> 
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-switch-pro)
+本项目基于 [react-native-switch-pro](https://github.com/poberwong/react-native-switch-pro) 开发。
 
-## 安装与使用
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-switch-pro Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-| version | Package Name                                       |Repository | Release               |  RN version |
-| ---------- | ------------------------------------------------------------ | -------|--------|---------- |
-| 1.0.5     | @react-native-oh-tpl/react-native-switch-pro | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro)  | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro/releases)|0.72       |
-| 1.1.0    | @react-native-ohos/react-native-switch-pro  |[Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro)  | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro/releases)| 0.77       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包
+| 三方库名称 | 三方库版本  | 发布信息  | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                      
+| ------------ |--------|---------|-------------|-------------|---------|--------|---------------|
+|@react-native-ohos/react-native-switch-pro| ~1.1.0 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro/releases) | 0.77/0.82                | 否    | API12+  | 1.0.5  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-switch-pro)|
+|@react-native-oh-tpl/react-native-switch-pro| ~1.0.5  | [Github Releases](https://github.com/react-native-oh-library/react-native-switch-pro/releases) | 0.72      | 否     | API12+  | 1.0.5  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-switch-pro) |
+
+
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -35,7 +35,7 @@
 #0.72
 npm install @react-native-oh-tpl/react-native-switch-pro
 
-#0.77
+#0.77/0.82
 npm install @react-native-ohos/react-native-switch-pro
 ```
 
@@ -45,7 +45,7 @@ npm install @react-native-ohos/react-native-switch-pro
 #0.72
 yarn add @react-native-oh-tpl/react-native-switch-pro
 
-#0.77
+#0.77/0.82
 yarn add @react-native-ohos/react-native-switch-pro
 ```
 
@@ -68,28 +68,27 @@ import Switch from 'react-native-switch-pro'
 ...
 
 ```
-## 约束与限制
 
-### 兼容性
+## 2. Link
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+|         | 是否支持autolink | RN框架版本 |
+| ------- | --------------  | ---------- |
+| ~1.1.0 | No               | 0.77/0.82  |
+| ~1.0.5 | No               | 0.72       |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.0.5      | [@react-native-oh-tpl/react-native-switch-pro Releases](https://github.com/react-native-oh-library/react-native-switch-pro/releases) | 0.72       |
-| 1.1.0     | [@react-native-ohos/react-native-switch-pro Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-switch-pro) | 0.77       |
+## 3. 约束与限制
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包
+### 3.1. 兼容性
 
 本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.23; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio: 5.0.3.27; ROM: 3.0.0.19;
 2. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.1.0.117;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -111,7 +110,7 @@ import Switch from 'react-native-switch-pro'
 | onAsyncPress | 有一个回调结果为async | func  | no | Android/IOS      | yes | 
 
 
-## 注意
+## 5. 注意
 * 最好不要同时使用 onSyncPress 和 onAsyncPress，否则只会调用 onSyncPress。
 
 * value 与双向绑定一起使用，可以是 redux、state 等。
@@ -127,10 +126,10 @@ import Switch from 'react-native-switch-pro'
 	```
 	`value => this.setState({value})仅当 result 为 true 时才会调用。
 
-## 遗留问题
+## 6. 遗留问题
 
-## 其他
+## 7. 其他
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/poberwong/react-native-switch-pro/blob/master/LICENSE) ，请自由地享受和参与开源。
