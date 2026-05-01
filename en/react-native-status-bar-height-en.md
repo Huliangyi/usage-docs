@@ -11,7 +11,7 @@ This project is based on [react-native-status-bar-height](https://github.com/ovr
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-status-bar-height | ~ 2.6.1   | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.82.\*/0.77.\*/0.72.* | No | API12+ | 2.6.0| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-status-bar-height) | 
+| @react-native-ohos/react-native-status-bar-height | ~ 2.6.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.82.\*/0.77.\*/0.72.* | No | API12+ | 2.6.0| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-status-bar-height) | 
 
 
 ## 1. Installation and Usage
