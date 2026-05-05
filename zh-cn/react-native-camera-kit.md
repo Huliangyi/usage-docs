@@ -1,22 +1,20 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-camera-kit</code> </h1>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-camera-kit)
+本项目基于 [react-native-camera-kit](https://github.com/react-native-oh-library/react-native-camera-kit) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-camera-kit` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-camera-kit | ~ 15.1.1| [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases) | 0.77.* | 否 | API20+ | 14.0.0-beta15 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-camera-kit) | 
+| @react-native-ohos/react-native-camera-kit | ~ 14.0.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases) | 0.72.* | 是 | API20+ | 14.0.0-beta15 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-camera-kit) | 
+| @react-native-oh-tpl/react-native-camera-kit | <= 14.0.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72.* | 否 | API20+ | 14.0.0-beta15 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-camera-kit) | 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 14.0.1@deprecated      | [@react-native-oh-tpl/react-native-camera-kit Releases(deprecated)](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72       |
-| 14.0.2      | [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)                        | 0.72       |
-| 15.1.1     | [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)                        | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -157,11 +155,7 @@ const styles = StyleSheet.create({
 
 
 ```
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
@@ -177,25 +171,29 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.引入原生端代码
-
+### 2.2. 引入原生端代码
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
-方法一：通过 har 包引入 (推荐)
+方法一：通过 har 包引入（推荐）
 
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
@@ -203,25 +201,24 @@ const styles = StyleSheet.create({
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-camera-kit": "file:../../node_modules/@react-native-ohos/react-native-camera-kit/harmony/camera_kit.har"
+    "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/Package_Name/harmony/camera_kit.har"
+    // 提示: "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"（删除）
   }
 ```
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
 ohpm install
 ```
-
 方法二：直接链接源码
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RTNCameraKitView 组件
+### 2.3. 在 ArkTs 侧引入 RTNCameraKitView 组件
 
 找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
@@ -250,7 +247,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   ...
 ```
 
-### 4.在 ArkTs 侧引入 RTNCameraKitPackage
+### 2.4. 在 ArkTs 侧引入 RTNCameraKitPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -266,7 +263,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5.配置 CMakeLists 和引入 CameraKitPackage
+### 2.5. 配置 CMakeLists 和引入 CameraKitPackage
 
 > 若使用的是 <= 14.0.1 版本，请跳过本章。
 
@@ -316,7 +313,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ```
 </details>
 
-## 运行
+## 2.6. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -329,9 +326,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -341,7 +338,7 @@ ohpm install
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-### 权限要求
+### 3.2权限要求
 
 以下权限中有`system_basic` 权限，而默认的应用权限是 `normal` ，只能使用 `normal` 等级的权限，所以可能会在安装hap包时报错**9568289**，请参考 [文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/bm-tool-V5#ZH-CN_TOPIC_0000001884757326__%E5%AE%89%E8%A3%85hap%E6%97%B6%E6%8F%90%E7%A4%BAcode9568289-error-install-failed-due-to-grant-request-permissions-failed) 修改应用等级为 `system_basic`
 
@@ -408,8 +405,15 @@ ohpm install
   ]
 }
 ```
+### 3.3. 编译运行API要求
 
-## 属性
+> [!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
+
+> [!TIP] 以下功能依赖特定版本的API，使用 `低于指定API版本的工程编译` 或 `低于指定API版本的ROM运行` 均可能导致部分功能受限。
+1. 15.1.1版本引入[display.on('change')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-display#displayonaddremovechange)，实现了监听屏幕方向的功能，此API需要在支持`API20+`的工程编译，并在支持`API20+`的ROM上运行，方可生效。
+1. 14.0.2版本引入[display.on('change')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-display#displayonaddremovechange)，实现了监听屏幕方向的功能，此API需要在支持`API20+`的工程编译，并在支持`API20+`的ROM上运行，方可生效。
+
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -463,7 +467,7 @@ ohpm install
 | frameColor  | 条形码扫描器框架可视化的颜色。默认值：`yellow`     | string | no       | All | yes               |
 | onReadCode  | 扫描器成功读取条形码时的回调。返回的事件包含`codeStringValue`。默认值：`null`。例如：`onReadCode={(event) => console.log(event.nativeEvent.codeStringValue)}     | Function | no       | All | yes               |
 
-## 静态方法
+## 5. 静态方法
 
 | Name  | Description         | Type       | Required | Platform | HarmonyOS Support |
 | ----- | ------------------- | ---------- | -------- | -------- | ----------------- |
@@ -472,7 +476,7 @@ ohpm install
 | checkDeviceCameraAuthorizationStatus  | `AVAuthorizationStatusAuthorized`返回`true`，否则返回`false` | Promise<boolean> | All      | Yes               |Yes|
 
 
-## 遗留问题
+## 6. 遗留问题
 
 - [ ] 不支持查询传感器旋转角度 [issue#1](https://github.com/react-native-oh-library/react-native-camera-kit/issues/1) 
 - [ ] 不支持使用前置相机进行扫码 [issue#2](https://github.com/react-native-oh-library/react-native-camera-kit/issues/2) 
@@ -481,8 +485,9 @@ ohpm install
 - [ ] 暂不支持resetFocusWhenMotionDetected属性 [issue#5](https://github.com/react-native-oh-library/react-native-camera-kit/issues/5)
 - [ ] 暂不支持resizeMode属性 [issue#6](https://github.com/react-native-oh-library/react-native-camera-kit/issues/6)
 
-## 其他
+## 7. 其他
+onOrientationChange属性做了兼容性处理，当手机镜像>=20时，display.on('change')接口能够生效，可以返回四个方向的状态值，当手机镜像<20时，使用MediaQueryListener.on('change')接口，只返回横竖屏的状态值。
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/teslamotors/react-native-camera-kit/blob/master/LICENSE) ，请自由地享受和参与开源。

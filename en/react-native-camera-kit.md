@@ -1,22 +1,20 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-camera-kit</code> </h1>
 </p>
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-camera-kit)
+This project is based on [react-native-camera-kit](https://github.com/react-native-oh-library/react-native-camera-kit).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-camera-kit` , The version correspondence details are as follows:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-camera-kit | ~ 15.1.1| [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases) | 0.77.* | No | API20+ | 14.0.0-beta15 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-camera-kit) | 
+| @react-native-ohos/react-native-camera-kit | ~ 14.0.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases) | 0.72.* | Yes | API20+ | 14.0.0-beta15 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-camera-kit) | 
+| @react-native-oh-tpl/react-native-camera-kit | <= 14.0.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72.* | No | API20+ | 14.0.0-beta15 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-camera-kit) | 
 
-Please refer to the Releases page of the third-party library for the corresponding version information:
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 14.0.1@deprecated      | [@react-native-oh-tpl/react-native-camera-kit Releases(deprecated)](https://github.com/react-native-oh-library/react-native-camera-kit/releases) | 0.72       |
-| 14.0.2      | [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)                        | 0.72       |
-| 15.1.1     | [@react-native-ohos/react-native-camera-kit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-camera-kit/releases)                        | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -157,11 +155,7 @@ const styles = StyleSheet.create({
 
 
 ```
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
@@ -169,29 +163,37 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 | ~14.0.2                              |  Yes             |  0.72     |
 | <= 14.0.1@deprecated            |  No              |  0.72     |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
+- Use the HAR file.
+- Directly link to the source code。
 
 Method 1 (recommended): Use the HAR file.
 
@@ -201,8 +203,8 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-camera-kit": "file:../../node_modules/@react-native-ohos/react-native-camera-kit/harmony/camera_kit.har"
+    "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/Package_Name/harmony/camera_kit.har"
+    // NOTE: "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"(Delete)
   }
 ```
 
@@ -219,7 +221,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Introduce RTNCameraKitView component to ArkTs
+### 2.3. Introduce RTNCameraKitView component to ArkTs
 
 Find `function buildCustomRNComponent()`, Generally located in `entry/src/main/ets/pages/index.ets ` or `entry/src/main/ets/rn/LoadBundle.ets`, add:
 
@@ -249,7 +251,7 @@ In `entry/src/main/ets/pages/index.ets`, if the `arkTsComponentNames` array (new
   ...
 ```
 
-### 4. Introducing RTNCameraKitPackage to ArkTS
+### 2.4. Introducing RTNCameraKitPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -265,7 +267,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5. Configuring CMakeLists and Introducing CameraKitPackage
+### 2.5. Configuring CMakeLists and Introducing CameraKitPackage
 
 > If you are using version <= 14.0.1, please skip this chapter.
 
@@ -315,7 +317,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 ```
 </details>
 
-## Running
+## 2.6. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -328,9 +330,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -340,7 +342,7 @@ Verified in the following versions.
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-### Permission Requirements
+### 3.2. Permission Requirements
 
 The following permissions include the `system_basic` permission, but the default application permission is `normal`. Only the `normal` permission can be used. Therefore, the error * 9568289 * * * may be reported during the installation of the HAP package. For details, see [Document](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/bm-tool-V5#EN_TOPIC_0000001884757326__%E5%AE%89%E8%A3%85hap%E6%97%B6%E6%8F%90%E7%A4%BAcode9568289-error-install-failed-due-to-grant-request-permissions-failed) Change the application level to `system_basic`.
 
@@ -407,8 +409,16 @@ Open `entry/src/main/resources/base/element/string.json` and add the following i
   ]
 }
 ```
+### 3.3. API requirements
 
-## Properties
+> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
+
+> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+
+1. Version 15.1.1 introduced [display.on('change')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-display#displayonaddremovechange), implemented the function of monitoring screen orientation, This API requires compilation in a project that supports `API20+` and must run on a ROM that supports `API20+` to take effect.
+2. Version 14.0.2 introduced [display.on('change')](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-display#displayonaddremovechange), implemented the function of monitoring screen orientation, This API requires compilation in a project that supports `API20+` and must run on a ROM that supports `API20+` to take effect.
+
+## 4. Properties
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -462,7 +472,7 @@ Open `entry/src/main/resources/base/element/string.json` and add the following i
 | frameColor          | Color of barcode scanner frame visualization. Default: `yellow` | string                | no       | All      | yes               |
 | onReadCode          | Callback when scanner successfully reads barcode. Returned event contains `codeStringValue`. Default: `null`. Ex: `onReadCode={(event) => console.log(event.nativeEvent.codeStringValue)} | Function              | no       | All      | yes               |
 
-## Methods
+## 5. Methods
 
 | Name                                 | Description                                                  | Type                 | Required | Platform | HarmonyOS Support |
 | ------------------------------------ | ------------------------------------------------------------ | -------------------- | -------- | -------- | ----------------- |
@@ -471,7 +481,7 @@ Open `entry/src/main/resources/base/element/string.json` and add the following i
 | checkDeviceCameraAuthorizationStatus | `AVAuthorizationStatusAuthorized` returns `true` otherwise, returns `false` | Promise<boolean>     | All      | Yes      | Yes               |
 
 
-## Known Issues
+## 6. Known Issues
 
 - [ ] The sensor rotation angle cannot be queried. [issue#1](https://github.com/react-native-oh-library/react-native-camera-kit/issues/1) 
 - [ ] The front camera cannot be used for code scanning. [issue#2](https://github.com/react-native-oh-library/react-native-camera-kit/issues/2) 
@@ -480,8 +490,9 @@ Open `entry/src/main/resources/base/element/string.json` and add the following i
 - [ ] The resetFocusWhenMotionDetected attribute is not supported. [issue#5](https://github.com/react-native-oh-library/react-native-camera-kit/issues/5)
 - [ ] The resizeMode attribute is not supported currently. [issue#6](https://github.com/react-native-oh-library/react-native-camera-kit/issues/6)
 
-## Others
+## 7. Others
+The onOrientationChange property has been optimized for compatibility. When the device API level is 20 or above, the display.on('change') interface takes effect and returns orientation status values for all four directions. When the device API level is below 20, the MediaQueryListener.on('change') interface is used instead, which only returns portrait and landscape orientation status values.
 
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/teslamotors/react-native-camera-kit/blob/master/LICENSE).
