@@ -1,4 +1,4 @@
-> Template Version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-tcp-socket</code> </h1>
@@ -14,19 +14,20 @@
 
 > [!TIP] [Github Address](https://github.com/react-native-oh-library/react-native-tcp-socket)
 
-## Installation & Usage
+This project is based on [@react-native-ohos/react-native-tcp-socket](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket).
 
-Please check the corresponding version information in the third-party library's Releases:
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-tcp-socket`, The version correspondence details are as follows:
 
-| Third-party Version | Release Information | Supported RN Version |
-| ------------------- | ------------------- | -------------------- |
-| <= 6.2.0-0.0.3@deprecated | [@react-native-oh-tpl/react-native-tcp-socket Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tcp-socket/releases) | 0.72 |
-| 6.2.1 | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.72 |
-| 6.3.1 | [@react-native-ohos/react-native-tcp-socket Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.77 |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-tcp-socket | ~6.4.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.82.* | Yes | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tcp-socket) |
+| @react-native-ohos/react-native-tcp-socket | ~6.3.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.77.* | No | API12+ | 3.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tcp-socket) |
+| @react-native-ohos/react-native-tcp-socket | ~6.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tcp-socket/releases) | 0.72.* | Yes | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tcp-socket) |
+| @react-native-oh-tpl/react-native-tcp-socket | <= 6.2.0-0.0.3@deprecated  | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tcp-socket/releases) | 0.72.*      | No | API12+ | 3.0.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-tcp-socket) |
 
-For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
-Navigate to your project directory and run the following command:
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
@@ -577,23 +578,24 @@ const styles = StyleSheet.create({
 
 This library has been adapted for `Codegen`. Before use, you need to actively execute the command to generate the third-party library bridging code. Please refer to the [Codegen Usage Documentation](/zh-cn/codegen.md) for details.
 
-## Link
+## 2. Link
 
-|                                      | 是否支持autolink | RN框架版本 |
+|                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------|------------|
+| ~6.4.1                               |  Yes              |  0.82     |
 | ~6.3.1                               |  No              |  0.77     |
 | ~6.2.1                               |  Yes             |  0.72     |
 | <= 6.2.0-0.0.3@deprecated            |  No              |  0.72     |
 
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
 <details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Add the overrides field to the root `oh-package.json5`
+### 2.1 Add the overrides field to the root `oh-package.json5`
 
 ```json
 {
@@ -604,7 +606,7 @@ This library has been adapted for `Codegen`. Before use, you need to actively ex
 }
 ```
 
-### 2. Import Native Code
+### 2.2 Import Native Code
 
 There are currently two methods:
 
@@ -637,7 +639,7 @@ Method 2: Link Source Code Directly
 
 > [!TIP] If you need to link source code directly, please refer to the [Direct Link Source Code Guide](/zh-cn/link-source-code.md).
 
-### 3. Configure CMakeLists and Import TcpSocketPackage
+### 2.3 Configure CMakeLists and Import TcpSocketPackage
 
 > If you are using version <= 6.2.0-0.0.3, please skip this chapter.
 
@@ -698,7 +700,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Import TcpSocketPackage on the ArkTS Side
+### 2.4 Import TcpSocketPackage on the ArkTS Side
 
 Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
@@ -714,7 +716,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+## 2.5 Running
 
 Click the `sync` button in the top right corner.
 
@@ -727,9 +729,9 @@ ohpm install
 
 Then compile and run.
 
-## Constraints & Limitations
+## 3. Constraints & Limitations
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -738,8 +740,9 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-### Permission Requirements
+### 3.2 Permission Requirements
 
 Requires network information permission: "ohos.permission.GET_NETWORK_INFO" and internet usage permission: "ohos.permission.INTERNET". Configure as follows:
 
@@ -757,7 +760,7 @@ Open `entry/src/main/module.json5` and add:
 ]
 ```
 
-## API
+## 4. API
 
 > [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for that property.
 
@@ -846,13 +849,13 @@ Open `entry/src/main/module.json5` and add:
 | getPeerCertificate() | Get the Certificate Information of the Remote Server | function | No | Android | Yes |
 | on('secureConnect') | Triggered When a secure connection is established | event | No | Android,iOS | Yes |
 
-## Known Issues
+## 5. Known Issues
 
 - [ ] Currently unable to implement multithreading: [issue#3](https://github.com/react-native-oh-library/react-native-tcp-socket/issues/3)
 - [ ] Certificate retrieval only has an async interface, currently returns a promise, inconsistent with the synchronous interface on Android: [issue#4](https://github.com/react-native-oh-library/react-native-tcp-socket/issues/4)
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is based on [The MIT License (MIT)](https://github.com/Rapsssito/react-native-tcp-socket/blob/master/LICENSE). Feel free to enjoy and contribute to open source.
