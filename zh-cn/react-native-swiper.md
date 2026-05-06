@@ -1,34 +1,27 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
-  <h1 align="center"> <code>@react-native-oh-tpl/react-native-swiper</code> </h1>
-</p>
-<p align="center">
-        <a href="https://github.com/react-native-oh-library/react-native-swiper/blob/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/leecade/react-native-swiper/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
+  <h1 align="center"> <code>@react-native-ohos/react-native-swiper</code> </h1>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-swiper)
-> 
->请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+本项目基于 [react-native-swiper](https://github.com/leecade/react-native-swiper) 开发。
 
-| 三方库版本 | 发布信息                                                                                                                           | 支持RN版本 | 
-| ---------- |--------------------------------------------------------------------------------------------------------------------------------|------|
-| 1.6.1 @deprecated    | [@react-native-oh-tpl/react-native-swiper Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72 |
-| 1.6.1    | [@react-native-ohos/react-native-swiper](https://github.com/react-native-oh-library/react-native-swiper/releases)                                                                                     | 0.72/0.77 |
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-swiper`，版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-swiper | 1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72.*/0.77.*/0.82.* | 是 | API12+ | 1.6.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper) | 
+| @react-native-oh-tpl/react-native-swiper | 1.6.1 @deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72.* | 否 | API12+ | 1.6.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-swiper) | 
 
-## 安装与使用
+## 1. 安装与使用
+
+进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm i @react-native-ohos/react-native-swiper --save
+npm install @react-native-ohos/react-native-swiper
 ```
 
 #### **yarn**
@@ -39,7 +32,9 @@ yarn add @react-native-ohos/react-native-swiper
 
 <!-- tabs:end -->
 
-快速使用：
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
 import React, { Component } from "react";
@@ -95,17 +90,25 @@ export default class SwiperComponent extends Component {
 AppRegistry.registerComponent("myproject", () => SwiperComponent);
 ```
 
-## 约束与限制
+## 2. Link
 
-### 兼容性
+|                                      | 是否支持autolink | RN框架版本 |
+|--------------------------------------|------------------|-----------|
+| 1.6.1 (@react-native-ohos)           |  Yes             |  0.72/0.77/0.82 |
+| 1.6.1 @deprecated (@react-native-oh-tpl) |  No          |  0.72     |
 
-在以下版本验证通过
+## 3. 约束与限制
+
+### 3.1. 兼容性
+
+本文档内容基于以下版本验证通过：
 
 1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
 2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-3. RNOH：0.77.18; SDK：OpenHarmony 6.0.0.47(API Version 20 Release); IDE：DevEco Studio 6.0.0.47 Releas; 5.1.1.45（SP1C00E45R4P4）;
+3. RNOH：0.77.18; SDK：OpenHarmony 6.0.0.47(API Version 20 Release); IDE：DevEco Studio 6.0.0.47 Release; ROM：5.1.1.45（SP1C00E45R4P4）;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -217,7 +220,7 @@ var swiper = React.createClass({
 })
 ```
 
-### 方法
+## 5. 静态方法
 
 #### scrollBy(index, animated)
 
@@ -226,15 +229,13 @@ var swiper = React.createClass({
 | index    | offset index | `number` | `undefined` | All      | YES               |
 | animated | offset index |  `bool`  |   `true`    | All      | YES               |
 
-### 遗留问题
+## 6. 遗留问题
 
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持
 - [ ] 组件轮播图RNOH版本为0.72.13暂时有不居中问题，在RNOH版本为0.72.19上解决
 
-### 其他
-
-### 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/leecade/react-native-swiper/blob/master/LICENSE) ，请自由地享受和参与开源。

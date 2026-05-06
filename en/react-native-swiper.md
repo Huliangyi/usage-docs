@@ -1,36 +1,28 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
-  <h1 align="center"> <code>@react-native-oh-tpl/react-native-swiper</code> </h1>
-</p>
-<p align="center">
-        <a href="https://github.com/react-native-oh-library/react-native-swiper/blob/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/leecade/react-native-swiper/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
+  <h1 align="center"> <code>@react-native-ohos/react-native-swiper</code> </h1>
 </p>
 
+This project is based on [react-native-swiper](https://github.com/leecade/react-native-swiper).
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-swiper)
-> 
-> 
->Please check the Release information for the corresponding version on the Releases page of the third-party library:
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-swiper`, The version correspondence details are as follows:
 
-| Third-Party Library Version | Release Information                                                                                                                           | Supported RN Versions | 
-| --------------------------- |-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------|
-| 1.6.1 @deprecated           | [@react-native-oh-tpl/react-native-swiper Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases)      | 0.72                |
-| 1.6.1                       | [@react-native-ohos/react-native-swiper](https://github.com/react-native-oh-library/react-native-swiper/releases)                             | 0.72/0.77           |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-swiper | 1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72.*/0.77.*/0.82.* | Yes | API12+ | 1.6.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper) | 
+| @react-native-oh-tpl/react-native-swiper | 1.6.1 @deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72.* | No | API12+ | 1.6.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-swiper) | 
 
-## Installation and Usage
+## 1. Installation and Usage
+
+Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm i @react-native-ohos/react-native-swiper --save
+npm install @react-native-ohos/react-native-swiper
 ```
 
 #### **yarn**
@@ -42,6 +34,8 @@ yarn add @react-native-ohos/react-native-swiper
 <!-- tabs:end -->
 
 The following code shows the basic use scenario of the repository:
+
+> [!WARNING] The name of the imported repository remains unchanged.
 
 ```js
 import React, { Component } from "react";
@@ -97,17 +91,25 @@ export default class SwiperComponent extends Component {
 AppRegistry.registerComponent("myproject", () => SwiperComponent);
 ```
 
-## Constraints
+## 2. Manual Link
 
-### Compatibility
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|------------------|-----------|
+| 1.6.1 (@react-native-ohos)           |  Yes             |  0.72/0.77/0.82 |
+| 1.6.1 @deprecated (@react-native-oh-tpl) |  No          |  0.72     |
+
+## 3. Constraints
+
+### 3.1 Compatibility
 
 This document is verified based on the following versions:
 
 1. RNOH: 0.72.13; SDK: HarmonyOS NEXT Developer Preview1; IDE: DevEco Studio 4.1.3.500; ROM: 2.0.0.58;
 2. RNOH: 0.72.33; SDK: OpenHarmony 5.0.0.71 (API Version 12 Release); IDE: DevEco Studio 5.0.3.900; ROM: NEXT.0.0.71;
-3. RNOH：0.77.18; SDK：OpenHarmony 6.0.0.47(API Version 20 Release); IDE：DevEco Studio 6.0.0.47 Releas; 5.1.1.45（SP1C00E45R4P4）;
+3. RNOH: 0.77.18; SDK: OpenHarmony 6.0.0.47(API Version 20 Release); IDE: DevEco Studio 6.0.0.47 Release; ROM: 5.1.1.45（SP1C00E45R4P4）;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.328 SP26;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -219,7 +221,7 @@ var swiper = React.createClass({
 })
 ```
 
-### Static Methods
+## 5. Static Methods (If Any)
 
 #### scrollBy(index, animated)
 
@@ -228,15 +230,13 @@ var swiper = React.createClass({
 | index    | offset index | `number` | `undefined` | All      | YES               |
 | animated | offset index |  `bool`  |   `true`    | All      | YES               |
 
-### Known Issues
+## 6. Known Issues
 
 - [ ] The **scrollsToTop** property is inherited from RNOH **scrollview**. Currently, **scrollsToTop** in RNOH is not supported.
 - [ ] The **removeClippedSubviews** property is inherited from RNOH **scrollview**. Currently, **removeClippedSubviews** in RNOH is not supported.
 - [ ] The **automaticallyAdjustContentInsets** property is inherited from RNOH **scrollview**. Currently, **automaticallyAdjustContentInsets** in RNOH is not supported.
 - [ ] In the RNOH version 0.72.13, the swiper component cannot be centered. This problem is solved in the RNOH version 0.72.19.
 
-### Others
-
-### License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/leecade/react-native-swiper/blob/master/LICENSE).
