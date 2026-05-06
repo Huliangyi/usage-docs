@@ -10,7 +10,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-swiper | ~1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | `0.72.*/0.77.*/0.82.*` | Yes | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper) | 
+| @react-native-ohos/react-native-swiper | ~1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | `0.72.*/0.77.*/0.82.*` | No | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper) | 
 | @react-native-oh-tpl/react-native-swiper | 1.6.1 @deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72.* | No | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-swiper) | 
 
 ## 1. Installation and Usage

@@ -9,7 +9,7 @@
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-swiper`，版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-swiper | ~1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | `0.72.*/0.77.*/0.82.*` | 是 | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper) | 
+| @react-native-ohos/react-native-swiper | ~1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases) | `0.72.*/0.77.*/0.82.*` | 否 | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-swiper) | 
 | @react-native-oh-tpl/react-native-swiper | 1.6.1 @deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72.* | 否 | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-swiper) | 
 
 ## 1. 安装与使用
