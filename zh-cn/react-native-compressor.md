@@ -863,7 +863,15 @@ UploaderHttpMethod，HttpMethod的属性PATCH，getRealPath接口的参数type�
 
 ## 其他
 视频缩率图的尺寸规格最大边为512，另一条边根据视频的原始宽高比进行缩放得到。
-支持压缩的视频格式3pg需要在API22以上才支持。
+
+压缩支持的媒体文件格式：
+
+支持图片格式：JPEG、PNG、GIF、BMP、WebP、HEIC
+
+支持视频格式：MP4、MKV、3gp（API22+）
+
+支持音频格式：WAV、MP3、MP4
+
 
 ## 目录结构
 ````

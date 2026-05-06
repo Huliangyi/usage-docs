@@ -862,7 +862,13 @@ Compression is not supported for media file formats[issue # 4](https://gitcode.c
 ## Other
 The maximum dimension of the video thumbnail is 512, and the other side is scaled according to the original aspect ratio of the video.
 
-The 3pg video format supporting compression is only available on API 22 and above.
+Supported media file formats for compression:
+
+Supporting image formats: JPEG, PNG, GIF, BMP, WebP, HEIC
+
+Support video formats: MP4, MKV, 3gp (API22+)
+
+Supports audio formats: WAV, MP3, MP4
 
 ## Directory Structure
 ```
