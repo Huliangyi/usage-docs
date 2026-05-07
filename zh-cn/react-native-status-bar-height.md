@@ -9,7 +9,7 @@
 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-status-bar-height | ~ 2.6.1   | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.82.\*/0.77.\*/0.72.* | 否 | API12+ | 2.6.0| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-status-bar-height) | 
+| @react-native-ohos/react-native-status-bar-height | ~ 2.6.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-status-bar-height/releases) | 0.82.\*/0.77.\*/0.72.* | 否 | API12+ | 2.6.0| [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-status-bar-height) | 
 
 ## 1. 安装与使用
 
