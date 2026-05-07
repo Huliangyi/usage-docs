@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-drag-sort</code> </h1>
@@ -13,18 +13,16 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-drag-sort)
+This project is based on [react-native-drag-sort](https://github.com/mochixuan/react-native-drag-sort)。
 
-## Installation and Usage
+This third-party library is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-drag-sort`, The version correspondence details are as follows:
 
-
-Please refer to the Release page of the corresponding third-party library for version information:
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-drag-sort | 2.5.0    | [Gitcode Releases]() | 0.77/0.82 | No | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-drag-sort?activeTab=versions) |
-| @react-native-oh-tpl/react-native-drag-sort | 2.4.4    | [Github Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.72 | No | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-drag-sort?activeTab=versions) |
+| @react-native-ohos/react-native-drag-sort | ~2.5.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.77/0.82.* | No | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-drag-sort?activeTab=versions) |
+| @react-native-oh-tpl/react-native-drag-sort | 2.4.4-0.1.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.72 | No | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-drag-sort?activeTab=versions) |
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1.Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -580,9 +578,9 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Constraints
+## 2.Constraints
 
-### Compatibility
+### 2.1Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -592,7 +590,7 @@ The content of this document has been verified based on the following versions:
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
 3. RNOH: 0.82.1; SDK: HarmonyOS-5.0.0(API12); IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
 
-## Properties
+## 3.Properties
 
 ### DragSortableView
 
@@ -690,12 +688,12 @@ The content of this document has been verified based on the following versions:
 |     **dataSource**        |          DataSource array for list                |                          array                           |   Yes    | iOS/Android |        Yes        |
 |     **keyExtractor**      |        item's unique key                          |                   (item,index) => key                    |   Yes    | iOS/Android |        Yes        |
 
-## Known Issues
+## 4.Known Issues
 
 - [ ] scrollIndicatorInsets attribute not effective: [issue#179](https://github.com/mochixuan/react-native-drag-sort/issues/179)
 
-## Others
+## 5.Others
 
-## License
+## 6.License
 
 This project is licensed under [The Apache License (Apache)](https://github.com/mochixuan/react-native-drag-sort/blob/master/LICENSE).
