@@ -304,6 +304,7 @@ ohpm install
 ## 5. 遗留问题
 - [ ] 部分接口暂未开发：[issue#5](https://github.com/react-native-oh-library/mixpanel-react-native/issues/5)
 - [ ] init接口中useGzipCompression参数暂未支持：[issue#14](https://github.com/react-native-oh-library/mixpanel-react-native/issues/14)
+- [ ] getGroup因Group核心功能尚未实现，实际不可用：[issue#31](https://github.com/react-native-oh-library/mixpanel-react-native/issues/31)
 
 ## 6. 其他
 
