@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-drag-sort</code> </h1>
@@ -13,17 +13,15 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-drag-sort)
+本项目基于 [原库react-native-drag-sort](https://github.com/mochixuan/react-native-drag-sort) 开发。
 
-## 安装与使用
-
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+该第三方库支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-drag-sort  版本所属关系如下
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-drag-sort | 2.5.0    | [Gitcode Releases]() | 0.77/0.82 | 否 | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-drag-sort?activeTab=versions) |
-| @react-native-oh-tpl/react-native-drag-sort | 2.4.4    | [Github Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.72 | 否 | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-drag-sort?activeTab=versions) |
+| @react-native-ohos/react-native-drag-sort | 2.5.0    | [@react-native-ohos/react-native-drag-sort Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.77/0.82.* | 否 | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-drag-sort?activeTab=versions) |
+| @react-native-oh-tpl/react-native-drag-sort | 2.4.4    | [@react-native-oh-tpl/react-native-drag-sort Releases](https://github.com/react-native-oh-library/react-native-drag-sort/releases) | 0.72 | 否 | API12+ | 2.4.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-drag-sort?activeTab=versions) |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1.安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -575,9 +573,9 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 约束与限制
+## 2.约束与限制
 
-### 兼容性
+### 2.1兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -587,7 +585,7 @@ const styles = StyleSheet.create({
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
 3. RNOH: 0.82.1; SDK: HarmonyOS-5.0.0(API12); IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
 
-## 属性
+## 3.属性
 
 ### DragSortableView
 
@@ -686,12 +684,12 @@ const styles = StyleSheet.create({
 | **dataSource** | 列表的数据源数组 | array | Yes | iOS/Android | Yes |
 | **keyExtractor** | 项目的唯一键 | (item,index) => key | Yes | iOS/Android | Yes |
 
-## 遗留问题
+## 4.遗留问题
 
 - [ ] scrollIndicatorInsets属性不生效: [issue#179](https://github.com/mochixuan/react-native-drag-sort/issues/179)
 
-## 其他
+## 5.其他
 
-## 开源协议
+## 6.开源协议
 
 本项目基于 [The Apache License (Apache)](https://github.com/mochixuan/react-native-drag-sort/blob/master/LICENSE) ，请自由地享受和参与开源。
