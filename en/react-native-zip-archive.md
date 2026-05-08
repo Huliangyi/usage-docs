@@ -56,7 +56,6 @@ The following code shows the basic use scenario of the repository:
 import React, { useState, useEffect } from 'react';
 import { View, Button, StyleSheet, TextInput, Alert, Text, ActivityIndicator } from 'react-native';
 import { pathParameters, zip, unzip, zipWithPassword, unzipWithPassword, subscribe, creteFile, isPasswordProtected, unzipAssets, getUncompressedSize } from 'react-native-zip-archive';
-import { ProgressBar } from 'react-native-paper';
 
 export default function ZipArchiveDemo() {
     const [fileName, setFileName] = useState('');
@@ -516,7 +515,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC nativi_minizip)
++ target_link_libraries(rnoh_app PUBLIC rnoh_zipArchive-package)
 # RNOH_END: manual_package_linking_2
 ```
 
