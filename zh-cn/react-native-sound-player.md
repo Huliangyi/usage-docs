@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-sound-player</code> </h1>
@@ -9,9 +9,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-sound-player Releases](https://github.com/react-native-oh-library/react-native-sound-player/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-| 三方库版本                 | 发布信息                                      |  支持RN版本                 |
-| ------------------------- | ------------------------------------------------- |  -------------------------- |
-| 0.14.6                 | [@react-native-oh-tpl/react-native-sound-player Releases](https://github.com/react-native-oh-library/react-native-sound-player/releases)  | 0.72 |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-sound-player | ~ 0.15.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-sound-player/releases) | 0.82.* | 是 | API12+ | 0.14.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sound-player) | 
+| @react-native-oh-tpl/react-native-sound-player | ~ 0.14.6 | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sound-player/releases) | 0.72.*/0.77.* | 否 | API12+ | 0.14.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sound-player) | 
 
 ## 1. 安装与使用
 
@@ -20,13 +21,13 @@
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-sound-player
+npm install @react-native-ohos/react-native-sound-player
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-sound-player
+yarn add @react-native-ohos/react-native-sound-player
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -125,24 +126,33 @@ const SoundPlayerDemo = () => {
 export default SoundPlayerDemo;
 ```
 
-## 2. Manual Link
+## 使用 Codegen
 
-此步骤为手动配置原生依赖项的指导。
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
+
+## 2. Link
+
+|                     | 是否支持autolink | RN框架版本 |
+|---------------------|-----------------|------------|
+| ~0.15.0              |  Yes             |  0.82     |
+| ~0.14.6              |  No              |  0.77     |
+| ~0.14.6              |  No              |  0.72     |
+
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 2.1. Overrides RN SDK
-
-为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
-
-关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)：
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
+  ...
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+    "@rnoh/react-native-openharmony" : "file:./react_native_openharmony"
   }
 }
 ```
@@ -254,39 +264,39 @@ ohpm install
 
 | Name        | Description                                       | Type   | Required | Platform    | HarmonyOS Support |
 | ----------- | ------------------------------------------------- | ------ | -------- |-------------| ----------------- |
-| playSoundFileAsync | Asynchronous Play the sound file named `fileName` async with file type `fileType`. | function | no      | /           | yes          |
-| loadSoundFileAsync | Asynchronous Load the sound file named `fileName` with file type `fileType`, without playing it. | function | no     | /           | yes        |
-| playUrlAsync | Asynchronous Play the audio from url. | function | no     | /           | yes        |
-| loadUrlAsync | Asynchronous Load the audio from the given `url` without playing it | function | no     | /           | yes        |
-| playAssetAsync | Asynchronous Play the audio from an asset, to get the asset number use `require('./assets/tone.mp3')`. | function | no     | /           | yes        |
-| loadAssetAsync | Asynchronous Load the audio from an asset like above but without playing it. | function | no     | /           | yes        |
-| playAsync | Asynchronous Play the loaded sound file. This function is the same as `resumeAsync`. | function | no     | /           | yes        |
-| pauseAsync | Asynchronous Pause the currently playing file. | function | no     | /           | yes        |
-| resumeAsync | Asynchronous Resume from pause and continue playing the same file. This function is the same as `playAsync`. | function | no     | /           | yes        |
-| stopAsync | Asynchronous Stop playing. | function | no     | /           | yes        |
-| playSoundFile | Play the sound file named `fileName` with file type `fileType`. | function | no      | Android/iOS | no             |
-| loadSoundFile | Load the sound file named `fileName` with file type `fileType`, without playing it. | function | no     | Android/iOS | no           |
-| playUrl | Play the audio from url. | function | no     | Android/iOS | no           |
-| loadUrl | Load the audio from the given `url` without playing it | function | no     | Android/iOS | no           |
-| playAsset | Play the audio from an asset, to get the asset number use `require('./assets/tone.mp3')`. | function | no     | Android/iOS | no           |
-| loadAsset | Load the audio from an asset like above but without playing it. | function | no     | Android/iOS | no           |
-| onFinishedPlaying | Subscribe to the "finished playing" event. The `callback` function is called whenever a file is finished playing. ***\*This function will be deprecated soon, please use** **`addEventListener`** \**. | function | no     | All         | yes               |
-| onFinishedLoading | Subscribe to the "finished loading" event. The `callback` function is called whenever a file is finished loading, i.e. the file is ready to be `play()`, `resume()`, `getInfo()`, etc. ***\*This function will be deprecated soon, please use** **`addEventListener`** \**. | function | no     | All         | yes               |
-| addEventListener | Subscribe to any event. Returns a subscription object. Subscriptions created by this function cannot be removed by calling unmount(). You NEED to call yourSubscriptionObject.remove() when you no longer need this event listener or whenever your component unmounts. | function | no     | All         | yes               |
-| play | Play the loaded sound file. This function is the same as `resume`. | function | no     | Android/iOS | no           |
-| pause | Pause the currently playing file. | function | no     | Android/iOS | no           |
-| resume | Resume from pause and continue playing the same file. This function is the same as `play`. | function | no     | Android/iOS | no           |
-| stop | Stop playing. | function | no     | Android/iOS | no           |
-| seek | Seek to seconds of the currently playing file. | function | no     | All         | yes               |
-| setVolume | Set the volume of the current player. This does not change the volume of the device. | function | no     | All         | yes               |
-| setNumberOfLoops | 0 means to play the sound once, other numbers indicate an indefinite loop. | function | no     | All         | yes               |
-| getInfo | Get the currentTime and duration of the currently mounted audio media. This function returns a promise which resolves to an Object containing currentTime and duration properties. | function | no     | All         | yes               |
-| unmount | Unsubscribe the "finished playing" and "finished loading" event. ***\*This function will be deprecated soon, please use** **`addEventListener`** **and remove your own listener by calling** **`yourSubscriptionObject.remove()`*****\***. | function | no     | All         | yes               |
-| playSoundFileWithDelay | Only available on iOS. Play the sound file named `fileName` with file type `fileType` after a a delay of `delay` in *_seconds_* from the current device time. | function | no     | iOS         | no           |
-| setSpeaker | Overwrite default audio output to speaker. | function | no     | iOS         | no           |
-| setMixAudio | If you set this option, your audio will be mixed with audio playing in background apps, such as the Music app. | function | no     | iOS         | no           |
-| setMixAudioAsync | Asynchronous method.If you set this option, your audio will be mixed with audio playing in background apps, such as the Music app. | function | no     | /           | yes        |
-| setSpeakerAsync | Asynchronous method. Overwrite default audio output to speaker.                                    | function | no     | /           | yes        |
+| playSoundFileAsync | 异步播放名为 `fileName`、类型为 `fileType` 的音频文件。 | function | no      | /           | yes          |
+| loadSoundFileAsync | 异步加载名为 `fileName`、类型为 `fileType` 的音频文件，但不播放。 | function | no     | /           | yes        |
+| playUrlAsync | 异步播放来自 URL 的音频。 | function | no     | /           | yes        |
+| loadUrlAsync | 异步加载来自指定 `url` 的音频，但不播放。 | function | no     | /           | yes        |
+| playAssetAsync | 异步播放来自资源文件的音频，资源编号可通过 `require('./assets/tone.mp3')` 获取。 | function | no     | /           | yes        |
+| loadAssetAsync | 异步加载来自资源文件的音频，但不播放。 | function | no     | /           | yes        |
+| playAsync | 异步播放已加载的音频文件。该方法与 `resumeAsync` 相同。 | function | no     | /           | yes        |
+| pauseAsync | 异步暂停当前正在播放的文件。 | function | no     | /           | yes        |
+| resumeAsync | 异步从暂停状态恢复，并继续播放同一个文件。该方法与 `playAsync` 相同。 | function | no     | /           | yes        |
+| stopAsync | 异步停止播放。 | function | no     | /           | yes        |
+| playSoundFile | 播放名为 `fileName`、类型为 `fileType` 的音频文件。 | function | no      | Android/iOS | no             |
+| loadSoundFile | 加载名为 `fileName`、类型为 `fileType` 的音频文件，但不播放。 | function | no     | Android/iOS | no           |
+| playUrl | 播放来自 URL 的音频。 | function | no     | Android/iOS | no           |
+| loadUrl | 加载来自指定 `url` 的音频，但不播放。 | function | no     | Android/iOS | no           |
+| playAsset | 播放来自资源文件的音频，资源编号可通过 `require('./assets/tone.mp3')` 获取。 | function | no     | Android/iOS | no           |
+| loadAsset | 加载来自资源文件的音频，但不播放。 | function | no     | Android/iOS | no           |
+| onFinishedPlaying | 订阅“播放完成”事件。文件播放结束时会调用 `callback` 函数。***\*该方法即将废弃，请改用** **`addEventListener`** \**。 | function | no     | All         | yes               |
+| onFinishedLoading | 订阅“加载完成”事件。文件加载完成后会调用 `callback` 函数，也就是文件已可用于 `play()`、`resume()`、`getInfo()` 等操作。***\*该方法即将废弃，请改用** **`addEventListener`** \**。 | function | no     | All         | yes               |
+| addEventListener | 订阅任意事件。返回一个订阅对象。通过此方法创建的订阅不能通过调用 unmount() 移除。你需要在不再需要该事件监听时，或者组件卸载时，调用 `yourSubscriptionObject.remove()`。 | function | no     | All         | yes               |
+| play | 播放已加载的音频文件。该方法与 `resume` 相同。 | function | no     | Android/iOS | no           |
+| pause | 暂停当前正在播放的文件。 | function | no     | Android/iOS | no           |
+| resume | 从暂停状态恢复，并继续播放同一个文件。该方法与 `play` 相同。 | function | no     | Android/iOS | no           |
+| stop | 停止播放。 | function | no     | Android/iOS | no           |
+| seek | 跳转到当前播放文件的指定秒数位置。 | function | no     | All         | yes               |
+| setVolume | 设置当前播放器的音量，不会修改设备音量。 | function | no     | All         | yes               |
+| setNumberOfLoops | 0 表示仅播放一次，其他数字表示无限循环。 | function | no     | All         | yes               |
+| getInfo | 获取当前挂载音频媒体的 currentTime 和 duration。该方法返回一个 promise，解析为包含 currentTime 和 duration 属性的对象。 | function | no     | All         | yes               |
+| unmount | 取消订阅“播放完成”和“加载完成”事件。***\*该方法即将废弃，请改用** **`addEventListener`** **，并在不再需要监听时通过调用** **`yourSubscriptionObject.remove()`*****\* 进行移除。 | function | no     | All         | yes               |
+| playSoundFileWithDelay | 仅 iOS 可用。将在当前设备时间的 `delay` 秒后播放名为 `fileName`、类型为 `fileType` 的音频文件。 | function | no     | iOS         | no           |
+| setSpeaker | 将默认音频输出切换为扬声器。 | function | no     | iOS         | no           |
+| setMixAudio | 如果设置此选项，你的音频将与后台应用中播放的音频混合，例如音乐应用。 | function | no     | iOS         | no           |
+| setMixAudioAsync | 异步方法。如果设置此选项，你的音频将与后台应用中播放的音频混合，例如音乐应用。 | function | no     | /           | yes        |
+| setSpeakerAsync | 异步方法。将默认音频输出切换为扬声器。                                    | function | no     | /           | yes        |
 
 ## 5. 遗留问题
 - [ ] 因系统侧暂未提供AVPlayer播放器生成和控制的同步方法，库依赖AVPlayer实现的同步功能暂未实现。需系统侧提供后补充。 问题：[issue#6](https://github.com/react-native-oh-library/react-native-sound-player/issues/6)。

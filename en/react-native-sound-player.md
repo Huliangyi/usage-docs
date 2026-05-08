@@ -8,9 +8,10 @@ This project is based on [react-native-sound-player@0.14.5](https://github.com/j
 
 Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-oh-tpl/react-native-sound-player Releases](https://github.com/react-native-oh-library/react-native-sound-player/releases). For older versions that are not published to npm, install the tgz package by referring to the [Installation Guide](/tgz-usage-en.md).
 
-| Version                   | Releases info                                      |  Support RN version                    |
-| ------------------------- | ------------------------------------------------- |  -------------------------- |
-| 0.14.6                 | [@react-native-oh-tpl/react-native-sound-player Releases](https://github.com/react-native-oh-library/react-native-sound-player/releases)  | 0.72 |
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-sound-player | ~ 0.15.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-sound-player/releases) | 0.82.* | 是 | API12+ | 0.14.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sound-player) | 
+| @react-native-oh-tpl/react-native-sound-player | ~ 0.14.6 | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sound-player/releases) | 0.72.*/0.77.* | 否 | API12+ | 0.14.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sound-player) | 
 
 ## 1. Installation and Usage
 
@@ -19,13 +20,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/react-native-sound-player
+npm install @react-native-ohos/react-native-sound-player
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-sound-player
+yarn add @react-native-ohos/react-native-sound-player
 ```
 
 The following code shows the basic use scenario of the repository:
@@ -124,24 +125,33 @@ const SoundPlayerDemo = () => {
 export default SoundPlayerDemo;
 ```
 
-## 2. Manual Link
+## Use Codegen
 
-This step provides guidance for manually configuring native dependencies.
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+## 2. Link
 
-### 2.1 Overrides RN SDK
+|                     | Is supported autolink | Supported RN Version |
+|---------------------|-----------------------|----------------------|
+| ~0.15.0              |  Yes             |  0.82     |
+| ~0.14.6              |  No              |  0.77     |
+| ~0.14.6              |  No              |  0.72     |
 
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
+  ...
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+    "@rnoh/react-native-openharmony" : "file:./react_native_openharmony"
   }
 }
 ```
