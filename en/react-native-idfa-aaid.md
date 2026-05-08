@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-idfa-aaid</code> </h1>
@@ -12,19 +12,18 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-idfa-aaid)
+This project is based on [react-native-idfa-aaid](https://github.com/sparkfabrik/sparkfabrik-react-native-idfa-aaid)。
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-idfa-aaid`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name    | Version    | Release Information     | Supported RN Version    | Supported Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-idfa-aaid | ~1.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idfa-aaid/releases) | 0.82.* | Yes | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-idfa-aaid?activeTab=versions) |
+| @react-native-ohos/react-native-idfa-aaid | ~1.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idfa-aaid/releases) | 0.77.* | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-idfa-aaid?activeTab=versions) |
+| @react-native-ohos/react-native-idfa-aaid | ~1.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idfa-aaid/releases) | 0.72.* | Yes | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-idfa-aaid?activeTab=versions) |
+| @react-native-oh-tpl/react-native-idfa-aaid | <=1.2.0-0.0.1@deprecated  | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-idfa-aaid/releases) | 0.72.*      | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-idfa-aaid) |
 
-| Third-party Library Version | Release Information                                                                                                                                    | Supported RN Version |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <=1.2.0-0.0.1@deprecated | [@react-native-oh-tpl/react-native-idfa-aaid Releases(deprecated)](https://github.com/react-native-oh-library/react-native-idfa-aaid/releases) | 0.72       |
-| 1.2.1      | [@react-native-ohos/react-native-idfa-aaid Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idfa-aaid/releases)                        | 0.72       |
-| 1.3.0      | [@react-native-ohos/react-native-idfa-aaid Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-idfa-aaid/releases)                        | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1.Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -176,14 +175,11 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
+## 2.Link
 
 |                           | Is supported autolink | Supported RN Version |
 |---------------------------|-----------------------|----------------------|
+| ~1.4.0                    | Yes                    |  0.82                |
 | ~1.3.0                    | No                    |  0.77                |
 | ~1.2.1                    | Yes                   |  0.72                |
 | <= 1.2.0-0.0.1@deprecated | No                    |  0.72                |
@@ -196,7 +192,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -207,7 +203,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2.Introducing Native Code
+### 2.2Introducing Native Code
 
 Currently, two methods are available:
 
@@ -241,7 +237,7 @@ Method 2: Directly link to the source code.
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
 
-### 3. Introducing GetOaidPackage Package to ArkTS
+### 2.3 Introducing GetOaidPackage Package to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -257,7 +253,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-### 4.Configuring CMakeLists and Introducing  IdfaAaidPackage
+### 2.4Configuring CMakeLists and Introducing  IdfaAaidPackage
 
 > If you are using version <=1.2.0-0.0.1, please skip this chapter。
 
@@ -321,7 +317,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 </details>
 
-## Running
+### 2.5Running
 
 Click the `sync` button in the upper right corner.
 
@@ -334,9 +330,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3.Constraints
 
-### Compatibility
+### 3.1Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -345,15 +341,16 @@ The following combinations have been verified:
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-### Permission Requirements (If Any)
+### 3.2Permission Requirements (If Any)
 
 [!TIP] 
 
 "ohos.permission.APP_TRACKING_CONSENT"，the permission level of"ohos.permission.APP_TRACKING_CONSENT" is <B>normal</B>，and the granting method is <B>user_grant</B>[Configuration guide for using ACL signatures](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
 
 #### Include applicable permissions in the module.json5 file within the entry directory.
-在 `YourProject/entry/src/main/module.json5`补上配置
+Add the configuration to `YourProject/entry/src/main/module.json5`
 
 ```diff
 {
@@ -380,7 +377,7 @@ The following combinations have been verified:
 ```
 #### Apply the reasons for applicable permission in the entry directory.
 
-打开 `entry/src/main/resources/base/element/string.json`，添加：
+Open `entry/src/main/resources/base/element/string.json` and add：
 
 ```diff
 ...
@@ -393,9 +390,9 @@ The following combinations have been verified:
   ]
 }
 ```
- 当前的 HarmonyOS 版本中，当用户请求 APP_TRACKING_CONSENT 权限时，系统并不会弹出授权提示框，而是默认禁止该应用获取 OAID 的权限.为了引导用户手动开启此权限，应用端可以自主设计并展示弹窗，指引用户前往设置界面进行相应的操作。此外，应用应严格按照 user_grant 权限的申请流程来提交请求，具体申请细节请参考： [user_grant （用户授权）权限列表](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/permissions-for-all-V5#user_grant%E7%94%A8%E6%88%B7%E6%8E%88%E6%9D%83%E6%9D%83%E9%99%90%E5%88%97%E8%A1%A8) 
+ In the current version of HarmonyOS, when a user requests the APP_TRACKING_CONSENT permission, the system does not display an authorization prompt but instead defaults to denying the app's access to the OAID permission. To guide users in manually enabling this permission, apps can independently design and display pop-up windows, directing users to the settings interface for the corresponding actions. Additionally, apps must strictly follow the user_grant permission application process when submitting requests. For specific application details, please refer to： [user_grant (User Authorization) Permission List](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/permissions-for-all-V5#user_grant%E7%94%A8%E6%88%B7%E6%8E%88%E6%9D%83%E6%9D%83%E9%99%90%E5%88%97%E8%A1%A8) 
 
-## Static Methods (If Any)
+## 4.Static Methods (If Any)
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -406,10 +403,10 @@ The following combinations have been verified:
 | getAdvertisingInfo  |Check the permission, apply for the permission, and obtain the OAID.         | Function  | yes | iOS/Android      | yes |
 | getAdvertisingInfoAndCheckAuthorization  | The function is the same as above, and is used to keep the porting uniform.         | Function  | no | iOS/Android      | yes |
 
-## Known Issues
+## 5.Known Issues
 
-## Others
+## 6.Others
 
-## License
+## 7.License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/sparkfabrik/sparkfabrik-react-native-idfa-aaid/blob/main/LICENSE)
