@@ -218,7 +218,8 @@ Verified in the following versions.
 > [!Note] It is normal for the compressed image size to be larger than the original image when the quality attribute is less than 1. The quality is affected by multiple factors, including the high compression of the original image, the complexity of the image content, metadata, and encoder differences.
 
 > [!Note] When the "quality" attribute is not passed or passed as 1, no compression processing is performed by default. Instead, a copy of the image from the gallery is directly copied to the sandbox path and returned. Currently, for images in the heic and heif formats, after selecting an image in the gallery, the gallery will transcode these two formats of images and save them to a redirected URI before returning them to the user. The current media library's processing strategy maintains a whitelist. Formats not on the whitelist will be transcoded into jpg. Due to the high compression ratio of heic and heif, the transcoded images will be larger than the original images, so the images returned to the user will also be larger than the original images, which is a normal phenomenon.
-
+ 
+> [!Note] The quality attribute currently only supports the five formats: jpg, jpeg, webp, heic, and heif.
 
 ### 3.2 Permission Requirements
 
