@@ -311,16 +311,25 @@ const arkTsComponentNames: Array<string> = [
 Open `src/main/ets/RNOHPackagesFactory.ets`, add:
 
 ```diff
-import type { RNPackageContext, RNPackage } from '@rnoh/react-native-openharmony';
-+ import RnohReactNativeHarmonyScreensPackage from '@react-native-ohos/react-native-screens';
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
+# 0.77/0.82
++ #include "RnohReactNativeHarmonyScreensPackage.h"
+# 0.72
++ #include "ScreensPackage.h"
 
-export function createRNOHPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+    new RnohReactNativeHarmonyScreensPackage(ctx),
-  ];
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
+        std::make_shared<SamplePackage>(ctx),
+# 0.77/0.82
++        std::make_shared<rnoh::RnohReactNativeHarmonyScreensPackage>(ctx),
+# 0.72
++        std::make_shared<rnoh::ScreensPackage>(ctx),
+    };
 }
-
 ```
 </details>
 
