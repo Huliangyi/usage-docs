@@ -1,19 +1,20 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-turbo-log</code> </h1>
 </p>
 
-Please refer to the Releases page of the third-party library for the matching version information:
+This project is based on [react-native-turbo-log](https://github.com/mattermost/react-native-turbo-log)
 
-| Third-party library version | Release information | Supported RN version |
-| --------------------------- | ------------------- | -------------------- |
-| 0.6.1                       | [@react-native-ohos/react-native-turbo-log Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.72                 |
-| 0.7.0                       | [@react-native-ohos/react-native-turbo-log Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.77                 |
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-turbo-log`, The version correspondence details are as follows:
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-turbo-log)
+| Name    | Version    | Release Information     | Supported RN Version    | Supported Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-turbo-log | ~0.8.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.82.* | Yes | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-turbo-log?activeTab=versions) |
+| @react-native-ohos/react-native-turbo-log | ~0.7.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.77 | No | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-turbo-log?activeTab=versions) |
+| @react-native-ohos/react-native-turbo-log | ~0.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.72 | Yes | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-turbo-log?activeTab=versions) |
 
-## Installation and Usage
+## 1.Installation and Usage
 
 Go to the project directory and execute the following instruction：
 
@@ -50,9 +51,9 @@ export default function ReactNativeTurboLog() {
         maximumFileSize: 1024 * 1024,
         maximumNumberOfFiles: 2,
       });
-      Alert.alert('TurboLogger.configure初始化成功')
+      Alert.alert('TurboLogger.configure Initialization successful')
     } catch (error) {
-      Alert.alert('TurboLogger.configure初始化失败', JSON.stringify(error))
+      Alert.alert('TurboLogger.configure Initialization failed', JSON.stringify(error))
     }
   }, [])
 
@@ -65,58 +66,58 @@ export default function ReactNativeTurboLog() {
 
   return (
     <View style={styles.container}>
-      <View><Text>LogToFile的值为{JSON.stringify(iswrite)}</Text></View>
+      <View><Text>The value of LogToFile is {JSON.stringify(iswrite)}</Text></View>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
           setIswrite(false)
           TurboLogger.setLogToFile(false)
         }}>
-        <Text>setLogToFile属性值为false</Text>
+        <Text>The setLogToFile property value is false</Text>
       </TouchableOpacity>
-      <View><Text>原库代码逻辑是所有的log方法最后都调用的是write方法，且setLogToFile属性值为true的时候会正常调用生效</Text></View>
+      <View><Text>The logic of the original library code is that all log methods call the write method at the end, and when the setLogToFile property value is true, the call will take effect normally</Text></View>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
           setIswrite(true)
           TurboLogger.setLogToFile(true)
         }}>
-        <Text>setLogToFile属性值为true</Text>
+        <Text>The setLogToFile property value is true</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
-          TurboLogger.debug(LogLevel.Debug, '写入debug日志成功')
+          TurboLogger.debug(LogLevel.Debug, 'Successfully written debug log')
         }}>
-        <Text>写入debug日志</Text>
+        <Text>Write debug log</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
-          TurboLogger.error(LogLevel.Error, '写入error日志成功')
+          TurboLogger.error(LogLevel.Error, 'Successfully written error log')
         }}>
-        <Text>写入error日志</Text>
+        <Text>Write error log</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
-          TurboLogger.warn(LogLevel.Warning, '写入warn日志成功')
+          TurboLogger.warn(LogLevel.Warning, 'Successfully written warn log')
         }}>
-        <Text>写入Warning日志</Text>
+        <Text>Write Warning log</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
-          TurboLogger.info(LogLevel.Info, '写入info日志成功')
+          TurboLogger.info(LogLevel.Info, 'Successfully written info log')
         }}>
-        <Text>写入Info日志</Text>
+        <Text>Write Info log</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
         onPress={() => {
-          TurboLogger.log(LogLevel.Info, '写入log-info日志成功')
+          TurboLogger.log(LogLevel.Info, 'Successfully written log-info log')
         }}>
-        <Text>TurboLogger.log属性</Text>
+        <Text>TurboLogger. log attribute</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
@@ -128,7 +129,7 @@ export default function ReactNativeTurboLog() {
             setResult('')
           }
         }}>
-        <Text>日志路径获取</Text>
+        <Text>Log path retrieval</Text>
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
@@ -138,7 +139,7 @@ export default function ReactNativeTurboLog() {
             setResult('')
           }
         }}>
-        <Text>删除日志</Text>
+        <Text>Delete logs</Text>
       </TouchableOpacity>
       <View><Text>{result}</Text></View>
     </View>
@@ -164,11 +165,11 @@ const styles = StyleSheet.create({
 });
 
 ```
-## Link
+## 2.Link
 This step is a guide for manually configuring native dependencies.
 First, you need to open the HarmonyOS project harmony in the project using DevEco Studio.
 
-### 1. Add overrides field to oh-package.json in the project root directory
+### 2.1 Add overrides field to oh-package.json in the project root directory
 
 ```json
 {
@@ -180,7 +181,7 @@ First, you need to open the HarmonyOS project harmony in the project using DevEc
 }
 ```
 
- ### 2. There are currently two methods:
+ ### 2.2 There are currently two methods:
 
 Import via har package (this method will be deprecated after the IDE improves related functions, and it is the preferred method currently);
 Link source code directly.
@@ -212,7 +213,7 @@ Method 2: Link the source code directly
 > [!TIP] For direct source code linking, refer to [Direct Source Code Linking Instructions](/zh-cn/link-source-code.md)
 
 
-### 3.Configure CMakeLists and import turbo_log
+### 2.3Configure CMakeLists and import turbo_log
 
 open entry/src/main/cpp/CMakeLists.txt，add：
 
@@ -280,7 +281,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.Import the TurboLogPackage module on the ArkTS side
+### 2.4Import the TurboLogPackage module on the ArkTS side
 
 open entry/src/main/ets/RNPackagesFactory.ets，add：
 
@@ -295,7 +296,7 @@ return [
  }
 ```
 
-### 5.Run
+### 2.5Run
 
 Click the sync button in the upper right corner.
 
@@ -309,17 +310,16 @@ ohpm install
 
 Then compile and run the project.
 
-## Constraints and Limitations
+## 3.Constraints and Limitations
 
-### Compatibility Support
+### 3.1Compatibility Support
 
 The content of this document has been verified based on the following versions：
 1. RNOH：0.72.90; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM：NEXT.0.0.105;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-
-
-## Properties
+## 4.Properties
 
 > [!TIP] "Platform"This column shows which platforms the property supports in the original third-party library。
 
@@ -339,12 +339,12 @@ The content of this document has been verified based on the following versions�
 | info | EncapsulateTurboLogger.info     | function | no       | Android | yes               |
 | log | Print logs for judgment/condition checks     | function | no       | Android | yes               |
 
-## Static Method
+## 5.Static Method
 
-## Pending Issues
+## 6.Pending Issues
 
-## Others
+## 7.Others
 
-## Open Source License
+## 8.Open Source License
 
 This project is based on [The MIT License (MIT)](https://github.com/mattermost/react-native-turbo-log/blob/master/LICENSE) ，Feel free to enjoy and contribute to the open source project。
