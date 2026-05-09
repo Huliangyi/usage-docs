@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-http-bridge</code> </h1>
@@ -8,23 +8,22 @@
         <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
     <a href="https://www.mit-license.org/">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" /> 
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-http-bridge)
+本项目基于 [react-native-http-bridge](https://github.com/alwx/react-native-http-bridge) 开发。
 
-## 安装与使用
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称 | 三方库版本  | 发布信息                                                                         | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                      
+| ------------ |--------|---------------------------------------------------------------------------------------------|----------------------|--------------------|---------|--------|----------------------------------|
+|@react-native-ohos/react-native-http-bridge| ~0.8.0 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases) | 0.82.*               | 是                  | API12+  | 0.6.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-http-bridge)|
+|@react-native-ohos/react-native-http-bridge| ~0.7.0 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases) | 0.77.*              | 否                  | API12+  | 0.6.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-http-bridge)|
+|@react-native-ohos/react-native-http-bridge| ~0.6.2 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases) | 0.72.*             | 是                  | API12+  | 0.6.1  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-http-bridge) |
+|@react-native-oh-tpl/react-native-http-bridge| <=0.6.1-0.0.4@deprecated  | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-http-bridge/releases) | 0.72.*       | 否    | API12+  | 0.6.1  | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-http-bridge) |
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-|-------| ------------------------------------------------------------ | ---------- |
-| <=0.6.1-0.0.4@deprecated | [@react-native-oh-tpl/react-native-http-bridge Releases(deprecated)](https://github.com/react-native-oh-library/react-native-http-bridge/releases) | 0.72       |
-| 0.6.2 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.72       |
-| 0.7.0 | [@react-native-ohos/react-native-http-bridge Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-http-bridge/releases)                        | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -145,14 +144,11 @@ const styles = StyleSheet.create({
 export default HttpBridgeDemo;
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                           | 是否支持autolink | RN框架版本 |
 |---------------------------|-----------------|------------|
+| ~0.8.0                    |  Yes             |  0.82     |
 | ~0.7.0                    |  No              |  0.77     |
 | ~0.6.2                    |  Yes             |  0.72     |
 | <= 0.6.1-0.0.4@deprecated |  No              |  0.72     |
@@ -165,7 +161,7 @@ export default HttpBridgeDemo;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json` 添加 overrides 字段
 
 ```json
 {
@@ -176,7 +172,7 @@ export default HttpBridgeDemo;
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -209,7 +205,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 HttpBridgePackage
+### 2.3. 配置 CMakeLists 和引入 HttpBridgePackage
 
 > 若使用的是 <=0.6.1-0.0.4 版本，请跳过本章。
 
@@ -270,7 +266,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 RNHttpBridgePackage
+### 2.4. 在 ArkTs 侧引入 RNHttpBridgePackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -289,7 +285,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## 运行
+## 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -302,21 +298,20 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
-
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+### 3.1. 兼容性
 
 在以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.130 SP8;
 
-###  权限要求
+###  3.2. 权限要求
 
-#### 在 entry 目录下的module.json5中添加权限
+#### 3.2.1. 在 entry 目录下的module.json5中添加权限
 
 打开 `entry/src/main/module.json5`，添加：
 
@@ -336,7 +331,7 @@ ohpm install
 ]
 ```
 
-##  API
+##  4. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -344,20 +339,20 @@ ohpm install
 
 | Name    | Description            | Type     | Required | Platform    | HarmonyOS Support |
 | ------- | ---------------------- | -------- | -------- | ----------- | ----------------- |
-| start   | Start the HTTP server  | callback | no       | Android/iOS | yes               |
-| respond | Server Response Result | void     | no       | Android/iOS | yes               |
-| stop    | Stop the HTTP server   | void     | no       | Android/iOS | yes               |
+| start   | 启动 HTTP 服务器       | callback | no       | Android/iOS | Yes               |
+| respond | 服务器响应结果         | void     | no       | Android/iOS | Yes               |
+| stop    | 停止 HTTP 服务器       | void     | no       | Android/iOS | Yes               |
 
-#### start
+#### 4.1. start
 ```js
 start(port:number, serviceName:string, callback): void;
 ```
 | Name        | Description             | Type   | Required | Platform    | HarmonyOS Support |
 | ----------- | ----------------------- | ------ | -------- | ----------- | ----------------- |
-| port        | HTTP Server port number | number | Yes      | iOS/Android | Yes               |
-| serviceName | HTTP Server Name        | string | Yes      | iOS/Android | Yes               |
+| port        | HTTP 服务器端口号       | number | Yes      | iOS/Android | Yes               |
+| serviceName | HTTP 服务器名称         | string | Yes      | iOS/Android | Yes               |
 
-#### respond
+#### 4.2. respond
 
 ```js
 respond(requestId:string, code:number, type:string, body:string): void;
@@ -365,16 +360,16 @@ respond(requestId:string, code:number, type:string, body:string): void;
 
 | Name      | Description                                    | Type   | Required | Platform    | HarmonyOS Support |
 | --------- | ---------------------------------------------- | ------ | -------- | ----------- | ----------------- |
-| requestId | HTTP Server request ID                         | string | Yes      | iOS/Android | Yes               |
-| code      | Code of the response from the server           | number | Yes      | iOS/Android | Yes               |
-| type      | `Content-Type` in the response from the server | string | Yes      | iOS/Android | Yes               |
-| body      | Body of the response from the server           | string | Yes      | iOS/Android | Yes               |
+| requestId | HTTP 服务器请求 ID                             | string | Yes      | iOS/Android | Yes               |
+| code      | 服务器响应状态码                               | number | Yes      | iOS/Android | Yes               |
+| type      | 服务器响应中的 `Content-Type`                  | string | Yes      | iOS/Android | Yes               |
+| body      | 服务器响应体                                   | string | Yes      | iOS/Android | Yes               |
 
-## 遗留问题
+## 5. 遗留问题
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于[The MIT License(MIT)](https://www.mit-license.org/) ，请自由地享受和参与开源。
 
