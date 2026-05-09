@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-content-loader</code> </h1>
@@ -12,18 +12,17 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-content-loader)
+This project is based on [react-content-loader](https://github.com/danilowoz/react-content-loader).
 
-The repository for this third-party library has been migrated to Gitcode, and it now supports direct download from npm. The new package name is: `@react-native-ohos/react-content-loader`. The specific version relationships are as follows:
+This third-party library can be installed directly from npm. The version mapping is as follows:
 
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
-| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
-| 7.0.2  | @react-native-oh-tpl/react-content-loader | [Github](https://github.com/react-native-oh-library/react-content-loader) | [Github Releases](https://github.com/react-native-oh-library/react-content-loader/releases) | 0.72 |
-| 7.1.0 | @react-native-ohos/react-content-loader   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-content-loader) | [GitCode Releases]() | 0.77 |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| @react-native-ohos/react-content-loader | ~7.2.0 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-content-loader/releases) | `0.82.*` | No | API12+ | 7.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-content-loader) |
+| @react-native-ohos/react-content-loader | ~7.1.0 | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-content-loader/releases) | `0.77.*` | No | API12+ | 7.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-content-loader) |
+| @react-native-oh-tpl/react-content-loader | ~7.0.2 | [Github Releases](https://github.com/react-native-oh-library/react-content-loader/releases) | `0.72.*` | No | API12+ | 7.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-content-loader) |
 
-## Installation and Usage
-
-For older versions not published to npm, please refer to the [Installation Guide](/tgz-usage.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -32,20 +31,20 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V7.0.2 for RN0.72
+# 0.72
 npm install @react-native-oh-tpl/react-content-loader
 
-# V7.1.0 for RN0.77
+# 0.77/0.82
 npm install @react-native-ohos/react-content-loader
 ```
 
 #### **yarn**
 
 ```bash
-# V7.0.2 for RN0.72
+# 0.72
 yarn add @react-native-oh-tpl/react-content-loader
 
-# V7.1.0 for RN0.77
+# 0.77/0.82
 yarn add @react-native-ohos/react-content-loader
 ```
 
@@ -92,23 +91,23 @@ export function AppExample() {
 }
 ```
 
-## Link
+## 2. Link
 
-The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
+The HarmonyOS implementation of this library depends on `@react-native-ohos/react-native-svg`. If this library has already been introduced into your HarmonyOS project, there is no need to introduce it again.
 
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-svg](/react-native-svg-capi.md) to add it to your project.
+If it is not included, follow the guide provided in [@react-native-ohos/react-native-svg](/react-native-svg-capi.md) to add it to your project.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+### 3.1 Compatibility
 
 This document is verified based on the following versions:
-1. RNOH:0.72.96; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
-2. RNOH:0.77.18; SDK:HarmonyOS 5.1.1 Release SDK; IDE:DevEco Studio 5.1.1.840; ROM:6.0.0;
 
-## Properties
+1. RNOH: 0.72.96; SDK: HarmonyOS 5.1.1; IDE: DevEco Studio 5.1.1.840; ROM: 6.0.0;
+2. RNOH: 0.77.18; SDK: HarmonyOS 5.1.1; IDE: DevEco Studio 5.1.1.840; ROM: 6.0.0;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1; IDE: DevEco Studio 6.0.1; ROM: 6.0.0.120;
+
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -116,30 +115,30 @@ This document is verified based on the following versions:
 
 ### Options
 
-| Name              | Description                                                                                                                                                                                                                                                                               | Type                | Required | Platform       | HarmonyOS Support |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------- | -------------- | ----------------- |
-| animate           | Opt-out of animations with false                                                                                                                                                                                                                                                          | boolean             | no       | all            | yes               |
-| speed             | Animation speed in seconds                                                                                                                                                                                                                                                                | number              | no       | all            | yes               |
-| rtl               | Content right-to-left                                                                                                                                                                                                                                                                     | boolean             | no       | all            | yes               |
-| backgroundColor   | Used as background of animation                                                                                                                                                                                                                                                           | string              | no       | all            | yes               |
-| viewBox           | Use viewBox props to set a custom viewBox value,for more information about how to use it,read the article [How to Scale SVG](https://css-tricks.com/scale-svg/)                                                                                                                           | string              | no       | all            | yes               |
-| foregroundColor   | Used as the foreground of animation                                                                                                                                                                                                                                                       | string              | no       | all            | yes               |
-| interval          | Animation interval in seconds                                                                                                                                                                                                                                                             | number              | no       | all            | yes               |
-| beforeMask        | Define custom shapes before content                                                                                                                                                                                                                                                       | JSX.Element         | no       | all            | partially         |
-| uniqueKey         | Use the same value of prop key, that will solve inconsistency on the SSR                                                                                                                                                                                                                  | string              | no       | React DOM only | no                |
-| title             | It's used to describe what element it is. Use '' (empty string) to remove.                                                                                                                                                                                                                | string              | no       | React DOM only | no                |
+| Name              | Description                                                  | Type                | Required | Platform       | HarmonyOS Support |
+| ----------------- | ------------------------------------------------------------ | ------------------- | -------- | -------------- | ----------------- |
+| animate           | Opt-out of animations with false                             | boolean             | no       | all            | yes               |
+| speed             | Animation speed in seconds                                   | number              | no       | all            | yes               |
+| rtl               | Content right-to-left                                        | boolean             | no       | all            | yes               |
+| backgroundColor   | Used as background of animation                              | string              | no       | all            | yes               |
+| viewBox           | Use viewBox props to set a custom viewBox value,for more information about how to use it,read the article [How to Scale SVG](https://css-tricks.com/scale-svg/) | string              | no       | all            | yes               |
+| foregroundColor   | Used as the foreground of animation                          | string              | no       | all            | yes               |
+| interval          | Animation interval in seconds                                | number              | no       | all            | yes               |
+| beforeMask        | Define custom shapes before content                          | JSX.Element         | no       | all            | partially         |
+| uniqueKey         | Use the same value of prop key, that will solve inconsistency on the SSR | string              | no       | React DOM only | no                |
+| title             | It's used to describe what element it is. Use '' (empty string) to remove. | string              | no       | React DOM only | no                |
 | baseUrl           | Required if you're using `<base url="/" />` document `<head/>`. This prop is common used as: `<ContentLoader baseUrl={window.location.pathname} />` which will fill the SVG attribute with the relative path. Related [#93](https://github.com/danilowoz/react-content-loader/issues/93). | string              | no       | React DOM only | no                |
-| backgroundOpacity | Background opacity (0 = transparent, 1 = opaque)used to solve an issue in [Safari](#safari--ios)                                                                                                                                                                                          | number              | no       | React DOM only | no                |
-| foregroundOpacity | Animation opacity (0 = transparent, 1 = opaque)used to solve an issue in [Safari](#safari--ios)                                                                                                                                                                                           | number              | no       | React DOM only | no                |
-| style             | css style                                                                                                                                                                                                                                                                                 | React.CSSProperties | no       | React DOM only | no                |
+| backgroundOpacity | Background opacity (0 = transparent, 1 = opaque)used to solve an issue in [Safari](#safari--ios) | number              | no       | all            | yes               |
+| foregroundOpacity | Animation opacity (0 = transparent, 1 = opaque)used to solve an issue in [Safari](#safari--ios) | number              | no       | all            | yes               |
+| style             | css style                                                    | React.CSSProperties | no       | React DOM only | no                |
 
-## Known Issues
+## 5. Known Issues
 
 
-- [ ] beforeMaskProperties 设置非 svg 暴露出来的组件时无效: [issue#256](https://github.com/react-native-oh-library/react-native-harmony-svg/issues/256)
+- [ ] The `beforeMask` property is invalid when set to a component not exposed by svg: [issue#256](https://github.com/react-native-oh-library/react-native-harmony-svg/issues/256)
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/danilowoz/react-content-loader/blob/master/LICENSE).
