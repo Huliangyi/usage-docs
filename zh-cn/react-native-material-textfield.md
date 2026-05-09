@@ -1,28 +1,20 @@
-> 模板版本：v0.2.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-material-textfield</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/n4kz/react-native-material-textfield">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/n4kz/react-native-material-textfield/blob/master/license.txt">
-        <img src="https://img.shields.io/badge/license-BSD-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-material-textfield/tree/sig)
+本项目基于 [react-native-material-textfield](https://github.com/n4kz/react-native-material-textfield) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-material-textfield`，具体版本所属关系如下：
+该第三方库支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-material-textfield 版本所属关系如下：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 0.16.1     | [@react-native-oh-tpl/react-native-material-textfield Releases](https://github.com/react-native-oh-library/react-native-material-textfield/releases) | 0.72       |
-| 0.17.0     | [@react-native-ohos/react-native-material-textfield Releases]() | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-material-textfield | ~ 0.17.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-textfield/releases) | 0.77.\*/0.82.\* | 否 | API12+ | 0.16.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-textfield) | 
+| @react-native-ohos/react-native-material-textfield | ~ 0.16.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-material-textfield/releases) | 0.72.* | 否 | API12+ | 0.16.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-material-textfield) |
+| @react-native-oh-tpl/react-native-material-textfield | <=0.16.1-0.0.4@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-material-textfield/releases) | 0.72.* | 否 | API12+ | 0.16.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-material-textfield) | 
 
-## 安装与使用
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -30,32 +22,14 @@
 
 #### **npm**
 
-0.72
-
 ```bash
-npm install @react-native-oh-tpl/react-native-material-textfield
-npm install deprecated-react-native-prop-types
-```
-
-0.77
-
-```
 npm install @react-native-ohos/react-native-material-textfield
 npm install deprecated-react-native-prop-types
 ```
 
 #### **yarn**
 
-0.72
-
 ```bash
-yarn add @react-native-oh-tpl/react-native-material-textfield
-yarn add deprecated-react-native-prop-types
-```
-
-0.77
-
-```
 yarn add @react-native-ohos/react-native-material-textfield
 yarn add deprecated-react-native-prop-types
 ```
@@ -220,22 +194,21 @@ const styles = StyleSheet.create({
 
 ```
 
-## 约束与限制
+## 2. 约束与限制
 
-### 兼容性
+### 2.1. 兼容性
 
-在下述版本验证通过：
+本文档内容基于以下版本验证通过：
 
-RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+1. RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200; ROM: 3.0.0.18;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release SDK；IDE：DevEco Studio  6.0.0.868; ROM：6.0.0.112; 
+## 3. 属性
 
-## 属性
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-### 此组件有以下属性:
->[!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
->[!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 |           Name           |                       Description                        |   Type   | Required |  Platform   | HarmonyOS Support |
 | :----------------------: | :------------------------------------------------------: | :------: | :------: | :---------: | :---------------: |
@@ -274,7 +247,8 @@ RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release SDK；IDE：DevEco Studio  6.0.0.8
 |       **onFocus**        |                文本框获取焦点时的回调函数                | Function |    No    | iOS/Android |        Yes        |
 |        **onBlur**        |                文本框失去焦点时的回调函数                | Function |    No    | iOS/Android |        Yes        |
 
-## **API（TextField）**
+## 4. API（TextField）
+
 >[!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 >[!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
@@ -292,10 +266,10 @@ RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release SDK；IDE：DevEco Studio  6.0.0.8
 | **isPlaceholderVisible()** | 获取占位符可见状态（占位符是否显示） | Boolean |    No    | iOS/Android |        Yes        |
 |       **setValue()**       |            设置当前输入值            |         |    No    | iOS/Android |        Yes        |
 
-## 遗留问题
+## 5. 遗留问题
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [BSD License](https://github.com/n4kz/react-native-material-textfield/blob/master/license.txt) ，请自由地享受和参与开源。
