@@ -1,55 +1,52 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
-  <h1 align="center"> <code>BabylonReactNative</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/BabylonJS/BabylonReactNative">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20Universal%20Windows%20Platform%20(UWP)%20%7C%20harmony-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/BabylonJS/BabylonReactNative/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
+  <h1 align="center"> <code>@babylonjs/react-native-iosandroid-0-71</code> </h1>
 </p>
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/BabylonReactNative)
+This project is based on [@babylonjs/react-native-iosandroid-0-71@1.8.6](https://github.com/BabylonJS/BabylonReactNative/tree/1.8.6/Modules/%40babylonjs/react-native-iosandroid).
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-oh-tpl/babylonjs-react-native and @react-native-oh-tpl/babylonjs-react-native-harmony`, The version correspondence details are as follows:
+The repository for this third-party library is hosted on GitHub and supports direct installation from npm, the new package name is: `@react-native-ohos/babylonjs-react-native`, the version correspondence details are as follows:
 
-| Version | Package Name                              | Repository | Release | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |  ---------- |  ---------- |
-| 1.8.7 | @react-native-oh-tpl/babylonjs-react-native和@react-native-oh-tpl/babylonjs-react-native-harmony | [Github](https://github.com/react-native-oh-library/BabylonReactNative)|[Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)|0.72       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| ---- | ------- | ------------------- | -------------------- | ------------------ | ------------------- | -------------------------- | ----------- |
+| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.77.*/0.82.* | partially(0.82) | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
+| @react-native-oh-tpl/babylonjs-react-native-harmony | ~ 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native-harmony) |
 
-## Installation and Usage
-
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/babylonjs-react-native and @react-native-oh-tpl/babylonjs-react-native-harmony Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases).
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
 #### **npm**
 
+RN Version 0.72:
 ```bash
-npm install @react-native-oh-tpl/babylonjs-react-native
 npm install @react-native-oh-tpl/babylonjs-react-native-harmony
+```
+
+RN Version 0.77/0.82:
+```bash
+npm install @react-native-ohos/babylonjs-react-native-harmony
 ```
 
 #### **yarn**
 
+RN Version 0.72:
 ```bash
-yarn add @react-native-oh-tpl/babylonjs-react-native
 yarn add @react-native-oh-tpl/babylonjs-react-native-harmony
 ```
 
-#### **If using BabylonReactNative in DevEco Studio**
+RN Version 0.77/0.82:
+```bash
+yarn add @react-native-ohos/babylonjs-react-native-harmony
+```
 
 ```bash
 When running git --version in the DevEco Studio terminal, if the Git version cannot be detected, follow these steps:
-1.Install Git.(Skip this step if Git is already installed.)
-2.Add the Git executable directory to the system Path environment variable.(Skip this step if the Path already contains the Git directory.)
+1.Install Git. (Skip this step if Git is already installed.)
+2.Add the Git executable directory to the system Path environment variable. (Skip this step if the Path already contains the Git directory.)
 3.Restart your computer to ensure the environment variables take effect in DevEco Studio.
 ```
 
@@ -62,17 +59,16 @@ The following code shows the basic use scenario of the repository:
 ```js
 import React, { useState, FunctionComponent, useEffect, useCallback } from 'react';
 import { StatusBar, Button, View, Text, ViewProps, Image } from 'react-native';
-import { SafeAreaView } from '@react-native-oh-tpl/react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EngineView, useEngine, EngineViewCallbacks } from '@babylonjs/react-native';
- import { Scene, Vector3, ArcRotateCamera, Camera, WebXRSessionManager, SceneLoader, TransformNode, DeviceSourceManager, DeviceType, PointerInput, WebXRTrackingState, IMouseEvent } from '@babylonjs/core';
+import { Scene, Vector3, ArcRotateCamera, Camera, WebXRSessionManager, SceneLoader, TransformNode, DeviceSourceManager, DeviceType, PointerInput, WebXRTrackingState, IMouseEvent } from '@babylonjs/core';
 import '@babylonjs/loaders';
 import Slider from '@react-native-community/slider';
 
 const EngineScreen: FunctionComponent<ViewProps> = (props: ViewProps) => {
   const defaultScale = 1;
   const enableSnapshots = false;
-  // const enableSnapshots = true;
 
   const engine = useEngine();
   const [toggleView, setToggleView] = useState(false);
@@ -238,26 +234,44 @@ const App = () => {
 export default App;
 ```
 
-## Link
+## 2. Manual Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+|        | Supported Autolink | Supported RN Version |
+| ------ | ------------------ | -------------------- |
+| ~1.9.7 | partially(0.82)    | 0.77/0.82            |
+| ~1.8.7 | No                 | 0.72                 |
+
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -265,11 +279,17 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
+RN Version 0.72:
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
     "@react-native-oh-tpl/babylonjs-react-native-harmony": "file:../../node_modules/@react-native-oh-tpl/babylonjs-react-native-harmony/harmony/babylonjs.har"
+  }
+```
+
+RN Version 0.77/0.82:
+```json
+"dependencies": {
+    "@react-native-ohos/babylonjs-react-native-harmony": "file:../node_modules/@react-native-ohos/babylonjs-react-native-harmony/harmony/babylonjs.har"
   }
 ```
 
@@ -286,43 +306,32 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing BabylonPackage
+### 2.3 Configuring CMakeLists and Introducing BabylonPackage
 
-Open `entry/src/main/cpp/CMakeLists.txt ` and add the following code:
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
+RN Version 0.72:
 ```diff
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+# RNOH_BEGIN: manual_package_linking_2
++ target_link_libraries(rnoh_app PUBLIC rnoh_babylon)
+# RNOH_END: manual_package_linking_2
+```
 
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
+RN Version 0.77/0.82:
+```diff
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
+# RNOH_END: manual_package_linking_1
 
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_babylon)
 # RNOH_END: manual_package_linking_2
 ```
@@ -332,7 +341,6 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "BabylonPackage.h"
 
 using namespace rnoh;
@@ -340,30 +348,41 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<BabylonPackage>(ctx),
     };
 }
 ```
 
-### 4. Introducing BabylonPackage to ArkTS 
+### 2.4 Introducing BabylonPackage Package to ArkTS
 
-Open the`entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
+RN Version 0.72:
 ```diff
-...
-
 + import {BabylonPackage} from '@react-native-oh-tpl/babylonjs-react-native-harmony/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
 +   new BabylonPackage(ctx)
   ];
 }
 ```
 
-### 5. Running
+RN Version 0.77/0.82:
+```diff
+  ...
++ import {BabylonPackage} from '@react-native-ohos/babylonjs-react-native-harmony/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
++   new BabylonPackage(ctx)
+  ];
+}
+```
+
+</details>
+
+### 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -376,56 +395,96 @@ ohpm install
 
 Then build and run the code.
 
-## Compatibility
+## 3. Constraints
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+### 3.1 Compatibility
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/babylonjs-react-native and @react-native-oh-tpl/babylonjs-react-native-harmony Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)
+Check the release version information in the release address of the third-party library: [babylonjs-react-native-harmony Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)
 
-## Properties
+### 3.2 Permission Requirements
+
+#### Add Permissions in module.json5 Under the entry Directory
+
+Open entry/src/main/module.json5 and add the following:
+
+```diff
+...
+"requestPermissions": [
++  {
++    "name": "ohos.permission.CAMERA",
++    "reason": "$string:camera_reason",
++    "usedScene": {
++      "abilities": [
++        "EntryAbility"
++      ],
++      "when":"inuse"
++    }
++  },
++  {
++    "name": "ohos.permission.ACCELEROMETER"
++  },
++  {
++    "name": "ohos.permission.GYROSCOPE",
++    "reason": "$string:gyroscope_reason",
++    "usedScene": {
++        "abilities": [
++          "EntryAbility"
++        ],
++        "when": "always"
++    }
++  }
+]
+```
+
+#### Add Descriptions for Requesting the Above Permissions in the entry Directory
+
+Open entry/src/main/resources/base/element/string.json and add the following:
+
+```diff
+...
+{
+  "string": [
++    {
++      "name": "camera_reason",
++      "value": "Use the camera"
++    },
++    {
++      "name": "gyroscope_reason",
++      "value": "Read gyroscope sensor data"
++    }
+  ]
+}
+```
+
+### 3.3 API requirements
+
+> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
+
+> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+
+1. Version 1.8.7 introduced [HMS_AREngine_ARAugmentedImageDatabase_Create, HMS_AREngine_ARAugmentedImageDatabase_Destroy, HMS_AREngine_ARAugmentedImageDatabase_AddImage, HMS_AREngine_ARAugmentedImage_GetIndex, HMS_AREngine_ARAugmentedImage_GetExtendX, HMS_AREngine_ARAugmentedImage_GetCenterPose](https://developer.huawei.com/consumer/en/doc/harmonyos-references/arengine-capi-arengine), achieves the image tracking database functionality. These APIs require compilation in a project that supports `API18+` and must run on a ROM that supports `API18+` to take effect.
+
+2. Version 1.9.7 introduced [HMS_AREngine_ARAugmentedImageDatabase_Create, HMS_AREngine_ARAugmentedImageDatabase_Destroy, HMS_AREngine_ARAugmentedImageDatabase_AddImage, HMS_AREngine_ARAugmentedImage_GetIndex, HMS_AREngine_ARAugmentedImage_GetExtendX, HMS_AREngine_ARAugmentedImage_GetCenterPose](https://developer.huawei.com/consumer/en/doc/harmonyos-references/arengine-capi-arengine), achieves the image tracking database functionality. These APIs require compilation in a project that supports `API18+` and must run on a ROM that supports `API18+` to take effect.
+
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-**EngineView**
-
-`EngineView` is a React Native component that renders the Babylon.js 3D scene.
-
-| Name               | Description                                                              | Type     | Required | Platform    | HarmonyOS Support |
-| ------------------ | ------------------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| `camera`           | The camera object bound as the default render camera upon initialization | Camera   | Yes      | iOS Android | Yes               |
-| `displayFrameRate` | Whether to display the FPS counter                                       | boolean  | No       | iOS Android | Yes               |
-| `isTransparent`    | Whether to enable transparent background rendering                       | boolean  | No       | iOS Android | Yes               |
-| `androidView`      | The SurfaceView identifier used for native rendering binding on Android  | string   | No       | iOS Android | Yes               |
-| `antiAliasing`     | Anti-aliasing level. Available values: 0, 1, 2, 4, 8, 16. Higher values generally provide better anti-aliasing quality at the cost of performance. 0 and 1 indicate that anti-aliasing is disabled. If the specified anti-aliasing level exceeds the maximum level supported by the device, it will automatically apply the highest supported level instead. | number   | No       | iOS Android | Yes               |
-| `onInitialized`    | Callback invoked after the native engine has completed initialization    | function | No       | iOS Android | Yes               |
 
 `NativeEngineView` is a native UI component bridged into React Native.
 
-| Name                     | Description                                                             | Type     | Required | Platform     | HarmonyOS Support |
-| ------------------------ | ----------------------------------------------------------------------- | -------- | -------- | ------------ | ----------------- |
-| `isTransparent`          | Whether to enable transparent background rendering                      | boolean  | No       | iOS Android  | Yes               |
-| `antiAliasing`           | Anti-aliasing level. Available values: 0, 1, 2, 4, 8, 16. Higher values generally provide better anti-aliasing quality at the cost of performance. 0 and 1 indicate that anti-aliasing is disabled. If the specified anti-aliasing level exceeds the maximum level supported by the device, it will automatically apply the highest supported level instead. | number   | No       | iOS Android  | Yes               |
-| `androidView`            | The SurfaceView identifier used for native rendering binding on Android | string   | No       | iOS Android  | Yes               |
-| `onSnapshotDataReturned` | Callback returning screenshot data from the native side                 | function | No       | iOS Android  | Yes               |
+| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| ---- | ----------- | ---- | -------- | -------- | ----------------- |
+| `isTransparent` | Whether to enable transparent background rendering | boolean | No | iOS Android | Yes |
+| `antiAliasing` | Anti-aliasing level. Available values: 0, 1, 2, 4, 8, 16. Higher values generally provide better anti-aliasing quality at the cost of performance. 0 and 1 indicate that anti-aliasing is disabled. If the specified anti-aliasing level exceeds the maximum level supported by the device, it will automatically apply the highest supported level instead. | number | No | iOS Android | Yes |
+| `androidView`            | The SurfaceView identifier used for native rendering binding on Android | string | No | iOS Android | Yes |
+| `onSnapshotDataReturned` | Callback returning screenshot data from the native side | function | No | iOS Android | Yes |
 
-# API
+## 5. Known Issues
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+## 6. Others
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+## 7. License
 
-| Name         | Description                                                     | Type     | Required | Platform    | HarmonyOS Support |
-| ------------ | --------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| `useEngine`  | Used to obtain the current engine instance within the component | function | No       | iOS Android | Yes               |
-| `initialize` | Initialize the Babylon Native engine                            | function | No       | iOS Android | Yes               |
-| `resetView`  | Reset the current engine view                                   | function | No       | iOS Android | Yes               |
-
-## Known Issues
-
-## Others
-
-## License
-
-This project is licensed under [The MIT License (MIT)](https://github.com/BabylonJS/BabylonReactNative/blob/master/LICENSE).
+This project is licensed under [MIT License](https://github.com/BabylonJS/BabylonReactNative/blob/master/LICENSE).
