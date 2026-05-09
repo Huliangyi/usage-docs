@@ -1,19 +1,19 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-turbo-log</code> </h1>
 </p>
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+本项目基于 [原库react-native-turbo-log](https://github.com/mattermost/react-native-turbo-log) 开发。
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 0.6.1      | [@react-native-ohos/react-native-turbo-log Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.72       |
-| 0.7.0     | [@react-native-ohos/react-native-turbo-log Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.77       |
+该第三方库的仓库支持直接从 npm 下载，新的包名为：@react-native-ohos/react-native-turbo-log  版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-turbo-log | ~0.8.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.82.* | 是 | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-turbo-log?activeTab=versions) |
+| @react-native-ohos/react-native-turbo-log | ~0.7.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.77 | 否 | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-turbo-log?activeTab=versions) |
+| @react-native-ohos/react-native-turbo-log | ~0.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-turbo-log/releases) | 0.72 | 是 | API12+ | 0.6.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-turbo-log?activeTab=versions) |
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-turbo-log)
-
-## 安装与使用
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -166,13 +166,13 @@ const styles = StyleSheet.create({
 });
 
 ```
-## Link
+## 2. Link
 
 此步骤为手动配置原生依赖项的指导。
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides字段
+### 2.1 在工程根目录的 `oh-package.json` 添加 overrides字段
 
 ```json
 {
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2 引入原生端代码
 
 目前有两种方法：
 
@@ -218,7 +218,7 @@ ohpm install
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 
-### 3.配置 CMakeLists 和引入 turbo_log
+### 2.3 配置 CMakeLists 和引入 turbo_log
 
 打开 entry/src/main/cpp/CMakeLists.txt，添加：
 
@@ -285,7 +285,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. 在ArkTS侧引入TurboLogPackage
+### 2.4 在ArkTS侧引入TurboLogPackage
 
 找到 entry/src/main/ets/RNPackagesFactory.ets，添加：
 
@@ -300,7 +300,7 @@ return [
  }
 ```
 
-### 5.运行
+### 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -313,17 +313,17 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 本文档内容基于以下版本验证通过：
 1. RNOH：0.72.90; SDK：HarmonyOS NEXT Developer DB3; IDE: DevEco Studio: 5.0.5.220; ROM：NEXT.0.0.105;
 2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
 
-
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -343,12 +343,12 @@ ohpm install
 | info | 封装TurboLogger.info     | function | no       | Android | yes               |
 | log | 打印判断的日志     | function | no       | Android | yes               |
 
-## 静态方法
+## 5. 静态方法
 
-## 遗留问题
+## 6. 遗留问题
 
-## 其他
+## 7. 其他
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/mattermost/react-native-turbo-log/blob/master/LICENSE) ，请自由地享受和参与开源。
