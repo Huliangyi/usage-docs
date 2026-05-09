@@ -894,7 +894,7 @@ ohpm install
 | withChangesForTables       | 创建监听指定表数据变更的观察者           | function | yes      | iOS/Android | yes               |
 | experimentalSubscribe      | 数据库注册表变更监听变化                 | function | yes      | iOS/Android | yes               |
 | unsafeResetDatabase        | 完全重置数据库并清除所有数据             | function | no       | iOS/Android | yes               |
-| \_ensurelnWtiter           | 确保当前在写入线程中执行操作             | function | yes      | iOS/Android | yes               |
+| \_ensureInWriter           | 确保当前在写入线程中执行操作             | function | yes      | iOS/Android | yes               |
 | \_fataError                | 处理数据库致命错误并终止连接             | function | yes      | iOS/Android | yes               |
 
 **Relation 类**
@@ -983,7 +983,7 @@ ohpm install
 | tableName&lt;T extends Model&gt; | 定义数据库表的名称             | function | yes      | iOS/Android | yes               |
 | columnName                       | 定义数据库字段的名称           | function | yes      | iOS/Android | yes               |
 | appSchema                        | 定义整个应用数据库的结构模式   | function | yes      | iOS/Android | yes               |
-| validateColumnsSchema            | 验证字段模式定义的合法性       | function | yes      | iOS/Android | yes               |
+| validateColumnSchema            | 验证字段模式定义的合法性       | function | yes      | iOS/Android | yes               |
 | tableSchema                      | 定义单个数据表的结构和字段配置 | function | yes      | iOS/Android | yes               |
 
 ## 5.遗留问题

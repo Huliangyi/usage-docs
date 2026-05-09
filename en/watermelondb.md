@@ -874,7 +874,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | withChangesForTables       | Create an observer that monitors data changes in specified tables                | function | yes      | iOS/Android | yes               |
 | experimentalSubscribe      | Database Registration Table Change Monitoring                               | function | yes      | iOS/Android | yes               |
 | unsafeResetDatabase        | Completely reset the database and clear all data                                 | function | no       | iOS/Android | yes               |
-| \_ensurelnWtiter           | Ensure that the current operation is executed in the write thread                | function | yes      | iOS/Android | yes               |
+| \_ensureInWriter           | Ensure that the current operation is executed in the write thread                | function | yes      | iOS/Android | yes               |
 | \_fataError                | Handle database fatal errors and terminate the connection                        | function | yes      | iOS/Android | yes               |
 
 **Relation class**
@@ -963,7 +963,7 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | tableName&lt;T extends Model&gt; | Define the name of the database table                               | function | yes      | iOS/Android | yes               |
 | columnName                       | Define the name of the database field                               | function | yes      | iOS/Android | yes               |
 | appSchema                        | Define the structural schema of the entire application database     | function | yes      | iOS/Android | yes               |
-| validateColumnsSchema            | Verify the validity of the field schema definition                  | function | yes      | iOS/Android | yes               |
+| validateColumnSchema            | Verify the validity of the field schema definition                  | function | yes      | iOS/Android | yes               |
 | tableSchema                      | Define the structure and field configuration of a single data table | function | yes      | iOS/Android | yes               |
 
 ## 5.Pending Issues
