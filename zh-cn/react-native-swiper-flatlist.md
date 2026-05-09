@@ -120,7 +120,7 @@ export default App;
 |`disableGesture`|禁用滑动手势|布尔值|否|全平台|是|
 |`e2eID`|用于自动化测试的 TestID|字符串|否|全平台|是|
 |`viewabilityConfig`|可见性配置|ViewabilityConfig|否|全平台|是|
-|`useReactNativeGestureHandler`|使用 react-native-gesture-handler 的 FlatList 代替原生 FlatList|布尔值|否|全平台|是|
+|`useReactNativeGestureHandler`|使用 react-native-gesture-handler 的 FlatList 代替原生 FlatList，该功能暂不支持|布尔值|否|全平台|否|
 |`paginationAccessibilityLabels`|分页项目的无障碍标签。此为可选，用于屏幕阅读器。|字符串数组|否|全平台|否|
 
 ### SwiperFlatListWithGestureHandler 属性
@@ -195,7 +195,7 @@ export default App;
 |`scrollToIndex`|滚动到指定索引|({ index: number}) => void|是|全平台|是|
 
 ## 6.遗留问题
-
+- [ ] 原库SwiperFlatList组件中的useReactNativeGestureHandler属性未生效，需要使用SwiperFlatListWithGestureHandler来处理。问题：[issue#18](https://github.com/react-native-oh-library/react-native-swiper-flatlist/issues/18)
 ## 7.其他
 
 paginationAccessibilityLabels: 原生平台测试无效果
