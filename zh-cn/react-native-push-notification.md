@@ -158,6 +158,47 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
+## 必要的配置项
+
+> [!TIP] 该模块的内容无法通过autolink自动生成，始终需要手动配置。
+
+### 1.配置 EntryAbility（该模块始终需要手动配置）
+
+鸿蒙工程下 EntryAbility，一般位于 `entry\src\main\ets\entryability\EntryAbility.ets`
+
+```diff
+import {RNAbility} from '@rnoh/react-native-openharmony';
++ import { AbilityConstant, Want } from '@kit.AbilityKit';
+
+export default class EntryAbility extends RNAbility {
+
++   onCreate(want: Want) {
++     super.onCreate(want)
++     this.saveNotificationWant(want);
++   }
+
+  getPagePath() {
+    return 'pages/Index';
+  }
+
++  onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
++    this.saveNotificationWant(want);
++    if (want?.parameters?.['action_button_click']) {
++      setTimeout(() => {
++        this.context.eventHub.emit('onActionButtonClick', {});
++      }, 300);
++    }
++  }
+
++  private saveNotificationWant(want: Want) {
++    if (want?.parameters?.['notification_click'] || want?.parameters?.['action_button_click']) {
++      AppStorage.setOrCreate('PushNotificationWant', JSON.stringify(want));
++    }
++  }
+}
+
+```
+
 ### 运行
 
 点击右上角的 `sync` 按钮
@@ -187,7 +228,7 @@ ohpm install
 > [!WARNING] 使用时 import 的库名不变。
 
 ```jsx
-import PushNotification from '@react-native-oh-tpl/react-native-push-notification';
+import PushNotification from '@react-native-ohos/react-native-push-notification';
 
   const sendBasicNotification = async () => {
     try {
