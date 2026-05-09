@@ -1,32 +1,23 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-quick-base64</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/craftzdog/react-native-quick-base64">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-        <a href="https://github.com/craftzdog/react-native-quick-base64/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-quick-base64)
+This project is based on [react-native-quick-base64](https://github.com/craftzdog/react-native-quick-base64)。
 
-## Installation and Usage
+This third-party library supports direct installation from npm, the new package name is: `@react-native-ohos/react-native-quick-base64`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-quick-base64 | ~2.3.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases) | 0.82.* | Yes | API12+ | 2.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-quick-base64) |
+| @react-native-ohos/react-native-quick-base64 | ~2.2.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases) | 0.77.* | No | API12+ | 2.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-quick-base64) |
+| @react-native-ohos/react-native-quick-base64 | ~2.1.3 | [Github Releases](https://github.com/react-native-oh-library/react-native-quick-base64/releases) | 0.72.* | Yes | API12+ | 2.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-quick-base64) |
+| @react-native-oh-tpl/react-native-quick-base64 | <=2.1.2-1.0.1@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-quick-base64/releases) | 0.72.* | No | API12+ | 2.1.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-quick-base64) |
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=2.1.2-1.0.1@deprecated | [@react-native-oh-tpl/react-native-quick-base64 Releases(deprecated)](https://github.com/react-native-oh-library/react-native-quick-base64/releases) | 0.72       |
-| 2.1.3             | [@react-native-ohos/react-native-quick-base64 Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-quick-base64/releases)   | 0.72       |
-| 2.2.0             | [@react-native-ohos/react-native-quick-base64 Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-quick-base64/releases)   | 0.77       |
+## 1. Installation and Usage
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
+Run the following command in your project directory:
 
 <!-- tabs:start -->
 
@@ -385,10 +376,15 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## Use Codegen
+
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
+
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~2.3.0                               |  Yes                   |  0.82                |
 | ~2.2.0                               |  No                   |  0.77                |
 | ~2.1.3                              |  Yes                  |  0.72                |
 | <= 2.1.2-1.0.1@deprecated            |  No                   |  0.72                |
@@ -401,7 +397,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -412,7 +408,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -443,7 +439,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] or details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing RNQuickBase64Package
+### 2.3. Configuring CMakeLists and Introducing RNQuickBase64Package
 
 > If you are using version <=2.1.2-1.0.1, please skip this chapter.
 
@@ -502,7 +498,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNQuickBase64Package to ArkTS
+### 2.4. Introducing RNQuickBase64Package to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -519,7 +515,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+### 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -532,22 +528,18 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this library, you need to use the correct React-Native and RNOH versions. Additionally, you need to use the matching DevEco Studio and phone ROM.
-
-Verified successfully in the following versions:
+Verified in the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-
-> [!TIP] [Official Documenttation](https://github.com/craftzdog/react-native-quick-base64)
-
-## Static Methods
+## 4. Static Methods
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -564,10 +556,10 @@ Verified successfully in the following versions:
 | trimBase64Padding | Trims the `=` padding character(s) off of the end of a base64 encoded string. Also, for base64url encoded strings, it will trim off the trailing `.` character(s).                                                                        | Function | no       | All      | yes               |
 | getNative         | Obtain the native base64ToArrayBuffer and base64FromArrayBuffer functions.                                                                                                                                                                | Function | no       | All      | yes               |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-quick-base64/blob/sig/LICENSE).
