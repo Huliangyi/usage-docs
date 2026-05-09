@@ -1,52 +1,45 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-inappbrowser-reborn</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/proyecto26/react-native-inappbrowser">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-        <a href="https://github.com/proyecto26/react-native-inappbrowser/blob/develop/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-inappbrowser)
+This project is based on [react-native-inappbrowser-reborn](https://github.com/proyecto26/react-native-inappbrowser).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is:`@react-native-ohos/react-native-inappbrowser-reborn`.The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-inappbrowser-reborn | ~ 3.9.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-inappbrowser/releases) | 0.82.* | Yes | API12+ | 3.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-inappbrowser-reborn) | 
+| @react-native-ohos/react-native-inappbrowser-reborn | ~ 3.8.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-inappbrowser/releases) | 0.77.* | No | API12+ | 3.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-inappbrowser-reborn) | 
+| @react-native-ohos/react-native-inappbrowser-reborn | ~ 3.7.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-inappbrowser/releases) | 0.72.* | Yes | API12+ | 3.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-inappbrowser-reborn) | 
+| @react-native-oh-tpl/react-native-inappbrowser-reborn | <=3.7.0-0.0.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-inappbrowser/releases) | 0.72.* | No | API12+ | 3.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-inappbrowser-reborn) | 
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-|-------| ------------------------------------------------------------ | ---------- |
-| <= 3.7.0-0.0.4@deprecated | [@react-native-oh-tpl/react-native-inappbrowser-reborn Releases(deprecated)](https://github.com/react-native-oh-library/react-native-inappbrowser/releases) | 0.72       |
-| 3.7.1 | [@react-native-ohos/react-native-inappbrowser-reborn Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-inappbrowser/releases)                        | 0.72       |
-| 3.8.0 | [@react-native-ohos/react-native-inappbrowser-reborn Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-inappbrowser/releases)                        | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
-```
+```bash
 npm install @react-native-ohos/react-native-inappbrowser-reborn
 ```
 
-#### **yarn**
+#### yarn
 
-```
+```bash
 yarn add @react-native-ohos/react-native-inappbrowser-reborn
 ```
 
+<!-- tabs:end -->
+
 The following code shows the basic use scenario of the repository:
 
-> [!TIP] The name of the imported repository remains unchanged.
+> [!WARNING] The name of the imported repository remains unchanged.
 
-```tsx
+```js
 import React, { useState } from "react";
 import {
   StyleSheet,
@@ -290,27 +283,29 @@ export const tryDeepLinking = async () => {
 };
 ```
 
-## Use Codegen
-
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
+## 2. Link
 
 |                           | Is supported autolink | Supported RN Version |
 |---------------------------|-----------------------|----------------------|
+| ~3.9.0                    | Yes             |  0.82     |
 | ~3.8.0                    | No                    |  0.77                |
 | ~3.7.1                    | Yes                   |  0.72                |
 | <= 3.7.0-0.0.4@deprecated | No                    |  0.72                |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
@@ -321,9 +316,12 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -342,63 +340,36 @@ Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
-```
+```bash
 cd entry
 ohpm install
 ```
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3.Configuring CMakeLists and Introducing InappbrowserRebornPackage
+### 2.3. Configuring CMakeLists and Introducing InappbrowserRebornPackage
 
-> If you are using version <= 3.7.0-0.0.4, please skip this chapter.
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
-open `entry/src/main/cpp/CMakeLists.txt` and add:
-
-```cmake
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
+```diff
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-inappbrowser-reborn/src/main/cpp" ./inappbrowser-reborn)
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_inappbrowser_reborn)
 # RNOH_END: manual_package_linking_2
 ```
 
-open `entry/src/main/cpp/PackageProvider.cpp` and add:
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 
-```c++
+```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "InappbrowserRebornPackage.h"
 
 using namespace rnoh;
@@ -406,13 +377,12 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<InappbrowserRebornPackage>(ctx)
     };
 }
 ```
 
-### 4. Introducing RNInAppBrowserPackage to ArkTS
+### 2.4. Introducing RNInAppBrowserPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -422,7 +392,6 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
 +   new RNInAppBrowserPackage(ctx),
   ];
 }
@@ -430,11 +399,11 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Necessary configuration items
+## 2.5. Necessary configuration items
 
 > [!TIP] The content of this module cannot be automatically generated by autolink and must always be manually configured.
 
-### Configuring Entry(This module always requires manual configuration)
+### 2.5.1. Configuring Entry(This module always requires manual configuration)
 
 1. Create **BrowserManagerAbility.ets** in **entry/src/main/ets/entryability**.
 
@@ -546,94 +515,99 @@ export default class BrowserManagerAbility extends UIAbility {
 }
 ```
 
-## Running
+## 2.6. Running
 
 Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
-```
+```bash
 cd entry
 ohpm install
 ```
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## API
+## 4. Properties
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+**iOS Options**
+| Name                          | Description                                                  | Type    | Required | Platform | HarmonyOS Support |
+| ----------------------------- | ------------------------------------------------------------ | ------- | -------- | -------- | ----------------- |
+| dismissButtonStyle            | The style of the dismiss button. [done/close/cancel]         | String  | no       | iOS      | yes               |
+| preferredBarTintColor         | The color to tint the background of the navigation bar and the toolbar. [white/#FFFFFF] | String  | no       | iOS      | yes               |
+| preferredControlTintColor     | The color to tint the control buttons on the navigation bar and the toolbar. [gray/#808080] | String  | no       | iOS      | yes               |
+| readerMode                    | A value that specifies whether Safari should enter Reader mode, if it is available. [true/false] | Boolean | no       | iOS      | no                |
+| animated                      | Animate the presentation. [true/false]                       | Boolean | no       | iOS      | no                |
+| modalPresentationStyle        | The presentation style for modally presented view controllers. [automatic/none/fullScreen/pageSheet/formSheet/currentContext/custom/overFullScreen/overCurrentContext/popover] | String  | no       | iOS      | no                |
+| modalTransitionStyle          | The transition style to use when presenting the view controller. [coverVertical/flipHorizontal/crossDissolve/partialCurl] | String  | no       | IOS      | no                |
+| modalEnabled                  | Present the SafariViewController modally or as push instead. [true/false] | Boolean | no       | iOS      | no                |
+| enableBarCollapsing           | Determines whether the browser's tool bars will collapse or not. [true/false] | Boolean | no       | iOS      | no                |
+| ephemeralWebSession           | Prevent re-use cookies of previous session (openAuth only) [true/false] | Boolean | no       | iOS      | no                |
+| formSheetPreferredContentSize | Custom size for iPad formSheet modals [{width: 400, height: 500}] | Boolean | no       | iOS      | no                |
+
+**Android Options**
+| Name                      | Description                                                  | Type    | Required | Platform | HarmonyOS Support |
+| ------------------------- | ------------------------------------------------------------ | ------- | -------- | -------- | ----------------- |
+| showTitle                 | Sets whether the title should be shown in the custom tab. [true/false] | Boolean | no       | Android  | no                |
+| toolbarColor              | Sets the toolbar color. [gray/#808080]                       | String  | no       | Android  | no                |
+| secondaryToolbarColor     | Sets the color of the secondary toolbar. [white/#FFFFFF]     | String  | no       | Android  | no                |
+| navigationBarColor        | Sets the navigation bar color. [gray/#808080]                | String  | no       | Android  | no                |
+| navigationBarDividerColor | Sets the navigation bar divider color. [white/#FFFFFF]       | String  | no       | Android  | no                |
+| enableUrlBarHiding        | Enables the url bar to hide as the user scrolls down on the page. [true/false] | String  | no       | Android  | no                |
+| enableDefaultShare        | Adds a default share item to the menu. [true/false]          | String  | no       | Android  | no                |
+| animations                | Sets the start and exit animations. [{ startEnter, startExit, endEnter, endExit }] | Object  | no       | Android  | no                |
+| headers                   | The data are key/value pairs, they will be sent in the HTTP request headers for the provided url. [{ 'Authorization': 'Bearer ...' }] | Object  | no       | Android  | no                |
+| forceCloseOnRedirection   | Open Custom Tab in a new task to avoid issues redirecting back to app scheme. [true/false] | Boolean | no       | Android  | no                |
+| hasBackButton             | Sets a back arrow instead of the default X icon to close the custom tab. [true/false] | Boolean | no       | Android  | no                |
+| browserPackage            | Package name of a browser to be used to handle Custom Tabs.  | Boolean | no       | Android  | no                |
+| showInRecents             | Determining whether browsed website should be shown as separate entry in Android recents/multitasking view. [true/false] | Boolean | no       | Android  | no                |
+| includeReferrer           | Determining whether to include your package name as referrer for the website to track. [true/false] | Boolean | no       | Android  | no                |
+
+## 5. API
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name         | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
 | ------------ | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| open         | Opens the url with Safari in a modal on iOS using SFSafariViewController, and Chrome in a new custom tab on Android. On iOS, the modal Safari will not share cookies with the system Safari. | function | no       | iOS/Android | yes               |
-| close        | Dismisses the system's presented web browser.                | function | no       | iOS/Android | yes               |
-| openAuth     | Opens the url with Safari in a modal on iOS using SFAuthenticationSession/ASWebAuthenticationSession, and Chrome in a new custom tab on Android. On iOS, the user will be asked whether to allow the app to authenticate using the given url (OAuth flow with deep linking redirection). | function | no       | iOS/Android | yes               |
-| closeAuth    | Dismisses the current authentication session.                | function | no       | iOS/Android | yes               |
-| isAvailable  | Detect if the device supports this plugin.                   | function | no       | iOS/Android | yes               |
-| onStart      | Initialize a bound background service so the application can communicate its intention to the browser. After the service is connected, the client can be used to Warms up the browser to make navigation faster and indicates that a given URL may be loaded in the future. - Android Only. | function | no       | Android     | yes               |
-| warmup       | Warm up the browser process - Android Only.                  | function | no       | Android     | yes               |
-| mayLaunchUrl | Tells the browser of a likely future navigation to a URL. The most likely URL has to be specified first. Optionally, a list of other likely URLs can be provided. They are treated as less likely than the first one, and have to be sorted in decreasing priority order. These additional URLs may be ignored. All previous calls to this method will be deprioritized - Android Only. | function | no       | Android     | yes               |
+| open         | Opens the in-app browser.                                    | function | no       | iOS/Android | yes               |
+| close        | Closes the currently presented browser.                      | function | no       | iOS/Android | yes               |
+| openAuth     | Opens the authentication session.                             | function | no       | iOS/Android | yes               |
+| closeAuth    | Closes the current authentication session.                    | function | no       | iOS/Android | yes               |
+| isAvailable  | Detects if the device supports this feature.                  | function | no       | iOS/Android | yes               |
+| onStart      | Used to warm up the browser to speed up navigation and indicates that a given URL may be loaded in the future. In HarmonyOS, it is named start with the same functionality. | function | no       | Android     | yes               |
+| warmup       | Warms up the browser process.                                 | function | no       | Android     | yes               |
+| mayLaunchUrl | Pre-loads the URL that may be navigated to.                  | function | no       | Android     | yes               |
 
-## Properties
+## 6. Known Issues
 
-**iOS Options**
-| Name                          | Description                                                  | Type    | Required | Platform | HarmonyOS Support |
-| ----------------------------- | ------------------------------------------------------------ | ------- | -------- | -------- | ----------------- |
-| dismissButtonStyle            | The style of the dismiss button. [done/close/cancel]         | String  | NO       | iOS      | yes               |
-| preferredBarTintColor         | The color to tint the background of the navigation bar and the toolbar. [white/#FFFFFF] | String  | NO       | iOS      | yes               |
-| preferredControlTintColor     | The color to tint the control buttons on the navigation bar and the toolbar. [gray/#808080] | String  | NO       | iOS      | yes               |
-| readerMode                    | A value that specifies whether Safari should enter Reader mode, if it is available. [true/false] | Boolean | NO       | iOS      | NO                |
-| animated                      | Animate the presentation. [true/false]                       | Boolean | NO       | iOS      | NO                |
-| modalPresentationStyle        | The presentation style for modally presented view controllers. [automatic/none/fullScreen/pageSheet/formSheet/currentContext/custom/overFullScreen/overCurrentContext/popover] | String  | NO       | iOS      | NO                |
-| modalTransitionStyle          | The transition style to use when presenting the view controller. [coverVertical/flipHorizontal/crossDissolve/partialCurl] | String  | NO       | IOS      | NO                |
-| modalEnabled                  | Present the SafariViewController modally or as push instead. [true/false] | Boolean | NO       | iOS      | NO                |
-| enableBarCollapsing           | Determines whether the browser's tool bars will collapse or not. [true/false] | Boolean | NO       | iOS      | NO                |
-| ephemeralWebSession           | Prevent re-use cookies of previous session (openAuth only) [true/false] | Boolean | NO       | iOS      | NO                |
-| formSheetPreferredContentSize | Custom size for iPad formSheet modals [{width: 400, height: 500}] | Boolean | NO       | iOS      | NO                |
+- [ ] Failed to enable/disable the reading mode for the browser: [issue#1](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/1)
+- [ ] Failed to make the browser window open with an animation: [issue#2](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/2)
+- [ ] Failed to set the style of the web view controller for the browser: [issue#3](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/3)
+- [ ] Failed to set the browser's transition style: [issue#4](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/4)
+- [ ] Failed to set the browser's push mode: [issue#5](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/5)
+- [ ] Failed to collapse the toolbar for the browser: [issue#6](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/6)
+- [ ] Failed to specify whether to reuse the cookie of the previous session for the browser: [issue#7](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/7)
+- [ ] Failed to customize the size of the modal box for the browser: [issue#8](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/8)
 
-**Android Options**
-| Name                      | Description                                                  | Type    | Required | Platform | HarmonyOS Support |
-| ------------------------- | ------------------------------------------------------------ | ------- | -------- | -------- | ----------------- |
-| showTitle                 | Sets whether the title should be shown in the custom tab. [true/false] | Boolean | NO       | Android  | NO                |
-| toolbarColor              | Sets the toolbar color. [gray/#808080]                       | String  | NO       | Android  | NO                |
-| secondaryToolbarColor     | Sets the color of the secondary toolbar. [white/#FFFFFF]     | String  | NO       | Android  | NO                |
-| navigationBarColor        | Sets the navigation bar color. [gray/#808080]                | String  | NO       | Android  | NO                |
-| navigationBarDividerColor | Sets the navigation bar divider color. [white/#FFFFFF]       | String  | NO       | Android  | NO                |
-| enableUrlBarHiding        | Enables the url bar to hide as the user scrolls down on the page. [true/false] | String  | NO       | Android  | NO                |
-| enableDefaultShare        | Adds a default share item to the menu. [true/false]          | String  | NO       | Android  | NO                |
-| animations                | Sets the start and exit animations. [{ startEnter, startExit, endEnter, endExit }] | Object  | NO       | Android  | NO                |
-| headers                   | The data are key/value pairs, they will be sent in the HTTP request headers for the provided url. [{ 'Authorization': 'Bearer ...' }] | Object  | NO       | Android  | NO                |
-| forceCloseOnRedirection   | Open Custom Tab in a new task to avoid issues redirecting back to app scheme. [true/false] | Boolean | NO       | Android  | NO                |
-| hasBackButton             | Sets a back arrow instead of the default X icon to close the custom tab. [true/false] | Boolean | NO       | Android  | NO                |
-| browserPackage            | Package name of a browser to be used to handle Custom Tabs.  | Boolean | NO       | Android  | NO                |
-| showInRecents             | Determining whether browsed website should be shown as separate entry in Android recents/multitasking view. [true/false] | Boolean | NO       | Android  | NO                |
-| includeReferrer           | Determining whether to include your package name as referrer for the website to track. [true/false] | Boolean | NO       | Android  | NO                |
+## 7. Others
 
-## Known Issues
-
-- [ ] Failed to enable/disable the reading mode for the browser: [#1](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/1)
-- [ ] Failed to make the browser window open with an animation: [#2](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/2)
-- [ ] Failed to set the style of the web view controller for the browser: [#3](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/3)
-- [ ] Failed to set the browser's transition style: [#4](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/4)
-- [ ] Failed to set the browser's push mode: [#5](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/5)
-- [ ] Failed to collapse the toolbar for the browser: [#6](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/6)
-- [ ] Failed to specify whether to reuse the cookie of the previous session for the browser: [#7](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/7)
-- [ ] Failed to customize the size of the modal box for the browser: [#8](https://github.com/react-native-oh-library/react-native-inappbrowser/issues/8)
-
-## Others
-
-## License
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/proyecto26/react-native-inappbrowser/blob/develop/LICENSE).
