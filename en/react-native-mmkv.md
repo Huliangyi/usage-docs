@@ -266,6 +266,9 @@ The content of this document has been validated based on the following version:
 ## 5.Known Issues
 
 ## 6.Others
+1. An occasional error occurs: "librnoh_native_mmkv.so(mmkv::CodeOutputData::writeRawData(mmkv::MMBuffer const &))..." 
+
+Solution: This error originates from the interface of the upstream library MMKV (https://github.com/Tencent/MMKV) called in librnoh_native_mmkv.so. It is recommended to submit an issue to the original library for assistance.
 
 ## 7.License
 This project is licensed under [MIT License (MIT)](https://github.com/mrousavy/react-native-mmkv/blob/v3.3.0/LICENSE) .
