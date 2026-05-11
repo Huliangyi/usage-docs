@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-navigation-tabs</code> </h1>
@@ -18,11 +18,10 @@
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
 
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.7.0      | [@react-native-oh-tpl/react-navigation-tabs Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
-| 2.7.1      | [@react-native-ohos/react-navigation-tabs Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77) | 0.77       |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-navigation-tabs | ~2.7.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77/82 | 否 | API12+ | 2.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-navigation-tabs) | 
+| @react-native-oh-tpl/react-navigation-tabs |  ~2.7.0-0.1.0   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 2.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-navigation-tabs) |
 
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
@@ -35,20 +34,16 @@
 #### **npm**
 
 ```bash
-# V2.7.0
 npm install @react-native-oh-tpl/react-navigation-tabs
 
-# V2.7.1
 npm install @react-native-ohos/react-navigation-tabs
 ```
 
 #### **yarn**
 
 ```bash
-# V2.7.0
 yarn install @react-native-oh-tpl/react-navigation-tabs
 
-# V2.7.1
 yarn install @react-native-ohos/react-navigation-tabs
 ```
 
@@ -211,12 +206,11 @@ export default createBottomTabNavigator(
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+在下述版本验证通过：
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.7.0      | [@react-native-oh-tpl/react-navigation-tabs Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
-| 2.7.1      | [@react-native-ohos/react-navigation-tabs Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77) | 0.77       |
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+2. RNOH：0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH：0.82.18; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 
 ## 属性
@@ -228,114 +222,114 @@ export default createBottomTabNavigator(
 **createMaterialTopTabNavigator**：创建顶部标签栏
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|----------|----------|-------------------|
-| RouteConfigs | The route configs object is a mapping from route name to a route config. | object | yes | all | yes |
-| TabNavigatorConfig | Configure options for the top label navigator | object | no | all | yes |
+| RouteConfigs | 路由配置对象，用于将路由名称映射到对应的路由配置。 | object | yes | all | yes |
+| TabNavigatorConfig | 顶部标签导航器的配置项。 | object | no | all | yes |
 
 **TabNavigatorConfig**：顶部标签栏属性配置
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|----------|----------|-------------------|
-| initialRouteName | The routeName for the initial tab route when first loading. | string | no | all | yes |
-| navigationOptions | Navigation options for the navigator itself, to configure a parent navigator. | object | no | all | yes |
-| defaultNavigationOptions | Default navigation options to use for screens. | object | no | all | yes |
-| order | Array of routeNames which defines the order of the tabs. | array | no | all | yes |
-| paths | Provide a mapping of routeName to path config, which overrides the paths set in the routeConfigs. | object | no | all | yes |
-| backBehavior |Pass initialRoute to return to initial tab. | 'none' &#124; 'initialRoute' &#124; 'history' &#124; 'order' &#124;| no | all | yes |
-| tabBarPosition | Position of the tab bar. | 'top' &#124; 'bottom'| no | all | yes |
-| swipeEnabled | Enable sliding tab switching. | boolean  | no | all | yes |
-| lazy | Defaults to false. If true, tabs are rendered only when they are made active or on peek swipe. When false, all tabs are rendered immediately. | boolean | no | all | yes |
-| lazyPlaceholderComponent | React component to render for routes that haven't been rendered yet. Receives an object containing the route as the argument. The lazy prop also needs to be enabled. | function | no | all | yes |
-| initialLayout | Objects containing the initial width and height of the page. | object  | no | all | yes |
-| pagerComponent | React component to use as the pager. The pager handles swipe gestures and page switching. By default we use react-native-gesture-handler for handling gestures. | function | no | all | no |
-| swipeDistanceThreshold | Minimum distance threshold for sliding. | number  | no | all | no |
-| swipeVelocityThreshold | Minimum sliding speed threshold. | number  | no | all | no |
-| keyboardDismissMode | The keyboard closing method triggered by the drag gesture. | 'on-drag'&#124; 'none'  | no | all | yes |
-| sceneContainerStyle | Set page container style.| object | no | all | yes|
-| tabBarComponent | Optional, override the component to use as the tab bar.| function | no | all | yes|
-| onSwipeStart | The callback function at the beginning of the sliding gesture. | function | no | all | yes |
-| onSwipeEnd | The callback function at the end of the sliding gesture. | function | no | all | yes |
-| tabBarOptions | An object with the following properties. | object | no | all | yes |
+| initialRouteName | 首次加载时的初始标签页 routeName。 | string | no | all | yes |
+| navigationOptions | 导航器自身的导航选项，用于配置父级导航器。 | object | no | all | yes |
+| defaultNavigationOptions | 屏幕默认使用的导航选项。 | object | no | all | yes |
+| order | 定义标签页顺序的 routeName 数组。 | array | no | all | yes |
+| paths | 提供 routeName 到路径配置的映射，会覆盖 routeConfigs 中设置的路径。 | object | no | all | yes |
+| backBehavior | 回退行为配置：可通过 initialRoute 返回初始标签页。 | 'none' &#124; 'initialRoute' &#124; 'history' &#124; 'order' &#124;| no | all | yes |
+| tabBarPosition | 标签栏位置。 | 'top' &#124; 'bottom'| no | all | yes |
+| swipeEnabled | 是否开启滑动切换标签页。 | boolean  | no | all | yes |
+| lazy | 默认为 false。为 true 时，仅在标签页激活或预览滑动时渲染；为 false 时，立即渲染全部标签页。 | boolean | no | all | yes |
+| lazyPlaceholderComponent | 为尚未渲染的路由提供占位组件，参数中包含 route；需同时开启 lazy。 | function | no | all | yes |
+| initialLayout | 包含页面初始宽高的对象。 | object  | no | all | yes |
+| pagerComponent | 用作分页器的 React 组件。分页器负责处理滑动手势与页面切换，默认使用 react-native-gesture-handler 处理手势。 | function | no | all | no |
+| swipeDistanceThreshold | 滑动切换的最小距离阈值。 | number  | no | all | no |
+| swipeVelocityThreshold | 滑动切换的最小速度阈值。 | number  | no | all | no |
+| keyboardDismissMode | 拖拽手势触发的键盘关闭方式。 | 'on-drag'&#124; 'none'  | no | all | yes |
+| sceneContainerStyle | 页面容器样式。| object | no | all | yes|
+| tabBarComponent | 可选，自定义要使用的标签栏组件。| function | no | all | yes|
+| onSwipeStart | 滑动手势开始时的回调函数。 | function | no | all | yes |
+| onSwipeEnd | 滑动手势结束时的回调函数。 | function | no | all | yes |
+| tabBarOptions | 用于配置标签栏样式与交互行为的选项对象。 | object | no | all | yes |
 
 **navitgationOptions**：顶部导航配置项
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
-| title | General Title. | string | no | all | yes |
-| swipeEnabled | disable tab page sliding switching. | boolean | no | all | yes |
-| tabBarIcon | Component for returning images. | funtion | no | all | yes |
-| tabBarLabel | The name of the tab. | string | no | all | yes |
-| tabBarAccessibilityLabel | Set accessible labels for label buttons.| string | no | all | yes |
-| tabBarTestID | Label button ID.| string | no | all | yes |
-| tabBarOnPress | click event. | funtion | no | all | yes |
-| tabBarOnLongPress | long press event. | funtion | no | all | yes |
+| title | 页面标题。 | string | no | all | yes |
+| swipeEnabled | 是否允许标签页滑动切换。 | boolean | no | all | yes |
+| tabBarIcon | 用于渲染标签图标的组件。 | funtion | no | all | yes |
+| tabBarLabel | 标签页名称。 | string | no | all | yes |
+| tabBarAccessibilityLabel | 为标签按钮设置无障碍标签。| string | no | all | yes |
+| tabBarTestID | 标签按钮测试 ID。| string | no | all | yes |
+| tabBarOnPress | 点击事件。 | funtion | no | all | yes |
+| tabBarOnLongPress | 长按事件。 | funtion | no | all | yes |
 
 **tabBarOptions**：顶部tab栏属性配置
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
-| activeTintColor | Label and icon color of the active tab. | string | no | all | yes |
-| inactiveTintColor | Label and icon color of the inactive tab. | string | no | all | yes |
-| showIcon | Whether to show icon for tab, default is false. | boolean | no | all | yes |
-| showLabel | Function which takes an object with the current route, focused status and color and returns a custom React Element to be used as a icon. | boolean | no | all | yes |
-| upperCaseLabel | Whether to make label uppercase, default is true. | boolean | no | all | yes |
-| pressColor | Color for material ripple (Android >= 5.0 only).| string | no | Android | no |
-| pressOpacity | Opacity for pressed tab (iOS and Android < 5.0 only).| number | no | all | yes |
-| scrollEnabled | Whether to enable scrollable tabs. | boolean | no | all | yes |
-| tabStyle | Style object for the tab.| object | no | all | yes |
-| indicatorStyle | Style object for the tab indicator (line at the bottom of the tab). | object | no | all | yes |
-| labelStyle | Style object for the tab label. | object | no | all | yes |
-| iconStyle | Style object for the tab icon. | object | no | all | yes |
-| style | Style object for the tab bar. | object | no | all | yes |
-| allowFontScaling | Whether label font should scale to respect Text Size accessibility settings, default is true. | boolean | no | all | yes |
-| renderIndicator | Function which takes an object with the current route and returns a custom React Element to be used as a tab indicator.| function | no | all | yes |
+| activeTintColor | 激活标签的文字和图标颜色。 | string | no | all | yes |
+| inactiveTintColor | 未激活标签的文字和图标颜色。 | string | no | all | yes |
+| showIcon | 是否显示标签图标，默认 false。 | boolean | no | all | yes |
+| showLabel | 是否显示标签文本，默认 true。 | boolean | no | all | yes |
+| upperCaseLabel | 是否将标签文本转换为大写，默认 true。 | boolean | no | all | yes |
+| pressColor | 材质波纹颜色（仅 Android >= 5.0 生效）。| string | no | Android | no |
+| pressOpacity | 标签按下时透明度（iOS 与 Android < 5.0）。| number | no | all | yes |
+| scrollEnabled | 是否开启可滚动标签栏。 | boolean | no | all | yes |
+| tabStyle | 标签项样式对象。| object | no | all | yes |
+| indicatorStyle | 标签指示器（底部线条）的样式对象。 | object | no | all | yes |
+| labelStyle | 标签文本样式对象。 | object | no | all | yes |
+| iconStyle | 标签图标样式对象。 | object | no | all | yes |
+| style | 标签栏样式对象。 | object | no | all | yes |
+| allowFontScaling | 标签字体是否随无障碍文字大小设置缩放，默认 true。 | boolean | no | all | yes |
+| renderIndicator | 接收当前路由等信息并返回自定义 React 元素作为标签指示器。| function | no | all | yes |
 
 **createBottomTabNavigator**：创建底部标签栏
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|----------|----------|-------------------|
-| RouteConfigs | The route configs object is a mapping from route name to a route config. | object | yes | all | yes |
-| TabNavigatorConfig | Configure options for the bottom label navigator | object | yes | all | yes |
+| RouteConfigs | 路由配置对象，用于将路由名称映射到对应的路由配置。 | object | yes | all | yes |
+| TabNavigatorConfig | 底部标签导航器的配置项。 | object | yes | all | yes |
 
 **TabNavigatorConfig**：底部标签栏属性配置
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|----------|----------|-------------------|
-| initialRouteName | The routeName for the initial tab route when first loading. | string | no | all | yes|
-| navigationOptions | Navigation options for the navigator itself, to configure a parent navigator. | object | no | all | yes |
-| defaultNavigationOptions| Default navigation options to use for screens.| object| no | all | yes |
-| resetOnBlur | Reset the state of any nested navigators when switching away from a screen.| boolean | no | all | yes |
-| order | Array of routeNames which defines the order of the tabs.| array | no | all | yes |
-| paths | Provide a mapping of routeName to path config, which overrides the paths set in the routeConfigs. | object | no | all | yes |
-| backBehavior |Pass initialRoute to return to initial tab. | 'none' &#124; 'initialRoute' &#124; 'history' &#124; 'order' &#124; | no | all | yes |
-| lazy | Defaults to false. If true, tabs are rendered only when they are made active or on peek swipe. When false, all tabs are rendered immediately. | boolean | no | all | yes |
-| tabBarComponent | Optional, override the component to use as the tab bar.| function | no | all | yes |
-| tabBarOptions | An object with the following properties:. | object | no | all | yes |
+| initialRouteName | 首次加载时的初始标签页 routeName。 | string | no | all | yes|
+| navigationOptions | 导航器自身的导航选项，用于配置父级导航器。 | object | no | all | yes |
+| defaultNavigationOptions| 屏幕默认使用的导航选项。| object| no | all | yes |
+| resetOnBlur | 切换离开某个页面时，重置其嵌套导航器状态。| boolean | no | all | yes |
+| order | 定义标签页顺序的 routeName 数组。| array | no | all | yes |
+| paths | 提供 routeName 到路径配置的映射，会覆盖 routeConfigs 中设置的路径。 | object | no | all | yes |
+| backBehavior | 回退行为配置：可通过 initialRoute 返回初始标签页。 | 'none' &#124; 'initialRoute' &#124; 'history' &#124; 'order' &#124; | no | all | yes |
+| lazy | 默认为 false。为 true 时，仅在标签页激活或预览滑动时渲染；为 false 时，立即渲染全部标签页。 | boolean | no | all | yes |
+| tabBarComponent | 可选，自定义要使用的标签栏组件。| function | no | all | yes |
+| tabBarOptions | 用于配置标签栏样式与交互行为的选项对象。 | object | no | all | yes |
 
 **navitgationOptions**：底部导航配置项
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
-| title | General Title. | string | no | all | yes |
-| tabBarVisible | Show/Hide bar. | boolean | no | all | yes |
-| tabBarIcon | Component for returning images. | funtion | no | all | yes |
-| tabBarLabel | The name of the tab. | string | no | all | yes |
-| tabBarButtonComponent | Set custom label bar. | funtion | no | all | yes |
-| tabBarAccessibilityLabel | Set accessible labels for label buttons.| string | no | all | yes |
-| tabBarTestID | Label button ID.| string | no | all | yes |
-| tabBarOnPress | click event. | funtion | no | all | yes |
-| tabBarOnLongPress | long press event. | funtion | no | all | yes |
+| title | 页面标题。 | string | no | all | yes |
+| tabBarVisible | 显示/隐藏标签栏。 | boolean | no | all | yes |
+| tabBarIcon | 用于渲染标签图标的组件。 | funtion | no | all | yes |
+| tabBarLabel | 标签页名称。 | string | no | all | yes |
+| tabBarButtonComponent | 设置自定义标签栏按钮组件。 | funtion | no | all | yes |
+| tabBarAccessibilityLabel | 为标签按钮设置无障碍标签。| string | no | all | yes |
+| tabBarTestID | 标签按钮测试 ID。| string | no | all | yes |
+| tabBarOnPress | 点击事件。 | funtion | no | all | yes |
+| tabBarOnLongPress | 长按事件。 | funtion | no | all | yes |
 
 **tabBarOptions**：底部tab栏属性配置
 | Name | Description| Type | Required | Platform | HarmonyOS Support |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------|-------------------|
-| activeTintColor | Label and icon color of the active tab. | string | no | all | yes |
-| activeBackgroundColor | Background color of the active tab. | string | no | all | yes |
-| inactiveTintColor | Label and icon color of the inactive tab. | string | no | all | yes |
-| inactiveBackgroundColor | Background color of the inactive tab. | string | no | all | yes |
-| showLabel | Whether to show label for tab, default is true. | boolean | no | all | yes |
-| showIcon | Whether to show icon for tab, default is true. | boolean | no | all | yes |
-| style | Style object for the tab bar. | object | no | all | yes |
-| labelStyle | Style object for the tab label. | object | no | all | yes|
-| labelPosition | Where to show the tab label in relation to the tab icon. | 'beside-icon' &#124; 'below-icon' | no | all | yes |
-| tabStyle | Style object for the tab. | object | no | all | yes |
-| allowFontScaling | Whether label font should scale to respect Text Size accessibility settings, default is true. | boolean | no | all | yes |
-| adaptive  | Should the tab icons and labels alignment change based on screen size? Defaults to true for iOS 11. If false, tab icons and labels align vertically all the time. When true, tab icons and labels align horizontally on tablet.. | boolean | no | ios | yes |
-| safeAreaInset | Override the forceInset prop for <SafeAreaView>. | object | no | all | yes |
-| keyboardHidesTabBar | Hide the tab bar when keyboard opens. | boolean | no | all  | yes |
+| activeTintColor | 激活标签的文字和图标颜色。 | string | no | all | yes |
+| activeBackgroundColor | 激活标签的背景色。 | string | no | all | yes |
+| inactiveTintColor | 未激活标签的文字和图标颜色。 | string | no | all | yes |
+| inactiveBackgroundColor | 未激活标签的背景色。 | string | no | all | yes |
+| showLabel | 是否显示标签文本，默认 true。 | boolean | no | all | yes |
+| showIcon | 是否显示标签图标，默认 true。 | boolean | no | all | yes |
+| style | 标签栏样式对象。 | object | no | all | yes |
+| labelStyle | 标签文本样式对象。 | object | no | all | yes|
+| labelPosition | 标签文本相对于图标的显示位置。 | 'beside-icon' &#124; 'below-icon' | no | all | yes |
+| tabStyle | 标签项样式对象。 | object | no | all | yes |
+| allowFontScaling | 标签字体是否随无障碍文字大小设置缩放，默认 true。 | boolean | no | all | yes |
+| adaptive  | 是否根据屏幕尺寸调整图标与文本的排列方式。iOS 11 默认 true；false 时始终纵向排列，true 时平板上横向排列。 | boolean | no | ios | yes |
+| safeAreaInset | 覆盖 `<SafeAreaView>` 的 forceInset 配置。 | object | no | all | yes |
+| keyboardHidesTabBar | 键盘弹出时隐藏标签栏。 | boolean | no | all  | yes |
 
 ## 遗留问题
 

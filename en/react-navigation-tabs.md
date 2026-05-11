@@ -1,4 +1,4 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-navigation-tabs</code> </h1>
@@ -18,10 +18,10 @@
 
 Find the matching version information in the release address of a third-party library: 
 
-| Third-party library version| Release information                                                     | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.7.0      | [@react-native-oh-tpl/react-navigation-tabs Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
-| 2.7.1      | [@react-native-ohos/react-navigation-tabs Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77) | 0.77       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-navigation-tabs | ~2.7.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/releases) | 0.77/82 | 否 | API12+ | 2.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-navigation-tabs) | 
+| @react-native-oh-tpl/react-navigation-tabs |  ~2.7.0-0.1.0   | [Github Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72 | 否 | API12+ | 2.7.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-navigation-tabs) |
 
 Go to the project directory and execute the following instruction:
 
@@ -30,20 +30,16 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# V2.7.0
 npm install @react-native-oh-tpl/react-navigation-tabs
 
-# V2.7.1
 npm install @react-native-ohos/react-navigation-tabs
 ```
 
 #### **yarn**
 
 ```bash
-# V2.7.0
 yarn install @react-native-oh-tpl/react-navigation-tabs
 
-# V2.7.1
 yarn install @react-native-ohos/react-navigation-tabs
 ```
 
@@ -209,12 +205,11 @@ Please modify the configuration in the build function of src/main/ets/pages/inde
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: 
+Verified in the following version:
 
-| Third-party library version| Release information                                                     | Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 2.7.0      | [@react-native-oh-tpl/react-navigation-tabs Releases](https://github.com/react-native-oh-library/react-navigation/releases) | 0.72       |
-| 2.7.1      | [@react-native-ohos/react-navigation-tabs Releases](https://gitcode.com/openharmony-sig/rntpc_react-navigation/tree/br_rnoh0.77) | 0.77       |
+1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+2. RNOH：0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH：0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 
 ## Properties
