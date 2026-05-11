@@ -1,32 +1,27 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-ffmpeg-kit</code> </h1>
 </p>
 <p align="center">
     <a href="https://github.com/arthenica/ffmpeg-kit/tree/main/react-native">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-        <a href="https://github.com/arthenica/ffmpeg-kit/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-GNU-green.svg
-" alt="License" />
+    <a href="https://github.com/arthenica/ffmpeg-kit/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/license-GPL%20v3-blue.svg" alt="License" />
     </a>
 </p>
 
+本项目基于[react-native-ffmpeg-kit](https://github.com/arthenica/ffmpeg-kit/tree/main/react-native) 开发
 
-> [!tip] [Github 地址](https://github.com/react-native-oh-library/ffmpeg-kit)
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-ffmpeg-kit | ~6.2.0 | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.82.* | 是 | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ffmpeg-kit) |
+| @react-native-ohos/react-native-ffmpeg-kit | ~6.1.0 | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.77.* | 否 | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ffmpeg-kit) |
+| @react-native-ohos/react-native-ffmpeg-kit | ~6.0.4 | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72.* | 是 | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ffmpeg-kit) |
+| @react-native-oh-tpl/react-native-ffmpeg-kit | <= 6.0.3@deprecated | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72.* | 否 | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-ffmpeg-kit) |
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本               | 发布信息                                                                                                                                            | 支持RN版本 |
-|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <= 6.0.3@deprecated | [@react-native-oh-tpl/react-native-ffmpeg-kit Releases(deprecated)](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72       |
-| 6.0.4               | [@react-native-ohos/react-native-ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)              | 0.72       |
-| 6.1.0               | [@react-native-ohos/react-native-ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)              | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -279,13 +274,14 @@ const styles = StyleSheet.create({
 
 ```
 
-## Link
+## 2. Link
 
-|                     | 是否支持autolink | RN框架版本 |
-|---------------------|-----------------|------------|
-| ~6.1.0              |  No              |  0.77     |
-| ~6.0.4              |  Yes             |  0.72     |
-| <= 6.0.3@deprecated |  No              |  0.72     |
+| | 是否支持autolink | RN框架版本 |
+| - | - | - |
+| ~6.2.0 | Yes | 0.82 |
+| ~6.1.0 | No | 0.77 |
+| ~6.0.4 | Yes | 0.72 |
+| <= 6.0.3@deprecated | No | 0.72 |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -295,7 +291,7 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -306,7 +302,7 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2 引入原生端代码
 
 目前有两种方法：
 
@@ -339,7 +335,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 FFmpegKitPackage
+### 2.3 配置 CMakeLists 和引入 FFmpegKitPackage
 
 > 若使用的是 <= 6.0.3 版本，请跳过本章
 
@@ -399,7 +395,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 FFmpegKitPackage
+### 2.4 在 ArkTs 侧引入 FFmpegKitPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -415,7 +411,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## 运行
+## 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -428,9 +424,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -439,8 +435,9 @@ ohpm install
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
 3. 该三方库api13以下不支持;
+4. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
-##  API
+## 4. 方法
 
 
 > [!tip] "Platform"列表示该属性在原三方库上支持的平台。
@@ -504,10 +501,10 @@ ohpm install
 | :--------- | ------------------------------------------------------------------------------------------------ | ------------------------------------ | -------- | -------- | -------- |
 | getPackageName    | 返回 FFmpegKit ReactNative 二进制包名称。 |  |  |  | |                           | Promise | yes      | All      | yes      |
 
-## 遗留问题
+## 5. 遗留问题
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The GNU License (GNU)](https://github.com/arthenica/ffmpeg-kit/blob/main/LICENSE) ，请自由地享受和参与开源。
