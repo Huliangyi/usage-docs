@@ -1,225 +1,43 @@
-# <center>react-native-webrtc</center>
+> 模板版本：v0.4.0
 
-本项目基于 [react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) 开发。
+<p align="center">
+  <h1 align="center"> <code>react-native-webrtc</code> </h1>
+</p>
+<p align="center">
+    <a href="https://github.com/react-native-webrtc/react-native-webrtc">
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/react-native-webrtc/react-native-webrtc/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
-| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-webrtc |  ~ 124.0.8    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77 | 否 | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
+本项目基于[react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) 开发
 
-## 简介
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| - | - | - | - | - | - | - | - |
+|@react-native-ohos/react-native-webrtc | ~ 124.0.8 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77/0.82 | 是 | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
 
-react-native-webrtc 是一个用于React Native的WebRTC模块，支持视频 / 音频 / 数据通道、即时缩放、最大比特率设置。
 
-## 下载安装
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
-**npm**
+<!-- tabs:start -->
+
+#### **npm**
 
 ```bash
 npm install @react-native-ohos/react-native-webrtc
 ```
 
-**yarn**
+#### **yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-webrtc
 ```
 
-## Link
-
-|           | 是否支持autolink | RN框架版本    |
-|-----------|------------------|-----------|
-| ~ 124.0.8 |       No         | 0.72/0.77 |
-
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
-
-### 1. Overrides RN SDK
-
-为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
-
-关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
-  }
-}
-```
-
-### 2. 引入原生端代码
-
-目前有两种方法：
-
-- 通过 har 包引入；
-- 直接链接源码。
-
-方法一：通过 har 包引入（推荐）
-
-> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-webrtc": "file:../../node_modules/@react-native-ohos/react-native-webrtc/harmony/webrtc.har"
-  }
-```
-
-点击右上角的 `sync` 按钮
-
-或者在终端执行：
-
-```bash
-cd entry
-ohpm install
-```
-
-方法二：直接链接源码
-
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
-
-### 3. 配置 CMakeLists 和引入 WebRTCPackage
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-# RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-webrtc/src/main/ets/cpp" ./webrtc)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_webrtc)
-# RNOH_END: manual_package_linking_2
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "WebRTCPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<WebRTCPackage>(ctx)
-    };
-}
-```
-
-### 4. 在 ArkTs 侧引入 RTCVideoView 组件
-找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
-
-```diff
-  ...
-+ import { RTCVideoView } from '@react-native-ohos/react-native-webrtc';
-
-@Builder
-export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-  ...
-+ if (ctx.componentName === RTCVideoView.NAME) {
-+   RTCVideoView({
-+     ctx: ctx.rnComponentContext,
-+     tag: ctx.tag
-+   })
-+ }
-...
-}
-...
-```
-
-### 5. 在 ArkTs 侧引入 WebRTCPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
-
-```diff
-import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
-+ import { WebRTCPackage } from '@react-native-ohos/react-native-webrtc';
-
-export function createRNPackages(ctx: RNPackageContext): RNOHPackage[] {
-  return [
-+   new WebRTCPackage(ctx),
-  ];
-}
-```
-
-### 运行
-
-点击右上角的 `sync` 按钮
-
-或者在命令行终端执行：
-
-```bash
-cd entry
-ohpm install
-```
-
-然后编译、运行即可。
-
-
-
-## 约束与限制
-
-### 兼容性
-
-本文档内容基于以下版本验证通过：
-
-1. RNOH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
-2. RNOH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
-3. RNOH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
-4. RNOH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
-
-### 权限要求
-
-- 该库大部分功能需要申请网络权限、麦克风权限、相机权限
-
-  在`entry/src/main/module.json5`中添加
-
-```json
-    "requestPermissions": [
-      {
-        "name":  "ohos.permission.INTERNET"
-      },
-      {
-        "name" : "ohos.permission.CAMERA",
-        "reason": "$string:camera",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "inuse"
-        }
-      },
-      {
-        "name": "ohos.permission.MICROPHONE",
-        "reason": "$string:microphone",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "inuse"
-        }
-      }
-    ],
-```
-  
-## 使用示例
+<!-- tabs:end -->
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -326,7 +144,205 @@ const styles = StyleSheet.create({
 export default PermissionsExample;
 ```
 
-## UI组件
+
+## 2. Link
+
+| | 是否支持autolink | RN框架版本 |
+| - | - | - |
+| ~ 124.0.8 | Yes | 0.72/0.77/0.88 |
+
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
+<details>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
+
+### 2.1 Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+  }
+}
+```
+
+### 2.2 引入原生端代码
+
+目前有两种方法：
+
+- 通过 har 包引入；
+- 直接链接源码。
+
+方法一：通过 har 包引入（推荐）
+
+> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
+
+打开 `entry/oh-package.json5`，添加以下依赖
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-webrtc": "file:../../node_modules/@react-native-ohos/react-native-webrtc/harmony/webrtc.har"
+  }
+```
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+方法二：直接链接源码
+
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/zh-cn/link-source-code.md)
+
+### 2.3 配置 CMakeLists 和引入 WebRTCPackage
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-webrtc/src/main/ets/cpp" ./webrtc)
+# RNOH_END: manual_package_linking_1
+
+# RNOH_BEGIN: manual_package_linking_2
++ target_link_libraries(rnoh_app PUBLIC rnoh_webrtc)
+# RNOH_END: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "WebRTCPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<WebRTCPackage>(ctx)
+    };
+}
+```
+
+### 2.4 在 ArkTs 侧引入 RTCVideoView 组件
+找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
+
+```diff
+  ...
++ import { RTCVideoView } from '@react-native-ohos/react-native-webrtc';
+
+@Builder
+export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
+  ...
++ if (ctx.componentName === RTCVideoView.NAME) {
++   RTCVideoView({
++     ctx: ctx.rnComponentContext,
++     tag: ctx.tag
++   })
++ }
+...
+}
+...
+```
+
+### 2.5 在 ArkTs 侧引入 WebRTCPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ets`，添加：
+
+```diff
+import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
++ import { WebRTCPackage } from '@react-native-ohos/react-native-webrtc';
+
+export function createRNPackages(ctx: RNPackageContext): RNOHPackage[] {
+  return [
++   new WebRTCPackage(ctx),
+  ];
+}
+```
+</details>
+
+### 2.6 运行
+
+点击右上角的 `sync` 按钮
+
+或者在命令行终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+然后编译、运行即可。
+
+
+
+## 3. 约束与限制
+
+### 3.1 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
+2. RNOH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
+3. RNOH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
+4. RNOH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
+
+### 3.2 权限要求
+
+- 该库大部分功能需要申请网络权限、麦克风权限、相机权限
+
+  在`entry/src/main/module.json5`中添加
+
+```json
+    "requestPermissions": [
+      {
+        "name":  "ohos.permission.INTERNET"
+      },
+      {
+        "name" : "ohos.permission.CAMERA",
+        "reason": "$string:camera",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
+        "name": "ohos.permission.MICROPHONE",
+        "reason": "$string:microphone",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      }
+    ],
+```
+
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -355,12 +371,6 @@ export default PermissionsExample;
 | 名称       | 参数类型     | 必填  | 平台  | OpenHarmony平台支持| 描述 |
 |------------|------------|----------------------|------|-----|----------------|
 | / | / |  No  | all | No | 屏幕捕获选择器(iOS) |
-
-### 属性
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 Yes 表示 HarmonyOS 平台支持该属性；No 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### MediaDevices 媒体设备
 
@@ -474,7 +484,7 @@ export default PermissionsExample;
 |  type   | `string` \| `null` | `` | Yes | iOS, Android |          Yes          | SDP类型(offer/answer/pranswer/rollback) |
 | sdp | `string` |    `null`   | No  | iOS, Android |          Yes          | SDP内容 |
 
-### API
+## 5. 方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -601,29 +611,14 @@ export default PermissionsExample;
 |  stopIOSPIP  | function |    /    | `void` |  No  | iOS/Android |         Yes         |    停止画中画      |
 |  registerGlobals  | function |    /    | `void` |  No  | iOS/Android |         Yes         |    注册全局WebRTC对象      |
 
-## 遗留问题
+## 6. 遗留问题
 
 - 原库部分接口在 OpenHarmony 中没有对应属性及接口处理相关逻辑，问题: [issue#5](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/issues/5)
 
-## 其他
+## 7. 其他
 
 ScreenCapturePickerView 屏幕捕获选择器 为iOS专用组件，OpenHarmony和Android实现逻辑一样，不需要此组件。
-  
-## 目录结构
-````
-/rntpc_react-native-webrtc
-├── harmony             # 鸿蒙适配代码
-│    ├── webrtc.har     # har包
-│    └── src/main/ets   # 组件实现
-├── src                 # RN 桥接代码
-├── README.md           # 英文安装使用方法  
-└── README_zh.md        # 中文安装使用方法  
-````
-  
-## 贡献代码
 
-使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/pulls) 。
-  
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [MIT License](https://github.com/react-native-webrtc/react-native-webrtc/blob/master/LICENSE) ，请自由地享受和参与开源。
