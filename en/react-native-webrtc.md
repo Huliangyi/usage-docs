@@ -1,228 +1,44 @@
-# <center>react-native-webrtc</center>
+> 模板版本：v0.4.0
+
+<p align="center">
+  <h1 align="center"> <code>react-native-webrtc</code> </h1>
+</p>
+<p align="center">
+    <a href="https://github.com/react-native-webrtc/react-native-webrtc">
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/react-native-webrtc/react-native-webrtc/blob/master/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
 This project is based on [react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc).
 
-Please check the release information of the corresponding version at the third-party library's Releases page:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-webrtc | ~ 124.0.8 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77/0.82 | Yes | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
 
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
-| --------------| -------------- | ------------------------------ |----------------------|--------------------|------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-webrtc |  ~ 124.0.8    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77            | No                  | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
-
-## Introduction
-
-react-native-webrtc is a WebRTC module for React Native, supporting video/audio/data channels, instant scaling, and maximum bitrate setting.
-
-## Installation
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
-**npm**
+<!-- tabs:start -->
+
+#### **npm**
 
 ```bash
 npm install @react-native-ohos/react-native-webrtc
 ```
 
-**yarn**
+#### **yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-webrtc
 ```
 
-## Link
+<!-- tabs:end -->
 
-|         Repository Version         | Supported Autolink  | Supported RN Version |
-|------------|------------------|-----------|
-| ~ 124.0.8  |       No         | 0.72/0.77 |
-
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-First, you need to open the HarmonyOS project `harmony` in the project using DevEco Studio.
-
-### 1. Overrides RN SDK
-
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
-
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
-  }
-}
-```
-
-### 2. Import native code
-
-There are currently two methods:
-
-- Import via har package;
-- Directly link source code.
-
-Method 1: Import via har package (Recommended)
-
-> [!TIP] The har package is located in the `harmony` folder of the third-party library installation path.
-
-Open `entry/oh-package.json5` and add the following dependencies:
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-webrtc": "file:../../node_modules/@react-native-ohos/react-native-webrtc/harmony/webrtc.har"
-}
-```
-
-Click the `sync` button in the upper right corner.
-
-Or execute in the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Directly link source code
-
-> [!TIP] To use directly linking source code, please refer to [Direct Source Code Linking Guide](/zh-cn/link-source-code.md)
-
-### 3. Configure CMakeLists and import WebRTCPackage
-
-Open `entry/src/main/cpp/CMakeLists.txt` and add:
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-# RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-webrtc/src/main/ets/cpp" ./webrtc)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_webrtc)
-# RNOH_END: manual_package_linking_2
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp` and add:
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "generated/RNOHGeneratedPackage.h"
-+ #include "WebRTCPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<WebRTCPackage>(ctx)
-    };
-}
-```
-
-### 4. Introducing RTCVideoView Component to ArkTS
-Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
-
-```diff
-  ...
-+ import { RTCVideoView } from '@react-native-ohos/react-native-webrtc';
-
-@Builder
-export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-  ...
-+ if (ctx.componentName === RTCVideoView.NAME) {
-+   RTCVideoView({
-+     ctx: ctx.rnComponentContext,
-+     tag: ctx.tag
-+   })
-+ }
-...
-}
-...
-```
-
-### 5. Import WebRTCPackage on the ArkTs side
-
-Open `entry/src/main/ets/RNPackagesFactory.ets` and add:
-
-```diff
-import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
-+ import { WebRTCPackage } from '@react-native-ohos/react-native-webrtc';
-
-export function createRNPackages(ctx: RNPackageContext): RNOHPackage[] {
-  return [
-+   new WebRTCPackage(ctx),
-  ];
-}
-```
-
-## Running
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Then build and run the code.
-
-
-## Constraints
-
-### Compatibility
-
-This document is verified based on the following versions:
-
-1. RNoH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
-2. RNoH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
-3. RNoH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
-4. RNoH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
-
-### Permission Requirements
-
-- Most features of this repository require network, microphone, and camera permissions.
-
-  Include applicable permissions in the `entry/src/main/module.json5` file within the entry directory.
-
-```json
-    "requestPermissions": [
-      {
-        "name":  "ohos.permission.INTERNET"
-      },
-      {
-        "name" : "ohos.permission.CAMERA",
-        "reason": "$string:camera",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "inuse"
-        }
-      },
-      {
-        "name": "ohos.permission.MICROPHONE",
-        "reason": "$string:microphone",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "inuse"
-        }
-      }
-    ],
-```
-  
-
-## Example
-
-The following code shows the basic use scenario of the repository:
+react-native-webrtc is used as an example.
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
@@ -329,7 +145,204 @@ const styles = StyleSheet.create({
 export default PermissionsExample;
 ```
 
-### Components
+## 2. Link
+
+| Repository Version | Supported Autolink | Supported RN Version |
+| - | - | - |
+| ~ 124.0.8  | Yes | 0.72/0.77/0.82 |
+
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+  }
+}
+```
+
+### 2.2 Introducing Native Code
+
+There are currently two methods:
+
+- Import via har package;
+- Directly link source code.
+
+Method 1: Import via har package (Recommended)
+
+> [!TIP] The har package is located in the `harmony` folder of the third-party library installation path.
+
+Open `entry/oh-package.json5` and add the following dependencies:
+
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-webrtc": "file:../../node_modules/@react-native-ohos/react-native-webrtc/harmony/webrtc.har"
+}
+```
+
+Click the `sync` button in the upper right corner.
+
+Or execute in the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method 2: Directly link source code
+
+> [!TIP] To use directly linking source code, please refer to [Direct Source Code Linking Guide](/zh-cn/link-source-code.md)
+
+### 2.3 Configuring CMakeLists and Introducing WebRTCPackage Package
+
+Open `entry/src/main/cpp/CMakeLists.txt` and add:
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-webrtc/src/main/ets/cpp" ./webrtc)
+# RNOH_END: manual_package_linking_1
+
+# RNOH_BEGIN: manual_package_linking_2
++ target_link_libraries(rnoh_app PUBLIC rnoh_webrtc)
+# RNOH_END: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "WebRTCPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<WebRTCPackage>(ctx)
+    };
+}
+```
+
+### 2.4 Introducing RTCVideoView Component to ArkTS
+Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
+
+```diff
+  ...
++ import { RTCVideoView } from '@react-native-ohos/react-native-webrtc';
+
+@Builder
+export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
+  ...
++ if (ctx.componentName === RTCVideoView.NAME) {
++   RTCVideoView({
++     ctx: ctx.rnComponentContext,
++     tag: ctx.tag
++   })
++ }
+...
+}
+...
+```
+
+### 2.5 Import WebRTCPackage on the ArkTs side
+
+Open `entry/src/main/ets/RNPackagesFactory.ets` and add:
+
+```diff
+import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
++ import { WebRTCPackage } from '@react-native-ohos/react-native-webrtc';
+
+export function createRNPackages(ctx: RNPackageContext): RNOHPackage[] {
+  return [
++   new WebRTCPackage(ctx),
+  ];
+}
+```
+
+</details>
+
+### 2.6 Running
+
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then build and run the code.
+
+## 3. Constraints
+
+### 3.1 Compatibility
+
+This document is verified based on the following versions:
+
+1. RNoH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
+2. RNoH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
+3. RNoH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
+4. RNoH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
+5. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
+
+### 3.2 Permission Requirements
+
+- Most features of this repository require network, microphone, and camera permissions.
+
+  Include applicable permissions in the `entry/src/main/module.json5` file within the entry directory.
+
+```json
+    "requestPermissions": [
+      {
+        "name":  "ohos.permission.INTERNET"
+      },
+      {
+        "name" : "ohos.permission.CAMERA",
+        "reason": "$string:camera",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
+        "name": "ohos.permission.MICROPHONE",
+        "reason": "$string:microphone",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      }
+    ],
+```
+
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -356,13 +369,6 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 | Name         | Parameter Type                 | Required  | Platform  | OpenHarmony Platform Support |Description|
 |------------|------------|----------------------|------|-----|----------------|
 | / | / |  No  | all | No | Screen capture picker (iOS) |
-
-
-## Properties
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **Yes**, it means that the OpenHarmony platform supports this property; **No** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 ### PeerConnection Connection Management
 
@@ -478,7 +484,7 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 |  type   | `string` \| `null` | `` | Yes | iOS, Android |          Yes          |SDP type (offer/answer/pranswer/rollback)|
 | sdp | `string` |    `null`   | No  | iOS, Android |          Yes          |	SDP content|
 
-### API
+## 5. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -605,29 +611,14 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 |  stopIOSPIP  | function |    /    | `void` |  No  | iOS/Android |         Yes         |Stop iOS Picture-in-Picture (PiP)|
 |  registerGlobals  | function |    /    | `void` |  No  | iOS/Android |         Yes         |Register global WebRTC objects|
 
-## Known Issues
+## 6. Known Issues
 
 - Some interfaces of the original library do not have corresponding properties and interface handling logic in OpenHarmony: [issue#5](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/issues/5)
 
-## Other
+## 7. Other
 
 ScreenCapturePickerView is a dedicated iOS component. For OpenHarmony and Android, the implementation logic is the same and this component is not necessary.
   
-## Directory Structure
-````
-/rntpc_react-native-webrtc
-├── harmony             # HarmonyOS adaptation code
-│    ├── webrtc.har     # HAR package
-│    └── src/main/ets   # Component implementation
-├── src                 # RN bridge code
-├── README.md           # English installation & usage guide
-└── README_zh.md        # Chinese installation & usage guide
-````
-  
-## How to Contribute
-
-If you find any problem when using react-native-webrtc, submit an [Issue](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/issues)or a[PR](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/pulls).
-  
-## License
+## 8. License
 
 This project is based on [MIT License](https://github.com/react-native-webrtc/react-native-webrtc/blob/master/LICENSE). Feel free to enjoy and contribute to the open source community.
