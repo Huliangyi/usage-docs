@@ -1,32 +1,27 @@
-> Template Version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-ffmpeg-kit</code> </h1>
 </p>
 <p align="center">
     <a href="https://github.com/arthenica/ffmpeg-kit/tree/main/react-native">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-        <a href="https://github.com/arthenica/ffmpeg-kit/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-GNU-green.svg
-" alt="License" />
+    <a href="https://github.com/arthenica/ffmpeg-kit/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
 
+This project is based on [react-native-ffmpeg-kit](https://github.com/arthenica/ffmpeg-kit/tree/main/react-native)
 
-> [!tip] [Github Address](https://github.com/react-native-oh-library/ffmpeg-kit)
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-ffmpeg-kit | ~6.2.0 | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.82.* | Yes | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ffmpeg-kit) |
+| @react-native-ohos/react-native-ffmpeg-kit | ~6.1.0 | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.77.* | No | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ffmpeg-kit) |
+| @react-native-ohos/react-native-ffmpeg-kit | ~6.0.4 | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72.* | Yes | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-ffmpeg-kit) |
+| @react-native-oh-tpl/react-native-ffmpeg-kit | <= 6.0.3@deprecated | [Github Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72.* | No | API12+ | 6.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-ffmpeg-kit) |
 
-## Installation & Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-|-----------------------------| ------------------------------------------------------------ | ---------- |
-| <= 6.0.3@deprecated | [@react-native-oh-tpl/react-native-ffmpeg-kit Releases(deprecated)](https://github.com/react-native-oh-library/ffmpeg-kit/releases) | 0.72       |
-| 6.0.4               | [@react-native-ohos/react-native-ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)              | 0.72       |
-| 6.1.0               | [@react-native-ohos/react-native-ffmpeg-kit Releases](https://github.com/react-native-oh-library/ffmpeg-kit/releases)              | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation & Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -279,13 +274,14 @@ const styles = StyleSheet.create({
 
 ```
 
-## Link
+## 2. Link
 
-|                     | Is supported autolink  | Supported RN Version |
-|---------------------|-----------------------|----------------------|
-| ~6.1.0              |  No                   |  0.77                |
-| ~6.0.4              |  Yes                  |  0.72                |
-| <= 6.0.3@deprecated |  No                   |  0.72                |
+| | Is supported autolink | Supported RN Version |
+| - | - | - |
+| ~6.2.0 | Yes | 0.82 |
+| ~6.1.0 | No | 0.77 |
+| ~6.0.4 | Yes | 0.72 |
+| <= 6.0.3@deprecated | No | 0.72 |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -295,7 +291,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Add the overrides field to `oh-package.json5` in the project root directory
+### 2.1 Add the overrides field to `oh-package.json5` in the project root directory
 
 ```json
 {
@@ -306,7 +302,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Import native code
+### 2.2 Import native code
 
 There are currently two methods:
 
@@ -339,7 +335,7 @@ Method 2: Directly link source code
 
 > [!TIP] If you need to use direct source code linking, please refer to [Direct Link Source Code Instructions](/link-source-code.md)
 
-### 3. Configure CMakeLists and import FFmpegKitPackage
+### 2.3 Configure CMakeLists and import FFmpegKitPackage
 
 > If you are using version <= 6.0.3, please skip this chapter.
 
@@ -399,7 +395,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Import FFmpegKitPackage on ArkTs side
+### 2.4 Import FFmpegKitPackage on ArkTs side
 
 Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
@@ -416,7 +412,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+## 2.5 Running
 
 Click the `sync` button in the upper right corner.
 
@@ -429,9 +425,9 @@ ohpm install
 
 Then compile and run.
 
-## Constraints & Limitations
+## 3. Constraints & Limitations
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this library, you need to use the correct React-Native and RNOH versions. Additionally, you need to use the matching DevEco Studio and phone ROM.
 
@@ -440,8 +436,9 @@ Verified with the following versions:
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.868; ROM: 6.0.0.112;
 3. This third-party library is not compatible with API levels below 13;
+4. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
-## API
+## 4. API
 
 > [!tip] The "Platform" column indicates the platforms supported by the original third-party library for this property.
 
@@ -504,10 +501,10 @@ Verified with the following versions:
 |------|-------------|------|----------|----------|-------------------|
 | getPackageName | Returns the FFmpegKit ReactNative binary package name. | | | | | | Promise | yes | All | yes |
 
-## Known Issues
+## 5. Known Issues
 
-## Others
+## 6. Others
 
-## Open Source License
+## 7. Open Source License
 
 This project is based on [The GNU License (GNU)](https://github.com/arthenica/ffmpeg-kit/blob/main/LICENSE), please feel free to enjoy and participate in open source.
