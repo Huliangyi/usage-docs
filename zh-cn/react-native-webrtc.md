@@ -3,9 +3,9 @@
 本项目基于 [react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) 开发。
 
 请到三方库的 Releases 发布地址查看配套的版本信息：
-| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
-| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-webrtc |  ~ 124.0.8    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77 | 否 | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| - | - | - | - | - |- | - | - |
+| @react-native-ohos/react-native-webrtc | ~ 124.0.8 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | partially(0.72/0.77/0.82) | 是 | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
 
 ## 简介
 
@@ -29,9 +29,9 @@ yarn add @react-native-ohos/react-native-webrtc
 
 ## Link
 
-|           | 是否支持autolink | RN框架版本    |
-|-----------|------------------|-----------|
-| ~ 124.0.8 |       No         | 0.72/0.77 |
+| | 是否支持autolink | RN框架版本 |
+| - | - | - |
+| ~ 124.0.8 | Yes | partially(0.72/0.77/0.82) |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -184,6 +184,7 @@ ohpm install
 2. RNOH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
 3. RNOH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
 4. RNOH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
+5. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
 ### 权限要求
 
