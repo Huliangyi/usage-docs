@@ -1,31 +1,22 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-amap-geolocation</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/qiuxiang/react-native-amap-geolocation">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/qiuxiang/react-native-amap-geolocation/blob/main/license">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-amap-geolocation) 
+This project is based on [react-native-amap-geolocation](https://github.com/qiuxiang/react-native-amap-geolocation).
+
+Please check the corresponding version information in the Releases section of the third-party library's repository:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-amap-geolocation |  ~1.4.0   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap-geolocation/releases) | 0.82 | Yes | API12+ | 1.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-amap-geolocation) |
+| @react-native-ohos/react-native-amap-geolocation |  ~1.3.0   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap-geolocation/releases) | 0.77 | No | API12+ | 1.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-amap-geolocation) |
+| @react-native-ohos/react-native-amap-geolocation |  ~1.2.4   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap-geolocation/releases) | 0.72 | Yes | API12+ | 1.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-amap-geolocation) |
+| @react-native-oh-tpl/react-native-amap-geolocation |  <= 1.2.3-0.0.5@deprecated   | [GitHub Releases](https://github.com/react-native-oh-library/react-native-amap-geolocation/releases) | 0.72 | No | API12+ | 1.2.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-amap-geolocation) |
+
 
 ## Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.2.3-0.0.5@deprecated | [@react-native-oh-tpl/react-native-amap-geolocation Releases(deprecated)](https://github.com/react-native-oh-library/react-native-amap-geolocation/releases) | 0.72       |
-| 1.2.4 | [@react-native-ohos/react-native-amap-geolocation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap-geolocation/releases) | 0.72       |
-| 1.3.0 | [@react-native-ohos/react-native-amap-geolocation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-amap-geolocation/releases) | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -300,46 +291,51 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 ## Link
 
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|--------------|--------|
+| ~1.4.0                               |  Yes                   |  0.82                |
 | ~1.3.0                               |  No                   |  0.77                |
 | ~1.2.4                               |  Yes                  |  0.72                |
 | <= 1.2.3-0.0.5@deprecated            |  No                   |  0.72                |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 1. Overrides RN SDK
+
+To ensure the project depends on the same version of the RN SDK, you need to add an `overrides` field in the `harmony/oh-package.json5` file at the project's root directory. This field should point to the RN SDK version required by the project. The version can be a specific version number, a fuzzy version, a local HAR package, or a source code directory.
+
+For more information about this field, please refer to the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // Path to local har package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // Point to source code path
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2. Importing Native Code
 
-Currently, two methods are available:
+- By importing HAR packages;
+- By directly linking the source code.
 
+Method 1: Importing via HAR package (Recommended)
 
-Method 1 (recommended): Use the HAR file.
+> [!TIP]
+> The HAR package is located in the `harmony` folder of the third-party library's installation path.
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
-
-Open `entry/oh-package.json5` file and add the following dependencies:
+Open `entry/oh-package.json5` and add the following dependency:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-amap-geolocation": "file:../../node_modules/@react-native-ohos/react-native-amap-geolocation/harmony/amap_geolocation.har"
   }
 ```
@@ -433,6 +429,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH:0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ### Permission Requirements
 
