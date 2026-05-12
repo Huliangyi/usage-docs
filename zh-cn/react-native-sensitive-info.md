@@ -12,7 +12,7 @@
 | @react-native-ohos/react-native-sensitive-info |  ~6.2.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensitive-info/releases) | 0.82 | 是 | API12+ | 6.0.0-alpha.9 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sensitive-info) |
 | @react-native-ohos/react-native-sensitive-info |  ~6.1.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensitive-info/releases) | 0.77 | 否 | API12+ | 6.0.0-alpha.9 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sensitive-info) |
 | @react-native-ohos/react-native-sensitive-info | ~6.0.1   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sensitive-info/releases) | 0.72 | 是 | API12+ | 6.0.0-alpha.9 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-sensitive-info) | 
-| @react-native-oh-tpl/react-native-sensitive-info | <= 6.0.0-alpha.9-0.0.3@deprecated      | [Github Releases](https://github.com/react-native-oh-library/react-native-sensitive-info/releases) | 0.72 | 否 | API12+ | 6.0.0-alpha.9 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-sensitive-info) | 
+| @react-native-oh-tpl/react-native-sensitive-info | <= 6.0.0-alpha.9-0.0.3@deprecated      | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sensitive-info/releases) | 0.72 | 否 | API12+ | 6.0.0-alpha.9 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-sensitive-info) | 
 
 
 ## 1. 安装与使用

@@ -862,8 +862,13 @@ UploaderHttpMethod，HttpMethod的属性PATCH，getRealPath接口的参数type�
 压缩不支持的媒体文件格式[issue # 4](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-compressor/issues/4)
 
 ## 其他
-视频缩率图的尺寸规格最大边为512，另一条边根据视频的原始宽高比进行缩放得到。
-支持压缩的视频格式3pg需要在API22以上才支持。
+1. 视频缩率图的尺寸规格最大边为512，另一条边根据视频的原始宽高比进行缩放得到。
+
+2. 压缩支持的媒体文件格式：<br/>
+      支持图片格式：JPEG、PNG、GIF、BMP、WebP、HEIC <br/>
+      支持视频格式：MP4、MKV、3gp（API22+）<br/>
+      支持音频格式：WAV、MP3、MP4 <br/>
+
 
 ## 目录结构
 ````

@@ -1,32 +1,20 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-clipboard/clipboard</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-clipboard/clipboard">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20macos%20|%20windows%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-clipboard/clipboard/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/clipboard)
-
-## 安装与使用
+本项目基于 [react-native-clipboard/clipboard](https://github.com/react-native-clipboard/clipboard) 开发。
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/clipboard` 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/clipboard | ~ 1.17.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.82.* | 否 | API12+ | 1.16.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/clipboard) | 
+| @react-native-ohos/clipboard | ~ 1.17.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.82.* | 是 | API12+ | 1.16.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/clipboard) | 
 | @react-native-ohos/clipboard | ~ 1.16.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.77.* | 否 | API12+ | 1.16.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/clipboard) | 
 | @react-native-ohos/clipboard | ~ 1.13.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_clipboard/releases) | 0.72.* | 是 | API12+ | 1.13.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/clipboard) | 
 | @react-native-oh-tpl/clipboard | <= 1.13.2-0.0.10@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/clipboard/releases) | 0.72.* | 否 | API12+ | 1.13.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/clipboard) | 
 
-
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -131,11 +119,15 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## Link
+## 使用 Codegen
+
+本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen 文档](/codegen.md)。
+
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~1.17.0                               |  No              |  0.82     |
+| ~1.17.0                               |  Yes              |  0.82     |
 | ~1.16.3                               |  No              |  0.77     |
 | ~1.13.3                              |  Yes             |  0.72     |
 | <= 1.13.2-0.0.10@deprecated            |  No              |  0.72     |
@@ -148,7 +140,7 @@ export default App;
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -159,7 +151,7 @@ export default App;
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -193,7 +185,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 ClipboardPackage
+### 2.3. 配置 CMakeLists 和引入 ClipboardPackage
 
 > 若使用的是 <= 1.13.2-0.0.10 版本，请跳过本章。
 
@@ -254,7 +246,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 ClipboardPackage
+### 2.4. 在 ArkTs 侧引入 ClipboardPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -273,7 +265,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 运行
+### 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -286,20 +278,18 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下环境验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-### 权限要求
+### 3.2. 权限要求
 
 > "ohos.permission.READ_PASTEBOARD"权限等级为<B>system_basic</B>，授权方式为<B>user_grant</B>，[使用 ACL 签名的配置指导](https://developer.harmonyos.com/cn/docs/documentation/doc-guides-V3/signing-0000001587684945-V3#section157591551175916)
 
@@ -339,7 +329,7 @@ ohpm install
 }
 ```
 
-## 属性
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -350,7 +340,7 @@ ohpm install
 | getString   | 获取字符串类型的内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容 | function | NO       | iOS,Android | yes               |
 | setString   | 设置字符串类型的内容，可以使用以下代码设置剪贴板内容          | function | NO       | iOS,Android | yes               |
 | hasString   | 返回剪贴板是否有内容或为空                          | function | NO       | iOS,Android | yes               |
-| getImage    | 获取base64字符串类型的图像内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容（仅限ANDROID） | function | NO       | Android     | no                |
+| getImage    | 获取base64字符串类型的图像内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容（仅限ANDROID） | function | NO       | Android     | yes                |
 | getStrings  | （仅限iOS）获取字符串数组类型的内容，该方法返回一个Promise，因此可以使用以下代码获取剪贴板内容 | function | NO       | iOS        | yes                |
 | setStrings  | （仅限iOS）设置字符串数组类型的内容，可以使用以下代码设置剪贴板内容   | function | NO       | iOS        | yes                |
 | hasNumber   | （仅限iOS 14+）返回剪贴板是否包含数字(UIPasteboardDetectionPatternNumber)内容。可以在不触发iOS 14+的粘贴板通知的情况下检查剪贴板中是否有数字内容 | function | NO       | iOS        | yes               |
@@ -361,10 +351,10 @@ ohpm install
 | getImageJPG | 获取JPG图像的base64字符串                        | function | NO       | iOS        | yes               |
 | getImagePNG | 获取PNG图像的base64字符串                        | function | NO       | iOS        | yes               |
 
-## 遗留问题
+## 5. 遗留问题
 
-## 其他
+## 6. 其他
 
-## 开源协议
+## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-clipboard/clipboard/blob/master/LICENSE) ，请自由地享受和参与开源。

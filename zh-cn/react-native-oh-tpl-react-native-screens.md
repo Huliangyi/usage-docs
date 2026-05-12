@@ -214,8 +214,6 @@ ohpm install
 
 ### 2.3. 配置 CMakeLists 和引入 Package
 
-> 若使用的是 <= 3.34.0-0.0.2 版本，请跳过本章。
-
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
@@ -260,7 +258,10 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
+# 0.77/0.82
 + #include "RnohReactNativeHarmonyScreensPackage.h"
+# 0.72
++ #include "ScreensPackage.h"
 
 using namespace rnoh;
 
@@ -268,7 +269,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
         std::make_shared<SamplePackage>(ctx),
+# 0.77/0.82
 +        std::make_shared<rnoh::RnohReactNativeHarmonyScreensPackage>(ctx),
+# 0.72
++        std::make_shared<rnoh::ScreensPackage>(ctx),
     };
 }
 ```

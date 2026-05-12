@@ -860,9 +860,12 @@ UploaderHttpMethod, the PATCH attribute of HttpMethod, the type parameter of the
 Compression is not supported for media file formats[issue # 4](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-compressor/issues/4)
 
 ## Other
-The maximum dimension of the video thumbnail is 512, and the other side is scaled according to the original aspect ratio of the video.
+1. The maximum dimension of the video thumbnail is 512, and the other side is scaled according to the original aspect ratio of the video.
 
-The 3pg video format supporting compression is only available on API 22 and above.
+2. Supported media file formats for compression: <br/>
+    Supporting image formats: JPEG, PNG, GIF, BMP, WebP, HEIC <br/>
+    Support video formats: MP4, MKV, 3gp (API22+) <br/>
+    Supports audio formats: WAV, MP3, MP4 <br/>
 
 ## Directory Structure
 ```
