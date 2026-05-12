@@ -4,9 +4,9 @@ This project is based on [react-native-webrtc](https://github.com/react-native-w
 
 Please check the release information of the corresponding version at the third-party library's Releases page:
 
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
-| --------------| -------------- | ------------------------------ |----------------------|--------------------|------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-webrtc |  ~ 124.0.8    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77            | No                  | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-webrtc | ~ 124.0.8 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-webrtc/releases) | 0.72/0.77/0.82 | partially(0.72/0.82) | API12+ | 124.0.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webrtc) |
 
 ## Introduction
 
@@ -30,9 +30,9 @@ yarn add @react-native-ohos/react-native-webrtc
 
 ## Link
 
-|         Repository Version         | Supported Autolink  | Supported RN Version |
-|------------|------------------|-----------|
-| ~ 124.0.8  |       No         | 0.72/0.77 |
+| Repository Version | Supported Autolink | Supported RN Version |
+| - | - | - |
+| ~ 124.0.8 | partially(0.72/0.82) | 0.72/0.77/0.82 |
 
 Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -184,6 +184,7 @@ This document is verified based on the following versions:
 2. RNoH：0.72.133-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
 3. RNoH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.1.1.45;
 4. RNoH：0.77.18-1; SDK：HarmonyOS 6.0.2.57 (API Version 22); IDE：DevEco Studio 6.0.1.112; ROM：5.0.0.102;
+5. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
 ### Permission Requirements
 
