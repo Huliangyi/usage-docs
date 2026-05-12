@@ -1,31 +1,18 @@
-> 模板版本：v0.2.1
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-svg-charts</code> </h1>
 </p>
 
-<p align="center">
-    <a href="https://github.com/JesperLekland/react-native-svg-charts">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/JesperLekland/react-native-svg-charts/blob/dev/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-         <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
+本项目基于 [react-native-svg-charts](https://github.com/JesperLekland/react-native-svg-charts) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-svg-charts)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-svg-charts` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-svg-charts |   ~ 5.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-svg-charts/releases) | 0.77.* /0.82.*| 否 | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-svg-charts) |
+| @react-native-oh-tpl/react-native-svg-charts |~5.3.0-0.0.1  | [Github Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases) | 0.72.* | 否 | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-svg-charts) |
 
-## 安装与使用
-
-请到三方库的 Releases 发布地址查看配套的版本信息：[https://github.com/react-native-oh-library/react-native-svg-charts Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases) 。
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 5.3.0      | [https://github.com/react-native-oh-library/react-native-svg-charts Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases) | 0.72       |
-| 5.4.0      | [https://github.com/react-native-ohos/react-native-svg-charts Releases]() | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -486,13 +473,7 @@ class PieChartWithLabelExample extends React.PureComponent {
 export default PieChartWithLabelExample
 ```
 
-## Link
-
-本库 HarmonyOS 侧实现依赖@react-native-oh-tpl/react-native-svg 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-
-如未引入请参照[@react-native-oh-tpl/react-native-svg 文档的 Link 章节](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-svg-capi.md#link)进行引入
-
-## 约束与限制
+## 2. 约束与限制
 
 ### 兼容性
 
@@ -500,8 +481,9 @@ export default PieChartWithLabelExample
 
 1. react-native-harmony: 0.72.26-CAPI; SDK：HarmonyOS NEXT Developer Cannary3 SP2; IDE：DevEco Studio 5.0.3.300; ROM：3.0.0.22(Canary3);
 2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-## 属性
+## 3. 属性
 
 详情见[react-native-svg-charts](https://github.com/JesperLekland/react-native-svg-charts)
 
@@ -636,10 +618,10 @@ children | 一个或多个 react-native-svg 组件，将用于增强您的图表
 | direction  | 网格线的方向。  |  Grid.Direction  | NO | ALL      | YES |
 | belowChart  | 是否在图表下方呈现。  |  boolean  | NO | ALL      | YES |
 
-## 遗留问题
+## 4. 遗留问题
 
-## 其他
+## 5. 其他
 
-## 开源协议
+## 6. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/JesperLekland/react-native-svg-charts/blob/dev/LICENSE) ，请自由地享受和参与开源。
