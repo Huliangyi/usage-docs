@@ -18,7 +18,8 @@
 
 | 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| @react-native-ohos/react-native-selectable-text | 1.5.2 | [Git Releases](https://github.com/react-native-oh-library/react-native-selectable-text/releases) | 0.72, 0.77| 否 | API12+ | 1.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-selectable-text) |
+| @react-native-ohos/react-native-selectable-text | 1.6.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-selectable-text/releases) | 0.82 | 是 | API12+ | 1.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-selectable-text) |
+| @react-native-ohos/react-native-selectable-text | 1.5.2 | [Github Releases](https://github.com/react-native-oh-library/react-native-selectable-text/releases) | 0.72, 0.77| 否 | API12+ | 1.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-selectable-text) |
 
 ## 1. 安装与使用
 
@@ -73,6 +74,7 @@ export default App;
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| 1.6.0                              |  Yes              |  0.82     |
 | 1.5.2                              |  No              |  0.72/0.77     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
@@ -193,6 +195,7 @@ ohpm install
 
 1. RNOH: 0.72.108; SDK: HarmonyOS-6.0.2.129 (API Version 22 Beta1); IDE: DevEco Studio 6.0.2.636; ROM: 6.0.0.129;
 2. RNOH: 0.77.18; SDK: HarmonyOS-6.0.2.129 (API Version 22 Beta1); IDE: DevEco Studio 6.0.2.636; ROM: 6.0.0.129;
+3. RNOH: 0.82.7; SDK: HarmonyOS-6.0.2.130 (API Version 22 Release); IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
 
 ### 3.2. 编译运行API要求
 
