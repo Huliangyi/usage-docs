@@ -279,7 +279,7 @@ export default App;
 | rightContainerStyle | `Object` | No  | all | Yes | Right container style |
 | imageStyle | `Object` | No  | all | Yes | Image style |
 
-### RefreshAnimateHeaderLottie
+### RefreshAnimateHeader
 
 | Name         | Parameter Type                 | Required  | Platform  | OpenHarmony Platform Support |Description|
 |------------|------------|----------------------|------|-----|----------------|
