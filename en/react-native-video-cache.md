@@ -1,35 +1,25 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-video-cache</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/zhigang1992/react-native-video-cache">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://www.mit-license.org/">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-video-cache)
+This project is based on [react-native-video-cache](https://github.com/zhigang1992/react-native-video-cache).
 
-## Installation and Usage
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-video-cache. The version mapping is as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information:
+| Third-party Library Name | Third-party Library Version | Release Information     | Supported RN Version | Autolink | Compile API Version     | Community Baseline Version | npm Address                |
+| ------------ | ------------ | ------------------------------ | ------------- |----------|------------------------ |----------------------------| ------------- |
+| @react-native-ohos/react-native-video-cache |   ~ 2.9.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/react-native-video-cache/releases) | 0.82.* | Yes      | API12+ | 2.7.4                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
+| @react-native-ohos/react-native-video-cache |   ~ 2.8.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/react-native-video-cache/releases) | 0.77.* | No       | API12+ | 2.7.4                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
+| @react-native-ohos/react-native-video-cache |   ~ 2.7.5     | [Gitcode Releases](https://gitcode.com/openharmony-sig/react-native-video-cache/releases) | 0.72.* | Yes      | API12+ | 2.7.4                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
+| @react-native-oh-tpl/react-native-video-cache | <= 2.7.4-0.0.1@deprecated      | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72.* | No       | API12+ | 2.7.4                      | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-video-cache) |
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 2.7.4-0.0.1@deprecated      | [@react-native-oh-tpl/react-native-video-cache Releases(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72       |
-| 2.7.5      | [@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)                        | 0.72       |
-| 2.8.0      | [@react-native-ohos/react-native-video-cache Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases)                        | 0.77       |
+## 1. Installation and Usage
 
 For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -94,13 +84,14 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 2. Link
 
-|                                      | is supporte autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~2.8.0                               |  No                   |  0.77                |
-| ~2.7.5                               |  Yes                  |  0.72                |
-| <= 2.7.4-0.0.1@deprecated            |  No                   |  0.72                |
+|                           | is supporte autolink  | Supported RN Version |
+|---------------------------|-----------------------|----------------------|
+| ~2.9.0                    |  Yes                   | 0.82                |
+| ~2.8.0                    |  No                   | 0.77                 |
+| ~2.7.5                    |  Yes                  | 0.72                 |
+| <= 2.7.4-0.0.1@deprecated |  No                   | 0.72                 |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -110,7 +101,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -121,7 +112,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -169,7 +160,7 @@ cd entry
 ohpm install --no-link
 ```
 
-### 3. Configuring CMakeLists and Introducing RNVideoCachePackage  
+### 2.3. Configuring CMakeLists and Introducing RNVideoCachePackage  
 
 > If you are using version <= 2.7.4-0.0.1, please skip this chapter.
 
@@ -230,7 +221,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNVideoCachePackage to ArkTS
+### 2.4. Introducing RNVideoCachePackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -260,7 +251,7 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
 ### Compatibility
 
@@ -271,8 +262,9 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-## APIs
+## 4. APIs
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -285,11 +277,11 @@ For details, see [react-native-video-cache](https://github.com/zhigang1992/react
 | convertToCache | Return the local proxy cache server URL using sync.  | string | no       | Androis/IOS | no                |
 | convertAsync   | Return the local proxy cache server URL using async. | string | no       | Androis/IOS | yes               |
 
-## Known Issues
+## 5. Known Issues
 - [ ] 由于 HarmonyOS 侧原生依赖 HarmonyOS 三方库@ohos/video-cache中HttpProxyCacheServer实例化对象方法getProxyUrl暂为异步方法，导致本库同步方法convertToCache暂无法实现，问题：[issue#1](https://github.com/react-native-oh-library/react-native-video-cache/issues/1)
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://www.mit-license.org).
