@@ -10,7 +10,8 @@ The repository of this third-party library is on Github and is now available for
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| @react-native-ohos/react-native-selectable-text | 1.5.2 | [Github Releases](https://github.com/react-native-oh-library/react-native-selectable-text/releases) | 0.72, 0.77 | No | API12+ | 1.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-selectable-text) |
+| @react-native-ohos/react-native-selectable-text | ~1.6.0 | [Github Releases](https://github.com/react-native-oh-library/react-native-selectable-text/releases) | `0.82.*` | Yes | API12+ | 1.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-selectable-text) |
+| @react-native-ohos/react-native-selectable-text | ~1.5.2 | [Github Releases](https://github.com/react-native-oh-library/react-native-selectable-text/releases) | `0.72.*/0.77.*` | No | API12+ | 1.5.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-selectable-text) |
 
 ## 1. Installation and Usage
 
@@ -65,6 +66,7 @@ export default App;
 
 |                                      | Supports Autolink | RN Framework Version |
 |--------------------------------------|-----------------|------------|
+| 1.6.0                              |  Yes              |  0.82     |
 | 1.5.2                              |  No              |  0.72/0.77     |
 
 Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
@@ -186,6 +188,7 @@ The content of this document has been verified using the following versions:
 
 1. RNOH: 0.72.108; SDK: HarmonyOS-6.0.2.129 (API Version 22 Beta1); IDE: DevEco Studio 6.0.2.636; ROM: 6.0.0.129;
 2. RNOH: 0.77.18; SDK: HarmonyOS-6.0.2.129 (API Version 22 Beta1); IDE: DevEco Studio 6.0.2.636; ROM: 6.0.0.129;
+3. RNOH: 0.82.7; SDK: HarmonyOS-6.0.2.130 (API Version 22 Release); IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
 
 ### 3.2 API Requirements for Compilation and Runtime
 
@@ -194,6 +197,8 @@ The content of this document has been verified using the following versions:
 > [!TIP] The following features rely on specific API versions. Compiling in projects `lower than API 22` or running on ROMs `lower than API 22` may result in limited functionality.
 
 1. This library introduces [NODE_TEXT_EDIT_MENU_OPTIONS](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/capi-native-node-h) to implement the custom popup menu functionality. This API requires compilation in a project supporting `API22+` and must run on a ROM supporting `API22+` to take effect.
+
+## 4. Properties
 
 | Name               | Description                                                                 | Type                                                                                      | Required | Platform    | HarmonyOS Support |
 |--------------------|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|----------|-------------|-------------------|
