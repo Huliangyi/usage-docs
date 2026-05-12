@@ -264,7 +264,7 @@ export default App;
 |------------|------------|----------------------|------|-----|----------------|
 | style | `Object` |  No  | all | Yes | Header style, default height is 100 |
 
-### RefreshNormalHeader
+### RefreshNormalView
 
 | Name         | Parameter Type                 | Required  | Platform  | OpenHarmony Platform Support |Description|
 |------------|------------|----------------------|------|-----|----------------|
@@ -279,7 +279,7 @@ export default App;
 | rightContainerStyle | `Object` | No  | all | Yes | Right container style |
 | imageStyle | `Object` | No  | all | Yes | Image style |
 
-### RefreshAnimateHeaderLottie
+### RefreshAnimateView
 
 | Name         | Parameter Type                 | Required  | Platform  | OpenHarmony Platform Support |Description|
 |------------|------------|----------------------|------|-----|----------------|
