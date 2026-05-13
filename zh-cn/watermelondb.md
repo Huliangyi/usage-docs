@@ -870,13 +870,6 @@ ohpm install
 | prepareCreateFromDirtyRaw | 从原始未经验证的数据预创建记录对象     | function | yes      | iOS/Android | yes               |
 | disposableFromDirtyRaw    | 基于原始脏数据创建一次性使用的临时记录 | function | yes      | iOS/Android | yes               |
 | table                     | 获取该集合对应的数据库表名称           | function | no       | iOS/Android | yes               |
-| _fetchQuery               | 执行SQL查询语句并返回完整结果集        | function | no       | iOS/Android | no                |
-| _fetchIds                 | 获取符合查询条件的所有记录ID列表       | function | no       | iOS/Android | no                |
-| _fetchCount               | 统计满足查询条件的记录总数             | function | no       | iOS/Android | no                |
-| _unsafeFetchRaw           | 绕过安全检查直接获取原始记录数据       | function | no       | iOS/Android | no                |
-| _fetchRecord              | 获取单条记录的完整数据内容             | function | no       | iOS/Android | no                |
-| _applyChangesToCache      | 将数据变更应用到内存缓存系统           | function | no       | iOS/Android | no                |
-| _notify                   | 通知所有注册的观察者数据发生变更       | function | no       | iOS/Android | no                |
 | schema                    | 获取该集合对应的数据表结构定义         | function | no       | iOS/Android | yes               |
 | experimentalSubscribe     | 订阅集合级别的数据变更通知             | function | yes      | iOS/Android | yes               |
 
@@ -987,14 +980,6 @@ ohpm install
 | tableSchema                      | 定义单个数据表的结构和字段配置 | function | yes      | iOS/Android | yes               |
 
 ## 5.遗留问题
-
-- [ ]  _fetchQuery 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  _fetchIds 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  _fetchCount 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  _unsafeFetchRaw 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  _fetchRecord 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  _applyChangesToCache 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  _notify 接口部分参数不支持harmonyOS，提供给其他模块的底层方法，无法直接调用[issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
 
 ## 6.其他
 •get id中get为JavaScript基础语法，获取关联目标模型的唯一标识符，通过 .id 形式调用<br>

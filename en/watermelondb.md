@@ -850,13 +850,6 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | prepareCreateFromDirtyRaw | Pre - create a record object from raw unvalidated data                         | function | yes      | iOS/Android | yes               |
 | disposableFromDirtyRaw    | Create a one - time temporary record based on raw dirty data                   | function | yes      | iOS/Android | yes               |
 | table                     | Get the name of the database table corresponding to this collection            | function | no       | iOS/Android | yes               |
-| \_fetchQuery              | Execute the SQL query statement and return the complete result set             | function | no       | iOS/Android | no                |
-| \_fetchIds                | Get the list of all record IDs that match the query criteria                   | function | no       | iOS/Android | no                |
-| \_fetchCount              | Count the total number of records that satisfy the query criteria              | function | no       | iOS/Android | no                |
-| \_unsafeFetchRaw          | Bypass the security checks to directly obtain the raw record data              | function | no       | iOS/Android | no                |
-| \_fetchRecord             | Get the complete data content of a single record                               | function | no       | iOS/Android | no                |
-| \_applyChangesToCache     | Apply the data changes to the in-memory cache system                           | function | no       | iOS/Android | no                |
-| \_notify                  | Notify all registered observers that the data has changed                      | function | no       | iOS/Android | no                |
 | schema                    | Get the data table structure definition corresponding to this collection       | function | no       | iOS/Android | yes               |
 | experimentalSubscribe     | Subscribe to collection - level data change notifications                      | function | yes      | iOS/Android | yes               |
 
@@ -967,14 +960,6 @@ Open `entry/src/main/resources/base/element/string.json`，add：
 | tableSchema                      | Define the structure and field configuration of a single data table | function | yes      | iOS/Android | yes               |
 
 ## 5.Pending Issues
-
-- [ ]  \_fetchQuery Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  \_fetchIds Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  \_fetchCount Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  \_unsafeFetchRaw Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  \_fetchRecord Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  \_applyChangesToCache Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
-- [ ]  \_notify Some parameters of the interface are not supported on HarmonyOS. As an underlying method provided for other modules, it cannot be called directly. [issue#2](https://gitcode.com/OpenHarmony-RN/rntpc_watermelondb/issues/2)
 
 ## 6.Others
 •get id, get is a basic JavaScript syntax used to retrieve the unique identifier of the associated target model, which is invoked in the form of .id.<br>
