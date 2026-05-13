@@ -265,22 +265,22 @@ export default App;
 |------------|------------|----------------------|------|-----|----------------|
 | style | `Object` |  No  | all | Yes | 头部样式，默认高度100 |
 
-### RefreshNormalHeader普通样式刷新头部组件
+### RefreshNormalHeader 普通样式刷新头部组件
 
 | 名称       | 参数类型     | 必填  | 平台  | OpenHarmony平台支持| 描述 |
 |------------|------------|----------------------|------|-----|----------------|
 | refreshing | `boolean` | Yes  | all | Yes | 是否正在刷新 |
 | onRefresh | `(state: number) => void` | No  | all | Yes | 刷新时触发的回调 |
-| activityIndicatorProps | `Object`| No  | all | Yes | 状态变化时触发的回调 |
-| arrowIcon | `ImageSource` | No  | all | Yes | 下拉偏移量变化时触发的回调 |
-| containerStyle | `Object` | No  | all | Yes | 是否正在刷新，默认false |
+| activityIndicatorProps | `Object`| No  | all | Yes | ActivityIndicator组件属性 |
+| arrowIcon | `ImageSource` | No  | all | Yes | 自定义箭头图标 |
+| containerStyle | `Object` | No  | all | Yes | 容器样式 |
 | titleStyle | `Object` | No  | all | Yes | 标题文字样式 |
 | timeStyle | `Object` | No  | all | Yes | 时间文字样式 |
 | leftContainerStyle | `Object`| No  | all | Yes | 左侧容器样式 |
 | rightContainerStyle | `Object` | No  | all | Yes | 右侧容器样式 |
 | imageStyle | `Object` | No  | all | Yes | 图片样式 |
 
-### RefreshAnimateHeaderLottie动画刷新头部组件
+### RefreshAnimateHeader Lottie动画刷新头部组件
 
 | 名称       | 参数类型     | 必填  | 平台  | OpenHarmony平台支持| 描述 |
 |------------|------------|----------------------|------|-----|----------------|
