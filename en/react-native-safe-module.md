@@ -1,52 +1,34 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-safe-module</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/lelandrichardson/react-native-safe-module">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/lelandrichardson/react-native-safe-module/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-safe-module)
+This project is based on [react-native-safe-module](https://github.com/lelandrichardson/react-native-safe-module)。
 
-## Installation and Usage
+This third-party library supports direct installation from npm, the new package name is: `@react-native-ohos/react-native-safe-module`, The version correspondence details are as follows:
 
-| version | Package Name                                       |Repository | Release               |  RN version |
-| ---------- | ------------------------------------------------------------ | -------|--------|---------- |
-| 1.2.0     | @react-native-oh-tpl/react-native-safe-module | [Github](https://github.com/react-native-oh-library/react-native-safe-module)  | [Github Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases)|0.72       |
-| 1.3.0    | @react-native-ohos/react-native-safe-module  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module)  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases)| 0.77       |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-safe-module | ~ 1.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases) | 0.77.\*/0.82.\* | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-safe-module) | 
+| @react-native-ohos/react-native-safe-module | ~ 1.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases) | 0.72.* | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-safe-module) |
+| @react-native-oh-tpl/react-native-safe-module | <= 1.2.0-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-safe-module/releases) | 0.72.* | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-safe-module) |
 
-Find the matching version information in the release address of a third-party library: [@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
-
-Go to the project directory and execute the following instruction:
-
-
+Run the following command in your project directory:
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-#0.72
-npm install @react-native-oh-tpl/react-native-safe-module
-
-#0.77
 npm install @react-native-ohos/react-native-safe-module
 ```
 
 #### **yarn**
 
 ```bash
-#0.72
-yarn add @react-native-oh-tpl/react-native-safe-module
-
-#0.77
 yarn add @react-native-ohos/react-native-safe-module
 ```
 
@@ -78,25 +60,18 @@ const App = () => {
 export default App;
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+### 2.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+Verified in the following versions:
 
-Check the release version information in the release address of the third-party library:[@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases)
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-| version | Releases info                                                     |  Support RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.2.0      | [@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases) | 0.72       |
-| 1.3.0      | [@react-native-ohos/react-native-safe-module Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases)     | 0.77       |
-
-This document is verified based on the following versions:
-
-1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112
-
-## API
+## 3. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -117,12 +92,10 @@ SafeModule.create(options) | create Module | Object | Yes | iOS/Android | Yes
 | options.overrides                                 | A map of version numbers to overridden implementations of the corresponding property/method. If an overridden property or method is a function, it will be called during SafeModule.create(...) with two arguments, the original value of that property on the original module, and the original module itself. The return value of this function will be put on the return value of SafeModule.create(...).                                                                                                  | [version: string]: mixed   | No       | iOS/Android      | Yes               |
 | options.isEventEmitter                              |  A flag indicating that the native module is expected to be an EventEmitter. Puts the EventEmitter instance on the emitter property of the resulting module. Defaults to false.                                                                                                  | bool   | No       | iOS/Android      | Yes                |
 
+## 4. Known Issues
 
-## Known Issues
+## 5. Others
 
-
-## Others
-
-## License
+## 6. License
 
 This project is licensed under [MIT License](https://github.com/lelandrichardson/react-native-safe-module/blob/master/LICENSE).

@@ -1,50 +1,32 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-safe-module</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/lelandrichardson/react-native-safe-module">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/lelandrichardson/react-native-safe-module/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-safe-module)
+本项目基于 [react-native-safe-module](https://github.com/lelandrichardson/react-native-safe-module) 开发。
 
-## 安装与使用
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-safe-module` 版本所属关系如下：
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-safe-module | ~ 1.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases) | 0.77.\*/0.82.\* | 否 | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-safe-module) | 
+| @react-native-ohos/react-native-safe-module | ~ 1.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases) | 0.72.* | 否 | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-safe-module) |
+| @react-native-oh-tpl/react-native-safe-module | <= 1.2.0-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-safe-module/releases) | 0.72.* | 否 | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-safe-module) |
 
-| version | Package Name                                       |Repository | Release               |  RN version |
-| ---------- | ------------------------------------------------------------ | -------|--------|---------- |
-| 1.2.0     | @react-native-oh-tpl/react-native-safe-module | [Github](https://github.com/react-native-oh-library/react-native-safe-module)  | [Github Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases)|0.72       |
-| 1.3.0    | @react-native-ohos/react-native-safe-module  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module)  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-module/releases)| 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
-
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 #### **npm**
 
 ```bash
-#0.72
-npm install @react-native-oh-tpl/react-native-safe-module
-
-#0.77
 npm install @react-native-ohos/react-native-safe-module
 ```
 
 #### **yarn**
 
 ```bash
-#0.72
-yarn add @react-native-oh-tpl/react-native-safe-module
-
-#0.77
 yarn add @react-native-ohos/react-native-safe-module
 ```
 
@@ -76,25 +58,18 @@ const App = () => {
 export default App;
 ```
 
-## 约束与限制
+## 2. 约束与限制
 
-### 兼容性
+### 2.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+本文档内容基于以下环境验证通过：
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
+3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 1.2.0      | [@react-native-oh-tpl/react-native-safe-module Releases](https://github.com/react-native-oh-library/react-native-safe-module/releases) | 0.72       |
-| 1.2.1      | [@react-native-ohos/react-native-safe-module Releases]()     | 0.77       |
-
-在以下版本验证通过
-
-1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); ROM: 5.0.0.107;
-2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112
-
-## 属性
+## 3. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -116,12 +91,10 @@ SafeModule.create(options) | 创建Module | Object | Yes | iOS/Android | Yes |
 | options.overrides                                 | 版本号与对应属性/方法覆写实现的映射表。若被覆写的属性或方法为函数类型，该函数将在 SafeModule.create(...) 执行期间被调用，并接收两个参数：原始模块中该属性的初始值及原始模块本身。此函数的返回值将被设置为 SafeModule.create(...) 的返回结果。                                                                                                  | [version: string]: mixed   | No       | iOS/Android      | Yes               |
 | options.isEventEmitter                              | 标识原生模块是否为 EventEmitter 的标记。若启用，会将 EventEmitter 实例挂载至生成模块的 emitter 属性。默认值为 false。                                                                                                  | bool   | No       | iOS/Android      | Yes                |
 
+## 4. 遗留问题
 
-## 遗留问题
+## 5. 其他
 
-
-## 其他
-
-## 开源协议
+## 6. 开源协议
 
 本项目基于 [MIT License](https://github.com/lelandrichardson/react-native-safe-module/blob/master/LICENSE) ，请自由地享受和参与开源。
