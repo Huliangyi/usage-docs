@@ -268,8 +268,10 @@ ohpm install
 ## 5.遗留问题
 无
 
-## 6.其他
-无
+## 6.其它
+1. 偶现报错“librnoh_native_mmkv.so(mmkv::CodeOutputData::writeRawData(mmkv::MMBuffer const &))...”
+
+解决方案: 该报错来源于 librnoh_native_mmkv.so 中调用的[上游库MMKV](https://github.com/Tencent/MMKV)接口，建议前往原库提交Issue咨询。
 
 ## 7.开源协议
 
