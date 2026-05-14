@@ -1,46 +1,41 @@
-> Template version: v0.3.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-transitiongroup</code> </h1>
 </p>
 
-This project is developed based on [react-native-transitiongroup@1.2.0](https://github.com/madsleejensen/react-native-transitiongroup).
-Please check the corresponding version information in the Releases section of the third-party library's repository:
+This project is based on [react-native-transitiongroup@1.2.0](https://github.com/madsleejensen/react-native-transitiongroup).
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------- |
-|  1.2.0            | @react-native-oh-tpl/react-native-transitiongroup  | [GitHub](https://github.com/react-native-oh-library/react-native-transitiongroup) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-transitiongroup/releases) 
-| 0.72 |
-|  1.3.0            | @react-native-ohos/react-native-transitiongroup    | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup/releases) | 0.77 |
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-linear-gradient`, The version correspondence details are as follows:
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-transitiongroup | ~ 1.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup/releases) | `0.77.*/0.82.*` | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-transitiongroup) |  
+| @react-native-oh-tpl/react-native-transitiongroup | ~ 1.2.0    | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-transitiongroup/releases) | 0.72.* | No | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-transitiongroup) | 
 
-
-## Installation and Usage
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-#0.72
+# 0.72
 npm install @react-native-oh-tpl/react-native-transitiongroup
 
-#0.77
+# 0.77/0.82
 npm install @react-native-ohos/react-native-transitiongroup
 ```
 
 #### **yarn**
 
 ```bash
-#0.72
+# 0.72
 yarn add @react-native-oh-tpl/react-native-transitiongroup
 
-#0.77
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-transitiongroup
 ```
 
@@ -149,38 +144,39 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Constraints
+## 2. Constraints
 
-### Compatibility
+### 2.1 Compatibility
 
 This document is verified based on the following versions:
 
 1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
 
-## APIs
+## 3. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name          | Description                            | type     | Required | Platform | HarmonyOS Support |
-| ------------- | -------------------------------------- | -------- | -------- | -------- | ----------------- |
-| easing        | Easing function for animations.                               | function | no       | All      | yes               |
-| inDelay       | Delay before starting the animation when the component loads (milliseconds). | number   | no       | All      | yes               |
-| inDuration    | Duration of the animation when the component loads (milliseconds).       | number   | no       | All      | yes               |
+| Name          | Description                                                                         | Type     | Required | Platform | HarmonyOS Support |
+| ------------- | ----------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
+| easing        | Easing function for animations.                                                     | function | no       | All      | yes               |
+| inDelay       | Delay before starting the animation when the component loads (milliseconds).        | number   | no       | All      | yes               |
+| inDuration    | Duration of the animation when the component loads (milliseconds).                  | number   | no       | All      | yes               |
 | outDelay      | Delay before starting the animation when the component is destroyed (milliseconds). | number   | no       | All      | yes               |
-| outDuration   | Duration of the animation when the component is destroyed (milliseconds).	       | number   | no       | All      | yes               |
-| pointerEvents | Controls whether the view can be the target of touch events.      | string   | no       | All      | yes               |
-| style         | Styles for the component.                               | style    | no       | All      | yes               |
+| outDuration   | Duration of the animation when the component is destroyed (milliseconds).	          | number   | no       | All      | yes               |
+| pointerEvents | Controls whether the view can be the target of touch events.                        | string   | no       | All      | yes               |
+| style         | Styles for the component.                                                           | style    | no       | All      | yes               |
 
-## Known Issues
-
-## Others
+## 4. Known Issues
 
 - [ ] The **refs** method used in the original library is replaced by the **react.createRef**  method: [issue#1](https://github.com/react-native-oh-library/react-native-transitiongroup/issues/1)
 - [ ] The **ViewPropTypes** method used in the original library is replaced by the **PropTypes**  method: [issue#2](https://github.com/react-native-oh-library/react-native-transitiongroup/issues/2)
 
-## License
+## 5. Others
 
-This project is licensed under [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-transitiongroup/blob/sig/LICENSE).
+## 6. License
+
+This project is licensed under [MIT License](https://github.com/react-native-oh-library/react-native-transitiongroup/blob/sig/LICENSE).
