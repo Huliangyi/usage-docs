@@ -12,13 +12,13 @@
     </a>
 </p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-webview)
+本项目基于 [react-native-webview](https://github.com/react-native-webview/react-native-webview) 开发。
 
-## 安装与使用
+## 1. 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-webview` 版本所属关系如下：
 
-| 三方库名称 | 三方库版本   | 发布信息                                                                         | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                      
+| 三方库名称 | 三方库版本   | 发布信息   | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                      
 | ------------ |---------|---------------------------------------------------------------------------------------------|----------------------|--------------------|-------------------|----------------------------|----------------------------------|
 |@react-native-ohos/react-native-webview| ~13.16.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/releases) | 0.82.*                | 否                  | API20+                   | 13.16.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webview)|
 |@react-native-ohos/react-native-webview| ~13.15.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/releases) | 0.77.*               | 否                  | API20+                   | 13.15.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webview)|
@@ -32,13 +32,13 @@
 
 <!-- tabs:start -->
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-webview
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-webview
@@ -60,7 +60,7 @@ export default function WebViewDemo() {
 }
 ```
 
-## Link
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
@@ -77,7 +77,7 @@ export default function WebViewDemo() {
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -88,7 +88,7 @@ export default function WebViewDemo() {
 }
 ```
 
-### 2.引入原生端代码
+### 2.2.引入原生端代码
 
 目前有两种方法：
 
@@ -122,7 +122,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 WebViewPackage
+### 2.3.配置 CMakeLists 和引入 WebViewPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -181,7 +181,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 webview 组件
+### 2.4.在 ArkTs 侧引入 webview 组件
 
 找到 **function buildCustomComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
@@ -214,7 +214,7 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-### 5.在 ArkTs 侧引入 WebViewPackage
+### 2.5.在 ArkTs 侧引入 WebViewPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -232,7 +232,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## 运行
+### 2.6. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -245,9 +245,9 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
@@ -258,7 +258,7 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 属性
+## 4.属性
 > [!WARNING]ignoreSilentHardwareSwitch需要设置true网页播放才有声音
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
@@ -275,8 +275,8 @@ ohpm install
 | `originWhitelist?`                                       | List of origin strings to allow being navigated to.          | string[] | No       | iOS,Android,macOS   | No                                                                                 |
 | `scalesPageToFit?`                                       | Boolean that controls whether the web content is scaled to fit the view and enables the user to change the scale. | boolean  | No       | Android             | yes                                                                                |
 | `startInLoadingState?`                                   | Boolean value that forces the WebView to show the loading view on the first load. | boolean  | No       | iOS,Android,macOS   | No                                                                                 |
-| `style?`                                                 | A style object that allow you to customize the WebView style. | Style    | No       | ALL                 | yes                                                                                |
-| `domStorageEnabled?`                                     | Boolean value to control whether DOM Storage is enabled. Used only in Android and harmony. | boolean  | No       | Android             | yes                                                                                |
+| `style?`                                                 | A style object that allow you to customize the WebView style. | Style    | No       | ALL                 | yes                                                           |
+| `domStorageEnabled?`                                     | Boolean value to control whether DOM Storage is enabled. Used only in Android and Harmony. Due to security and privacy reasons, the default value in Harmony is   `false`  | boolean  | No       | Android   | yes   |
 | `javaScriptEnabled?`                                     | Boolean value to enable JavaScript in the WebView.           | boolean  | No       | All                 | yes                                                                                |
 | `showsHorizontalScrollIndicator?`                        | Boolean value that determines whether a horizontal scroll indicator is shown in the WebView. | boolean  | No       | iOS,Android,macOS   | yes                                                                                |
 | `showsVerticalScrollIndicator`                           | Boolean value that determines whether a vertical scroll indicator is shown in the WebView. | boolean  | No       | iOS,Android,macOS   | yes                                                                                |
@@ -336,7 +336,7 @@ ohpm install
 | `refreshControlLightMode<sup>13.15.1+</sup>`             | (ios only) Boolean value that determines whether the refresh control color is white or not.The default value is `false`. | boolean | No | iOS | No                                                                                 |
 | `indicatorStyle <sup>13.15.1+</sup>`                     | The colorstyle of the scroll indicator. | string | No | iOS, Android | No                                                                                 |
 
-##  事件回调
+## 5. 事件回调
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -359,7 +359,8 @@ ohpm install
 | `onNavigationStateChange?: (event) => void`                   | Function that is invoked when the WebView loading starts or ends. | function | NO       | iOS, Android            | yes               |
 | `onError: (event) => void`      | Callback function for handling load errors. | function | NO       | iOS,Android            | yes               |
 | `onLoadSubResourceError: (event) => void <sup>13.16.1+</sup>` | Function that is sub resource SSL error handling. | function | NO       | Android            | yes               |
-## 静态方法
+
+## 6. 静态方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -378,16 +379,16 @@ ohpm install
 | `clearCache(status:boolean)`       | Clears the resource cache. Note that the cache is per-application, so this will clear the cache for all WebViews used. | function | No       | All      | yes               |
 | `clearHistory()`                   | Tells this WebView to clear its internal back/forward list.  | function | No       | Android  | yes               |
 
-## 遗留问题
+## 7. 遗留问题
 
 - [ ]  webview 部分属性未实现 HarmonyOS 化[issue#17](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/issues/17)
 - [ ]  webview 部分属性未实现 HarmonyOS 化[issue#200](https://github.com/react-native-oh-library/react-native-webview/issues/200)
 - [ ]  V13.15.1 新增属性未实现 HarmonyOS 化[issue#2](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/issues/2)
 - [X]  中文乱码[issue#18](https://github.com/react-native-oh-library/react-native-webview/issues/18)
 
-## 其他
+## 8. 其他
 
-## 开源协议
+## 9. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-webview/react-native-webview/blob/master/LICENSE) ，请自由地享受和参与开源。
 

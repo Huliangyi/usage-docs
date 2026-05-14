@@ -1,25 +1,15 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-webview</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-webview/react-native-webview">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20windows%20%7C%20macos%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-webview/react-native-webview/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-webview)
+This project is based on [react-native-webview](https://github.com/react-native-webview/react-native-webview).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-webview`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information:
-
-| Name | Version   | Release Information                                                                         | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                      
-| ------------ |-----------|---------------------------------------------------------------------------------------------|----------------------|--------------------|--------------------|----------------------------|----------------------------------|
+| Name | Version   | Release Information  | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                      
+| - | - | - | - | - | - | - | - |
 |@react-native-ohos/react-native-webview| ~13.16.1  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/releases) | 0.82.*                | No                 | API20+                    | 13.16.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webview)|
 |@react-native-ohos/react-native-webview| ~13.15.1  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/releases) | 0.77.*               | No                  | API20+                    | 13.15.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webview)|
 |@react-native-ohos/react-native-webview| ~13.10.5  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/releases)          | 0.72.*               | Yes                |API20+            | 13.10.2   | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-webview)|
@@ -32,15 +22,17 @@ For older versions that are not published to npm, please refer to the [installat
 Go to the project directory and execute the following instruction:
 
 
+## 1. Installation and Usage
+
 <!-- tabs:start -->
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-webview
-```
+```d
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-webview
@@ -62,14 +54,14 @@ export default function WebViewDemo() {
 }
 ```
 
-## Link
+## 2. Link
 
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~13.16.1                             |  No              |  0.82     |
-| ~13.15.1                              |  No              |  0.77     |
-| ~13.10.5                             |  Yes             |  0.72     |
-| <= 13.10.4@deprecated            |  No              |  0.72     |
+|                         | Is supported autolink  | Supported RN Version |
+|--|--|--|
+| ~13.16.1                |  No              |  0.82     |
+| ~13.15.1                |  No              |  0.77     |
+| ~13.10.5                |  Yes             |  0.72     |
+| <= 13.10.4@deprecated   |  No              |  0.72     |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -77,7 +69,7 @@ If the version you use supports Autolink and the project has been connected to A
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -88,7 +80,7 @@ If the version you use supports Autolink and the project has been connected to A
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -119,7 +111,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing WebViewPackage
+### 2.3. Configuring CMakeLists and Introducing WebViewPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -178,7 +170,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing webview Component to ArkTS
+### 2.4. Introducing webview Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
@@ -211,7 +203,7 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-### 5. Introducing WebViewPackage to ArkTS
+### 2.5. Introducing WebViewPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -229,7 +221,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+### 2.6. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -242,9 +234,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -255,7 +247,7 @@ Verified in the following versions:
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## Properties
+## 4. Properties
 > [!WARNING] The "ignoreSilentHardwareSwitch" needs to be set to "true" for the web page to have sound when playing.
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
@@ -264,8 +256,8 @@ Verified in the following versions:
 
 For details, see [webview official document](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Reference.md)
 
-| Name                                                     | Description                                                  | Type     | Required | Platform         | HarmonyOS Support                                                                                                                                                                               |
-|----------------------------------------------------------| ------------------------------------------------------------ | -------- |----------|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Name    | Description     | Type     | Required | Platform    | HarmonyOS Support  |
+| -- | --  | -- | -- |  --  |  --  |
 | `source`                                                 | Loads static HTML or a URI (with optional headers) in the WebView | object   | yes      | All              | partially (Only of:  **Load uri :** uri  headers  **Static HTML :** html  baseUrl)                                                                                                              |
 | `ref`                                                    | Used to get a reference to a component instance | object   | yes      | All              | yes                                                                                                                                                                                             |
 | `injectedJavaScript?`                                    | Set this to provide JavaScript that will be injected into the web page after the document finishes loading | string   | No       | All              | yes                                                                                                                                                                                             |
@@ -273,7 +265,7 @@ For details, see [webview official document](https://github.com/react-native-web
 | `scalesPageToFit?`                                       | Boolean that controls whether the web content is scaled to fit the view and enables the user to change the scale. | boolean  | No       | Android          | yes                                                                                                                                                                                             |
 | `startInLoadingState?`                                   | Boolean value that forces the WebView to show the loading view on the first load. | boolean  | No       | iOS,Android,macOS | No                                                                                                                                                                                              |
 | `style?`                                                 | A style object that allow you to customize the WebView style. | Style    | No       | ALL              | yes                                                                                                                                                                                             |
-| `domStorageEnabled?`                                     | Boolean value to control whether DOM Storage is enabled. Used only in Android and harmony. | boolean  | No       | Android          | yes                                                                                                                                                                                             |
+| `domStorageEnabled?`                                     | Boolean value to control whether DOM Storage is enabled. Used only in Android and Harmony. Due to security and privacy reasons, the default value in Harmony is   `false`  | boolean  | No       | Android   | yes   |
 | `javaScriptEnabled?`                                     | Boolean value to enable JavaScript in the WebView.           | boolean  | No       | All              | yes                                                                                                                                                                                             |
 | `showsHorizontalScrollIndicator?`                        | Boolean value that determines whether a horizontal scroll indicator is shown in the WebView. | boolean  | No       | iOS,Android,macOS | yes                                                                                                                                                                                             |
 | `showsVerticalScrollIndicator`                           | Boolean value that determines whether a vertical scroll indicator is shown in the WebView. | boolean  | No       | iOS,Android,macOS | yes                                                                                                                                                                                             |
@@ -333,7 +325,7 @@ For details, see [webview official document](https://github.com/react-native-web
 | `refreshControlLightMode<sup>13.15.1+</sup>` | (ios only) Boolean value that determines whether the refresh control color is white or not.The default value is `false`. | boolean | No | iOS              | No                                                                                                                                                                                              |
 | `indicatorStyle <sup>13.15.1+</sup>` | The colorstyle of the scroll indicator. | string | No | iOS, Android     | No                                                                                                                                                                                              |
 
-##  Event callback
+##  5. Event callback
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -357,7 +349,7 @@ For details, see [webview official document](https://github.com/react-native-web
 | `onError: (event) => void`      | Callback function for handling load errors. | function | NO       | iOS,Android            | yes               |
 | `onLoadSubResourceError: (event) => void <sup>13.16.1+</sup>`     | Function that is sub resource SSL error handling. | function | NO       | Android            | yes               |
 
-## Static Methods
+## 6. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -376,15 +368,15 @@ For details, see [webview official document](https://github.com/react-native-web
 | `clearCache(status:boolean)`       | Clears the resource cache. Note that the cache is per-application, so this will clear the cache for all WebViews used. | function | No       | All      | yes               |
 | `clearHistory()`                   | Tells this WebView to clear its internal back/forward list.  | function | No       | Android  | yes               |
 
-## Known Issues
+## 7. Known Issues
 - [ ]  Some attributes of WebView have not been implemented in HarmonyOS[issue#17](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/issues/17)
 - [ ]  Some attributes of WebView have not been implemented in HarmonyOS[issue#200](https://github.com/react-native-oh-library/react-native-webview/issues/200)
 - [ ] V13.15.1 The new attribute has not been adapted for HarmonyOS[issue#2](https://gitcode.com/openharmony-sig/rntpc_react-native-webview/issues/2)
 - [X]  Chinese garbled text[issue#18](https://github.com/react-native-oh-library/react-native-webview/issues/18)
 
-## Others
+## 8. Others
 
-## License
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-webview/react-native-webview/blob/master/LICENSE).
 
