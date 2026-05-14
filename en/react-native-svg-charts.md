@@ -1,49 +1,32 @@
-> Template version：v0.2.1
+> Template version: v0.4.0
 
 <p align="center">
-  <h1 align="center"> <code>react-native-svg-charts</code> </h1>
+  <h1 align="center"> <code>react-native-svg-charts </code> </h1>
 </p>
 
-<p align="center">
-    <a href="https://github.com/JesperLekland/react-native-svg-charts">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/JesperLekland/react-native-svg-charts/blob/dev/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-         <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
+This project is based on [react-native-svg-charts](https://github.com/JesperLekland/react-native-svg-charts).
 
-> [!TIP] [ GitHub address](https://github.com/react-native-oh-library/react-native-svg-charts)
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm. The new package name is: @react-native-ohos/react-native-svg-charts. The version mapping is as follows:
 
-## Installation and Usage
+| Third-party Library Name | Third-party Library Version | Release Information                                                                              | Supported RN Version   | Autolink | Compile API Version     | Community Baseline Version    | npm Address                |
+| ------------ | ------------ |--------------------------------------------------------------------------------------------------|------------------------|----------|------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-svg-charts |   ~ 5.4.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-svg-charts/releases)   | 0.72.*/ 0.77.* /0.82.* | NO       | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-svg-charts) |
+| @react-native-oh-tpl/react-native-svg-charts |~5.3.0-0.0.1@deprecated   | [Github Releases(deprecated )](https://github.com/react-native-oh-library/react-native-svg-charts/releases) | 0.72.*                 | NO        | API12+ | 5.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-svg-charts) |
 
-Find the matching version information in the release address of a third-party library: [https://github.com/react-native-oh-library/react-native-svg-charts Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
-Go to the project directory and execute the following instruction:
-
-| Version | Post Information                                                      | Supports RN version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 5.3.0      | [https://github.com/react-native-oh-library/react-native-svg-charts Releases](https://github.com/react-native-oh-library/react-native-svg-charts/releases) | 0.72       |
-| 5.4.0      | [https://github.com/react-native-ohos/react-native-svg-charts Releases]() | 0.77       |
+## 1. Installation and Usage
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-#0.72
-npm install @react-native-oh-tpl/react-native-svg-charts
-#0.77
 npm install @react-native-ohos/react-native-svg-charts
 ```
 
 #### **yarn**
 
 ```bash
-#0.72
-yarn add  @react-native-oh-tpl/react-native-svg-charts
-#0.77
 yarn add  @react-native-ohos/react-native-svg-charts
 ```
 
@@ -493,13 +476,7 @@ class PieChartWithLabelExample extends React.PureComponent {
 export default PieChartWithLabelExample;
 ```
 
-## Link
-
-The HarmonyOS implementation of this library depends on the native code from @react-native-oh-tpl/react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
-
-If it is not included, follow the guide provided in [@react-native-oh-tpl/react-native-svg](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-svg-capi.md#link) to add it to your project.
-
-## Constraints
+## 2. Constraints
 
 ### Compatibility
 
@@ -507,8 +484,9 @@ This document is verified based on the following versions:
 
 1. react-native-harmony: 0.72.26-CAPI; SDK：HarmonyOS NEXT Developer Cannary3 SP2; IDE：DevEco Studio 5.0.3.300; ROM：3.0.0.22(Canary3);
 2. RNOH：0.77.18; SDK：HarmonyOS 5.1.0.150 (API Version 12); IDE：DevEco Studio 5.1.1.830; ROM：5.1.0.150;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
-## Properties
+## 3. Properties
 
 details[react-native-svg-charts](https://github.com/JesperLekland/react-native-svg-charts)
 
@@ -652,11 +630,11 @@ details[react-native-svg-charts](https://github.com/JesperLekland/react-native-s
 | direction  | The direction of the grid lines.                                                                            | Grid.Direction | YES      | ALL      | YES               |
 | belowChart | whether or not to render below the chart.                                                                   | boolean        | YES      | ALL      | YES               |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
-## License
+## 6. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/JesperLekland/react-native-svg-charts/blob/dev/LICENSE).
 
