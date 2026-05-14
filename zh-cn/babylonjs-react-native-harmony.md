@@ -20,25 +20,19 @@
 
 #### **npm**
 
-RN版本0.72:
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/babylonjs-react-native-harmony
-```
-
-RN版本0.77/0.82:
-```bash
+# 0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native-harmony
 ```
 
 #### **yarn**
 
-RN版本0.72:
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/babylonjs-react-native-harmony
-```
-
-RN版本0.77/0.82:
-```bash
+# 0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native-harmony
 ```
 
@@ -284,16 +278,11 @@ export default App;
 
 打开 `entry/oh-package.json5`，添加以下依赖
 
-RN版本0.72:
 ```json
 "dependencies": {
+    // 0.72
     "@react-native-oh-tpl/babylonjs-react-native-harmony": "file:../../node_modules/@react-native-oh-tpl/babylonjs-react-native-harmony/harmony/babylonjs.har"
-  }
-```
-
-RN版本0.77/0.82:
-```json
-"dependencies": {
+    // 0.77/0.82
     "@react-native-ohos/babylonjs-react-native-harmony": "file:../node_modules/@react-native-ohos/babylonjs-react-native-harmony/harmony/babylonjs.har"
   }
 ```
@@ -315,24 +304,13 @@ ohpm install
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
-RN版本0.72:
 ```diff
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 
 # RNOH_BEGIN: manual_package_linking_1
+# 0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_babylon)
-# RNOH_END: manual_package_linking_2
-```
-
-RN版本0.77/0.82:
-```diff
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
-# RNOH_BEGIN: manual_package_linking_1
+# 0.77/0.82
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
 # RNOH_END: manual_package_linking_1
 
@@ -362,20 +340,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
-RN版本0.72:
 ```diff
+// 0.72
 + import {BabylonPackage} from '@react-native-oh-tpl/babylonjs-react-native-harmony/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-+   new BabylonPackage(ctx)
-  ];
-}
-```
-
-RN版本0.77/0.82:
-```diff
-  ...
+// 0.77/0.82
 + import {BabylonPackage} from '@react-native-ohos/babylonjs-react-native-harmony/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -404,7 +372,13 @@ ohpm install
 
 ### 3.1. 兼容性
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[babylonjs-react-native-harmony Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+在以下版本验证通过：
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH:0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ### 3.2. 权限要求
 

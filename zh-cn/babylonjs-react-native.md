@@ -20,25 +20,19 @@
 
 #### **npm**
 
-RN版本0.72:
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/babylonjs-react-native
-```
-
-RN版本0.77/0.82:
-```bash
+# 0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native
 ```
 
 #### **yarn**
 
-RN版本0.72:
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/babylonjs-react-native
-```
-
-RN版本0.77/0.82:
-```bash
+# 0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native
 ```
 
@@ -230,7 +224,13 @@ export default App;
 
 ### 2.1. 兼容性
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[babylonjs-react-native Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+
+在以下版本验证通过：
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH:0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## 3. 属性
 

@@ -21,25 +21,19 @@ Go to the project directory and execute the following instruction:
 
 #### **npm**
 
-RN Version 0.72:
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/babylonjs-react-native-harmony
-```
-
-RN Version 0.77/0.82:
-```bash
+# 0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native-harmony
 ```
 
 #### **yarn**
 
-RN Version 0.72:
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/babylonjs-react-native-harmony
-```
-
-RN Version 0.77/0.82:
-```bash
+# 0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native-harmony
 ```
 
@@ -279,16 +273,11 @@ Method 1 (recommended): Use the HAR file.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
 
-RN Version 0.72:
 ```json
 "dependencies": {
+    // 0.72
     "@react-native-oh-tpl/babylonjs-react-native-harmony": "file:../../node_modules/@react-native-oh-tpl/babylonjs-react-native-harmony/harmony/babylonjs.har"
-  }
-```
-
-RN Version 0.77/0.82:
-```json
-"dependencies": {
+    // 0.77/0.82
     "@react-native-ohos/babylonjs-react-native-harmony": "file:../node_modules/@react-native-ohos/babylonjs-react-native-harmony/harmony/babylonjs.har"
   }
 ```
@@ -310,24 +299,13 @@ Method 2: Directly link to the source code.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
-RN Version 0.72:
 ```diff
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 
 # RNOH_BEGIN: manual_package_linking_1
+# 0.72
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_babylon)
-# RNOH_END: manual_package_linking_2
-```
-
-RN Version 0.77/0.82:
-```diff
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
-# RNOH_BEGIN: manual_package_linking_1
+# 0.77/0.82
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
 # RNOH_END: manual_package_linking_1
 
@@ -357,20 +335,10 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
-RN Version 0.72:
 ```diff
+// 0.72
 + import {BabylonPackage} from '@react-native-oh-tpl/babylonjs-react-native-harmony/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-+   new BabylonPackage(ctx)
-  ];
-}
-```
-
-RN Version 0.77/0.82:
-```diff
-  ...
+// 0.77/0.82
 + import {BabylonPackage} from '@react-native-ohos/babylonjs-react-native-harmony/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -399,7 +367,13 @@ Then build and run the code.
 
 ### 3.1 Compatibility
 
-Check the release version information in the release address of the third-party library: [babylonjs-react-native-harmony Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+
+Verified in the following versions.
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH:0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ### 3.2 Permission Requirements
 

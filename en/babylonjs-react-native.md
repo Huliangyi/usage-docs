@@ -21,25 +21,19 @@ Go to the project directory and execute the following instruction:
 
 #### **npm**
 
-RN Version 0.72:
 ```bash
+# 0.72
 npm install @react-native-oh-tpl/babylonjs-react-native
-```
-
-RN Version 0.77/0.82:
-```bash
+# 0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native
 ```
 
 #### **yarn**
 
-RN Version 0.72:
 ```bash
+# 0.72
 yarn add @react-native-oh-tpl/babylonjs-react-native
-```
-
-RN Version 0.77/0.82:
-```bash
+# 0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native
 ```
 
@@ -231,7 +225,13 @@ export default App;
 
 ### 2.1 Compatibility
 
-Check the release version information in the release address of the third-party library: [babylonjs-react-native Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases)
+To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+
+Verified in the following versions.
+
+1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+3. RNOH:0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## 3. Properties
 
