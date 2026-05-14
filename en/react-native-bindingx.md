@@ -1,30 +1,20 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-bindingx</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/alibaba/bindingx">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/alibaba/bindingx/blob/master/LICENSE.md">
-       <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [Github address](https://github.com/react-native-oh-library/react-native-bindingx)
+This project is based on [react-native-bindingx](https://github.com/alibaba/bindingx).
+
+Please check the corresponding version information in the Releases section of the third-party library's repository:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-bindingx |  ~1.2.0   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bindingx/releases) | 0.82 | Yes | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-bindingx) |
+| @react-native-ohos/react-native-bindingx |  ~1.1.0   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bindingx/releases) | 0.77 | No | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-bindingx) |
+| @react-native-ohos/react-native-bindingx |  ~1.0.4   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bindingx/releases) | 0.72 | Yes | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-bindingx) |
+| @react-native-oh-tpl/react-native-bindingx |  <=1.0.3-0.0.4@deprecated   | [GitHub Releases](https://github.com/react-native-oh-library/react-native-bindingx/releases) | 0.72 | No | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-bindingx) |
 
 ## Installation and Usage
-
-Please refer to the Releases page of the third-party library for the corresponding version information
-
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <=1.0.3-0.0.4@deprecated  | [@react-native-oh-tpl/react-native-bindingx Releases(deprecated)](https://github.com/react-native-oh-library/react-native-bindingx/releases) | 0.72       |
-| 1.0.4             | [@react-native-ohos/react-native-bindingx Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bindingx/releases)   | 0.72       |
-| 1.1.0             | [@react-native-ohos/react-native-bindingx Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-bindingx/releases)   | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
@@ -161,27 +151,32 @@ const styles = StyleSheet.create({
 
 ## Link
 
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|--------------|--------|
+| ~1.2.0                               |  Yes              |  0.82     |
 | ~1.1.0                               |  No                   |  0.77                |
 | ~1.0.4                               |  Yes                  |  0.72                |
 | <= 1.0.3-0.0.4@deprecated            |  No                   |  0.72                |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 1. Overrides RN SDK
+
+To ensure the project depends on the same version of the RN SDK, you need to add an `overrides` field in the `harmony/oh-package.json5` file at the project's root directory. This field should point to the RN SDK version required by the project. The version can be a specific version number, a fuzzy version, a local HAR package, or a source code directory.
+
+For more information about this field, please refer to the [official documentation](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // Path to local har package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // Point to source code path
   }
 }
 ```
@@ -321,6 +316,7 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH:0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
 
 ## API
 
