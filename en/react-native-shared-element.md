@@ -1,33 +1,23 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-shared-element</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/IjzerenHein/react-native-shared-element">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/IjzerenHein/react-native-shared-element/blob/main/LICENSE.txt">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-shared-element)
+This project is based on [react-native-shared-element](https://github.com/IjzerenHein/react-native-shared-element)。
 
-## Installation and Usage
+This third-party library supports direct installation from npm, the new package name is: `@react-native-ohos/react-native-shared-element`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-shared-element | ~ 0.10.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-shared-element/releases) | 0.82.* | Yes | API12+ | 0.9.0-rc0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shared-element) | 
+| @react-native-ohos/react-native-shared-element | ~ 0.9.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-shared-element/releases) | 0.77.* | No | API12+ | 0.9.0-rc0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shared-element) | 
+| @react-native-ohos/react-native-shared-element | ~ 0.8.10    | [Github Releases](https://github.com/react-native-oh-library/react-native-shared-element/releases) | 0.72.* | Yes | API12+ | 0.8.9-0.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shared-element) | 
+| @react-native-oh-tpl/react-native-shared-element | <= 0.8.9-0.0.6@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-shared-element/releases) | 0.72.* | No | API12+ | 0.8.9-0.0.2 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-shared-element) |
 
-| Third-party Library Version | Release Information                                                     | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 0.8.9-0.0.6@deprecated      | [@react-native-oh-tpl/react-native-shared-element Releases(deprecated)](https://github.com/react-native-oh-library/react-native-shared-element/releases) | 0.72       |
-| 0.8.10      | [@react-native-ohos/react-native-shared-element Releases](https://github.com/react-native-oh-library/react-native-shared-element/releases)                        | 0.72       |
-| 0.9.1    | [@react-native-ohos/react-native-shared-element Releases](https://github.com/react-native-oh-library/react-native-shared-element/releases)                        | 0.77       |
+## 1. Installation and Usage
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
-
+Run the following command in your project directory:
 
 <!-- tabs:start -->
 
@@ -217,10 +207,15 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## Use Codegen
+
+This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
+
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~0.10.0                               |  Yes                   |  0.82                |
 | ~0.9.1                               |  No                   |  0.77                |
 | ~0.8.10                              |  Yes                  |  0.72                |
 | <= 0.8.9-0.0.6@deprecated             |  No                   |  0.72                |
@@ -233,7 +228,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -244,7 +239,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -275,7 +270,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing SharedElementPackage
+### 2.3. Configuring CMakeLists and Introducing SharedElementPackage
 
 > If you are using version <= 0.8.9-0.0.6, please skip this chapter.
 
@@ -337,7 +332,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing SharedElementPackage to ArkTS
+### 2.4. Introducing SharedElementPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -354,7 +349,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+### 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -367,19 +362,18 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+Verified in the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-## Components
+## 4. Properties
 
 > [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -406,12 +400,6 @@ Verified in the following versions.
 | align     | Alignment behavior (default = auto)                          | [SharedElementAlign](https://github.com/IjzerenHein/react-native-shared-element#SharedElementAlign) | yes      | iOS      | yes               |
 | debug     | Renders debug overlays for diagnosing measuring and animations | boolean                                                      | no       | ALL      | yes               |
 | onMeasure | Event handler that is called when nodes have been measured and snapshotted | function                                                     | no       | ALL      | yes               |
-
-## Properties
-
-> [!tip] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!tip] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 #### SharedElementAnimation
 
@@ -446,12 +434,12 @@ Verified in the following versions.
 | center-center | Aligns the shared element to the center-center position         | string | no       | ALL      | yes               |
 | center-bottom | Aligns the shared element to the center-bottom position         | string | no       | ALL      | yes               |
 
-## Known Issues
+## 5. Known Issues
 
 - [ ]The "align" attribute in SharedElementTransition has been implemented in the HarmonyOS counterpart to match iOS, but the effect cannot be observed. issue: [issue#3](https://github.com/react-native-oh-library/react-native-shared-element/issues/3)
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/IjzerenHein/react-native-shared-element/blob/main/LICENSE.txt).
