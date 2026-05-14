@@ -1,4 +1,4 @@
-> 模板版本：v0.3.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-transitiongroup</code> </h1>
@@ -6,17 +6,13 @@
 
 本项目基于 [react-native-transitiongroup@1.2.0](https://github.com/madsleejensen/react-native-transitiongroup) 开发。
 
-请到三方库的 Releases发布地址查看配套的版本信息：
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-transitiongroup` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-transitiongroup | ~ 1.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup/releases) | `0.77.*/0.82.*` | 否 | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-transitiongroup) | 
+| @react-native-oh-tpl/react-native-transitiongroup | ~ 1.2.0    | [GitHub Releases](https://github.com/react-native-oh-library/react-native-transitiongroup/releases) | 0.72.* | 否 | API12+ | 1.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-transitiongroup) | 
 
-| Version                        | Package Name                                  | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------- |
-|  1.2.0            | @react-native-oh-tpl/react-native-transitiongroup  | [GitHub](https://github.com/react-native-oh-library/react-native-transitiongroup) | [GitHub Releases](https://github.com/react-native-oh-library/react-native-transitiongroup/releases) 
-| 0.72 |
-|  1.3.0            | @react-native-ohos/react-native-transitiongroup    | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-transitiongroup/releases) | 0.77 |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
-
-## 安装与使用
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -28,7 +24,7 @@
 # 0.72 
 npm install @react-native-oh-tpl/react-native-transitiongroup
 
-# 0.77 
+# 0.77/0.82
 npm install @react-native-ohos/react-native-transitiongroup
 ```
 
@@ -38,7 +34,7 @@ npm install @react-native-ohos/react-native-transitiongroup
 # 0.72 
 yarn add @react-native-oh-tpl/react-native-transitiongroup
 
-# 0.77 
+# 0.77/0.82
 yarn add @react-native-ohos/react-native-transitiongroup
 ```
 
@@ -147,38 +143,39 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 约束与限制
+## 2. 约束与限制
 
-### 兼容性
+### 2.1. 兼容性
 
 本文档内容基于以下版本验证通过：
 
 1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
 2. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
 
-## API
+## 3. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name          | Description                            | type     | Required | Platform | HarmonyOS Support |
-| ------------- | -------------------------------------- | -------- | -------- | -------- | ----------------- |
-| easing        | 缓动函数                               | function | no       | All      | yes               |
-| inDelay       | 组件加载时开始动画前的延迟时间（毫秒） | number   | no       | All      | yes               |
-| inDuration    | 组件加载时动画的持续时间（毫秒）       | number   | no       | All      | yes               |
-| outDelay      | 组件销毁时开始动画前的延迟时间（毫秒） | number   | no       | All      | yes               |
-| outDuration   | 组件销毁时动画的持续时间（毫秒）       | number   | no       | All      | yes               |
-| pointerEvents | 控制View是否可以成为触摸事件的目标     | string   | no       | All      | yes               |
-| style         | 组件样式                               | style    | no       | All      | yes               |
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ------------- | ---------------------------------- | -------- | -- | --- | --- |
+| easing        | 缓动函数                            | function | no | All | yes |
+| inDelay       | 组件加载时开始动画前的延迟时间（毫秒） | number   | no | All | yes |
+| inDuration    | 组件加载时动画的持续时间（毫秒）      | number   | no | All | yes |
+| outDelay      | 组件销毁时开始动画前的延迟时间（毫秒） | number   | no | All | yes |
+| outDuration   | 组件销毁时动画的持续时间（毫秒）      | number   | no | All | yes |
+| pointerEvents | 控制View是否可以成为触摸事件的目标    | string   | no | All | yes |
+| style         | 组件样式                            | style    | no | All | yes |
 
-## 遗留问题
-
-## 其他
+## 4. 遗留问题
 
 - [ ] 原库使用refs方法，现在改为使用react.createRef方法代替。问题: [issue#1](https://github.com/react-native-oh-library/react-native-transitiongroup/issues/1)
 - [ ] 原库中使用的ViewPropTypes，现在改为使用PropTypes方法代替。问题: [issue#2](https://github.com/react-native-oh-library/react-native-transitiongroup/issues/2)
 
-## 开源协议
+## 5. 其他
+
+## 6. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-transitiongroup/blob/sig/LICENSE) ，请自由地享受和参与开源。
