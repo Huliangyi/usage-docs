@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-picker</code> </h1>
@@ -11,20 +11,18 @@
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
     </a>
 </p>
+This project is based on [react-native-picker](https://github.com/beefe/react-native-picker).
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-picker)
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-picker`, The version correspondence details are as follows:
 
-## Installation and Usage
+| Name                                     | Version                   | Release Information                                          | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                  |
+| ---------------------------------------- | ------------------------- | ------------------------------------------------------------ | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------------------------------------------------ |
+| @react-native-ohos/react-native-picker   | ~ 4.5.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-picker/releases) | 0.82.*               | Yes                | API12+              | 4.3.7                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker) |
+| @react-native-ohos/react-native-picker   | ~ 4.4.0                   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-picker/releases) | 0.77.*               | No                 | API12+              | 4.3.7                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker) |
+| @react-native-ohos/react-native-picker   | ~ 4.3.10                  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-picker/releases) | 0.72.*               | Yes                | API12+              | 4.0.3                      | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-picker) |
+| @react-native-oh-tpl/react-native-picker | <= 4.3.9-0.0.8@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-picker/releases) | 0.72.*               | No                 | API12+              | 4.0.3                      | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-picker) |
 
-Please refer to the Release page of the corresponding third-party library for version information:
-
-| Version | Releases                                                     | RN Version |
-|-------| ------------------------------------------------------------ | ---------- |
-| <= 4.3.9-0.0.8@deprecated | [@react-native-oh-tpl/react-native-picker Releases(deprecated)](https://github.com/react-native-oh-library/react-native-picker/releases) | 0.72       |
-| 4.3.10  | [@react-native-ohos/react-native-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-picker/releases)                        | 0.72       |
-| 4.4.0  | [@react-native-ohos/react-native-picker Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-picker/releases)                        | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -118,36 +116,46 @@ const MyPicker = () => {
 export default MyPicker;
 ```
 
-## Link
+## 2. Link
 
 |                                      | Is supported autolink  | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
+| ~4.5.0 | Yes | 0.82 |
 | ~4.4.0                               |  No                   |  0.77                |
 | ~4.3.10                              |  Yes                  |  0.72                |
 | <= 4.3.9-0.0.8@deprecated            |  No                   |  0.72                |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
   <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code。
 
 Method 1 (recommended): Use the HAR file.
 
@@ -157,8 +165,8 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-picker": "file:../../node_modules/@react-native-ohos/react-native-picker/harmony/picker.har"
+    "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/Package_Name/harmony/xxx.har"
+    // NOTE: "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"(Delete)
   }
 ```
 
@@ -175,44 +183,20 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing PickerPackage
+### 2.3 Configuring CMakeLists and Introducing PickerPackage
 
 > If you are using version <= 4.3.9-0.0.8, please skip this chapter.
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-picker/src/main/cpp" ./picker)
-# RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
+# RNOH_BEGIN: manual_package_linking_1
 + target_link_libraries(rnoh_app PUBLIC rnoh_picker)
 # RNOH_END: manual_package_linking_2
 ```
@@ -222,7 +206,6 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "PickerPackage.h"
 
 using namespace rnoh;
@@ -230,13 +213,12 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<PickerPackage>(ctx),
     };
 }
 ```
 
-### 4.Introducing PickerViewPackage to ArkTS
+### 2.4. Introducing PickerViewPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -253,7 +235,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 </details>
 
-## Running
+### 2.5. Running
 
 Click the `sync` button in the upper right corner.
 
@@ -266,19 +248,18 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120 SP7;
 
-## Properties
+## 4. Properties
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -286,29 +267,29 @@ Verified in the following versions.
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | --- |---------|---------| ------ | ----------- |-------------------|
-|isLoop                | 列的内容是否可以循环 | boolean      | yes   |    Android   | yes               |
-|pickerTextEllipsisLen | 文本的起始省略长度 | number       | yes   |    Android   | no                |
-|pickerConfirmBtnText  | 确认按钮的文本内容 | string       | yes   |iOS/Android  | yes               |
-|pickerCancelBtnText   | 取消按钮的文本内容 | string       | yes   |iOS/Android  | yes               |
-|pickerTitleText       | 顶部标题的文本内容 | string       | yes   |iOS/Android  | yes               |
-|pickerConfirmBtnColor | 确认按钮的字体颜色 | array        | yes   |iOS/Android  | yes               |
-|pickerCancelBtnColor  | 取消按钮的字体颜色 | array        | yes   |iOS/Android  | yes               |
-|pickerTitleColor      | 顶部标题的字体颜色 | array        | yes   |iOS/Android  | yes               |
-|pickerToolBarBg       | 顶部ToolBar的背景色 | array        | yes   |iOS/Android  | yes               |
-|pickerBg              | picker的背景色 | array        | yes   |iOS/Android  | yes               |
-|pickerToolBarFontSize | 顶部ToolBar文本的字体大小 | number       | yes   |iOS/Android  | yes               |
-|wheelFlex             | picker每一列所占的比例 | array        | yes   |iOS/Android  | no                |
-|pickerFontSize        | picker选择器字体内容的大小 | number       | yes   |iOS/Android  | yes               |
-|pickerFontColor       | picker选择器的字体颜色 | array        | yes   |iOS/Android  | yes               |
-|pickerFontFamily      | picker选择器的字体样式 | string       | no    |iOS/Android  | no                |
-|pickerRowHeight       | picker选择器的行高 | number       | yes   |iOS           | yes               |
-|pickerData            | picker选择器所填充的数据 | array        |  no   |iOS/Android  | yes               |
-|selectedValue         | picker选择器所选的默认值 | array        |  no   |iOS/Android  | yes               |
-|onPickerConfirm       | 点击确认按钮触发的回调函数 | function     |  no   |iOS/Android  | yes               |
-|onPickerCancel        | 点击取消按钮触发的回调函数 | function     | no    |iOS/Android  | yes               |
-|onPickerSelect        | 当picker的选择内容发生改变时触发的回调函数 | function     | no    |iOS/Android   | yes               |
+|isLoop                | Whether the column content can be looped | boolean      | yes   |    Android   | yes               |
+|pickerTextEllipsisLen | Starting ellipsis length of the text | number       | yes   |    Android   | yes<sup>changed in 4.5.0</sup> |
+|pickerConfirmBtnText  | Text content of the confirm button | string       | yes   |iOS/Android  | yes               |
+|pickerCancelBtnText   | Text content of the cancel button | string       | yes   |iOS/Android  | yes               |
+|pickerTitleText       | Text content of the top title | string       | yes   |iOS/Android  | yes               |
+|pickerConfirmBtnColor | Font color of the confirm button | array        | yes   |iOS/Android  | yes               |
+|pickerCancelBtnColor  | Font color of the cancel button | array        | yes   |iOS/Android  | yes               |
+|pickerTitleColor      | Font color of the top title | array        | yes   |iOS/Android  | yes               |
+|pickerToolBarBg       | Background color of the top toolbar | array        | yes   |iOS/Android  | yes               |
+|pickerBg              | Background color of the picker | array        | yes   |iOS/Android  | yes               |
+|pickerToolBarFontSize | Font size of the top toolbar text | number       | yes   |iOS/Android  | yes               |
+|wheelFlex             | Proportion of each column in the picker | array        | yes   |iOS/Android  | no                |
+|pickerFontSize        | Font size of the picker content | number       | yes   |iOS/Android  | yes               |
+|pickerFontColor       | Font color of the picker | array        | yes   |iOS/Android  | yes               |
+|pickerFontFamily      | Font style of the picker | string       | no    |iOS/Android  | yes<sup>changed in 4.5.0</sup> |
+|pickerRowHeight       | Row height of the picker | number       | yes   |iOS           | yes               |
+|pickerData            | Data to be filled in the picker | array        |  no   |iOS/Android  | yes               |
+|selectedValue         | Default selected value of the picker | array        |  no   |iOS/Android  | yes               |
+|onPickerConfirm       | Callback triggered when the confirm button is clicked | function     |  no   |iOS/Android  | yes               |
+|onPickerCancel        | Callback triggered when the cancel button is clicked | function     | no    |iOS/Android  | yes               |
+|onPickerSelect        | Callback triggered when the picker selection changes | function     | no    |iOS/Android   | yes               |
 
-## Static Methods
+## 5. Static Methods
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -323,13 +304,17 @@ Verified in the following versions.
 |select      |select a row                            | function | no       | iOS/Android | yes                |
 |isPickerShow|get status of picker, return a boolean  | function | no       | iOS/Android | yes               |
 
-## Known Issues
+## 6. APIs 
+
+## 7. Known Issues
 
 - [ ] 当前picker是使用的TextPicker实现，TextPicker并未提供每列设置宽度的方法，因此暂不能支持wheelFlex。[issue#6](https://github.com/react-native-oh-library/react-native-picker/issues/6)
-- [ ] 当前TextPicker的字体设置目前只支持大小和字体粗细，不支持pickerFontFamily。[issue#7](https://github.com/react-native-oh-library/react-native-picker/issues/7)
 
-## Others
+## 8. Others
 
-## License
+1. Implement the `pickerTextEllipsisLen` property with reference to the Android effect; this property is not supported on iOS.
+2. In the upstream community library, the implementations of the `select` and `isPickerShow` functions differ between Android and iOS. The OpenHarmony implementation is aligned with iOS.
+
+## 9. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-picker/blob/sig/LICENSE).
