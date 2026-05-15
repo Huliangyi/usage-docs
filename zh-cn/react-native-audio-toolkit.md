@@ -1,43 +1,33 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>@react-native-community/audio-toolkit</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-audio-toolkit/react-native-audio-toolkit">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-audio-toolkit/react-native-audio-toolkit/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
 
+本项目基于 [@react-native-community/audio-toolkit](https://github.com/react-native-audio-toolkit/react-native-audio-toolkit) 开发。
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-audio-toolkit)
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/audio-toolkit。 版本所属关系如下：
 
-## 安装与使用
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/audio-toolkit | ~ 2.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases) | 0.82.* | 是 | API12+ | 2.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/audio-toolkit) | 
+| @react-native-ohos/audio-toolkit | ~ 2.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases) | 0.77.* | 否 | API12+ | 2.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/audio-toolkit) | 
+| @react-native-ohos/audio-toolkit | ~ 2.0.4    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases) | 0.72.* | 是 | API12+ | 2.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/audio-toolkit) | 
+| @react-native-oh-tpl/audio-toolkit | <= 2.0.3-0.0.5@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-audio-toolkit/releases) | 0.72.* | 否 | API12+ | 2.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/audio-toolkit) | 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 2.0.3-0.0.5@deprecated  | [@react-native-oh-tpl/audio-toolkit Releases(deprecated)](https://github.com/react-native-oh-library/react-native-audio-toolkit/releases) | 0.72       |
-| 2.0.4             | [@react-native-ohos/audio-toolkit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases)   | 0.72       |
-| 2.1.0             | [@react-native-ohos/audio-toolkit Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-audio-toolkit/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/audio-toolkit
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/audio-toolkit
@@ -396,14 +386,11 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 使用 Codegen
-
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
-
-## Link
+## 2. Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
+| ~2.2.0                               |  Yes             |  0.82     |
 | ~2.1.0                               |  No              |  0.77     |
 | ~2.0.4                              |  Yes             |  0.72     |
 | <= 2.0.3-0.0.5@deprecated            |  No              |  0.72     |
@@ -416,7 +403,11 @@ const styles = StyleSheet.create({
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json` 添加 overrides 字段
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
@@ -427,12 +418,12 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -446,25 +437,9 @@ const styles = StyleSheet.create({
   }
 ```
 
-### 3.在 ArkTs 侧引入 AudioModulesPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-...
-+   import { AudioModulesPackage } from "@react-native-ohos/audio-toolkit/ts";
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new AudioModulesPackage(ctx)
-  ];
-}
-```
-
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -475,45 +450,18 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 4.配置 CMakeLists 和引入 AudioToolkitPackage
-
-> 若使用的是 <= 2.0.3-0.0.5 版本，请跳过本章。
+### 2.3. 配置 CMakeLists 和引入 AudioToolkitPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/audio-toolkit/src/main/cpp" ./audio-toolkit)
-
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_audio_toolkit)
 # RNOH_END: manual_package_linking_2
 ```
@@ -523,7 +471,6 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "AudioToolkitPackage.h"
 
 using namespace rnoh;
@@ -531,18 +478,33 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<AudioToolkitPackage>(ctx),
     };
 }
 ```
+
+### 2.4. 在 ArkTs 侧引入 AudioModulesPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+  ...
++ import { AudioModulesPackage } from '@react-native-ohos/audio-toolkit/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
++   new AudioModulesPackage(ctx)
+  ];
+}
+```
+
 </details>
 
-## 运行
+## 2.5. 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -551,19 +513,18 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-### 权限要求
+### 3.2. 权限要求
 
 - 如果 source 使用网络 url 应用需要申请网络权限
 
@@ -595,73 +556,36 @@ requestPermissions: [
     },
 ],
 ```
-
-## Player
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-### 属性
-
-| Name                        | Description                                                  | Type               | Default                     | Required | Platform | HarmonyOS Support |
-| --------------------------- | ------------------------------------------------------------ | ------------------ | --------------------------- | -------- | -------- | ----------------- |
-| autoDestroy                 | Boolean to indicate whether the player should self-destruct after playback is finished. If this is not set, you are responsible for destroying the object by calling player.destroy(). | boolean            | True                        | No       | All      | Yes               |
-| continuesToPlayInBackground | (Android only) Should playback continue if app is sent to background?<br />iOS will always pause in this case. | boolean            | False                       | No       | Android  | Yes               |
-| category                    | (iOS only) Define the audio session category<br /> Options: Playback, Ambient and SoloAmbient<br />More info about categories can be found here:<br /> https://developer.apple.com/documentation/avfoundation/avaudiosession/category | PlaybackCategories | PlaybackCategories.Playback | No       | IOS      | No                |
-| mixWithOthers               | Boolean to determine whether other audio sources on the device will mix<br />with sounds being played back by this module. If this is not set, playback<br />of audio will stop other sources | boolean            | False                       | No       | Android<br />IOS   | No                |
-| looping                     | Get/set looping status of the current file. If true, file will loop when playback reaches end of file. | boolean            | False                       | No       | All      | Yes               |
-| volume                      | Get/set playback volume. The scale is from 0.0 (silence) to 1.0 (full volume). | Number             | 1.0                         | No       | All      | Yes               |
-| speed                       | Get/set the playback speed for audio. NOTE: On Android, this is only supported on Android 6.0+. | Number             | 1.0                         | No       | All      | Yes               |
-
-### 静态方法
+## 4. 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name      | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
-| --------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| prepare   | Prepare playback of the file provided during initialization. This method is optional to call but might be useful to preload the file so that the file starts playing immediately when calling play(). Otherwise the file is prepared when calling play() which may result in a small delay.<br />Callback is called with empty first parameter when file is ready for playback with `play()`. If there was an error, the callback is called with an error object as first parameter. See Callbacks for more information. | function | No       | All      | Yes               |
-| play      | Start playback.<br />If callback is given, it is called when playback has started. | function | No       | All      | Yes               |
-| pause     | Pauses playback. Playback can be resumed by calling `play()` with no parameters.<br />Callback is called after the operation has finished. | function | No       | All      | Yes               |
-| playPause | Helper method for toggling pause.<br />Callback is called after the operation has finished. Callback receives `Object error` as first argument, `Boolean paused` as second argument indicating if the player ended up playing (false) or paused (true). | function | No       | All      | Yes               |
-| stop      | Stop playback.<br />  If `autoDestroy` option was set during initialization, clears all media resources from memory. In this case the player should no longer be used. | function | No       | All      | Yes               |
-| destroy   | Stops playback and destroys the player. The player should no longer be used.<br />Callback is called after the operation has finished. | function | No       | All      | Yes               |
-| seek      | Seek in currently playing media. `position` is the offset from the start.<br />If callback is given, it is called when the seek operation completes. If another seek operation is performed before the previous has finished, the previous operation gets an error in its callback with the `err` field set to `oldcallback`. The previous operation should likely do nothing in this case. | function | No       | All      | Yes               |
+**Player**
 
-## Recorder
+| Name                        | Description                                                  | Type               | Required | Platform | HarmonyOS Support |
+| --------------------------- | ------------------------------------------------------------ | ------------------ | -------- | -------- | ----------------- |
+| autoDestroy                 | 播放结束是否自毁，如果没有设置需要调用player.destroy()销毁对象 | boolean            | no       | All      | yes               |
+| continuesToPlayInBackground | 是否在后台继续播放 | boolean            | no       | Android  | yes               |
+| category                    | 定义音频会话类别，详细请参考<br />https://developer.apple.com/documentation/avfoundation/avaudiosession/category | PlaybackCategories | no       | IOS      | no                |
+| mixWithOthers               | 是否混合播放其他音频源，如果未设置，播放音频将停止其他来源的音频 | boolean            | no       | Android/IOS   | no                |
+| looping                     | 是否循环播放，若为true，播放完成后会自动从开头开始播放 | boolean            | no       | All      | yes               |
+| volume                      | 播放音量，该值从0.0 (静音) 到 1.0 (全音量). | Number             | no       | All      | yes               |
+| speed                       | 播放速度 | Number             | no       | All      | yes               |
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+**Recorder**
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+| Name             | Description                                                  | Type   | Required | Platform | HarmonyOS Support |
+| ---------------- | ------------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
+| bitrate          | 设置记录器的比特率，单位为比特每秒             | Number | no       | All      | yes               |
+| channels         | 设置通道数量                                       | Number | no       | All      | yes               |
+| sampleRate       | 设置每秒采样数                              | Number | no       | All      | yes               |
+| format           | 格式，跨平台: 'mp4', <br>Android: 'ogg', 'webm', 'amr'<br>HarmonyOS: 'm4a' | String | no       | All      | yes               |
+| encoder          | 编码器. 可能值:<br />'aac', 'mp4', 'webm', 'ogg', 'amr'<br />HarmonyOS 支持: 'aac'| String | no       | Android      | partially ('aac')               |
+| quality          | 录音质量，可能值: 'min', 'low', 'medium', 'high', 'max' | String | no       | IOS       | no               |
 
-### 属性
-
-| Name             | Description                                                  | Type   | Default                     | Required | Platform | HarmonyOS Support |
-| ---------------- | ------------------------------------------------------------ | ------ | --------------------------- | -------- | -------- | ----------------- |
-| bitrate          | Set bitrate for the recorder, in bits per second             | Number | 128000                      | No       | All      | Yes               |
-| channels         | Set number of channels                                       | Number | 2                           | No       | All      | Yes               |
-| sampleRate       | Set how many samples per second                              | Number | 48000                       | No       | All      | Yes               |
-| format           | Override format. Possible values:<br /> Cross-platform: 'mp4'<br />Android only: 'ogg', 'webm', 'amr'<br />HarmonyOS only: 'm4a' | String | based on filename extension | No       | All      | Yes               |
-| encoder          | Override encoder. Android only.<br />Possible values:<br />'aac', 'mp4', 'webm', 'ogg', 'amr'<br />HarmonyOS only: 'aac'| String | based on filename extension | No       | Android      | partially               |
-| quality          | Quality of the recording, iOS only.<br />Possible values: 'min', 'low', 'medium', 'high', 'max' | String | medium                      | No       | IOS       | No               |
-
-### 静态方法
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-| Name    | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
-| ------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| prepare | Prepare recording to the file provided during initialization. This method is optional to call but it may be beneficial to call to make sure that recording begins immediately after calling record(). Otherwise the recording is prepared when calling record() which may result in a small delay. NOTE: Assume that this wipes the destination file immediately. | function | No       | All      | Yes               |
-| record  | Start recording to file in `path`. Callback is called after recording has started or with error object if an error occurred. | function | No       | All      | Yes               |
-| stop    | Stop recording and save the file. Callback is called after recording has stopped or with error object. The recorder is destroyed after calling stop and should no longer be used. | function | No       | All      | Yes               |
-| destroy | Destroy the recorder. Should only be used if a recorder was constructed, and for some reason is now unwanted.<br />Callback is called after the operation has finished. | function | No       | All      | Yes               |
-
-## 状态 state - Number (read only)
-
+### 状态 state - Number (read only)
 
 ```json
 var MediaStates = {
@@ -677,17 +601,44 @@ var MediaStates = {
 };
 ```
 
-## 遗留问题
+## 5. 静态方法
 
-- [ ] Recorder的encoder属性问题：目前仅支持aac,待后续底层能力开放增加其他格式。[issue#15](https://github.com/react-native-oh-library/react-native-audio-toolkit/issues/15)
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-## 其他
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+**Player**
+
+| Name      | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
+| --------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
+| prepare   | 准备播放初始化时提供的文件。此方法是可选调用的，但预加载文件可能很有用，这样调用 play() 时文件可以立即开始播放。否则，文件会在调用 play() 时准备，这可能会导致轻微延迟。<br />当文件准备好通过 `play()` 播放时，回调函数的第一个参数为空。如果发生错误，回调函数的第一个参数为错误对象。有关更多信息，请参阅回调函数部分。 | function | no       | All      | yes               |
+| play      | 开始播放。<br />如果提供了回调函数，则在播放开始时调用。 | function | no       | All      | yes               |
+| pause     | 暂停播放。通过调用不带参数的 `play()` 可以恢复播放。<br />操作完成后调用回调函数。 | function | no       | All      | yes               |
+| playPause | 用于切换暂停状态的辅助方法。<br />操作完成后调用回调函数。回调函数接收 `Object error` 作为第一个参数，`Boolean paused` 作为第二个参数，指示播放器最终是播放状态（false）还是暂停状态（true）。 | function | no       | All      | yes               |
+| stop      | 停止播放。<br />如果初始化时设置了 `autoDestroy` 选项，则会从内存中清除所有媒体资源。在这种情况下，播放器不应再使用。 | function | no       | All      | yes               |
+| destroy   | 停止播放并销毁播放器。播放器不应再使用。<br />操作完成后调用回调函数。 | function | no       | All      | yes               |
+| seek      | 在当前播放的媒体中进行搜索。`position` 是距开始位置的偏移量。<br />如果提供了回调函数，则在搜索操作完成时调用。如果在前一个搜索操作完成之前执行另一个搜索操作，前一个操作的回调函数会收到一个错误，`err` 字段设置为 `oldcallback`。在这种情况下，前一个操作可能不应该执行任何操作。 | function | no       | All      | yes               |
+
+**Recorder**
+
+| Name    | Description                                                  | Type     | Required | Platform | HarmonyOS Support |
+| ------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
+| prepare | 准备录制到初始化时提供的文件。此方法是可选调用的，但调用它可能有助于确保调用 record() 后立即开始录制。否则，录制会在调用 record() 时准备，这可能会导致轻微延迟。注意：假设这会立即擦除目标文件。 | function | no       | All      | yes               |
+| record  | 开始录制到 `path` 中的文件。录制开始后调用回调函数，如果发生错误则传入错误对象。 | function | no       | All      | yes               |
+| stop    | 停止录制并保存文件。录制停止后调用回调函数，如果发生错误则传入错误对象。调用 stop 后，录制器会被销毁，不应再使用。 | function | no       | All      | yes               |
+| destroy | 销毁录制器。仅应在已构造录制器但由于某种原因不再需要时使用。<br />操作完成后调用回调函数。 | function | no       | All      | yes               |
+
+## 6. 遗留问题
+
+- [ ] Recorder的encoder属性问题：目前仅支持aac,待后续底层能力开放增加其他格式: [issue#15](https://github.com/react-native-oh-library/react-native-audio-toolkit/issues/15)
+
+## 7. 其他
 
 - Player的category、mixWithOthers属性 HarmonyOS不支持
 
 - Recorder的quality属性 HarmonyOS不支持
 
-## 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-audio-toolkit/react-native-audio-toolkit/tree/master?tab=MIT-1-ov-file#readme) ，请自由地享受和参与开源。
 
