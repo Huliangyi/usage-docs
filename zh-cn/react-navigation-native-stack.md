@@ -7,6 +7,7 @@
 
 本项目基于 [@react-navigation/native-stack](https://github.com/react-navigation/react-navigation/tree/main/packages/native-stack) 开发。
 ！！！后续主推新的鸿蒙版 [@react-native-ohos/native-stack](https://gitcode.com/openharmony-sig/rntpc_react-navigation) 和 [@react-native-ohos/react-native-screens](https://gitcode.com/openharmony-sig/rntpc_react-native-screens) 组合，其余的组合方式不再支持。
+！！！0.77/0.82框架版本后续主推新的鸿蒙版@react-native-ohos/native-stack和@react-native-ohos/react-native-screens组合，其余的组合方式不在支持。0.72目前任然使用@react-native-ohos/native-stack和社区react-native-screens组合方案。
 
 该第三方库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/native-stack`，具体版本所属关系如下：
 | 三方库名称                                    | 三方库版本          | 发布信息                                                     | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址                                                      |
@@ -124,8 +125,8 @@ export default function App() {
 ## Link
 
 本库依赖以下三方库，请查看对应文档：
-+ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)（HarmonyOS适配版本）
-+ [react-native-screens](/react-native-screens.md)（社区版react-native-screens，其结合@react-navigation/native-stack使用后续不在维护）
++ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)（HarmonyOS适配版本，如您使用的是0.77/0.82RN框架，请使用该文档接入）
++ [react-native-screens](/react-native-screens.md)（社区版react-native-screens，如您使用的是0.72RN框架，请使用该文档接入）
 + [native](/react-navigation-native.md)
 + [elements](/react-navigation-elements.md)
 + [react-native-safe-area-context](/react-native-safe-area-context.md)
