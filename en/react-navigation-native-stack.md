@@ -6,7 +6,7 @@
 
 
 This project is developed based on the [@react-navigation/native-stack](https://github.com/react-navigation/react-navigation/tree/main/packages/native-stack).
-!!!Going forward, the new HarmonyOS versions of [@react-native-ohos/native-stack](https://gitcode.com/openharmony-sig/rntpc_react-navigation) and [@react-native-ohos/react-native-screens](https://gitcode.com/openharmony-sig/rntpc_react-native-screens) will be the primary supported packages. All other combinations will no longer be supported.
+!!!For React Native 0.77/0.82 frameworks, the new HarmonyOS combination (@react-native-ohos/native-stack + @react-native-ohos/react-native-screens) will be the main recommended solution moving forward. Other combinations are no longer supported. For 0.72, the combination (@react-native-ohos/native-stack + community react-native-screens) remains valid.
 
 The repository for this third-party library has been migrated to Gitcode and can be downloaded directly from npm. The new package name is: `@react-native-ohos/native-stack`. The version compatibility is as follows:
 | Package Name    | Package Version    | Release Information     | Supported RN Version    | Autolink     | Compile API Version     | Community Baseline Version    | npm Address                |
@@ -124,8 +124,8 @@ export default function App() {
 ## Link
 
 This library relies on the following third-party libraries, please refer to the corresponding documentation:
-+ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)(HarmonyOS compatibility version)
-+ [react-native-screens](/zh-cn/react-native-screens.md)(The community version of react-native-screens, when used in conjunction with @react-navigation/native-stack, will no longer be maintained going forward.)
++ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)(HarmonyOS compatibility version, If you are using React Native version 0.77 or 0.82, please refer to this document for integration.)
++ [react-native-screens](/zh-cn/react-native-screens.md)(For the open-source version of react-native-screens, if you are using React Native framework version 0.72, please use this document for integration.)
 + [native](/zh-cn/react-navigation-native.md)
 + [elements](/zh-cn/react-navigation-elements.md)
 + [react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
