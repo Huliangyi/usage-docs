@@ -371,7 +371,7 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 
 | Name         | Parameter Type   |      Default Value        | Required  | Platform  | OpenHarmony Platform Support |Description|
 |--------------------|---------------------------------|----------|------|--------------|--------------------|--------------------|
-|  ondevicechange   |   `(event: Event) => void`     | `null` | Yes | iOS, Android |          Yes          |Device change event|
+|  ondevicechange   |   `(event: Event) => void`     | `undefined` | Yes | iOS, Android |          Yes          |Device change event|
 
 ### MediaStream
 
@@ -379,23 +379,23 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 |--------------------|---------------------------------|----------|------|--------------|--------------------|--------------------|
 |  id   |   `string`     | / | Yes | iOS, Android |          Yes          |	MediaStream unique identifier|
 |  active   |   `boolean`    | `false` | Yes | iOS, Android |          Yes          |Whether the MediaStream is active|
-|  onaddtrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefine` | Yes | iOS, Android |          Yes          |Add track event|
-|  onremovetrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefine` | Yes | iOS, Android |          Yes          |Remove track event|
+|  onaddtrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefined` | Yes | iOS, Android |          Yes          |Add track event|
+|  onremovetrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefined` | Yes | iOS, Android |          Yes          |Remove track event|
 
 ### MediaStreamTrack
 
 | Name         | Parameter Type   |      Default Value        | Required  | Platform  | OpenHarmony Platform Support |Description|
 |--------------------|---------------------------------|----------|------|--------------|--------------------|--------------------|
-|       id     | `string` |   `null`  |  No  | iOS, Android |         Yes        |Track unique identifier|
-|      kind     | `audio`\| `video` |   `null`   |  No  | iOS, Android |         Yes        |Track kindc|
-|   label  |      `string`        | 'stable' |  No  | iOS，Android |         Yes        |Track label|
-|       remote       |     `boolean`      | 'stable' |  No  | iOS, Android |         Yes        |Whether it is a remote track|
-| enabled |    `boolean`     |  'new'   |  No  | iOS, Android |         Yes        |Whether the track is enabled (read/write)|
-| muted  |    `boolean`      |  'new'   |  No  | iOS, Android |         Yes        |Whether the track is muted|
-|     readyState    | `live` \| `ended`| /  |  No  | iOS, Android |         Yes        |	Track ready state|
-|   onended   | `(event: Event) => void` | `null` | No  | iOS, Android |         No        |Track ended event|
-|       onmute        | `(event: Event) => void` | `null` |No  | iOS, Android |         No        | Mute event|
-|           onunmute          | `(event: Event) => void` |   `null`   |  No  | iOS, Android |         No        |Unmute event|
+|       id     | `string` |   /  |  No  | iOS, Android |         Yes        | MediaStream track unique identifier |
+|      kind     | `audio`\| `video` |   /   |  No  | iOS, Android |         Yes        | Track kind |
+|   label  |      `string`        | `""` |  No  | iOS，Android |         Yes        | Track label |
+|       remote       |     `boolean`      | / |  No  | iOS, Android |         Yes        | Whether the track is remote |
+| enabled |    `boolean`     |  /    |  No  | iOS, Android |         Yes        | Track enabled |
+| muted  |    `boolean`      |  `false`   |  No  | iOS, Android |         Yes        | Whether the track is muted |
+|     readyState    | `live` \| `ended` | / |No  | iOS, Android |         Yes        | Track state |
+|   onended   | `(event: Event) => void` | `undefined` | No  | iOS, Android |         No        | Track end event |
+|       onmute        | `(event: Event) => void` | `undefined` |No  | iOS, Android |         No        | Mute event |
+|           onunmute          | `(event: Event) => void` |   `undefined`   |  No  | iOS, Android |         No        | Unmute event |
 
 ### RTCDataChannel
 
@@ -406,10 +406,10 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 |   readyState  |      `connecting` \| `open` \| `closing` \| `closed`        | `connecting` |  No  | iOS，Android |         Yes        |Channel ready state|
 |       bufferedAmount       |     `number`      | `0` |  No  | iOS, Android |         Yes        |Buffered amount of data|
 | bufferedAmountLowThreshold |    `number`     |  `0`   |  No  | iOS, Android |         Yes        |Buffered amount low threshold|
-| binaryType  |    `arraybuffer`      |  'new'   |  `arraybuffer`  | iOS, Android |         Yes        |Binary type (fixed as arraybuffer)|
-|     ordered    | `boolean` |  true| no  | iOS, Android |         Yes        | Whether ordered transmission |
+| binaryType  |    `arraybuffer`      |  `arraybuffer`   |  No  | iOS, Android |         Yes        |Binary type (fixed as arraybuffer)|
+|     ordered    | `boolean` |  true  |  No  |iOS, Android |         Yes        | Whether ordered transmission |
 |   maxPacketLifeTime   | `number` \| `undefined` | `undefined` | No  | iOS, Android |         No        |Maximum packet lifetime|
-|       maxRetransmits        | `number` \| `undefined` | `null` |No  | iOS, Android |         No        |Maximum retransmits|
+|       maxRetransmits        | `number` \| `undefined` | `undefined` |No  | iOS, Android |         No        |Maximum retransmits|
 |           protocol          | `string` |   `""`   |  No  | iOS, Android |         No        | Protocol |
 |       negotiated     | `boolean` |   `false`   |  No  | iOS, Android |         Yes        | Whether negotiated |
 |      onmessage     | `(event: MessageEvent) => void` |   `undefined`   |  No  | iOS, Android |         Yes        |Data channel received message|
@@ -431,20 +431,20 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 
 | Name         | Parameter Type   |      Default Value        | Required  | Platform  | OpenHarmony Platform Support |Description|
 |--------------------|---------------------------------|----------|------|--------------|--------------------|--------------------|
-|        signalingState      |      `RTCSignalingState`        | `stable` |  No  | iOS，Android |         Yes        |Signaling state|
-|      iceGatheringState     |     `RTCIceGatheringState`      | `new` |  No  | iOS, Android |         Yes        |ICE gathering state|
-|        connectionState     |    `RTCPeerConnectionState`     |  `new`   |  No  | iOS, Android |         Yes        |Connection state|
-|      iceConnectionState    |    `RTCIceConnectionState`      |  `new`   |  No  | iOS, Android |         Yes        |ICE connection state|
+|        signalingState      |      `RTCSignalingState`        | 'stable' |  No  | iOS，Android |         Yes        | Signaling state |
+|      iceGatheringState     |     `RTCIceGatheringState`      | 'new' |  No  | iOS, Android |         Yes        | ICE gathering state |
+|        connectionState     |    `RTCPeerConnectionState`     | 'new' |  No  | iOS, Android |         Yes        | Connection state |
+|      iceConnectionState    |    `RTCIceConnectionState`      | 'new' |  No  | iOS, Android |         Yes        | ICE connection state |
 |       localDescription     | `RTCSessionDescription \| null` |   `null`   |  No  | iOS, Android |         Yes        |Local SDP|
 |      remoteDescription     | `RTCSessionDescription \| null` |   `null`   |  No  | iOS, Android |         Yes        |Remote SDP|
-|   onconnectionstatechange  |      `RTCSignalingState`        | `null` |  No  | iOS，Android |         Yes        |Connection state change event|
-|       onicecandidate       |     `(event: Event) => void`      | `null` |  No  | iOS, Android |         Yes        |ICE candidate event|
-| oniceconnectionstatechange |    `(event: Event) => void`     |  `null`   |  No  | iOS, Android |         Yes        |ICE connection state change event|
-| onicegatheringstatechange  |    `(event: Event) => void`      |  `null`   |  No  | iOS, Android |         Yes        |ICE gathering state change event|
-|     onnegotiationneeded    | `(event: Event) => void` | `null` |No  | iOS, Android |         Yes        |Negotiation needed event|
-|   onsignalingstatechange   | `(event: Event) => void` |  `null`|No  | iOS, Android |         Yes        |Signaling state change event|
-|       ondatachannel        | `(event: RTCDataChannelEvent) => void`| `null`|  No  | iOS, Android |         Yes        |Data channel event|
-|           ontrack          | `(event: RTCTrackEvent) => void` |   `null`   |  No  | iOS, Android |         Yes        |Track event|
+|   onconnectionstatechange  |      `RTCSignalingState`        | `undefined` |  No  | iOS，Android |         Yes        |Connection state change event|
+|       onicecandidate       |     `(event: Event) => void`      | `undefined` |  No  | iOS, Android |         Yes        |ICE candidate event|
+| oniceconnectionstatechange |    `(event: Event) => void`     |  `undefined`   |  No  | iOS, Android |         Yes        |ICE connection state change event|
+| onicegatheringstatechange  |    `(event: Event) => void`      |  `undefined`   |  No  | iOS, Android |         Yes        |ICE gathering state change event|
+|     onnegotiationneeded    | `(event: Event) => void` | `undefined` |No  | iOS, Android |         Yes        |Negotiation needed event|
+|   onsignalingstatechange   | `(event: Event) => void` |  `undefined`|No  | iOS, Android |         Yes        |Signaling state change event|
+|       ondatachannel        | `(event: RTCDataChannelEvent) => void`| `undefined`|  No  | iOS, Android |         Yes        |Data channel event|
+|           ontrack          | `(event: RTCTrackEvent) => void` |   `undefined`   |  No  | iOS, Android |         Yes        |Track event|
 
 ### RTCRtpReceiver
 
@@ -465,19 +465,19 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 
 | Name         | Parameter Type   |      Default Value        | Required  | Platform  | OpenHarmony Platform Support |Description|
 |--------------------|---------------------------------|----------|------|--------------|--------------------|--------------------|
-|  mid   | `string` \| `null` | `null` | Yes | iOS, Android |          Yes          |Media ID (mid)
-| sender | `RTCRtpSender` |    `null`   | No  | iOS, Android |          Yes          |Associated sender|
-| receiver | `sendrecv` \| `sendonly` \| `recvonly` \| `inactive` |    `null`   | No  | iOS, Android |          Yes          |Associated receiver|
-| direction | `MediaStreamTrack` \| `null` |    `null`   | No  | iOS, Android |          Yes          |Transceiver direction (read/write)|
+|  mid   | `string` \| `null` | `null` | No | iOS, Android |          Yes          |Media ID (mid)|
+| sender | `RTCRtpSender` |    /   | Yes  | iOS, Android |          Yes          |Associated sender|
+| receiver | `RTCRtpReceiver` |    /   | Yes  | iOS, Android |          Yes          |Associated receiver|
+| direction | `sendrecv` \| `sendonly` \| `recvonly` \| `inactive` |    /   | Yes  | iOS, Android |          Yes          |Transceiver direction (read/write)|
 | currentDirection | `string` \| `null` |    `null`   | No  | iOS, Android |          Yes          |Current direction|
-| stopped | `boolean` |    `null`   | No  | iOS, Android |          Yes          |Current direction|
+| stopped | `boolean` |    /   | Yes  | iOS, Android |          Yes          | Whether stopped |
 
 ### RTCSessionDescription
 
 | Name         | Parameter Type   |      Default Value        | Required  | Platform  | OpenHarmony Platform Support |Description|
 |--------------------|---------------------------------|----------|------|--------------|--------------------|--------------------|
-|  type   | `string` \| `null` | `` | Yes | iOS, Android |          Yes          |SDP type (offer/answer/pranswer/rollback)|
-| sdp | `string` |    `null`   | No  | iOS, Android |          Yes          |	SDP content|
+|  type   | `string` \| `null` | `null` | Yes | iOS, Android |          Yes          | SDP type (offer/answer/pranswer/rollback)|
+| sdp | `string` |    `''`   | No  | iOS, Android |          Yes          |SDP content|
 
 ### API
 
