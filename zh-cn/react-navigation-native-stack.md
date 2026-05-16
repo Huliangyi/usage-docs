@@ -124,8 +124,8 @@ export default function App() {
 ## Link
 
 本库依赖以下三方库，请查看对应文档：
-+ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)（HarmonyOS适配版本）
-+ [react-native-screens](/react-native-screens.md)（社区版react-native-screens，其结合@react-navigation/native-stack使用后续不在维护）
++ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)（HarmonyOS适配版本，如您使用的是0.77/0.82RN框架，请使用该文档接入）
++ [react-native-screens](/react-native-screens.md)（社区版react-native-screens，如您使用的是0.72RN框架，请使用该文档接入）
 + [native](/react-navigation-native.md)
 + [elements](/react-navigation-elements.md)
 + [react-native-safe-area-context](/react-native-safe-area-context.md)

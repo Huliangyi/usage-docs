@@ -124,8 +124,8 @@ export default function App() {
 ## Link
 
 This library relies on the following third-party libraries, please refer to the corresponding documentation:
-+ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)(HarmonyOS compatibility version)
-+ [react-native-screens](/zh-cn/react-native-screens.md)(The community version of react-native-screens, when used in conjunction with @react-navigation/native-stack, will no longer be maintained going forward.)
++ [@react-native-ohos/react-native-screens](/react-native-oh-tpl-react-native-screens.md)(HarmonyOS compatibility version, If you are using React Native version 0.77 or 0.82, please refer to this document for integration.)
++ [react-native-screens](/zh-cn/react-native-screens.md)(For the open-source version of react-native-screens, if you are using React Native framework version 0.72, please use this document for integration.)
 + [native](/zh-cn/react-navigation-native.md)
 + [elements](/zh-cn/react-navigation-elements.md)
 + [react-native-safe-area-context](/zh-cn/react-native-safe-area-context.md)
