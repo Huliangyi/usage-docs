@@ -36,6 +36,10 @@ yarn add @react-native-ohos/react-native-webrtc
 
 Projects using AutoLink need to be configured according to this document, AutoLink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
+If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+
 First, you need to open the HarmonyOS project `harmony` in the project using DevEco Studio.
 
 ### 1. Overrides RN SDK
@@ -159,6 +163,8 @@ export function createRNPackages(ctx: RNPackageContext): RNOHPackage[] {
   ];
 }
 ```
+
+</details>
 
 ## Running
 
