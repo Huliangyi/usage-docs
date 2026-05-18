@@ -367,31 +367,31 @@ export default PermissionsExample;
 
 | 名称 |           参数类型           |   默认值   | 必填 |     平台    | OpenHarmony平台支持    | 描述 |
 |------|-----------------------------|-----------|------|-------------|-----------------------|------------------------|
-|  ondevicechange   |   `(event: Event) => void`     | `null` | Yes | iOS, Android |          Yes          | 设备变化事件 |
+|  ondevicechange   |   `(event: Event) => void`     | `undefined` | Yes | iOS, Android |          Yes          | 设备变化事件 |
 
 ### MediaStream 媒体流
 
 | 名称 |           参数类型           |   默认值   | 必填 |     平台    | OpenHarmony平台支持    | 描述 |
 |------|-----------------------------|-----------|------|-------------|-----------------------|------------------------|
-|  id   |   `string`     | / | Yes | iOS, Android |          Yes          | 添加轨道事件 |
-|  active   |   `boolean`    | `false` | Yes | iOS, Android |          Yes          | 移除轨道事件 |
-|  onaddtrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefine` | Yes | iOS, Android |          Yes          | 添加轨道事件 |
-|  onremovetrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefine` | Yes | iOS, Android |          Yes          | 移除轨道事件 |
+|  id   |   `string`     | / | Yes | iOS, Android |          Yes          | 媒体流唯一标识 |
+|  active   |   `boolean`    | `true` | Yes | iOS, Android |          Yes          | 媒体流是否活跃 |
+|  onaddtrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefined` | Yes | iOS, Android |          Yes          | 添加轨道事件 |
+|  onremovetrack   |   `(event: MediaStreamTrackEvent) => void`     | `undefined` | Yes | iOS, Android |          Yes          | 移除轨道事件 |
 
 ### MediaStreamTrack 轨道
 
 |            名称            |              参数类型            |   默认值  | 必填 |     平台     | OpenHarmony平台支持 | 描述 |
 |----------------------------|---------------------------------|----------|------|--------------|--------------------|-------------------|
-|       id     | `string` |   `null`  |  No  | iOS, Android |         Yes        | 媒体流唯一标识 |
-|      kind     | `audio`\| `video` |   `null`   |  No  | iOS, Android |         Yes        | 媒体流是否活跃 |
-|   label  |      `string`        | 'stable' |  No  | iOS，Android |         Yes        | 轨道标签 |
-|       remote       |     `boolean`      | 'stable' |  No  | iOS, Android |         Yes        | 是否为远程轨道 |
-| enabled |    `boolean`     |  'new'   |  No  | iOS, Android |         Yes        | 轨道是否启用(可读写) |
-| muted  |    `boolean`      |  'new'   |  No  | iOS, Android |         Yes        | 轨道是否静音 |
+|       id     | `string` |   /  |  No  | iOS, Android |         Yes        | 媒体流唯一标识 |
+|      kind     | `audio`\| `video` |   /   |  No  | iOS, Android |         Yes        | 媒体流是否活跃 |
+|   label  |      `string`        | `""` |  No  | iOS，Android |         Yes        | 轨道标签 |
+|       remote       |     `boolean`      | / |  No  | iOS, Android |         Yes        | 是否为远程轨道 |
+| enabled |    `boolean`     |  /    |  No  | iOS, Android |         Yes        | 轨道是否启用(可读写) |
+| muted  |    `boolean`      |  `false`   |  No  | iOS, Android |         Yes        | 轨道是否静音 |
 |     readyState    | `live` \| `ended` | / |No  | iOS, Android |         Yes        | 轨道状态 |
-|   onended   | `(event: Event) => void` | `null` | No  | iOS, Android |         No        | 轨道结束事件 |
-|       onmute        | `(event: Event) => void` | `null` |No  | iOS, Android |         No        | 静音事件 |
-|           onunmute          | `(event: Event) => void` |   `null   |  No  | iOS, Android |         No        | 取消静音事件 |
+|   onended   | `(event: Event) => void` | `undefined` | No  | iOS, Android |         No        | 轨道结束事件 |
+|       onmute        | `(event: Event) => void` | `undefined` |No  | iOS, Android |         No        | 静音事件 |
+|           onunmute          | `(event: Event) => void` |   `undefined`   |  No  | iOS, Android |         No        | 取消静音事件 |
 
 ### RTCDataChannel 数据通道
 
@@ -402,10 +402,10 @@ export default PermissionsExample;
 |   readyState  |      `connecting` \| `open` \| `closing` \| `closed`        | `connecting` |  No  | iOS，Android |         Yes        | 通道状态 |
 |       bufferedAmount       |     `number`      | `0` |  No  | iOS, Android |         Yes        | 缓冲数据量 |
 | bufferedAmountLowThreshold |    `number`     |  `0`   |  No  | iOS, Android |         Yes        | 缓冲量低阈值 |
-| binaryType  |    `arraybuffer`      |  'new'   |  `arraybuffer`  | iOS, Android |         Yes        | 二进制类型(固定为arraybuffer) |
-|     ordered    | `boolean` |  true  | no |iOS, Android |         Yes        | 是否有序传输 |
+| binaryType  |    `arraybuffer`      |  `arraybuffer`   |  No  | iOS, Android |         Yes        | 二进制类型(固定为arraybuffer) |
+|     ordered    | `boolean` |  true  |  No  |iOS, Android |         Yes        | 是否有序传输 |
 |   maxPacketLifeTime   | `number` \| `undefined` | `undefined` | No  | iOS, Android |         No        | 最大数据包生命周期 |
-|       maxRetransmits        | `number` \| `undefined` | `null` |No  | iOS, Android |         No        | 最大重传次数 |
+|       maxRetransmits        | `number` \| `undefined` | `undefined` |No  | iOS, Android |         No        | 最大重传次数 |
 |           protocol          | `string` |   `""`   |  No  | iOS, Android |         No        | 协议 |
 |       negotiated     | `boolean` |   `false`   |  No  | iOS, Android |         Yes        | 是否协商 |
 |      onmessage     | `(event: MessageEvent) => void` |   `undefined`   |  No  | iOS, Android |         Yes        | 数据通道收到消息 |
@@ -427,20 +427,20 @@ export default PermissionsExample;
 
 |            名称            |              参数类型            |   默认值  | 必填 |     平台     | OpenHarmony平台支持 | 描述 |
 |----------------------------|---------------------------------|----------|------|--------------|--------------------|-------------------|
-|        signalingState      |      `RTCSignalingState`        | `stable` |  No  | iOS，Android |         Yes        | 信令状态 |
-|      iceGatheringState     |     `RTCIceGatheringState`      | `new` |  No  | iOS, Android |         Yes        | ICE收集状态 |
-|        connectionState     |    `RTCPeerConnectionState`     |  `new`   |  No  | iOS, Android |         Yes        | 连接状态 |
-|      iceConnectionState    |    `RTCIceConnectionState`      |  `new`   |  No  | iOS, Android |         Yes        | ICE连接状态 |
+|        signalingState      |      `RTCSignalingState`        | 'stable' |  No  | iOS，Android |         Yes        | 信令状态 |
+|      iceGatheringState     |     `RTCIceGatheringState`      | 'new' |  No  | iOS, Android |         Yes        | ICE收集状态 |
+|        connectionState     |    `RTCPeerConnectionState`     | 'new' |  No  | iOS, Android |         Yes        | 连接状态 |
+|      iceConnectionState    |    `RTCIceConnectionState`      | 'new' |  No  | iOS, Android |         Yes        | ICE连接状态 |
 |       localDescription     | `RTCSessionDescription \| null` |   `null`   |  No  | iOS, Android |         Yes        | 本地 SDP |
 |      remoteDescription     | `RTCSessionDescription \| null` |   `null`   |  No  | iOS, Android |         Yes        | 远端 SDP |
-|   onconnectionstatechange  |      `RTCSignalingState`        | `null` |  No  | iOS，Android |         Yes        | 连接状态变化事件 |
-|       onicecandidate       |     `(event: Event) => void`      | `null` |  No  | iOS, Android |         Yes        | ICE候选事件 |
-| oniceconnectionstatechange |    `(event: Event) => void`     |  `null`   |  No  | iOS, Android |         Yes        | ICE连接状态变化事件 |
-| onicegatheringstatechange  |    `(event: Event) => void`      |  `null`   |  No  | iOS, Android |         Yes        | ICE收集状态变化事件 |
-|     onnegotiationneeded    | `(event: Event) => void` | `null` |No  | iOS, Android |         Yes        | 需要协商事件 |
-|   onsignalingstatechange   | `(event: Event) => void` |  `null`|No  | iOS, Android |         Yes        | 信令状态变化事件 |
-|       ondatachannel        | `(event: RTCDataChannelEvent) => void`| `null`|  No  | iOS, Android |         Yes        | 数据通道事件 |
-|           ontrack          | `(event: RTCTrackEvent) => void` |   `null`   |  No  | iOS, Android |         Yes        | 轨道事件 |
+|   onconnectionstatechange  |     `(event: Event) => void`        | `undefined` |  No  | iOS，Android |         Yes        | 连接状态变化事件 |
+|       onicecandidate       |     `(event: Event) => void`      | `undefined` |  No  | iOS, Android |         Yes        | ICE候选事件 |
+| oniceconnectionstatechange |    `(event: Event) => void`     |  `undefined`   |  No  | iOS, Android |         Yes        | ICE连接状态变化事件 |
+| onicegatheringstatechange  |    `(event: Event) => void`      |  `undefined`   |  No  | iOS, Android |         Yes        | ICE收集状态变化事件 |
+|     onnegotiationneeded    | `(event: Event) => void` | `undefined` |No  | iOS, Android |         Yes        | 需要协商事件 |
+|   onsignalingstatechange   | `(event: Event) => void` |  `undefined`|No  | iOS, Android |         Yes        | 信令状态变化事件 |
+|       ondatachannel        | `(event: RTCDataChannelEvent) => void`| `undefined`|  No  | iOS, Android |         Yes        | 数据通道事件 |
+|           ontrack          | `(event: RTCTrackEvent) => void` |   `undefined`   |  No  | iOS, Android |         Yes        | 轨道事件 |
 
 ### RTCRtpReceiver 接收器
 
@@ -461,19 +461,19 @@ export default PermissionsExample;
 
 | 名称 |           参数类型           |   默认值   | 必填 |     平台    | OpenHarmony平台支持    | 描述 |
 |------|-----------------------------|-----------|------|-------------|-----------------------|------------------------|
-|  mid   | `string` \| `null` | `null` | Yes | iOS, Android |          Yes          | 媒体ID |
-| sender | `RTCRtpSender` |    `null`   | No  | iOS, Android |          Yes          | 关联的发送器 |
-| receiver | `sendrecv` \| `sendonly` \| `recvonly` \| `inactive` |    `null`   | No  | iOS, Android |          Yes          | 关联的接收器 |
-| direction | `MediaStreamTrack` \| `null` |    `null`   | No  | iOS, Android |          Yes          | 收发方向(可读写) |
+|  mid   | `string` \| `null` | `null` | No | iOS, Android |          Yes          | 媒体ID |
+| sender | `RTCRtpSender` |    /   | Yes  | iOS, Android |          Yes          | 关联的发送器 |
+| receiver | `RTCRtpReceiver` |    /   | Yes  | iOS, Android |          Yes          | 关联的接收器 |
+| direction | `sendrecv` \| `sendonly` \| `recvonly` \| `inactive` |    /   | Yes  | iOS, Android |          Yes          | 收发方向(可读写) |
 | currentDirection | `string` \| `null` |    `null`   | No  | iOS, Android |          Yes          | 当前方向 |
-| stopped | `boolean` |    `null`   | No  | iOS, Android |          Yes          | 是否已停止 |
+| stopped | `boolean` |    /   | Yes  | iOS, Android |          Yes          | 是否已停止 |
 
 ### RTCSessionDescription
 
 | 名称 |           参数类型           |   默认值   | 必填 |     平台    | OpenHarmony平台支持    | 描述 |
 |------|-----------------------------|-----------|------|-------------|-----------------------|------------------------|
-|  type   | `string` \| `null` | `` | Yes | iOS, Android |          Yes          | SDP类型(offer/answer/pranswer/rollback) |
-| sdp | `string` |    `null`   | No  | iOS, Android |          Yes          | SDP内容 |
+|  type   | `string` \| `null` | `null` | Yes | iOS, Android |          Yes          | SDP类型(offer/answer/pranswer/rollback) |
+| sdp | `string` |    `''`   | No  | iOS, Android |          Yes          | SDP内容 |
 
 ### API
 
