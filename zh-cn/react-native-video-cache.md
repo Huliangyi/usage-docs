@@ -9,9 +9,9 @@
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-video-cache` 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-video-cache |   ~ 2.9.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/react-native-video-cache/releases) | 0.82.* | 是 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
-| @react-native-ohos/react-native-video-cache |   ~ 2.8.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/react-native-video-cache/releases) | 0.77.* | 否 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
-| @react-native-ohos/react-native-video-cache |   ~ 2.7.5     | [Gitcode Releases](https://gitcode.com/openharmony-sig/react-native-video-cache/releases) | 0.72.* | 是 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
+| @react-native-ohos/react-native-video-cache |   ~ 2.9.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases) | 0.82.* | 是 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
+| @react-native-ohos/react-native-video-cache |   ~ 2.8.0     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases) | 0.77.* | 否 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
+| @react-native-ohos/react-native-video-cache |   ~ 2.7.5     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-video-cache/releases) | 0.72.* | 是 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-video-cache) |
 | @react-native-oh-tpl/react-native-video-cache | <= 2.7.4-0.0.1@deprecated      | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-video-cache/releases) | 0.72.* | 否 | API12+ | 2.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-video-cache) |
 
 ## 1. 安装与使用
