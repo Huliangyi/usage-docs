@@ -22,7 +22,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 | @react-native-ohos/platform-colors | ~ 0.6.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_platform-colors/releases) | 0.82.* | Yes | API12+ | 0.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/platform-colors) | 
 | @react-native-ohos/platform-colors | ~ 0.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_platform-colors/releases) | 0.77.* | No | API12+ | 0.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/platform-colors) | 
 | @react-native-ohos/platform-colors | ~ 0.4.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_platform-colors/releases) | 0.72.* | Yes | API12+ | 0.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/platform-colors) | 
-| @react-native-ohos/platform-colors | <= 0.4.0-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/platform-colors/releases) | 0.72.* | Yes | API12+ | 0.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/platform-colors) | 
+| @react-native-ohos/platform-colors | <= 0.4.0-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/platform-colors/releases) | 0.72.* | No | API12+ | 0.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/platform-colors) | 
 
 ## 1. Installation and Usage
 
@@ -371,9 +371,6 @@ Verified in the following versions.
 
 ## API
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name             | Description                          | Type     | Required | Platform    | HarmonyOS Support |
 | ---------------- | ------------------------------------ | -------- | -------- | ----------- | ----------------- |
