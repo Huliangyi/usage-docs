@@ -678,6 +678,8 @@ FontProps 组件属性 HarmonyOS 侧支持情况
 
 ## 7. 其他
 
+1. 绘制描边显示异常、线条加粗的问题，由 **15.0.2‑rc.9** 版本迭代引入；相关问题已于 **15.0.3** 版本完成修复，推荐使用最新稳定版本规避该问题。
+
 ## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-oh-library/react-native-svg/blob/harmony/LICENSE) ，请自由地享受和参与开源。
