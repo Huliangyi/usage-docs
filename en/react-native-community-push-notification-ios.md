@@ -5,7 +5,7 @@
 </p>
 
 
-This project is based on [@react-native-community/push-notification-ios](https://gitcode.com/openharmony-sig/rntpc_ios)。
+This project is based on [@react-native-community/push-notification-ios](https://github.com/react-native-push-notification/ios)。
 
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/push-notification-ios`, The version correspondence details are as follows:
 

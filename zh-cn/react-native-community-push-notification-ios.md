@@ -5,7 +5,7 @@
 </p>
 
 
-本项目基于 [原库@react-native-community/push-notification-ios](https://gitcode.com/openharmony-sig/rntpc_ios) 开发。
+本项目基于 [原库@react-native-community/push-notification-ios](https://github.com/react-native-push-notification/ios) 开发。
 
 该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/push-notification-ios 版本所属关系如下：
 
