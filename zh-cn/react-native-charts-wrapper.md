@@ -372,7 +372,7 @@ ohpm install
 | ------------------- | ------------------------ | -------------------------------------------- | -------- | ----------- |-------------------|
 | enabled             | 是否设置图表图例部件     | bool                                         | No       | iOS/Android | Yes               |
 | text                | 设置要显示为图例的文本   | string                                       | No       | iOS/Android | Yes               |
-| textColor           | 设置图例文本的颜色       | number                                       | No       | iOS/Android | NO                |
+| textColor           | 设置图例文本的颜色       | number                                       | No       | iOS/Android | Yes                |
 | textSize            | 设置图例文本的大小       | number                                       | No       | iOS/Android | Yes               |
 | fontFamily          | 图例部件的字体           | string                                       | No       | iOS/Android | Yes               |
 | wordWrapEnabled     | 设置图例文字是否换行     | bool                                         | No       | iOS/Android | Yes               |

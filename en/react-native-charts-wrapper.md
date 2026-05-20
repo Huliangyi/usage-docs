@@ -368,7 +368,7 @@ This document is verified based on the following versions:
 | ------------------- | ------------------------ | -------------------------------------------- | -------- | ----------- | ----------------- |
 | enabled             | Sets whether to enable Legend.    | bool                                         | No       | iOS/Android | Yes               |
 | text                | Sets the text to be displayed as a legend.  | string                                       | No       | iOS/Android | Yes               |
-| textColor           | Sets the color of the legend text.      | number                                       | No       | iOS/Android | NO                |
+| textColor           | Sets the color of the legend text.      | number                                       | No       | iOS/Android | Yes                |
 | textSize            | Sets the size of the legend text.      | number                                       | No       | iOS/Android | Yes               |
 | fontFamily          | Sets the font family of Legend.          | string                                       | No       | iOS/Android | Yes               |
 | wordWrapEnabled     | Sets whether to wrap the legend text.    | bool                                         | No       | iOS/Android | Yes               |
