@@ -11,7 +11,7 @@
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
 | @react-native-ohos/react-native-vibration-feedback | ~ 1.2.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-vibration-feedback/releases) | 0.82.* | 是 | API12+ | 1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vibration-feedback) | 
 | @react-native-ohos/react-native-vibration-feedback | ~1.1.0    | [Github Releases](https://github.com/react-native-oh-library/react-native-vibration-feedback/releases) | 0.77.* | 否 | API12+ | 1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vibration-feedback) | 
-| @react-native-ohos/react-native-vibration-feedback | ~1.0.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-vibration-feedback/releases) | 0.72.* | 是 | API12+ | 1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vibration-feedback) | 
+| @react-native-ohos/react-native-vibration-feedback | ~1.0.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-vibration-feedback/releases) | 0.72.* | 否 | API12+ | 1.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vibration-feedback) | 
 
 ## 1. 安装与使用
 
