@@ -247,12 +247,12 @@ Verified in the following versions.
 | alias(alias: string, distinctId: string): void; | Create a mapping to associate a new identifier with the user's original distinct_id. | function | no       | iOS,Android | yes               |
 | track(eventName: string, properties?: MixpanelProperties): void; | Send an event. | function | yes      | iOS,Android | yes               |
 | getPeople(): People; | Obtain a People instance. | function | no       | iOS,Android | yes               |
-| trackWithGroups(eventName: string, properties?: MixpanelProperties, groups?: MixpanelProperties): void; | Track events specific to a group of people. | function | no       | iOS,Android | no                |
-| setGroup(groupKey: string, groupID: MixpanelType): void; | Set the group that a user belongs to. | function | no       | iOS,Android | no                |
+| trackWithGroups(eventName: string, properties?: MixpanelProperties, groups?: MixpanelProperties): void; | Track events specific to a group of people. | function | no       | iOS,Android | yes                |
+| setGroup(groupKey: string, groupID: MixpanelType): void; | Set the group that a user belongs to. | function | no       | iOS,Android | yes                |
 | getGroup(groupKey: string, groupID: MixpanelType): MixpanelGroup; | Obtain a Group instance. | function | no       | iOS,Android | yes               |
-| addGroup(groupKey: string, groupID: MixpanelType): void; | Add a group. | function | no       | iOS,Android | no                |
-| removeGroup(groupKey: string, groupID: MixpanelType): void; | Remove a group. | function | no       | iOS,Android | no                |
-| deleteGroup(groupKey: string, groupID: MixpanelType): void; | Delete a group. | function | no       | iOS,Android | no                |
+| addGroup(groupKey: string, groupID: MixpanelType): void; | Add a group. | function | no       | iOS,Android | yes                |
+| removeGroup(groupKey: string, groupID: MixpanelType): void; | Remove a group. | function | no       | iOS,Android | yes                |
+| deleteGroup(groupKey: string, groupID: MixpanelType): void; | Delete a group. | function | no       | iOS,Android | yes                |
 | registerSuperProperties(properties: MixpanelProperties): void; | Register global properties that are common to all users.| function | no       | iOS,Android | yes               |
 | registerSuperPropertiesOnce(properties: MixpanelProperties): void; | Register global properties that are common to all users without overwriting existing properties.| function | no       | iOS,Android | yes               |
 | unregisterSuperProperty(propertyName: string): void; | Delete a specified registered global property. | function | no       | iOS,Android | yes               |
@@ -289,18 +289,19 @@ Verified in the following versions.
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| set(prop: string, to: MixpanelType): void; | Set a group's property. | function | no | iOS,Android | no |
-| setOnce(prop: string, to: MixpanelType): void; | Set a group's property without overwriting an existing value. | function | no | iOS,Android | no |
-| unset(prop: string): void; | Delete a group's property. | function | no | iOS,Android | no |
-| remove(name: string, value: MixpanelType): void; | Remove a specified value from a group's property. | function | no | iOS,Android | no |
-| union(name: string, value: MixpanelType): void; | Add a value to a group's property, merging the newly added data with the existing value | function | no | iOS,Android | no |
+| set(prop: string, to: MixpanelType): void; | Set a group's property. | function | no | iOS,Android | yes |
+| setOnce(prop: string, to: MixpanelType): void; | Set a group's property without overwriting an existing value. | function | no | iOS,Android | yes |
+| unset(prop: string): void; | Delete a group's property. | function | no | iOS,Android | yes |
+| remove(name: string, value: MixpanelType): void; | Remove a specified value from a group's property. | function | no | iOS,Android | yes |
+| union(name: string, value: MixpanelType): void; | Add a value to a group's property, merging the newly added data with the existing value | function | no | iOS,Android | yes |
 
 
 ## 5. Known Issues
 - [ ] Some interfaces have not been developed yet: [issue#5](https://github.com/react-native-oh-library/mixpanel-react-native/issues/5)
-- [ ] getGroup is currently unusable because the core functionality of Group has not yet been implemented: [issue#31](https://github.com/react-native-oh-library/mixpanel-react-native/issues/31)
 
 ## 6. Others
+
+- [ ] The Group module is a paid premium service in Mixpanel and requires separate activation before it can be used: [issue#32](https://github.com/react-native-oh-library/mixpanel-react-native/issues/32)
 
 ## 7. License
 

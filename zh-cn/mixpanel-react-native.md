@@ -252,12 +252,12 @@ ohpm install
 | alias(alias: string, distinctId: string): void; | 创建一个映射，将新的标识与用户的原始distinct_id关联起来 | function | no       | iOS,Android | yes               |
 | track(eventName: string, properties?: MixpanelProperties): void; | 发送事件 | function | yes      | iOS,Android | yes               |
 | getPeople(): People; | 获取People实例 | function | no       | iOS,Android | yes               |
-| trackWithGroups(eventName: string, properties?: MixpanelProperties, groups?: MixpanelProperties): void; | 追踪特定群体事件 | function | no       | iOS,Android | no                |
-| setGroup(groupKey: string, groupID: MixpanelType): void; | 设置用户所属的组 | function | no       | iOS,Android | no                |
+| trackWithGroups(eventName: string, properties?: MixpanelProperties, groups?: MixpanelProperties): void; | 追踪特定群体事件 | function | no       | iOS,Android | yes                |
+| setGroup(groupKey: string, groupID: MixpanelType): void; | 设置用户所属的组 | function | no       | iOS,Android | yes                |
 | getGroup(groupKey: string, groupID: MixpanelType): MixpanelGroup; | 获取Group实例 | function | no       | iOS,Android | yes               |
-| addGroup(groupKey: string, groupID: MixpanelType): void; | 添加组 | function | no       | iOS,Android | no                |
-| removeGroup(groupKey: string, groupID: MixpanelType): void; | 移除组 | function | no       | iOS,Android | no                |
-| deleteGroup(groupKey: string, groupID: MixpanelType): void; | 删除组 | function | no       | iOS,Android | no                |
+| addGroup(groupKey: string, groupID: MixpanelType): void; | 添加组 | function | no       | iOS,Android | yes                |
+| removeGroup(groupKey: string, groupID: MixpanelType): void; | 移除组 | function | no       | iOS,Android | yes                |
+| deleteGroup(groupKey: string, groupID: MixpanelType): void; | 删除组 | function | no       | iOS,Android | yes                |
 | registerSuperProperties(properties: MixpanelProperties): void; | 注册全局属性，这些属性通用于所有用户 | function | no       | iOS,Android | yes               |
 | registerSuperPropertiesOnce(properties: MixpanelProperties): void; | 注册全局属性，这些属性通用于所有用户，但不会覆盖已有的属性 | function | no       | iOS,Android | yes               |
 | unregisterSuperProperty(propertyName: string): void; | 删除指定的注册的全局属性 | function | no       | iOS,Android | yes               |
@@ -294,19 +294,20 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| set(prop: string, to: MixpanelType): void; | 设置组的属性 | function | no | iOS,Android | no |
-| setOnce(prop: string, to: MixpanelType): void; | 设置组的属性，但不会覆盖已有的属性 | function | no | iOS,Android | no |
-| unset(prop: string): void; | 删除组的属性 | function | no | iOS,Android | no |
-| remove(name: string, value: MixpanelType): void; | 删除组的属性的值，删除指定值 | function | no | iOS,Android | no |
-| union(name: string, value: MixpanelType): void; | 添加组的属性的值，将值合并到组属性中 | function | no | iOS,Android | no |
+| set(prop: string, to: MixpanelType): void; | 设置组的属性 | function | no | iOS,Android | yes |
+| setOnce(prop: string, to: MixpanelType): void; | 设置组的属性，但不会覆盖已有的属性 | function | no | iOS,Android | yes |
+| unset(prop: string): void; | 删除组的属性 | function | no | iOS,Android | yes |
+| remove(name: string, value: MixpanelType): void; | 删除组的属性的值，删除指定值 | function | no | iOS,Android | yes |
+| union(name: string, value: MixpanelType): void; | 添加组的属性的值，将值合并到组属性中 | function | no | iOS,Android | yes |
 
 
 ## 5. 遗留问题
-- [ ] 部分接口暂未开发：[issue#5](https://github.com/react-native-oh-library/mixpanel-react-native/issues/5)
+
 - [ ] init接口中useGzipCompression参数暂未支持：[issue#14](https://github.com/react-native-oh-library/mixpanel-react-native/issues/14)
-- [ ] getGroup因Group核心功能尚未实现，实际不可用：[issue#31](https://github.com/react-native-oh-library/mixpanel-react-native/issues/31)
 
 ## 6. 其他
+
+- [ ] Group模块为Mixpanel付费增值服务，需单独开通后才可使用：[issue#32](https://github.com/react-native-oh-library/mixpanel-react-native/issues/32)
 
 ## 7. 开源协议
 
