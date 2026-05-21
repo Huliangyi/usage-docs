@@ -1,4 +1,4 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-orientation</code> </h1>
@@ -12,23 +12,20 @@
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-orientation)
+This project is based on [react-native-orientation](https://github.com/yamill/react-native-orientation)
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: @react-native-ohos/react-native-orientation, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-orientation | ~3.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.82.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
+| @react-native-ohos/react-native-orientation | ~3.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.77.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
+| @react-native-ohos/react-native-orientation | ~3.1.4 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.72.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
+| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| 3.1.3-0.0.4@deprecated  | [@react-native-oh-tpl/react-native-orientation Releases(deprecated)](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72       |
-| 3.1.4             | [@react-native-ohos/react-native-orientation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases)   | 0.72       |
-| 3.2.0             | [@react-native-ohos/react-native-orientation Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases)   | 0.77       |
-
-For older versions not published on npm, please refer to the [Installation Guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
-
-
 
 <!-- tabs:start -->
 
@@ -46,7 +43,7 @@ yarn add @react-native-ohos/react-native-orientation
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+react-native-orientation is used as an example.
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
@@ -187,17 +184,14 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Use Codegen
+## 2. Link
 
-This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
-
-## Link
-
-|                                      | Is supported autolink | Supported RN Ve
-|--------------------------------------|------------------|------------|
-| ~3.2.0                               |  No              |  0.77     |
-| ~3.1.4                               |  Yes             |  0.72     |
-| <= 3.1.3-0.0.4@deprecated            |  No              |  0.72     |
+| | Is supported autolink | Supported RN Version |
+| - | - | - |
+| ~3.3.0 | Yes | 0.82 |
+| ~3.2.0 | No | 0.77 |
+| ~3.1.4 | Yes | 0.72 |
+| <= 3.1.3-0.0.4@deprecated | No | 0.72 |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -207,7 +201,7 @@ If the version you use supports Autolink and the project has been connected to A
 
 First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -218,7 +212,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
@@ -255,7 +249,7 @@ cd entry
 ohpm install --no-link
 ```
 
-### 3. Configuring CMakeLists and Introducing RNOrientationPackage
+### 2.3 Configuring CMakeLists and Introducing RNOrientationPackage
 
 > If you are using version <= 3.1.3-0.0.4, please skip this chapter.
 
@@ -306,7 +300,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4. Introducing RNOrientationPackage to ArkTS
+### 2.4 Introducing RNOrientationPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -323,7 +317,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-## Running
+### 2.5Running
 
 Click the `sync` button in the upper right corner.
 
@@ -336,9 +330,9 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
@@ -347,8 +341,9 @@ Verified in the following versions.
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
-## API
+## 4. API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -366,7 +361,7 @@ For details, see [react-native-orientation](https://github.com/yamill/react-nati
 | getOrientation         | Get the direction of the current device                                  | callback | No       | IOS/Android | yes               |
 | getSpecificOrientation | Obtains the direction of the current device                              | callback | No       | IOS/Android | yes               |
 
-## Events
+## 5. Events
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -381,8 +376,8 @@ For details, see [react-native-orientation](https://github.com/yamill/react-nati
 | removeOrientationListener         | Remove Listen Screen Orientation Change           | callback | No       | IOS/Android | yes               |
 | removeSpecificOrientationListener | Remove Monitor Screen Specific Orientation Change | callback | No       | IOS/Android | yes               |
 
-## Others
+## 6. Others
 
-## License
+## 7. License
 
 This project is licensed under [ISC License](https://github.com/yamill/react-native-orientation/blob/master/LICENSE.md).
