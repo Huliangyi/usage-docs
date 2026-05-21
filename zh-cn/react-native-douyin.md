@@ -132,6 +132,8 @@ yarn add @react-native-ohos/react-native-douyin-lib
 
 下面的代码展示了这个库的基本使用场景：
 
+> \[!WARNING] react-native-image-picker库的使用配置请参考 (https://gitcode.com/liangtao_949/usage-docs/blob/master/zh-cn/react-native-image-picker.md) 。
+
 > \[!WARNING] 使用时 import 的库名不变。
 
 ```tsx
@@ -139,77 +141,98 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   SafeAreaView,
   Alert,
-  ScrollView,
-  Platform,
   TextInput,
-  KeyboardAvoidingView,
 } from 'react-native';
 import Douyin from 'react-native-douyin-lib';
 
-import GalleryPicker from 'react-native-gallery-picker-lib';
+import { launchImageLibrary } from 'react-native-image-picker';
 
 const DouyinDemo = () => {
-  const [isInitialized, setIsInitialized] = useState(false);
-  const [logs, setLogs] = useState<string[]>([]);
-
   const [appKey, setAppKey] = useState('');
-  const [appLink, setAppLink] = useState('');
-  const [authScope, setAuthScope] = useState('user_info');
-  const [videoTitle, setVideoTitle] = useState('this is title');
-  const [videoShortTitle, setVideoShortTitle] = useState('this is shortTitle');
-
-  const addLog = (msg: string) => {
-    console.log(msg);
-    setLogs((prev) => [msg, ...prev].slice(0, 10)); //
-  };
 
   const handleInit = () => {
+    if (!appKey.trim()) {
+      Alert.alert('提示', '请输入 AppKey');
+      return;
+    }
     try {
       Douyin.init(appKey);
-      setIsInitialized(true);
-      addLog(`init success, AppKey: ${appKey}`);
-    } catch (error: any) {
-      addLog(`init failed: ${error?.message || String(error)}`);
+      Alert.alert('成功', '抖音 SDK 初始化完成');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      Alert.alert('错误', '初始化失败');
     }
   };
 
   const handleAuth = async () => {
     try {
-      const result = await Douyin.auth(authScope, 'random_state_123', appLink);
-      addLog(`auth success! : ${JSON.stringify(result)}`);
-    } catch (error: any) {
-      addLog(`auth failed: ${error?.message || String(error)}`);
+      const result = await Douyin.auth('user_info', 'random_state_123', 'https://open-client.douyin.com/open_source_demo/test');
+      Alert.alert('授权成功', JSON.stringify(result));
+    } catch (error: unknown) {
+      Alert.alert('授权失败', JSON.stringify(error));
     }
   };
 
   const handleShareVideo = async () => {
-     try {
-      const res = await GalleryPicker.picker('video');
-      const result = await Douyin.shareVideo({
-        videos:res, 
-        isPublish:true, 
-        title: videoTitle, 
-        shortTitle: videoShortTitle
-      });
-      addLog(`share success: ${JSON.stringify(result)}`);
-    } catch (error: any) {
-      addLog(`share failed: ${error?.message || String(error)}`);
-    } 
+    launchImageLibrary({ mediaType: 'video', selectionLimit: 5 }, async (data) => {
+      if (data.errorCode) {
+        return;
+      }
+      if (data.assets?.length) {
+        try {
+          const originalPaths = data.assets
+            .map(asset => asset.uri?.replace(/^file:\/\/\//, ''))
+            .filter((path): path is string => path !== undefined);
+          const result = await Douyin.shareVideo({
+            videos: originalPaths,
+            isPublish: true,
+            title: 'this is title',
+            shortTitle: 'this is shortTitle',
+          });
+          Alert.alert('分享成功', result);
+        } catch (error: unknown) {
+          Alert.alert('分享失败', JSON.stringify(error));
+        }
+      }
+    });
   };
 
-  
-  const handleCheckAppInstalled = async () => {
-    try {
-      const result = await Douyin.isAppInstalled();
-      addLog(`check result: ${JSON.stringify(result)}`);
-    } catch (error: any) {
-      addLog(`check failed: ${error?.message || String(error)}`);
-    }
-  };
+  return (
+    <SafeAreaView style={{ flex: 1 }}>
+      <View style={{ padding: 20 }}>
+        <TextInput
+          style={{ borderWidth: 1, height: 40, paddingHorizontal: 8, marginBottom: 12 }}
+          value={appKey}
+          onChangeText={setAppKey}
+          placeholder="请输入 AppKey"
+        />
+
+        <TouchableOpacity
+          style={{ backgroundColor: '#007AFF', padding: 14, borderRadius: 8, marginBottom: 8 }}
+          onPress={handleInit}
+        >
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>1. 初始化 (init)</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{ backgroundColor: '#FE2C55', padding: 14, borderRadius: 8, marginBottom: 8 }}
+          onPress={handleAuth}
+        >
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>2. 授权登录 (auth)</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{ backgroundColor: '#25D366', padding: 14, borderRadius: 8 }}
+          onPress={handleShareVideo}
+        >
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>3. 分享视频 (shareVideo)</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
 };
 
 export const displayName = "DouyinDemo";
@@ -221,7 +244,7 @@ export const description = "React Native douyin";
 export const examples = [
   {
     title: "react-native-douyin",
-    render: function (): any {
+    render: function (): JSX.Element {
       return <DouyinDemo/>;
     },
   },
