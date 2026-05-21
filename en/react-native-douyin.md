@@ -132,7 +132,7 @@ yarn add @react-native-ohos/react-native-douyin-lib
 
 The following code shows the basic use scenario of the repository:
 
-> \[!WARNING] react-native-gallery-picker-lib库的使用配置请参考 (https://gitcode.com/liangtao_949/react-native-gallery-picker-lib/blob/main/README.md) 。
+> \[!WARNING] react-native-image-picker库的使用配置请参考 (https://gitcode.com/liangtao_949/usage-docs/blob/master/en/react-native-image-picker.md) 。
 
 > \[!WARNING] The name of the imported repository remains unchanged.
 
@@ -141,91 +141,99 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   SafeAreaView,
   Alert,
+  TextInput,
 } from 'react-native';
 import Douyin from 'react-native-douyin-lib';
-import GalleryPicker from 'react-native-gallery-picker-lib';
+
+import { launchImageLibrary } from 'react-native-image-picker';
 
 const DouyinDemo = () => {
+  const [appKey, setAppKey] = useState('');
 
   const handleInit = () => {
+    if (!appKey.trim()) {
+      Alert.alert('提示', '请输入 AppKey');
+      return;
+    }
     try {
-      Douyin.init('your_app_key_here');
+      Douyin.init(appKey);
       Alert.alert('成功', '抖音 SDK 初始化完成');
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
-      Alert.alert('错误', '初始化失败: ' + message);
+      Alert.alert('错误', '初始化失败');
+    }
+  };
+
+  const handleAuth = async () => {
+    try {
+      const result = await Douyin.auth('user_info', 'random_state_123', 'https://open-client.douyin.com/open_source_demo/test');
+      Alert.alert('授权成功', JSON.stringify(result));
+    } catch (error: unknown) {
+      Alert.alert('授权失败', JSON.stringify(error));
     }
   };
 
   const handleShareVideo = async () => {
-    try {
-      const res = await GalleryPicker.picker('video');
-      const result = await Douyin.shareVideo({
-        videos: res,
-        isPublish: true,
-        title: 'this is title',
-        shortTitle: 'this is shortTitle',
-      });
-      Alert.alert('分享成功', result);
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
-      Alert.alert('分享失败', message);
-    }
+    launchImageLibrary({ mediaType: 'video', selectionLimit: 5 }, async (data) => {
+      if (data.errorCode) {
+        return;
+      }
+      if (data.assets?.length) {
+        try {
+          const originalPaths = data.assets
+            .map(asset => asset.uri?.replace(/^file:\/\/\//, ''))
+            .filter((path): path is string => path !== undefined);
+          const result = await Douyin.shareVideo({
+            videos: originalPaths,
+            isPublish: true,
+            title: 'this is title',
+            shortTitle: 'this is shortTitle',
+          });
+          Alert.alert('分享成功', result);
+        } catch (error: unknown) {
+          Alert.alert('分享失败', JSON.stringify(error));
+        }
+      }
+    });
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>抖音 SDK 功能演示</Text>
-      <View style={styles.btnContainer}>
+    <SafeAreaView style={{ flex: 1 }}>
+      <View style={{ padding: 20 }}>
+        <TextInput
+          style={{ borderWidth: 1, height: 40, paddingHorizontal: 8, marginBottom: 12 }}
+          value={appKey}
+          onChangeText={setAppKey}
+          placeholder="请输入 AppKey"
+        />
+
         <TouchableOpacity
-          style={[styles.btn, { backgroundColor: '#007AFF' }]}
+          style={{ backgroundColor: '#007AFF', padding: 14, borderRadius: 8, marginBottom: 8 }}
           onPress={handleInit}
         >
-          <Text style={styles.btnText}>初始化 (init)</Text>
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>1. 初始化 (init)</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.btn, { backgroundColor: '#25D366' }]}
+          style={{ backgroundColor: '#FE2C55', padding: 14, borderRadius: 8, marginBottom: 8 }}
+          onPress={handleAuth}
+        >
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>2. 授权登录 (auth)</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={{ backgroundColor: '#25D366', padding: 14, borderRadius: 8 }}
           onPress={handleShareVideo}
         >
-          <Text style={styles.btnText}>分享视频 (shareVideo)</Text>
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>3. 分享视频 (shareVideo)</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F5F7',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginVertical: 20,
-    color: '#333',
-  },
-  btnContainer: {
-    paddingHorizontal: 20,
-    gap: 12,
-  },
-  btn: {
-    paddingVertical: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  btnText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-});
 
 export const displayName = "DouyinDemo";
 export const framework = "React";
@@ -243,6 +251,7 @@ export const examples = [
 ];
 
 export default DouyinDemo;
+
 ```
 
 ## 2.Link
