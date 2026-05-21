@@ -454,7 +454,7 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 | check                      | 检查单个权限        | Function          | no      | iOS,Android | yes                                                              |
 | checkNotifications         | 检查通知权限        | Function          | no      | iOS,Android | yes                                                              |
 | openSettings               | 打开设置页         | Function          | no      | iOS,Android | yes   (该方法72无参，77及82支持传递参数'type'，如传入'notifications'会打开消息通知设置页面)  |
-| request                    | 设置单个权限        | Function          | no      | iOS,Android | yes                                                              |
+| request                    | 设置单个权限        | Function          | no      | iOS,Android | yes  (rationale?参数鸿蒙不支持)                                         |
 | requestNotifications       | 设置通知权限        | Function          | no      | iOS,Android | yes                                                              |
 | checkMultiple              | 检查多个权限        | Function          | no      | Android     | yes                                                              |
 | requestMultiple            | 设置多个权限        | Function          | no      | Android     | yes                                                              |
@@ -463,6 +463,7 @@ ohos.permission.LOCATION_IN_BACKGROUND 允许应用在后台运行时获取设�
 | openPhotoPicker            | 打开图片选择        | Function          | no      | iOS         | yes( iOS 需要在`PhotoLibrary`权限为`limited`才能调用，HarmonyOS不需要任何权限直接调用) |
 | canUseFullScreenIntent     | 检查全屏通知功能是否可用  | Function          | no      | Android     | no                                                               
 | requestPermissionOnSetting | 设置单个权限,支持二次弹窗 | Function          | no      | HarmonyOS   | yes                                                              |
+| canScheduleExactAlarms |  能否设置精确闹钟 | Function          | no      | Android   | no                                                               |
 
 ####  Permissions statuses  权限状态
 权限checks和request会被解析为以下状态之一：
