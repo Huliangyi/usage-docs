@@ -69,7 +69,7 @@ interface DirOpt {
   selected: boolean;
 }
 
-export default function RNPrint(): JSX.Element {
+export default function RNPrintDemo(): JSX.Element {
   const [pickResult, setPickResult] = useState('');
   const [allowMultiSelection, setAllowMultiSelection] = useState(true);
   const [fileTypes, setFileTypes] = useState<string[]>([]);
