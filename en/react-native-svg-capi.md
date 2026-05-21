@@ -676,8 +676,9 @@ Support status of Common props component Properties on the HarmonyOS side
 - [ ] Text, TSpan: Properties `rotate`, `fontFamily`, `wordSpacing` **Not implemented**
 - [ ] Xml: The `err` property from the community library `react-native-svg/src/ReactNativeSVG` is referenced but not exposed externally **Not implemented**[#2845](https://github.com/software-mansion/react-native-svg/pull/2845)
 
-
 ## 7.Others
+
+1. The issue of abnormal stroke display and thickened lines was introduced in version **@react-native-ohos/react-native-svg@15.0.2‑rc.9** during iteration. This problem has been fixed in version **@react-native-ohos/react-native-svg@15.0.3**. It is recommended to use the latest stable version to avoid this issue. 
 
 ## 8.License
 
