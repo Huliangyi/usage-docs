@@ -50,11 +50,8 @@ yarn add @react-native-ohos/react-native-print
 > [!TIP] 本示例依赖 react-native-document-picker 库，参照[@react-native-ohos/react-native-document-picker 文档](/react-native-document-picker.md)进行引入。
 
 ```js
-import React, {useState} from 'react';
-import {
-  ScrollView,
-  Button,
-} from 'react-native';
+import React from 'react';
+import {Button} from 'react-native';
 import {
   pick,
   DocumentPickerOptions,
@@ -69,14 +66,13 @@ interface DirOpt {
   selected: boolean;
 }
 
-export default function RNPrint(): JSX.Element {
-  const [pickResult, setPickResult] = useState('');
-  const [allowMultiSelection, setAllowMultiSelection] = useState(true);
-  const [fileTypes, setFileTypes] = useState<string[]>([]);
-  const [dirUi, setDirui] = useState<Array<DirOpt>>([
+export default function PrintTest(): JSX.Element {
+  const allowMultiSelection = true;
+  const fileTypes: string[] = [];
+  const dirUi: Array<DirOpt> = [
     {label: 'documentDirectory', selected: false},
     {label: 'cachesDirectory', selected: false},
-  ]);
+  ];
   const copyTo = dirUi.find(d => d.selected)?.label;
   const pickOpt: DocumentPickerOptions<'harmony'> = {
     allowMultiSelection,
@@ -90,26 +86,31 @@ export default function RNPrint(): JSX.Element {
   }
   const pickFile = async () => {
     try {
-      const res = await pick(pickOpt);
-      setPickResult(JSON.stringify(res));
-      return res;
+      return await pick(pickOpt);
     } catch (err) {
       console.log(err);
       console.log('isCancel: ' + isCancel(err));
+      return undefined;
     }
   };
 
   return (
-        <Button
-         title="本地url打印"
-         onPress={async () => {
-            const res = await pickFile();
-            RNPrint.print({
-                filePath: res[0].uri,
-                jobName: 'huawei',
-            });
-            }}
-        />
+    <Button
+      title="本地url打印"
+      onPress={async () => {
+        const res = await pickFile();
+        const filePath = res?.[0]?.uri;
+
+        if (!filePath) {
+          return;
+        }
+
+        await RNPrint.print({
+          filePath,
+          jobName: 'huawei',
+        });
+      }}
+    />
   );
 }
 
