@@ -1,4 +1,4 @@
-Template version: v0.4.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-charts-wrapper</code> </h1>

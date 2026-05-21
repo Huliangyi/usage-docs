@@ -1,4 +1,4 @@
-模板版本：v0.4.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-charts-wrapper</code> </h1>
