@@ -50,11 +50,8 @@ The following code shows the basic use scenario of the repository:
 > [!TIP] This example depends on the react-native-document-picker library. For details, see [@react-native-ohos/react-native-document-picker document](/react-native-document-picker.md).
 
 ```js
-import React, {useState} from 'react';
-import {
-  ScrollView,
-  Button,
-} from 'react-native';
+import React from 'react';
+import {Button} from 'react-native';
 import {
   pick,
   DocumentPickerOptions,
@@ -69,14 +66,13 @@ interface DirOpt {
   selected: boolean;
 }
 
-export default function RNPrint(): JSX.Element {
-  const [pickResult, setPickResult] = useState('');
-  const [allowMultiSelection, setAllowMultiSelection] = useState(true);
-  const [fileTypes, setFileTypes] = useState<string[]>([]);
-  const [dirUi, setDirui] = useState<Array<DirOpt>>([
+export default function PrintTest(): JSX.Element {
+  const allowMultiSelection = true;
+  const fileTypes: string[] = [];
+  const dirUi: Array<DirOpt> = [
     {label: 'documentDirectory', selected: false},
     {label: 'cachesDirectory', selected: false},
-  ]);
+  ];
   const copyTo = dirUi.find(d => d.selected)?.label;
   const pickOpt: DocumentPickerOptions<'harmony'> = {
     allowMultiSelection,
@@ -90,26 +86,31 @@ export default function RNPrint(): JSX.Element {
   }
   const pickFile = async () => {
     try {
-      const res = await pick(pickOpt);
-      setPickResult(JSON.stringify(res));
-      return res;
+      return await pick(pickOpt);
     } catch (err) {
       console.log(err);
       console.log('isCancel: ' + isCancel(err));
+      return undefined;
     }
   };
 
   return (
-        <Button
-         title="local url printing"
-         onPress={async () => {
-            const res = await pickFile();
-            RNPrint.print({
-                filePath: res[0].uri,
-                jobName: 'huawei',
-            });
-            }}
-        />
+    <Button
+      title="local url printin"
+      onPress={async () => {
+        const res = await pickFile();
+        const filePath = res?.[0]?.uri;
+
+        if (!filePath) {
+          return;
+        }
+
+        await RNPrint.print({
+          filePath,
+          jobName: 'Test',
+        });
+      }}
+    />
   );
 }
 
