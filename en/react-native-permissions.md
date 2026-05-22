@@ -444,7 +444,7 @@ The permission is granted to the application if the user selects **Always allow*
 | check                   | Checks a single permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
 | checkNotifications      | Checks the notification permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
 | openSettings            | Opens the settings page.            | Function | no       | iOS, Android| yes  (72 no parameters, 77 and 82 support passing the parameter 'type'. For example, passing 'notifications' will open the msg notification settings.)           |
-| request                 | Sets a single permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
+| request                 | Sets a single permission.          | Function | no       | iOS, Android| yes   partial support(rationale? params not support)                                                                                                                                          |
 | requestNotifications    | Set the notification permission.          | Function | no       | iOS, Android| yes                                                                                                                                                              |
 | checkMultiple           | Checks multiple permissions.          | Function | no       | Android     | yes                                                                                                                                                              |
 | requestMultiple         | Sets multiple permissions.          | Function | no       | Android     | yes                                                                                                                                                              |
@@ -454,7 +454,7 @@ The permission is granted to the application if the user selects **Always allow*
 | canUseFullScreenIntent  | Check if the full-screen notification feature is available   | Function          | no      | Android     | no                                                                                                                                                               
 | requestPermission         | Sets a single permission.   | Function          | no      | iOS,Android | yes (when refused ,support apply again，on ios，android the effect is equal in request)                                                                            |
 | requestMultiplePermission | Sets multiple permissions.   | Function          | no      | iOS,Android | yes (when refused ,support apply again，on ios，android the effect is equal in requestMultiple)                                                                    
-
+| canScheduleExactAlarms    | Set exact alams.                                           | Function | no       |  Android| no                                                                                                                                                               |
 #### Permissions statuses
 
 Permission checks and requests resolve into one of these statuses:
