@@ -349,7 +349,7 @@ ohpm install
 | configure | 初始化配置     | function | no       | Android | yes               |
 | deleteLogFiles | 删除所有日志     | function | no       | Android | yes               |
 | getLogFilePaths | 返回所有日志路径     | function | no       | Android | yes               |
-| setLogToFile | 启用或禁用讲日志打印到文件     | function | no       | Android | yes               |
+| setLogToFile | 启用或禁用将日志打印到文件     | function | no       | Android | yes               |
 | debug | 封装TurboLogger.debug     | function | no       | Android | yes               |
 | error | 封装TurboLogger.error     | function | no       | Android | yes               |
 | warn | 封装TurboLogger.warn     | function | no       | Android | yes               |
