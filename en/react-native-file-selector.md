@@ -1,30 +1,21 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-file-selector</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/prscX/react-native-file-selector">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/prscX/react-native-file-selector/blob/master/README.md">
-        <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License" />
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-file-selector)
+This project is based on [react-native-file-selector](https://github.com/prscX/react-native-file-selector).
 
-## Installation and Usage
+This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-file-selector`, The version correspondence details are as follows:
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-file-selector | ~1.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases) | 0.82.* | Yes | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-selector) | 
+| @react-native-ohos/react-native-file-selector | ~1.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases) | 0.77.* | No | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-selector) | 
+| @react-native-ohos/react-native-file-selector | ~1.0.3    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases) | 0.72.* | Yes | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-file-selector) | 
+| @react-native-oh-tpl/react-native-file-selector | <= 1.0.2-0.0.3@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-selector/releases) | 0.72.* | No | API12+ | 1.0.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-file-selector) | 
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-|<= 1.0.2-0.0.3@deprecated | [@react-native-oh-tpl/react-native-file-selector Releases(deprecated)](https://github.com/react-native-oh-library/react-native-file-selector/releases) | 0.72       |
-| 1.0.3 | [@react-native-ohos/react-native-file-selector Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases)                        | 0.72       |
-| 1.1.0 | [@react-native-ohos/react-native-file-selector Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-file-selector/releases)                        | 0.77       |
-
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -39,7 +30,6 @@ npm install @react-native-ohos/react-native-file-selector
 ```bash
 yarn add @react-native-ohos/react-native-file-selector
 ```
-
 
 The following code shows the basic use scenario of the repository:
 
@@ -61,56 +51,62 @@ export default App;
 
 ## Use Codegen
 
-
 This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
-## Link
+## 2. Link
 
-|                                      | Is supported autolink | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~1.1.0                               |  No                   |  0.77                |
-| ~1.0.3                               |  Yes                  |  0.72                |
-| <= 1.0.2-0.0.3@deprecated            |  No                   |  0.72                |
+|                                      | Supported Autolink | Supported RN Version |
+|--------------------------------------|------------------|-----------|
+| ~1.2.0                               |  Yes             |  0.82    |
+| ~1.1.0                               |  No              |  0.77     |
+| ~1.0.3                               |  Yes             |  0.72     |
+| <= 1.0.2-0.0.3@deprecated            |  No              |  0.72     |
 
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
+If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+
 <details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
+  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
 
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1.Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1 Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "file:./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2.Introducing Native Code
+### 2.2 Introducing Native Code
 
 Currently, two methods are available:
 
-1. (Recommended) Use the HAR file.
-2. Directly link to the source code.
+- Use the HAR file.
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
-> [!TIP] The HAR file is stored in the harmony directory in the installation path of the third-party library.
+> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
-Open entry/oh-package.json5 file and add the following dependencies:
+Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony" : "file:../react_native_openharmony",
     "@react-native-ohos/react-native-file-selector": "file:../../node_modules/@react-native-ohos/react-native-file-selector/harmony/file_selector.har"
   }
 ```
-Click the sync button in the upper right corner.
+
+Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
@@ -121,66 +117,20 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see[Directly Linking Source Code](/link-source-code.md)
+> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-
-### 3.Introducing RNFileSelectorPackage Package to ArkTS
-
-Open the entry/src/main/ets/RNPackagesFactory.ts file and add the following code:
-
-```diff
-  ...
-import type {RNPackageContext, RNPackage} from '@rnoh/react-native-openharmony/ts';
-+import {RNFileSelectorPackage}  from '@react-native-ohos/react-native-file-selector/ts';
-
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-+    new RNFileSelectorPackage(ctx)
-  ];
-}
-```
-
-### 4.Configuring CMakeLists and Introducing FileSelectorPackage
-
-> If you are using version <= 1.0.2-0.0.3, please skip this chapter.
+### 2.3 Configuring CMakeLists and Introducing FileSelectorPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
 # RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-file-selector/src/main/cpp" ./file-selector)
-
-
 # RNOH_END: manual_package_linking_1
 
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
 # RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_file_selector)
 # RNOH_END: manual_package_linking_2
 ```
@@ -190,7 +140,6 @@ Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
 ```diff
 #include "RNOH/PackageProvider.h"
 #include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
 + #include "FileSelectorPackage.h"
 
 using namespace rnoh;
@@ -198,16 +147,30 @@ using namespace rnoh;
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
         std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
 +       std::make_shared<FileSelectorPackage>(ctx),
     };
 }
 ```
+
+### 2.5 Introducing RNFileSelectorPackage to ArkTS
+
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+```diff
+  ...
++ import {RNFileSelectorPackage}  from '@react-native-ohos/react-native-file-selector/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
++   new RNFileSelectorPackage(ctx)
+  ];
+}
+```
 </details>
 
-## Running
+### 2.6 Running
 
-Click the sync button in the upper right corner.
+Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
@@ -218,21 +181,24 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1 Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+This document is verified based on the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.328 SP26;
 
-## Properties
+## 4. Properties
 
- FileSelector
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+FileSelector
 
 | Name              | Description                                                  | Type   | Required | Platform    | HarmonyOS Support |
 | :---------------- | ------------------------------------------------------------ | ------ | -------- | ----------- | ----------------- |
@@ -245,11 +211,11 @@ Verified in the following versions.
 | hiddenFiles       | If true it shows hidden files as well                        | bool   | no       | Android     | no                |
 | filterDirectories | Filter should be applied on directories or not               | bool   | no       | Android     | no                |
 
-## API
+## 5. APIs
 
-> [!tip] The Platform column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-> [!tip] If the value of HarmonyOS Support is yes, it means that the HarmonyOS platform supports this property; no means the opposite; partially means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 | Name | Description            | Type     | Required | Platform | HarmonyOS Support |
 | ---- | ---------------------- | -------- | -------- | -------- | ----------------- |
@@ -272,8 +238,7 @@ Show(filter?: string, path?: string, onDone?: func, onCancel?: func, title?: str
 | hiddenFiles       | If true it shows hidden files as well                        | bool   | no       | Android     | no                |
 | filterDirectories | Filter should be applied on directories or not               | bool   | no       | Android     | no                |
 
-## Known Issues
-
+## 6. Known Issues
 
 - [ ] FileSelector title: Harmony issue: [issue#4](https://github.com/react-native-oh-library/react-native-file-selector/issues/4)
 - [ ] FileSelector closeMenu: Harmony issue: [issue#5](https://github.com/react-native-oh-library/react-native-file-selector/issues/5)
@@ -285,8 +250,8 @@ Show(filter?: string, path?: string, onDone?: func, onCancel?: func, title?: str
 - [ ] Show hiddenFiles: Harmony issue: [issue#6](https://github.com/react-native-oh-library/react-native-file-selector/issues/6)
 - [ ] Show filterDirectories: Harmony issue: [issue#7](https://github.com/react-native-oh-library/react-native-file-selector/issues/7)
 
-## Others
+## 7. Others
 
-## License
+## 8. License
 
 This project is licensed under [Apache License 2.0](https://github.com/prscX/react-native-file-selector/blob/master/LICENSE).
