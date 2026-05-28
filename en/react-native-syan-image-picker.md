@@ -590,7 +590,7 @@ Verified successfully in the following versions:
 | enableBase64                    | Whether to return Base64 encoding. Disabled by default.                              | boolean |   yes    | iOS/Android |        yes        |
 | videoCount                      | Number of selected videos.                                              | number  |   yes    | iOS/Android |        yes        |
 | allowPickingMultipleVideo       | Whether to allow selecting multiple videos.                                            | boolean |   yes    | iOS/Android |        yes        |
-| isRecordSelected                | Whether a photo is selected.                                                | bool    |   yes    | iOS/Android |        yes        |
+| isRecordSelected                | Whether a photo is selected.                                                | bool    |   yes    | iOS/Android |        no        |
 | CropW                           | Cropping width. The default value is 60% of the screen width.                                   | number  |   yes    | iOS/Android |        yes        |
 | CropH                           | Cropping height. The default value is 60% of the screen height.                                   | number  |   yes    | iOS/Android |        yes        |
 | isGif                           | Whether to allow selecting GIFs. The default value is **false** and no callback for GIF data is provided.                 | boolean |   yes    | iOS/Android |        no         |
