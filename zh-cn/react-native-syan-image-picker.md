@@ -590,7 +590,7 @@ ohpm install
 | enableBase64                    | 是否返回base64编码，默认不返回                               | boolean |   yes    | iOS/Android |        yes        |
 | videoCount                      | 选择的视频个数                                               | number  |   yes    | iOS/Android |        yes        |
 | allowPickingMultipleVideo       | 允许选择多个视频                                             | boolean |   yes    | iOS/Android |        yes        |
-| isRecordSelected                | 是否已选图片                                                 | bool    |   yes    | iOS/Android |        yes         |
+| isRecordSelected                | 是否已选图片                                                 | bool    |   yes    | iOS/Android |        no         |
 | CropW                           | 裁剪宽度，默认屏幕宽度60%                                    | number  |   yes    | iOS/Android |        yes         |
 | CropH                           | 裁剪高度，默认屏幕宽度60%                                    | number  |   yes    | iOS/Android |        yes         |
 | isGif                           | 是否允许选择GIF，默认false，暂无回调GIF数据                  | boolean |   yes    | iOS/Android |        no         |
