@@ -16,7 +16,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 
 ## 1. Installation and Usage
 
-在harmony/entry/src/main/module.json5 中配置Schemes
+configure Schemes in harmony/entry/src/main/module.json5
 ```
 "querySchemes": [
   "snssdk1128",
@@ -24,7 +24,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 ]
 ```
 
-在harmony/entry/src/main/module.json5 中配置关联的网址域名
+configure the associated website domain in harmony/entry/src/main/module.json5
 ```
 {
   "module": {
@@ -34,7 +34,7 @@ This third-party library has been migrated to Gitcode and is now available for d
         "srcEntry": "./ets/entryability/EntryAbility.ets",
         "icon": "$media:icon",
         "label": "$string:EntryAbility_label",
-        // 请将exported配置为true；如果exported为false，仅具有权限的系统应用能够拉起该应用，否则无法拉起应用
+        // set "exported" to true; if "exported" is false, only system apps with permissions can launch the app, otherwise the app cannot be launched
         "exported": true,
         "startWindowIcon": "$media:icon",
         "startWindowBackground": "$color:start_window_background",
@@ -44,31 +44,31 @@ This third-party library has been migrated to Gitcode and is now available for d
               "entity.system.home"
             ],
             "actions": [
-              // 从5.1.1(19)开始，须配置为"ohos.want.action.home"。对于5.1.0(18)及之前版本，请配置为"action.system.home"。
+              // starting from 5.1.1 (19), it must be configured as "ohos.want.action.home". For versions 5.1.0 (18) and earlier, please configure it as "action.system.home".
               "ohos.want.action.home"
             ]
           },
           {
             "entities": [
-              // entities必须包含"entity.system.browsable"
+              // entities must contain 'entity.system.browseable'
               "entity.system.browsable"
             ],
             "actions": [
-              // actions必须包含"ohos.want.action.viewData"
+              // actions must include 'ohos.want.action.viewData'
               "ohos.want.action.viewData"
             ],
             "uris": [
               {
-                // scheme须配置为https
+                // scheme must be configured as https
                 "scheme": "https",
-                // host须配置为关联的网址域名
+                // host must be configured as an associated URL domain name
                 "host": "www.example.com",
-                // path可选，表示域名服务器上的目录或文件路径，例如www.example.com/path1中的path1
-                // 如果应用只能处理部分特定的path，则此处应该配置应用所支持的path，避免出现应用不能处理的path链接也被引流到应用中的问题
+                // path is optional, indicating the directory or file path on the domain name server, such as path1 in www.example.com/path1
+                // If the application can only handle some specific paths, the paths supported by the application should be configured here to avoid the problem of path links that the application cannot handle being diverted to the application
                 "path": "path1"
               }
             ],
-            // domainVerify须设置为true
+            // domainVerify must be set to true
            "domainVerify": true
           }
         ]
@@ -78,15 +78,15 @@ This third-party library has been migrated to Gitcode and is now available for d
 }
 ```
 
-网址域名申请请参考: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/app-linking-startupapp
+website domain name application please refer to: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/app-linking-startupapp
 
-在harmony目录下的 .ohpmrc 文件（如果没有请新建）中的 registry 字段增加 [http://artifact.bytedance.com/repository/byted-ohpm/]
+add the registry field to the. ohpmrc file in the Harmony directory (if not available, please create a new one)[ http://artifact.bytedance.com/repository/byted-ohpm/ ]
 
 ```json
 registry=https://ohpm.byted.org/repos/ohpm/,http://artifact.bytedance.com/repository/byted-ohpm/
 ```
 
-在harmony/entry/oh-package.json5 中添加如下依赖。
+add the following dependencies in Harry/entry/oh-package.json5.
 
 ```json
 "dependencies": {
@@ -94,19 +94,16 @@ registry=https://ohpm.byted.org/repos/ohpm/,http://artifact.bytedance.com/reposi
   }
 ```
 
-在harmony/entry/src/main/ets/entryability/EntryAbility.ets 设置接受回调的 UIAbility 的 onCreate 和 onNewWant 方法中，调用 doResult 方法处理回调数据。
-
+In the onCreate and onNewWant methods of Harmony/entry/src/main/ets/entryability/EntryAbility.ets, which set the UIAbility to accept callbacks, call the doResult method to process the callback data.
 ```
 import { doResult } from '@react-native-ohos/react-native-douyin-lib';
 export default class EntryAbility extends RNAbility {
   onCreate(want: Want) {
     super.onCreate(want)
-    //调用doResult方法
     doResult(this.context, want)
   }
 
   onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
-   //调用doResult方法
     doResult(this.context, want)
   }
 }
@@ -132,7 +129,7 @@ yarn add @react-native-ohos/react-native-douyin-lib
 
 The following code shows the basic use scenario of the repository:
 
-> \[!WARNING] react-native-image-picker库的使用配置请参考 (https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-image-picker.md) 。
+> \[!WARNING] please refer to the configuration for using the react native image picker library（ https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/react-native-image-picker.md ）.
 
 > \[!WARNING] The name of the imported repository remains unchanged.
 
@@ -155,24 +152,24 @@ const DouyinDemo = () => {
 
   const handleInit = () => {
     if (!appKey.trim()) {
-      Alert.alert('提示', '请输入 AppKey');
+      Alert.alert('warning', 'please input AppKey');
       return;
     }
     try {
       Douyin.init(appKey);
-      Alert.alert('成功', '抖音 SDK 初始化完成');
+      Alert.alert('success', 'douyin SDK initialization completed');
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
-      Alert.alert('错误', '初始化失败');
+      Alert.alert('error', 'initialization failed');
     }
   };
 
   const handleAuth = async () => {
     try {
       const result = await Douyin.auth('user_info', 'random_state_123', 'https://open-client.douyin.com/open_source_demo/test');
-      Alert.alert('授权成功', JSON.stringify(result));
+      Alert.alert('auth success', JSON.stringify(result));
     } catch (error: unknown) {
-      Alert.alert('授权失败', JSON.stringify(error));
+      Alert.alert('auth failed', JSON.stringify(error));
     }
   };
 
@@ -192,9 +189,9 @@ const DouyinDemo = () => {
             title: 'this is title',
             shortTitle: 'this is shortTitle',
           });
-          Alert.alert('分享成功', result);
+          Alert.alert('share successs', result);
         } catch (error: unknown) {
-          Alert.alert('分享失败', JSON.stringify(error));
+          Alert.alert('share failed', JSON.stringify(error));
         }
       }
     });
@@ -207,28 +204,28 @@ const DouyinDemo = () => {
           style={{ borderWidth: 1, height: 40, paddingHorizontal: 8, marginBottom: 12 }}
           value={appKey}
           onChangeText={setAppKey}
-          placeholder="请输入 AppKey"
+          placeholder="please input AppKey"
         />
 
         <TouchableOpacity
           style={{ backgroundColor: '#007AFF', padding: 14, borderRadius: 8, marginBottom: 8 }}
           onPress={handleInit}
         >
-          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>1. 初始化 (init)</Text>
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>1. initialization  (init)</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={{ backgroundColor: '#FE2C55', padding: 14, borderRadius: 8, marginBottom: 8 }}
           onPress={handleAuth}
         >
-          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>2. 授权登录 (auth)</Text>
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>2. Authorized login (auth)</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={{ backgroundColor: '#25D366', padding: 14, borderRadius: 8 }}
           onPress={handleShareVideo}
         >
-          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>3. 分享视频 (shareVideo)</Text>
+          <Text style={{ color: '#FFF', textAlign: 'center', fontSize: 16 }}>3. ShareVideo (shareVideo)</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -403,21 +400,21 @@ Verified in the following versions.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **not supported** means the opposite; **partial support** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                                   | Description                                            | Type     | Required | Platform | HarmonyOS Support |
-| -------------------------------------- | ------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| init                              | 初始化sdk      | Function | no       | All      | yes               |
-| auth                               | 获取抖音授权      | Function | no       | All  | yes               |
-| shareVideo                                | 分享视频到抖音     | Function | no       | All  | yes               |
-| isAppInstalled                          | 判断抖音是否安装    | Function | no       | All  | yes               |
+| Name                                   | Description                       | Type     | Required | Platform | HarmonyOS Support |
+| -------------------------------------- |-----------------------------------| -------- | -------- | -------- | ----------------- |
+| init                              | initialize the SDK                | Function | no       | All      | yes               |
+| auth                               | get douyin authorization          | Function | no       | All  | yes               |
+| shareVideo                                | share video to Tiktok             | Function | no       | All  | yes               |
+| isAppInstalled                          | judge whether Tiktok is installed | Function | no       | All  | yes               |
 
 ## 5. Known Issues
 
 ## 6. Others
 
-> [!注意事项] 当前只支持分享视频，不支持分享图文。
+> [!WARNING] currently only supports sharing videos, not images and text.
 
-> [!注意事项] shareVideo接口的isPublish当前不支持。
+> [!WARNING] the isPublish property of the shareVideo interface is currently not supported.
 
 ## 7. License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/wiseqingyang/react-native-douyin/blob/master/LICENSE).
+This project is licensed under [The MIT License (MIT)](https://github.com/wiseqingyang/react-native-douyin/blob/main/package.json).
