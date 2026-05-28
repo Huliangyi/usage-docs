@@ -417,4 +417,4 @@ ohpm install
 
 ## 7. 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/wiseqingyang/react-native-douyin) ，请自由地享受和参与开源。
+本项目基于 [The MIT License (MIT)](https://github.com/wiseqingyang/react-native-douyin/blob/main/package.json) ，请自由地享受和参与开源。
