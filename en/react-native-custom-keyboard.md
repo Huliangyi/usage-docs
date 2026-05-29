@@ -321,9 +321,9 @@ This document is verified based on the following versions:
 
 > [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
 
-1. version >=1.0.4 for 0.72 introduced [setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23), Implemented the custom keyboard continuation feature (resolved the issue of text hiding when switching custom keyboards).. This API requires compilation in a project that supports `API23+` and must run on a ROM that supports `API23+` to take effect.
+1. version >=1.0.4 for 0.72 introduced [setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23), Implemented the custom keyboard continuation feature (resolved the issue of text hiding when switching custom keyboards).. This API requires compilation in a project that supports `API12+` and must run on a ROM that supports `API23+` to take effect.
 
-2. version >=1.1.0 for 0.77 introduced [setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23), Implemented the custom keyboard continuation feature (resolved the issue of text hiding when switching custom keyboards).. This API requires compilation in a project that supports `API23+` and must run on a ROM that supports `API23+` to take effect.
+2. version >=1.1.0 for 0.77 introduced [setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23), Implemented the custom keyboard continuation feature (resolved the issue of text hiding when switching custom keyboards).. This API requires compilation in a project that supports `API12+` and must run on a ROM that supports `API23+` to take effect.
 
 
 ## 4. Properties (If Any)
