@@ -316,8 +316,8 @@ ohpm install
 > [!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
 
 > [!TIP] 以下功能依赖特定版本的API，使用 `低于指定API版本的工程编译` 或 `低于指定API版本的ROM运行` 均可能导致部分功能受限。
-1. 版本 >=1.0.4 for 0.72引入[setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)，实现了自定义键盘接续功能（解决自定义键盘切换text隐藏问题），此API需要在支持`API23+`的工程编译，并在支持`API23+`的ROM上运行，方可生效。
-2. 版本 >=1.1.0 for 0.77引入[setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)，实现了自定义键盘接续功能（解决自定义键盘切换text隐藏问题），此API需要在支持`API23+`的工程编译，并在支持`API23+`的ROM上运行，方可生效。
+1. 版本 >=1.0.4 for 0.72引入[setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)，实现了自定义键盘接续功能（解决自定义键盘切换text隐藏问题），此API需要在支持`API12+`的工程编译，并在支持`API23+`的ROM上运行，方可生效。
+2. 版本 >=1.1.0 for 0.77引入[setcustomkeyboardcontinuefeature](https://gitcode.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkui/arkts-apis-uicontext-uicontext.md#setcustomkeyboardcontinuefeature23)，实现了自定义键盘接续功能（解决自定义键盘切换text隐藏问题），此API需要在支持`API12+`的工程编译，并在支持`API23+`的ROM上运行，方可生效。
 
 ## 4. 属性
 
