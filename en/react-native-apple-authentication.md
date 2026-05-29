@@ -17,11 +17,11 @@ This project is based on [@invertase/react-native-apple-authentication](https://
 This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-apple-authentication`, The version correspondence details are as follows:
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
-| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-apple-authentication | ~ 2.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-apple-authentication/releases) | 0.82.* | Yes | API12+ | 2.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
-| @react-native-ohos/react-native-apple-authentication | ~ 2.4.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-apple-authentication/releases) | 0.77.* | No | API12+ | 2.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
-| @react-native-ohos/react-native-apple-authentication | ~ 2.3.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-apple-authentication/releases) | 0.72.* | Yes | API12+ | 2.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
-| @react-native-oh-tpl/react-native-apple-authentication Releases(deprecated) | <= 2.3.0-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-apple-authentication/releases) | 0.72.* | Yes | API12+ | 2.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
+| --------------| -------------- | ------------------------------ | ------------- |--------------------|------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-apple-authentication | ~ 2.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-apple-authentication/releases) | 0.82.* | Yes                | API12+ | 2.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
+| @react-native-ohos/react-native-apple-authentication | ~ 2.4.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-apple-authentication/releases) | 0.77.* | No                 | API12+ | 2.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
+| @react-native-ohos/react-native-apple-authentication | ~ 2.3.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-apple-authentication/releases) | 0.72.* | Yes                | API12+ | 2.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
+| @react-native-oh-tpl/react-native-apple-authentication Releases(deprecated) | <= 2.3.0-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-apple-authentication/releases) | 0.72.* | No                 | API12+ | 2.3.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-apple-authentication) | 
 
 ## 1. Installation and Usage
 
@@ -94,12 +94,12 @@ This library has been adapted for `Codegen`. Before using it, you need to proact
 
 ## Link
 
-|                                      | Is supported autolink  | Supported RN Version |
+|                                      | Is supported autolink | Supported RN Version |
 |--------------------------------------|-----------------------|----------------------|
-| ~2.5.0                               |  No              |  0.82     |
-| ~2.4.2                               |  No                   |  0.77                |
-| ~2.3.1                               |  Yes                  |  0.72                |
-| <= 2.3.0-0.0.1@deprecated            |  No                   |  0.72                |
+| ~2.5.0                               | Yes                   |  0.82     |
+| ~2.4.2                               | No                    |  0.77                |
+| ~2.3.1                               | Yes                   |  0.72                |
+| <= 2.3.0-0.0.1@deprecated            | No                    |  0.72                |
 
 Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
