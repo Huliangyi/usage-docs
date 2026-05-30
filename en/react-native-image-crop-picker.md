@@ -1,157 +1,46 @@
-> Template version: v0.3.0
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-image-crop-picker</code> </h1>
-</p>
+# <center>react-native-image-crop-picker</center>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-image-crop-picker)
+This project is based on [react-native-image-crop-picker](https://github.com/ivpusic/react-native-image-crop-picker) develop。
 
-The repository for this third-party library has been migrated to Gitcode, and it now supports direct download from npm. The new package name is: `react-native-image-crop-picker`. The specific version relationships are as follows:
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
-| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
-| <= 0.40.3-0.0.14@deprecated  | @react-native-oh-tpl/react-native-image-crop-picker | [Github](https://github.com/react-native-oh-library/react-native-image-crop-picker) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72 |
-| 0.40.5 | @react-native-ohos/react-native-image-crop-picker   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.72 |
-| 0.50.2 | @react-native-ohos/react-native-image-crop-picker   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.77 |
-| 0.51.2 | @react-native-ohos/react-native-image-crop-picker   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.82 |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-crop-picker |  0.50.1-0.61.1   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.61.* | No | API12+ | 0.50.1 | [Npm Address](https://www.npmjs.com) |
 
-## 1.Installation and Usage
+## Introduction
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+React native app is used to select select single/multiple images and/or videos, and can perform rectangular/circular cropping, compression, etc. on images.
+
+## Installation and Usage
+
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
 Go to the project directory and execute the following instruction:
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-image-crop-picker
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-image-crop-picker
 ```
 
-<!-- tabs:end -->
+## Link
 
-The following code shows the basic use scenario of the repository:
+|    Version                           | Supported Autolink	 | Supported RN Version |
+|--------------------------------------|-----------------|------------|
+| 0.50.1-0.61.1                        |  No              |  0.61     |
 
-> [!TIP] The name of the imported repository remains unchanged.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide:https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-```
-import React, {Component} from 'react';
-import {
-  Alert,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-export class ImageCropPickerDemo extends Component {
-  constructor(props: {}) {
-    super(props);
-    this.state = {
-      image: null,
-      images: null,
-    };
-  }
-
-  pickSingleWithCamera(
-    cropping: boolean,
-    mediaType: 'photo' | 'video' = 'photo',
-  ) {
-    ImagePicker.openCamera({
-      cropping: cropping,
-      width: 500,
-      height: 500,
-      includeExif: true,
-      mediaType,
-    })
-      .then(image => {
-        this.setState({
-          image: {
-            uri: image.path,
-            width: image.width,
-            height: image.height,
-            mime: image.mime,
-          },
-          images: null,
-        });
-      })
-      .catch(e => Alert.alert('Error', e.message));
-  }
-
-  renderImage(image) {
-    return (
-      <Image
-        style={{width: 300, height: 300, resizeMode: 'contain'}}
-        source={image}
-      />
-    );
-  }
-  render() {
-    return (
-      <View style={styles.container}>
-        <ScrollView>
-          {this.state.image ? this.renderImage(this.state.image) : null}
-          {this.state.images
-            ? this.state.images.map(i => (
-                <View key={i.uri}>{this.renderImage(i)}</View>
-              ))
-            : null}
-        </ScrollView>
-        <TouchableOpacity
-          onPress={() => this.pickSingleWithCamera(false)}
-          style={styles.button}>
-          <Text style={styles.text}>Select Single Image With Camera</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-}
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  button: {
-    backgroundColor: 'blue',
-    marginBottom: 10,
-  },
-  text: {
-    color: 'white',
-    fontSize: 20,
-    textAlign: 'center',
-  },
-});
-
-```
-
-## 2. Link
-
-|                             | Is supported autolink | Supported RN Version |
-|-----------------------------|-----------------------|----------------------|
-| ~0.51.2                     | No                    |  0.82                |
-| ~0.50.2                     | No                    |  0.77                |
-| ~0.40.5                     | Yes                   |  0.72                |
-| <= 0.40.3-0.0.14@deprecated | No                    |  0.72                |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
-
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
-
-### 2.1 Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 1. Overrides RN SDK
 
 To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
@@ -160,19 +49,19 @@ For more information about the purpose of this field, please refer to the [offic
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2.2 Introducing Native Code
+### 2. Introducing Native Code
 
 Currently, two methods are available:
 
 - Use the HAR file.
-- Directly link to the source code。
+- Directly link to the source code.
 
 Method 1 (recommended): Use the HAR file.
 
@@ -182,7 +71,6 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-image-crop-picker": "file:../../node_modules/@react-native-ohos/react-native-image-crop-picker/harmony/image_crop_picker.har"
   }
 ```
@@ -198,20 +86,25 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/en/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code]([/link-source-code.md](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)).
 
-### 2.3 Configuring CMakeLists and Introducing ImageCropPickerPackage
-
-> If you are using version <= 0.40.3-0.0.14, please skip this chapter.
+### 3. Configuring CMakeLists and Introducing ImageCropPickerPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
 ```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
@@ -220,12 +113,13 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-image-crop-picker/src/main/cpp" ./image-crop-picker)
 # RNOH_END: manual_package_linking_1
 
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
-
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
@@ -250,8 +144,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-
-### 2.4 Introducing ImageCropPickerPackage to ArkTS
+### 4. Introduce ImageCropPickerPackage on the ArkTs side
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -261,15 +154,12 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
-+   new ImageCropPickerPackage(ctx),
++    new ImageCropPickerPackage(ctx),
   ];
 }
 ```
 
-</details>
-
-## 3. Necessary configuration items
+### Necessary configuration items
 
 > [!TIP] The content of this module cannot be automatically generated by autolink and must always be manually configured.
 
@@ -299,12 +189,12 @@ export default class ImageEditAbility extends UIAbility {
 
       let type = window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR;
       let avoidArea = windowClass.getWindowAvoidArea(type);
-      let bottomRectHeight = avoidArea.bottomRect.height; // 获取到导航区域的高度
+      let bottomRectHeight = avoidArea.bottomRect.height;  // Get the height of the navigation area
       AppStorage.setOrCreate('bottomRectHeight', bottomRectHeight);
 
       type = window.AvoidAreaType.TYPE_SYSTEM;
       avoidArea = windowClass.getWindowAvoidArea(type);
-      let topRectHeight = avoidArea.topRect.height; // 获取状态栏区域高度
+      let topRectHeight = avoidArea.topRect.height;  // Get the height of the status bar area
       AppStorage.setOrCreate('topRectHeight', topRectHeight);
 
       windowClass.on('avoidAreaChange', (data) => {
@@ -410,119 +300,482 @@ struct ImageEdit {
 }
 ```
 
-## 4. Running
+###  Running
 
 Click the `sync` button in the upper right corner.
 
 Alternatively, run the following instruction on the terminal:
 
-```
+```bash
 cd entry
 ohpm install
 ```
 
 Then build and run the code.
 
-## 5. Constraints and Limitations
+
+## Constraints
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-> [!TIP] Versions >=0.51.2 need to run on DevEco Studio 6.0.1 (API 21) or later.
-Verified in the following versions.
+Verified in the following versions: 
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.120;
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 6. API
+## Usage example
+
+The following code shows the basic use scenario of the repository:
+
+> [!WARNING] The name of the imported repository remains unchanged.
+
+```javascript
+import React, {Component} from 'react';
+import {
+  Alert,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import ImagePicker from 'react-native-image-crop-picker';
+import Video from 'react-native-video';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  button: {
+    backgroundColor: 'blue',
+    marginBottom: 10,
+  },
+  text: {
+    color: 'white',
+    fontSize: 20,
+    textAlign: 'center',
+  },
+});
+
+interface ImageState {
+  uri: string;
+  width: number;
+  height: number;
+  mime: string;
+}
+
+interface AppState {
+  image: ImageState | null;
+  images: ImageState[] | null;
+}
+
+export default class App extends Component<{}, AppState> {
+  constructor(props: {}) {
+    super(props);
+    this.state = {
+      image: null,
+      images: null,
+    };
+  }
+
+  pickSingleWithCamera(
+    cropping: boolean,
+    mediaType: 'photo' | 'video' = 'photo',
+  ) {
+    ImagePicker.openCamera({
+      cropping: cropping,
+      width: 500,
+      height: 500,
+      includeExif: true,
+      mediaType,
+    })
+      .then(image => {
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
+
+  pickSingleBase64(cropit: boolean) {
+    ImagePicker.openPicker({
+      width: 300,
+      height: 300,
+      cropping: cropit,
+      includeBase64: true,
+      includeExif: true,
+    })
+      .then(image => {
+        console.log(`received base64 image, ${image.width},${image.height},${image.mime}`);
+        this.setState({
+          image: {
+            uri: `data:${image.mime};base64,` + (image as any).data,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
+
+  cleanupImages() {
+    ImagePicker.clean()
+      .then(() => {
+        console.log('removed tmp images from tmp directory');
+      })
+      .catch(e => {
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  cleanupSingleImage() {
+    let image =
+      this.state.image ||
+      (this.state.images && this.state.images.length
+        ? this.state.images[0]
+        : null);
+    console.log(`will cleanup image ${image.uri}`, image);
+
+    ImagePicker.cleanSingle(image?.uri || '')
+      .then(() => {
+        console.log(`removed tmp image ${image?.uri} from tmp directory`);
+      })
+      .catch(e => {
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  cropLast() {
+    if (!this.state.image) {
+      return Alert.alert(
+        'No image',
+        'Before open cropping only, please select image',
+      );
+    }
+
+    ImagePicker.openCropper({
+      path: this.state.image.uri,
+      width: 200,
+      height: 200,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        console.log('received cropped image', image);
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          //images: null,
+        });
+      })
+      .catch(e => {
+        console.log(e);
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  pickSingle(cropit: boolean, circular: boolean = false) {
+    ImagePicker.openPicker({
+      width: 500,
+      height: 500,
+      cropping: cropit,
+      cropperCircleOverlay: circular,
+      sortOrder: 'none',
+      compressImageMaxWidth: 1000,
+      compressImageMaxHeight: 1000,
+      compressImageQuality: 1,
+      compressVideoPreset: 'MediumQuality',
+      includeExif: true,
+      cropperStatusBarColor: 'white',
+      cropperToolbarColor: 'white',
+      cropperActiveWidgetColor: '#ff0000',
+      cropperToolbarWidgetColor: '#3498DB',
+    })
+      .then(image => {
+        console.log('received image', image);
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => {
+        console.log(e);
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  pickMultiple() {
+    ImagePicker.openPicker({
+      multiple: true,
+      waitAnimationEnd: false,
+      sortOrder: 'desc',
+      includeExif: true,
+      forceJpg: true,
+    })
+      .then(images => {
+        this.setState({
+          image: null,
+          images: images.map(i => {
+            console.log('received image', i);
+            return {
+              uri: i.path,
+              width: i.width,
+              height: i.height,
+              mime: i.mime,
+            };
+          }),
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
+
+  scaledHeight(oldW: number, oldH: number, newW: number) {
+    return (oldH / oldW) * newW;
+  }
+
+  renderVideo(video: ImageState) {
+    console.log('rendering video');
+    return (
+      <View style={{height: 300, width: 300}}>
+        <Video
+          source={{uri: video.uri, type: video.mime}}
+          style={{position: 'absolute', top: 0, left: 0, bottom: 0, right: 0}}
+          rate={1}
+          paused={false}
+          volume={1}
+          muted={false}
+          resizeMode={'cover'}
+          onError={e => console.log(e)}
+          onLoad={load => console.log(load)}
+          repeat={true}
+        />
+      </View>
+    );
+  }
+
+  renderImage(image: ImageState) {
+    return (
+      <Image
+        style={{width: image.width, height: image.height, resizeMode: 'contain'}}
+        source={image}
+      />
+    );
+  }
+
+  renderAsset(image: ImageState) {
+    if (image.mime && image.mime.toLowerCase().indexOf('video/') !== -1) {
+      return this.renderVideo(image);
+    }
+
+    return this.renderImage(image);
+  }
+
+  render() {
+    return (
+      <View style={styles.container}>
+        <ScrollView>
+          {this.state.image ? this.renderAsset(this.state.image) : null}
+          {this.state.images
+            ? this.state.images.map(i => (
+                <View key={i.uri}>{this.renderAsset(i)}</View>
+              ))
+            : null}
+        </ScrollView>
+
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Image With Camera</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(false, 'video')}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Video With Camera</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(true)}
+          style={styles.button}>
+          <Text style={styles.text}>
+            Select Single With Camera With Cropping
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingle(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => this.cropLast()} style={styles.button}>
+          <Text style={styles.text}>Crop Last Selected Image</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingleBase64(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Returning Base64</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingle(true)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single With Cropping</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingle(true, true)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single With Circular Cropping</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={this.pickMultiple.bind(this)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Multiple</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={this.cleanupImages.bind(this)}
+          style={styles.button}>
+          <Text style={styles.text}>Cleanup All Images</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={this.cleanupSingleImage.bind(this)}
+          style={styles.button}>
+          <Text style={styles.text}>Cleanup Single Image</Text>
+        </TouchableOpacity>
+        <Text style={styles.text}></Text>
+      </View>
+    );
+  }
+}
+```
+
+## Instructions for Use
+**select images or videos，cropping image, delete a single/all cache files**
+```javascript
+  ImagePicker.openCamera({
+      cropping: cropping,
+      width: 500,
+      height: 500,
+      includeExif: true,
+      mediaType,
+    });
+  ImagePicker.openPicker({
+      width: 300,
+      height: 300,
+      cropping: cropit,
+      includeBase64: true,
+      includeExif: true,
+    })
+  ImagePicker.openCropper({
+      path: this.state.image.uri,
+      width: 200,
+      height: 200,
+      mediaType: 'photo',
+    })
+  ImagePicker.cleanSingle(image?.uri || '')
+  ImagePicker.clean()
+```
+
+## Interface Description
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name        | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
-| ----------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| openPicker  | Call single image picker with cropping                       | function | no       | iOS/Android | yes               |
-| clean       | Module is creating tmp images which are going to be cleaned up automatically somewhere in the future. If you want to force cleanup, you can use `clean` to clean all tmp files, or `cleanSingle(path)` to clean single tmp file. | function | no       | iOS/Android | yes               |
-| openCropper | Crop image and rotate,                                       | function | no       | iOS/Android | yes               |
-| cleanSingle | Delete a single cache file                                   | function | no       | iOS/Android | yes               |
-| openCamera  | Select from camera                                           | function | no       | iOS/Android | yes               |
+### API
+| Name | Params Type| Return | Required | Platform | HarmonyOS Support | Description  |
+|--------|-----|-------|-------|--------|-----|-----------------|
+| openPicker  | Options  | PossibleArray | yes | iOS/Android | yes|Call single image picker with cropping|
+| openCamera  | Options | PossibleArray | yes | iOS/Android | yes|Select from camera|
+| openCropper |CropperOptions | Image | yes | iOS/Android | yes|Crop image and rotate|
+| cleanSingle |string| void | yes       | iOS/Android | yes|Delete a single cache file|
+| clean       | / | void | / | iOS/Android | yes|Module is creating tmp images which are going to be cleaned up automatically somewhere in the future. If you want to force cleanup, you can use `clean` to clean all tmp files, or `cleanSingle(path)` to clean single tmp file.|
 
-## 7. Properties
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+## Properties
 
 **cropData**
 
-| Name                                      | Type                             | Description                                               | Required | Platform | HarmonyOS Support |
-| ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | -------- |
-| cropping                                  | bool (default false)                                         | Enable or disable cropping                                   | no       | All      | yes      |
-| width                                   | number                                                       | Width of result image when used with `cropping` option       | no       | All      | yes      |
-| height                                    | number                                                       | Height of result image when used with `cropping` option      | no       | All      | yes      |
-| multiple                                  | bool (default false)                                         | Enable or disable multiple image selection                   | no       | All      | yes      |
-| writeTempFile (iOS only)               | bool (default true)                                          | When set to false, does not write temporary files for the selected images. This is useful to improve performance when you are retrieving file contents with the `includeBase64` option and don't need to read files from disk. | no       | iOS   | yes      |
-| includeBase64                             | bool (default false)                                         | When set to true, the image file content will be available as a base64-encoded string in the `data` property. Hint: To use this string as an image source, use it like: `<Image source={{uri: `data:image.mime;base64,𝑖𝑚𝑎𝑔𝑒.𝑚𝑖𝑚𝑒;𝑏𝑎𝑠𝑒64,{image.data}`}} />` | no       | All      | yes      |
-| includeExif                               | bool (default false)                                         | Include image exif data in the response                      | no       | All      | yes      |
-| avoidEmptySpaceAroundImage (iOS only)  | bool (default true)                                          | When set to true, the image will always fill the mask space. | no       | iOS   | no       |
-| cropperActiveWidgetColor (Android only) | string (default `"#424242"`)                                 | When cropping image, determines ActiveWidget color.          | no       | Android | no       |
-| cropperStatusBarColor (Android only)<sup>deprecated from 0.51.1</sup> | string (default `#424242`)                                   | When cropping image, determines the color of StatusBar.      | no       | Android | no       |
-| cropperStatusBarLight (Android only)<sup>supported from 0.51.1</sup>       | boolean (default true)                                   | When cropping image, true for light status bar (dark icons), false for dark status bar (light icons).                  | no       | Android  | no                |
-| cropperNavigationBarLight (Android only)<sup>supported from 0.51.1</sup>       | string (boolean false)                                   | When cropping image, true for light navigation bar (dark icons), false for dark navigation bar (light icons).                  | no       | Android  | no                |
-| cropperToolbarColor (Android only) | string (default `#424242`)                                   | When cropping image, determines the color of Toolbar.        | no       | Android | no       |
-| cropperToolbarWidgetColor (Android only) | string (default `darker orange`)                             | When cropping image, determines the color of Toolbar text and buttons. | no       | Android | no       |
-| freeStyleCropEnabled                      | bool (default false)                                         | Enables user to apply custom rectangle area for cropping     | no       | All      | yes      |
-| cropperToolbarTitle                       | string (default `Edit Photo`)                                | When cropping image, determines the title of Toolbar.        | no       | All      | yes      |
-| cropperCircleOverlay                      | bool (default false)                                         | Enable or disable circular cropping mask.                    | no       | All      | yes      |
-| disableCropperColorSetters (Android only) | bool (default false)                                         | When cropping image, disables the color setters for cropping library. | no       | Android | no       |
-| minFiles (iOS only)                    | number (default 1)                                           | Min number of files to select when using `multiple` option   | no       | iOS   | no      |
-| maxFiles (iOS only)                    | number (default 5)                                           | Max number of files to select when using `multiple` option   | no       | iOS   | yes      |
-| waitAnimationEnd (iOS only)            | bool (default true)                                          | Promise will resolve/reject once ViewController `completion` block is called | no       | iOS   | no       |
-| smartAlbums (iOS only)                 | array ([supported values](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fblob%2Fmaster%2FREADME.md%23smart-album-types-ios)) (default ['UserLibrary', 'PhotoStream', 'Panoramas', 'Videos', 'Bursts']) | List of smart albums to choose from                          | no       | iOS   | no       |
-| useFrontCamera                            | bool (default false)                                         | Whether to default to the front/'selfie' camera when opened. Please note that not all Android devices handle this parameter, see [issue #1058](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fissues%2F1058) | no       | All      | yes      |
-| compressVideoPreset (iOS only)         | string (default MediumQuality)                               | Choose which preset will be used for video compression       | no       | iOS   | no       |
-| compressImageMaxWidth                     | number (default none)                                        | Compress image with maximum width                            | no       | All      | no      |
-| compressImageMaxHeight                    | number (default none)                                        | Compress image with maximum height                           | no       | All      | no      |
-| compressImageQuality                      | number (default 1 (Android)/0.8 (iOS))                       | Compress image with quality (from 0 to 1, where 1 is best quality). On iOS, values larger than 0.8 don't produce a noticeable quality increase in most images, while a value of 0.8 will reduce the file size by about half or less compared to a value of 1. | no       | All      | yes      |
-| loadingLabelText (iOS only)            | string (default "Processing assets...")                      | Text displayed while photo is loading in picker              | no       | iOS   | no      |
-| mediaType                                 | string (default any)                                         | Accepted mediaType for image selection, can be one of: 'photo', 'video', or 'any' | no       | All      | yes      |
-| showsSelectedCount (iOS only)          | bool (default true)                                          | Whether to show the number of selected assets                | no       | iOS   | no      |
-| sortOrder (iOS only)                   | string (default 'none', supported values: 'asc', 'desc', 'none') | Applies a sort order on the creation date on how media is displayed within the albums/detail photo views when opening the image picker | no       | iOS   | no       |
-| forceJpg (iOS only)                    | bool (default false)                                         | Whether to convert photos to JPG. This will also convert any Live Photo into its JPG representation | no       | iOS   | yes      |
-| showCropGuidelines (Android only) | bool (default true)                                          | Whether to show the 3x3 grid on top of the image during cropping | no       | Android | yes      |
-| showCropFrame (Android only)      | bool (default true)                                          | Whether to show crop frame during cropping                   | no       | Android | yes      |
-| hideBottomControls (Android only) | bool (default false)                                         | Whether to display bottom controls                           | no       | Android | no       |
-| enableRotationGesture (Android only) | bool (default false)                                         | Whether to enable rotating the image by hand gesture         | no       | Android | yes      |
-| cropperChooseText (iOS only)           | string (default choose)                                      | Choose button text                                           | no       | iOS   | yes      |
-| cropperChooseColor (iOS only)          | string (default `#FFCC00`)                                   | HEX format color for the Choose button. [Default color is controlled by TOCropViewController](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L444). | no       | iOS   | yes      |
-| cropperCancelText (iOS only)           | string (default Cancel)                                      | Cancel button text                                           | no       | iOS   | yes      |
-| cropperCancelColor (iOS only)          | string (default tint `iOS` color )                           | HEX format color for the Cancel button. Default value is the default tint iOS color [controlled by TOCropViewController](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L433) | no       | iOS   | yes      |
-| cropperRotateButtonsHidden (iOS only)  | bool (default false)                                         | Enable or disable cropper rotate buttons                     | no       | iOS   | yes      |
+| Name | Type | Required | Platform | HarmonyOS Support | Description |
+| ------- | ---------- | -------- | -------- | -------- | -------- |
+| cropping | bool (default false) | no | All | yes | Enable or disable cropping |
+| width | number | no | All | yes | Width of result image when used with `cropping` option |
+| height | number | no | All | yes | Height of result image when used with `cropping` option |
+| multiple | bool (default false) | no | All | yes | Enable or disable multiple image selection |
+| writeTempFile (iOS only) | bool (default true) | no | iOS | yes | When set to false, does not write temporary files for the selected images. This is useful to improve performance when you are retrieving file contents with the `includeBase64` option and don't need to read files from disk. |
+| includeBase64 | bool (default false) | no | All | yes | When set to true, the image file content will be available as a base64-encoded string in the `data` property. Hint: To use this string as an image source, use it like: `<Image source={{uri: `data:image.mime;base64,{image.data}`}} />` |
+| includeExif | bool (default false) | no | All | yes | Include image exif data in the response |
+| avoidEmptySpaceAroundImage (iOS only) | bool (default true) | no | iOS | yes | When set to true, the image will always fill the mask space. |
+| cropperActiveWidgetColor (Android only) | string (default `"#424242"`) | no | Android | yes | When cropping image, determines ActiveWidget color. |
+| cropperStatusBarColor (Android only)<sup>deprecated from 0.51.1</sup> | string (default `#424242`) | no | Android | yes | When cropping image, determines the color of StatusBar. |
+| cropperStatusBarLight (Android only)<sup>supported from 0.51.1</sup> | boolean (default true) | no | Android | no | When cropping image, true for light status bar (dark icons), false for dark status bar (light icons). |
+| cropperNavigationBarLight (Android only)<sup>supported from 0.51.1</sup> | string (boolean false) | no | Android | no | When cropping image, true for light navigation bar (dark icons), false for dark navigation bar (light icons). |
+| cropperToolbarColor (Android only) | string (default `#424242`) | no | Android | yes | When cropping image, determines the color of Toolbar. |
+| cropperToolbarWidgetColor (Android only) | string (default `darker orange`) | no | Android | yes | When cropping image, determines the color of Toolbar text and buttons. |
+| freeStyleCropEnabled | bool (default false) | no | All | yes | Enables user to apply custom rectangle area for cropping |
+| cropperToolbarTitle | string (default `Edit Photo`) | no | All | yes | When cropping image, determines the title of Toolbar. |
+| cropperCircleOverlay | bool (default false) | no | All | yes | Enable or disable circular cropping mask. |
+| disableCropperColorSetters (Android only) | bool (default false) | no | Android | no | When cropping image, disables the color setters for cropping library. |
+| minFiles (iOS only) | number (default 1) | no | iOS | yes | Min number of files to select when using `multiple` option |
+| maxFiles (iOS only) | number (default 5) | no | iOS | yes | Max number of files to select when using `multiple` option |
+| waitAnimationEnd (iOS only) | bool (default true) | no | iOS | no | Promise will resolve/reject once ViewController `completion` block is called |
+| smartAlbums (iOS only) | array ([supported values](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fblob%2Fmaster%2FREADME.md%23smart-album-types-ios)) (default ['UserLibrary', 'PhotoStream', 'Panoramas', 'Videos', 'Bursts']) | no | iOS | no | List of smart albums to choose from |
+| useFrontCamera | bool (default false) | no | All | yes | Whether to default to the front/'selfie' camera when opened. Please note that not all Android devices handle this parameter, see [issue #1058](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fissues%2F1058) |
+| compressVideoPreset (iOS only) | string (default MediumQuality) | no | iOS | no | Choose which preset will be used for video compression |
+| compressImageMaxWidth | number (default none) | no | All | yes | Compress image with maximum width |
+| compressImageMaxHeight | number (default none) | no | All | yes | Compress image with maximum height |
+| compressImageQuality | number (default 1 (Android)/0.8 (iOS)) | no | All | yes | Compress image with quality (from 0 to 1, where 1 is best quality). On iOS, values larger than 0.8 don't produce a noticeable quality increase in most images, while a value of 0.8 will reduce the file size by about half or less compared to a value of 1. |
+| loadingLabelText (iOS only) | string (default "Processing assets...") | no | iOS | no | Text displayed while photo is loading in picker |
+| mediaType | string (default any) | no | All | yes | Accepted mediaType for image selection, can be one of: 'photo', 'video', or 'any' |
+| showsSelectedCount (iOS only) | bool (default true) | no | iOS | no | Whether to show the number of selected assets |
+| sortOrder (iOS only) | string (default 'none', supported values: 'asc', 'desc', 'none') | no | iOS | no | Applies a sort order on the creation date on how media is displayed within the albums/detail photo views when opening the image picker |
+| forceJpg (iOS only) | bool (default false) | no | iOS | yes | Whether to convert photos to JPG. This will also convert any Live Photo into its JPG representation |
+| showCropGuidelines (Android only) | bool (default true) | no | Android | yes | Whether to show the 3x3 grid on top of the image during cropping |
+| showCropFrame (Android only) | bool (default true) | no | Android | yes | Whether to show crop frame during cropping |
+| hideBottomControls (Android only) | bool (default false) | no | Android | yes | Whether to display bottom controls |
+| enableRotationGesture (Android only) | bool (default false) | no | Android | yes | Whether to enable rotating the image by hand gesture |
+| cropperChooseText (iOS only) | string (default choose) | no | iOS | yes | Choose button text |
+| cropperChooseColor (iOS only) | string (default `#FFCC00`) | no | iOS | yes | HEX format color for the Choose button. [Default color is controlled by TOCropViewController](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L444). |
+| cropperCancelText (iOS only) | string (default Cancel) | no | iOS | yes | Cancel button text |
+| cropperCancelColor (iOS only) | string (default tint `iOS` color) | no | iOS | yes | HEX format color for the Cancel button. Default value is the default tint iOS color [controlled by TOCropViewController](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L433) |
+| cropperRotateButtonsHidden (iOS only) | bool (default false) | no | iOS | yes | Enable or disable cropper rotate buttons |
 
-## 8. Known Issues
+## Known Issues
 
-- [ ] Images in react-native-image-crop-picker will always fill the mask space [#4](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/4)
-- [ ] Change the color of ActiveWidget in Android Demo [#5](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/5)
-- [ ] Change the status bar color in Android Demo [#6](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/6)
-- [ ] Change the toolbar color in Android Demo [#7](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/7)
-- [ ] Disable the color picker in the cropping library when cropping images [#8](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/8)
-- [X] Determine the colors of toolbar text and buttons when cropping images [#9](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/9)
-- [ ] Call the ViewController "completion" block, where the Promise will be resolved/rejected; HarmonyOS is not supported [#10](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/10)
-- [ ] iOS support for smart album lists  [#11](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/11)
-- [ ] Presets for video compression on iOS [#12](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/12)
-- [ ] Sorting of smart albums on iOS  [#13](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/13)
-- [ ] Set whether to show bottom controls in Android Demo [#14](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/14)
-- [ ] Cannot set a minimum number of files when using the multiple option  [#39](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/39)
-- [ ] Cannot set whether to display the number of selected assets when using the multiple option [#40](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/40)
-- [ ] photoAccessHelper lacks a loading transition animation effect after selection [#45](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/45)
-- [X] @ohos.multimedia.image cannot perform circular cropping [#46](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/46)
-- [ ] The PackingOption in @ohos.multimedia.image cannot set width and height properties [#47](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/47)
-- [ ] In the Android Demo, change the color shade of the navigation bar icons [#48](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/issues/48)
-## 9. Others
+## Other
+  
+## Directory Structure
+````
+/rntpc_react-native-image-crop-picker  # Project root directory
+├── harmony              # HarmonyOS adaptation code
 
-## 10. License
+│    └─ image_crop_picker.har              # Har
+│    └─ image_crop_picker                  # HarmonyOS Adaptation Core Code
+│          └─ index.ets                    # entry file   
+│          └─ src/main/ets  
+│              └─ ImageCropPickerModule.ts  # Main Function Implementation   
+├── src                  
+│    └─ NativeImageCropPicker.ts  # entry file       
+├── README.md           # Chinese installation and usage instructions
+├── README_en.md        # English installation and usage instructions                    
+````
+  
+## Contribution code
 
-This project is licensed under [The MIT License (MIT)](https://github.com/ivpusic/react-native-image-crop-picker/blob/master/LICENSE).
+Any issues found during use can be submitted as an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/issues), and of course, [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/pulls) submissions are also welcome.
+  
+## License
+
+This project is licensed under [The MIT License (MIT)](https://github.com/ivpusic/react-native-image-crop-picker/blob/master/LICENSE) ，Please enjoy and participate freely in open source.
