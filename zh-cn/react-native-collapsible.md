@@ -1,92 +1,81 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-collapsible</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/oblador/react-native-collapsible">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/oblador/react-native-collapsible/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
+# <center>react-native-collapsible</center>
 
-> [!TIP] [Github 地址](https://github.com/oblador/react-native-collapsible/tree/v1.6.1)
+本项目基于 [react-native-collapsible](https://github.com/oblador/react-native-collapsible) 开发。
 
-## 安装与使用
+## 简介
 
-| 三方库版本 | 支持RN版本 |
-| ---------- | ---------- |
-| 1.6.1      | 0.72       |
-| 1.6.2      | 0.77       |
+react-native-collapsible 以动画效果展开或收起子项。
+
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
-# 0.72
-npm install react-native-collapsible@1.6.1
-
-# 0.77
 npm install react-native-collapsible@1.6.2
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
-# 0.72
-yarn add react-native-collapsible@1.6.1
-
-# 0.77
 yarn add react-native-collapsible@1.6.2
 ```
 
-<!-- tabs:end -->
+## 约束与限制
 
+### 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+ ## 使用示例
 下面的代码展示了这个库的基本使用场景：
 
-```js
+> [!WARNING] 使用时 import 的库名不变。
+
+```javascript
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, TouchableOpacity,Button } from 'react-native';
 import Collapsible from 'react-native-collapsible';
 import Accordion from 'react-native-collapsible/Accordion';
 export function CollapsibleExample() {
-    const [activeSections, setActiveSections] = useState([0]);
-    const [isCollapsed, setIsCollapsed] = useState(true);
-    function renderHeader(section: any, _: any, isActive: any) {
-        return (<Text>{section.title}</Text>);
-    };
-    function renderContent(section: any, _: any, isActive: any) {
-        return (<Text>{section.content}</Text> );
-    }
-    return(
-        <ScrollView>
-         <Accordion
-            activeSections={activeSections}
-            sections={CONTENT}
-            touchableComponent={TouchableOpacity}
-            renderHeader={renderHeader}
-            renderContent={renderContent}
-            duration={400}
-            onChange={setActiveSections}
-            renderAsFlatList={false}
-        />
-        <Button title = "open" onPress = {() =>{ setIsCollapsed(!isCollapsed) } } />
-            <Collapsible 
-                collapsed={isCollapsed}
-                onAnimationEnd = { ()=>{ console.log("log:动画结束") } }
-                duration = { 100 }
-                collapsedHeight = { 0 } >
-                <Button title = "aaaaa" />
-                <Button title = "bbbbb" />
-            </Collapsible>
-        </ScrollView>
-    );
+  const [activeSections, setActiveSections] = useState([0]);
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  function renderHeader(section: any, _: any, isActive: any) {
+    return (<Text>{section.title}</Text>);
+  };
+  function renderContent(section: any, _: any, isActive: any) {
+    return (<Text>{section.content}</Text> );
+  }
+  return(
+    <ScrollView>
+      <Accordion
+        activeSections={activeSections}
+        sections={CONTENT}
+        touchableComponent={TouchableOpacity}
+        renderHeader={renderHeader}
+        renderContent={renderContent}
+        duration={400}
+        onChange={setActiveSections}
+        renderAsFlatList={false}
+    />
+    <Button title = "open" onPress = {() =>{ setIsCollapsed(!isCollapsed) } } />
+      <Collapsible 
+        collapsed={isCollapsed}
+        onAnimationEnd = { ()=>{ console.log("log:动画结束") } }
+        duration = { 100 }
+        collapsedHeight = { 0 } >
+        <Button title = "aaaaa" />
+        <Button title = "bbbbb" />
+      </Collapsible>
+    </ScrollView>
+  );
 }
 const CONTENT = [
     { title: 'First', feet: '1', content: "a", },
@@ -95,16 +84,18 @@ const CONTENT = [
 ];
 ```
 
-
-## 约束与限制
-
-### 兼容性
-
-本文档内容基于以下版本验证通过：
-
-1. RNOH: 0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-3. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
+## 使用说明
+**展开/收起子项**
+```javascript
+  <Collapsible 
+    collapsed={isCollapsed}
+    onAnimationEnd = { ()=>{ console.log("log:动画结束") } }
+    duration = { 100 }
+    collapsedHeight = { 0 } >
+    <Button title = "aaaaa" />
+    <Button title = "bbbbb" />
+  </Collapsible>
+```
 
 ## 属性
 
@@ -112,47 +103,55 @@ const CONTENT = [
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 #### Collapsible
-| Name | Description | Type | Required | Platform | HarmonyOS Support |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`align`** | 过渡时内容的对齐方式，可以是 `top`、`center` 或 `bottom`。 | enum | no | All | yes |
-| **`collapsed`** | 是否显示子组件。 | boolean | no | All | yes |
-| **`collapsedHeight`** | 组件折叠后的高度。 | number | no | All | yes |
-| **`enablePointerEvents`** | 在折叠视图上启用指针事件。 | boolean | no | All | yes |
-| **`duration`** | 过渡持续时间（以毫秒为单位）。 | number | no | All | yes |
-| **`easing`** | 来自 [`Easing`](https://github.com/facebook/react-native/blob/master/Libraries/Animated/src/Easing.js) 的函数或函数名（如果 RN < 0.8，则是 [`tween-functions`](https://github.com/chenglou/tween-functions)）。如果你使用类似 `tween-functions` 的命名方式，Collapsible 会尝试为你组合 `Easing` 函数。 | string \| function | no | All | yes |
-| **`renderChildrenCollapsed`** | 即使不可见，也在折叠组件中渲染子元素。 | boolean | no | All | yes |
-| **`style`** | 容器的可选样式。 | object | no | All | yes |
-| **`onAnimationEnd`** | 切换动画结束时的回调。用于避免在动画期间进行繁重的布局工作。 | function | no | All | yes |
 
-#### Accordion 
-| Name | Description | Type | Required | Platform | HarmonyOS Support |
+| 名称 | 类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`sections`** | 传递给渲染方法的 sections 数组。 | array | no | All | yes |
-| **`renderHeader(content, index, isActive, sections)`** | 一个函数，应返回表示标题的可渲染内容。 | function | no | All | yes |
-| **`renderContent(content, index, isActive, sections)`** | 一个函数，应返回表示内容的可渲染内容。 | function | no | All | yes |
-| **`renderFooter(content, index, isActive, sections)`** | 一个函数，应返回表示页脚的可渲染内容。 | function | no | All | yes |
-| **`renderSectionTitle(content, index, isActive)`** | 一个函数，应返回表示可触摸元素外部 section 标题的可渲染内容。 | function | no | All | yes |
-| **`onChange(indexes)`** | 当当前激活的 section 更新时调用的函数。 | function | no | All | yes |
-| **`keyExtractor(item, index)`** | 用于提取指定索引处给定项的唯一键。 | function | no | All | yes |
-| **`activeSections`** | 控制 `sections` 数组中哪些索引当前处于展开状态。如果为空，则关闭所有 section。 | array | no | All | yes |
-| **`underlayColor`** | 点击标题时显示的底层颜色。默认为黑色。 | string | no | All | yes |
-| **`touchableComponent`** | Accordion 中使用的可触摸组件。默认为 `TouchableHighlight`。 | object | no | All | yes |
-| **`touchableProps`** | `touchableComponent` 的属性。 | object | no | All | yes |
-| **`disabled`** | 设置用户是否可以与 Accordion 交互。 | boolean | no | All | yes |
-| **`align`** | 见 `Collapsible`。 | enum | no | All | yes |
-| **`duration`** | 见 `Collapsible`。 | number | no | All | yes |
-| **`easing`** | 见 `Collapsible`。 | string \| function | no | All | yes |
-| **`onAnimationEnd(key, index)`** | 见 `Collapsible`。 | function | no | All | yes |
-| **`expandFromBottom`** | 从底部而不是顶部展开内容。 | boolean | no | All | yes |
-| **`expandMultiple`** | 允许展开多个 section。默认为 false。 | boolean | no | All | yes |
-| **`sectionContainerStyle`** | section 容器的可选样式。 | object | no | All | yes |
-| **`containerStyle`** | Accordion 容器的可选样式。 | object | no | All | yes |
-| **`renderAsFlatList`** | 可选作为 FlatList 渲染（默认为 false）。 | boolean | no | All | yes |
+| **`align`** | enum | no | All | yes | 过渡时内容的对齐方式，可以是 `top`、`center` 或 `bottom`。 |
+| **`collapsed`** | boolean | no | All | yes | 是否显示子组件。 |
+| **`collapsedHeight`** | number | no | All | yes | 组件折叠后的高度。 |
+| **`enablePointerEvents`** | boolean | no | All | yes | 在折叠视图上启用指针事件。 |
+| **`duration`** | number | no | All | yes | 过渡持续时间（以毫秒为单位）。 |
+| **`easing`** | string \| function | no | All | yes | 来自 [`Easing`](https://github.com/facebook/react-native/blob/master/Libraries/Animated/src/Easing.js) 的函数或函数名（如果 RN < 0.8，则是 [`tween-functions`](https://github.com/chenglou/tween-functions)）。如果你使用类似 `tween-functions` 的命名方式，Collapsible 会尝试为你组合 `Easing` 函数。 |
+| **`renderChildrenCollapsed`** | boolean | no | All | yes | 即使不可见，也在折叠组件中渲染子元素。 |
+| **`style`** | object | no | All | yes | 容器的可选样式。 |
+| **`onAnimationEnd`** | function | no | All | yes | 切换动画结束时的回调。用于避免在动画期间进行繁重的布局工作。 |
+
+#### Accordion
+
+| 名称 | 类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`sections`** | array | no | All | yes | 传递给渲染方法的 sections 数组。 |
+| **`renderHeader(content, index, isActive, sections)`** | function | no | All | yes | 一个函数，应返回表示标题的可渲染内容。 |
+| **`renderContent(content, index, isActive, sections)`** | function | no | All | yes | 一个函数，应返回表示内容的可渲染内容。 |
+| **`renderFooter(content, index, isActive, sections)`** | function | no | All | yes | 一个函数，应返回表示页脚的可渲染内容。 |
+| **`renderSectionTitle(content, index, isActive)`** | function | no | All | yes | 一个函数，应返回表示可触摸元素外部 section 标题的可渲染内容。 |
+| **`onChange(indexes)`** | function | no | All | yes | 当当前激活的 section 更新时调用的函数。 |
+| **`keyExtractor(item, index)`** | function | no | All | yes | 用于提取指定索引处给定项的唯一键。 |
+| **`activeSections`** | array | no | All | yes | 控制 `sections` 数组中哪些索引当前处于展开状态。如果为空，则关闭所有 section。 |
+| **`underlayColor`** | string | no | All | yes | 点击标题时显示的底层颜色。默认为黑色。 |
+| **`touchableComponent`** | object | no | All | yes | Accordion 中使用的可触摸组件。默认为 `TouchableHighlight`。 |
+| **`touchableProps`** | object | no | All | yes | `touchableComponent` 的属性。 |
+| **`disabled`** | boolean | no | All | yes | 设置用户是否可以与 Accordion 交互。 |
+| **`align`** | enum | no | All | yes | 见 `Collapsible`。 |
+| **`duration`** | number | no | All | yes | 见 `Collapsible`。 |
+| **`easing`** | string \| function | no | All | yes | 见 `Collapsible`。 |
+| **`onAnimationEnd(key, index)`** | function | no | All | yes | 见 `Collapsible`。 |
+| **`expandFromBottom`** | boolean | no | All | yes | 从底部而不是顶部展开内容。 |
+| **`expandMultiple`** | boolean | no | All | yes | 允许展开多个 section。默认为 false。 |
+| **`sectionContainerStyle`** | object | no | All | yes | section 容器的可选样式。 |
+| **`containerStyle`** | object | no | All | yes | Accordion 容器的可选样式。 |
+| **`renderAsFlatList`** | boolean | no | All | yes | 可选作为 FlatList 渲染（默认为 false）。 |
 
 ## 遗留问题
 
 ## 其他
+  
+## 目录结构
 
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://github.com/oblador/react-native-collapsible/issues)，当然，也非常欢迎提交 [PR](https://github.com/oblador/react-native-collapsible/pulls) 。
+  
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/oblador/react-native-collapsible/blob/master/LICENSE) ，请自由地享受和参与开源。
