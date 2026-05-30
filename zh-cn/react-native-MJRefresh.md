@@ -276,6 +276,16 @@ ohpm install
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 详情请见[react-native-MJRefresh](https://github.com/react-native-studio/react-native-MJRefresh)
+**ScrollView组件**：MJRefresh继承RN框架ScrollView实现的滚动组件
+无接口变更，跟RN框架ScrollView一致，只是可以接收MJRefresh定义的自定义刷新头并且显示。
+
+**FlatList组件**：MJRefresh继承RN框架FlatList实现的滚动组件
+无接口变更，跟RN框架FlatList一致。
+
+**ListView组件**：MJRefresh继承RN框架ListView实现的滚动组件
+当前类在harmony中不可用。原因是react-native的ListView的废弃于 0.43 版本，官方不再推荐使用。移除于 0.60 版本，代码不再可用。
+
+**MJRefresh组件**：自定义刷新头组件
 
 | Name               | Description | Type     | Required | Platform | HarmonyOS Support (ArkTS) |HarmonyOS Support (CAPI) |
 | :----------------- | ----------- | -------- | -------- | -------- | ----------------- |----------------- |
