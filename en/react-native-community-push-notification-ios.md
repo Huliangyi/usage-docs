@@ -1,47 +1,215 @@
-> Template version: v0.4.0
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-community/push-notification-ios</code> </h1>
-</p>
+# <center>@react-native-community/push-notification-ios</center>
 
+This project is based on [@react-native-community/push-notification-ios](https://github.com/react-native-push-notification/ios).
 
-This project is based on [@react-native-community/push-notification-ios](https://github.com/react-native-push-notification/ios)。
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+|@react-native-ohos/push-notification-ios| ~1.12.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.61.*     |No|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/push-notification-ios`, The version correspondence details are as follows:
+## Introduction
 
-|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
-|-------|-------|-----| ---------- |---------- |---------- |---------- |---------- |
-|@react-native-ohos/push-notification-ios| ~1.13.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.82.*     |Yes|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
-|@react-native-ohos/push-notification-ios| ~1.12.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.77.*     |No|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
-|@react-native-ohos/push-notification-ios| ~1.11.2 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_ios/releases) | 0.72.*     |Yes|API12+|1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-ohos/push-notification-ios)|
-|@react-native-oh-tpl/push-notification-ios| <= 1.11.0-0.1.3@deprecated | [ Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-push-notification-ios/releases) | 0.72.*     | No |API12+| 1.11.0 |[Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/push-notification-ios)|
+@react-native-community/push-notification-ios is used to send/delete notifications, obtain/reset the number of notifications.
 
+## Installation and Usage
 
-## 1. Installation and Usage
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
 Go to the project directory and execute the following instruction:
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/push-notification-ios
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/push-notification-ios
 ```
 
-<!-- tabs:end -->
+## Link
+
+|  Version                   | Supported Autolink	 | Supported RN Version |
+|--------------------------------------|-----------------|------------|
+| ~1.12.0                              |  No              |  0.61     |
+
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide:https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+
+### 1. Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+  }
+}
+```
+
+### 2. Introducing Native Code
+
+Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code.
+
+Method 1 (recommended): Use the HAR file.
+
+> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+
+Open `entry/oh-package.json5` file and add the following dependencies:
+
+```json
+"dependencies": {
+    "@react-native-ohos/push-notification-ios": "file:../../node_modules/@react-native-ohos/push-notification-ios/harmony/push_notification.har"
+  }
+```
+
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method 2: Directly link to the source code.
+
+> [!TIP] For details, see [Directly Linking Source Code]([/link-source-code.md](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)).
+
+### 3. Configuring CMakeLists and Introducing PushNotificationPackage
+
+Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/push-notification-ios/src/main/cpp" ./push_notification)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_push_notification)
+# RNOH_END: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "PushNotificationPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<PushNotificationPackage>(ctx)
+    };
+}
+```
+### 4. Introduce PushNotificationPackage on the ArkTs side
+
+Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+
+```diff
+  ...
++ import { PushNotificationPackage } from '@react-native-ohos/push-notification-ios/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
++    new PushNotificationPackage(ctx)
+  ];
+}
+```
+
+## Necessary configuration items
+
+> [!TIP] The content of this module cannot be automatically generated by autolink and must always be manually configured.
+
+### 1.Configuring EntryAbility(This module always requires manual configuration)
+
+Open `entry\src\main\ets\entryability\EntryAbility.ets` and add the following code:
+
+```diff
+import {RNAbility} from '@rnoh/react-native-openharmony';
++ import Want from '@ohos.app.ability.Want';
++ import AbilityConstant from '@ohos.app.ability.AbilityConstant';
++ import { PushNotificationModule } from '@react-native-ohos/push-notification-ios/ts';
+
+export default class EntryAbility extends RNAbility {
+  ...
+  onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
++   PushNotificationModule.getInstance().didReceiveRemoteNotification(want);
+  }
+}
+```
+
+###  Running
+
+Click the `sync` button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then build and run the code.
+
+
+## Constraints
+
+### Compatibility
+
+Verified in the following versions: 
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage example
 
 The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-```js
+```javascript
 import React, { useState } from "react";
 import { View, Text, Button } from "react-native";
 
@@ -165,224 +333,91 @@ export const App = () => {
 };
 ```
 
-## 2. Link
-
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~1.13.0                              |  Yes              |  0.82     |
-| ~1.12.0                              |  No              |  0.77     |
-| ~1.11.2                              |  Yes             |  0.72     |
-| <= 1.11.0-0.1.3@deprecated            |  No              |  0.72     |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
-
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
-
-### 2.1. Overrides RN SDK
-
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
-
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
-  }
-}
+## Instructions for Use
+**send/delete notifications, obtain notifications**
+```javascript
+  PushNotification.addNotificationRequest({
+      id: "test",
+      title: "title",
+      subtitle: "subtitle",
+      body: "body",
+      fireDate: new Date(new Date().valueOf() + 1000),
+      repeats: true,
+    });
+  PushNotification.removeAllDeliveredNotifications();
+  PushNotification.removeDeliveredNotifications(["test-1", "test-2"]);
+  PushNotification.getDeliveredNotifications((data) => {
+    if (data) {
+      setData(data);
+    } else {
+      console.log("failed");
+    }
+  });
 ```
 
-### 2.2. Introducing Native Code
-
-Currently, two methods are available:
-
-- Use the HAR file.
-- Directly link to the source code。
-
-Method 1 (recommended): Use the HAR file.
-
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
-
-Open `entry/oh-package.json5` file and add the following dependencies:
-
-```json
-"dependencies": {
-    "@react-native-ohos/push-notification-ios": "file:../../node_modules/@react-native-ohos/push-notification-ios/harmony/push_notification.har"
-  }
-```
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Directly link to the source code.
-
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
-
-### 2.3. Configuring CMakeLists and Introducing PushNotificationPackage
-
-> If you are using version <= 1.11.0-0.1.3, please skip this chapter.
-
-```diff
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
-# RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/push-notification-ios/src/main/cpp" ./push_notification)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_push_notification)
-# RNOH_END: manual_package_linking_2
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "PushNotificationPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<PushNotificationPackage>(ctx)
-    };
-}
-```
-
-### 2.4. Introducing PushNotificationPackage to ArkTS
-
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
-
-```diff
-  ...
-+ import { PushNotificationPackage } from '@react-native-ohos/push-notification-ios/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new PushNotificationPackage(ctx)
-  ];
-}
-```
-
-</details>
-
-## 3. Necessary configuration items
-
-> [!TIP] The content of this module cannot be automatically generated by autolink and must always be manually configured.
-
-### 3.1. Introducing PushNotificationModule to ArkTS (This module always requires manual configuration)
-
-Open the `entry/src/main/ets/entryability/EntryAbility.ets`，file and add the following code：
-
-```diff
-  ...
-+ import { PushNotificationModule } from '@react-native-ohos/push-notification-ios/ts';
-  ...
-onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
-+ PushNotificationModule.getInstance().didReceiveRemoteNotification(want);
-}
-```
-
-
-## 4. Running
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Then build and run the code.
-
-## 5. Constraints
-
-### 5.1. Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
-
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.7;  SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130 SP15;
-
-
-## 6. API
+## Interface Description
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                            | Description                                                                                                       | Type     | Required | Platform      | HarmonyOS Support |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------- | -------- | ------------- | ----------------- |
-| addNotificationRequest          | Sends notificationRequest to notification center at specified firedate. Fires immediately if firedate is not set. | function | no       | iOS | yes               |
-| getDeliveredNotifications       | Provides you with a list of the app’s notifications that are still displayed in Notification Center               | function | no       | iOS           | yes               |
-| removeAllDeliveredNotifications | Remove all delivered notifications from Notification Center                                                       | function | no       | iOS           | yes               |
-| removeDeliveredNotifications    | Removes the specified delivered notifications from Notification Center                                            | function | no       | iOS           | yes               |
-| setApplicationIconBadgeNumber   | Sets the badge number for the app icon on the home screen                                                         | function | no       | iOS           | yes               |
-| getApplicationIconBadgeNumber   | Gets the current badge number for the app icon on the home screen                                                         | function | no       | iOS           | no               |
-| cancelLocalNotifications   | Cancel local notifications                                                         | function | no       | iOS           | no               |
-| requestPermissions   | Requests notification permissions from iOS, prompting the user's dialog box. By default, it will request all notification permissions, but a subset of these can be requested by passing a map of requested permissions. The following permissions are supported                                                         | function | no       | iOS           | no               |
-| abandonPermissions   | Unregister for all remote notifications received via Apple Push Notification service                                                         | function | no       | iOS           | no               |
-| checkPermissions   | See what push permissions are currently enabled                                                         | function | no       | iOS           | no               |
-| getInitialNotification   | This method returns a promise. If the app was launched by a push notification, this promise resolves to an object of type PushNotificationIOS. Otherwise, it resolves to null.                                                         | function | no       | iOS           | no               |
-| getScheduledLocalNotifications   | Gets the local notifications that are currently scheduled                                                         | function | no       | iOS           | no               |
+### API
+| Name | Type | Parameter Type | Return Value | Required | Platform | OpenHarmony Platform Support | Description |
+|:----------------|:--------|:-------------|:-------------|:---------|:-----------|:----------|:-----------------|
+| configure | function | | void | No | iOS/Android | Yes | Configure notification |
+| unregister | function | / | void | No | iOS/Android | Yes | Unregister notification listener |
+| localNotification | function | | void | No | iOS/Android | Yes | Show local notification |
+| localNotificationSchedule | function | details: {date: Date} | void | No | iOS/Android | Yes | Schedule local notification |
+| requestPermissions | function | / | any | No | iOS/Android | Yes | Request notification permissions |
+| subscribeToTopic | function | / | any | No | Android | No | Subscribe to Firebase topic |
+| unsubscribeFromTopic | function | / | any | No | Android | No | Unsubscribe from Firebase topic |
+| presentLocalNotification | function | / | any | No | iOS/Android | Yes | Present local notification |
+| scheduleLocalNotification | function | / | any | No | Android | No | Schedule local notification (Android) |
+| cancelLocalNotifications | function | userInfo: any | any | No | Deprecated | No | Cancel local notifications |
+| cancelLocalNotification | function | notificationId: any | any | No | iOS/Android | Yes | Cancel single local notification |
+| clearLocalNotification | function | / | any | No | iOS/Android | Yes | Clear local notification |
+| cancelAllLocalNotifications | function | / | any | No | iOS/Android | Yes | Cancel all local notifications |
+| setApplicationIconBadgeNumber | function | / | any | No | iOS/Android | Yes | Set application icon badge number |
+| getApplicationIconBadgeNumber | function | / | any | No | iOS/Android | Yes | Get application icon badge number |
+| popInitialNotification | function | handler: any | any | No | iOS/Android | Yes | Get initial notification |
+| checkPermissions | function | / | any | No | iOS/Android | Yes | Check notification permissions |
+| abandonPermissions | function | / | any | No | iOS/Android | Yes | Abandon notification permissions |
+| clearAllNotifications | function | / | any | No | iOS/Android | Yes | Clear all notifications |
+| removeAllDeliveredNotifications | function | / | any | No | iOS/Android | Yes | Remove all delivered notifications |
+| getDeliveredNotifications | function | / | any | No | iOS/Android | Yes | Get delivered notification list |
+| getScheduledLocalNotifications | function | callback: any | any | No | iOS/Android | Yes | Get scheduled notification list |
+| removeDeliveredNotifications | function | / | any | No | iOS/Android | Yes | Remove specified delivered notifications |
+| invokeApp | function | / | any | No | iOS/Android | Yes | Launch application |
+| getChannels | function | / | any | No | iOS/Android | Yes | Get notification channel list |
+| channelExists | function | / | any | No | iOS/Android | Yes | Check if notification channel exists |
+| createChannel | function | / | any | No | iOS/Android | Yes | Create notification channel |
+| channelBlocked | function | / | any | No | iOS/Android | Yes | Check whether the specified channel is blocked |
+| deleteChannel | function | / | any | No | iOS/Android | Yes | Delete notification channel |
+| setNotificationCategories | function | / | any | No | iOS | No | Set notification categories (iOS) |
 
-## 7. Properties
+## Known Issues
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+## Other
+  
+## Directory Structure
+````
+/react-native-push-notification  # Project root directory
+├── harmony                      # HarmonyOS adaptation code
+│    └─ push_notification.har               # Har
+│    └─ push_notification                   # HarmonyOS Adaptation Core Code
+│          └─ Index.ets                     # entry file
+│          └─ src/main/ets  
+│              └─ PushNotificationPackage.ets  # Main Function Implementation   
+├── src                  
+│    └─ NativePushNotification.ts  # Entry file
+├── README.md      # Chinese installation and usage instructions
+├── README_en.md   # English installation and usage instructions            
+````
+  
+## Contribution code
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+Any issues found during use can be submitted as an [Issue](https://gitcode.com/openharmony-sig/rntpc_ios/issues), and of course, [PR](https://gitcode.com/openharmony-sig/rntpc_ios/pulls) submissions are also welcome.
+  
+## License
 
-**Parameters:**
-
-_NotificationRequest:_
-
-| Name       | Description                                                       | Type    | Required | Platform | HarmonyOS Support |
-| ---------- | ----------------------------------------------------------------- | ------- | -------- | -------- | ----------------- |
-| `id`       | Identifier of the notification                                    | string  | yes      | All      | yes               |
-| `title`    | A short description of the reason for the notification            | string  | yes      | All      | yes               |
-| `subtitle` | A secondary description of the reason for the notification        | string  | no       | All      | no               |
-| `body`     | The message displayed in the notificatio                          | string  | yes      | All      | yes               |
-| `badge`    | The number to display as the app's icon badge                     | number  | no       | All      | yes               |
-| `fireDate` | The date and time when the system should deliver the notification | object  | no       | All      | no               |
-| `repeats`  | Sets notification to repeat                                       | boolean | no       | All      | no               |
-| `repeatsComponent`  | An object indicating which parts of fireDate should be repeated                                       | object | no       | All      | no               |
-| `sound`  | The sound played when the notification is fired                                       | string | no       | All      | no               |
-| `category`  | The category of this notification, required for actionable notifications                                       | string | no       | All      | no               |
-| `isSilent` | If true, the notification will appear without sound               | boolean | no       | All      | yes               |
-| `isCritical` |  If true, the notification sound be played even when the device is locked, muted, or has Do Not Disturb enabled               | boolean | no       | All      | no               |
-| `criticalSoundVolume` | A number between 0 and 1 for volume of critical notification. Default volume will be used if not specified               | number | no       | All      | no               |
-| `userInfo` | An object containing additional notification data                 | object  | no       | All      | yes               |
-| `isTimeZoneAgnostic` | If true, fireDate adjusted automatically upon time zone changes (e.g. for an alarm clock)                 | boolean  | no       | All      | no               |
-| `interruptionLevel` | A string specifying the interruption level. Valid values are `'active'`, `'passive'`, `'timeSensitive'`, or `'critical'`                 | string  | no       | All      | no               |
-
-## 8. Known Issues
-
-- [ ] The **NotificationManager** specifications of HarmonyOS are different from those of iOS. Some parameters contained in **NotificationRequest** are not adapted to HarmonyOS: [issue#1](https://github.com/react-native-oh-library/react-native-push-notification-ios/issues/4).
-- [ ] Some APIs in the source library do not have the corresponding API processing logic on HarmonyOS: [issue#2](https://github.com/react-native-oh-library/react-native-push-notification-ios/issues/3).
-
-## 9. Others
-
-## 10. License
-
-This project is licensed under [The MIT License (MIT)](https://github.com/react-native-push-notification/ios/blob/master/LICENSE).
+This project is licensed under [The MIT License (MIT)](https://github.com/react-native-push-notification/ios/blob/master/LICENSE) ，Please enjoy and participate freely in open source.
