@@ -28,7 +28,7 @@
 ## 1、安装与使用
 
 > [!TIP] 注意：
-`react-native-reanimated version >= 4.0.0`, `worklets` 已单独独立成库，需要单独引入，参照[@react-native-ohos/react-native-worklets文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md)。
+`react-native-reanimated version >= 4.0.0`, `worklets` 已单独独立成库，需要单独引入，参照[@react-native-ohos/react-native-worklets文档](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md)，目前只支持 Hermes，不支持切换至其他 JS 引擎切换。
 
 进入到工程目录并输入以下命令：
 

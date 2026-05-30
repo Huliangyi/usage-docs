@@ -26,7 +26,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 ## 1. Installation and Usage
 
 > [!TIP] Attention：
-`react-native-reanimated version >= 4.0.0`, `worklets` has been separated into a standalone library and needs to be imported separately. Refer to the [@react-native-ohos/react-native-worklets documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md)
+`react-native-reanimated version >= 4.0.0`, `worklets` has been separated into a standalone library and needs to be imported separately. Refer to the [@react-native-ohos/react-native-worklets documentation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/react-native-worklets.md) ,Currently, only Hermes is supported, and switching to other JS engines is not supported..
 
 Go to the project directory and execute the following instruction:
 
