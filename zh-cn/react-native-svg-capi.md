@@ -501,10 +501,10 @@ ohpm install
 |   rotate   |      旋转每个单独字形的方向      |      array      | No       | All      | Yes               |
 |  opacity   |              透明度              |     number      | No       | All      | Yes               |
 | inlineSize |          水平或垂直尺寸          |     number      | No       | All      | No               |
-| alignmentBaseline | 指定文本的对齐基线        |      string      | NO       | ALL      | Yes               |
+| alignmentBaseline | 指定文本的对齐基线        |      string      | No      | All    | Yes               |
 | baselineShift | 设置垂直位置调整              | number\| string  | No       | All      | Yes               |
-| lengthAdjust | 调整文本以适应特定的布局约束    |      string      | No       | All      | Yes               |
-| textLength | 指定文本应该被渲染的长度          |     number       | No       | All      | Yes               |
+| lengthAdjust | 调整文本以适应特定的布局约束    |      string      | No       | No      | No              |
+| textLength | 指定文本应该被渲染的长度          |     number       | No       | No     | No              |
 
 **TSpan**：绘制文本或 Text 内的子文本
 

@@ -503,8 +503,8 @@ The following are the currently supported component properties：
 |    inlineSize     |                 Horizontal or vertical size                  |     number      | No       | All      | No                |
 | alignmentBaseline |         Specifies the alignment baseline of the text         |     string      | No       | All      | Yes               |
 |   baselineShift   |              Sets vertical position adjustment               | number\| string | No       | All      | Yes               |
-|   lengthAdjust    |       Adjusts text to fit specific layout constraints        |     string      | No       | All      | Yes               |
-|    textLength     |       Specifies the length the text should be rendered       |     number      | No       | All      | Yes               |
+|   lengthAdjust    |       Adjusts text to fit specific layout constraints        |     string      | No       | No       | No                |
+|    textLength     |       Specifies the length the text should be rendered       |     number      | No       | No       | No                |
 
 **TSpan**: Draws text or sub-text within Text
 
