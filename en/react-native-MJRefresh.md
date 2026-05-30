@@ -275,6 +275,17 @@ Verified in the following versions.
 
 For more details, see [react-native-MJRefresh](https://github.com/react-native-studio/react-native-MJRefresh)
 
+**ScrollView component**: A scroll component implemented by MJRefresh by inheriting the ScrollView of the React Native framework.
+There are no interface changes. It is fully consistent with the React Native ScrollView, and only supports receiving and displaying custom refresh headers defined by MJRefresh.
+
+**FlatList component**: A scroll component implemented by MJRefresh by inheriting the FlatList of the React Native framework.
+There are no interface changes, and it is identical to the React Native FlatList.
+
+**ListView component**: A scroll component implemented by MJRefresh by inheriting the ListView of the React Native framework.
+This component is unavailable on HarmonyOS. React Native ListView was deprecated in v0.43 and is no longer officially recommended. It was completely removed in v0.60 and its code can no longer function properly.
+
+**MJRefresh component**: A custom refresh header component.
+
 | Name               | Description | Type     | Required | Platform | HarmonyOS Support (ArkTS) |HarmonyOS Support (CAPI) |
 | :----------------- | ----------- | -------- | -------- | -------- | ----------------- |----------------- |
 | onRefresh          | Triggered when refresh | function | No       | IOS      | yes               |yes               |
