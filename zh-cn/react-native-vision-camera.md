@@ -1,137 +1,68 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-vision-camera</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/mrousavy/react-native-vision-camera">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/mrousavy/react-native-vision-camera/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
+# <center>react-native-vision-camera</center>
 
+本项目基于 [react-native-vision-camera](https://github.com/mrousavy/react-native-vision-camera) 开发。
 
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-vision-camera | 4.7.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/releases)   | 0.61.*       | 否 | API12+ | 4.7.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-vision-camera) |
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-vision-camera)
+## 简介
 
-## 安装与使用
+react-native-vision-camera 用于打开摄像机并拍照/录视频等。
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+## 下载安装
 
-| 三方库版本  | 发布信息                                                  | 支持RN版本 |
-|--------| ------------------------------------------------------------ | ---------- |
-| <= 4.0.2@deprecated  | [@react-native-oh-tpl/react-native-vision-camera Releases(deprecated)](https://github.com/react-native-oh-library/react-native-vision-camera/releases) | 0.72       |
-| 4.0.3                | [@react-native-ohos/react-native-vision-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/releases)   | 0.72       |
-| 4.7.1                | [@react-native-ohos/react-native-vision-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/releases)   | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
-
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-vision-camera
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-vision-camera
 ```
 
-<!-- tabs:end -->
-
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```jsx
-import { Button, Text, View } from 'react-native';
-import React, { useRef } from 'react';
-import { Camera, useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
-
-export default function VisionCameraDemo() {
-    const device = useCameraDevice('back');
-    const format = useCameraFormat(device, [
-        { videoResolution: { width: 3048, height: 2160 } },
-        { fps: 60 },
-    ]);
-    const { hasPermission, requestPermission } = useCameraPermission();
-    const camera = useRef<Camera>(null);
-
-    if (!device) {
-        return <Text>No Devices</Text>;
-    }
-
-    if (!hasPermission) {
-        requestPermission();
-    }
-
-    const onTakePhoto = async () => {
-        const photoFile = await camera.current?.takePhoto();
-        console.log("takePhoto photoFile:" + photoFile);
-    };
-
-    return (
-        <View style={{ flex: 1 }}>
-            <Camera
-                style={{ flex: 1 }}
-                ref={camera}
-                device={device}
-                format={format}
-                isActive={true}
-                preview={true}
-                photo={true}
-            />
-            <View style={{ width: '100%', position: 'absolute', bottom: 0, left: 0, zIndex: 999 }}>
-                <Button title="拍照" onPress={onTakePhoto}></Button>
-            </View>
-        </View>
-    );
-}
-
-```
 
 ## Link
 
-|                                  | 是否支持autolink | RN框架版本 |
-|----------------------------------|-----------------|------------|
-| ~4.7.1                           |  No              |  0.77     |
-| ~4.0.3                           |  Yes             |  0.72     |
-| <= 4.0.2@deprecated              |  No              |  0.72     |
+|  版本                         | 是否支持autolink | RN框架版本 |
+|--------------------------------------|-----------------|------------|
+| ~ 4.7.1                              |  No              |  0.61     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
-
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.引入原生端代码
+### 2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -141,14 +72,13 @@ export default function VisionCameraDemo() {
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-vision-camera": "file:../../node_modules/@react-native-ohos/react-native-vision-camera/harmony/vision_camera.har",
-  }  
+  }
 ```
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -157,11 +87,9 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 VisionCameraPackage
-
-> 若使用的是 <= 4.0.2 版本，请跳过本章。
+### 3. 配置 CMakeLists 和引入 VisionCameraPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
@@ -184,7 +112,6 @@ add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 # RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-vision-camera/src/main/cpp" ./vision-camera)
-
 # RNOH_END: manual_package_linking_1
 
 file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
@@ -206,22 +133,36 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 
 ```diff
 #include "RNOH/PackageProvider.h"
-#include "generated/RNOHGeneratedPackage.h"
 #include "SamplePackage.h"
-+#include "VisionCameraPackage.h"
++ #include "VisionCameraPackage.h"
 
 using namespace rnoh;
 
 std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
     return {
-        std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<VisionCameraPackage>(ctx),
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<VisionCameraPackage>(ctx),
     };
 }
 ```
 
-### 4.在 ArkTs 侧引入 VisionCameraView 组件
+### 4.在 ArkTs 侧引入 VisionCameraModulePackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+  ... 
++ import { VisionCameraModulePackage } from "@react-native-ohos/react-native-vision-camera/ts";
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new VisionCameraModulePackage(ctx),
+  ];
+}
+```
+
+### 5. 在 ArkTs 侧引入 VisionCameraView
 
 找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
@@ -242,6 +183,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 }
 ...
 ```
+
 在`entry/src/main/ets/pages/index.ets`中，如果当前文件中存在`arkTsComponentNames`数组(后续版本新增内容)，则需要在其中追加：`VisionCameraView.NAME`;
 
 ```ts
@@ -250,30 +192,13 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
   ...
 ```
 
-
-
-### 5.在 ArkTs 侧引入 VisionCameraModulePackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-  ... 
-+ import { VisionCameraModulePackage } from "@react-native-ohos/react-native-vision-camera/ts";
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new VisionCameraModulePackage(ctx),
-  ];
-}
-```
 </details>
 
-## 运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -286,13 +211,9 @@ ohpm install
 
 ### 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+本文档内容基于以下版本验证通过：
 
-在以下版本验证通过：
-
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 ### 权限要求
 
@@ -379,89 +300,145 @@ ohpm install
 }
 ```
 
-## 属性
+ ## 使用示例
+下面的代码展示了这个库的基本使用场景：
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+> [!WARNING] 使用时 import 的库名不变。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+```javascript
+import { Button, Text, View } from 'react-native';
+import React, { useRef } from 'react';
+import { Camera, useCameraDevice, useCameraFormat, useCameraPermission } from 'react-native-vision-camera';
 
-| Name                               | Description                                                  | Type     | Required | Platform          | HarmonyOS  Support |
-| ---------------------------------- | ------------------------------------------------------------ | -------- | -------- | ----------------- | ------------------ |
-| isActive                           | Whether the Camera should actively stream video frames, or not | boolean  | yes      | All               | yes                |
-| device                             | The Camera Device to use                                     | object   | yes      | All               | yes                |
-| preview                            | Enables **preview** streaming                                | boolean  | no       | All               | yes                |
-| photo                              | Enables **photo capture** with the `takePhoto` function      | boolean  | no       | All               | yes                |
-| video                              | Enables **video capture** with the `startRecording` function | boolean  | no       | All               | yes                |
-| audio                              | Enables **audio capture** for video recordings               | boolean  | no       | All               | yes                |
-| enableLocation                     | Enables location streaming to add GPS EXIF tags to captured photos and  videos | boolean  | no       | All               | yes                |
-| torch                              | Set the current torch mode                                   | string   | no       | All               | yes                |
-| zoom                               | Specifies the zoom factor of the current camera, in  "factor"/scale | number   | no       | All               | yes                |
-| enableZoomGesture                  | Enables or disables the native pinch to zoom gesture         | boolean  | no       | All               | yes                |
-| exposure                           | Specifies the Exposure bias of the current camera. A lower value means  darker images, a higher value means brighter images | number   | no       | All               | yes                |
-| format                             | Selects a given format. By default, the best matching format is chosen | object   | no       | All               | yes                |
-| resizeMode                         | Specifies the Preview's resize mode                          | string   | no       | All               | yes                |
-| androidPreviewViewType             | Specifies the implementation mode for the Preview View on Android | string   | no       | Android | no                |
-| fps                                | Specify the frames per second this camera should stream frames at. | number   | no       | All               | yes                |
-| videoHdr                           | Enables or disables HDR Video Streaming for Preview, Video and Frame  Processor via a 10-bit wide-color pixel format | boolean  | no       | All               | yes                |
-| photoHdr                           | Enables or disables HDR Photo Capture via a double capture routine that  combines low- and high exposure photos | boolean  | no       | Android/iOS       | no                 |
-| photoQualityBalance                | Configures the photo pipeline for a specific quality balance  prioritization. | string   | no       | All               | yes                |
-| enableBufferCompression            | Enables or disables lossy buffer compression for the video stream | boolean  | no       | Android/iOS       | no                 |
-| lowLightBoost                      | Enables or disables low-light boost on this camera device.   | boolean  | no       | Android/iOS       | no                 |
-| videoStabilizationMode             | Specifies the video stabilization mode to use.               | string   | no       | All               | yes                |
-| enableDepthData                    | Enables or disables depth data delivery for photo capture.   | boolean  | no       | Android/iOS       | no                 |
-| enablePortraitEffectsMatteDelivery | A boolean specifying whether the photo render pipeline is prepared for  portrait effects matte delivery. | boolean  | no       | Android/iOS       | no                 |
-| enableFpsGraph                     | If `true`, show a debug view to display the FPS of the Video Pipeline | boolean  | no       | Android/iOS       | no                 |
-| onError                            | Called when any kind of runtime error occured.               | function | no       | All               | yes                |
-| onInitialized                      | Called when the camera session was successfully initialized. This will  get called everytime a new device is set. | function | no       | All               | yes                |
-| onStarted                          | Called when the camera started the session (`isActive={true}`) | function | no       | All               | yes                |
-| onStopped                          | Called when the camera stopped the session (`isActive={false}`) | function | no       | All               | yes                |
-| onShutter                          | Called just before a photo or snapshot is captured.          | function | no       | All               | yes                |
-| codeScanner                        | A CodeScanner that can detect QR-Codes or Barcodes using platform-native  APIs | object   | no       | All               | yes                |
-| videoAspectRatio                        | Set the aspect ratio of recorded videos to adapt to various device scenarios(16/9、1:1) | number   | no       | no               | yes                |
-| photoAspectRatio                        | Set aspect ratio for taking photos to adapt to various device scenarios(4/3、1:1) | number   | no       | no               | yes                |
-| isMirrored                        | Set camera mirroring | boolean   | no       | Android/iOS       | yes                |
+export default function VisionCameraDemo() {
+  const device = useCameraDevice('back');
+  const format = useCameraFormat(device, [
+    { videoResolution: { width: 3048, height: 2160 } },
+    { fps: 60 },
+  ]);
+  const { hasPermission, requestPermission } = useCameraPermission();
+  const camera = useRef<Camera>(null);
 
-## 静态方法
+  if (!device) {
+    return <Text>No Devices</Text>;
+  }
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+  if (!hasPermission) {
+    requestPermission();
+  }
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+  const onTakePhoto = async () => {
+    const photoFile = await camera.current?.takePhoto();
+    console.log("takePhoto photoFile:" + photoFile);
+  };
 
-| Name                            | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
-| ------------------------------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| takePhoto                       | Take a single photo and write it's content to a temporary file. | function | no       | All         | yes               |
-| focus                           | Focus the camera to a specific point in the coordinate system. | function | no       | All         | yes               |
-| startRecording                  | Start a new video recording.                                 | function | no       | All         | yes               |
-| stopRecording                   | Stop the current video recording.                            | function | no       | All         | yes               |
-| pauseRecording                  | Pauses the current video recording.                          | function | no       | All         | yes               |
-| resumeRecording                 | Resumes a currently paused video recording.                  | function | no       | All         | yes               |
-| getAvailableCameraDevices       | Get a list of all available camera devices on the current phone. | function | no       | All         | yes               |
-| getCameraPermissionStatus       | Gets the current Camera Permission Status.                   | function | no       | All         | yes               |
-| requestCameraPermission         | Shows a "request permission" alert to the user, and resolves  with the new camera permission status. | function | no       | All         | yes               |
-| getMicrophonePermissionStatus   | Gets the current Microphone-Recording Permission Status.     | function | no       | All         | yes               |
-| requestMicrophonePermission     | Shows a "request permission" alert to the user, and resolves  with the new microphone permission status. | function | no       | All         | yes               |
-| getLocationPermissionStatus     | Gets the current Location Permission Status.                 | function | no       | All         | yes               |
-| requestLocationPermission       | Shows a "request permission" alert to the user, and resolves  with the new location permission status. | function | no       | All         | yes               |
-| takeSnapshot                    | Captures a snapshot of the Camera view and write it's content to a  temporary file. | function | no       | Android/iOS | no                |
-| cancelRecording                 | Cancel the current video recording. The temporary video file will be  deleted, | function | no       | Android/iOS | no                |
-| addCameraDevicesChangedListener | Adds a listener that gets called everytime the Camera Devices change | function | no       | Android/iOS | no                |
+  return (
+    <View style={{ flex: 1 }}>
+      <Camera
+        style={{ flex: 1 }}
+        ref={camera}
+        device={device}
+        format={format}
+        isActive={true}
+        preview={true}
+        photo={true}
+      />
+      <View style={{ width: '100%', position: 'absolute', bottom: 0, left: 0, zIndex: 999 }}>
+        <Button title="拍照" onPress={onTakePhoto}></Button>
+      </View>
+    </View>
+  );
+}
+```
+
+## 使用说明
+**打开摄像机，拍照**
+```javascript
+  <Camera
+    style={{ flex: 1 }}
+    ref={camera}
+    device={device}
+    format={format}
+    isActive={true}
+    preview={true}
+    photo={true}
+  />
+```
+
+## 接口说明
+
+> [!TIP] "平台"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS平台支持"列为 yes 表示 HarmonyOS平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+### 静态 API
+| 名称     | 参数类型 | 返回值 | 必填 | 平台 | HarmonyOS平台支持 | 描述  |
+|--------|-----|-------|-------|--------|-----|-----------------|
+| takePhoto |viewRef,Json| PhotoFile | no | All | yes | 拍摄一张照片并将其内容写入临时文件。 |
+| focus |viewRef, Json| void | no | All | yes | 将相机聚焦到坐标系中的特定点。 |
+| startRecording |viewRef,Json| void | no | All | yes | 开始新的视频录制。 |
+| stopRecording |viewRef| void | no | All | yes | 停止当前视频录制。 |
+| pauseRecording |viewRef| void | no | All | yes | 暂停当前视频录制。 |
+| resumeRecording |viewRef| void | no | All | yes | 恢复当前暂停的视频录制。 |
+| getAvailableCameraDevices |viewRef| any | no | All | yes | 获取当前手机上所有可用摄像头设备的列表。 |
+| getCameraPermissionStatus |viewRef| any | no | All | yes | 获取当前摄影机权限状态。 |
+| requestCameraPermission |viewRef| any | no | All | yes | 向用户显示“请求权限”警报，并使用新的摄像机权限状态进行解决。 |
+| getMicrophonePermissionStatus |viewRef| any | no | All | yes |获取当前的麦克风录制权限状态。 |
+| requestMicrophonePermission |viewRef| any | no | All | yes | 向用户显示“请求权限”警报，并使用新的麦克风权限状态进行解决。 |
+| getLocationPermissionStatus |viewRef| any | no | All | yes | 获取本机权限状态。 |
+| requestLocationPermission |viewRef| any | no | All | yes | 向用户显示“请求权限”警报，并使用新的位置权限状态进行解决。 |
+| takeSnapshot |viewRef| any | no | Android/iOS | no | 捕获“相机”视图的快照并将其内容写入临时文件。 |
+| cancelRecording |viewRef| void | no | Android/iOS | no | 取消当前视频录制。临时视频文件将被删除 |
+| addCameraDevicesChangedListener |viewRef| any | no | Android/iOS | no | 添加一个监听器，每次相机设备更改时都会调用该监听器 |
 
 ## API
+| 名称     | 参数类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述  |
+| -------- | ---- | -------- | -------- | ---------- | ------------------- |
+| useCameraDevice | hook | no | All | yes | 使用排序过滤器获取最能满足您要求的最佳匹配相机设备。 |
+| useCameraDevices | hook | no | All | yes | 获取此手机的所有可用照相/摄像机设备。 |
+| useCameraFormat | hook | no | All | yes | 使用排序过滤器获取满足您要求的给定设备的最佳匹配相机格式。默认情况下，格式按从高到低的分辨率排序。 |
+| useCameraPermission | hook | no | All | yes | 返回用户是否已授予使用相机的权限。 |
+| useMicrophonePermission | hook | no | All | yes | 返回用户是否已授予使用麦克风的权限。|
+| useLocationPermission | hook | no | All | yes | 返回用户是否已授予使用位置的权限。 |
+| useCodeScanner | hook | no | All | yes | 创建一个`CodeScanner`实例并将其传递给`<Camera>` |
+| useFrameProcessor | hook | no | All | no | 返回保存的帧处理器函数，您可以将其传递给`<Camera>`。 |
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-| Name                    | Description                                                  | Type | Required | Platform | HarmonyOS Support |
-| ----------------------- | ------------------------------------------------------------ | ---- | -------- | -------- | ----------------- |
-| useCameraDevice         | Get the best matching Camera device that best satisfies your  requirements using a sorting filter. | hook | no       | All      | yes               |
-| useCameraDevices        | Get all available Camera Devices this phone has.             | hook | no       | All      | yes               |
-| useCameraFormat         | Get the best matching Camera format for the given device that  satisfies your requirements using a sorting filter. By default, formats are  sorted by highest to lowest resolution. | hook | no       | All      | yes               |
-| useCameraPermission     | Returns whether the user has granted permission to use the  Camera, or not. | hook | no       | All      | yes               |
-| useMicrophonePermission | Returns whether the user has granted permission to use the  Microphone, or not. | hook | no       | All      | yes               |
-| useLocationPermission   | Returns whether the user has granted permission to use the  Location, or not. | hook | no       | All      | yes               |
-| useCodeScanner          | create a `CodeScanner` instance and pass it to the  `<Camera>` | hook | no       | All      | yes               |
-| useFrameProcessor       | Returns a memoized Frame Processor function wich you can pass  to the `<Camera>`. | hook | no       | All      | no                |
+## 属性
+| 名称     | 类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述  |
+| --------------- | -------- | -------- | ----------- | ------- | ----------------------- |
+| isActive | boolean | yes | All | 是 | 摄像头是否应主动流式传输视频帧 |
+| device | object | yes | All | 是 | 要使用的摄像头设备 |
+| preview | boolean | no | All | 是 | 启用**预览**流 |
+| photo | boolean | no | All | 是 | 启用**拍照**功能（使用 `takePhoto` 方法） |
+| video | boolean | no | All | 是 | 启用**视频录制**功能（使用 `startRecording` 方法） |
+| audio | boolean | no | All | 是 | 为视频录制启用**音频采集** |
+| enableLocation | boolean | no | All | 是 | 启用位置信息，为拍摄的照片和视频添加 GPS EXIF 标签 |
+| torch | string | no | All | 是 | 设置当前闪光灯模式 |
+| zoom | number | no | All | 是 | 指定当前摄像头的缩放因子（倍数/比例） |
+| enableZoomGesture | boolean | no | All | 是 | 启用或禁用手势捏合缩放功能 |
+| exposure | number | no | All | 是 | 指定当前摄像头的曝光补偿值。值越低图像越暗，值越高图像越亮 |
+| format | object | no | All | 是 | 选择指定的格式。默认情况下会选择最佳匹配的格式 |
+| resizeMode | string | no | All | 是 | 指定预览画面的缩放模式 |
+| androidPreviewViewType | string | no | Android | 否 | 指定 Android 平台预览视图的实现模式 |
+| fps | number | no | All | 是 | 指定摄像头每秒流式传输的帧数 |
+| videoHdr | boolean | no | All | 是 | 通过 10 位宽色像素格式启用或禁用预览、视频和帧处理器的 HDR 视频流 |
+| photoHdr | boolean | no | Android/iOS | 否 | 通过双重拍摄（结合低曝光和高曝光照片）启用或禁用 HDR 照片拍摄 |
+| photoQualityBalance | string | no | All | 是 | 配置照片处理管道，以优先满足特定的画质平衡需求 |
+| enableBufferCompression | boolean | no | Android/iOS | 否 | 启用或禁用视频流的有损缓冲区压缩 |
+| lowLightBoost | boolean | no | Android/iOS | 否 | 在此摄像头设备上启用或禁用弱光增强功能 |
+| videoStabilizationMode | string | no | All | 是 | 指定要使用的视频防抖模式 |
+| enableDepthData | boolean | no | Android/iOS | 否 | 启用或禁用拍照时的深度数据传递 |
+| enablePortraitEffectsMatteDelivery | boolean | no | Android/iOS | 否 | 指定照片渲染管道是否为人像效果蒙版传递做好准备 |
+| enableFpsGraph | boolean | no | Android/iOS | 否 | 如果为 `true`，显示调试视图以展示视频管道的 FPS |
+| onError | function | no | All | 是 | 发生任何运行时错误时调用 |
+| onInitialized | function | no | All | 是 | 摄像头会话成功初始化时调用。每次设置新设备时都会调用此方法 |
+| onStarted | function | no | All | 是 | 摄像头启动会话时调用（`isActive={true}`） |
+| onStopped | function | no | All | 是 | 摄像头停止会话时调用（`isActive={false}`） |
+| onShutter | function | no | All | 是 | 即将拍摄照片或快照时调用 |
+| codeScanner | object | no | All | 是 | 使用平台原生 API 检测二维码或条形码的代码扫描器 |
+| videoAspectRatio | number | no | no | 是 | 设置录制视频的宽高比，以适应各种设备场景（16:9、1:1） |
+| photoAspectRatio | number | no | no | 是 | 设置拍摄照片的宽高比，以适应各种设备场景（4:3、1:1） |
+| isMirrored | boolean | no | Android/iOS | 是 | 设置摄像头镜像 |
 
 ## 遗留问题
 
@@ -487,8 +464,27 @@ ohpm install
 - [ ] 无法监听相机设备变更 [issue#20](https://github.com/react-native-oh-library/react-native-vision-camera/issues/20) 
 
 ## 其他
+  
+## 目录结构
+````
+/rntpc_react-native-vision-camera  # 项目根目录
+├── harmony              # 鸿蒙适配代码
+│    └─ vision_camera.har          # har包
+│    └─ vision_camera              # 鸿蒙适配核心代码
+│          └─ index.ets            # 鸿蒙适配代码入口    
+│          └─ src/main/ets/turbomodule  
+│              └─ VisionCameraModule.ts  # 主要功能实现   
+├── src
+│    └─ NativeVisionCameraModule.ts  # 入口文件
+│    └─ NativeVisionCameraView.ts    # 入口文件       
+├── README.md      # 中文安装使用方法
+├── README_en.md   # 英文安装使用方法                     
+````
+  
+## 贡献代码
 
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-vision-camera/pulls) 。
+  
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/mrousavy/react-native-vision-camera/blob/main/LICENSE) ，请自由地享受和参与开源。
-
