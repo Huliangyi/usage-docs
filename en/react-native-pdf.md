@@ -1,111 +1,44 @@
-> Template version: v0.4.0
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-pdf</code> </h1>
-</p>
+# <center>react-native-pdf</center>
 
-This project is based on [react-native-pdf](https://github.com/wonday/react-native-pdf).
+This project is based on [react-native-pdf](https://github.com/wonday/react-native-pdf) develop。
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-pdf`. The version correspondence details are as follows:
-
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-pdf | ~6.9.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/releases) | 0.82.* | No | API12+ | 6.7.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-pdf) |
-| @react-native-ohos/react-native-pdf | ~6.8.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/releases) | 0.77.* | No | API12+ | 6.7.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-pdf) |
-| @react-native-ohos/react-native-pdf | ~6.7.5 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/releases) | 0.72.* | Yes | API12+ | 6.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-pdf) |
-| @react-native-oh-tpl/react-native-pdf@deprecated | <= 6.7.4-0.3.6 | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-pdf/releases) | 0.72.* | No | API12+ | 6.7.4 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-pdf) |
+| @react-native-ohos/react-native-pdf | ~6.7.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/releases) | 0.61.* | No | API12+ | 6.7.6  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-pdf) |
 
-## 1. Installation and Usage
+## Introduction
+
+react-native-pdf is used to open the pdf file to read.
+
+## Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
-<!-- tabs:start -->
-
-#### npm
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-pdf
 ```
 
-#### yarn
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-pdf
 ```
 
-<!-- tabs:end -->
+## Link
 
-The following code shows the basic use scenario of the repository:
+|   Version                      | Supported Autolink	 | Supported RN Version |
+|--------------------------------------|-----------------|------------|
+| ~6.7.0                              |  No              |  0.61     |
 
-> [!WARNING] The name of the imported repository remains unchanged.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide:https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-```tsx
-import React from "react";
-import { View, Dimensions, StyleSheet } from "react-native";
-import Pdf from "react-native-pdf";
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-export function PdfExample() {
-  // const source = { uri: 'https://www-file.huawei.com/minisite/media/annual_report/annual_report_2022_cn.pdf', cache: true };
-  const source = require("../assets/test.pdf");
-
-  return (
-    <View style={styles.sectionContainer}>
-      <Pdf
-        source={source}
-        onLoadComplete={(numberOfPages, filePath) => {
-          console.log(`Number of pages: ${numberOfPages}`);
-        }}
-        onPageChanged={(page, numberOfPages) => {
-          console.log(`Current page: ${page}`);
-        }}
-        onError={(error) => {
-          console.log(error);
-        }}
-        onPressLink={(uri) => {
-          console.log(`Link pressed: ${uri}`);
-        }}
-        style={styles.pdf}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  sectionContainer: {
-    flex: 1,
-    justifyContent: "flex-start",
-    alignItems: "center",
-  },
-  pdf: {
-    flex: 1,
-    width: Dimensions.get("window").width,
-    height: Dimensions.get("window").height,
-  },
-});
-```
-
-## 2. Link
-
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~6.9.0                               |  No                   |  0.82                |
-| ~6.8.0                               |  No                   |  0.77                |
-| ~6.7.5                              |  Yes                  |  0.72                |
-| <= 6.7.4-0.3.6@deprecated            |  No                   |  0.72                |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
-
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
-
-The HarmonyOS implementation of this library depends on the native code of @react-native-ohos/react-native-blob-util. If you have already integrated this library into your HarmonyOS project, you do not need to integrate it again; you can skip the steps in this section and use it directly.
-
-If you haven't integrated it yet, please refer to the [Link section of the @react-native-ohos/react-native-blob-util documentation](/react-native-blob-util.md#link) for integration.
-
-### 2.1. Overrides RN SDK
+### 1. Overrides RN SDK
 
 To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
 
@@ -113,14 +46,15 @@ For more information about the purpose of this field, please refer to the [offic
 
 ```json
 {
-   ...
-   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
   }
 }
 ```
 
-### 2.2. Introducing Native Code
+### 2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -135,7 +69,6 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-pdf": "file:../../node_modules/@react-native-ohos/react-native-pdf/harmony/pdfview.har"
   }
 ```
@@ -151,11 +84,9 @@ ohpm install
 
 Method 2: Directly link to the source code.
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> [!TIP] For details, see [Directly Linking Source Code]([/link-source-code.md](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)).
 
-### 2.3. Configuring CMakeLists and Introducing PdfViewPackage
-
-> If you are using version <= 6.7.4-0.3.6, please skip this chapter.
+### 3. Configuring CMakeLists and Introducing PdfViewPackage
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -211,8 +142,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-
-### 2.4. Introducing RTNPdfView Component to ArkTS
+### 4. Introduce RTNPdfView on the ArkTs side
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
@@ -247,8 +177,9 @@ const arkTsComponentNames: Array<string> = [
 + PDF_VIEW_TYPE
   ];
 ```
+</details>
 
-### 2.5. Running
+###  Running
 
 Click the `sync` button in the upper right corner.
 
@@ -261,96 +192,184 @@ ohpm install
 
 Then build and run the code.
 
-</details>
 
-## 3. Constraints
+## Constraints
 
-### 3.1. Compatibility
+### Compatibility
 
-This document is verified based on the following versions:
+Verified in the following versions: 
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 4. Properties
+## Usage example
+
+The following code shows the basic use scenario of the repository:
+
+> [!WARNING] The name of the imported repository remains unchanged.
+
+```javascript
+import React from "react";
+import { View, Dimensions, StyleSheet } from "react-native";
+import Pdf from "react-native-pdf";
+
+export function PdfExample() {
+  // const source = { uri: 'https://www-file.huawei.com/minisite/media/annual_report/annual_report_2022_cn.pdf', cache: true };
+  const source = require("../assets/test.pdf");
+
+  return (
+    <View style={styles.sectionContainer}>
+      <Pdf
+        source={source}
+        onLoadComplete={(numberOfPages, filePath) => {
+          console.log(`Number of pages: ${numberOfPages}`);
+        }}
+        onPageChanged={(page, numberOfPages) => {
+          console.log(`Current page: ${page}`);
+        }}
+        onError={(error) => {
+          console.log(error);
+        }}
+        onPressLink={(uri) => {
+          console.log(`Link pressed: ${uri}`);
+        }}
+        style={styles.pdf}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  sectionContainer: {
+    flex: 1,
+    justifyContent: "flex-start",
+    alignItems: "center",
+  },
+  pdf: {
+    flex: 1,
+    width: Dimensions.get("window").width,
+    height: Dimensions.get("window").height,
+  },
+});
+```
+
+## Instructions for Use
+**Open the pdf file to read**
+```javascript
+  <Pdf
+    source={source}
+    onLoadComplete={(numberOfPages, filePath) => {
+      console.log(`Number of pages: ${numberOfPages}`);
+    }}
+    onPageChanged={(page, numberOfPages) => {
+      console.log(`Current page: ${page}`);
+    }}
+    onError={(error) => {
+      console.log(error);
+    }}
+    onPressLink={(uri) => {
+      console.log(`Link pressed: ${uri}`);
+    }}
+    style={styles.pdf}
+  />
+```
+
+## Interface Description
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                            | Description                                                                                                                                                                                     | Type                                                          | Required | Platform      | HarmonyOS Support |
-|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| ------------------------------------------------------------- | -------- | ------------- |-------------------|
-| source                          | PDF source like {uri:xxx, cache:false}. see the following for detail.                                                                                                                           | object                                                        | YES      | iOS / Android | yes               |
-| page                            | initial page index                                                                                                                                                                              | number                                                        | NO       | iOS / Android | yes               |
-| scale                           | should minScale<=scale<=maxScale                                                                                                                                                                | number                                                        | NO       | iOS / Android | yes               |
-| minScale                        | min scale                                                                                                                                                                                       | number                                                        | NO       | iOS / Android | yes               |
-| maxScale                        | max scale                                                                                                                                                                                       | number                                                        | NO       | iOS / Android | yes               |
-| horizontal                      | draw page direction, if you want to listen the orientation change, you can use [[react-native-orientation-locker\]](https://github.com/react-native-oh-library/react-native-orientation-locker) | bool                                                          | NO       | iOS / Android | no                |
-| showsHorizontalScrollIndicator  | shows or hides the horizontal scroll bar indicator on iOS                                                                                                                                       | bool                                                          | NO       | iOS           | no                |
-| showsVerticalScrollIndicator    | shows or hides the vertical scroll bar indicator on iOS                                                                                                                                         | bool                                                          | NO       | iOS           | no                |
-| fitWidth                        | if true fit the width of view, can not use fitWidth=true together with scale                                                                                                                    | bool                                                          | NO       | iOS / Android | yes                |
-| fitPolicy                       | 0:fit width, 1:fit height, 2:fit both(default)                                                                                                                                                  | number                                                        | NO       | iOS / Android | yes               |
-| spacing                         | the breaker size between pages                                                                                                                                                                  | number                                                        | NO       | iOS / Android | yes               |
-| password                        | pdf password, if password error, will call OnError() with message "Password required or incorrect password."                                                                                    | string                                                        | NO       | iOS / Android | yes               |
-| style                           | support normal view style, you can use this to set border/spacing color...                                                                                                                      | object                                                        | NO       | iOS / Android | yes               |
-| renderActivityIndicator         | when loading show it as an indicator, you can use your component                                                                                                                                | (progress) => Component                                       | NO       | iOS / Android | yes                |
-| enableAntialiasing              | improve rendering a little bit on low-res screens, but maybe course some problem on Android 4.4, so add a switch                                                                                | bool                                                          | NO       | iOS / Android | no                |
-| enablePaging                    | only show one page in screen                                                                                                                                                                    | bool                                                          | NO       | iOS / Android | no                |
-| enableRTL                       | scroll page as "page3, page2, page1"                                                                                                                                                            | bool                                                          | NO       | iOS / Android | no                |
-| enableAnnotationRendering       | enable rendering annotation, notice:iOS only support initial setting,not support realtime changing                                                                                              | bool                                                          | NO       | iOS           | no                |
-| enableDoubleTapZoom             | Enable double tap to zoom gesture                                                                                                                                                               | bool                                                          | NO       | iOS / Android | no                |
-| trustAllCerts                   | Allow connections to servers with self-signed certification                                                                                                                                     | bool                                                          | NO       | iOS / Android | no                |
-| singlePage                      | Only show first page, useful for thumbnail views                                                                                                                                                | bool                                                          | NO       | iOS / Android | no                |
-| onLoadProgress                  | callback when loading, return loading progress (0-1)                                                                                                                                            | function(percent)                                             | NO       | iOS / Android | yes               |
-| onLoadComplete                  | callback when pdf load completed, return total page count, pdf local/cache path, {width,height} and table of contents                                                                           | function(numberOfPages, path, {width, height}, tableContents) | NO       | iOS / Android | partially         |
-| onPageChanged                   | callback when page changed ,return current page and total page count                                                                                                                            | function(page,numberOfPages)                                  | NO       | iOS / Android | yes               |
-| onError                         | callback when error happened                                                                                                                                                                    | function(error)                                               | NO       | iOS / Android | yes               |
-| onPageSingleTap                 | callback when page was single tapped                                                                                                                                                            | function(page)                                                | NO       | iOS / Android | no                |
-| onScaleChanged                  | callback when scale page                                                                                                                                                                        | function(scale)                                               | NO       | iOS / Android | yes               |
-| onPressLink                     | callback when link tapped                                                                                                                                                                       | function(uri)                                                 | NO       | iOS / Android | yes               |
-| scrollEnabled (6.7.7+)          | enable or disable scrolling                                                                                                                                                                     | bool                                                          | NO       | iOS           | yes               |
-| progressContainerStyle (6.7.7+) | support normal view style, you can use this to set border/spacing color                                                                                                                         | object                                                        | NO       | iOS / Android | yes                |
+### API
+| Name | Params Type | Return | Required | Platform | HarmonyOS Support | Description  |
+|--------|-----|-------|-------|--------|-----|-----------------|
+| setPage | number | void | NO | iOS / Android | yes | Set the current page of the PDF component. pageNumber is a positive integer. If pageNumber > numberOfPages, current page is not changed. |
+
+## Properties
+
+| Name | Type | Required | Platform | HarmonyOS Support | Description |
+| ---- | --------- | -------- | ------------- | ----------------- | -------- |
+| source | object | YES | iOS / Android | yes | PDF source like {uri:xxx, cache:false}. see the following for detail. |
+| page | number | NO | iOS / Android | yes | initial page index |
+| scale | number | NO | iOS / Android | yes | should minScale<=scale<=maxScale |
+| minScale | number | NO | iOS / Android | yes | min scale |
+| maxScale | number | NO | iOS / Android | yes | max scale |
+| horizontal | bool | NO | iOS / Android | no | draw page direction, if you want to listen the orientation change, you can use [react-native-orientation-locker](https://github.com/react-native-oh-library/react-native-orientation-locker) |
+| showsHorizontalScrollIndicator | bool | NO | iOS | no | shows or hides the horizontal scroll bar indicator on iOS |
+| showsVerticalScrollIndicator | bool | NO | iOS | no | shows or hides the vertical scroll bar indicator on iOS |
+| fitWidth | bool | NO | iOS / Android | yes | if true fit the width of view, can not use fitWidth=true together with scale |
+| fitPolicy | number | NO | iOS / Android | yes | 0:fit width, 1:fit height, 2:fit both(default) |
+| spacing | number | NO | iOS / Android | yes | the breaker size between pages |
+| password | string | NO | iOS / Android | yes | pdf password, if password error, will call OnError() with message "Password required or incorrect password." |
+| style | object | NO | iOS / Android | yes | support normal view style, you can use this to set border/spacing color... |
+| renderActivityIndicator | (progress) => Component | NO | iOS / Android | yes | when loading show it as an indicator, you can use your component |
+| enableAntialiasing | bool | NO | iOS / Android | no | improve rendering a little bit on low-res screens, but maybe course some problem on Android 4.4, so add a switch |
+| enablePaging | bool | NO | iOS / Android | no | only show one page in screen |
+| enableRTL | bool | NO | iOS / Android | no | scroll page as "page3, page2, page1" |
+| enableAnnotationRendering | bool | NO | iOS | no | enable rendering annotation, notice:iOS only support initial setting,not support realtime changing |
+| enableDoubleTapZoom | bool | NO | iOS / Android | no | Enable double tap to zoom gesture |
+| trustAllCerts | bool | NO | iOS / Android | no | Allow connections to servers with self-signed certification |
+| singlePage | bool | NO | iOS / Android | no | Only show first page, useful for thumbnail views |
+| onLoadProgress | function(percent) | NO | iOS / Android | yes | callback when loading, return loading progress (0-1) |
+| onLoadComplete | function(numberOfPages, path, {width, height}, tableContents) | NO | iOS / Android | partially | callback when pdf load completed, return total page count, pdf local/cache path, {width,height} and table of contents |
+| onPageChanged | function(page,numberOfPages) | NO | iOS / Android | yes | callback when page changed ,return current page and total page count |
+| onError | function(error) | NO | iOS / Android | yes | callback when error happened |
+| onPageSingleTap | function(page) | NO | iOS / Android | no | callback when page was single tapped |
+| onScaleChanged | function(scale) | NO | iOS / Android | yes | callback when scale page |
+| onPressLink | function(uri) | NO | iOS / Android | yes | callback when link tapped |
+| scrollEnabled (6.7.7+) | bool | NO | iOS | yes | enable or disable scrolling |
+| progressContainerStyle (6.7.7+) | object | NO | iOS / Android | no | support normal view style, you can use this to set border/spacing color |
 
 #### Source
 
-| Name          | Description                                   | Type   | Required | Platform      | HarmonyOS Support |
-| ------------- | --------------------------------------------- | ------ | -------- | ------------- | ----------------- |
-| uri           | see the following for detail.                 | object | YES      | iOS / Android | yes               |
-| cache         | use cache or not                              | bool   | NO       | iOS / Android | yes               |
-| cacheFileName | specific file name for cached pdf file        | string | NO       | iOS / Android | yes               |
-| expiration    | cache file expired seconds (0 is not expired) | number | NO       | iOS / Android | yes               |
-| method        | request method when uri is a url              | string | NO       | iOS / Android | no                |
-| headers       | request headers when uri is a url             | object | NO       | iOS / Android | no                |
+| Name | Type | Required | Platform | HarmonyOS Support | Description |
+| ------------- | ------ | -------- | ------------- | ----------------- | --------------- |
+| uri | object | YES | iOS / Android | yes | see the following for detail. |
+| cache | bool | NO | iOS / Android | yes | use cache or not |
+| cacheFileName | string | NO | iOS / Android | yes | specific file name for cached pdf file |
+| expiration | number | NO | iOS / Android | yes | cache file expired seconds (0 is not expired) |
+| method | string | NO | iOS / Android | no | request method when uri is a url |
+| headers | object | NO | iOS / Android | no | request headers when uri is a url |
 
 #### Uri
 
-| Name                                                               | Description                                                                             | Type          | Required | Platform      | HarmonyOS Support |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ------------- | -------- | ------------- | ----------------- |
-| {uri:"http://xxx/xxx.pdf"}                                         | load pdf from a url                                                                     | object        | NO       | iOS / Android | yes               |
-| {require("./test.pdf")}                                            | load pdf relate to js file (do not need add by xcode)                                   | require(path) | NO       | iOS           | yes               |
-| {uri:"bundle-assets://path/to/xxx.pdf"}                            | load pdf from assets, the file should be at Android/app/src/main/assets/path/to/xxx.pdf | object        | NO       | iOS           | no                |
-| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."}              | load pdf from base64 string                                                             | object        | NO       | iOS / Android | yes               |
-| {uri:"file:///absolute/path/to/xxx.pdf"}                           | load pdf from local file system                                                         | object        | NO       | iOS / Android | yes               |
-| {uri:"ms-appx:///xxx.pdf"}                                         | load pdf bundled with UWP app                                                           | object        | NO       | Windows       | no                |
-| {uri:"content://com.example.blobs/xxxxxxxx-...?offset=0&size=xxx"} | load pdf from content URI                                                               | object        | NO       | iOS           | no                |
-| {uri:"blob:xxxxxxxx-...?offset=0&size=xxx"}                        | load pdf from blob URL                                                                  | object        | NO       | Android       | no                |
+| Name | Type | Required | Platform | HarmonyOS Support | Description |
+| ---- | ------------- | -------- | ------------- | ----------------- | ----------- |
+| {uri:"http://xxx/xxx.pdf"} | object | NO | iOS / Android | yes | load pdf from a url |
+| {require("./test.pdf")} | require(path) | NO | iOS | yes | load pdf relate to js file (do not need add by xcode) |
+| {uri:"bundle-assets://path/to/xxx.pdf"} | object | NO | iOS | no | load pdf from assets, the file should be at Android/app/src/main/assets/path/to/xxx.pdf |
+| {uri:"data:application/pdf;base64,JVBERi0xLjcKJc..."} | object | NO | iOS / Android | yes | load pdf from base64 string |
+| {uri:"file:///absolute/path/to/xxx.pdf"} | object | NO | iOS / Android | yes | load pdf from local file system |
+| {uri:"ms-appx:///xxx.pdf"} | object | NO | Windows | no | load pdf bundled with UWP app |
+| {uri:"content://com.example.blobs/xxxxxxxx-...?offset=0&size=xxx"} | object | NO | iOS | no | load pdf from content URI |
+| {uri:"blob:xxxxxxxx-...?offset=0&size=xxx"} | object | NO | Android | no | load pdf from blob URL |
 
-#### Static Methods
-
-| Name    | Description                                                                                                                              | Type                 | Required | Platform      | HarmonyOS Support |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | -------- | ------------- | ----------------- |
-| setPage | Set the current page of the PDF component. pageNumber is a positive integer. If pageNumber > numberOfPages, current page is not changed. | function(pageNumber) | NO       | iOS / Android | yes                |
-
-## 5. Known Issues
+## Known Issues
 
 - [ ] The onLoadComplete callback function parameters currently only support `numberOfPages` and `path`: [issue#47](https://github.com/react-native-oh-library/react-native-pdf/issues/47)
 - [ ] Some interfaces of the original library do not have corresponding attributes or interface processing logic in HarmonyOS: [issue#48](https://github.com/react-native-oh-library/react-native-pdf/issues/48)
-- [x] Some properties in V0.77 have not yet been implemented for HarmonyOS: [issue#1](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/issues/1)
+- [ ] Some properties in V0.77 have not yet been implemented for HarmonyOS: [issue#1](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/issues/1)
 
-## 6. Others
+## Other
+  
+## Directory Structure
+````
+/rntpc_react-native-pdf  # Project root directory
+├── harmony              # HarmonyOS adaptation code
+│    └─ pdfview.har          # Har
+│    └─ pdfview              # HarmonyOS Adaptation Core Code
+│          └─ index.ets      # entry file   
+│          └─ src/main/ets/components/mainpage
+│              └─ RTNPdfView.ets  # Main Function Implementation   
+├── fabric                  
+│    └─ RNPDFPdfNativeComponent.js  # entry file       
+├── README.md      # Chinese installation and usage instructions
+├── README_en.md   # English installation and usage instructions                    
+````
+  
+## Contribution code
 
-## 7. License
+Any issues found during use can be submitted as an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/issues), and of course, [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-pdf/pulls) submissions are also welcome.
+  
+## License
 
-This project is licensed under [The MIT License (MIT)](https://github.com/wonday/react-native-pdf/blob/master/LICENSE).
+This project is licensed under [The MIT License (MIT)](https://github.com/wonday/react-native-pdf/blob/master/LICENSE) ，Please enjoy and participate freely in open source.
