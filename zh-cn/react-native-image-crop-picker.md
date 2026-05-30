@@ -1,160 +1,47 @@
->模板版本：v0.3.0
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-image-crop-picker</code> </h1>
-</p>
+# <center>react-native-image-crop-picker</center>
 
-> [!Tip] [Github 地址](https://github.com/react-native-oh-library/react-native-image-crop-picker)
+本项目基于 [react-native-image-crop-picker](https://github.com/ivpusic/react-native-image-crop-picker) 开发。
 
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-crop-picker |  0.49.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.61.* | 否 | API12+ | 0.50.1 | [Npm Address](https://www.npmjs.com) |
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-image-crop-picker`，具体版本所属关系如下：
-| Version                        | Package Name       | Repository          |  Release            |Supported RN Version  |
-| ------------------------------ | ----------------   | ------------------- | ------------------- | -------------------- |
-| <= 0.40.3-0.0.14@deprecated  | @react-native-oh-tpl/react-native-image-crop-picker | [Github](https://github.com/react-native-oh-library/react-native-image-crop-picker) | [Github Releases](https://github.com/react-native-oh-library/react-native-image-crop-picker/releases) | 0.72 |
-| 0.40.5 | @react-native-ohos/react-native-image-crop-picker   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.72 |
-| 0.50.2 | @react-native-ohos/react-native-image-crop-picker   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.77 |
-| 0.51.2 | @react-native-ohos/react-native-image-crop-picker   | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/releases) | 0.82 |
+## 简介
 
-## 1.安装与使用
+react-native-image-crop-picker 用于选取单/多个图片和(或)视频、可对图片做矩/圆形裁剪、压缩等。
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-image-crop-picker
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-image-crop-picker
 ```
 
-<!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
+## Link
 
-> [!TIP] 使用时 import 的库名不变。
-
-
-```
-import React, {Component} from 'react';
-import {
-  Alert,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
-
-export class ImageCropPickerDemo extends Component {
-  constructor(props: {}) {
-    super(props);
-    this.state = {
-      image: null,
-      images: null,
-    };
-  }
-
-  pickSingleWithCamera(
-    cropping: boolean,
-    mediaType: 'photo' | 'video' = 'photo',
-  ) {
-    ImagePicker.openCamera({
-      cropping: cropping,
-      width: 500,
-      height: 500,
-      includeExif: true,
-      mediaType,
-    })
-      .then(image => {
-        this.setState({
-          image: {
-            uri: image.path,
-            width: image.width,
-            height: image.height,
-            mime: image.mime,
-          },
-          images: null,
-        });
-      })
-      .catch(e => Alert.alert('Error', e.message));
-  }
-
-  renderImage(image) {
-    return (
-      <Image
-        style={{width: 300, height: 300, resizeMode: 'contain'}}
-        source={image}
-      />
-    );
-  }
-  render() {
-    return (
-      <View style={styles.container}>
-        <ScrollView>
-          {this.state.image ? this.renderImage(this.state.image) : null}
-          {this.state.images
-            ? this.state.images.map(i => (
-                <View key={i.uri}>{this.renderImage(i)}</View>
-              ))
-            : null}
-        </ScrollView>
-        <TouchableOpacity
-          onPress={() => this.pickSingleWithCamera(false)}
-          style={styles.button}>
-          <Text style={styles.text}>Select Single Image With Camera</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-}
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  button: {
-    backgroundColor: 'blue',
-    marginBottom: 10,
-  },
-  text: {
-    color: 'white',
-    fontSize: 20,
-    textAlign: 'center',
-  },
-});
-
-```
-
-
-## 2. Link
-
-|                             | 是否支持autolink | RN框架版本 |
-|-----------------------------|-----------------|------------|
-| ~0.51.2                     |  No              |  0.82     |
-| ~0.50.2                     |  No              |  0.77     |
-| ~0.40.5                     |  Yes             |  0.72     |
-| <= 0.40.3-0.0.14@deprecated |  No              |  0.72     |
+| 版本                                | 是否支持autolink | RN框架版本 |
+|--------------------------------------|-----------------|------------|
+| 0.49.1                              |  No              |  0.61     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
-
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 2.1 在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 1. Overrides RN SDK
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
@@ -163,21 +50,21 @@ const styles = StyleSheet.create({
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm 在线版本
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.2 引入原生端代码
+### 2. 引入原生端代码
 
 目前有两种方法：
 
-- 通过 har 包引入（推荐）
+- 通过 har 包引入；
 - 直接链接源码。
 
-方法一：通过 har 包引入
+方法一：通过 har 包引入（推荐）
 
 > [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
@@ -185,16 +72,15 @@ const styles = StyleSheet.create({
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-image-crop-picker": "file:../../node_modules/@react-native-ohos/react-native-image-crop-picker/harmony/image_crop_picker.har"
   }
 ```
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
-```
+```bash
 cd entry
 ohpm install
 ```
@@ -203,18 +89,23 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-### 2.3 配置 CMakeLists 和引入 ImageCropPickerPackage
-
-> 若使用的是 <= 0.40.3-0.0.14 版本，请跳过本章。
+### 3. 配置 CMakeLists 和引入 ImageCropPickerPackage
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
@@ -223,12 +114,13 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-image-crop-picker/src/main/cpp" ./image-crop-picker)
 # RNOH_END: manual_package_linking_1
 
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
-
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
@@ -253,8 +145,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
-
-### 2.4 在 ArkTs 侧引入 ImageCropPickerPackage
+### 4. 在 ArkTs 侧引入 ImageCropPickerPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -264,15 +155,13 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
-+   new ImageCropPickerPackage(ctx),
++    new ImageCropPickerPackage(ctx),
   ];
 }
 ```
-
 </details>
 
-## 3. 必要的配置项
+### 必要的配置项
 
 > [!TIP] 该模块的内容无法通过autolink自动生成，始终需要手动配置。
 
@@ -416,121 +305,488 @@ struct ImageEdit {
 }
 ```
 
-## 4. 运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
-```
+```bash
 cd entry
 ohpm install
 ```
 
 然后编译、运行即可。
 
-## 5. 约束与限制
+## 约束与限制
 
 ### 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-> [!TIP] version>=0.51.2的版本需要在DevEco StudioDevEco Studio 6.0.1(API21)及以上版本编译。
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.120;
-鸿蒙化react-native-image-crop-picker版本在0.51.2及以后，编译需要DevEco Studio 6.0.1(API21)及以上版本。
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 6. API
+ ## 使用示例
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
+
+```javascript
+import React, {Component} from 'react';
+import {
+  Alert,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import ImagePicker from 'react-native-image-crop-picker';
+import Video from 'react-native-video';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  button: {
+    backgroundColor: 'blue',
+    marginBottom: 10,
+  },
+  text: {
+    color: 'white',
+    fontSize: 20,
+    textAlign: 'center',
+  },
+});
+
+interface ImageState {
+  uri: string;
+  width: number;
+  height: number;
+  mime: string;
+}
+
+interface AppState {
+  image: ImageState | null;
+  images: ImageState[] | null;
+}
+
+export default class App extends Component<{}, AppState> {
+  constructor(props: {}) {
+    super(props);
+    this.state = {
+      image: null,
+      images: null,
+    };
+  }
+
+  pickSingleWithCamera(
+    cropping: boolean,
+    mediaType: 'photo' | 'video' = 'photo',
+  ) {
+    ImagePicker.openCamera({
+      cropping: cropping,
+      width: 500,
+      height: 500,
+      includeExif: true,
+      mediaType,
+    })
+      .then(image => {
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
+
+  pickSingleBase64(cropit: boolean) {
+    ImagePicker.openPicker({
+      width: 300,
+      height: 300,
+      cropping: cropit,
+      includeBase64: true,
+      includeExif: true,
+    })
+      .then(image => {
+        console.log(`received base64 image, ${image.width},${image.height},${image.mime}`);
+        this.setState({
+          image: {
+            uri: `data:${image.mime};base64,` + (image as any).data,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
+
+  cleanupImages() {
+    ImagePicker.clean()
+      .then(() => {
+        console.log('removed tmp images from tmp directory');
+      })
+      .catch(e => {
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  cleanupSingleImage() {
+    let image =
+      this.state.image ||
+      (this.state.images && this.state.images.length
+        ? this.state.images[0]
+        : null);
+    console.log(`will cleanup image ${image.uri}`, image);
+
+    ImagePicker.cleanSingle(image?.uri || '')
+      .then(() => {
+        console.log(`removed tmp image ${image?.uri} from tmp directory`);
+      })
+      .catch(e => {
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  cropLast() {
+    if (!this.state.image) {
+      return Alert.alert(
+        'No image',
+        'Before open cropping only, please select image',
+      );
+    }
+
+    ImagePicker.openCropper({
+      path: this.state.image.uri,
+      width: 200,
+      height: 200,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        console.log('received cropped image', image);
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          //images: null,
+        });
+      })
+      .catch(e => {
+        console.log(e);
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  pickSingle(cropit: boolean, circular: boolean = false) {
+    ImagePicker.openPicker({
+      width: 500,
+      height: 500,
+      cropping: cropit,
+      cropperCircleOverlay: circular,
+      sortOrder: 'none',
+      compressImageMaxWidth: 1000,
+      compressImageMaxHeight: 1000,
+      compressImageQuality: 1,
+      compressVideoPreset: 'MediumQuality',
+      includeExif: true,
+      cropperStatusBarColor: 'white',
+      cropperToolbarColor: 'white',
+      cropperActiveWidgetColor: '#ff0000',
+      cropperToolbarWidgetColor: '#3498DB',
+    })
+      .then(image => {
+        console.log('received image', image);
+        this.setState({
+          image: {
+            uri: image.path,
+            width: image.width,
+            height: image.height,
+            mime: image.mime,
+          },
+          images: null,
+        });
+      })
+      .catch(e => {
+        console.log(e);
+        Alert.alert('Error', e.message);
+      });
+  }
+
+  pickMultiple() {
+    ImagePicker.openPicker({
+      multiple: true,
+      waitAnimationEnd: false,
+      sortOrder: 'desc',
+      includeExif: true,
+      forceJpg: true,
+    })
+      .then(images => {
+        this.setState({
+          image: null,
+          images: images.map(i => {
+            console.log('received image', i);
+            return {
+              uri: i.path,
+              width: i.width,
+              height: i.height,
+              mime: i.mime,
+            };
+          }),
+        });
+      })
+      .catch(e => Alert.alert('Error', e.message));
+  }
+
+  scaledHeight(oldW: number, oldH: number, newW: number) {
+    return (oldH / oldW) * newW;
+  }
+
+  renderVideo(video: ImageState) {
+    console.log('rendering video');
+    return (
+      <View style={{height: 300, width: 300}}>
+        <Video
+          source={{uri: video.uri, type: video.mime}}
+          style={{position: 'absolute', top: 0, left: 0, bottom: 0, right: 0}}
+          rate={1}
+          paused={false}
+          volume={1}
+          muted={false}
+          resizeMode={'cover'}
+          onError={e => console.log(e)}
+          onLoad={load => console.log(load)}
+          repeat={true}
+        />
+      </View>
+    );
+  }
+
+  renderImage(image: ImageState) {
+    return (
+      <Image
+        style={{width: image.width, height: image.height, resizeMode: 'contain'}}
+        source={image}
+      />
+    );
+  }
+
+  renderAsset(image: ImageState) {
+    if (image.mime && image.mime.toLowerCase().indexOf('video/') !== -1) {
+      return this.renderVideo(image);
+    }
+
+    return this.renderImage(image);
+  }
+
+  render() {
+    return (
+      <View style={styles.container}>
+        <ScrollView>
+          {this.state.image ? this.renderAsset(this.state.image) : null}
+          {this.state.images
+            ? this.state.images.map(i => (
+                <View key={i.uri}>{this.renderAsset(i)}</View>
+              ))
+            : null}
+        </ScrollView>
+
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Image With Camera</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(false, 'video')}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Video With Camera</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingleWithCamera(true)}
+          style={styles.button}>
+          <Text style={styles.text}>
+            Select Single With Camera With Cropping
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingle(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => this.cropLast()} style={styles.button}>
+          <Text style={styles.text}>Crop Last Selected Image</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingleBase64(false)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single Returning Base64</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingle(true)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single With Cropping</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => this.pickSingle(true, true)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Single With Circular Cropping</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={this.pickMultiple.bind(this)}
+          style={styles.button}>
+          <Text style={styles.text}>Select Multiple</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={this.cleanupImages.bind(this)}
+          style={styles.button}>
+          <Text style={styles.text}>Cleanup All Images</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={this.cleanupSingleImage.bind(this)}
+          style={styles.button}>
+          <Text style={styles.text}>Cleanup Single Image</Text>
+        </TouchableOpacity>
+        <Text style={styles.text}></Text>
+      </View>
+    );
+  }
+}
+```
+
+## 使用说明
+**选取图片/视频，图片裁剪，清理单个/全部临时文件**
+```javascript
+  ImagePicker.openCamera({
+      cropping: cropping,
+      width: 500,
+      height: 500,
+      includeExif: true,
+      mediaType,
+    });
+  ImagePicker.openPicker({
+      width: 300,
+      height: 300,
+      cropping: cropit,
+      includeBase64: true,
+      includeExif: true,
+    })
+  ImagePicker.openCropper({
+      path: this.state.image.uri,
+      width: 200,
+      height: 200,
+      mediaType: 'photo',
+    })
+  ImagePicker.cleanSingle(image?.uri || '')
+  ImagePicker.clean()
+```
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name        | Description                                                  | Type     | Required | Platform    | HarmonyOS Support |
-| ----------- | ------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| openPicker  | 调用带裁剪功能的单图选择器                                   | function | no       | iOS/Android | yes               |
-| clean       | 模块会生成临时图片，这些图片将在后续自动清理。若需强制清理，可使用 `clean` 方法清除所有临时文件，或通过 `cleanSingle(path)` 方法删除单个临时文件。 | function | no       | iOS/Android | yes               |
-| openCropper | 裁剪图片并支持旋转                                           | function | no       | iOS/Android | yes               |
-| cleanSingle | 删除单个缓存文件                                             | function | no       | iOS/Android | yes               |
-| openCamera  | 从相机选择图片                                               | function | no       | iOS/Android | yes               |
+### API
+| 名称     | 参数类型 | 返回值 | 必填 | 平台 | HarmonyOS平台支持 | 描述  |
+| ------ | ----- | ------ | ------ | ------ | -------- |-----|
+| openPicker  |  Options     | PossibleArray | yes       | iOS/Android | yes               |调用带裁剪功能的单图选择器|
+| openCamera  | Options   | PossibleArray | yes       | iOS/Android | yes               |从相机选择图片|
+| openCropper |  CropperOptions | Image | yes       | iOS/Android | yes               |裁剪图片并支持旋转|
+| cleanSingle | string   | void | yes       | iOS/Android | yes               |删除单个缓存文件|
+| clean       | / | void | /       | iOS/Android | yes               |模块会生成临时图片，这些图片将在后续自动清理。若需强制清理，可使用 `clean` 方法清除所有临时文件，或通过 `cleanSingle(path)` 方法删除单个临时文件。|
 
-## 7. 属性
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+### 属性
 
 **裁剪配置项**
 
-| Name                                      | Type                                                         | Description                                                  | Required | Platform | HarmonyOS Support |
-| ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------- | ----------------- |
-| cropping                                  | bool (default false)                                         | 启用或禁用裁剪功能                                           | no       | All      | yes               |
-| width                                     | number                                                       | 启用 `cropping` 选项时，结果图片的宽度                       | no       | All      | yes               |
-| height                                    | number                                                       | 启用 `cropping` 选项时，结果图片的高度                       | no       | All      | yes               |
-| multiple                                  | bool (default false)                                         | 启用或禁用多图选择功能                                       | no       | All      | yes               |
-| writeTempFile (iOS only)                  | bool (default true)                                          | 设为 false 时，不会为选中的图片生成临时文件。当你使用 `includeBase64` 选项获取文件内容且无需从磁盘读取文件时，此设置可提升性能。 | no       | iOS      | yes               |
-| includeBase64                             | bool (default false)                                         | 设为 true 时，图片文件内容将以 Base64 编码字符串的形式存在于 `data` 属性中。 提示：若要将此字符串用作图片源，可按以下方式使用：`<Image source={{uri: `data:image.mime;base64,𝑖𝑚𝑎𝑔𝑒.𝑚𝑖𝑚𝑒;𝑏𝑎𝑠𝑒64,{image.data}`}} />` | no       | All      | yes               |
-| includeExif                               | bool (default false)                                         | 在响应中包含图片的 EXIF 数据                                 | no       | All      | yes               |
-| avoidEmptySpaceAroundImage (iOS only)     | bool (default true)                                          | 设为 true 时，图片将始终填充遮罩区域。                       | no       | iOS      | no                |
-| cropperActiveWidgetColor (Android only)   | string (default `"#424242"`)                                 | 裁剪图片时，指定活动组件（ActiveWidget）的颜色。             | no       | Android  | no                |
-| cropperStatusBarColor (Android only)<sup>deprecated from 0.51.1</sup>      | string (default `"#424242"`)                                   | 裁剪图片时，指定状态栏（StatusBar）的颜色。                  | no       | Android  | no                |
-| cropperStatusBarLight (Android only)<sup>supported from 0.51.1</sup>      | boolean (default true)                                   | 在裁剪图像时，若状态栏为浅色（图标为浅色），则为真；若状态栏为深色（图标为深色），则为假。                  | no       | Android  | no                |
-| cropperNavigationBarLight (Android only)<sup>supported from 0.51.1</sup>      | string (boolean false)                                   | 在裁剪图像时，若为浅色导航栏（深色图标），则为真；若为深色导航栏（浅色图标），则为假。                  | no       | Android  | no                |
-| cropperToolbarColor (Android only)        | string (default `#424242`)                                   | 裁剪图片时，指定工具栏（Toolbar）的颜色。                    | no       | Android  | no                |
-| cropperToolbarWidgetColor (Android only)  | string (default `darker orange`)                             | 裁剪图片时，指定工具栏文本和按钮的颜色。                     | no       | Android  | no                |
-| freeStyleCropEnabled                      | bool (default false)                                         | 允许用户自定义裁剪区域的矩形范围                             | no       | All      | yes               |
-| cropperToolbarTitle                       | string (default `Edit Photo`)                                | 裁剪图片时，指定工具栏的标题。                               | no       | All      | yes               |
-| cropperCircleOverlay                      | bool (default false)                                         | 启用或禁用圆形裁剪遮罩。                                     | no       | All      | yes                |
-| disableCropperColorSetters (Android only) | bool (default false)                                         | 裁剪图片时，禁用裁剪库的颜色设置功能。                       | no       | Android  | no                |
-| minFiles (iOS only)                       | number (default 1)                                           | 启用 `multiple` 选项时，最少选择的文件数量                   | no       | iOS      | no                |
-| maxFiles (iOS only)                       | number (default 5)                                           | 启用 `multiple` 选项时，最多选择的文件数量                   | no       | iOS      | yes               |
-| waitAnimationEnd (iOS only)               | bool (default true)                                          | 当视图控制器（ViewController）的 `completion` 回调块被调用后，Promise 才会解析 / 拒绝 | no       | iOS      | no                |
-| smartAlbums (iOS only)                    | array ([supported values](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fblob%2Fmaster%2FREADME.md%23smart-album-types-ios)) (default ['UserLibrary', 'PhotoStream', 'Panoramas', 'Videos', 'Bursts']) | 可选择的智能相册列表                                         | no       | iOS      | no                |
-| useFrontCamera                            | bool (default false)                                         | 打开相机时是否默认使用前置 / 自拍相机。请注意，并非所有 Android 设备都支持此参数，详见 [issue #1058](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fissues%2F1058) | no       | All      | yes               |
-| compressVideoPreset (iOS only)            | string (default MediumQuality)                               | 选择视频压缩所使用的预设参数                                 | no       | iOS      | no                |
-| compressImageMaxWidth                     | number (default none)                                        | 按最大宽度压缩图片                                 | no       | All      | no                |
-| compressImageMaxHeight                    | number (default none)                                        | 按最大高度压缩图片                                           | no       | All      | no                |
-| compressImageQuality                      | number (default 1 (Android)/0.8 (iOS))                       | 按指定质量压缩图片（取值范围 0-1，1 为最佳质量）。 在 iOS 上，大多数图片的质量值超过 0.8 后，视觉上的质量提升并不明显；而 0.8 的质量值相比 1 可将文件大小减少约一半或更多。 | no       | All      | yes               |
-| loadingLabelText (iOS only)               | string (default "Processing assets...")                      | 选择器中图片加载时显示的文本                                 | no       | iOS      | no                |
-| mediaType                                 | string (default any)                                         | 图片选择支持的媒体类型，可选值为：'photo'（照片）、'video'（视频）或 'any'（任意） | no       | All      | yes               |
-| showsSelectedCount (iOS only)             | bool (default true)                                          | 是否显示已选中的资源数量                                     | no       | iOS      | no                |
-| sortOrder (iOS only)                      | string (default 'none', supported values: 'asc', 'desc', 'none') | 打开图片选择器时，按创建日期对相册 / 图片详情视图中的媒体资源进行排序 | no       | iOS      | no                |
-| forceJpg (iOS only)                       | bool (default false)                                         | 是否将照片转换为 JPG 格式。此设置也会将所有实况照片（Live Photo）转换为对应的 JPG 格式 | no       | iOS      | yes               |
-| showCropGuidelines (Android only)         | bool (default true)                                          | 裁剪过程中是否在图片上方显示 3x3 网格线                      | no       | Android  | yes               |
-| showCropFrame (Android only)              | bool (default true)                                          | 裁剪过程中是否显示裁剪框                                     | no       | Android  | yes               |
-| hideBottomControls (Android only)         | bool (default false)                                         | 是否显示底部控制栏                                           | no       | Android  | no                |
-| enableRotationGesture (Android only)      | bool (default false)                                         | 是否允许通过手势旋转图片                                     | no       | Android  | yes               |
-| cropperChooseText (iOS only)              | string (default choose)                                      | 确认选择按钮的文本                                           | no       | iOS      | yes               |
-| cropperChooseColor (iOS only)             | string (default `#FFCC00`)                                   | 确认选择按钮的十六进制颜色值。 [默认颜色由 TOCropViewController 控制](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L444). | no       | iOS      | yes               |
-| cropperCancelText (iOS only)              | string (default Cancel)                                      | 取消按钮的文本                                               | no       | iOS      | yes               |
-| cropperCancelColor (iOS only)             | string (default tint `iOS` color )                           | 默认值为 iOS 系统默认的 tint 颜色，[由 TOCropViewController 控制](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L433) | no       | iOS      | yes               |
-| cropperRotateButtonsHidden (iOS only)     | bool (default false)                                         | 启用或禁用裁剪器的旋转按钮                                   | no       | iOS      | yes               |
+| 名称     | 类型     | 必填 | 平台 | HarmonyOS平台支持 | 描述  |
+| ---- | ------------ | -------------- | -------- | -------- | ------ |
+| cropping | bool (default false) | no       | All      | yes | 启用或禁用裁剪功能 |
+| width | number | no       | All      | yes | 启用 `cropping` 选项时，结果图片的宽度 |
+| height | number | no       | All      | yes | 启用 `cropping` 选项时，结果图片的高度 |
+| multiple | bool (default false) | no       | All      | yes | 启用或禁用多图选择功能 |
+| writeTempFile (iOS only) | bool (default true) | no       | iOS      | yes | 设为 false 时，不会为选中的图片生成临时文件。当你使用 `includeBase64` 选项获取文件内容且无需从磁盘读取文件时，此设置可提升性能。 |
+| includeBase64 | bool (default false) | no | All | yes | 设为 true 时，图片文件内容将以 Base64 编码字符串的形式存在于 `data` 属性中。 提示：若要将此字符串用作图片源，可按以下方式使用：`<Image source={{uri: `data:image.mime;base64,𝑖𝑚𝑎𝑔𝑒.𝑚𝑖𝑚𝑒;𝑏𝑎𝑠𝑒64,{image.data}`}} />` |
+| includeExif | bool (default false) | no       | All      | yes               | 在响应中包含图片的 EXIF 数据 |
+| avoidEmptySpaceAroundImage (iOS only)     | bool (default true) | no       | iOS      | yes | 设为 true 时，图片将始终填充遮罩区域。 |
+| cropperActiveWidgetColor (Android only)   | string (default `"#424242"`) | no       | Android  | yes | 裁剪图片时，指定活动组件（ActiveWidget）的颜色。 |
+| cropperStatusBarColor (Android only)<sup>deprecated from 0.51.1</sup>      | string (default `"#424242"`) | no       | Android  | yes | 裁剪图片时，指定状态栏（StatusBar）的颜色。 |
+| cropperStatusBarLight (Android only)<sup>supported from 0.51.1</sup>      | boolean (default true) | no       | Android  | no | 在裁剪图像时，若状态栏为浅色（图标为浅色），则为真；若状态栏为深色（图标为深色），则为假。 |
+| cropperNavigationBarLight (Android only)<sup>supported from 0.51.1</sup>      | string (boolean false) | no       | Android  | no | 在裁剪图像时，若为浅色导航栏（深色图标），则为真；若为深色导航栏（浅色图标），则为假。 |
+| cropperToolbarColor (Android only)        | string (default `#424242`) | no       | Android  | yes | 裁剪图片时，指定工具栏（Toolbar）的颜色。 |
+| cropperToolbarWidgetColor (Android only)  | string (default `darker orange`) | no       | Android  | yes | 裁剪图片时，指定工具栏文本和按钮的颜色。 |
+| freeStyleCropEnabled                      | bool (default false) | no       | All      | yes | 允许用户自定义裁剪区域的矩形范围 |
+| cropperToolbarTitle                       | string (default `Edit Photo`) | no       | All      | yes | 裁剪图片时，指定工具栏的标题。 |
+| cropperCircleOverlay                      | bool (default false) | no       | All      | yes | 启用或禁用圆形裁剪遮罩。 |
+| disableCropperColorSetters (Android only) | bool (default false) | no       | Android  | no | 裁剪图片时，禁用裁剪库的颜色设置功能。 |
+| minFiles (iOS only)                       | number (default 1) | no | iOS | yes | 启用 `multiple` 选项时，最少选择的文件数量 |
+| maxFiles (iOS only)                       | number (default 5) | no | iOS | yes | 启用 `multiple` 选项时，最多选择的文件数量 |
+| waitAnimationEnd (iOS only)               | bool (default true) | no       | iOS      | no | 当视图控制器（ViewController）的 `completion` 回调块被调用后，Promise 才会解析 / 拒绝 |
+| smartAlbums (iOS only)                    | array ([supported values](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fblob%2Fmaster%2FREADME.md%23smart-album-types-ios)) (default ['UserLibrary', 'PhotoStream', 'Panoramas', 'Videos', 'Bursts']) | no       | iOS      | no | 可选择的智能相册列表 |
+| useFrontCamera                            | bool (default false) | no | All      | yes | 打开相机时是否默认使用前置 / 自拍相机。请注意，并非所有 Android 设备都支持此参数，详见 [issue #1058](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2Fivpusic%2Freact-native-image-crop-picker%2Fissues%2F1058) |
+| compressVideoPreset (iOS only)            | string (default MediumQuality) | no       | iOS      | no | 选择视频压缩所使用的预设参数 |
+| compressImageMaxWidth                     | number (default none) | no       | All      | yes | 按最大宽度压缩图片 |
+| compressImageMaxHeight                    | number (default none) | no       | All      | yes | 按最大高度压缩图片 |
+| compressImageQuality                      | number (default 1 (Android)/0.8 (iOS)) | no       | All      | yes | 按指定质量压缩图片（取值范围 0-1，1 为最佳质量）。 在 iOS 上，大多数图片的质量值超过 0.8 后，视觉上的质量提升并不明显；而 0.8 的质量值相比 1 可将文件大小减少约一半或更多。 |
+| loadingLabelText (iOS only)               | string (default "Processing assets...") | no | iOS | no | 选择器中图片加载时显示的文本 |
+| mediaType                                 | string (default any) | no | All      | yes | 图片选择支持的媒体类型，可选值为：'photo'（照片）、'video'（视频）或 'any'（任意） |
+| showsSelectedCount (iOS only)             | bool (default true) | no       | iOS      | no                | 是否显示已选中的资源数量 |
+| sortOrder (iOS only)                      | string (default 'none', supported values: 'asc', 'desc', 'none') | no | iOS | no | 打开图片选择器时，按创建日期对相册 / 图片详情视图中的媒体资源进行排序 |
+| forceJpg (iOS only)                       | bool (default false) | no       | iOS      | yes | 是否将照片转换为 JPG 格式。此设置也会将所有实况照片（Live Photo）转换为对应的 JPG 格式 |
+| showCropGuidelines (Android only)         | bool (default true) | no       | Android  | yes | 裁剪过程中是否在图片上方显示 3x3 网格线 |
+| showCropFrame (Android only)              | bool (default true) | no       | Android  | yes | 裁剪过程中是否显示裁剪框 |
+| hideBottomControls (Android only)         | bool (default false) | no       | Android  | yes | 是否显示底部控制栏 |
+| enableRotationGesture (Android only)      | bool (default false) | no       | Android  | yes | 是否允许通过手势旋转图片 |
+| cropperChooseText (iOS only)              | string (default choose) | no       | iOS      | yes | 确认选择按钮的文本 |
+| cropperChooseColor (iOS only)             | string (default `#FFCC00`) | no | iOS | yes | 确认选择按钮的十六进制颜色值。 [默认颜色由 TOCropViewController 控制](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L444). |
+| cropperCancelText (iOS only)              | string (default Cancel) | no | iOS | yes | 取消按钮的文本 |
+| cropperCancelColor (iOS only)             | string (default tint `iOS` color ) | no | iOS | yes | 默认值为 iOS 系统默认的 tint 颜色，[由 TOCropViewController 控制](https://gitee.com/link?target=https%3A%2F%2Fgithub.com%2FTimOliver%2FTOCropViewController%2Fblob%2Fa942414508012b13102f776eb65dac655f31cabb%2FObjective-C%2FTOCropViewController%2FViews%2FTOCropToolbar.m%23L433) |
+| cropperRotateButtonsHidden (iOS only)     | bool (default false) | no       | iOS      | yes | 启用或禁用裁剪器的旋转按钮 |
 
-## 8. 遗留问题
+## 遗留问题
 
-- [ ] react-native-image-crop-picker 图像将始终填充蒙版空间 [#4](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/4)
-- [ ] Android Demo中 ActiveWidget 改变颜色 [#5](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/5)
-- [ ] Android Demo中 改变状态栏颜色 [#6](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/6)
-- [ ] Android Demo中 改变工具栏颜色 [#7](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/7)
 - [ ] 裁剪图像时，禁用裁剪库的颜色设置器 [#8](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/8)
-- [X] 裁剪图像时，确定工具栏文本和按钮的颜色 [#9](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/9)
 - [ ] 调用ViewController“completion”块，Promise将解析/拒绝， HarmonyOS 不支持 [#10](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/10)
 - [ ] iOS支持智能相册列表  [#11](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/11)
 - [ ] iOS视频压缩的预设 [#12](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/12)
 - [ ] iOS智能相册排序  [#13](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/13)
-- [ ] Android Demo 设置是否显示底部控件 [#14](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/14)
-- [ ] 使用multiple选项时无法设置最小文件数 [#39](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/39)
 - [ ] 使用multiple选项时无法设置是否显示选中的资产数量 [#40](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/40)
 - [ ] photoAccessHelper选取完成之后没有loading过渡动画效果 [#45](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/45)
-- [X] @ohos.multimedia.image无法进行圆形效果裁切 [#46](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/46)
-- [ ] @ohos.multimedia.image中PackingOption无法设置宽高属性 [#47](https://github.com/react-native-oh-library/react-native-image-crop-picker/issues/47)
 - [ ] Android Demo中 改变导航栏图标深浅颜色 [#48](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/issues/48)
 
-## 9. 其他
+## 其他
+  
+## 目录结构
+````
+/rntpc_react-native-image-crop-picker  # 项目根目录
+├── harmony              # 鸿蒙适配代码
+│    └─ image_crop_picker.har          # har包
+│    └─ image_crop_picker              # 鸿蒙适配核心代码
+│          └─ index.ets                # 鸿蒙适配代码入口    
+│          └─ src/main/ets  
+│              └─ ImageCropPickerModule.ts  # 主要功能实现   
+├── src
+│    └─ NativeImageCropPicker.ts  # 入口文件
+├── README.md      # 中文安装使用方法
+├── README_en.md   # 英文安装使用方法                     
+````
+  
+## 贡献代码
 
-## 10. 开源协议
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-image-crop-picker/pulls) 。
+  
+## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/ivpusic/react-native-image-crop-picker/blob/master/LICENSE) ，请自由地享受和参与开源。

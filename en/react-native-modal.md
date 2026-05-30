@@ -1,53 +1,58 @@
-> Template version: v0.4.0
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-modal</code> </h1>
-</p>
+# <center>react-native-modal</center>
 
-This project is based on [react-native-modal](https://github.com/react-native-modal/react-native-modal) .
+This project is based on [react-native-modal](https://github.com/react-native-modal/react-native-modal) develop。
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-modal`, The version correspondence details are as follows:
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-modal   | ~ 13.9.1   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.61.*     | No | API12+      | 14.0.0-rc.0  | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modal) |
 
-| Name                                    | Version  | Release Information                                          | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address                                                  |
-| --------------------------------------- | -------- | ------------------------------------------------------------ | -------------------- | ------------------ | ------------------- | -------------------------- | ------------------------------------------------------------ |
-| @react-native-ohos/react-native-modal   | ~ 14.0.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.82.*               | No                 | API12+              | 14.0.0-rc.0                | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modal) |
-| @react-native-ohos/react-native-modal   | ~ 14.0.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.77.*               | No                 | API12+              | 14.0.0-rc.0                | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-modal) |
-| @react-native-oh-tpl/react-native-modal | ~ 13.0.1 | [Gitcode Releases](https://github.com/react-native-oh-library/react-native-modal/releases) | 0.72.*               | No                 | API12+              | 13.0.1                     | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-modal) |
+## Introduction
 
-## 1. Installation and Usage
+react-native-modal is used to pop modal window.
+
+## Installation and Usage
+
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
 Go to the project directory and execute the following instruction:
 
-
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
-# V13.0.1
 npm install @react-native-oh-tpl/react-native-modal
-
-# V14.0.1
-npm install @react-native-ohos/react-native-modal
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
-# V13.0.1
 yarn add @react-native-oh-tpl/react-native-modal
-
-# V14.0.1
-yarn add @react-native-ohos/react-native-modal
 ```
 
-<!-- tabs:end -->
+## Link
+
+|   Version                      | Supported Autolink	 | Supported RN Version |
+|--------------------------------------|-----------------|------------|
+| ~ 13.9.1                             |  No              |  0.61     |
+
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide:https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+## Constraints
+
+### Compatibility
+
+Verified in the following versions: 
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage example
 
 The following code shows the basic use scenario of the repository:
 
 > [!WARNING] The name of the imported repository remains unchanged.
 
-```ts
+```javascript
 import React, { Component } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import Modal from "react-native-modal";
@@ -127,85 +132,92 @@ const styles = StyleSheet.create({
 export default DefaultModal;
 ```
 
-## 2. Link
+## Instructions for Use
+**Pop modal window**
+```javascript
+  <Modal testID={"modal"} isVisible={this.isVisible()}>
+    <DefaultModalContent onPress={this.close} />
+  </Modal>
+```
 
-|         | Supported Autolink | Supported RN Version |
-| ------- | ------------------ | -------------------- |
-| ~14.0.1 | No                 | 0.82                 |
-| ~14.0.1 | No                 | 0.77                 |
-| ~13.0.1 | No                 | 0.72                 |
-
-## 3. Constraints
-
-### 3.1 Compatibility
-
-Check the release version information in the release address of the third-party library: 
-
-| Version | Release Information                                          | Supported RN Version |
-| ------- | ------------------------------------------------------------ | -------------------- |
-| 14.0.1  | [@react-native-ohos/react-native-modal Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.82                 |
-| 14.0.1  | [@react-native-ohos/react-native-modal Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/releases) | 0.77                 |
-| 13.0.1  | [@react-native-oh-tpl/react-native-modal Releases](https://github.com/react-native-oh-library/react-native-modal/releases) | 0.72                 |
-
-## 4. Properties
+## Interface Description
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name | Description | Type | Default | Required | Platform | HarmonyOS Support |
-| --- | --- | --- | --- | --- | --- | --- |
-| animationIn | Modal show animation | `string` or `object` | "slideInUp" | no | all | yes |
-| animationInTiming | Timing for the modal show animation (in ms) | `number` | 300 | no | all | yes |
-| animationOut | Modal hide animation | `string` or `object` | "slideOutDown" | no | all | yes |
-| animationOutTiming | Timing for the modal hide animation (in ms) | `number` | 300 | no | all | yes |
-| avoidKeyboard | Move the modal up if the keyboard is open | `bool` | false | no | all | yes |
-| coverScreen | Will use RN `Modal` component to cover the entire screen wherever the modal is mounted in the component hierarchy | `bool` | true | no | all | yes |
-| hasBackdrop | Render the backdrop | `bool` | true | no | all | yes |
-| backdropColor | The backdrop background color | `string` | "black" | no | all | yes |
-| backdropOpacity | The backdrop opacity when the modal is visible | `number` | 0.70 | no | all | yes |
-| backdropTransitionInTiming | The backdrop show timing (in ms) | `number` | 300 | no | all | yes |
-| backdropTransitionOutTiming | The backdrop hide timing (in ms) | `number` | 300 | no | all | yes |
-| customBackdrop | The custom backdrop element | `node` | null | no | all | yes |
-| children | The modal content | `node` | **REQUIRED** | yes | all | yes |
-| deviceHeight | Device height (useful on devices that can hide the navigation bar) | `number` | null | no | all | yes |
-| deviceWidth | Device width (useful on devices that can hide the navigation bar) | `number` | null | no | all | yes |
-| isVisible | Show the modal? | `bool` | **REQUIRED** | yes | all | yes |
-| onBackButtonPress | Called when the Android back button is pressed | `func` | () => null | no | Android | yes |
-| onBackdropPress | Called when the backdrop is pressed | `func` | () => null | no | all | yes |
-| onModalWillHide | Called before the modal hide animation begins | `func` | () => null | no | all | yes |
-| onModalHide | Called when the modal is completely hidden | `func` | () => null | no | all | yes |
-| onModalWillShow | Called before the modal show animation begins | `func` | () => null | no | all | yes |
-| onModalShow | Called when the modal is completely visible | `func` | () => null | no | all | yes |
-| onSwipeStart | Called when the swipe action started | `func` | () => null | no | all | yes |
-| onSwipeMove | Called on each swipe event | `func` | (percentageShown) => null | no | all | yes |
-| onSwipeComplete | Called when the `swipeThreshold` has been reached | `func` | ({ swipingDirection }) => null | no | all | yes |
-| onSwipeCancel | Called when the `swipeThreshold` has not been reached | `func` | () => null | no | all | yes |
-| panResponderThreshold | The threshold for when the panResponder should pick up swipe events | `number` | 4 | no | all | no |
-| scrollOffset | When > 0, disables swipe-to-close, in order to implement scrollable content | `number` | 0 | no | all | no |
-| scrollOffsetMax | Used to implement overscroll feel when content is scrollable. See `/example` directory | `number` | 0 | no | all | yes |
-| scrollTo | Used to implement scrollable modal. See `/example` directory for reference on how to use it | `func` | null | no | all | yes |
-| scrollHorizontal | Set to true if your scrollView is horizontal (for a correct scroll handling) | `bool` | false | no | all | yes |
-| swipeThreshold | Swiping threshold that when reached calls `onSwipeComplete` | `number` | 100 | no | all | yes |
-| swipeDirection | Defines the direction where the modal can be swiped. Can be 'up', 'down', 'left, or 'right', or a combination of them like `['up','down']` | `string` or `array` | null | no | all | yes |
-| useNativeDriver | Defines if animations should use native driver | `bool` | false | no | all | yes |
-| useNativeDriverForBackdrop | Defines if animations for backdrop should use native driver (to avoid flashing on android) | `bool` | null | no | all | yes |
-| hideModalContentWhileAnimating | Enhances the performance by hiding the modal content until the animations complete | `bool` | false | no | all | no |
-| propagateSwipe | Allows swipe events to propagate to children components (eg a ScrollView inside a modal) | `bool` or `func` | false | no | all | no |
-| style | Style applied to the modal | `any` | null | no | all | yes |
+### API
+| Name | Params | Return | Required | Platform | HarmonyOS Support | Description  |
+|--------|-----|-------|-------|--------|-----|-----------------|
+| `<Modal/>` | properties | void | yes | All | yes | modal window label. |
 
-## 5. Static Methods
+## Properties
 
-## 6. APIs
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-## 7. Known Issues
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Type | Default | Required | Platform | HarmonyOS Support | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `animationIn` | `string` or `object` | "slideInUp" | no | all | yes | Modal show animation |
+| `animationInTiming` | `number` | 300 | no | all | yes | Timing for the modal show animation (in ms) |
+| `animationOut` | `string` or `object` | "slideOutDown" | no | all | yes | Modal hide animation |
+| `animationOutTiming` | `number` | 300 | no | all | yes | Timing for the modal hide animation (in ms) |
+| `avoidKeyboard` | `bool` | false | no | all | yes | Move the modal up if the keyboard is open |
+| `coverScreen` | `bool` | true | no | all | yes | Will use RN `Modal` component to cover the entire screen wherever the modal is mounted in the component hierarchy |
+| `hasBackdrop` | `bool` | true | no | all | yes | Render the backdrop |
+| `backdropColor` | `string` | "black" | no | all | yes | The backdrop background color |
+| `backdropOpacity` | `number` | 0.70 | no | all | yes | The backdrop opacity when the modal is visible |
+| `backdropTransitionInTiming` | `number` | 300 | no | all | yes | The backdrop show timing (in ms) |
+| `backdropTransitionOutTiming` | `number` | 300 | no | all | yes | The backdrop hide timing (in ms) |
+| `customBackdrop` | `node` | null | no | all | yes | The custom backdrop element |
+| `children` | `node` | **REQUIRED** | yes | all | yes | The modal content |
+| `deviceHeight` | `number` | null | no | all | yes | Device height (useful on devices that can hide the navigation bar) |
+| `deviceWidth` | `number` | null | no | all | yes | Device width (useful on devices that can hide the navigation bar) |
+| `isVisible` | `bool` | **REQUIRED** | yes | all | yes | Show the modal? |
+| `onBackButtonPress` | `func` | () => null | no | Android | yes | Called when the Android back button is pressed |
+| `onBackdropPress` | `func` | () => null | no | all | yes | Called when the backdrop is pressed |
+| `onModalWillHide` | `func` | () => null | no | all | yes | Called before the modal hide animation begins |
+| `onModalHide` | `func` | () => null | no | all | yes | Called when the modal is completely hidden |
+| `onModalWillShow` | `func` | () => null | no | all | yes | Called before the modal show animation begins |
+| `onModalShow` | `func` | () => null | no | all | yes | Called when the modal is completely visible |
+| `onSwipeStart` | `func` | () => null | no | all | yes | Called when the swipe action started |
+| `onSwipeMove` | `func` | (percentageShown) => null | no | all | yes | Called on each swipe event |
+| `onSwipeComplete` | `func` | ({ swipingDirection }) => null | no | all | yes | Called when the `swipeThreshold` has been reached |
+| `onSwipeCancel` | `func` | () => null | no | all | yes | Called when the `swipeThreshold` has not been reached |
+| `panResponderThreshold` | `number` | 4 | no | all | no | The threshold for when the panResponder should pick up swipe events |
+| `scrollOffset` | `number` | 0 | no | all | no | When > 0, disables swipe-to-close, in order to implement scrollable content |
+| `scrollOffsetMax` | `number` | 0 | no | all | yes | Used to implement overscroll feel when content is scrollable. See `/example` directory |
+| `scrollTo` | `func` | null | no | all | yes | Used to implement scrollable modal. See `/example` directory for reference on how to use it |
+| `scrollHorizontal` | `bool` | false | no | all | yes | Set to true if your scrollView is horizontal (for a correct scroll handling) |
+| `swipeThreshold` | `number` | 100 | no | all | yes | Swiping threshold that when reached calls `onSwipeComplete` |
+| `swipeDirection` | `string` or `array` | null | no | all | yes | Defines the direction where the modal can be swiped. Can be 'up', 'down', 'left, or 'right', or a combination of them like `['up','down']` |
+| `useNativeDriver` | `bool` | false | no | all | yes | Defines if animations should use native driver |
+| `useNativeDriverForBackdrop` | `bool` | null | no | all | yes | Defines if animations for backdrop should use native driver (to avoid flashing on android) |
+| `hideModalContentWhileAnimating` | `bool` | false | no | all | no | Enhances the performance by hiding the modal content until the animations complete |
+| `propagateSwipe` | `bool` or `func` | false | no | all | no | Allows swipe events to propagate to children components (eg a ScrollView inside a modal) |
+| `style` | `any` | null | no | all | yes | Style applied to the modal |
+
+## Known Issues
 
 - [ ] The hideModalContentWhileAnimating property has no effect; it’s an upstream community bug.
 - [ ] Consistent behavior across all three platforms. There are sliding conflict issues, and scrollOffset, propagateSwipe, and panResponderThreshold are not supported in this scenario.
 
-## 8. Others
+## Other
+  
+## Directory Structure
+````
+/rntpc_react-native-modal  # Project root directory
+├── src                  
+│    └─ index.ts   # entry file       
+├── README.md      # Chinese installation and usage instructions
+├── README_en.md   # English installation and usage instructions                    
+````
+  
+## Contribution code
 
-## 9. License
+Any issues found during use can be submitted as an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/issues), and of course, [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-modal/pulls) submissions are also welcome.
 
-This project is licensed under [The MIT License (MIT)](https://github.com/react-native-modal/react-native-modal/blob/master/LICENSE.md).
+## License
 
+This project is licensed under [The MIT License (MIT)](https://github.com/react-native-modal/react-native-modal/blob/master/LICENSE.md) ，Please enjoy and participate freely in open source.
