@@ -128,13 +128,17 @@ react-native-harmony: 0.77.18; SDK: HarmonyOS 5.1.0.125; IDE: DevEco Studio 5.1.
 
 > [!TIP] In the "HarmonyOS Support" column, "yes" means the property is supported on the HarmonyOS platform; "no" means it is not supported; "partially" means it is partially supported. The usage is consistent across platforms, and the effect is aligned with that on iOS or Android.
 
+### AppearanceProvider Component
+On the HarmonyOS side, the underlying implementation of AppearanceProvider is the View component from the React Native framework, and it exposes the same properties as the standard RN View.
+
 ### Functions
 
 | Name | Description                                                                                             | Type | Required | Platform | HarmonyOS Support |
 | :--- |:--------------------------------------------------------------------------------------------------------| :--- | :--- | :--- | :--- |
 | `useColorScheme` | Gets the current display mode. Returns a ColorSchemeName object.                                        | `function` | No | All | yes |
 | `getColorScheme` | Gets the current display mode. Returns a ColorSchemeName object.                                        | `function` | No | All | yes |
-| `setColorScheme` | Set display mode.                                                                                       | `function` | No | All | yes |
+| `set` | Set display mode.| `function` | No | All | yes |
+| `setColorScheme`<sup>deprecated  from 0.3.5</sup> | Set display mode.| `function` | No | OpenHarmony | yes |
 | `addChangeListener`| Listen for system display mode changes. Returns a ColorSchemeName object.                               | `function` | No | All | yes |
 
 ## Known Issues
