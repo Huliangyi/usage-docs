@@ -133,13 +133,17 @@ react-native-harmony：0.77.18; SDK：HarmonyOS 5.1.0.125; IDE：DevEco Studio 5
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
+### AppearanceProvider组件
+在harmony侧，AppearanceProvider底层就是RN框架的View,属性导出同RN框架的View组件。
+
 ### 函数
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `useColorScheme` | 获取当前显示模式。返回 ColorSchemeName 对象。 | `function` | No | All | yes |
 | `getColorScheme` | 获取当前显示模式。返回 ColorSchemeName 对象。 | `function` | No | All | yes |
-| `setColorScheme` | 设置显示模式。 | `function` | No | All | yes |
+| `set` | 设置显示模式。 | `function` | No | All | yes |
+| `setColorScheme`<sup>deprecated  from 2.1.1</sup> | 设置显示模式。 | `function` | No | OpenHarmony | yes |
 | `addChangeListener`| 监听系统显示模式变化。返回 ColorSchemeName 对象。 | `function` | No | All | yes |
 
 ## 遗留问题
