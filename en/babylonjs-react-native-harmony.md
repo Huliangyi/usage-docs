@@ -10,8 +10,9 @@ The repository for this third-party library is hosted on GitHub and supports dir
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ---- | ------- | ------------------- | -------------------- | ------------------ | ------------------- | -------------------------- | ----------- |
-| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.77.*/0.82.* | partially(0.82) | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
-| @react-native-oh-tpl/babylonjs-react-native-harmony | ~ 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native-harmony) |
+| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | `0.77.*/0.82.*` | partially(0.82) | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
+| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.8.8 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
+| @react-native-oh-tpl/babylonjs-react-native-harmony | <= 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native-harmony) |
 
 ## 1. Installation and Usage
 
@@ -22,18 +23,18 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# 0.72
+# 0.72(<= 1.8.7)
 npm install @react-native-oh-tpl/babylonjs-react-native-harmony
-# 0.77/0.82
+# 0.72(>= 1.8.8)/0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native-harmony
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
+# 0.72(<= 1.8.7)
 yarn add @react-native-oh-tpl/babylonjs-react-native-harmony
-# 0.77/0.82
+# 0.72(>= 1.8.8)/0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native-harmony
 ```
 
@@ -275,9 +276,9 @@ Open `entry/oh-package.json5` file and add the following dependencies:
 
 ```json
 "dependencies": {
-    // 0.72
+    // 0.72(<= 1.8.7)
     "@react-native-oh-tpl/babylonjs-react-native-harmony": "file:../../node_modules/@react-native-oh-tpl/babylonjs-react-native-harmony/harmony/babylonjs.har"
-    // 0.77/0.82
+    // 0.72(>= 1.8.8)/0.77/0.82
     "@react-native-ohos/babylonjs-react-native-harmony": "file:../node_modules/@react-native-ohos/babylonjs-react-native-harmony/harmony/babylonjs.har"
   }
 ```
@@ -303,9 +304,9 @@ Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 
 # RNOH_BEGIN: manual_package_linking_1
-# 0.72
+# 0.72(<= 1.8.7)
 + add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
-# 0.77/0.82
+# 0.72(>= 1.8.8)/0.77/0.82
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
 # RNOH_END: manual_package_linking_1
 
@@ -336,9 +337,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
 ```diff
-// 0.72
+// 0.72(<= 1.8.7)
 + import {BabylonPackage} from '@react-native-oh-tpl/babylonjs-react-native-harmony/ts';
-// 0.77/0.82
+// 0.72(>= 1.8.8)/0.77/0.82
 + import {BabylonPackage} from '@react-native-ohos/babylonjs-react-native-harmony/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {

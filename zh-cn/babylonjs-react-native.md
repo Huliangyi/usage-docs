@@ -9,8 +9,9 @@
 该第三方库的仓库Github上，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/babylonjs-react-native` 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址 |
 | ------------ | ------------ | ----------- | ------------- | ------------ |--------------- | -------------- | ------- |
-| @react-native-ohos/babylonjs-react-native | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.77.*/0.82.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native) |
-| @react-native-oh-tpl/babylonjs-react-native | ~ 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native) |
+| @react-native-ohos/babylonjs-react-native | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | `0.77.*/0.82.*` | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native) |
+| @react-native-ohos/babylonjs-react-native | ~ 1.8.8 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native) |
+| @react-native-oh-tpl/babylonjs-react-native | <= 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native) |
 
 ## 1. 安装与使用
 
@@ -21,18 +22,18 @@
 #### **npm**
 
 ```bash
-# 0.72
+# 0.72(<= 1.8.7)
 npm install @react-native-oh-tpl/babylonjs-react-native
-# 0.77/0.82
+# 0.72(>= 1.8.8)/0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
+# 0.72(<= 1.8.7)
 yarn add @react-native-oh-tpl/babylonjs-react-native
-# 0.77/0.82
+# 0.72(>= 1.8.8)/0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native
 ```
 
