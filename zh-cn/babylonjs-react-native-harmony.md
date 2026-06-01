@@ -9,8 +9,9 @@
 该第三方库的仓库Github上，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/babylonjs-react-native-harmony` 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.77.*/0.82.* | partially(0.82) | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
-| @react-native-oh-tpl/babylonjs-react-native-harmony | ~ 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native-harmony) |
+| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | `0.77.*/0.82.*` | partially(0.82) | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
+| @react-native-ohos/babylonjs-react-native-harmony | ~ 1.8.8 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native-harmony) |
+| @react-native-oh-tpl/babylonjs-react-native-harmony | <= 1.8.7@deprecated | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | 否 | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native-harmony) |
 
 ## 1. 安装与使用
 
@@ -21,18 +22,12 @@
 #### **npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/babylonjs-react-native-harmony
-# 0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native-harmony
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/babylonjs-react-native-harmony
-# 0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native-harmony
 ```
 
@@ -231,10 +226,11 @@ export default App;
 
 ## 2. Link
 
-|        | 是否支持autolink | RN框架版本 |
-| ------ | --------------- | --------- |
-| ~1.9.7 | partially(0.82) | 0.77/0.82 |
-| ~1.8.7 | No              | 0.72      |
+|                     | 是否支持autolink | RN框架版本 |
+| ------------------- | --------------- | --------- |
+| ~1.9.7              | partially(0.82) | 0.77/0.82 |
+| ~1.8.8              | No              | 0.72      |
+| <= 1.8.7@deprecated | No              | 0.72      |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -280,9 +276,6 @@ export default App;
 
 ```json
 "dependencies": {
-    // 0.72
-    "@react-native-oh-tpl/babylonjs-react-native-harmony": "file:../../node_modules/@react-native-oh-tpl/babylonjs-react-native-harmony/harmony/babylonjs.har"
-    // 0.77/0.82
     "@react-native-ohos/babylonjs-react-native-harmony": "file:../node_modules/@react-native-ohos/babylonjs-react-native-harmony/harmony/babylonjs.har"
   }
 ```
@@ -308,9 +301,6 @@ ohpm install
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 
 # RNOH_BEGIN: manual_package_linking_1
-# 0.72
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
-# 0.77/0.82
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/babylonjs-react-native-harmony/src/main/cpp" ./babylonjs)
 # RNOH_END: manual_package_linking_1
 
@@ -341,9 +331,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
-// 0.72
-+ import {BabylonPackage} from '@react-native-oh-tpl/babylonjs-react-native-harmony/ts';
-// 0.77/0.82
 + import {BabylonPackage} from '@react-native-ohos/babylonjs-react-native-harmony/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
