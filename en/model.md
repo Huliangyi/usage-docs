@@ -1,60 +1,60 @@
-# Document Template (Delete)
+# 文档模板(删除)
 
-> [!ATTENTION] When using this template, delete the statements that end with "(Delete)", and modify the content enclosed by angle brackets (<>). (Delete)
+> [!ATTENTION] 使用模板时请将后面带有 (删除) 的语句删除。<>内是需要修改的内容。(删除)
 
-> Template version: v0.2.2
+> 模板版本：v0.2.2
 
 <p align="center">
-  <h1 align="center"> <code>&lt;npm package name of the source repository&gt;</code> </h1>
+  <h1 align="center"> <code><原库 npm 包名></code> </h1>
 </p>
 <p align="center">
-    <a href="https://github.com/<Address of the source code repository>">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|<Other supported platforms can be added here>|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    <a href="https://github.com/<原库源码仓地址>">
+        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|<如原库还支持其他平台，添加在此处>|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
     </a>
-    <a href="https://github.com/<Path of the LICENSE adopted by the source code repository (if any)>">
+    <a href="https://github.com/<原库源码仓LICENSE的路径（如有）>">
         <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
         <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
     </a>
 </p>
 
-> [!TIP] [GitHub address](https://github.com/<Address of the HarmonyOS source code repository>)
+> [!TIP] [Github 地址](https://github.com/< HarmonyOS 化源码仓地址>)
 
-Example:
+如：
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-safe-area-context) (Delete)
+> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-safe-area-context)（删除）
 
-## Installation and Usage
+## 安装与使用
 
-Find the matching version information in the release address of a third-party library and download an applicable .tgz package: [@react-native-oh-tpl/\<Repository name> Releases](https://github.com/<Repository address>/releases).
+请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/<库名> Releases](https://github.com/<仓库地址>/releases)，并下载适用版本的 tgz 包。
 
-Example: [@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) (Delete)
+如：请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)，并下载适用版本的 tgz 包。（删除）
 
-Go to the project directory and execute the following instruction:
+进入到工程目录并输入以下命令：
 
-> [!TIP] Replace the content with the path of the .tgz package at the comment sign (#).
+> [!TIP] # 处替换为 tgz 包的路径
 
 <!-- tabs:start -->
 
 #### **npm**
 
 ```bash
-npm install @react-native-oh-tpl/<Repository name>@file:#
+npm install @react-native-oh-tpl/<库名>@file:#
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/<Repository name>@file:#
+yarn add @react-native-oh-tpl/<库名>@file:#
 ```
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+下面的代码展示了这个库的基本使用场景：
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
-// react-native-safe-area-context is used as an example.
+// react-native-safe-area-context 为例
 import React from "react";
 import { Text, View } from "react-native";
 import {
@@ -78,17 +78,17 @@ const App = () => {
 export default App;
 ```
 
-## Use Codegen
+## 使用 Codegen（如本库已适配了 Codegen ）
 
-If this repository has been adapted to `Codegen`, generate the bridge code of the third-party library by using the `Codegen`. For details, see [Codegen Usage Guide](/codegen.md).
+本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
 
 ## Link
 
-Currently, HarmonyOS does not support AutoLink. Therefore, you need to manually configure the linking.
+目前 HarmonyOS 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -99,41 +99,43 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### 2.引入原生端代码
 
-Currently, two methods are available:
+目前有两种方法：
 
+1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
+2. 直接链接源码。
 
-Method 1 (recommended): Use the HAR file.
+方法一：通过 har 包引入（推荐）
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
-Open `entry/oh-package.json5` file and add the following dependencies:
+打开 `entry/oh-package.json5`，添加以下依赖
 
 ```json
 "dependencies": {
     "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-oh-tpl/<Package_Name>": "file:../../node_modules/@react-native-oh-tpl/<Package_Name>/harmony/<xxx>.har"
-    // Prompt: "@react-native-oh-tpl/react-native-safe-area-context": "file:../../node_modules/@react-native-oh-tpl/react-native-safe-area-context/harmony/safe_area.har" (Delete)
+    // 提示: "@react-native-oh-tpl/react-native-safe-area-context": "file:../../node_modules/@react-native-oh-tpl/react-native-safe-area-context/harmony/safe_area.har"（删除）
   }
 ```
 
-Click the `sync` button in the upper right corner.
+点击右上角的 `sync` 按钮
 
-Alternatively, run the following instruction on the terminal:
+或者在终端执行：
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Method 2: Directly link to the source code.
+方法二：直接链接源码
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3. Configuring CMakeLists and Introducing xxx Package
+### 3.配置 CMakeLists 和引入 xxxPackge
 
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
 project(rnapp)
@@ -171,7 +173,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: manual_package_linking_2
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -190,11 +192,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-**Note: Introduce Fabric components to ArkTS.** (Delete)
+**提示：ArkTs 侧引入 Fabric 组件**（删除）
 
-### 4. Introducing xxx Component to ArkTS
+### 4.在 ArkTs 侧引入 xxx 组件（若本库已 CAPI 化则需要删除本段）
 
-(If the code of the repository is written through CAPI, delete this section.)<br>Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
+找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
   ...
@@ -214,9 +216,9 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-> [!TIP] If the repository uses a mixed solution, the component name needs to be added.  
+> [!TIP] 本库使用了混合方案，需要添加组件名。（如使用混合方案）
 
-Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array.
+在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
 
 ```diff
 const arkTsComponentNames: Array<string> = [
@@ -227,11 +229,11 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-**Note: TurboModule** (Delete)
+**提示：TurboModule**（删除）
 
-### 5. Introducing xxx Package to ArkTS
+### 5.在 ArkTs 侧引入 xxx Package
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
@@ -245,93 +247,93 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 6. Running
+### 6.运行
 
-Click the `sync` button in the upper right corner.
+点击右上角的 `sync` 按钮
 
-Alternatively, run the following instruction on the terminal:
+或者在终端执行：
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Then build and run the code.
+然后编译、运行即可。
 
-## Constraints
+## 约束与限制
 
-### Compatibility
+### 兼容性
 
-**Repository with a Release version** (Delete)
+**已发 Releases 的库**（删除）
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-Check the release version information in the release address of the third-party library: [\<HarmonyOS npm package name> Releases](https://github.com/<repository address>/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[<HarmonyOS npm 包名> Releases](https://github.com/<仓库地址>/releases)
 
-Example: [@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) (Delete)
+提示：[@react-native-oh-tpl/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases)（删除）
 
-**Source repository without a Release version** (Delete)
+**未发 Releases 使用原库的库**（删除）
 
-This document is verified based on the following versions:
+本文档内容基于以下版本验证通过：
 
-(Example)
+(示例)
 
 1. RNOH: 0.72.27; SDK: HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE: DevEco Studio 5.0.3.403; ROM: 3.0.0.25;
 
-### Permission Requirements (If Any)
+### 权限要求（如有）
 
-(Enter the related permission configuration.)
+（填入相关权限配置）
 
-**Check the description about the supported mobile phone platforms in the description of properties, static methods, and APIs. For example, if HarmonyOS APIs are supported and iOS and Android are mentioned in the description, check whether harmony needs to be added to the description. Example: (Delete)**
+**以下属性、静态方法、API 需要检查说明中手机平台描述，例如已支持 HarmonyOS 的接口并且说明中提到 ios 和 android，那么需要检查是否补充 harmony 进到描述中。示例如下（删除）**
 
 ```
-// Original description.
+// 原描述
 Needed for Android to work properly with assets, iOS will ignore it.
-// Modified description.
+// 修改后
 Needed for Android and harmony to work properly with assets, iOS will ignore it.
 ```
 
-(Delete)
+（删除）
 
-## Properties (If Any)
+## 属性（如有）
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
-
-## Static Methods (If Any)
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
 
-## APIs (TurboModules, If Any)
+## 静态方法（如有）
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
 
-## Known Issues
+## API（如有，一般是 TurboModules）
 
-- [ ] xxx issue: [issue#\*\*\*](https://github.com/issue address 1)
-- [ ] yyy issue: [issue#\*\*\*](https://github.com/issue address 2)
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-## Others
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-## License
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
 
-This project is licensed under [XXX License (XXX)](https://github.com/xxx/xxx/blob/main/LICENSE.md).
+## 遗留问题
 
-Example: This project is licensed under [MIT License](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md). (Delete)
+- [ ] xxx 问题: [issue#\*\*\*](https://github.com/issue地址1)
+- [ ] yyy 问题: [issue#\*\*\*](https://github.com/issue地址2)
+
+## 其他
+
+## 开源协议
+
+本项目基于 [XXX License (XXX)](https://github.com/xxx/xxx/blob/main/LICENSE.md) ，请自由地享受和参与开源。
+
+例子：本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。(删除)

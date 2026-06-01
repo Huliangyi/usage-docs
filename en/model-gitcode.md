@@ -1,28 +1,28 @@
 # 文档模板(删除)
 
-> [!ATTENTION] When using this template, delete the statements that end with "(Delete)". (Delete)
+> [!ATTENTION] 使用模板时请将后面带有 (删除) 的语句删除。(删除)
 
-> Template version: v0.4.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>原库 npm 包名</code> </h1>
 </p>
 
-This project is based on [原库 npm 名称](原库仓库连接).
+本项目基于 [原库 npm 名称](原库仓库连接) 开发。
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-linear-gradient`, The version correspondence details are as follows:
+该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-linear-gradient` 版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-linear-gradient | ~ 3.3.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.82.* | 否 | API12+ | 3.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
+| @react-native-ohos/react-native-linear-gradient | ~ 3.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | >=0.77.33 | 否 | API20+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
+| @react-native-ohos/react-native-linear-gradient | 3.1.0 - 3.1.5    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77.* | 否 | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
+| @react-native-ohos/react-native-linear-gradient | ~ 3.0.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72.* | 是 | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
+| @react-native-oh-tpl/react-native-linear-gradient | <= 3.0.0-0.5.0@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) | 0.72.* | 否 | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-linear-gradient) | 
 
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
-| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-linear-gradient | ~ 3.3.2    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.82.* | No | API12+ | 3.3.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-ohos/react-native-linear-gradient | ~ 3.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | >=0.77.33 | No | API20+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-ohos/react-native-linear-gradient | 3.1.0 - 3.1.5    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-ohos/react-native-linear-gradient | ~ 3.0.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72.* | Yes | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-oh-tpl/react-native-linear-gradient | <= 3.0.0-0.5.0@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) | 0.72.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-linear-gradient) | 
+    
+## 1. 安装与使用
 
-## 1. Installation and Usage
-
-Go to the project directory and execute the following instruction:
+进入到工程目录并输入以下命令：
 
 <!-- tabs:start -->
 
@@ -40,12 +40,12 @@ yarn add @react-native-ohos/库名
 
 <!-- tabs:end -->
 
-The following code shows the basic use scenario of the repository:
+下面的代码展示了这个库的基本使用场景：
 
-> [!WARNING] The name of the imported repository remains unchanged.
+> [!WARNING] 使用时 import 的库名不变。
 
 ```js
-// react-native-safe-area-context is used as an example.
+// react-native-safe-area-context 为例
 import React from "react";
 import { Text, View } from "react-native";
 import {
@@ -69,78 +69,81 @@ const App = () => {
 export default App;
 ```
 
-## 2. Manual Link
+## 2. Link
 
-|                                      | Supported Autolink | Supported RN Version |
+|                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|------------------|-----------|
 | ~3.3.2                               |  No              |  0.82     |
 | ~3.1.0 \| ~3.2.0                     |  No              |  0.77     |
 | ~3.0.1                               |  Yes             |  0.72     |
 | <= 3.0.9-0.0.4@deprecated            |  No              |  0.72     |
 
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
-
+如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
 <details>
-  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
+  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 2.1 Overrides RN SDK
+此步骤为手动配置原生依赖项的指导。
 
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+### 2.1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.2 Introducing Native Code
+### 2.2. 引入原生端代码
 
-Currently, two methods are available:
+目前有两种方法：
 
-- Use the HAR file.
-- Directly link to the source code。
+- 通过 har 包引入；
+- 直接链接源码。
 
-Method 1 (recommended): Use the HAR file.
+方法一：通过 har 包引入（推荐）
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
 
-Open `entry/oh-package.json5` file and add the following dependencies:
+打开 `entry/oh-package.json5`，添加以下依赖
 
 ```json
 "dependencies": {
     "@react-native-ohos/Package_Name": "file:../../node_modules/@react-native-ohos/Package_Name/harmony/xxx.har"
-    // NOTE: "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"(Delete)
+    // 提示: "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"（删除）
   }
 ```
 
-Click the `sync` button in the upper right corner.
+点击右上角的 `sync` 按钮
 
-Alternatively, run the following instruction on the terminal:
+或者在命令行终端执行：
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Method 2: Directly link to the source code.
+方法二：直接链接源码
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 2.3 Configuring CMakeLists and Introducing xxx Package
+### 2.3. 配置 CMakeLists 和引入 xxxPackge
 
-**若涉及接入 codegen-lib 导致的配置项新增，需要在配置项前明确声明：> [!TIP] Version vx.x.x and above requires.**(Delete)
+**若涉及接入 codegen-lib 导致的配置项新增，需要在配置项前明确声明：> [!TIP] 版本 vx.x.x 及以上需要**（删除）
 
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
@@ -154,7 +157,7 @@ Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 # RNOH_END: manual_package_linking_2
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -171,9 +174,11 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4. Introducing xxx Component to ArkTS
+**提示：ArkTs 侧引入 Fabric 组件**（删除）
 
-Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
+### 2.4. 在 ArkTs 侧引入 xxx 组件（若本库已 CAPI 化则需要删除本段）
+
+找到 `function buildCustomRNComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
   ...
@@ -193,7 +198,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array.
+在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
 
 ```diff
 const arkTsComponentNames: Array<string> = [
@@ -202,11 +207,11 @@ const arkTsComponentNames: Array<string> = [
   ];
 ```
 
-**提示：TurboModule**(Delete)
+**提示：TurboModule**（删除）
 
-### 2.5 Introducing xxx Package to ArkTS
+### 2.5. 在 ArkTs 侧引入 xxx Package
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
 ```diff
   ...
@@ -220,91 +225,101 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-### 2.6 Running
+### 2.6. 运行
 
-Click the `sync` button in the upper right corner.
+点击右上角的 `sync` 按钮
 
-Alternatively, run the following instruction on the terminal:
+或者在命令行终端执行：
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Then build and run the code.
+然后编译、运行即可。
 
-## 3. Constraints
+## 3. 约束与限制
 
-### 3.1 Compatibility
+### 3.1. 兼容性
 
-**修改了原库代码的库使用下述描述**(Delete)
+**修改了原库代码的库使用下述描述**（删除）
 
-Check the release version information in the release address of the third-party library: [\<HarmonyOS npm package name> Releases](https://github.com/<repository address>/releases)
+请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[<HarmonyOS npm 包名> Releases](https://gitcode.com/openharmony-sig/仓库名/releases)
 
-Example: [@react-native-ohos/react-native-safe-area-context Releases](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) (Delete)
+提示：[@react-native-ohos/react-native-linear-gradient Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases)（删除）
 
-**未修改原库代码的库使用下述描述**(Delete)
+**未修改原库代码的库使用下述描述**（删除）
 
-This document is verified based on the following versions:
+本文档内容基于以下版本验证通过：
 
-(Example)
+(示例)
 
 1. RNOH: 0.72.38; SDK: HarmonyOS-5.0.0(API12); IDE: DevEco Studio 5.0.3.906; ROM: NEXT.0.0.71;
 
-### 3.2 Permission Requirements (If Any)
+### 3.2. 权限要求（如有）
 
-(Enter the related permission configuration.)
-### 3.3. API requirements
+（填入相关权限配置）
 
-> [!TIP] All versions of the current third-party libraries have implemented version isolation, supporting compilation in `API12+` projects and execution on `API12+` ROMs.
+**以下属性、静态方法、API 需要检查说明中手机平台描述，例如已支持 HarmonyOS 的接口并且说明中提到 iOS 和 Android，那么需要检查是否补充 HarmonyOS 进到描述中。示例如下（删除）**
 
-> [!TIP] The following features depend on specific API versions. Compiling the project with an API version lower than specified or running the ROM with an API version lower than specified may result in limited functionality.
+```
+// 原描述
+Needed for Android to work properly with assets, iOS will ignore it.
+// 修改后
+Needed for Android and HarmonyOS to work properly with assets, iOS will ignore it.
+```
 
-1. Version 3.2.0 introduced [OH_ArkUI_NodeUtils_GetParentInPag](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/capi-native-node-h#oh_arkui_nodeutils_getparentinpagetree), achieves the xxx functionality (resolves/addresses xxx issue). This API requires compilation in a project that supports `API14+` and must run on a ROM that supports `API14+` to take effect.
+（删除）
+
+### 3.3. 编译运行API要求（如有）
+
+> [!TIP] 当前三方库所有版本均已实现版本隔离，支持在 `API12+` 工程编译，及 `API12+` ROM运行。
+
+> [!TIP] 以下功能依赖特定版本的API，使用 `低于指定API版本的工程编译` 或 `低于指定API版本的ROM运行` 均可能导致部分功能受限。
+1. 3.2.0版本引入[OH_ArkUI_NodeUtils_GetParentInPag](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/capi-native-node-h#oh_arkui_nodeutils_getparentinpagetree)，实现了xxx功能（解决/xxx问题），此API需要在支持`API14+`的工程编译，并在支持`API14+`的ROM上运行，方可生效。
 
 
+## 4. 属性（如有）
 
-## 4. Properties (If Any)
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
-
-## 5. Static Methods (If Any)
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
-
-## 6. APIs (TurboModules, If Any)
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
 | XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
 
-## 7. Known Issues
+## 5. 静态方法（如有）
 
-- [ ] xxx issue: [issue#\*\*\*](issue address 1)
-- [ ] yyy issue: [issue#\*\*\*](issue address 2)
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-## 8. Others
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
+
+## 6. API（如有，一般是 TurboModules）
+
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| XXX  | XXX         | XXX  | (yes/no) | xxx      | (yes/no/partially) |
+
+## 7. 遗留问题
+
+- [ ] xxx 问题: [issue#\*\*\*](issue地址1)
+- [ ] yyy 问题: [issue#\*\*\*](issue地址2)
+
+## 8. 其他
 
 **其他补充说明（删除）**
 
-## 9. License
+## 9. 开源协议
 
-This project is licensed under [XXX License (XXX)](gitee仓库的LICENSE链接).
+本项目基于 [XXX License (XXX)](gitee仓库的LICENSE链接) ，请自由地享受和参与开源。
 
-Example: This project is licensed under [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/blob/master/LICENSE). (Delete)
+例子：本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/blob/master/LICENSE) ，请自由地享受和参与开源。(删除)
