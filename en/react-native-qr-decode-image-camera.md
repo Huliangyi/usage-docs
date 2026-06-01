@@ -1,33 +1,23 @@
-> Template version: v0.2.2
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-qr-decode-image-camera</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/deepanrajkumar/react-native-qr-decode-image-camera">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/deepanrajkumar/react-native-qr-decode-image-camera/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-qr-decode-image-camera)
+This project is based on [react-native-qr-decode-image-camera](https://github.com/deepanrajkumar/react-native-qr-decode-image-camera)。
 
-## Installation and Usage
+This third-party library supports direct installation from npm, the new package name is: `@react-native-ohos/react-native-qr-decode-image-camera`, The version correspondence details are as follows:
 
-Find the matching version information in the release address of a third-party library：
+| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/react-native-shared-element | ~ 1.3.0    | [Github Releases](@react-native-ohos/react-native-qr-decode-image-camera/releases) | 0.82.* | Yes | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-qr-decode-image-camera) | 
+| @react-native-ohos/react-native-shared-element | ~ 1.2.0    | [Github Releases](@react-native-ohos/react-native-qr-decode-image-camera/releases) | 0.77.* | No | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-qr-decode-image-camera) | 
+| @react-native-ohos/react-native-shared-element | ~ 1.1.5    | [Github Releases](@react-native-ohos/react-native-qr-decode-image-camera/releases) | 0.72.* | Yes | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-qr-decode-image-camera) | 
+| @react-native-oh-tpl/react-native-qr-decode-image-camera | <= 1.1.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-qr-decode-image-camera/releases) | 0.72.* | No | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-qr-decode-image-camera) | 
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.1.4@deprecated     | [@react-native-oh-tpl/react-native-qr-decode-image-camera Releases(deprecated)](https://github.com/react-native-oh-library/react-native-qr-decode-image-camera/releases) | 0.72       |
-| 1.1.5      | [@react-native-ohos/react-native-qr-decode-image-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.72       |
-| 1.2.0      | [@react-native-ohos/react-native-qr-decode-image-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.77       |
+## 1. Installation and Usage
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
+Run the following command in your project directory:
 
 
 <!-- tabs:start -->
@@ -151,10 +141,11 @@ const styles = StyleSheet.create({
 
 This library has been adapted for `Codegen`. Before using it, you need to proactively generate the bridge code for the third-party library. For details, please refer to the [Codegen Usage Documentation](/codegen.md).
 
-## Link
+## 2. Link
 
 |                                | Is supported autolink  | Supported RN Version |
 |--------------------------------|-----------------------|----------------------|
+| ~1.3.0                         |  Yes                   |  0.82                |
 | ~1.2.0                         |  No                   |  0.77                |
 | ~1.1.5                         |  Yes                  |  0.72                |
 | <= 1.1.4@deprecated            |  No                   |  0.72                |
@@ -169,7 +160,7 @@ First, use DevEco Studio to open the HarmonyOS project `harmony` in the project 
 
 If it is not included, please refer to [@react-native-ohos/react-native-vision-camera](/zh-cn/react-native-vision-camera.md) for instructions on how to include it.
 
-## 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
 
 ```json
 {
@@ -180,7 +171,7 @@ If it is not included, please refer to [@react-native-ohos/react-native-vision-c
 }
 ```
 
-### 2. Introducing Native Code
+### 2.2. Introducing Native Code
 
 Currently, two methods are available:
 
@@ -212,7 +203,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Introducing RNQrDecodeImageCameraPackage to ArkTS
+### 2.3. Introducing RNQrDecodeImageCameraPackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -229,7 +220,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4. Introducing NativeScan Component to ArkTS
+### 2.4. Introducing NativeScan Component to ArkTS
 
 Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
 
@@ -252,7 +243,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-### 5. Configure CMakeLists and import QrDecodeImageCameraPackage
+### 2.5. Configure CMakeLists and import QrDecodeImageCameraPackage
 
 > If you are using version <= 1.1.4, please skip this chapter.
 
@@ -316,7 +307,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 </details>
 
-## Running
+### 2.6. Running
 
 Click the `sync` button in the top right corner
 
@@ -329,29 +320,18 @@ ohpm install
 
 Then build and run the code.
 
-## Constraints
+## 3. Constraints
 
-### Compatibility
+### 3.1. Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified in the following versions.
+Verified in the following versions:
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-## Static Methods
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
- | Name | Description | Type | Required | Platform | HarmonyOS Support |
- | ----------------------------- | ---------------------------------------------------- | ------- | -------- | ----------- | ----------------- |
- | QRreader | Invoke this method to invoke the gallery, select the QR code image for image decoding, and asynchronously return the result. | funtion | no | iOS/Android | yes |
-
-## Properties
+## 4. Properties
 
 ### QRscanner
 
@@ -392,10 +372,20 @@ Verified in the following versions.
 | topViewStyle       | render top container style                       | object  | no       | iOS/Android | yes               |
 | bottomViewStyle    | render bottom container style                    | object  | no       | iOS/Android | yes               |
 
-## Known Issues
+## 5. Static Methods
 
-## Others
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
-## License
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+ | Name | Description | Type | Required | Platform | HarmonyOS Support |
+ | ----------------------------- | ---------------------------------------------------- | ------- | -------- | ----------- | ----------------- |
+ | QRreader | Invoke this method to invoke the gallery, select the QR code image for image decoding, and asynchronously return the result. | funtion | no | iOS/Android | yes |
+
+## 6. Known Issues
+
+## 7. Others
+
+## 8. License
 
 This project is licensed under [The MIT License (MIT)](https://github.com/deepanrajkumar/react-native-qr-decode-image-camera/blob/master/LICENSE).
