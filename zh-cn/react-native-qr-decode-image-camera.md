@@ -1,31 +1,19 @@
-> 模板版本：v0.2.2
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-qr-decode-image-camera</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/deepanrajkumar/react-native-qr-decode-image-camera">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/deepanrajkumar/react-native-qr-decode-image-camera/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-        <!-- <img src="https://img.shields.io/badge/license-Apache-blue.svg" alt="License" /> -->
-    </a>
-</p>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-qr-decode-image-camera)
+本项目基于 [react-native-qr-decode-image-camera](https://github.com/deepanrajkumar/react-native-qr-decode-image-camera) 开发。
 
-## 安装与使用
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-qr-decode-image-camera | ~ 1.3.0    | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.82.* | 是 | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-qr-decode-image-camera) | 
+| @react-native-ohos/react-native-qr-decode-image-camera | ~ 1.2.0    | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.77.* | 否 | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-qr-decode-image-camera) | 
+| @react-native-ohos/react-native-qr-decode-image-camera | ~ 1.1.5    | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.72.* | 是 | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-qr-decode-image-camera) | 
+| @react-native-oh-tpl/react-native-qr-decode-image-camera | <= 1.1.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-qr-decode-image-camera/releases) | 0.72.* | 否 | API12+ | 1.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-qr-decode-image-camera) | 
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
-
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 1.1.4@deprecated     | [@react-native-oh-tpl/react-native-qr-decode-image-camera Releases(deprecated)](https://github.com/react-native-oh-library/react-native-qr-decode-image-camera/releases) | 0.72       |
-| 1.1.5      | [@react-native-ohos/react-native-qr-decode-image-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.72       |
-| 1.2.0      | [@react-native-ohos/react-native-qr-decode-image-camera Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-qr-decode-image-camera/releases) | 0.77       |
-
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -148,12 +136,13 @@ const styles = StyleSheet.create({
 
 ## 使用 Codegen
 
-本库已经适配了 `Codegen` ，在使用前需要主动执行生成三方库桥接代码，详细请参考[ Codegen 使用文档](/codegen.md)。
+本库已经适配了 Codegen ，在使用前需要主动执行生成三方库桥接代码，详细请参考 [Codegen 文档](/codegen.md)。
 
-## Link
+## 2. Link
 
 |                                | 是否支持autolink | RN框架版本 |
 |--------------------------------|-----------------|------------|
+| ~1.3.0                         |  Yes              |  0.82     |
 | ~1.2.0                         |  No              |  0.77     |
 | ~1.1.5                         |  Yes             |  0.72     |
 | <= 1.1.4@deprecated            |  No              |  0.72     |
@@ -168,7 +157,7 @@ const styles = StyleSheet.create({
 
 如未引入请参照[@react-native-ohos/react-native-vision-camera](/react-native-vision-camera.md)进行引入
 
-## 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 2.1. 在工程根目录的 `oh-package.json5` 添加 overrides 字段
 
 ```json
 {
@@ -179,7 +168,7 @@ const styles = StyleSheet.create({
 }
 ```
 
-### 2.引入原生端代码
+### 2.2. 引入原生端代码
 
 目前有两种方法：
 
@@ -212,7 +201,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.在 ArkTs 侧引入 RNQrDecodeImageCameraPackage
+### 2.3. 在 ArkTs 侧引入 RNQrDecodeImageCameraPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -229,7 +218,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 4.在 ArkTs 侧引入 Fabric 组件
+### 2.4. 在 ArkTs 侧引入 Fabric 组件
 
 找到 function buildCustomRNComponent()，一般位于 entry/src/main/ets/pages/index.ets 或 entry/src/main/ets/rn/LoadBundle.ets，添加：
 
@@ -251,7 +240,7 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 ...
 ```
 
-### 5.配置 CMakeLists 和引入 QrDecodeImageCameraPackage
+### 2.5. 配置 CMakeLists 和引入 QrDecodeImageCameraPackage
 
 > 若使用的是 <= 1.1.4 版本，请跳过本章。
 
@@ -315,7 +304,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 
 </details>
 
-## 运行
+### 2.6. 运行
 
 点击右上角的 `sync` 按钮
 
@@ -328,29 +317,18 @@ ohpm install
 
 然后编译、运行即可。
 
-## 约束与限制
+## 3. 约束与限制
 
-### 兼容性
+### 3.1. 兼容性
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-在以下版本验证通过：
+本文档内容基于以下环境验证通过：
 
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-## 静态方法
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
- | Name | Description | Type | Required | Platform | HarmonyOS Support |
- | ----------------------------- | ---------------------------------------------------- | ------- | -------- | ----------- | ----------------- |
- | QRreader | Invoke this method to invoke the gallery, select the QR code image for image decoding, and asynchronously return the result. | funtion | no | iOS/Android | yes |
-
-## 属性
+## 4. 属性
 
 ### QRscanner
 
@@ -391,10 +369,20 @@ ohpm install
 | topViewStyle | 顶部容器样式 | object | no | iOS/Android | yes |
 | bottomViewStyle | 底部容器样式 | object | no | iOS/Android | yes |
 
-## 遗留问题
+## 5. 静态方法
 
-## 其他
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-## 开源协议
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+ | Name | Description | Type | Required | Platform | HarmonyOS Support |
+ | ----------------------------- | ---------------------------------------------------- | ------- | -------- | ----------- | ----------------- |
+ | QRreader | 调用该方法打开图库，选择二维码图片进行图像解码，并异步返回解析结果。 | funtion | no | iOS/Android | yes |
+
+## 6. 遗留问题
+
+## 7. 其他
+
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/deepanrajkumar/react-native-qr-decode-image-camera/blob/master/LICENSE) ，请自由地享受和参与开源。
