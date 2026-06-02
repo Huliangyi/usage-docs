@@ -1,65 +1,57 @@
-> Template version: v0.4.0
+> Document template: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-progress</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/oblador/react-native-progress">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-oh-library/react-native-progress/blob/sig/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-progress</center>
 
-This project is based on [react-native-progress](https://github.com/oblador/react-native-progress).
+This project is based on [react-native-progress](https://github.com/lottie-react-native/lottie-react-native) development.
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-progress`, The version correspondence details are as follows:
-
-|Name| Version | Release Information | Supported RN Version |Supported Autolink|Compile API Version|Community Baseline Version|npm Address|
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-progress | ~5.1.0 | [@react-native-ohos/react-native-progress Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.77/0.82 | No | API12+ | v5.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-progress) |
-| @react-native-oh-tpl/react-native-progress | ~5.0.1-0.0.3 | [@react-native-oh-tpl/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases) | 0.72 | No | API12+ | v5.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-progress) |
+| @react-native-ohos/react-native-progress | ~5.1.0   | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/releases) | 0.61.* | No | API12+ | v5.0.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-progress) |
 
 
-## 1. Installation and Usage
+## Introduction
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases). 
+react-native-progress is a React Native component library that provides multiple progress indicators and loading animations (such as progress bars, circular progress, pie charts, etc.).
 
+## Download and Installation
 
-Go to the project directory and execute the following instruction:
+Enter the project directory and enter the following command:
 
-
-
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
-# V0.72
-npm install @react-native-oh-tpl/react-native-progress
-
-# V0.77/0.82
 npm install @react-native-ohos/react-native-progress
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
-# V0.72
-yarn install @react-native-oh-tpl/react-native-progress
-
-# V0.77/0.82
-yarn install @react-native-ohos/react-native-progress
+yarn add @react-native-ohos/react-native-progress
 ```
 
-<!-- tabs:end -->
+## Link
 
-The following code shows the basic use scenario of the repository:
+|                                      | Whether to support autolink | RN framework version |
+|--------------------------------------|-----------------|------------|
+| ~5.1.0                              |  No              |  0.61     |
 
-> [!WARNING] The name of the imported repository remains unchanged.
+The HarmonyOS side implementation of this library depends on the native code of react-native-svg. If this library has been introduced in the HarmonyOS project, there is no need to introduce it again, and you can skip the steps of this chapter and use it directly.
+If not introduced, please refer to [react-native-svg-capi](/react-native-svg-capi.md) for introduction.
 
-```tsx
+## Constraints and Limitations
+
+### Compatibility
+
+The content of this document has been verified based on the following versions:
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenario of this library:
+
+> [!WARNING] When using import, the library name remains unchanged.
+```javascript
 import React, { useEffect } from "react";
 import { StyleSheet, View, Text } from "react-native";
 import * as Progress from "react-native-progress";
@@ -145,108 +137,100 @@ const styles = StyleSheet.create({
 });
 ```
 
-## 2. Link
+## Interface Description
 
-The HarmonyOS implementation of this library depends on the native code from react-native-svg. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly. If it is not included, follow the guide provided in react-native-svg to add it to your project.
+> [!TIP] The "Platform" column indicates the platforms supported by the property in the original third-party library.
+> [!TIP] The "HarmonyOS Support" column is "yes" to indicate that the HarmonyOS platform supports the property; "no" indicates that it is not supported; "partially" indicates partial support. The usage method is consistent across platforms, and the effect is consistent with the iOS or Android effect.
 
-[react-native-svg-capi](/react-native-svg-capi.md)
+### 1. Properties applicable to Bar, Circle, and Pie progress components:
 
-## 3. Constraints
+| Name     | Type   |  Required | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| animated                       |  boolean | No       | All      | Yes               | Whether to add animation to "progress".                            |
+| indeterminate                  |  boolean | No       | All      | Yes               | If set to true, the indicator will rotate and "progress" will be ignored. |
+| indeterminateAnimationDuration |  number  | No       | All      | Yes               | When indeterminate is set, set the animation duration in milliseconds.          |
+| progress                       |  number  | No       | All      | Yes               | The progress displayed by the indicator. A number between 0 and 1.  |
+| color                          |  string  | No       | All      | Yes               | The fill color of the indicator.                                                |
+| unfilledColor                  |  string  | No       | All      | Yes               | The color of the remaining progress.                                            |
+| borderWidth                    |  number  | No       | All      | Yes               | The width of the outer border, set to "0" to remove.                                |
+| borderColor                    |  string  | No       | All      | Yes               | The color of the outer border.                                                     |
 
-### 3.1 Compatibility
+### 2. `Progress.Bar`:
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+| Name     | Type   |  Required | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| width           |  number \| null                  | No       | All      | Yes               | The full width of the progress bar, set to 'null' to use automatic stretching size. |
+| height          |  number                          | No       | All      | Yes               | The height of the progress bar.                                                 |
+| borderRadius    |  number                          | No       | All      | Yes               | Border radius, set to '0' to disable.                                   |
+| useNativeDriver |  boolean                         | No       | All      | Yes               | Animation uses native driver.                                       |
+| animationConfig |  function                        | No       | All      | Yes               | Configuration passed to the 'Animated' function.                            |
+| animationType   |  'decay' \| 'timing' \| 'spring' | No       | All      | Yes               | Animation type: `decay`, `timing`, `spring`.   |
 
-Please go to the Releases release address of the third-party library to view the supporting version information: [@react-native-ohos/react-native-progress Releases](https://github.com/react-native-oh-library/react-native-progress/releases). 
+### 3. `Progress.Circle`:
 
-1. RNOH: 0.72.27; SDK: HarmonyOS-Next-DB1 5.0.0.29(SP1); IDE: DevEco Studio 5.0.3.403; ROM: 3.0.0.25;
-2. RNOH: 0.77.1;SDK:HarmonyOS  5.1.1.208 (API Version 19 Release) ;IDE:DevEco Studio:5.1.1.830; ROM: HarmonyOS 6.0.0.112 SP12;
-3. RNOH: 0.82.7 ; SDK: HarmonyOS 6.0.2 Release SDK; IDE: DevEco Studio 6.0.2.642; ROM: 6.0.0.328;
+| Name     | Type   |  Required | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| size             |  number                             | No       | All      | Yes               | Diameter of the circle.|
+| endAngle         |  number                             | No       | All      | Yes               | Determines the endAngle of the circle. A number between 0 and 1. The final angle will be the number multiplied by 2π|
+| thickness        |  number                             | No       | All      | Yes               | Thickness of the inner circle.|
+| showsText        |  boolean                            | No       | All      | Yes               | Whether to display the text representation of the current progress.           |
+| formatText       |  function                           | No       | All      | Yes               | A function that returns a string representing the text to be displayed.     |
+| textStyle        |  TextStyle                          | No       | All      | Yes               | The style of the progress text, defaulting to the same `color`, `fontSize` as the circle, with `size` prop proportional.|
+| allowFontScaling |  boolean                            | No       | All      | Yes               | Whether to follow the device font scale setting. |
+| direction        |  'clockwise' \| 'counter-clockwise' | No       | All      | Yes               | The direction of the circle, clockwise or counter-clockwise.                 |
+| strokeCap        |  'butt' \| 'square' \| 'round'      | No       | All      | Yes               | The stroke style of the circle as 'butt', 'square' or 'round'.|
+| fill             |  string                             | No       | All      | Yes               | Fill color of the inner circle.|
 
-## 4. Properties
+### 4. `Progress.Pie`:
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+| Name     | Type   |  Required | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| size | number | No       | All      | Yes               | Diameter of the pie chart. |
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+### 5. `Progress.CircleSnail`:
 
-详情见[react-native-progress](https://github.com/oblador/react-native-progress?tab=readme-ov-file#properties-for-all-progress-components)
+| Name     | Type   |  Required | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| animating        | boolean                            | No       | All      | Yes               | Whether there is a circular animation                                                           |
+| hidesWhenStopped | boolean                            | No       | All      | Yes               | Whether to remove the circle when the animation ends.                                     |
+| size             | number                             | No       | All      | Yes               | Diameter of the circle.                                                                 |
+| color            | string \| string[]                 | No       | All      | Yes               | Color of the circle, using a set of colors for a rainbow effect.                           |
+| thickness        | number                             | No       | All      | Yes               | Thickness of the circle.                                                                 |
+| duration         | number                             | No       | All      | Yes               | Animation duration.                                                                   |
+| spinDuration     | number                             | No       | All      | Yes               | Duration of the spin (track) animation.                                                    |
+| strokeCap        | 'butt' \| 'square' \| 'round'      | No       | All      | Yes               | The stroke style of the circle as 'butt', 'square' or 'round'.                            |
+| direction        | 'clockwise' \| 'counter-clockwise' | No       | All      | Yes               | The direction of circle rotation, "clockwise" or "counter-clockwise" (default). |
 
-### 4.1 Properties for all progress components:
+## Known Issues
 
-| Name                           | Description                                                                  | Type    | Required | Platform | HarmonyOS Support |
-| ------------------------------ | ---------------------------------------------------------------------------- | ------- | -------- | -------- | ----------------- |
-| animated                       | Whether or not to animate changes to `progress`.                             | boolean | No       | All      | Yes               |
-| indeterminate                  | If set to true, the indicator will spin and `progress` prop will be ignored. | boolean | No       | All      | Yes               |
-| indeterminateAnimationDuration | Sets animation duration in milliseconds when indeterminate is set.           | number  | No       | All      | Yes               |
-| progress                       | Progress of whatever the indicator is indicating. A number between 0 and 1.  | number  | No       | All      | Yes               |
-| color                          | Fill color of the indicator.                                                 | string  | No       | All      | Yes               |
-| unfilledColor                  | Color of the remaining progress.                                             | string  | No       | All      | Yes               |
-| borderWidth                    | Width of outer border, set to `0` to remove.                                 | number  | No       | All      | Yes               |
-| borderColor                    | Color of outer border.                                                       | string  | No       | All      | Yes               |
+- [x] Resolved: 1. In Progress.Circle, the fill property shows black by default on HarmonyOS, which is inconsistent with the default no-color display. The issue was located in the SVG attribute configuration. Currently, the default fill attribute in Circle.js is modified to work around this issue. After the SVG fix [issue#6](https://github.com/react-native-oh-library/react-native-svg/issues/6), the modified code will be removed.
+- [x] Resolved: 2. In Progress.Circle, the properties color, unfilledColor, borderWidth, and borderColor show normal color display in static configuration, but when dynamically changed using Button, the inner circle shows black and inconsistent with the default color. The issue was located in the SVG attribute configuration. Currently, the default fill attribute in Circle.js is modified to work around this issue. After the SVG fix [issue#7](https://github.com/react-native-oh-library/react-native-svg/issues/7), the modified code will be removed.
+- [x] Resolved: 3. In Progress.Pie, the properties color, borderWidth, and borderColor show normal color display in static configuration, but when dynamically changed using Button, the inner circle shows black and inconsistent with the default color. The issue was located in the SVG attribute. The value passed to SVG by pie is normal, but the SVG processing logic has issues. Modify SVG to fix this issue [issue#8](https://github.com/react-native-oh-library/react-native-svg/issues/8).
 
-### 4.2 `Progress.Bar`:
+## Other
+  
+## Directory Structure
+````
+/rntpc_react-native-progress  # Project root directory
+├── example  # Example code directory 
+├── Shapes  # Component functional implementation code
+│    └─ Arc.js  
+│    └─ Circle.js  
+│    └─ Sector.js  
+├── index.js  # Entry file
+├── Bar.js  # Bar progress component
+├── Circle.js  # Circle progress component
+├── CircleSnail.js  # Circle snail progress component
+├── Pie.js  # Pie progress component
+├── README.md  # Chinese installation and usage method
+├── README_en.md  # English installation and usage method
+├── package.json  # Package configuration             
+````
+  
+## Contributing Code
 
-All of the props under _Properties_ in addition to the following:
+If you encounter any problems during use, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/issues), and we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-progress/pulls) .
+  
+## Open Source License
 
-| Name            | Description                                                                    | Type                            | Required | Platform | HarmonyOS Support |
-| --------------- | ------------------------------------------------------------------------------ | ------------------------------- | -------- | -------- | ----------------- |
-| width           | Full width of the progress bar, set to `null` to use automatic flexbox sizing. | number \| null                  | No       | All      | Yes               |
-| height          | Height of the progress bar.                                                    | number                          | No       | All      | Yes               |
-| borderRadius    | Rounding of corners, set to `0` to disable.                                    | number                          | No       | All      | Yes               |
-| useNativeDriver | Use native driver for the animations.                                          | boolean                         | No       | All      | Yes               |
-| animationConfig | Config that is passed into the `Animated` function.                            | function                        | No       | All      | Yes               |
-| animationType   | Animation type to animate the progress, one of: `decay`, `timing`, `spring`.   | 'decay' \| 'timing' \| 'spring' | No       | All      | Yes               |
-
-### 4.3 `Progress.Circle`:
-
-All of the props under _Properties_ in addition to the following:
-
-| Name             | Description                                                                                                                  | Type                               | Required | Platform | HarmonyOS Support |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------- | -------- | ----------------- |
-| size             | Diameter of the circle.                                                                                                      | number                             | No       | All      | Yes               |
-| endAngle         | Determines the endAngle of the circle. A number between `0` and `1`. The final endAngle would be the number multiplied by 2π | number                             | No       | All      | Yes               |
-| thickness        | Thickness of the inner circle.                                                                                               | number                             | No       | All      | Yes               |
-| showsText        | Whether or not to show a text representation of current progress.                                                            | boolean                            | No       | All      | Yes               |
-| formatText       | A function returning a string to be displayed for the textual representation.                                                | function                           | No       | All      | Yes               |
-| textStyle        | Styles for progress text, defaults to a same `color` as circle and `fontSize` proportional to `size` prop.                   | TextStyle                          | No       | All      | Yes               |
-| allowFontScaling | Whether or not to respect device font scale setting.                                                                         | boolean                            | No       | All      | Yes               |
-| direction        | Direction of the circle `clockwise` or `counter-clockwise`.                                                                  | 'clockwise' \| 'counter-clockwise' | No       | All      | Yes               |
-| strokeCap        | Stroke Cap style for the circle `butt`, `square` or `round`.                                                                 | 'butt' \| 'square' \| 'round'      | No       | All      | Yes               |
-| fill             | Fill color of the inner circle.                                                                                              | string                             | No       | All      | Yes               |
-
-### 4.4 `Progress.Pie`:
-
-All of the props under _Properties_ in addition to the following:
-
-| Name | Description          | Type   | Required | Platform | HarmonyOS Support |
-| ---- | -------------------- | ------ | -------- | -------- | ----------------- |
-| size | Diameter of the pie. | number | No       | All      | Yes               |
-
-### 4.5 `Progress.CircleSnail`:
-
-| Name             | Description                                                                               | Type                               | Required | Platform | HarmonyOS Support |
-| ---------------- | ----------------------------------------------------------------------------------------- | ---------------------------------- | -------- | -------- | ----------------- |
-| animating        | If the circle should animate.                                                             | boolean                            | No       | All      | Yes               |
-| hidesWhenStopped | If the circle should be removed when not animating.                                       | boolean                            | No       | All      | Yes               |
-| size             | Diameter of the circle.                                                                   | number                             | No       | All      | Yes               |
-| color            | Color of the circle, use an array of colors for rainbow effect.                           | string \| string[]                 | No       | All      | Yes               |
-| thickness        | Thickness of the circle.                                                                  | number                             | No       | All      | Yes               |
-| duration         | Duration of animation.                                                                    | number                             | No       | All      | Yes               |
-| spinDuration     | Duration of spin (orbit) animation.                                                       | number                             | No       | All      | Yes               |
-| strokeCap        | Stroke Cap style for the circle `butt`, `square` or `round`.                              | 'butt' \| 'square' \| 'round'      | No       | All      | Yes               |
-| direction        | Direction in which the circle spins, either "clockwise" or "counter-clockwise" (default). | 'clockwise' \| 'counter-clockwise' | No       | All      | Yes               |
-
-## 5. Known Issues
-
-- [x] Resolved: 1. The property **fill** in **Progress.Circle** is displayed in black by default on HarmonyOS, which is different from the default colorless mode. The cause is that the property configuration of the SVG is incorrect. Currently, the default **fill** property in **Circle.js** is modified to avoid this issue. After this issue, i.e., [issue#6](https://github.com/react-native-oh-library/react-native-svg/issues/6), is resolved in the SVG, the modified code will be removed.
-
-- [x] Resolved: 2. The color of the circle in property **color**, **unfilledColor**, **borderWith**, and **borderColor** of **Progress.Circle** is displayed properly during static configuration. When the **Button** control is used to dynamically change the color, the color of the circle in the middle is displayed in black, which is different from the default color. The cause is that the SVG property configuration is incorrect. Currently, the default **fill** property in **Circle.js** is modified to avoid this issue. After this issue, i.e., [issue#7](https://github.com/react-native-oh-library/react-native-svg/issues/7), is resolved in the SVG, the modified code will be removed.
-
-- [x] Resolved: 3. The color of the inner circle in property **color**, **borderWith**, and **borderColor** of **Progress.pie** is displayed properly during static configuration. When the **Button** control is used to dynamically change the color, the color of the inner circle in the middle is displayed in black, which is different from the default color. The cause is that the SVG property is incorrect. The value transferred by **pie** to the SVG is normal. However, the SVG processing logic is incorrect. The SVG is modified to rectify the issue, i.e., [issue#8](https://github.com/react-native-oh-library/react-native-svg/issues/8).
-
-## 6. Others
-
-## 7. License
-
-This project is licensed under [MIT License](https://github.com/oblador/react-native-progress/blob/master/LICENSE).
-
+This project is based on [Apache License 2.0](https://github.com/oblador/react-native-progress/blob/master/LICENSE), please feel free to enjoy and participate in open source.
