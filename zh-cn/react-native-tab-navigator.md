@@ -1,42 +1,48 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-tab-navigator</code> </h1>
-</p>
+# <center>react-native-tab-navigator</center>
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+本项目基于 [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator) 开发。
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
-| <=0.3.4@deprecated | @react-native-oh-tpl/react-native-tab-navigator  | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-tab-navigator) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tab-navigator/releases) | 0.72  |
-| 0.3.4 | @react-native-ohos/react-native-tab-navigator  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/releases) | 0.72  |
-| 0.4.0 | @react-native-ohos/react-native-tab-navigator  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/releases) | 0.77  |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-tab-navigator  | ~ 0.3.5     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/releases) | 0.61.* | 否 | API12+ | 0.3.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tab-navigator) |
 
-## 安装与使用
+
+## 简介
+
+react-native-tab-navigator 可用于应用中实现标签栏切换场景。
+
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-tab-navigator
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-tab-navigator
 ```
 
-<!-- tabs:end -->
+## 约束与限制
 
+### 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 使用示例
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```ts
+```javascript
 import React, { useState } from "react";
 import { View, StyleSheet, Text, Image } from "react-native";
 import TabNavigator from "react-native-tab-navigator";
@@ -106,54 +112,62 @@ function Profile() {
 
 export default App;
 ```
-
-## 约束与限制
-
-### 兼容性
-
-本文档内容基于以下版本验证通过：
-1. RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio: 5.0.3.300SP2; ROM：3.0.0.25;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
-
 ## 属性
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### TabNavigator props
-
-| Name              | Description                     | Type           | Required | Platform    | HarmonyOS Support |
-| ----------------- | ------------------------------- | -------------- | -------- | ----------- | ----------------- |
-| sceneStyle        | 定义渲染场景的样式       | object (style) | No       | iOS/Android | Yes               |
-| tabBarStyle       | 定义TabBar的样式         | object (style) | No       | iOS/Android | Yes               |
-| tabBarShadowStyle | 定义tabBar的阴影样式  | object (style) | No       | iOS/Android | Yes               |
-| hidesTabTouch     | 禁用Tab的onPress透明度 | boolean        | No       | iOS/Android | Yes               |
+| 名称       | 参数类型     | 必填  | 平台  | HarmonyOS平台支持 | 描述 |
+|------------|------------|----------------------|------|-----|----------------|
+| sceneStyle        |  object (style) | No       | iOS/Android | Yes               | 定义渲染场景的样式 |
+| tabBarStyle       |  object (style) | No       | iOS/Android | Yes               | 定义TabBar的样式  |
+| tabBarShadowStyle |  object (style) | No       | iOS/Android | Yes               | 定义tabBar的阴影样式 |
+| hidesTabTouch     |  boolean        | No       | iOS/Android | Yes               | 禁用Tab的onPress透明度 |
 
 ### TabNavigator.Item props
 
-| Name               | Description                                        | Type             | Required | Platform    | HarmonyOS Support |
-| ------------------ | -------------------------------------------------- | ---------------- | -------- | ----------- | ----------------- |
-| renderIcon         | 返回Item图标                                  | function         | No       | iOS/Android | Yes               |
-| renderSelectedIcon | 返回选中的Item图标                         | function         | No       | iOS/Android | Yes               |
-| badgeText          | Item徽章的文本                                | string or number | No       | iOS/Android | Yes               |
-| renderBadge        | 返回Item徽章                                 | function         | No       | iOS/Android | Yes               |
-| title              | Item标题                                         | string           | No       | iOS/Android | Yes               |
-| titleStyle         | Item标题的样式                             | style            | No       | iOS/Android | Yes               |
-| selectedTitleStyle | 选中Item标题的样式                    | style            | No       | iOS/Android | Yes               |
-| tabStyle           | tab的样式                                    | style            | No       | iOS/Android | Yes               |
-| selected           | 返回item是否被选中                | boolean          | No       | iOS/Android | Yes               |
-| onPress            | Item的onPress方法                            | function         | No       | iOS/Android | Yes               |
-| allowFontScaling   | 允许标题字体缩放                       | boolean          | No       | iOS/Android | Yes               |
-| accessible         | 指示此item是否为辅助功能元素 | boolean          | No       | iOS/Android | Yes               |
-| accessibilityLabel | 覆盖屏幕阅读器的文本                   | string           | No       | iOS/Android | Yes               |
-| testID             | 用于在端到端测试中定位此item       | string           | No       | iOS/Android | Yes               |
+| 名称       | 参数类型     | 必填  | 平台  | HarmonyOS平台支持 | 描述 |
+|------------|------------|----------------------|------|-----|----------------|
+| renderIcon         |  function         | No       | iOS/Android | Yes               | 返回Item图标 |
+| renderSelectedIcon |  function         | No       | iOS/Android | Yes               | 返回选中的Item图标 |
+| badgeText          |  string or number | No       | iOS/Android | Yes               | Item徽章的文本 |
+| renderBadge        |  function         | No       | iOS/Android | Yes               | 返回Item徽章 |
+| title              |  string           | No       | iOS/Android | Yes               | Item标题 |
+| titleStyle         |  style            | No       | iOS/Android | Yes               | Item标题的样式 |
+| selectedTitleStyle |  style            | No       | iOS/Android | Yes               | 选中Item标题的样式 |
+| tabStyle           |  style            | No       | iOS/Android | Yes               | tab的样式 |
+| selected           |  boolean          | No       | iOS/Android | Yes               | 返回item是否被选中 |
+| onPress            |  function         | No       | iOS/Android | Yes               | Item的onPress方法 |
+| allowFontScaling   |  boolean          | No       | iOS/Android | Yes               | 允许标题字体缩放 |
+| accessible         |  boolean          | No       | iOS/Android | Yes               | 指示此item是否为辅助功能元素 |
+| accessibilityLabel |  string           | No       | iOS/Android | Yes               | 覆盖屏幕阅读器的文本 |
+| testID             |  string           | No       | iOS/Android | Yes               | 用于在端到端测试中定位此item |
 
 ## 遗留问题
 
 ## 其他
+  
+## 目录结构
+````
+rntpc_react-native-tab-navigator
+├── example/ # 示例项目
+├── TabNavigator.harmony.js  # 功能实现
+├── TabNavigator.js  # 组件入口
+├── TabNavigatorItem.js
+├── StaticContainer.js
+├── Tab.js  # Tab
+├── TabBar.js  # TabBar
+├── package.json  # npm 包配置         
+├── LICENSE  # MIT 许可证
+├── README.md  # 项目说明文档  
+````
+  
+## 贡献代码
 
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/pulls) 。
+  
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/ptomasroos/react-native-tab-navigator/blob/master/LICENSE) ，请自由地享受和参与开源。
-
+本项目基于 [Apache License 2.0](https://github.com/ptomasroos/react-native-tab-navigator/blob/master/LICENSE) ，请自由地享受和参与开源。

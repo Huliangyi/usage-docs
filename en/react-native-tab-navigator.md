@@ -1,43 +1,48 @@
-> Template version: v0.2.2
+> Documentation template: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-tab-navigator</code> </h1>
-</p>
-Please visit the Release release address of the third-party library to view the corresponding version information:
+# <center>react-native-tab-navigator</center>
 
-| Version                        | Package Name                             | Repository                                                   | Release                                                      | RN Version |
-| ------------------------------ | ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | -----------
-| <=0.3.4@deprecated | @react-native-oh-tpl/react-native-tab-navigator  | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-tab-navigator) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-tab-navigator/releases) | 0.72  |
-| 0.3.4 | @react-native-ohos/react-native-tab-navigator  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/releases) | 0.72  |
-| 0.4.0 | @react-native-ohos/react-native-tab-navigator  | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator) | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/releases) | 0.77  |
+This project is based on [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator).
 
-## Installation and Usage
+| Third-party library name | Third-party library version | Release information | Supported RN version | Autolink | Compiled API version | Community baseline version | npm address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-tab-navigator  | ~ 0.3.5     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/releases) | 0.61.* | No | API12+ | 0.3.4 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-tab-navigator) |
 
-Go to the project directory and execute the following instruction:
+## Introduction
 
+react-native-tab-navigator can be used to implement tab bar switching scenarios in applications.
 
+## Download and Installation
 
-<!-- tabs:start -->
+Enter the project directory and enter the following command:
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-tab-navigator
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-tab-navigator
 ```
 
-<!-- tabs:end -->
+## Constraints and Limitations
 
-The following code shows the basic use scenario of the repository:
+### Compatibility
 
-> [!WARNING] The name of the imported repository remains unchanged.
+The content of this document is based on the following versions verified:
 
-```ts
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenario of this library:
+
+> [!WARNING] When using, the imported library name remains unchanged.
+
+```javascript
 import React, { useState } from "react";
 import { View, StyleSheet, Text, Image } from "react-native";
 import TabNavigator from "react-native-tab-navigator";
@@ -108,52 +113,62 @@ function Profile() {
 export default App;
 ```
 
-## Constraints
-
-### Compatibility
-
-This document is verified based on the following versions:
-1. RNOH：0.72.26; SDK：HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio: 5.0.3.300SP2; ROM：3.0.0.25;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release; IDE: DevEco Studio 6.0.0.858; ROM：6.0.0.112;
-
 ## Properties
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for this attribute.
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] The "HarmonyOS Support" column indicates whether the HarmonyOS platform supports this attribute: "yes" means supported, "no" means not supported, and "partially" means partially supported. The usage method is consistent across platforms, and the effect is consistent with iOS or Android.
 
 ### TabNavigator props
-
-| Name              | Description                     | Type           | Required | Platform    | HarmonyOS Support |
-| ----------------- | ------------------------------- | -------------- | -------- | ----------- | ----------------- |
-| sceneStyle        | define for rendered scene       | object (style) | No       | iOS/Android | Yes               |
-| tabBarStyle       | define style for TabBar         | object (style) | No       | iOS/Android | Yes               |
-| tabBarShadowStyle | define shadow style for tabBar  | object (style) | No       | iOS/Android | Yes               |
-| hidesTabTouch     | disable onPress opacity for Tab | boolean        | No       | iOS/Android | Yes               |
+| Name       | Parameter Type     | Required | Platform  | HarmonyOS Support | Description |
+|------------|--------------------|----------|-----------|-------------------|-------------|
+| sceneStyle        |  object (style) | No       | iOS/Android | Yes               | Defines the style of the rendered scene |
+| tabBarStyle       |  object (style) | No       | iOS/Android | Yes               | Defines the TabBar style |
+| tabBarShadowStyle |  object (style) | No       | iOS/Android | Yes               | Defines the tabBar shadow style |
+| hidesTabTouch     |  boolean        | No       | iOS/Android | Yes               | Disables the Tab onPress opacity |
 
 ### TabNavigator.Item props
 
-| Name               | Description                                        | Type             | Required | Platform    | HarmonyOS Support |
-| ------------------ | -------------------------------------------------- | ---------------- | -------- | ----------- | ----------------- |
-| renderIcon         | returns Item icon                                  | function         | No       | iOS/Android | Yes               |
-| renderSelectedIcon | returns selected Item icon                         | function         | No       | iOS/Android | Yes               |
-| badgeText          | text for Item badge                                | string or number | No       | iOS/Android | Yes               |
-| renderBadge        | returns Item badge                                 | function         | No       | iOS/Android | Yes               |
-| title              | Item title                                         | string           | No       | iOS/Android | Yes               |
-| titleStyle         | styling for Item title                             | style            | No       | iOS/Android | Yes               |
-| selectedTitleStyle | styling for selected Item title                    | style            | No       | iOS/Android | Yes               |
-| tabStyle           | styling for tab                                    | style            | No       | iOS/Android | Yes               |
-| selected           | return whether the item is selected                | boolean          | No       | iOS/Android | Yes               |
-| onPress            | onPress method for Item                            | function         | No       | iOS/Android | Yes               |
-| allowFontScaling   | allow font scaling for title                       | boolean          | No       | iOS/Android | Yes               |
-| accessible         | indicates if this item is an accessibility element | boolean          | No       | iOS/Android | Yes               |
-| accessibilityLabel | override text for screen readers                   | string           | No       | iOS/Android | Yes               |
-| testID             | used to locate this item in end-to-end-tests       | string           | No       | iOS/Android | Yes               |
+| Name       | Parameter Type     | Required | Platform  | HarmonyOS Support | Description |
+|------------|--------------------|----------|-----------|-------------------|-------------|
+| renderIcon         |  function         | No       | iOS/Android | Yes               | Returns the Item icon |
+| renderSelectedIcon |  function         | No       | iOS/Android | Yes               | Returns the selected Item icon |
+| badgeText          |  string or number | No       | iOS/Android | Yes               | Item badge text |
+| renderBadge        |  function         | No       | iOS/Android | Yes               | Returns the Item badge |
+| title              |  string           | No       | iOS/Android | Yes               | Item title |
+| titleStyle         |  style            | No       | iOS/Android | Yes               | Item title style |
+| selectedTitleStyle |  style            | No       | iOS/Android | Yes               | Selected Item title style |
+| tabStyle           |  style            | No       | iOS/Android | Yes               | Tab style |
+| selected           |  boolean          | No       | iOS/Android | Yes               | Returns whether the item is selected |
+| onPress            |  function         | No       | iOS/Android | Yes               | Item onPress method |
+| allowFontScaling   |  boolean          | No       | iOS/Android | Yes               | Allows title font scaling |
+| accessible         |  boolean          | No       | iOS/Android | Yes               | Indicates whether this item is an accessibility element |
+| accessibilityLabel |  string           | No       | iOS/Android | Yes               | Overrides the screen reader's text |
+| testID             |  string           | No       | iOS/Android | Yes               | Used to locate this item in end-to-end tests |
 
-## Known Issues
+## Remaining Issues
 
-## Others
+## Other
 
-## License
+## Directory Structure
+````
+rntpc_react-native-tab-navigator
+├── example/ # Example project
+├── TabNavigator.harmony.js  # Functional implementation
+├── TabNavigator.js  # Component entry
+├── TabNavigatorItem.js
+├── StaticContainer.js
+├── Tab.js  # Tab
+├── TabBar.js  # TabBar
+├── package.json  # npm package configuration         
+├── LICENSE  # MIT license
+├── README.md  # Project documentation  
+````
 
-This project is licensed under [The MIT License (MIT)](https://github.com/ptomasroos/react-native-tab-navigator/blob/master/LICENSE).
+## Contributing Code
+
+During use, if you encounter any problems, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/issues), and we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-tab-navigator/pulls).
+
+## Open Source License
+
+This project is based on [Apache License 2.0](https://github.com/ptomasroos/react-native-tab-navigator/blob/master/LICENSE), please feel free to enjoy and participate in open source.
