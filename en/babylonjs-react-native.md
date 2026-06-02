@@ -10,8 +10,9 @@ The repository for this third-party library is hosted on GitHub and supports dir
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ---- | ------- | ------------------- | -------------------- | ------------------ | ------------------- | -------------------------- | ----------- |
-| @react-native-ohos/babylonjs-react-native | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.77.*/0.82.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native) |
-| @react-native-oh-tpl/babylonjs-react-native | ~ 1.8.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native) |
+| @react-native-ohos/babylonjs-react-native | ~ 1.9.7 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | `0.77.*/0.82.*` | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native) |
+| @react-native-ohos/babylonjs-react-native | ~ 1.8.8 | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/babylonjs-react-native) |
+| @react-native-oh-tpl/babylonjs-react-native | <= 1.8.7@deprecated | [Github Releases](https://github.com/react-native-oh-library/BabylonReactNative/releases) | 0.72.* | No | API18+ | 1.8.6 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/babylonjs-react-native) |
 
 ## 1. Installation and Usage
 
@@ -22,18 +23,12 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/babylonjs-react-native
-# 0.77/0.82
 npm install @react-native-ohos/babylonjs-react-native
 ```
 
 #### **yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/babylonjs-react-native
-# 0.77/0.82
 yarn add @react-native-ohos/babylonjs-react-native
 ```
 
