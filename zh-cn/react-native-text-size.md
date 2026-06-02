@@ -377,6 +377,8 @@ ohpm install
 
 ## 7. 其他
 
+1. specsForTextStyles函数返回值中subheadline属性名称，harmony 端与 ios端表现不一致，harmony端字段名称为subhead。
+
 ## 8. 开源协议
 
 本项目基于 [The BSD 2-Clause License（BSD）](https://github.com/aMarCruz/react-native-text-size/blob/master/LICENSE) ，请自由地享受和参与开源。
