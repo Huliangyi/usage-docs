@@ -481,6 +481,15 @@ export default PermissionsExample;
 |  type   | `string` \| `null` | `null` | Yes | iOS, Android |          Yes          | SDP类型(offer/answer/pranswer/rollback) |
 | sdp | `string` |    `''`   | No  | iOS, Android |          Yes          | SDP内容 |
 
+### RTCIOSPIPOptions
+
+| 名称              | 参数类型                          | 默认值  | 必填 | 平台 | OpenHarmony平台支持 | 描述                                                       |
+|-------------------|-----------------------------------|---------|------|------|--------------------|----------------------------------------------------------|
+| enabled           | `boolean`                         | `true`  | No   | iOS  | Yes                 | 是否可以从该视图启动画中画功能                                          |
+| preferredSize     | `{ width: Int32; height: Int32 }` | -       | No   | iOS  | Yes                 | 画中画窗口的首选尺寸（width和height只能决定宽高比，实际宽高是系统根据当前尺寸结合这个宽高比计算得出） |
+| startAutomatically| `boolean`                         | `true`  | No   | iOS  | Yes                 | 应用切换至后台时，是否自动开启画中画                                       |
+| stopAutomatically | `boolean`                         | `true`  | No   | iOS  | Yes                 | 应用回到前台时，是否自动关闭画中画                                        |
+
 ### API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。

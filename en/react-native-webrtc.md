@@ -485,6 +485,15 @@ Encapsulated Picture-in-Picture Component Based on RTCView, Supporting Custom Pl
 |  type   | `string` \| `null` | `null` | Yes | iOS, Android |          Yes          | SDP type (offer/answer/pranswer/rollback)|
 | sdp | `string` |    `''`   | No  | iOS, Android |          Yes          |SDP content|
 
+### RTCIOSPIPOptions
+
+| Name               | Parameter Type                    | Default Value      | Required    | Platform   | OpenHarmony Platform Support  | Description                                                        |
+|--------------------|-----------------------------------|--------------------|-------------|------------|-------------------------------|--------------------------------------------------------------------|
+| enabled            | `boolean`                         | `true`             | No          | iOS        | Yes                            | Whether PIP can be launched from this view                         |
+| preferredSize      | `{ width: Int32; height: Int32 }` | -                  | No          | iOS        | Yes                            | The preferred size of the PIP window(Width and height only determine the aspect ratio; the actual dimensions are calculated by the system based on the current size combined with this aspect ratio)                             |
+| startAutomatically | `boolean`                         | `true`             | No          | iOS        | Yes                            | Auto start PIP when app switches to background with inline content |
+| stopAutomatically  | `boolean`                         | `true`             | No          | iOS        | Yes                            | Auto stop PIP when app returns to foreground                       |
+
 ### API
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
