@@ -113,7 +113,7 @@ set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 
 # RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-bluetooth-printer/src/main/ets/cpp" ./bluetooth_print)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-bluetooth-printer/src/main/cpp" ./bluetooth_print)
 # RNOH_END: manual_package_linking_1
 
 # RNOH_BEGIN: manual_package_linking_2
@@ -198,7 +198,7 @@ The following code shows the basic use scenario of the repository:
  import BluetoothPrint, {
     type BluetoothDevice,
     type IDevices,
-} from '@react-native-ohos/react-native-bluetooth-print'
+} from '@react-native-ohos/react-native-bluetooth-printer'
 
  function App() {
     const [isBluetoothOpen, setIsBluetoothOpen] = useState<boolean>(false);
@@ -449,24 +449,6 @@ The following code shows the basic use scenario of the repository:
     },
  },
  ];
-
- const styles = StyleSheet.create({
-    buttonContainer: {
-        width: 80,
-        height: 80,
-    },
-    buttonsContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 20,
-    },
-    text: {
-        height: 20,
-        width: 200,
-        fontSize: 14,
-    },
-});
 
 ```
 ### API
