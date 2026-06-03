@@ -377,6 +377,8 @@ Verified in the following versions.
 
 ## 7. Others
 
+1. In the return value of the `specsForTextStyles` function, the property name for **subheadline** behaves inconsistently between the **Harmony** platform and the **iOS** platform: the field name on the **Harmony** side is **subhead**.
+
 ## 8. License
 
 This project is licensed under [The BSD 2-Clause License（BSD）](https://github.com/aMarCruz/react-native-text-size/blob/master/LICENSE).
