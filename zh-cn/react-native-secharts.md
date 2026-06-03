@@ -1,40 +1,41 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-secharts</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/shifeng1993/react-native-secharts">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/shifeng1993/react-native-secharts/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-secharts</center>
 
-> [!TIP] [Github 地址](https://github.com/shifeng1993/react-native-secharts)
+## 简介
 
-| 三方库版本 | 支持RN版本 |
-| :--- | :--- |
-| 1.7.0 | 0.72/0.77 |
+react-native-secharts 基于 WebView 封装ECharts 4的React Native图表组件，用于在移动端应用中实现丰富的数据可视化效果。
 
-## 安装与使用
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install react-native-secharts@1.7.0
 ```
 
-#### **yarn**
+**yarn**
+
 
 ```bash
 yarn add react-native-secharts@1.7.0
 ```
+
+## Link
+
+本库 HarmonyOS 侧实现依赖 react-native-webview 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
+
+如未引入请参照[react-native-webview 文档](/react-native-webview.md)进行引入
+
+## 约束与限制
+
+### 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
 > [!WARNING] 该库依赖的在线echart文件链接已失效，需要替换新域名链接引入才能正常使用
 
@@ -42,18 +43,16 @@ yarn add react-native-secharts@1.7.0
 
 // node_modules\react-native-secharts\main\dist\tmp\templates.js
 
-//     <script type="text/javascript" src="https://cdn.bootcss.com/echarts/4.2.1/echarts.min.js"></script> // 该链接证书已于2025年3月10日星期一 09:02:41失效
-+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/echarts/4.2.1/echarts.min.js"></script>
-
+//  <script type="text/javascript" src="https://cdn.bootcss.com/echarts/4.2.1/echarts.min.js"></script> // 该链接证书已于2025年3月10日星期一 09:02:41失效
++   <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/echarts/4.2.1/echarts.min.js"></script>
 ```
 
-<!-- tabs:end -->
-
+## 使用示例
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```javascript
 import React, { Component } from "react";
 import { View, StyleSheet, Text } from "react-native";
 import { Echarts, echarts } from "react-native-secharts";
@@ -81,7 +80,7 @@ export default class SechartsBar extends Component {
               },
             ],
           }),
-      flag: false, // 这个布尔值是为了测试option1在setstate操作后不会被重置成初始状态。
+      flag: false,
     };
     this.echart1 = React.createRef();
   }
@@ -118,9 +117,6 @@ export default class SechartsBar extends Component {
 }
 const styles = StyleSheet.create({
   container: {
-    // flex: 1,
-    // justifyContent: 'center',
-    // alignItems: 'center',
     backgroundColor: "#F5FCFF",
   },
   buttonContainer: {
@@ -130,48 +126,48 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## 使用说明
+**Echarts组件**
+```javascript
+  <Echarts
+    ref={this.echart1}
+    option={this.state.option1}
+    onPress={this.onPress}
+    height={600}
+    width={300}
+    backgroundColor={"#468B58"}
+    renderLoading={() => (
+      <View style={{ backgroundColor: "rgba(255,255,0,0)" }} />
+    )}
+  />
+```
 
-
-本库 HarmonyOS 侧实现依赖 react-native-webview 的原生端代码，如已在 HarmonyOS 工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
-
-如未引入请参照[react-native-webview 文档](/react-native-webview.md)进行引入
-
-## 约束与限制
-
-### 兼容性
-
-本文档内容基于以下版本验证通过：
-
-1. RNOH：0.72.27; SDK：HarmonyOS NEXT Developer Beta1 5.0.0.25；IDE：DevEco Studio 5.0.3.400SP7; ROM：3.0.0.25;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
-
-## 属性
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
-| Name              | Description                                                                                                                            | Type     | Required | Platform | HarmonyOS Support |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| `option`          | echarts 配置项，option 详情参见 https://echarts.apache.org/zh/option.html#title                                                        | object   | yes      | All      | yes               |
-| `backgroundColor` | 图表画布背景色                                                                                                                         | string   | no       | All      | yes               |
-| `width`           | 画布宽度                                                                                                                               | number   | no       | All      | yes               |
-| `height`          | 画布高度                                                                                                                               | number   | no       | All      | yes               |
-| `renderLoading`   | loading 时遮罩，默认不支持自定义，如需自定义，请修改 react-native-secharts 依赖的源码 main/dist/index.js 中 startInLoadingState={true} | function | no       | All      | yes               |
-| `onPress`         | 画布中数据点击事件                                                                                                                     | function | no       | All      | yes               |
-
-## 实例方法
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Prop        | Description                                                                                                                                                                   | Type     | Required | Platform | HarmonyOS Support |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | ----------------- |
-| `setOption` | 该参数接收 option 对象，1.5.0 之后版本的 react-native-secharts 不建议使用此方法了，可以直接用 react 的组件内 state 进行绑定，如果需要变更，直接 setstate 新的 option 即可。） | function | no       | All      | yes               |
-| `getImage`  | 返回函数的参数 base64，可结合 RNFS 写入相册                                                                                                                                   | function | no       | All      | yes               |
-| `clear`     | 清空 echarts 画布                                                                                                                                                             | function | no       | All      | yes               |
+### 属性
+LottieViewProps
+
+| 名称                           | 类型          |  必填            | 平台   | HarmonyOS平台支持    | 描述 |
+|------------------------------|--------------------|---------------|------|------------------|---------------|
+| `option`          |  object   | yes      | All      | yes               | echarts 配置项，option 详情参见 https://echarts.apache.org/zh/option.html#title |
+| `backgroundColor` |  string   | no       | All      | yes               | 图表画布背景色 |
+| `width`           |  number   | no       | All      | yes               | 画布宽度 |
+| `height`          |  number   | no       | All      | yes               | 画布高度 |
+| `renderLoading`   |  function | no       | All      | yes               | loading 时遮罩，默认不支持自定义，如需自定义，请修改 react-native-secharts 依赖的源码 main/dist/index.js 中 startInLoadingState={true} | 
+| `onPress`         |  function | no       | All      | yes               | 画布中数据点击事件 |
+
+
+### 实例方法
+| 名称                           | 类型          | 必填            | 平台   | HarmonyOS平台支持    | 描述 |
+|------------------------------|--------------------|---------------|------|------------------|---------------|
+| `setOption` | function | no | All      | yes               | 该参数接收 option 对象，1.5.0 之后版本的 react-native-secharts 不建议使用此方法了，可以直接用 react 的组件内 state 进行绑定，如果需要变更，直接 setstate 新的 option 即可。） |
+| `getImage`  | function | no | All      | yes               | 返回函数的参数 base64，可结合 RNFS 写入相册 | 
+| `clear`     | function | no | All      | yes               | 清空 echarts 画布 |
+
 
 ## 遗留问题
 
@@ -180,7 +176,27 @@ const styles = StyleSheet.create({
 renderLoading 属性在 Android 和 iOS 设置之后不生效，HarmonyOS 与 Android,iOS 表现一致。 [issue#109](https://github.com/shifeng1993/react-native-secharts/issues/109)
 
 原库使用了在线 CDN，Echarts 组件需在网络支持下才能正常展示，HarmonyOS 与 Android,iOS 表现一致。 [issue#79](https://github.com/shifeng1993/react-native-secharts/issues/79)
-
+  
+## 目录结构
+````
+/react-native-secharts # 项目根目录
+├── example  # 示例代码目录 
+├── main  # 组件功能实现代码
+│    └─ src  
+│      └─ index.js  # 入口文件
+│    └─ dist/
+|         ├── lib/  # 三方库文件 
+|         │   └── echarts.min.js 
+|         ├── tmp/ 
+|         │   └── templates.js 
+|         └── utils/  # 内部工具函数
+|             ├── renderChart.js 
+|             └── utils.js 
+├── package.json  # 包配置                    
+````
+  
+## 贡献代码
+  
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/shifeng1993/react-native-secharts/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [The MIT License(MIT)](https://github.com/shifeng1993/react-native-secharts/blob/master/LICENSE) ，请自由地享受和参与开源。

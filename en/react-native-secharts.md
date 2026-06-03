@@ -1,59 +1,57 @@
-> Template version: v0.2.2
+> Documentation template: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-secharts</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/shifeng1993/react-native-secharts">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/shifeng1993/react-native-secharts/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-secharts</center>
 
-> [!TIP] [GitHub address](https://github.com/shifeng1993/react-native-secharts)
+## Introduction
 
-| Library Version | Supported RN Version |
-| :--- | :--- |
-| 1.7.0 | 0.72/0.77 |
+react-native-secharts is a React Native chart component that encapsulates ECharts 4 based on WebView, used to achieve rich data visualization effects in mobile applications.
 
-## Installation and Usage
+## Download and Installation
 
-Go to the project directory and execute the following instruction:
+Enter the project directory and enter the following command:
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install react-native-secharts@1.7.0
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add react-native-secharts@1.7.0
 ```
 
-> [!WARNING] The online echart file link that the library depends on has expired and needs to be replaced with a new domain name link to be introduced to use it normally
+## Link
+
+The HarmonyOS side implementation of this library depends on the native code of react-native-webview. If you have already introduced this library in your HarmonyOS project, you do not need to introduce it again. You can skip this section and use it directly.
+
+If not introduced, please refer to [react-native-webview documentation](/react-native-webview.md) for introduction.
+
+## Constraints and Limitations
+
+### Compatibility
+
+The content of this document is based on the following versions verified:
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+> [!WARNING] The online echart file link relied on by this library has failed and needs to be replaced with a new domain name link to be used normally.
 
 ```js
 
 // node_modules\react-native-secharts\main\dist\tmp\templates.js
 
-//     <script type="text/javascript" src="https://cdn.bootcss.com/echarts/4.2.1/echarts.min.js"></script> // The linked certificate expired on Monday, March 10, 2025 at 09:02:41
-+      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/echarts/4.2.1/echarts.min.js"></script>
-
+//  <script type="text/javascript" src="https://cdn.bootcss.com/echarts/4.2.1/echarts.min.js"></script> // This link certificate expired on Monday, March 10, 2025 09:02:41
++   <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/echarts/4.2.1/echarts.min.js"></script>
 ```
 
-<!-- tabs:end -->
+## Usage Example
+The following code demonstrates the basic usage scenario of this library:
 
-The following code shows the basic use scenario of the repository:
+> [!WARNING] When using, the imported library name remains unchanged.
 
-> [!WARNING] The name of the imported repository remains unchanged.
-
-```js
+```javascript
 import React, { Component } from "react";
 import { View, StyleSheet, Text } from "react-native";
 import { Echarts, echarts } from "react-native-secharts";
@@ -81,7 +79,7 @@ export default class SechartsBar extends Component {
               },
             ],
           }),
-      flag: false, // 这个布尔值是为了测试option1在setstate操作后不会被重置成初始状态。
+      flag: false,
     };
     this.echart1 = React.createRef();
   }
@@ -105,8 +103,8 @@ export default class SechartsBar extends Component {
         <View>
           <Text>
             {!this.state.value
-              ? "The clicked value is displayed here."
-              : "The clicked value：" + this.state.value}
+              ? "Display the clicked value here"
+              : "Clicked value: " + this.state.value}
           </Text>
         </View>
       </View>
@@ -118,9 +116,6 @@ export default class SechartsBar extends Component {
 }
 const styles = StyleSheet.create({
   container: {
-    // flex: 1,
-    // justifyContent: 'center',
-    // alignItems: 'center',
     backgroundColor: "#F5FCFF",
   },
   buttonContainer: {
@@ -130,57 +125,75 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Link
+## Usage Instructions
+**Echarts component**
+```javascript
+  <Echarts
+    ref={this.echart1}
+    option={this.state.option1}
+    onPress={this.onPress}
+    height={600}
+    width={300}
+    backgroundColor={"#468B58"}
+    renderLoading={() => (
+      <View style={{ backgroundColor: "rgba(255,255,0,0)" }} />
+    )}
+  />
+```
 
+## Interface Description
 
-The HarmonyOS implementation of this library depends on the native code from react-native-webview. If this library is included into your HarmonyOS application, there is no need to include it again; you can skip the steps in this section and use it directly.
+> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for this attribute.
 
-If it is not included, follow the guide provided in [react-native-webview docs](/react-native-webview.md) to add it to your project.
+> [!TIP] The "HarmonyOS Support" column indicates whether the HarmonyOS platform supports this attribute: "yes" means supported, "no" means not supported, and "partially" means partially supported. The usage method is consistent across platforms, and the effect is consistent with iOS or Android.
 
-## Constraints
+### Properties
+LottieViewProps
 
-### Compatibility
+| Name                           | Type          |  Required | Platform   | HarmonyOS Support    | Description |
+|------------------------------|--------------------|-----------|------|------------------|---------------|
+| `option`          |  object   | yes      | All      | yes               | ECharts configuration item, option details refer to https://echarts.apache.org/zh/option.html#title |
+| `backgroundColor` |  string   | no       | All      | yes               | Chart canvas background color |
+| `width`           |  number   | no       | All      | yes               | Canvas width |
+| `height`          |  number   | no       | All      | yes               | Canvas height |
+| `renderLoading`   |  function | no       | All      | yes               | Loading mask, does not support customization by default. If customization is needed, please modify the react-native-secharts dependency source code main/dist/index.js startInLoadingState={true} | 
+| `onPress`         |  function | no       | All      | yes               | Data click event in the canvas |
 
-This document is verified based on the following versions:
+### Instance Methods
+| Name                           | Type          | Required | Platform   | HarmonyOS Support    | Description |
+|------------------------------|--------------------|-----------|------|------------------|---------------|
+| `setOption` | function | no | All      | yes               | This parameter receives the option object. After version 1.5.0 of react-native-secharts, it is not recommended to use this method. You can directly use the component's internal state in React for binding. If you need to change it, simply setstate the new option. |
+| `getImage`  | function | no | All      | yes               | Returns the base64 parameter of the function, which can be combined with RNFS to write to the album | 
+| `clear`     | function | no | All      | yes               | Clear the ECharts canvas |
 
-1. RNOH: 0.72.27; SDK: HarmonyOS NEXT Developer Beta1 5.0.0.25; IDE: DevEco Studio 5.0.3.400SP7; ROM: 3.0.0.25;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
+## Remaining Issues
 
-## Properties
+## Other
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+The renderLoading property does not take effect after being set on Android and iOS. HarmonyOS behaves consistently with Android and iOS. [issue#109](https://github.com/shifeng1993/react-native-secharts/issues/109)
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+The original library uses online CDN, and the ECharts component requires network support to display normally. HarmonyOS behaves consistently with Android and iOS. [issue#79](https://github.com/shifeng1993/react-native-secharts/issues/79)
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `option` | ECharts configuration options. For details, please refer to https://echarts.apache.org/zh/option.html#title | object | yes | All | yes |
-| `backgroundColor` | Background color of the chart canvas | string | no | All | yes |
-| `width` | Canvas width | number | no | All | yes |
-| `height` | Canvas height | number | no | All | yes |
-| `renderLoading` | Loading overlay. Customization is not supported by default. To customize, please modify `startInLoadingState={true}` in `main/dist/index.js` within the `react-native-secharts` source code. | function | no | All | yes |
-| `onPress` | Data press/click event on the canvas | function | no | All | yes |
+## Directory Structure
+````
+/react-native-secharts # Project root directory
+├── example  # Example code directory 
+├── main  # Component functional implementation code
+│    └─ src  
+│      └─ index.js  # Entry file
+│    └─ dist/
+|         ├── lib/  # Third-party library files 
+|         │   └── echarts.min.js 
+|         ├── tmp/ 
+|         │   └── templates.js 
+|         └── utils/  # Internal utility functions
+|             ├── renderChart.js 
+|             └── utils.js 
+├── package.json  # Package configuration                    
+````
 
-## Static Methods
+## Contributing Code
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+## Open Source License
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Prop | Description | Type | Required | Platform | HarmonyOS Support |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `setOption` | Accepts an option object. Using this method is not recommended for `react-native-secharts` versions after 1.5.0. You can bind directly using React component state; simply update the state with the new option to trigger changes. | function | no | All | yes |
-| `getImage` | Returns a base64 string via the callback, which can be combined with RNFS to save the image to the gallery. | function | no | All | yes |
-| `clear` | Clears the ECharts canvas. | function | no | All | yes |
-
-## Known Issues
-
-## Others
-
-The `renderLoading` prop does not take effect on Android and iOS. HarmonyOS behaves consistently with Android and iOS. [issue#109](https://github.com/shifeng1993/react-native-secharts/issues/109)
-
-The original library uses an online CDN, so the ECharts component requires network support to display correctly. HarmonyOS behaves consistently with Android and iOS. [issue#79](https://github.com/shifeng1993/react-native-secharts/issues/79)
-
-## License
-
-This project is licensed under [The MIT License (MIT)](https://github.com/shifeng1993/react-native-secharts/blob/master/LICENSE).
+This project is based on [The MIT License (MIT)](https://github.com/shifeng1993/react-native-secharts/blob/master/LICENSE), please feel free to enjoy and participate in open source.
