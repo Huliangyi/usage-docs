@@ -305,6 +305,7 @@ ohpm install
 - [ ]  HarmonyOS 侧无法获取温度及长度单位[issue#2](https://github.com/react-native-oh-library/react-native-localize/issues/2)
 - [ ]  SSR（Web 端专属）相关特性（`ServerLanguagesProvider`/`useLocalize` 的 SSR 逻辑）暂不支持鸿蒙系统[issue#13](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/issues/13)
 - [ ]  react-native-localize 的 Expo 配置插件暂不支持鸿蒙系统，鸿蒙系统未集成 Expo 的构建/配置体系[issue#14](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/issues/14)
+- [ ]  HarmonyOS 侧 `getNumberFormatSettings()` 接口暂无直接读取数字格式设置的系统 API，当前通过信息间接推断其返回值[issue#27](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/issues/27)
 
 ## 其他
 
