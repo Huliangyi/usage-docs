@@ -304,6 +304,7 @@ The following versions have been verified:
 - [ ]  Temperature and length units cannot be obtained in HarmonyOS  [issue#2](https://github.com/react-native-oh-library/react-native-localize/issues/2)
 - [ ]  SSR (Web-only) features (`ServerLanguagesProvider`/SSR logic of `useLocalize`) are not supported on HarmonyOS[issue#13](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/issues/13)
 - [ ]  Expo config plugin for react-native-localize is not supported on HarmonyOS. HarmonyOS does not integrate with Expo's build/config system[issue#14](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/issues/14)
+- [ ]  On HarmonyOS, the `getNumberFormatSettings()` API has no system API to read number format settings directly; return values are currently inferred indirectly[issue#27](https://gitcode.com/openharmony-sig/rntpc_react-native-localize/issues/27)
 
 ## Others
 
