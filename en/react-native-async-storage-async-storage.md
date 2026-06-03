@@ -1,140 +1,46 @@
-> Template version: v0.4.0
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-async-storage/async-storage</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/react-native-async-storage/async-storage">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-async-storage/async-storage/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-async-storage/async-storage</center>
 
 This project is based on [@react-native-async-storage/async-storage](https://github.com/react-native-async-storage/async-storage).
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/async-storage`, After introducing the new version of the third-party library, The version correspondence details are as follows:
 
 | Library Name    | Version    | Post Information     | Supports RN version    | Autolink     | 	Compile API Version     | Community Baseline Version    | npm Address                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/async-storage | ~2.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.82.* | Yes | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
-| @react-native-ohos/async-storage | ~2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.77.* | No | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
-| @react-native-ohos/async-storage | ~1.21.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.72.* | Yes | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/1.21.1) | 
-| @react-native-oh-tpl/async-storage | <= 1.21.0-0.2.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) | 0.72.* | No | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/async-storage) | 
+| @react-native-ohos/async-storage | ~ 2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.61.* | No | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
 
+## Introduction
+react-native-async-storage/async-storage is an asynchronous persistent key-value storage system.
 ## Installation and Usage
-
-Find the matching version information in the release address of a third-party library: [@react-native-ohos/async-storage Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
 Go to the project directory and execute the following instruction:
 
-
-
-<!-- tabs:start -->
-
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/async-storage
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/async-storage
 ```
 
-<!-- tabs:end -->
-
-The following code shows the basic use scenario of the repository:
-
-> [!WARNING] The name of the imported repository remains unchanged.
-
-```js
-import AsyncStorage from "@react-native-async-storage/async-storage";
-
-// Storing data
-const storeData = async (value) => {
-  try {
-    await AsyncStorage.setItem("my-key", value);
-  } catch (e) {
-    // saving error
-  }
-};
-
-// Reading data
-const getData = async () => {
-  try {
-    const value = await AsyncStorage.getItem("my-key");
-    if (value !== null) {
-      // value previously stored
-    }
-  } catch (e) {
-    // error reading value
-  }
-};
-```
-
-The following code shows the basic use scenario of the repository:
-
-> [!WARNING] The name of the imported repository remains unchanged.
-
-```js
-import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
-import { useAsyncStorage } from "@react-native-async-storage/async-storage";
-
-export default function App() {
-  const [value, setValue] = useState("value");
-  const { getItem, setItem } = useAsyncStorage("@storage_key");
-
-  const readItemFromStorage = async () => {
-    const item = await getItem();
-    setValue(item === null ? '' : item);
-  };
-
-  const writeItemToStorage = async (newValue: any) => {
-    await setItem(newValue);
-    setValue(newValue);
-  };
-
-  useEffect(() => {
-    readItemFromStorage();
-  }, []);
-
-  return (
-    <View style={{ margin: 40 }}>
-      <Text>Current value: {value}</Text>
-      <TouchableOpacity
-        onPress={() =>
-          writeItemToStorage(Math.random().toString(36).substr(2, 5))
-        }
-      >
-        <Text>Update value</Text>
-      </TouchableOpacity>
-    </View>
-  );
-}
-```
-
 ## Link
 |                                      | Supported Autolink | Supported RN Version |
 |--------------------------------------|------------------|-----------|
-| ~2.3.0                               |  Yes             |  0.82     |
-| ~2.2.1                               |  No              |  0.77     |
-| ~1.21.1                              |  Yes             |  0.72     |
-| <= 1.21.0-0.2.2@deprecated           |  No              |  0.72     |
+| ~ 2.2.1                               |  No              |  0.61     |
 
-Version >= @react-native-ohos/async-storage@1.21.1 now supports Autolink without requiring manual configuration, currently supports 72 and 82 frameworks.
-Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-Currently, Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated does not support AutoLink. Therefore, you need to manually configure the linking.
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+###  Overrides RN SDK
 
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
 ```json
 {
   ...
@@ -144,12 +50,13 @@ Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 }
 ```
 
-### 2. Introducing Native Code
+### Introducing Native Code
 
 Currently, two methods are available:
 
+- Use the HAR file.
+- Directly link to the source code。
 Method 1 (recommended): Use the HAR file.
-
 > [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
 
 Open `entry/oh-package.json5` file and add the following dependencies:
@@ -175,7 +82,7 @@ Method 2: Directly link to the source code.
 
 > [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
 
-### 3. Configuring CMakeLists and Introducing AsynStoragePackge
+### Configuring CMakeLists and Introducing AsynStoragePackge
 
 Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
 
@@ -232,7 +139,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.Introducing AsynStoragePackage to ArkTS
+### Introducing AsynStoragePackage to ArkTS
 
 Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
 
@@ -248,7 +155,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 5.Running
+### Running
 
 Click the `sync` button in the upper right corner.
 
@@ -265,14 +172,83 @@ Then build and run the code.
 
 ### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
 This document is verified based on the following versions:
 
-1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release; IDE: DevEco Studio 5.1.1.830; ROM：NEXT 5.1.0.150;
-3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
-## APIs
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+### Permission Requirements
+
+## Usage example
+
+The following code shows the basic use scenario of the repository:
+
+> [!WARNING] The name of the imported repository remains unchanged.
+```javascript
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+// Storing data
+const storeData = async (value) => {
+  try {
+    await AsyncStorage.setItem("my-key", value);
+  } catch (e) {
+    // saving error
+  }
+};
+
+// Reading data
+const getData = async () => {
+  try {
+    const value = await AsyncStorage.getItem("my-key");
+    if (value !== null) {
+      // value previously stored
+    }
+  } catch (e) {
+    // error reading value
+  }
+};
+```
+## Instructions for Use
+### Hook Usage
+
+```javascript
+import React, { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity } from "react-native";
+import { useAsyncStorage } from "@react-native-async-storage/async-storage";
+
+export default function App() {
+  const [value, setValue] = useState("value");
+  const { getItem, setItem } = useAsyncStorage("@storage_key");
+
+  const readItemFromStorage = async () => {
+    const item = await getItem();
+    setValue(item === null ? '' : item);
+  };
+
+  const writeItemToStorage = async (newValue: any) => {
+    await setItem(newValue);
+    setValue(newValue);
+  };
+
+  useEffect(() => {
+    readItemFromStorage();
+  }, []);
+
+  return (
+    <View style={{ margin: 40 }}>
+      <Text>Current value: {value}</Text>
+      <TouchableOpacity
+        onPress={() =>
+          writeItemToStorage(Math.random().toString(36).substr(2, 5))
+        }
+      >
+        <Text>Update value</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+```
+
+## Interface Description
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -294,9 +270,28 @@ This document is verified based on the following versions:
 
 ## Known Issues
 
-- [ ] The task pool in Harmony has limited support for task types, which restricts its implementation. Simply using a thread lock cannot specify the storage size: [issue#8](https://github.com/react-native-oh-library/async-storage/issues/8)
-
 ## Others
+## Directory Structure
+````
+/async-storage  # Project root directory
+├── harmony              # HarmonyOS adaptation code
+│    └─ async-storage.har          # Har
+│    └─ async-storage                  # HarmonyOS
+│          └─ src/main/ets
+│              └─ AsyncStorageTurboModule.ts  # Main Function Implementation
+│              └─ AsyncLocker.ts  # Type definition
+│          └─ src/main/cpp  # C++ native code
+│              └─ AsyncStoragePackage.h  # Interface Implementation
+├── src            # RN code
+│    └─ index.tsx  # entry file
+│    └─ AsyncStorage.js  # JS layer interface call
+├── README.md           # Installation and usage methods in both Chinese and English
+├── package.json  # Package 
+````
+
+## Contribution code
+
+Any issues found during use can be submitted as an [Issue](https://gitcode.com/openharmony-sig/rntpc_async-storage/issues), and of course, [PR](https://gitcode.com/openharmony-sig/rntpc_async-storage/pulls) submissions are also welcome.
 
 ## License
 
