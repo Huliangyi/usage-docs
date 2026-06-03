@@ -1,55 +1,199 @@
-> Template Version: v0.2.2
+> Documentation template: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-safe-area-context</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/th3rdwave/react-native-safe-area-context">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20web%20%7C%20macos%20%7C%20windows%20%7C%20harmony-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/th3rdwave/react-native-safe-area-context/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-safe-area-context</center>
 
-> [!TIP] [Github Address](https://github.com/react-native-oh-library/react-native-safe-area-context)
+This project is based on [react-native-safe-area-context](https://github.com/react-native-oh-library/react-native-safe-area-context).
 
-## Installation and Usage
+| Third-party library name | Third-party library version | Release information | Supported RN version | Autolink | Compiled API version | Community baseline version | npm address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-safe-area-context  | ~ 5.1.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/releases) | 0.61.* | No | API12+ | 5.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-safe-area-context) |
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+## Introduction
 
-| Third-party Library Version | community version | Release Information       | Supported RN Version |
-|-----------------------------| ------------------------------------------------------------ | ---------- | ---------- |
-| 5.6.3                       | 5.6.2                     | [@react-native-ohos/react-native-safe-area-context Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/releases) | 0.82                 |
-| 5.1.1 | 5.1.0 | [@react-native-ohos/react-native-safe-area-context Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/releases)               | 0.77       |
-| 4.7.5                       | 4.7.4                     | [@react-native-ohos/react-native-safe-area-context Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/releases) | 0.72                 |
-| <= 4.7.4-0.2.1@deprecated | 4.7.4 | [@react-native-oh-tpl/react-native-safe-area-context Releases(deprecated)](https://github.com/react-native-oh-library/react-native-safe-area-context/releases) | 0.72 |
+react-native-safe-area-context is mainly used to uniformly obtain the device safe area margin information, helping developers deal with UI occlusion problems caused by status bars, notches, bottom navigation bars, and other system interfaces.
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+## Download and Installation
 
-Go to the project directory and execute the following instruction:
+Enter the project directory and enter the following command:
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-safe-area-context
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-safe-area-context
 ```
 
-<!-- tabs:end -->
+## Link
 
-The following code demonstrates a basic usage scenario of this library:
+|                                      | Whether to support autolink | RN framework version |
+|--------------------------------------|----------------------------|----------------------|
+| ~ 5.1.1                               |  No                        |  0.61              |
 
-> [!WARNING] The import library name remains unchanged during use.
+Projects using AutoLink need to be configured according to this document. Autolink framework guidance document: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-```js
+If your version supports Autolink and the project has already been integrated with Autolink, you can skip the ManualLink configuration.
+
+<details>
+  <summary>ManualLink: This step is a guide for manually configuring native dependencies</summary>
+
+  First, open the HarmonyOS project `harmony` in the project using DevEco Studio.
+
+  ### 1. Overrides RN SDK
+
+  In order to make the project depend on the same version of the RN SDK, it is necessary to add the overrides field in the `oh-package.json5` in the root directory of the project, pointing to the RN SDK version that the project needs to use. The replacement version can be a specific version number, a fuzzy version, or a local HAR package or source code directory.
+
+  For the function of this field, please read [official description](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides)
+
+  ```json
+  {
+    "overrides": {
+      "@rnoh/react-native-openharmony": "^0.77.64" // ohpm online version
+      // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // pointing to the local har package path
+      // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // pointing to the source code path
+    }
+  }
+  ```
+
+  ### 2. Introduce Native Code
+
+  Currently there are two methods:
+
+  - Introduce through har package;
+  - Directly link source code.
+
+  Method 1: Introduce through har package (recommended)
+
+  > [!TIP] The har package is located in the `harmony` folder under the third-party library installation path.
+
+  Open `entry/oh-package.json5` and add the following dependency
+
+  ```json
+  "dependencies": {
+      "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"
+    }
+  ```
+
+  Click the `sync` button in the upper right corner
+
+  Or execute in the command line terminal:
+
+  ```bash
+  cd entry
+  ohpm install
+  ```
+
+  Method 2: Directly link source code
+
+  > [!TIP] If you need to directly link the source code, please refer to [Directly Linking Source Code Instructions](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)
+
+  ### 3. Configure CMakeLists and Introduce SafeAreaViewPackage
+
+  Open `entry/src/main/cpp/CMakeLists.txt` and add:
+
+  ```diff
+  project(rnapp)
+  cmake_minimum_required(VERSION 3.4.1)
+  set(CMAKE_SKIP_BUILD_RPATH TRUE)
+  set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+  set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
+  + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+  set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+  set(LOG_VERBOSITY_LEVEL 1)
+  set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+  set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+  set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+  add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+  add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+  # RNOH_BEGIN: manual_package_linking_1
+  add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+  + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-safe-area-context/src/main/cpp" ./safe-area)
+  # RNOH_END: manual_package_linking_1
+
+  file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+  add_library(rnoh_app SHARED
+      ${GENERATED_CPP_FILES}
+      "./PackageProvider.cpp"
+      "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+  )
+  target_link_libraries(rnoh_app PUBLIC rnoh)
+
+  # RNOH_BEGIN: manual_package_linking_2
+  target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
+  + target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
+  # RNOH_END: manual_package_linking_2
+  ```
+
+  Open `entry/src/main/cpp/PackageProvider.cpp` and add:
+
+  ```diff
+  #include "RNOH/PackageProvider.h"
+  #include "SamplePackage.h"
+  + #include "SafeAreaViewPackage.h"
+
+  using namespace rnoh;
+
+  std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+      return {
+        std::make_shared<SamplePackage>(ctx),
+  +     std::make_shared<SafeAreaViewPackage>(ctx)
+      };
+  }
+  ```
+
+  ### 4. Introduce SafeAreaViewPackage on the ArkTs Side
+
+  Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
+
+  > [!TIP] Version 6.4.1-0.1.13 and above require
+
+  ```diff
+    ...
+  + import {SafeAreaViewPackage} from '@react-native-ohos/react-native-safe-area-context/ts';
+
+  export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+    return [
+  +   new SafeAreaViewPackage(ctx)
+    ];
+  }
+  ```
+</details>
+
+### Running
+
+Click the `sync` button in the upper right corner
+
+Or execute in the command line terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then compile and run.
+
+## Constraints and Limitations
+
+### Compatibility
+
+The content of this document is based on the following versions verified:
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenario of this library:
+
+> [!WARNING] When using, the imported library name remains unchanged.
+
+```javascript
 import React from "react";
 import { Text, View } from "react-native";
 import {
@@ -73,222 +217,77 @@ const App = () => {
 export default App;
 ```
 
-## Link
-
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~5.6.3 | No | 0.82 |
-| ~5.1.1                               |  No                   |  0.77                |
-| ~4.7.5                              |  Yes                  |  0.72                |
-| <= 4.7.4-0.2.1@deprecated            |  No                   |  0.72                |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
-
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
-
-### 1. Add the overrides field to the root `oh-package.json5` of the project
-
-```json
-{
-  ...
-  "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
-  }
-}
-```
-
-### 2. Import Native Side Code
-
-There are currently two methods:
-
-1.  Import via har package (This method will be deprecated after IDE features are improved; currently the preferred method).
-2.  Link source code directly.
-
-Method 1: Import via har package
-
-> [!TIP] The har package is located in the `harmony` folder of the third-party library's installation path.
-
-Open `entry/oh-package.json5` and add the following dependencies:
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
-    "@react-native-ohos/react-native-safe-area-context": "file:../../node_modules/@react-native-ohos/react-native-safe-area-context/harmony/safe_area.har"
-  }
-```
-
-Click the `sync` button in the top right corner.
-
-Or execute in the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Link Source Code Directly
-
-> [!TIP] If you need to link source code directly, please refer to the [Direct Link Source Code Instructions](/link-source-code.md)
-
-### 3. Configure CMakeLists and Import SafeAreaViewPackage
-
-> If you are using version <= 4.7.4-0.2.1, please skip this chapter.
-
-Open `entry/src/main/cpp/CMakeLists.txt` and add:
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-safe-area-context/src/main/cpp" ./safe-area)
-
-# RNOH_END: manual_package_linking_1
-
-file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
-
-add_library(rnoh_app SHARED
-    ${GENERATED_CPP_FILES}
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_safe_area)
-# RNOH_END: manual_package_linking_2
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp` and add:
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "generated/RNOHGeneratedPackage.h"
-#include "SamplePackage.h"
-+ #include "SafeAreaViewPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-        std::make_shared<RNOHGeneratedPackage>(ctx),
-        std::make_shared<SamplePackage>(ctx),
-+       std::make_shared<SafeAreaViewPackage>(ctx),
-    };
-}
-```
-
-### 4. Import SafeAreaViewPackage on the ArkTs Side
-
-Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
-
-```diff
-...
-+ import {SafeAreaViewPackage} from '@react-native-ohos/react-native-safe-area-context/ts';
-
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new SafeAreaViewPackage(ctx)
-  ];
-}
-```
-
-</details>
-
-## Running
-
-Click the `sync` button in the top right corner.
-
-Or execute in the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Then compile and run.
-
-## Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-> [!TIP] Versions >=4.7.4-0.2.1 need to run on DevEco Studio 5.0.2 (API14) or later.
-
-Verified successfully in the following versions:
-
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
-
-## Props
-
-> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for that prop.
-
-> [!TIP] A value of "yes" in the "HarmonyOS Support" column indicates the prop is supported on the HarmonyOS platform; "no" indicates it is not supported; "partially" indicates partial support. The usage method is consistent across platforms, and the effect aligns with that on iOS or Android.
-
-**Component SafeAreaProvider**
-
-You should add `SafeAreaProvider` in your app root component. You may need to add it in other places like the root of modals and routes when using `react-native-screens`.
-
-Note that providers should not be inside a View that is animated with `Animated` or inside a `ScrollView` since it can cause very frequent updates.
-
-| Name               | Description                                                                                                                                                            | Type   | Required | Platform | HarmonyOS Support |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | -------- | ----------------- |
-| `Props`            | Accepts all View props. Has a default style of `{flex: 1}`.                                                                                                            | object | no       | All      | yes               |
-| `initialMetrics`   | Can be used to provide the initial value for frame and insets, this allows rendering immediately. See optimization for more information on how to use this prop.       | object | no       | All      | yes               |
-
-**Component SafeAreaView**
-
-`SafeAreaView` is a regular View component with the safe area insets applied as padding or margin.
-
-| Name     | Description                                                                          | Type   | Required | Platform | HarmonyOS Support |
-| -------- | ------------------------------------------------------------------------------------ | ------ | -------- | -------- | ----------------- |
-| `Props`  | Accepts all View props. Has a default style of `{flex: 1}`.                          | object | no       | All      | yes               |
-| `edges`  | Sets the edges to apply the safe area insets to. Defaults to all.                    | array  | no       | All      | yes               |
-| `mode`   | Optional, `padding` (default) or `margin`. Apply the safe area to either the padding or the margin. | string | no       | All      | yes               |
-
-## API
-
-> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for that API.
-
-> [!TIP] A value of "yes" in the "HarmonyOS Support" column indicates the API is supported on the HarmonyOS platform; "no" indicates it is not supported; "partially" indicates partial support. The usage method is consistent across platforms, and the effect aligns with that on iOS or Android.
-
-| Name                      | Description                                                                          | Type     | Required | Platform | HarmonyOS Support |
-| ------------------------- | ------------------------------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
-| `useSafeAreaInsets`       | Returns the safe area insets of the nearest provider.                                | object   | no       | All      | yes               |
-| `useSafeAreaFrame`        | Returns the frame of the nearest provider. This can be used as an alternative to the Dimensions module. | object   | no       | All      | yes               |
-| `SafeAreaInsetsContext`   | React Context with the value of the safe area insets.                                | object   | no       | All      | yes               |
-| `withSafeAreaInsets`<sup>5.1.1+</sup> | Higher order component that provides safe area insets as the `insets` prop.          | function | no       | All      | yes               |
-| `SafeAreaFrameContext`    | React Context with the value of the safe area frame.                                 | object   | no       | All      | yes               |
-| `initialWindowMetrics`    | Insets and frame of the window on initial render. This can be used with the `initialMetrics` from `SafeAreaProvider`. | object   | no       | All      | yes               |
-| SafeAreaListener<sup>5.6.3+</sup> | Monitor changes in the safe area of the rendering location | object | no | All | yes |
-
-## Known Issues
-
-## Others
-
-## License
-
-This project is based on [The MIT License (MIT)](https://github.com/th3rdwave/react-native-safe-area-context/blob/main/LICENSE). Feel free to enjoy and participate in open source.
+## Interface Description
+
+> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library for this attribute.
+
+> [!TIP] The "HarmonyOS Support" column indicates whether the HarmonyOS platform supports this attribute: "yes" means supported, "no" means not supported, and "partially" means partially supported. The usage method is consistent across platforms, and the effect is consistent with iOS or Android.
+
+### SafeAreaProvider Component
+
+You should add SafeAreaProvider to the root component of your application. When using react-native-screens, you may also need to add it elsewhere, such as at the root of modals and routes.
+
+Please note that the Provider should not be placed inside a View using Animated animations or inside a ScrollView, as this may cause very frequent updates.
+
+| Name       | Parameter Type     | Required | Platform | HarmonyOS Support | Description |
+|------------|--------------------|----------|----------|-------------------|-------------|
+| `Props` |  object | no | All | yes | Accepts all View properties. Default style is {flex: 1}. |
+| `initialMetrics` |  object | no | All | yes | Can be used to provide initial values for frame and insets, allowing immediate rendering. For more information on how to use this property, see the optimization section. |
+
+### SafeAreaView Component
+
+SafeAreaView is a regular View component that applies safe area insets as padding or margin.
+
+| Name       | Parameter Type     | Required | Platform | HarmonyOS Support | Description |
+|------------|--------------------|----------|----------|-------------------|-------------|
+| `Props` | object | no | All | yes | Accepts all View properties. Default style is {flex: 1}. |
+| `edges` | array  | no | All | yes | Sets the edges to which safe area insets should be applied. Defaults to all. |
+| `mode`  | string | no | All | yes | Optional, padding (default) or margin. Applies the safe area to padding or margin. | 
+
+### API Component
+
+| Name       | Type     | Required | Platform | HarmonyOS Support | Description |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- | -------- | -------- |
+| useSafeAreaInsets |  object | no | All | yes | Returns the safe area insets from the nearest Provider. |
+| useSafeAreaFrame  |  object | no | All | yes | Returns the frame from the nearest Provider. This can be used as an alternative to the Dimensions module. |
+| SafeAreaInsetsContext | object | no | All | yes | Provides the safe area insets value as a React Context. |
+| withSafeAreaInsets<sup>5.1.1+</sup> | function | no | All | yes | Higher-order component that provides safe area insets as the insets prop. |
+| SafeAreaFrameContext | object | no | All | yes | Provides the safe area frame value as a React Context. |
+| initialWindowMetrics | object | no | All | yes | The insets and frame of the window at initial rendering. This can be used together with the initialMetrics of SafeAreaProvider. |
+| SafeAreaListener<sup>5.6.3+</sup>  | object | no | All | yes | Listens for changes in the safe area of the rendered position. |
+
+## Remaining Issues
+
+## Other
+
+## Directory Structure
+````
+/rntpc_react-native-safe-area-context # Project root directory
+├── harmony  # HarmonyOS adaptation code
+│    └─ safe_area.har  # har package
+│    └─ safe_area  # HarmonyOS adaptation core code
+│          └─ index.ets  # HarmonyOS adaptation code entry    
+│          └─ src/main/ets # Specific functional implementation   
+│              └─ SafeViewTurboModule.ts  
+│              └─ SafeAreaProvider.ets  
+│              └─ SafeAreaProviderModifier.ets 
+│              └─ SafeAreaViewPackage.s 
+│              └─ SafeAreaViewModifier.ets 
+│              └─ SafeViewTurboModule.ets 
+├── src
+│    └─ index.tsx  # Type declaration file
+│    └─ NativeReactNativeOrientation.tsx  # Type declaration file
+│    └─ SafeArea.types.ts  # Type file
+│    └─ SafeAreaView.tsx  # Functional code
+│    └─ index.tsx  # Entry file
+├── README.md  # Documentation
+├── package.json  # Package configuration              
+````
+
+## Contributing Code
+
+If you encounter any problems during use, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/issues), and we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-safe-area-context/pulls).
+
+## Open Source License
+
+This project is based on [Apache License 2.0](https://github.com/th3rdwave/react-native-safe-area-context/blob/main/LICENSE), please feel free to enjoy and participate in open source.

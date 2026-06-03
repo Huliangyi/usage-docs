@@ -1,77 +1,40 @@
-> 模板版本：v0.3.0
+模板版本：v0.4.0
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-community/checkbox</code> </h1>
-</p>
+# <center>@react-native-community/checkbox</center>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-checkbox)
+本项目基于 [@react-native-community/checkbox](https://github.com/react-native-oh-library/react-native-checkbox) 开发。
 
-## 1. 安装与使用
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/checkbox | ~ 0.6.0   | [Github Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-checkbox/releases) | 0.61.* | 否 | API12+ | 5.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/checkbox) |
 
-| 三方库版本 | 发布信息                                                     | 支持RN版本 |
-| ---------- | ------------------------------------------------------------ | ---------- |
-| <= 0.5.16-0.1.0@deprecated     | [@react-native-oh-tpl/checkbox Releases(deprecated)](https://github.com/react-native-oh-library/react-native-checkbox/releases) | 0.72       |
-| 0.5.17      | [@react-native-ohos/checkbox Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-checkbox/releases)     | 0.72       |
-| 0.6.0      | [@react-native-ohos/checkbox Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-checkbox/releases)     | 0.77/0.82       |
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+## 简介
+
+react-native-checkbox 是一个功能强大的媒体压缩库，类似于 WhatsApp 的压缩方式，支持自动/手动压缩、后台上传和文件下载。
+
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+#### npm
 
 ```bash
 npm install @react-native-ohos/checkbox
 ```
 
-#### **yarn**
+#### yarn
 
 ```bash
 yarn add @react-native-ohos/checkbox
 ```
 
-<!-- tabs:end -->
-
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```js
-import CheckBox from "@react-native-community/checkbox";
-import { useState } from "react";
-
-export default function CheckBoxExample() {
-    const [value, setValue] = useState<boolean>(false)
-    const [toggleCheckBox, setToggleCheckBox] = useState<boolean>(false)
-    return (
-        <CheckBox
-            disabled={false}
-            value={toggleCheckBox}
-            style={{ width: 70, height: 70 }}
-            tintColor={"red"}
-            onCheckColor={"green"}
-            onChange={(event) => {
-                setValue(event.nativeEvent.value);
-            }}
-            onValueChange={(newValue) => {
-                setToggleCheckBox(newValue);
-            }}
-        />
-    )
-}
-```
-
-## 2. Link
+##  Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~0.6.0                              |  No              |  0.77/0.82  |
-| ~0.5.17                              |  Yes             |  0.72     |
-| <= 0.5.16-0.1.0@deprecated            |  No              |  0.72     |
+| ~ 0.6.0            | 否              |  0.61     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -81,7 +44,7 @@ export default function CheckBoxExample() {
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 2.1. Overrides RN SDK
+###  Overrides RN SDK
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
@@ -90,14 +53,14 @@ export default function CheckBoxExample() {
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm 在线版本
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.2. 引入原生端代码
+### 引入原生端代码
 
 目前有两种方法：
 
@@ -130,7 +93,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 2.3. 配置 CMakeLists 和引入 CheckboxPackage
+### 配置 CMakeLists 和引入 CheckboxPackage
 
 > 若使用的是 <= 0.5.16-0.1.0 版本，请跳过本章。
 
@@ -181,7 +144,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4. 在 ArkTs 侧引入 RNCCheckBoxPackage
+### 在 ArkTs 侧引入 RNCCheckBoxPackage
 
 打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
 
@@ -196,7 +159,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 }
 ```
 
-### 2.5. 在 ArkTs 侧引入 RNCCheckbox 组件
+### 在 ArkTs 侧引入 RNCCheckbox 组件
 
 找到 `function buildCustomComponent()`，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
@@ -232,7 +195,7 @@ const arkTsComponentNames: Array<string> = [
 ```
 </details>
 
-## 3. 运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
@@ -245,20 +208,53 @@ ohpm install
 
 然后编译、运行即可。
 
-## 4. 约束与限制
+##  约束与限制
 
-### 4.1. 兼容性
+###  兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
 在以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 5. 属性
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+### 权限要求
+
+## 使用示例
+
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
+
+```js
+import CheckBox from "@react-native-community/checkbox";
+import { useState } from "react";
+
+export default function CheckBoxExample() {
+    const [value, setValue] = useState<boolean>(false)
+    const [toggleCheckBox, setToggleCheckBox] = useState<boolean>(false)
+    return (
+        <CheckBox
+            disabled={false}
+            value={toggleCheckBox}
+            style={{ width: 70, height: 70 }}
+            tintColor={"red"}
+            onCheckColor={"green"}
+            onChange={(event) => {
+                setValue(event.nativeEvent.value);
+            }}
+            onValueChange={(newValue) => {
+                setToggleCheckBox(newValue);
+            }}
+        />
+    )
+}
+```
+
+
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -266,6 +262,7 @@ ohpm install
 
 > [!TIP] `shape` 即将被废弃，请使用 `boxType` 替代  
 > [!TIP] `strokeWidth` 即将被废弃，请使用 `lineWidth` 替代
+### 属性
 
 | Name                | Description                                                                                                                                                                                   | Type     | Required | Platform    | HarmonyOS Support |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| -------- | -------- |-------------|------------------|
@@ -286,7 +283,7 @@ ohpm install
 | `animationDuration` | 动画持续时间（秒）。默认为 0.5。                                                                                                                                   | number   | No       | iOS     | No              |
 | `onAnimationType`   | 复选框被选中时使用的动画类型。默认为 'stroke'。                                                                                                             | 'stroke' or 'fill' or 'bounce' or 'flat' or 'one-stroke' or 'fade'   | No       | iOS     | No              |
 | `offAnimationType`   | 复选框取消选中时使用的动画类型。'stroke'。                                                                                                                      | 'stroke' or 'fill' or 'bounce' or 'flat' or 'one-stroke' or 'fade'   | No       | iOS     | No              |
-## 6. 静态方法
+###  方法
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -297,7 +294,7 @@ ohpm install
 | `onChange`      | 发生变更时调用，带有原生事件。                                                                                                                                                       | function | No       | Android、iOS   | yes               |
 | `onValueChange` | 当值发生变化时调用，带有新的布尔值。                                                                                                                                            | function | No       | Android、iOS   | yes               |
 
-## 7. 遗留问题
+##  遗留问题
 - [X] 设置lineWidth属性，该属性用来控制复选框的线条宽度，未实现HarmonyOS化: [issue#3](https://github.com/react-native-oh-library/react-native-checkbox/issues/3)
 - [ ] 设置hideBox属性，该属性用来控制复选框的显示与隐藏，未实现HarmonyOS化: [issue#4](https://github.com/react-native-oh-library/react-native-checkbox/issues/4)
 - [ ] 设置onTintColor属性，该属性用来控制复选框的选中时边框的颜色，未实现HarmonyOS化: [issue#5](https://github.com/react-native-oh-library/react-native-checkbox/issues/5)
@@ -305,8 +302,27 @@ ohpm install
 - [ ] 设置animationDuration属性，该属性用来控制选中和取消选中的动画持续时间，未实现HarmonyOS化: [issue#6](https://github.com/react-native-oh-library/react-native-checkbox/issues/6)
 - [ ] 设置onAnimationType属性，该属性用来控制选中时的动画类型，未实现 HarmonyOS化: [issue#7](https://github.com/react-native-oh-library/react-native-checkbox/issues/7)
 - [ ] 设置offAnimationType属性，该属性用来控制取消选中时的动画类型，未实现 HarmonyOS化: [issue#8](https://github.com/react-native-oh-library/react-native-checkbox/issues/8)
-## 8. 其他
+##  其他
 
-## 9. 开源协议
+## 目录结构
+````
+/checkbox  # 项目根目录
+├── harmony              # 鸿蒙适配代码
+│    └─ checkbox.har          # har包
+│    └─ checkbox                  # 鸿蒙适配核心代码
+│          └─ src/main/ets
+│              └─ RNCCheckbox.ets # 主要功能实现
+│              └─ RNCCheckBoxPackage.ets  # 包导出
+│          └─ src/main/cpp  # C++ 原生代码
+├── README_zh.md           # 英文安装使用方法
+├── README_en.md           # 中文安装使用方法
+├── package.json  # 包配置
+````
+
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-checkbox/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-checkbox/pulls) 。
+
+## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/react-native-checkbox/react-native-checkbox/blob/develop/LICENSE) ，请自由地享受和参与开源。

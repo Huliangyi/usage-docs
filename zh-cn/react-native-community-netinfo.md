@@ -1,89 +1,37 @@
-> 模板版本：v0.4.0
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-community/netinfo</code> </h1>
-</p>
+# <center>@react-native-community/netinfo</center>
 
 本项目基于 [react-native-community/netinfo](https://github.com/react-native-netinfo/react-native-netinfo) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/netinfo`版本所属关系如下：
-
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/netinfo | ~11.5.0   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.82 | 是 | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
-| @react-native-ohos/netinfo | ~11.4.2   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.77 | 否 | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
-| @react-native-ohos/netinfo | ~11.1.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72 | 是 | API12+ | 11.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
-| @react-native-oh-tpl/netinfo | <= 11.1.0-0.0.8@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72 | 否 | API12+ | 11.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/netinfo) |
+| @react-native-ohos/netinfo | ~11.4.2   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.61 | no | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
 
+## 简介
 
-## 1. 安装与使用
+react-native-netinfo是 React Native 生态中官方推荐、最常用的网络状态监听库，用于获取设备当前的网络连接状态、网络类型、网络质量等信息。<br/>
+
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/netinfo
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/netinfo
 ```
-
-<!-- tabs:end -->
-
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```js
-import React from "react";
-import { View, Text } from "react-native";
-import NetInfo, { useNetInfo } from "@react-native-community/netinfo";
-
-const App = () => {
-  const [fetchInfo, setFetchInfo] = React.useState("");
-  const [refreshInfo, setRefreshInfo] = React.useState("");
-  const netInfo = useNetInfo();
-
-  NetInfo.fetch().then((state) => {
-    setFetchInfo(JSON.stringify(state));
-  });
-  NetInfo.refresh().then((state) => {
-    setRefreshInfo(JSON.stringify(state));
-  });
-
-  return (
-    <View>
-      <Text>Type: {netInfo.type}</Text>
-      <Text>Is Connected? {netInfo.isConnected?.toString()}</Text>
-      <Text style={{ fontSize: 16, fontWeight: "600" }}>fetch():</Text>
-      <Text>{fetchInfo}</Text>
-      <Text style={{ fontSize: 16, fontWeight: "600" }}>refresh():</Text>
-      <Text>{refreshInfo}</Text>
-    </View>
-  );
-};
-export default App;
-```
-
-## 2. Link
+## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
-|--------------------------------------|------------------|-----------|
-| ~11.5.0                              |  Yes             |  0.82     |
-| ~11.4.2                              |  No              |  0.77     |
-| ~11.1.1                              |  Yes             |  0.72     |
-| <= 11.1.0-0.0.8@deprecated           |  No              |  0.72     |
-
-使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-
+|--------------------------------------|-----------------|------------|
+| ~11.4.2                              |  No              |  0.61     |
 
 <details>
   <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
@@ -101,7 +49,7 @@ export default App;
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm 在线版本
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm 在线版本
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
     // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
@@ -139,7 +87,7 @@ ohpm install
 
 方法二：直接链接源码
 
-> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明]( https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md )
+> [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
 ### 2.3. 配置 CMakeLists 和引入 RNCNetInfoPackage
 
@@ -232,20 +180,94 @@ ohpm install
 
 然后编译、运行即可。
 
+## 约束与限制
 
-## 3. 约束与限制
+### 兼容性
 
-### 3.1 兼容性
+本文档内容基于以下版本验证通过：
 
-在下述版本验证通过：
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-1.RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Beta1; IDE：DevEco Studio 5.0.3.200; ROM：3.0.0.18;
+## 使用示例
 
-2.RNOH：0.77.18; SDK：HarmonyOS 6.0.0 Release SDK；IDE：DevEco Studio  6.0.0.868; ROM：6.0.0.112;
+下面的代码展示了这个库的基本使用场景：
 
-3.RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+> [!WARNING] 使用时 import 的库名为 `@react-native-community/netinfo`。
 
-## 4. 属性
+```javascript
+import React from "react";
+import { View, Text } from "react-native";
+import NetInfo, { useNetInfo } from "@react-native-community/netinfo";
+
+const App = () => {
+  const [fetchInfo, setFetchInfo] = React.useState("");
+  const [refreshInfo, setRefreshInfo] = React.useState("");
+  const netInfo = useNetInfo();
+
+  NetInfo.fetch().then((state) => {
+    setFetchInfo(JSON.stringify(state));
+  });
+  NetInfo.refresh().then((state) => {
+    setRefreshInfo(JSON.stringify(state));
+  });
+
+  return (
+    <View>
+      <Text>Type: {netInfo.type}</Text>
+      <Text>Is Connected? {netInfo.isConnected?.toString()}</Text>
+      <Text style={{ fontSize: 16, fontWeight: "600" }}>fetch():</Text>
+      <Text>{fetchInfo}</Text>
+      <Text style={{ fontSize: 16, fontWeight: "600" }}>refresh():</Text>
+      <Text>{refreshInfo}</Text>
+    </View>
+  );
+};
+export default App;
+```
+
+## 使用说明
+
+### netinfo静态方法 使用
+```javascript
+import NetInfo, { useNetInfo, useNetInfoInstance } from "@react-native-community/netinfo";
+
+export const NetInfoTest = () => {
+  const [InstanceState, setInstanceState] = React.useState({});
+
+  const netInfoInstance = useNetInfoInstance(false);
+  const getInstanceState = () => {
+    setInstanceState(netInfoInstance.netInfo)
+  }
+  const instanceRefrech = () => {
+    netInfoInstance.refresh()
+    setInstanceState(netInfoInstance.netInfo)
+  }
+
+  const [netInfoState, setNetInfoState] = React.useState({});
+  const fetch = async () => {
+    console.log('拿到数据啦！！！！！');
+    const fetchState = await NetInfo.fetch()
+    setNetInfoState(fetchState)
+  }
+  const refresh = async () => {
+    console.log('数据刷新啦！！！！！');
+    const refreshState = await NetInfo.refresh();
+    setNetInfoState(refreshState)
+  }
+  const toListen = () => {
+    let listener = NetInfo.addEventListener((listenerState) => {
+      console.log('监听到数据更新啦！！！！！');
+      setNetInfoState(listenerState)
+    });
+  }
+
+  const [netUseInfoState, setUseNetInfoState] = React.useState({});
+  let netInfo = useNetInfo();
+  const getUseNetInfo = () => {
+    setUseNetInfoState(netInfo);
+```
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -253,68 +275,66 @@ ohpm install
 
 #### NetInfoStateType
 
-| Name        | Description                | Type   | Required | Platform    | HarmonyOS Support |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
 | ----------- | -------------------------- | ------ | -------- | ----------- | ----------------- |
-| `none`      | 无有效网络连接             | String | no       | iOS Android | yes               |
-| `unknown`   | 网络状态无法确定或尚未确定 | String | no       | iOS Android | yes               |
-| `cellular`  | 蜂窝数据网络               | String | no       | iOS Android | yes               |
-| `wifi`      | 无线网络Wi-Fi              | String | no       | iOS Android | yes               |
-| `bluetooth` | 通过蓝牙的活动网络         | String | no       | Android     | no                |
-| `ethernet`  | 有线以太网                 | String | no       | iOS Android | yes               |
-| `wimax`     | 全球微波互联接入（WiMax）  | String | no       | Android     | no                |
-| `vpn`       | 虚拟专用网络（VPN）        | String | no       | Android     | yes               |
-| `other`     | 其他网络                   | String | no       | iOS Android | yes               |
+| none | String | no | iOS Android | yes | 无有效网络连接 |
+| unknown | String | no | iOS Android | yes | 网络状态无法确定或尚未确定 |
+| cellular | String | no | iOS Android | yes | 蜂窝数据网络 |
+| wifi | String | no | iOS Android | yes | 无线网络 Wi-Fi |
+| bluetooth | String | no | Android | no | 通过蓝牙的活动网络 |
+| ethernet | String | no | iOS Android | yes | 有线以太网 |
+| wimax | String | no | Android | no | 全球微波互联接入（WiMax） |
+| vpn | String | no | Android | yes | 虚拟专用网络（VPN） |
+| other | String | no | iOS Android | yes | 其他网络 |
 
 #### NetInfoCellularGeneration
 
-| Name   | Description                                                  | Type   | Required | Platform    | HarmonyOS Support |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
 | ------ | ------------------------------------------------------------ | ------ | -------- | ----------- | ----------------- |
-| `null` | 未连接至蜂窝网络或无法确定类型                               | String | no       | iOS Android | yes               |
-| `2g`   | 连接到2G蜂窝网络。支持CDMA、EDGE、GPRS及IDEN类型的连接       | String | no       | iOS Android | yes               |
-| `3g`   | 连接到3G蜂窝网络。包括EHRPD、EVDO、HSPA、HSUPA、HSDPA和UTMS类型的连接 | String | no       | iOS Android | yes               |
-| `4g`   | 连接到4G蜂窝网络。包括HSPAP和LTE类型的连接                   | String | no       | iOS Android | yes               |
-| `5g`   | 连接到5G蜂窝网络。包括NRNSA（仅限iOS）和NR类型的连接         | String | no       | iOS Android | yes               |
+| null | String | no | iOS Android | yes | 未连接至蜂窝网络或无法确定类型 |
+| 2g | String | no | iOS Android | yes | 连接到 2G 蜂窝网络。支持 CDMA、EDGE、GPRS 及 IDEN 类型的连接 |
+| 3g | String | no | iOS Android | yes | 连接到 3G 蜂窝网络。包括 EHRPD、EVDO、HSPA、HSUPA、HSDPA 和 UTMS 类型的连接 |
+| 4g | String | no | iOS Android | yes | 连接到 4G 蜂窝网络。包括 HSPAP 和 LTE 类型的连接 |
+| 5g | String | no | iOS Android | yes | 连接到 5G 蜂窝网络。包括 NRNSA（仅限 iOS）和 NR 类型的连接 |
 
 #### NetInfoState
-
-| Name                                    | Description                                                  | Type             | Required | Platform    | HarmonyOS Support |
-| --------------------------------------- | ------------------------------------------------------------ | ---------------- | -------- | ----------- | ----------------- |
-| `type`                                  | 当前连接的类型                                               | NetInfoStateType | yes      | iOS Android | yes               |
-| `isConnected`<sup>11.4.2+</sup>         | 如果存在活动的网络连接。<br/>对于未知网络，在大多数平台上默认为null。<br/>注意：Web浏览器报告许多其他有效网络的网络类型未知 (https://caniuse.com/netinfo),<br/>因此，isConnected可能为真或假，在某些情况下，即使对于未知的网络类型，也表示真实的连接状态。  <br/>> 11.1.0 :连接时:isConnected:true;断开时:isConnected:false                                             <br/>11.4.2 : 不论连接还是断开：isConnected:boolean | boolean, null    | yes      | iOS Android | yes               |
-| `isInternetReachable`<sup>11.4.2+</sup> | 如果当前活动的网络连接可以访问互联网。<br/>如果未知默认为null<br/>> 11.1.0 :连接时:isConnected:true;断开时:isInternetReachable:false                                             <br/>11.4.2 : 不论连接还是断开：isInternetReachable:boolean | boolean, null    | yes      | iOS Android | yes               |
-| `isWifiEnabled`                         | (仅限Android) 设备的WiFi是打开还是关闭。                     | boolean          | yes      | iOS Android | yes               |
-| `details`                               | 该值取决于类型值。见下文。                                   | object           | yes      | iOS Android | yes               |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
+| --------------------------------------- | ----------------------------------------- | ---------------- | -------- | ----------- | ----------------- |
+| type | NetInfoStateType | yes | iOS Android | yes | 当前连接的类型 |
+| isConnected<sup>11.4.2+</sup> | boolean, null | yes | iOS Android | yes | 如果存在活动的网络连接。对于未知网络，在大多数平台上默认为 null。<br/>注意：Web 浏览器报告许多其他有效网络的网络类型未知 (https://caniuse.com/netinfo),<br/>因此，isConnected 可能为真或假，在某些情况下，即使对于未知的网络类型，也表示真实的连接状态。<br/>> 11.1.0 : 连接时:isConnected:true; 断开:isConnected:false<br/>11.4.2 : 不论连接还是断开：isConnected:boolean |
+| isInternetReachable<sup>11.4.2+</sup> | boolean, null | yes | iOS Android | yes | 如果当前活动的网络连接可以访问互联网。<br/>如果未知默认为 null<br/>> 11.1.0 : 连接时:isConnected:true; 断开时:isInternetReachable:false<br/>11.4.2 : 不论连接还是断开：isInternetReachable:boolean |
+| isWifiEnabled | boolean | yes | iOS Android | yes | (仅限 Android) 设备的 WiFi 是打开还是关闭。 |
+| details | object | yes | iOS Android | yes | 该值取决于类型值。见下文。 |
 
 ### Details
 
 #### Type is wifi
 
-| Name                    | Description                                                  | Type    | Required | Platform    | HarmonyOS Support |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
 | ----------------------- | ------------------------------------------------------------ | ------- | -------- | ----------- | ----------------- |
-| `isConnectionExpensive` | 网络连接是否被视为 “高成本”。<br/>这可能涉及能耗或费用层面。 | boolean | yes      | iOS Android | yes               |
-| `ssid`                  | 网络的服务集标识（SSID）。<br/>若无法确定，该参数可能不存在、为 null 或为空字符串。<br/>在 iOS 上，应用需至少满足以下要求之一，且必须设置 shouldFetchWiFiSSID 配置选项，否则不会尝试获取 SSID。<br/>在 Android 上，需在 AndroidManifest.xml 中配置 ACCESS_FINE_LOCATION 权限，<br/>并获得用户同意。 | string  | yes      | iOS Android | yes               |
-| `bssid`                 | 网络的基本服务集标识（BSSID）。 <br/>若无法确定，该参数可能不存在、为 null 或为空字符串。 <br/>在 iOS 上，需确保应用至少满足以下要求之一。 <br/>在 Android 上，需在 AndroidManifest.xml 中配置 ACCESS_FINE_LOCATION 权限。<br/>并获得用户同意。 | string  | yes      | iOS Android | yes               |
-| `strength`              | 信号强度的整数值，范围为 0 至 100。 <br/>若无法确定信号强度，该参数可能不存在。 | number  | yes      | Android     | yes               |
-| `ipAddress`             | 外部 IP 地址，支持 IPv4 或 IPv6 格式。 <br/>若无法确定，该参数可能不存在。 | string  | yes      | iOS Android | yes               |
-| `subnet`                | IPv4 格式的子网掩码。 <br/>若无法确定，该参数可能不存在。    | string  | yes      | iOS Android | yes               |
-| `frequency`             | 网络频率。例如：2.4GHz 网络会返回 2457。<br/>若无法确定，该参数可能不存在。 | number  | yes      | Android     | yes               |
-| `linkSpeed`             | 链路速度，单位为兆比特每秒（Mbps）。                         | number  | yes      | Android     | yes               |
-| `rxLinkSpeed`           | 当前接收链路速度，单位为兆比特每秒（Mbps）。                 | number  | yes      | Android     | yes               |
-| `txLinkSpeed`           | 当前发送链路速度，单位为兆比特每秒（Mbps）。                 | number  | yes      | Android     | yes               |
-
+| `isConnectionExpensive` | boolean | yes   | iOS Android | yes  | 网络连接是否被视为 “高成本”。<br/>这可能涉及能耗或费用层面。 |
+| `ssid`                  | string  | yes   | iOS Android | yes  | 网络的服务集标识（SSID）。<br/>若无法确定，该参数可能不存在、为 null 或为空字符串。<br/>在 iOS 上，应用需至少满足以下要求之一，且必须设置 shouldFetchWiFiSSID 配置选项，否则不会尝试获取 SSID。<br/>在 Android 上，需在 AndroidManifest.xml 中配置 ACCESS_FINE_LOCATION 权限，<br/>并获得用户同意。 |
+| `bssid`                 | string  | yes   | iOS Android | yes  | 网络的基本服务集标识（BSSID）。 <br/>若无法确定，该参数可能不存在、为 null 或为空字符串。 <br/>在 iOS 上，需确保应用至少满足以下要求之一。 <br/>在 Android 上，需在 AndroidManifest.xml 中配置 ACCESS_FINE_LOCATION 权限。<br/>并获得用户同意。 |
+| `strength`              | number  | yes   | Android     | yes  | 信号强度的整数值，范围为 0 至 100。 <br/>若无法确定信号强度，该参数可能不存在。 |
+| `ipAddress`             | string  | yes   | iOS Android | yes  | 外部 IP 地址，支持 IPv4 或 IPv6 格式。 <br/>若无法确定，该参数可能不存在。 |
+| `subnet`                | string  | yes   | iOS Android | yes  | IPv4 格式的子网掩码。 <br/>若无法确定，该参数可能不存在。 |
+| `frequency`             | number  | yes   | Android     | yes  | 网络频率。例如：2.4GHz 网络会返回 2457。<br/>若无法确定，该参数可能不存在。 |
+| `linkSpeed`             | number  | yes   | Android     | yes  | 链路速度，单位为兆比特每秒（Mbps）。 |
+| `rxLinkSpeed`           | number  | yes   | Android     | yes  | 当前接收链路速度，单位为兆比特每秒（Mbps）。 |
+| `txLinkSpeed`           | number  | yes   | Android     | yes  | 当前发送链路速度，单位为兆比特每秒（Mbps）。 |
 #### Type is cellular
 
-| Name                    | Description                                                  |           Type            | Required |  Platform   | HarmonyOS Support |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
 | ----------------------- | ------------------------------------------------------------ | :-----------------------: | :------: | :---------: | :---------------: |
-| `isConnectionExpensive` | 网络连接是否被视为 “高成本”。这可能涉及能耗或费用层面。      |          boolean          |   yes    | iOS Android |        yes        |
-| `cellularGeneration`    | 用户所连接的蜂窝网络代际。这可用于指示网络速度，但不提供任何保证 | NetInfoCellularGeneration |   yes    | iOS Android |        yes        |
-| `carrier`               | 网络运营商名称。若无法确定，该参数可能不存在或为空字符串。   |          string           |   yes    | iOS Android |        yes        |
+| `isConnectionExpensive` | boolean                   | yes   | iOS Android | yes  | 网络连接是否被视为 “高成本”。这可能涉及能耗或费用层面。 |
+| `cellularGeneration`    | NetInfoCellularGeneration | yes   | iOS Android | yes  | 用户所连接的蜂窝网络代际。这可用于指示网络速度，但不提供任何保证 |
+| `carrier`               | string                    | yes   | iOS Android | yes  | 网络运营商名称。若无法确定，该参数可能不存在或为空字符串。 |
 
 #### Type is bluetooth, ethernet, wimax, vpn, or other
 
-| Name                    | Description                                                  |  Type   | Required |  Platform   | HarmonyOS Support |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
 | ----------------------- | ------------------------------------------------------------ | :-----: | :------: | :---------: | :---------------: |
-| `isConnectionExpensive` | 网络连接是否被视为 “高成本”。<br/>这可能涉及能耗或费用层面。 | boolean |   yes    | iOS Android |        yes        |
+| `isConnectionExpensive` | yes  | boolean |   yes    | iOS Android |       网络连接是否被视为 “高成本”。<br/>这可能涉及能耗或费用层面。      |
 
 ## 5. 静态方法
 
@@ -322,21 +342,36 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                   | Description                                                  |   Type   | Required |  Platform   | HarmonyOS Support |
+| 名称                           | 参数类型          |         必填            | 平台   | OpenHarmony平台支持    | 描述 |
 | ---------------------- | ------------------------------------------------------------ | :------: | :------: | :---------: | :---------------: |
-| `fetch()`              | 返回一个 Promise，该 Promise 会解析为 NetInfoState 对象。    | function |   yes    | iOS Android |        yes        |
-| `refresh()`            | 更新 NetInfo 的内部状态，然后返回一个 Promise，该 Promise 会解析为 NetInfoState 对象。 <br/>此方法与 fetch () 类似，但仅在不原生提供网络可达性检测的平台上有用。 <br/>例如，若网络请求意外失败，你可使用此方法立即重新执行网络可达性测试。 | function |   yes    | iOS Android |        yes        |
-| `addEventListener()`   | 订阅网络连接信息。 <br/>每当连接状态发生变化时，回调函数会接收一个 NetInfoState 类型的参数。 <br/>订阅后不久，监听器会收到最新信息，后续状态变化时也会收到通知。<br/>请勿假设监听器在不同设备或平台上的调用方式一致。 | function |   yes    | iOS Android |        yes        |
-| `useNetInfo()`         | 一个 React Hook，可用于从全局实例获取最新状态。<br/>它会返回一个 NetInfoState 类型的 Hook。 | function |   yes    | iOS Android |        yes        |
-| `useNetInfoInstance()` | 一个 React Hook，可用于创建和管理网络管理器类的独立实例。 <br/>它会返回一个刷新函数和当前的 NetInfoState 对象。 | function |   yes    | iOS Android |        yes        |
+| `fetch()`             | function | yes   | iOS Android | yes  | 返回一个 Promise，该 Promise 会解析为 NetInfoState 对象。 |
+| `refresh()`           | function | yes   | iOS Android | yes  | 更新 NetInfo 的内部状态，然后返回一个 Promise，该 Promise 会解析为 NetInfoState 对象。<br/>此方法与 fetch () 类似，但仅在不原生提供网络可达性检测的平台上有用。例如，若网络请求意外失败，你可使用此方法立即重新执行网络可达性测试。 |
+| `addEventListener()`  | function | yes   | iOS Android | yes  | 订阅网络连接信息。<br/>每当连接状态发生变化时，回调函数会接收一个 NetInfoState 类型的参数。<br/>订阅后不久，监听器会收到最新信息，后续状态变化时也会收到通知。<br/>请勿假设监听器在不同设备或平台上的调用方式一致。 |
+| `useNetInfo()`        | function | yes   | iOS Android | yes  | 一个 React Hook，可用于从全局实例获取最新状态。<br/>它会返回一个 NetInfoState 类型的 Hook。 |
+| `useNetInfoInstance()`| function | yes   | iOS Android | yes  | 一个 React Hook，可用于创建和管理网络管理器类的独立实例。<br/>它会返回一个刷新函数和当前的 NetInfoState 对象。 |
+## 遗留问题
 
-## 6. 遗留问题
+## 其他
 
-- [ ] bluetooth接口属性未适配: [issue#14](https://github.com/react-native-oh-library/react-native-netinfo/issues/14)
-- [ ] wimax接口属性未适配: [issue#15](https://github.com/react-native-oh-library/react-native-netinfo/issues/15)
+## 目录结构
+````
+/react-native-netinfo  # 项目根目录
 
-## 7. 其他
+├── harmony              # 鸿蒙适配代码
+│    └─ netinfo.har          # har包
+│    └─ netinfo                  # 鸿蒙适配核心代码
+│          └─ src/main/ets     
+│                   └─ NetInfoPackage  # 主要功能实现   
+├── src # 入口文件 
+│    └─ index.js  # 入口文件
+├── README.md  # 中文安装使用方法
+│              
+````
 
-## 8. 开源协议
+## 贡献代码
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-netinfo/react-native-netinfo/blob/master/LICENSE) ，请自由地享受和参与开源。
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/pulls) 。
+
+## 开源协议
+
+本项目基于 [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/blob/master/LICENSE) ，请自由地享受和参与开源。
