@@ -43,134 +43,18 @@ yarn add @react-native-ohos/react-native-quick-base64
 import React, { useState } from 'react';
 import { Text, View, TextInput, ScrollView, StyleSheet, Button } from 'react-native';
 
-import { byteLength, btoa, atob, toByteArray, fromByteArray, getNative, trimBase64Padding, shim } from 'react-native-quick-base64';
-type FuncBase64ToArrayBuffer = (
-  data: string,
-  removeLinebreaks?: boolean
-) => ArrayBuffer
-type FuncBase64FromArrayBuffer = (
-  data: string | ArrayBuffer,
-  urlSafe?: boolean
-) => string
-
-
-interface NativeModule {
-  base64FromArrayBuffer: FuncBase64FromArrayBuffer | undefined;
-  base64ToArrayBuffer: FuncBase64ToArrayBuffer | undefined;
-}
-
-const PALETTE = {
-  REACT_CYAN_LIGHT: 'hsl(193, 95%, 68%)',
-  REACT_CYAN_DARK: 'hsl(193, 95%, 30%)',
-};
+import { byteLength, trimBase64Padding } from 'react-native-quick-base64';
 
 export function QuickBase64Test() {
   // Test string to base64 conversion
-  const [textTobase64, onChangeTextToBase64] = useState('');
-
   const [base64ToTextLength, onChangeBase64TextLength] = useState(0);
 
-  const [base64ToText, onChangeBase64Text] = useState('');
-
-  const [byteArray, onChangeByteArray] = useState(new Uint8Array(0));
-
-  const [byteArrayRemove, onChangeByteArrayRemove] = useState(new Uint8Array(0));
-
-  const [fbArrayBase64Str, onChangeFbArrayBase64Str] = useState('');
-
-  const [fbArrayBase64StrUrlSafe, onChangeFbArrayBase64StrUrlSafe] = useState('');
-
-  const [testShimBtoA, onChangeTestShimBtoA] = useState(''); // String to base64
-
-  const [testShimAtoB, onChangeTestShimAtoB] = useState(''); // Base64 to string
-
-  const [nativeModule, onChangeNativeModule] = useState<NativeModule>({
-    base64FromArrayBuffer: undefined,
-    base64ToArrayBuffer: undefined
-  });
-
-  const [nativeBFABText, onChangeNBFABText] = useState('');
-
-  const [nativeBFABTextUrlSafe, onChangeNBFABTextUrlSafe] = useState('');
-
-  const [nativeBTABText, onChangeNBTABText] = useState(new Uint8Array(0));
-
-  const [nativeBTABTextRemoveLinebreaks, onChangeNBTABTextRemoveLinebreaks] = useState(new Uint8Array(0));
-
   const [trimBase64PaddingText, onChangeTrimBase64PaddingText] = useState('');
-
-  const byArray = new Uint8Array([72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100, 33]);
-  // Click event: string to base64
-  const onPressBtoA = (text: string) => {
-    let b64 = btoa(text);
-    console.log(`String to base64 ${b64}`);
-    onChangeTextToBase64(b64)
-  }
-
-  const [testText, onChangeTestText] = React.useState('');
-
-  // Click event: base64 to string
-  const onPressAtoB = (text: string) => {
-    let textA = atob(text);
-    console.log(`Base64 to string ${textA}`);
-    onChangeBase64Text(textA)
-  }
 
   // Print the length of base64 converted to Unit8Array byte array
   const onPressBase64Length = (text: string) => {
     console.log(`Print base64 length ${text}`);
     onChangeBase64TextLength(byteLength(text))
-  }
-
-  /* toByteArray: Decodes base64 string to Uint8Array */
-  const onPressToByteArray = (text: string) => {
-    let btArray = toByteArray(text);
-    console.log(`toByteArray ${btArray}`);
-    onChangeByteArray(btArray)
-  }
-
-  /* toByteArray: Decodes base64 string to Uint8Array with removeLinebreaks */
-  const onPressToByteArrayRemove = (text: string, removeLinebreaks: boolean = false) => {
-    let btArray = toByteArray(text, removeLinebreaks);
-    console.log(`toByteArray ${btArray}`);
-    onChangeByteArrayRemove(btArray)
-  }
-
-  /* fromByteArray: Encodes Uint8Array to Base64 string */
-  const onPressFromByteArray = (
-    uint8: Uint8Array,
-    urlSafe: boolean = false) => {
-    let b64 = fromByteArray(uint8);
-    console.log(`fromByteArray ${b64}`);
-    onChangeFbArrayBase64Str(b64)
-  }
-
-  /* fromByteArray: Encodes Uint8Array to Base64 string with URL safe option */
-  const onPressFromByteArrayUrlSafe = (
-    uint8: Uint8Array,
-    urlSafe: boolean = false) => {
-    let b64 = fromByteArray(uint8, urlSafe);
-    console.log(`fromByteArray ${b64}`);
-    onChangeFbArrayBase64StrUrlSafe(b64)
-  }
-
-  /* shim: Add btoa and atob function shim implementations to global object */
-  const handleAddShimToGlobal = () => {
-    shim();
-    console.log(typeof global.btoa); // Should output "function"
-    console.log(typeof global.atob); // Should also output "function"
-  }
-
-  const onPressTestShimBtoA = (text: string) => {
-    const encodeBase64 = global.btoa(text);
-    console.log(`shim global btoa ${encodeBase64}`);
-    onChangeTestShimBtoA(encodeBase64)
-  }
-
-  const onPressTestShimAtoB = (text: string) => {
-    const decodeBase64 = global.atob(text);
-    console.log(`shim global atob ${decodeBase64}`);
-    onChangeTestShimAtoB(decodeBase64)
   }
 
   /* trimBase64Padding: Remove padding characters from Base64 string */
@@ -180,119 +64,9 @@ export function QuickBase64Test() {
     onChangeTrimBase64PaddingText(trimBase64)
   }
 
-  /* getNative: Returns object containing base64FromArrayBuffer and base64ToArrayBuffer functions */
-  const onPressGetNative = () => {
-    const native = getNative() as NativeModule;
-    onChangeNativeModule(native)
-  }
-
-  /**
-   * @param text 
-   * base64FromArrayBuffer method accepts a Base64 encoded string or ArrayBuffer,
-   * and an optional boolean parameter that determines whether the generated Base64 string is URL-safe.
-   * This method converts ArrayBuffer object to Base64 encoded string.
-   */
-  const onPressNBFAB = (text: string | ArrayBuffer) => {
-    if (nativeModule?.base64FromArrayBuffer) {
-      let base64FromArrayBuffer = nativeModule.base64FromArrayBuffer(text);
-      onChangeNBFABText(base64FromArrayBuffer)
-    }
-  }
-
-  /** 
-  * @description Convert base64 to Unit8Array, remove line breaks
-  * @param text
-  * @param removeLinebreaks true
-  * 
-  */
-  const onPressNBFABUrlSafe = (text: string | ArrayBuffer, urlSafe: boolean = false) => {
-    if (nativeModule?.base64FromArrayBuffer) {
-      let base64FromArrayBuffer = nativeModule.base64FromArrayBuffer(text, urlSafe);
-      onChangeNBFABTextUrlSafe(base64FromArrayBuffer)
-    }
-  }
-
-  /** 
-   * @description Convert base64 to Unit8Array
-   * base64ToArrayBuffer method accepts a Base64 encoded string and an optional boolean parameter,
-   * which determines whether to remove line breaks during conversion. This method converts Base64 encoded string to ArrayBuffer object.
-   * @param text
-   * @param removeLinebreaks default value false
-   * 
-   */
-  const onPressNBTAB = (text: string) => {
-    if (nativeModule?.base64ToArrayBuffer) {
-      let base64ToArrayBuffer = new Uint8Array(nativeModule.base64ToArrayBuffer(text));
-      onChangeNBTABText(base64ToArrayBuffer)
-    }
-  }
-
-  /** 
-   * @description Convert base64 to Unit8Array, remove line breaks
-   * @param text
-   * @param removeLinebreaks true
-   * 
-   */
-  const onPressNBTABRemoveLinebreaks = (text: string, removeLinebreaks: boolean = false) => {
-    if (nativeModule?.base64ToArrayBuffer) {
-      let base64ToArrayBuffer = new Uint8Array(nativeModule.base64ToArrayBuffer(text, removeLinebreaks));
-      onChangeNBTABTextRemoveLinebreaks(base64ToArrayBuffer)
-    }
-  }
-
   return (
     <ScrollView>
       <View style={styles.mainContainer}>
-        <View>
-          <TextInput
-            style={{ height: 40, borderColor: '#978081', borderWidth: 1, width: 300, marginBottom: 20, backgroundColor: '#f5f5f5' }}
-            onChangeText={(text) => onChangeTestText(text)}
-            placeholder="please input test text"
-            placeholderTextColor={'#674651'}
-            value={testText}
-          />
-        </View>
-
-        <View>BtoA Encodes a character string into a Base64 character string.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test string transform base64, testing the text: {testText}</Text>
-          <Button
-            title="BtoA"
-            onPress={() => { onPressBtoA(testText) }}
-          />
-          <Text style={{ color: 'green' }}>{(textTobase64)}</Text>
-        </View>
-
-        <View>AtoB Convert base64 to character string.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test base64 transform string, testing the text: {textTobase64}</Text>
-          <Button
-            title="AtoB"
-            onPress={() => { onPressAtoB(textTobase64) }}
-          />
-          <Text style={{ color: 'green' }}>{(base64ToText)}</Text>
-        </View>
-
-        <View>Decodes a base64 string into a Uint8Array.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test base64 transform Unit8Array, testing the text: {textTobase64}</Text>
-          <Button
-            title="onPressToByteArray"
-            onPress={() => { onPressToByteArray(textTobase64) }}
-          />
-          <Text style={{ color: 'green' }}>{(byteArray.toString())}</Text>
-        </View>
-
-        <View>Decodes a base64 string into a Uint8Array. Whether to cancel line breaks.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test base64 transform Unit8Array add removeLinebreaks is true, testing the text: {textTobase64}</Text>
-          <Button
-            title="onPressToByteArrayRemove"
-            onPress={() => { onPressToByteArrayRemove(textTobase64, true) }}
-          />
-          <Text style={{ color: 'green' }}>{(byteArrayRemove.toString())}</Text>
-        </View>
-
         <View>Takes a base64 string and returns the length of the byte array.</View>
         <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
           <Text>get Unit8Array length form base64 transform, testing the text: {textTobase64}</Text>
@@ -303,50 +77,6 @@ export function QuickBase64Test() {
           <Text style={{ color: 'green' }}>{(base64ToTextLength)}</Text>
         </View>
 
-        <View>Encodes a Uint8Array into a Base64 character string.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test Uint8Array transform base64 string, testing the text: {byteArray.toString()}</Text>
-          <Button
-            title="onPressFromByteArray"
-            onPress={() => { onPressFromByteArray(byteArray) }}
-          />
-          <Text style={{ color: 'green' }}>{(fbArrayBase64Str)}</Text>
-        </View>
-
-        <View>Encodes a Uint8Array into a Base64 character string. The urlSafe parameter determines whether Base64 encoding uses the URL-safe variant.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test Uint8Array transform base64 string add urlSafe params, testing the text: {byteArray.toString()}</Text>
-          <Button
-            title="onPressFromByteArrayUrlSafe"
-            onPress={() => { onPressFromByteArrayUrlSafe(byteArray) }}
-          />
-          <Text style={{ color: 'green' }}>{(fbArrayBase64StrUrlSafe)}</Text>
-        </View>
-
-        <View
-          style={{ display: 'flex', flexDirection: 'column', backgroundColor: '#ffffff' }}>
-          <Text>Add btoa and atob functions for global objects</Text>
-          <Button title="shim set global" onPress={() => handleAddShimToGlobal()} />
-        </View>
-
-        {/* Test whether shim sets btoa and atob functions successfully */}
-        <View>Test whether the shim sets the btoa function successfully.</View>
-
-        <View style={{ marginTop: 20, display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test shim BtoA, testing the text: {testText}</Text>
-          <Button title="test shim BtoA" onPress={() => { onPressTestShimBtoA(testText) }} />
-          <Text style={{ color: 'green' }}>{testShimBtoA}</Text>
-        </View>
-
-        {/* Test whether shim sets btoa and atob functions successfully */}
-        <View>Test whether the shim sets the atob function successfully.</View>
-
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>test shim AtoB, testing the text: {textTobase64}</Text>
-          <Button title="test shim AtoB" onPress={() => { onPressTestShimAtoB(textTobase64) }} />
-          <Text style={{ color: 'green' }}>{testShimAtoB}</Text>
-        </View>
-
         {/* trimBase64Padding: Remove padding characters from Base64 string */}
         <View>trimBase64Padding.</View>
 
@@ -355,40 +85,6 @@ export function QuickBase64Test() {
           <Button title="test trimBase64Padding" onPress={() => { onPressTrimBase64Padding(textTobase64) }} />
           <Text style={{ color: 'green' }}>{trimBase64PaddingText}</Text>
         </View>
-
-        <View style={{ backgroundColor: "#ffffff" }}>
-          <Text>Click the button below to get native function for base64FromArrayBuffer and base64ToArrayBuffer</Text>
-          <Button title="Get getNative function" onPress={() => { onPressGetNative() }} />
-        </View>
-
-        <View>Click the button below to get base64FromArrayBuffer transform text.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>base64 transform string text: {testText}</Text>
-          <Button title="onPressNBFAB" onPress={() => { onPressNBFAB(testText) }} />
-          <Text style={{ color: 'green' }}>{nativeBFABText}</Text>
-        </View>
-
-        <View>Click the button below to get base64FromArrayBuffer transform text, The urlSafe parameter determines whether Base64 encoding uses the URL-safe variant.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>ArrayBuffer transform string text: {[72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100]}</Text>
-          <Button title="onPressNBFABUrlSafe" onPress={() => { onPressNBFABUrlSafe(new Uint8Array([72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100]).buffer) }} />
-          <Text style={{ color: 'green' }}>{nativeBFABTextUrlSafe}</Text>
-        </View>
-
-        <View>Click the button below to get base64ToArrayBuffer transform text.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>base64 transform ArrayBuffer text: {textTobase64}</Text>
-          <Button title="onPressNBTAB" onPress={() => { onPressNBTAB(textTobase64) }} />
-          <Text style={{ color: 'green' }}>{nativeBTABText.toString()}</Text>
-        </View>
-
-        <View>Click the button below to get base64ToArrayBuffer transform text, Remove Line Breaks.</View>
-        <View style={{ display: 'flex', flexDirection: 'column', marginBottom: 10 }}>
-          <Text>base64 transform ArrayBuffer text: {textTobase64}</Text>
-          <Button title="onPressNBTABRemoveLinebreaks" onPress={() => { onPressNBTABRemoveLinebreaks(textTobase64) }} />
-          <Text style={{ color: 'green' }}>{nativeBTABTextRemoveLinebreaks}</Text>
-        </View>
-
       </View>
     </ScrollView>
   );
