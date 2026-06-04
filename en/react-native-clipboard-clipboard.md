@@ -354,6 +354,7 @@ Open `entry/src/main/resources/base/element/string.json` and add the following c
 | setImage    | Set content of Image type.（base64 string）                                                                                                                                                                               | function | NO       | iOS        | yes               |
 | getImageJPG | get base64 string of JPG Image                                                                                                                                                                                            | function | NO       | iOS        | yes               |
 | getImagePNG | get base64 string of PNG Image                                                                                                                                                                                            | function | NO       | iOS        | yes               |
+| useClipboard | React custom Hook that encapsulates clipboard text read/write and status judgment logic, integrates getString, setString and hasString capabilities internally, and returns clipboard operation-related methods for functional components to quickly access the clipboard without importing individual basic functions separately.                                                                                                                                                                                            | function | NO       | iOS,Android        | yes               |
 
 ## 5. Known Issues
 

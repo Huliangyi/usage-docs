@@ -350,6 +350,7 @@ ohpm install
 | setImage    | 设置图像类型的内容（base64字符串）                     | function | NO       | iOS        | yes               |
 | getImageJPG | 获取JPG图像的base64字符串                        | function | NO       | iOS        | yes               |
 | getImagePNG | 获取PNG图像的base64字符串                        | function | NO       | iOS        | yes               |
+| useClipboard | React 自定义 Hook，封装剪贴板文本读写与状态判断逻辑，内部集成 getString、setString、hasString 能力，返回剪贴板操作相关方法，用于函数组件快速调用剪贴板 | function | NO       | iOS,Android | yes               |
 
 ## 5. 遗留问题
 
