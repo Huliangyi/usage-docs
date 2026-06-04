@@ -277,24 +277,24 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- |-------- | -------- | ------------------ |
-| init | Initialize SDK | function  |Yes | Android | Yes |
-| setUserId | Set the current user ID | function  |No       | iOS/Android     | Yes      |
-| setAppVersion | Set custom version information | function  |No       | iOS/Android      | Yes      |
-| setDeviceID | Set device ID | function  |Yes | Android | Yes |
-| setDeviceModel| Set device model | function  |No | Android | Yes |
-| setAppChannel | Set channel name | function  |No | Android | Yes |
-| setAppPackage | Set custom package name | function  |No | Android | No |
-| setTag | Custom tags | function  |No | iOS/Android | No |
-| startCrashReport | Open CrashReport | function  |No | Android | No |
-| closeCrashReport| Close CrashReport | function  |No | iOS/Android | No |
-| getCurrentTag | Get the current setting label | function  |No | iOS/Android | No |
-| getUserData | Obtain key data | function  |No | iOS/Android | No |
-| getBuglyVersion | Get the version of SDK | function  |No | iOS/Android | No |
-| putUserData | Custom Map parameters can save some custom environment information when a crash occurs | function  |No | iOS/Android | Yes |
-| getUpgradeInfo | Retrieve the existing upgrade strategy locally                 | function  |No | Android | No |
-| checkUpgrade | Check for version updates | function  |No | Android | No |
-| log | Print log | function  |No | Android | No |
-| postException | Report custom exceptions | function  |No | iOS/Android | Yes |
+| init | 初始化SDK | function  |Yes | Android | Yes |
+| setUserId | 设置当前用户ID，用于精确定位某个用户的异常 | function  |No       | iOS/Android     | Yes      |
+| setAppVersion | 设置自定义版本信息 | function  |No       | iOS/Android      | Yes      |
+| setDeviceID | 设置设备ID | function  |Yes | Android | Yes |
+| setDeviceModel| 设置设备型号 | function  |No | Android | Yes |
+| setAppChannel | 设置渠道名称 | function  |No | Android | Yes |
+| setAppPackage | 设置自定义包名 | function  |No | Android | No |
+| setTag | 自定义标签 | function  |No | iOS/Android | No |
+| startCrashReport | 开启CrashReport | function  |No | Android | No |
+| closeCrashReport| 关闭CrashReport | function  |No | iOS/Android | No |
+| getCurrentTag | 获取当前设置的标签 | function  |No | iOS/Android | No |
+| getUserData | 获取关键数据 | function  |No | iOS/Android | No |
+| getBuglyVersion | 获取SDK版本号 | function  |No | iOS/Android | No |
+| putUserData | 自定义键值对参数，保存发生Crash时的自定义环境信息，会随异常信息一起上报并在页面展示 | function  |No | iOS/Android | Yes |
+| getUpgradeInfo | 获取本地已有的升级策略 | function  |No | Android | No |
+| checkUpgrade | 检查版本更新 | function  |No | Android | No |
+| log | 打印日志 | function  |No | Android | No |
+| postException | 上报自定义异常 | function  |No | iOS/Android | Yes |
 
 ## 5. 遗留问题
 
