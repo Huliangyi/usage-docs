@@ -21,7 +21,7 @@
 | @react-native-ohos/react-native-orientation | ~3.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.82.* | 是 | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 | @react-native-ohos/react-native-orientation | ~3.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.77.* | 否 | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 | @react-native-ohos/react-native-orientation | ~3.1.4 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.72.* | 是 | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
-| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | 否 | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
+| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | 否 | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
 
 ## 1. 安装与使用
 
@@ -357,8 +357,8 @@ ohpm install
 | lockToLandscapeLeft  | 锁定应用程序的方向为横向并向左旋转         | function | no       | IOS/Android | yes               |
 | lockToLandscapeRight  | 锁定应用程序的方向为横向并向右旋转         | function | no       | IOS/Android | yes               |
 | unlockAllOrientations  | 解锁应用程序的方向，允许设备自由旋转         | function | no       | IOS/Android | yes               |
-| getOrientation  | 获取当前设备的方向        | callback | no       | IOS/Android | yes               |
-| getSpecificOrientation  | 获取当前设备的具体方向        | callback | no       | IOS/Android | yes               | 
+| getOrientation  | 获取当前设备的方向        | function | no       | IOS/Android | yes               |
+| getSpecificOrientation  | 获取当前设备的具体方向        | function | no       | IOS/Android | yes               | 
 
 ## 5. 事件
 
@@ -370,10 +370,10 @@ ohpm install
 
 | Name           | Description                              | Type   | Required | Platform    | HarmonyOS Support |
 | -------------- | ---------------------------------------- | ------ | -------- | ----------- | ----------------- |
-| addOrientationListener  | 启用监听屏幕方向变化事件         | callback | no       | IOS/Android | yes               |
-| addSpecificOrientationListener  | 开始监听屏幕具体方向变化事件 | callback | no       | IOS/Android | yes               |
-| removeOrientationListener  | 移除监听屏幕方向变化事件    | callback | no       | IOS/Android | yes               |
-| removeSpecificOrientationListener  | 移除监听屏幕具体方向变化事件        | callback | no       | IOS/Android | yes               |
+| addOrientationListener  | 启用监听屏幕方向变化事件         | function | no       | IOS/Android | yes               |
+| addSpecificOrientationListener  | 开始监听屏幕具体方向变化事件 | function | no       | IOS/Android | yes               |
+| removeOrientationListener  | 移除监听屏幕方向变化事件    | function | no       | IOS/Android | yes               |
+| removeSpecificOrientationListener  | 移除监听屏幕具体方向变化事件        | function | no       | IOS/Android | yes               |
 
 ## 6. 其他
 
