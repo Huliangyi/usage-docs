@@ -21,7 +21,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 | @react-native-ohos/react-native-orientation | ~3.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.82.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 | @react-native-ohos/react-native-orientation | ~3.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.77.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 | @react-native-ohos/react-native-orientation | ~3.1.4 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.72.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
-| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
+| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
 
 ## 1. Installation and Usage
 
