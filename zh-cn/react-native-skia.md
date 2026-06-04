@@ -1095,7 +1095,7 @@ ohpm install
 | dither | 抖动 | boolean | no      | android/ios | yes               |
 
 
-### Video <sup>2.0.0</sup>
+### Video
 
 #### 属性
 
@@ -1109,6 +1109,7 @@ ohpm install
 | looping | 循环播放 | Animated<boolean> | no      | android/ios | yes               |
 | paused | 暂停 | Animated<boolean> | no      | android/ios | yes               |
 | volume | 音量 | Animated<number> | no      | android/ios | yes       
+| seek   | 跳转到指定播放位置 | Animated<number> | no | android/ios | yes               |
 
 ### Skottie <sup>2.0.0</sup>
 
@@ -1123,6 +1124,17 @@ ohpm install
 | animation | 动画 | SkSkottieAnimation | yes      | android/ios | yes               |
 | frame | 帧 | number | yes      | android/ios | yes               |
 
+### SkiaPictureView
+
+#### 属性
+
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type   | Required | Platform    | HarmonyOS Support |
+| ---- | ----------- | ------ | -------- | ----------- | ----------------- |
+| picture | 要渲染的 Skia 图片对象 | SkPicture | yes      | android/ios | yes               |
 
 ## RNSkiaModule API
 
