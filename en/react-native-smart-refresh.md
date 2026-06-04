@@ -104,7 +104,7 @@ set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 
 # RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-smart-refresh/src/main/ets/cpp" ./smart_refresh)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-smart-refresh/src/main/cpp" ./smart_refresh)
 # RNOH_END: manual_package_linking_1
 
 # RNOH_BEGIN: manual_package_linking_2
