@@ -102,7 +102,7 @@ set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
 
 # RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-webrtc/src/main/ets/cpp" ./webrtc)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-webrtc/src/main/cpp" ./webrtc)
 # RNOH_END: manual_package_linking_1
 
 # RNOH_BEGIN: manual_package_linking_2
