@@ -1,121 +1,71 @@
-> Template version: v0.4.0
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-community/netinfo</code> </h1>
-</p>
+# <center> @react-native-community/netinfo</center>
 
-This project is based on [@react-native-community/netinfo](https://github.com/react-native-netinfo/react-native-netinfo)
+This project is based on [react-native-community/netinfo](https://github.com/react-native-netinfo/react-native-netinfo) development.
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/netinfo`, After introducing the new version of the third-party library, The version correspondence details are as follows:
-
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compiled API Version | Community Baseline Version | npm Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/netinfo | ~11.5.0   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.82 | yes | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
-| @react-native-ohos/netinfo | ~11.4.2   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.77 | no | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
-| @react-native-ohos/netinfo | ~11.1.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72 | yes | API12+ | 11.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
-| @react-native-oh-tpl/netinfo | <= 11.1.0-0.0.8@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-netinfo/releases) | 0.72 | no | API12+ | 11.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/netinfo) |
+| @react-native-ohos/netinfo | ~11.4.2   | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/releases) | 0.61 | no | API12+ | 11.4.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/netinfo) |
 
-## 1. Installation and Usage
+## Introduction
 
-Go to the project directory and execute the following instruction:
+react-native-netinfo is the officially recommended and most commonly used network status monitoring library in the React Native ecosystem, used to obtain the device's current network connection status, network type, network quality, and other information.
 
-<!-- tabs:start -->
+## Download and Installation
 
-#### **npm**
+Enter the project directory and input the following command:
+
+**npm**
 
 ```bash
 npm install @react-native-ohos/netinfo
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/netinfo
 ```
 
-<!-- tabs:end -->
+## Link
 
-The following code shows the basic use scenario of the repository:
+|                                      | Whether to Support Autolink | RN Framework Version |
+|--------------------------------------|-----------------|------------|
+| ~11.4.2                              |  No              |  0.61     |
 
-> [!WARNING] The name of the imported repository remains unchanged.
+Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-```js
-import React from "react";
-import { View, Text } from "react-native";
-import NetInfo, { useNetInfo } from "@react-native-community/netinfo";
+First, you need to open the HarmonyOS project `harmony` in the project using DevEco Studio.
 
-const App = () => {
-  const [fetchInfo, setFetchInfo] = React.useState("");
-  const [refreshInfo, setRefreshInfo] = React.useState("");
-  const netInfo = useNetInfo();
+### 1. Overrides RN SDK
 
-  NetInfo.fetch().then((state) => {
-    setFetchInfo(JSON.stringify(state));
-  });
-  NetInfo.refresh().then((state) => {
-    setRefreshInfo(JSON.stringify(state));
-  });
+To make the project depend on the same version of the RN SDK, you need to add the overrides field in the `oh-package.json5` file in the project root directory, pointing to the RN SDK version that the project needs to use. The replaced version can be either a specific version number, a fuzzy version, or a local HAR package or source code directory.
 
-  return (
-    <View>
-      <Text>Type: {netInfo.type}</Text>
-      <Text>Is Connected? {netInfo.isConnected?.toString()}</Text>
-      <Text style={{ fontSize: 16, fontWeight: "600" }}>fetch():</Text>
-      <Text>{fetchInfo}</Text>
-      <Text style={{ fontSize: 16, fontWeight: "600" }}>refresh():</Text>
-      <Text>{refreshInfo}</Text>
-    </View>
-  );
-};
-export default App;
-```
-
-## 2. Link
-
-|                                      | Supported Autolink | Supported RN Version |
-|--------------------------------------|------------------|-----------|
-| ~11.5.0                              |  Yes             |  0.82     |
-| ~11.4.2                              |  No              |  0.77     |
-| ~11.1.1                              |  Yes             |  0.72     |
-| <= 11.1.0-0.0.8@deprecated           |  No              |  0.72     |
-
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
-
-<details>
-  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
-
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
-
-### 2.1 Overrides RN SDK
-
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
-
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+For the function of this field, please read the [official instructions](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
   "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm online version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // Pointing to the local har package path
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // Pointing to the source code path
   }
 }
 ```
 
-### 2.2. Introducing Native Code
+### 2. Import Native Code
 
-Currently, two methods are available:
+Currently, there are two methods:
 
-- Use the HAR file.
-- Directly link to the source code。
+1. Import through har package (this method will be abandoned after the IDE improves related functions, and this method is currently preferred);
+2. Directly link source code.
 
-Method 1 (recommended): Use the HAR file.
+Method 1: Import through har package
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+> [!TIP] The har package is located in the `harmony` folder under the third-party library installation path.
 
-Open `entry/oh-package.json5` file and add the following dependencies:
+Open `entry/oh-package.json5`, add the following dependencies
 
 ```json
 "dependencies": {
@@ -124,22 +74,22 @@ Open `entry/oh-package.json5` file and add the following dependencies:
   }
 ```
 
-Click the `sync` button in the upper right corner.
+Click the `sync` button in the upper right corner
 
-Alternatively, run the following instruction on the terminal:
+Or execute in the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Method 2: Directly link to the source code.
+Method 2: Directly link source code
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Instructions](/link-source-code.md)
 
-### 2.3. Configuring CMakeLists and Introducing RNCNetInfoPackage
+### 3. Configure CMakeLists and Introduce RNCNetInfoPackage
 
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
+Open `entry/src/main/cpp/CMakeLists.txt`, add:
 
 ```diff
 project(rnapp)
@@ -179,7 +129,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: manual_package_linking_2
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
+Open `entry/src/main/cpp/PackageProvider.cpp`, add:
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -198,13 +148,12 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4. Introducing NetInfoPackage to ArkTS
+### 4. Import NetInfoPackage on ArkTs Side
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+Open `entry/src/main/ets/RNPackagesFactory.ts`, add:
 
 ```diff
 ...
-
 + import {NetInfoPackage} from '@react-native-ohos/netinfo/ts';
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
@@ -214,125 +163,215 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-</details>
 
-### 2.5. Running
+### 5. Run
 
-Click the `sync` button in the upper right corner.
+Click the `sync` button in the upper right corner
 
-Alternatively, run the following instruction on the terminal:
+Or execute in the terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Then build and run the code.
+Then compile and run.
 
-## 3. Constraints
+## Constraints and Limitations
 
-### 3.1 Compatibility
+### Compatibility
 
-Verified in the following version:
+The content of this document is based on the following versions verified:
 
-1.RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200;ROM: 3.0.0.18;
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-2.RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK;IDE: DevEco Studio  6.0.0.868;ROM:6.0.0.112;
+## Usage Example
 
-3.RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+The following code demonstrates the basic usage scenarios of this library:
 
-## 4. Properties
+> [!WARNING] When importing, the library name is `@react-native-community/netinfo`.
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+```javascript
+import React from "react";
+import { View, Text } from "react-native";
+import NetInfo, { useNetInfo } from "@react-native-community/netinfo";
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+const App = () => {
+  const [fetchInfo, setFetchInfo] = React.useState("");
+  const [refreshInfo, setRefreshInfo] = React.useState("");
+  const netInfo = useNetInfo();
+
+  NetInfo.fetch().then((state) => {
+    setFetchInfo(JSON.stringify(state));
+  });
+  NetInfo.refresh().then((state) => {
+    setRefreshInfo(JSON.stringify(state));
+  });
+
+  return (
+    <View>
+      <Text>Type: {netInfo.type}</Text>
+      <Text>Is Connected? {netInfo.isConnected?.toString()}</Text>
+      <Text style={{ fontSize: 16, fontWeight: "600" }}>fetch():</Text>
+      <Text>{fetchInfo}</Text>
+      <Text style={{ fontSize: 16, fontWeight: "600" }}>refresh():</Text>
+      <Text>{refreshInfo}</Text>
+    </View>
+  );
+};
+export default App;
+```
+
+## Usage Instructions
+
+### Using netinfo static methods
+```javascript
+import NetInfo, { useNetInfo, useNetInfoInstance } from "@react-native-community/netinfo";
+
+export const NetInfoTest = () => {
+  const [InstanceState, setInstanceState] = React.useState({});
+
+  const netInfoInstance = useNetInfoInstance(false);
+  const getInstanceState = () => {
+    setInstanceState(netInfoInstance.netInfo)
+  }
+  const instanceRefrech = () => {
+    netInfoInstance.refresh()
+    setInstanceState(netInfoInstance.netInfo)
+  }
+
+  const [netInfoState, setNetInfoState] = React.useState({});
+  const fetch = async () => {
+    console.log('Got data!!!!!');
+    const fetchState = await NetInfo.fetch()
+    setNetInfoState(fetchState)
+  }
+  const refresh = async () => {
+    console.log('Data refreshed!!!!!');
+    const refreshState = await NetInfo.refresh();
+    setNetInfoState(refreshState)
+  }
+  const toListen = () => {
+    let listener = NetInfo.addEventListener((listenerState) => {
+      console.log('Listening to data update!!!!!');
+      setNetInfoState(listenerState)
+    });
+  }
+
+  const [netUseInfoState, setUseNetInfoState] = React.useState({});
+  let netInfo = useNetInfo();
+  const getUseNetInfo = () => {
+    setUseNetInfoState(netInfo);
+  }
+```
+
+## Interface Description
+
+> [!TIP] The "Platform" column indicates the platforms supported by this attribute in the original third-party library.
+
+> [!TIP] The "HarmonyOS Support" column indicates whether the HarmonyOS platform supports this attribute: yes means supported, no means not supported, and partially means partially supported. The usage method is consistent across platforms, and the effect corresponds to iOS or Android.
 
 #### NetInfoStateType
 
-| Name        | Description                                                | Type   | Required | Platform    | HarmonyOS Support |
-|-------------|------------------------------------------------------------|--------|----------|-------------|-------------------|
-| `none`      | No network connection is active                            | String | no       | iOS Android | yes               |
-| `unknown`   | The network state could not or has yet to be be determined | String | no       | iOS Android | yes               |
-| `cellular`  | Active network over cellular                               | String | no       | iOS Android | yes               |
-| `wifi`      | Active network over Wifi                                   | String | no       | iOS Android | yes               |
-| `bluetooth` | Active network over Bluetooth                              | String | no       | Android     | no                |
-| `ethernet`  | Active network over wired ethernet                         | String | no       | iOS Android | yes               |
-| `wimax`     | Active network over WiMax                                  | String | no       | Android     | no                |
-| `vpn`       | Active network over VPN                                    | String | no       | Android     | yes               |
-| `other`     | Active network over another type of network                | String | no       | iOS Android | yes               |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| none | String | no | iOS Android | yes | No valid network connection |
+| unknown | String | no | iOS Android | yes | Network status cannot be determined or not yet determined |
+| cellular | String | no | iOS Android | yes | Cellular data network |
+| wifi | String | no | iOS Android | yes | Wireless network Wi-Fi |
+| bluetooth | String | no | Android | no | Active network via Bluetooth |
+| ethernet | String | no | iOS Android | yes | Wired Ethernet |
+| wimax | String | no | Android | no | Worldwide Interoperability for Microwave Access (WiMax) |
+| vpn | String | no | Android | yes | Virtual Private Network (VPN) |
+| other | String | no | iOS Android | yes | Other networks |
 
 #### NetInfoCellularGeneration
 
-| Name   | Description                                                                                                       | Type   | Required | Platform    | HarmonyOS Support |
-|--------|-------------------------------------------------------------------------------------------------------------------|--------|----------|-------------|-------------------|
-| `null` | Either we are not currently connected to a cellular network or type could not be determined                       | String | no       | iOS Android | yes               |
-| `2g`   | Currently connected to a 2G cellular network. Includes CDMA, EDGE, GPRS, and IDEN type connections                | String | no       | iOS Android | yes               |
-| `3g`   | Currently connected to a 3G cellular network. Includes EHRPD, EVDO, HSPA, HSUPA, HSDPA, and UTMS type connections | String | no       | iOS Android | yes               |
-| `4g`   | Currently connected to a 4G cellular network. Includes HSPAP and LTE type connections                             | String | no       | iOS Android | yes               |
-| `5g`   | Currently connected to a 5G cellular network. Includes NRNSA (iOS only) and NR type connections                   | String | no       | iOS Android | yes               |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| null | String | no | iOS Android | yes | Not connected to cellular network or unable to determine type |
+| 2g | String | no | iOS Android | yes | Connected to 2G cellular network. Supports CDMA, EDGE, GPRS, and IDEN connection types |
+| 3g | String | no | iOS Android | yes | Connected to 3G cellular network. Includes EHRPD, EVDO, HSPA, HSUPA, HSDPA, and UTMS connection types |
+| 4g | String | no | iOS Android | yes | Connected to 4G cellular network. Includes HSPAP and LTE connection types |
+| 5g | String | no | iOS Android | yes | Connected to 5G cellular network. Includes NRNSA (iOS only) and NR connection types |
 
 #### NetInfoState
-
-| Name                  | Description                                                                                                                                                                                                                                                                                                                                                | Type             | Required | Platform    | HarmonyOS Support |
-|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|----------|-------------|-------------------|
-| `type`                | The type of the current connection.                                                                                                                                                                                                                                                                                                                        | NetInfoStateType | yes      | iOS Android | yes               |
-| `isConnected`         | If there is an active network connection.<br/>Defaults to null on most platforms for unknown networks.<br/>Note: Web browsers report network type unknown for many otherwise valid networks (https://caniuse.com/netinfo),<br/>so isConnected may be true or false and represent a real connection status even for unknown network types in certain cases. | boolean, null    | yes      | iOS Android | yes               |
-| `isInternetReachable` | If the internet is reachable with the currently active network connection.<br/>If unknown defaults to null                                                                                                                                                                                                                                                 | boolean, null    | yes      | iOS Android | yes               |
-| `isWifiEnabled`       | (Android only) Whether the device's WiFi is ON or OFF.                                                                                                                                                                                                                                                                                                     | boolean          | yes      | iOS Android | yes               |
-| `details`             | The value depends on the type value. See below.                                                                                                                                                                                                                                                                                                            | object           | yes      | iOS Android | yes               |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| type | NetInfoStateType | yes | iOS Android | yes | Current connection type |
+| isConnected<sup>11.4.2+</sup> | boolean, null | yes | iOS Android | yes | Whether there is an active network connection. For unknown networks, it defaults to null on most platforms.<br/>Note: Web browsers report many other valid network types as unknown (https://caniuse.com/netinfo),<br/>so isConnected may be true or false, and in some cases, it indicates the actual connection state even for unknown network types.<br/>> 11.1.0: Connected:isConnected:true; Disconnected:isConnected:false<br/>11.4.2: Whether connected or disconnected:isConnected:boolean |
+| isInternetReachable<sup>11.4.2+</sup> | boolean, null | yes | iOS Android | yes | Whether the current active network connection can access the Internet.<br/>If unknown, it defaults to null<br/>> 11.1.0: Connected:isConnected:true; Disconnected:isInternetReachable:false<br/>11.4.2: Whether connected or disconnected:isInternetReachable:boolean |
+| isWifiEnabled | boolean | yes | iOS Android | yes | (Android only) Whether the device's WiFi is on or off. |
+| details | object | yes | iOS Android | yes | This value depends on the type value. See below. |
 
 ### Details
 
-#### Type is wifi
+#### Type is wifi
 
-| Name                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                    | Type    | Required | Platform    | HarmonyOS Support |
-|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|----------|-------------|-------------------|
-| `isConnectionExpensive` | If the network connection is considered "expensive".<br/>This could be in either energy or monetary terms.                                                                                                                                                                                                                                                                                                                     | boolean | yes      | iOS Android | yes               |
-| `ssid`                  | The SSID of the network. <br/>May not be present, null, or an empty string if it cannot be determined. <br/>On iOS, your app must meet at least one of the following requirements and you must set the shouldFetchWiFiSSID configuration option or no attempt will be made to fetch the SSID. <br/>On Android, you need to have the ACCESS_FINE_LOCATION permission in your AndroidManifest.<br/>xml and accepted by the user. | string  | yes      | iOS Android | yes               |
-| `bssid`                 | The BSSID of the network. <br/>May not be present, null, or an empty string if it cannot be determined. <br/>On iOS, make sure your app meets at least one of the following requirements. <br/>On Android, you need to have the ACCESS_FINE_LOCATION permission in your AndroidManifest.<br/>xml and accepted by the user.                                                                                                     | string  | yes      | iOS Android | yes               |
-| `strength`              | An integer number from 0 to 100 for the signal strength. <br/>May not be present if the signal strength cannot be determined.                                                                                                                                                                                                                                                                                                  | number  | yes      | Android     | yes               |
-| `ipAddress`             | The external IP address. Can be in IPv4 or IPv6 format. <br/>May not be present if it cannot be determined.                                                                                                                                                                                                                                                                                                                    | string  | yes      | iOS Android | yes               |
-| `subnet`                | The subnet mask in IPv4 format. <br/>May not be present if it cannot be determined.                                                                                                                                                                                                                                                                                                                                            | string  | yes      | iOS Android | yes               |
-| `frequency`             | Network frequency. Example: For 2.4 GHz networks, the method will return 2457. <br/>May not be present if it cannot be determined.                                                                                                                                                                                                                                                                                             | number  | yes      | Android     | yes               |
-| `linkSpeed`             | The link speed in Mbps.                                                                                                                                                                                                                                                                                                                                                                                                        | number  | yes      | Android     | yes               |
-| `rxLinkSpeed`           | The current receive link speed in Mbps.                                                                                                                                                                                                                                                                                                                                                                                        | number  | yes      | Android     | yes               |
-| `txLinkSpeed`           | The current transmit link speed in Mbps.                                                                                                                                                                                                                                                                                                                                                                                       | number  | yes      | Android     | yes               |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| `isConnectionExpensive` | boolean | yes | iOS Android | yes | Whether the network connection is considered "expensive".<br/>This may involve power consumption or cost aspects. |
+| `ssid` | string | yes | iOS Android | yes | The service set identifier (SSID) of the network.<br/>If it cannot be determined, this parameter may not exist, be null, or be an empty string.<br/>On iOS, the app must meet at least one of the following requirements and set the shouldFetchWiFiSSID configuration option, otherwise it will not attempt to retrieve the SSID.<br/>On Android, you need to configure the ACCESS_FINE_LOCATION permission in AndroidManifest.xml and obtain user consent. |
+| `bssid` | string | yes | iOS Android | yes | The basic service set identifier (BSSID) of the network.<br/>If it cannot be determined, this parameter may not exist, be null, or be an empty string.<br/>On iOS, you need to ensure that the app meets at least one of the following requirements.<br/>On Android, you need to configure the ACCESS_FINE_LOCATION permission in AndroidManifest.xml and obtain user consent. |
+| `strength` | number | yes | Android | yes | An integer value representing signal strength, ranging from 0 to 100.<br/>If the signal strength cannot be determined, this parameter may not exist. |
+| `ipAddress` | string | yes | iOS Android | yes | External IP address, supporting IPv4 or IPv6 format.<br/>If it cannot be determined, this parameter may not exist. |
+| `subnet` | string | yes | iOS Android | yes | IPv4 format subnet mask.<br/>If it cannot be determined, this parameter may not exist. |
+| `frequency` | number | yes | Android | yes | Network frequency. For example: a 2.4GHz network will return 2457.<br/>If it cannot be determined, this parameter may not exist. |
+| `linkSpeed` | number | yes | Android | yes | Link speed, in megabits per second (Mbps). |
+| `rxLinkSpeed` | number | yes | Android | yes | Current receive link speed, in megabits per second (Mbps). |
+| `txLinkSpeed` | number | yes | Android | yes | Current transmit link speed, in megabits per second (Mbps). |
 
-#### Type is cellular
+#### Type is cellular
 
-| Name                    | Description                                                                                                           |           Type            | Required |  Platform   | HarmonyOS Support |
-|-------------------------|-----------------------------------------------------------------------------------------------------------------------|:-------------------------:|:--------:|:-----------:|:-----------------:|
-| `isConnectionExpensive` | If the network connection is considered "expensive". This could be in either energy or monetary terms.                |          boolean          |   yes    | iOS Android |        yes        |
-| `cellularGeneration`    | The generation of the cell network the user is connected to. This can give an indication of speed, but no guarantees. | NetInfoCellularGeneration |   yes    | iOS Android |        yes        |
-| `carrier`               | The network carrier name. May not be present or may be empty if none can be determined.                               |          string           |   yes    | iOS Android |        yes        |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| `isConnectionExpensive` | boolean | yes | iOS Android | yes | Whether the network connection is considered "expensive". This may involve power consumption or cost aspects. |
+| `cellularGeneration` | NetInfoCellularGeneration | yes | iOS Android | yes | The cellular network generation the user is connected to. This can be used to indicate network speed, but does not provide any guarantees. |
+| `carrier` | string | yes | iOS Android | yes | Network carrier name. If it cannot be determined, this parameter may not exist or be an empty string. |
 
-#### Type is bluetooth, ethernet, wimax, vpn, or other
+#### Type is bluetooth, ethernet, wimax, vpn, or other
 
-| Name                    | Description                                                                                                 |  Type   | Required |  Platform   | HarmonyOS Support |
-|-------------------------|-------------------------------------------------------------------------------------------------------------|:-------:|:--------:|:-----------:|:-----------------:|
-| `isConnectionExpensive` | If the network connection is considered "expensive". <br/>This could be in either energy or monetary terms. | boolean |   yes    | iOS Android |        yes        |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| `isConnectionExpensive` | boolean | yes | iOS Android | yes | Whether the network connection is considered "expensive". This may involve power consumption or cost aspects. |
 
 ## 5. Static Methods
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] The "Platform" column indicates the platforms supported by this attribute in the original third-party library.
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] The "HarmonyOS Support" column indicates whether the HarmonyOS platform supports this attribute: yes means supported, no means not supported, and partially means partially supported. The usage method is consistent across platforms, and the effect corresponds to iOS or Android.
 
-| Name                   | Description                                                                                                                                                                                                                                                                                                                                                                               |   Type   | Required |  Platform   | HarmonyOS Support |
-|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------:|:--------:|:-----------:|:-----------------:|
-| `fetch()`              | Returns a Promise that resolves to a NetInfoState object.                                                                                                                                                                                                                                                                                                                                 | function |   yes    | iOS Android |        yes        |
-| `refresh()`            | Updates NetInfo's internal state, then returns a Promise that resolves to a NetInfoState object. <br/>This is similar to fetch(), but really only useful on platforms that do not supply internet reachability natively. <br/>For example, you can use it to immediately re-run an internet reachability test if a network request fails unexpectedly.                                    | function |   yes    | iOS Android |        yes        |
-| `addEventListener()`   | Subscribe to connection information. <br/>The callback is called with a parameter of type NetInfoState whenever the connection state changes. <br/>Your listener will be called with the latest information soon after you subscribe and then with any subsequent changes afterwards. <br/>You should not assume that the listener is called in the same way across devices or platforms. | function |   yes    | iOS Android |        yes        |
-| `useNetInfo()`         | A React Hook which can be used to get access to the latest state from the global instance. <br/>It returns a hook with the NetInfoState type.                                                                                                                                                                                                                                             | function |   yes    | iOS Android |        yes        |
-| `useNetInfoInstance()` | A React Hook which can be used to create and manage an isolated instance of a network manager class. <br/>It returns a refresh function and the current NetInfoState.                                                                                                                                                                                                                     | function |   yes    | iOS Android |        yes        |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+| ---- | -------------- | -------- | -------- | ---------------------------- | ----------- |
+| `fetch()` | function | yes | iOS Android | yes | Returns a Promise that resolves to a NetInfoState object. |
+| `refresh()` | function | yes | iOS Android | yes | Updates NetInfo's internal state, then returns a Promise that resolves to a NetInfoState object.<br/>This method is similar to fetch(), but is only useful on platforms that do not natively provide network reachability detection. For example, if a network request unexpectedly fails, you can use this method to immediately re-run network reachability testing. |
+| `addEventListener()` | function | yes | iOS Android | yes | Subscribes to network connection information.<br/>Whenever the connection status changes, the callback function receives a NetInfoState-type parameter.<br/>Shortly after subscription, the listener receives the latest information, and will also receive notifications for subsequent status changes.<br/>Do not assume that the listener is called in the same way on different devices or platforms. |
+| `useNetInfo()` | function | yes | iOS Android | yes | A React Hook that can be used to obtain the latest state from the global instance.<br/>It returns a NetInfoState-type Hook. |
+| `useNetInfoInstance()` | function | yes | iOS Android | yes | A React Hook that can be used to create and manage independent instances of the network manager class.<br/>It returns a refresh function and the current NetInfoState object. |
 
-## 6. Known Issues
+## Legacy Issues
 
-- [ ] bluetooth接口属性未适配: [issue#14](https://github.com/react-native-oh-library/react-native-netinfo/issues/14)
-- [ ] wimax接口属性未适配: [issue#15](https://github.com/react-native-oh-library/react-native-netinfo/issues/15)
+## Other
 
-## 7. Others
+## Directory Structure
+```
+react-native-netinfo  # Project root directory
 
-## 8. License
+├── harmony              # HarmonyOS adaptation code
+│    └─ netinfo.har          # har package
+│    └─ netinfo                  # HarmonyOS adaptation core code
+│          └─ src/main/ets     
+│                   └─ NetInfoPackage  # Main functionality implementation
+├── src # Entrance file 
+│    └─ index.js  # Entrance file
+├── README.md  # Chinese installation and usage method
+│              
+```
 
-This project is licensed under [The MIT License (MIT)](https://github.com/react-native-netinfo/react-native-netinfo/blob/master/LICENSE).
+## Contributing Code
+
+If you encounter any problems during use, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/issues), and we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/pulls).
+
+## Open Source License
+
+This project is based on the [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-netinfo/blob/master/LICENSE), please feel free to enjoy and participate in open source.

@@ -1,24 +1,21 @@
 > 模板版本：v0.4.0
 
-<p align="center">
-  <h1 align="center"> @react-native-community/geolocation</code> </h1>
-</p>
+# <center> @react-native-community/geolocation</center>
 
 本项目基于 [@react-native-community/geolocation](https://github.com/michalchudziak/react-native-geolocation) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/geolocation` 版本所属关系如下：
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/geolocation | ~ 3.5.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.82.* | 是 | API12+ | 3.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) | 
-| @react-native-ohos/geolocation | ~ 3.4.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.77.* | 否 | API12+ | 3.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) |
-| @react-native-ohos/geolocation | ~ 3.1.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.72.* | 是 | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) |
-| @react-native-oh-tpl/react-native-geolocation | <= 3.1.0-0.0.7@deprecated    | [Github Releases](https://github.com/react-native-oh-library/react-native-geolocation/releases) | 0.72.* | 否 | API12+ | 3.1.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-geolocation) |
+| @react-native-ohos/geolocation | ~ 3.4.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/releases) | 0.61.* | 是 | API12+ | 3.4.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/geolocation) | 
 
-## 安装与使用
+## 简介
+
+react-native-geolocation 是用来获取设备地理位置的组件库。
+
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
 
 #### **npm**
 
@@ -32,50 +29,24 @@ npm install @react-native-ohos/geolocation
 yarn add @react-native-ohos/geolocation
 ```
 
-<!-- tabs:end -->
 
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```js
-import Geolocation from "@react-native-community/geolocation";
-import { Button } from "react-native";
-import React from 'react';
-
-export function GeolocationDemo(): JSX.Element {
-  const tap = () => {
-    Geolocation.setRNConfiguration({
-      skipPermissionRequests: true,
-      authorizationLevel: "auto",
-      enableBackgroundLocationUpdates: true,
-      locationProvider: "auto",
-    });
-    console.log("tap");
-  };
-
-  return <Button title='test' onPress={tap} />;
-}
-```
 
 ## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~3.5.0                              |  Yes              |  0.82     |
-| ~3.4.1                              |  No              |  0.77     |
-| ~3.1.1                              |  Yes             |  0.72     |
-| <= 3.1.0-0.0.7@deprecated            |  No              |  0.72     |
+|  ~ 3.4.1            |  否              |  0.61     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
-
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 1 Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `harmony/oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+
 
 ```json
 {
@@ -194,8 +165,6 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
-</details>
-
 ## 运行
 
 点击右上角的 `sync` 按钮
@@ -217,10 +186,8 @@ ohpm install
 
 在以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7;
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
 
 
 ### 权限要求
@@ -276,7 +243,35 @@ ohpm install
 }
 ```
 
-## 属性
+
+## 使用示例
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
+
+```js
+import Geolocation from "@react-native-community/geolocation";
+import { Button } from "react-native";
+import React from 'react';
+
+export function GeolocationDemo(): JSX.Element {
+  const tap = () => {
+    Geolocation.setRNConfiguration({
+      skipPermissionRequests: true,
+      authorizationLevel: "auto",
+      enableBackgroundLocationUpdates: true,
+      locationProvider: "auto",
+    });
+    console.log("tap");
+  };
+
+  return <Button title='test' onPress={tap} />;
+}
+```
+
+
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -288,13 +283,33 @@ ohpm install
 | requestAuthorization | 请求合适的位置权限                                                | function(success,error)                         | YES      | iOS Android | partially         | error: Only code and message are supported.                                                                                                                    |
 | getCurrentPosition   | 使用最新位置信息调用成功回调一次                                  | function(success(position),error(error),option) | NO       | iOS Android | partially         | In position, only altitudeAccuracy is not supported. In option, only timeout and maximumAge are supported. In error, only code and message are supported.      |
 | watchPosition        | 每当位置发生变化时调用成功回调。返回一个 watchId (数字)            | function(success(postion),error(error),option)  | NO       | iOS Android | partially         | In position, only altitudeAccuracy is not supported. In error, only code and message are supported. In option, only interval and distanceFilter are supported. |
-| clearWatch           | 通过 watchPosition() 返回的 ID 清除观察者                         | function(watchID)                               | NO       | iOS Android | yes               | watchID supports only the default value 0.                                                                                                                     |
+|clearWatch|	通过 watchPosition() 返回的 ID 清除观察者|	function(watchID)	|NO	|iOS Android	|yes	|watchID supports only the default value 0.|
 
 ## 遗留问题
 
 - [ ] @react-native-oh-tpl/geolocation 部分属性未完全实现 HarmonyOS 化，maximumAge 延时问题: [issue#6](https://github.com/react-native-oh-library/react-native-geolocation/issues/6)
 
 ## 其他
+
+## 目录结构
+````
+/react-native-geolocation  # 项目根目录
+├── harmony              # 鸿蒙适配代码
+│    └─ geolocation.har          # har包
+│    └─ geolocation                  # 鸿蒙适配核心代码
+│          └─ src/main/ets
+│              └─ CRNCGeolocationTurboModule.ts  # 主要功能实现
+│              └─ LocationManager.ts  # 工具封装
+│          └─ src/main/cpp  # C++ 原生代码
+│              └─ RNCGeolocationTurboModule.cpp  # 胶水代码
+├── README_zh.md           # 中文安装使用方法
+├── README_en.md           # 英文安装使用方法
+├── package.json  # 包配置
+````
+
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-geolocation/pulls) 。
 
 ## 开源协议
 

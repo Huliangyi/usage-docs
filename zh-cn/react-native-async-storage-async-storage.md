@@ -1,137 +1,50 @@
 > 模板版本：v0.4.0
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-async-storage/async-storage</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/react-native-async-storage/async-storage">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-async-storage/async-storage/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-async-storage/async-storage</center>
 
 本项目基于 [@react-native-async-storage/async-storage](https://github.com/react-native-async-storage/async-storage) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/async-storage`，具体版本所属关系如下：
 
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/async-storage | ~2.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.82.* | 是 | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
-| @react-native-ohos/async-storage | ~2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.77.* | 否 | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
-| @react-native-ohos/async-storage | ~1.21.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.72.* | 是 | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/1.21.1) | 
-| @react-native-oh-tpl/async-storage | <= 1.21.0-0.2.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/async-storage/releases) | 0.72.* | 否 | API12+ | 1.21.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/async-storage) | 
+| @react-native-ohos/async-storage | ~ 2.2.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) | 0.61.* | 否 | API12+ | 2.2.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/async-storage/v/2.2.1) | 
 
-## 安装与使用
+## 简介
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-ohos/async-storage Releases](https://gitcode.com/openharmony-sig/rntpc_async-storage/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+react-native-async-storage/async-storage 是一个异步持久化键值存储系统。
+
+## 下载安装
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/async-storage
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/async-storage
 ```
 
-<!-- tabs:end -->
-
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```js
-import AsyncStorage from "@react-native-async-storage/async-storage";
-
-// Storing data
-const storeData = async (value) => {
-  try {
-    await AsyncStorage.setItem("my-key", value);
-  } catch (e) {
-    // saving error
-  }
-};
-
-// Reading data
-const getData = async () => {
-  try {
-    const value = await AsyncStorage.getItem("my-key");
-    if (value !== null) {
-      // value previously stored
-    }
-  } catch (e) {
-    // error reading value
-  }
-};
-```
-下面的代码展示了这个库的Hooks使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```js
-import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
-import { useAsyncStorage } from "@react-native-async-storage/async-storage";
-
-export default function App() {
-  const [value, setValue] = useState("value");
-  const { getItem, setItem } = useAsyncStorage("@storage_key");
-
-  const readItemFromStorage = async () => {
-    const item = await getItem();
-    setValue(item === null ? '' : item);
-  };
-
-  const writeItemToStorage = async (newValue: any) => {
-    await setItem(newValue);
-    setValue(newValue);
-  };
-
-  useEffect(() => {
-    readItemFromStorage();
-  }, []);
-
-  return (
-    <View style={{ margin: 40 }}>
-      <Text>Current value: {value}</Text>
-      <TouchableOpacity
-        onPress={() =>
-          writeItemToStorage(Math.random().toString(36).substr(2, 5))
-        }
-      >
-        <Text>Update value</Text>
-      </TouchableOpacity>
-    </View>
-  );
-}
-```
-
 ## Link
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|------------------|-----------|
-| ~2.3.0                               |  Yes             |  0.82     |
-| ~2.2.1                               |  No              |  0.77     |
-| ~1.21.1                              |  Yes             |  0.72     |
-| <= 1.21.0-0.2.2@deprecated           |  No              |  0.72     |
+| ~ 2.2.1                               |  否              |  0.61     |
 
 
-Version >= @react-native-ohos/async-storage@1.21.1，已支持 Autolink，无需手动配置，目前支持72和82框架。
-Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+### 1. Overrides RN SDK
+
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
@@ -146,8 +59,8 @@ Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated 暂不支�
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -165,7 +78,7 @@ Version <= @react-native-oh-tpl/async-storage@1.21.0-0.2.2@deprecated 暂不支�
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -250,7 +163,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 ```
 
-### 5.运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
@@ -263,16 +176,83 @@ ohpm install
 
 然后编译、运行即可。
 
-## 兼容性
+## 3. 约束与限制
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+### 3.1.兼容性
 
 本文档内容基于以下版本验证通过过：   
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+### 3.2. 权限要求
 
-1. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-2. RNOH：0.77.18; SDK：HarmonyOS 5.1.1 Release; IDE: DevEco Studio 5.1.1.830; ROM：NEXT 5.1.0.150;
-3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
-## API
+## 使用示例
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名不变。
+```javascript
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+// Storing data
+const storeData = async (value) => {
+  try {
+    await AsyncStorage.setItem("my-key", value);
+  } catch (e) {
+    // saving error
+  }
+};
+
+// Reading data
+const getData = async () => {
+  try {
+    const value = await AsyncStorage.getItem("my-key");
+    if (value !== null) {
+      // value previously stored
+    }
+  } catch (e) {
+    // error reading value
+  }
+};
+```
+## 使用说明
+### Hooks使用
+```javascript
+import React, { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity } from "react-native";
+import { useAsyncStorage } from "@react-native-async-storage/async-storage";
+
+export default function App() {
+  const [value, setValue] = useState("value");
+  const { getItem, setItem } = useAsyncStorage("@storage_key");
+
+  const readItemFromStorage = async () => {
+    const item = await getItem();
+    setValue(item === null ? '' : item);
+  };
+
+  const writeItemToStorage = async (newValue: any) => {
+    await setItem(newValue);
+    setValue(newValue);
+  };
+
+  useEffect(() => {
+    readItemFromStorage();
+  }, []);
+
+  return (
+    <View style={{ margin: 40 }}>
+      <Text>Current value: {value}</Text>
+      <TouchableOpacity
+        onPress={() =>
+          writeItemToStorage(Math.random().toString(36).substr(2, 5))
+        }
+      >
+        <Text>Update value</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+```
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -294,9 +274,30 @@ ohpm install
 
 ## 遗留问题
 
-- [ ] Harmony 的 taskpool 支持类型有限，无法用 taskpool 实现，仅用简单的线程锁替代,无法设置指定的存储大小: [issue#8](https://github.com/react-native-oh-library/async-storage/issues/8)
 
 ## 其他
+
+## 目录结构
+````
+/async-storage  # 项目根目录
+├── harmony              # 鸿蒙适配代码
+│    └─ async-storage.har          # har包
+│    └─ async-storage                  # 鸿蒙适配核心代码
+│          └─ src/main/ets
+│              └─ AsyncStorageTurboModule.ts  # 主要功能实现
+│              └─ AsyncLocker.ts  # 类型定义
+│          └─ src/main/cpp  # C++ 原生代码
+│              └─ AsyncStoragePackage.h  # 接口实现
+├── src            # RN代码
+│    └─ index.tsx  # 入口文件
+│    └─ AsyncStorage.js  # js层接口调用
+├── README.md           # 英文安装使用方法
+├── package.json  # 包配置
+````
+
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_async-storage/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_async-storage/pulls) 。
 
 ## 开源协议
 
