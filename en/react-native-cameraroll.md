@@ -71,7 +71,8 @@ export default function App() {
 
 Version >= @react-native-ohos/camera-roll@7.8.4 now supports Autolink without requiring manual configuration, currently only supports 72 frameworks.
 Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
+<details>
+  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
 Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
 
 ### 2.1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
@@ -191,6 +192,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   ];
 }
 ```
+</details>
 
 ### 2.5.Running
 
