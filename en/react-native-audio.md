@@ -328,7 +328,7 @@ This document is verified based on the following versions:
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 4. APIs
+## 4. Event Callbacks
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -336,18 +336,35 @@ This document is verified based on the following versions:
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| requestAuthorization | Request microphone permission | function  | no | Android/IOS | yes |
-| checkAuthorizationStatus | Check authorization status | function | no | Android/IOS | yes |
-| prepareRecordingAtPath | Initialize recording instance parameters | function | no | Android/IOS | yes |
-| startRecording | Start recording | function | no | Android/IOS | yes |
-| pauseRecording | Pause recording | function | no | Android/IOS | yes |
-| resumeRecording | Resume recording | function | no | Android/IOS | yes |
-| stopRecording | Stop recording | function | no | Android/IOS | yes |
+| onProgress | Recording progress callback function. Receives { currentTime: number }. | function | no | Android/iOS | yes |
+| onFinished | Recording completion callback function. Receives { base64 (available only when IncludeBase64 is true; otherwise undefined), duration, status, audioFileURL, audioFileSize }. | function | no | Android/iOS | yes |
 
-## 5. Known Issues
+Note: After a 200ms delay, stopRecording automatically:
+(1) removes the native event subscriptions (DeviceEventEmitter listeners);
+(2) clears the onProgress and onFinished callback references.
+Before starting a new recording session, you must call prepareRecordingAtPath (to re-subscribe to native events) and reassign these callbacks.
 
-## 6. Others
+## 5. APIs
 
-## 7. License
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| requestAuthorization | Request microphone permission | function  | no | Android/iOS | yes |
+| checkAuthorizationStatus | Check authorization status | function | no | Android/iOS | yes |
+| prepareRecordingAtPath | Initialize recording instance parameters | function | no | Android/iOS | yes |
+| startRecording | Start recording | function | no | Android/iOS | yes |
+| pauseRecording | Pause recording | function | no | Android/iOS | yes |
+| resumeRecording | Resume recording | function | no | Android/iOS | yes |
+| stopRecording | Stop recording | function | no | Android/iOS | yes |
+| removeListeners | Removes the recording progress and recording finished event subscriptions. After a 200ms delay, stopRecording automatically: (1) removes the native event subscriptions by calling removeListeners; and (2) clears the onProgress and onFinished callback references by calling clearCallback. Developers typically do not need to invoke this method manually. | function | no | Android/iOS | yes |
+
+## 6. Known Issues
+
+## 7. Others
+
+## 8. License
 
 This project is licensed under [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/blob/master/LICENSE).
