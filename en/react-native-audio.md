@@ -328,7 +328,18 @@ This document is verified based on the following versions:
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 4. APIs
+## 4. Event Callbacks
+
+> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+
+> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| onProgress | Recording progress callback function, receives { currentTime: number } | function | no | Android/IOS | yes |
+| onFinished | Recording finished callback function, receives { base64(only available when IncludeBase64 is true), duration, status, audioFileURL, audioFileSize } | function | no | Android/IOS | yes |
+
+## 5. APIs
 
 > [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
@@ -343,11 +354,12 @@ This document is verified based on the following versions:
 | pauseRecording | Pause recording | function | no | Android/IOS | yes |
 | resumeRecording | Resume recording | function | no | Android/IOS | yes |
 | stopRecording | Stop recording | function | no | Android/IOS | yes |
+| removeListeners | Removes the recording progress and recording finished event subscriptions, and unregisters the native-to-JS event bridge listeners. stopRecording automatically calls removeListeners after a 200ms delay, so developers typically do not need to invoke it manually unless they need to clean up listeners before the recording process completes. | function | no | Android/IOS | yes |
 
-## 5. Known Issues
+## 6. Known Issues
 
-## 6. Others
+## 7. Others
 
-## 7. License
+## 8. License
 
 This project is licensed under [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/blob/master/LICENSE).
