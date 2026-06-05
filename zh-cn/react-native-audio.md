@@ -330,7 +330,18 @@ ohpm install
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 4. API
+## 4. 事件回调
+
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| ---- | ----------- | ---- | -------- | -------- | ------------------ |
+| onProgress | 录音进度回调函数，接收 { currentTime: number } | function | no | Android/IOS | yes |
+| onFinished | 录音完成回调函数，接收 { base64, duration, status, audioFileURL, audioFileSize } | function | no | Android/IOS | yes |
+
+## 5. API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
@@ -345,11 +356,14 @@ ohpm install
 | pauseRecording | 暂停录音 | function | no | Android/IOS | yes |
 | resumeRecording | 恢复录音 | function | no | Android/IOS | yes |
 | stopRecording | 停止录音 | function | no | Android/IOS | yes |
+| removeListeners | 移除录音进度和录音完成的事件订阅，移除原生事件到JS的桥接订阅，stopRecording会自动调用removeListeners，开发者通常无需手动调用，除非需要在录音过程中提前清理 | function | no | Android/IOS | yes |
+| clearCallback | 清除onProgress和onFinished回调函数，清除JS层回调引用，stopRecording会自动调用clearCallback，开发者通常无需手动调用，除非需要在录音过程中提前清理 | function | no | HarmonyOS | yes |
+| getAllPath | 获取存储路径，返回PathMap对象，包含{ FilesDirectoryPath: string, CacheDirectoryPath: string, TempsDirectoryPath: string }三个路径属性 | function | no | HarmonyOS | yes |
 
-## 5. 遗留问题
+## 6. 遗留问题
 
-## 6. 其他
+## 7. 其他
 
-## 7. 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-audio/blob/master/LICENSE) ，请自由地享受和参与开源。
