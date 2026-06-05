@@ -309,6 +309,8 @@ Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
+> [!TIP] To use this library correctly, the phone's API version must be >=19.
+
 Verified in the following versions.
 
 1. RNOH: 0.72.79; SDK: HarmonyOS 5.1.1 Release SDK; IDE: DevEco Studio 5.1.1 Release; ROM: 5.0.1.120;
