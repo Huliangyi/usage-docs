@@ -15,6 +15,8 @@ toolbar-android provides a top toolbar component with a title, navigation icons,
 
 ## Download and Installation
 
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
+
 Enter the project directory and enter the following command:
 
 **npm**
