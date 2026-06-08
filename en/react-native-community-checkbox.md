@@ -13,6 +13,9 @@ This project is based on [react-native-checkbox](https://github.com/react-native
 react-native-checkbox is a powerful media compression library, similar to WhatsApp's compression method, supporting automatic/manual compression, background upload, and file download.
 
 ## Installation and Usage
+
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
+
 Go to the project directory and execute the following instruction:
 
 **npm**

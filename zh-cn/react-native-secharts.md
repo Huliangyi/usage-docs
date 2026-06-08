@@ -8,6 +8,8 @@ react-native-secharts 基于 WebView 封装ECharts 4的React Native图表组件�
 
 ## 下载安装
 
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
+
 进入到工程目录并输入以下命令：
 
 **npm**
@@ -17,7 +19,6 @@ npm install react-native-secharts@1.7.0
 ```
 
 **yarn**
-
 
 ```bash
 yarn add react-native-secharts@1.7.0
