@@ -206,14 +206,14 @@ FileSelector
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | :--- | ----------- | ---- | -------- | -------- | ------------------ |
-| filter | Filter to sort the files | string | no | All | yes |
-| path | Path of directory | string | no | All | yes |
-| onDone | Function called when file is selected | func | no | All | yes |
-| onCancel | Function called when file selector is closed without selecting any file | func | no | All | yes |
-| title | Title on the toolbar | string | no | Android iOS | no |
-| closeMenu | Color of tint | string | no | Android iOS | no |
-| hiddenFiles | If true it shows hidden files as well | bool | no | Android | no |
-| filterDirectories | Filter should be applied on directories or not | bool | no | Android | no |
+| filter | 用于排序文件的过滤器 | string | no | All | yes |
+| path | 目录路径 | string | no | All | yes |
+| onDone | 选择文件时调用的函数 | func | no | All | yes |
+| onCancel | 关闭文件选择器但未选择任何文件时调用的函数 | func | no | All | yes |
+| title | 工具栏标题 | string | no | Android iOS | no |
+| closeMenu | 着色颜色 | string | no | Android iOS | no |
+| hiddenFiles | 如果为 true，也会显示隐藏文件 | bool | no | Android | no |
+| filterDirectories | 是否对目录应用过滤器 | bool | no | Android | no |
 
 ## 5. API
 
@@ -223,7 +223,7 @@ FileSelector
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| Show | present a fileselector  | function  | no | All      | yes |
+| Show | 展示一个文件选择器  | function  | no | All      | yes |
 
  Show
 
@@ -233,14 +233,14 @@ Show(filter?: string, path?: string, onDone?: func, onCancel?: func, title?: str
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | :--- | ----------- | ---- | -------- | -------- | ------------------ |
-| filter | Filter to sort the files | string | no | All | yes |
-| path | Path of directory | string | no | All | yes |
-| onDone | Function called when file is selected | func | no | All | yes |
-| onCancel | Function called when file selector is closed without selecting any file | func | no | All | yes |
-| title | Title on the toolbar | string | no | Android iOS | no |
-| closeMenu | Color of tint | string | no | Android iOS | no |
-| hiddenFiles | If true it shows hidden files as well | bool | no | Android | no |
-| filterDirectories | Filter should be applied on directories or not | bool | no | Android | no |
+| filter | 用于排序文件的过滤器 | string | no | All | yes |
+| path | 目录路径 | string | no | All | yes |
+| onDone | 选择文件时调用的函数 | func | no | All | yes |
+| onCancel | 关闭文件选择器但未选择任何文件时调用的函数 | func | no | All | yes |
+| title | 工具栏标题 | string | no | Android iOS | no |
+| closeMenu | 着色颜色 | string | no | Android iOS | no |
+| hiddenFiles | 如果为 true，也会显示隐藏文件 | bool | no | Android | no |
+| filterDirectories | 是否对目录应用过滤器 | bool | no | Android | no |
 
 ## 6. 遗留问题
 
