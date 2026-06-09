@@ -397,14 +397,13 @@ export function UDPTest() {
 ## 目录结构
 ````
 /react-native-udp  # 项目根目录
-├── example  # 示例工程
+├── example  # 示例项目
 ├── harmony              # 鸿蒙适配代码
-│    └─ svg.har          # har包
-│    └─ svg                  # 鸿蒙适配核心代码
-│          └─ index.ets    # 鸿蒙适配代码入口    
-├── index.js  # 入口文件 
-├── README.md  # 中文安装使用方法
-├── README_en.md  # 英文安装使用方法                   
+│   ├── react_native_udp.har          # har包
+│   ├── react_native_udp                  # 鸿蒙适配核心代码
+│         ├── index.ets    # 鸿蒙适配代码入口
+├── index.js  # 入口文件
+├── README.md  # 中文安装使用方法                
 ````
 
 ## 贡献代码

@@ -397,12 +397,11 @@ export function UDPTest() {
 /react-native-udp  # Project root directory
 ├── example  # Example project
 ├── harmony              # HarmonyOS adaptation code
-│    └─ svg.har          # har package
-│    └─ svg                  # HarmonyOS adaptation core code
-│          └─ index.ets    # HarmonyOS adaptation code entry point    
+│   ├── react_native_udp.har          # har package
+│   ├── react_native_udp                  # HarmonyOS adaptation core code
+│         ├── index.ets    # HarmonyOS adaptation code entry point  
 ├── index.js  # Entry file 
-├── README.md  # Chinese installation and usage method
-├── README_en.md  # English installation and usage method                   
+├── README.md  # Installation and usage method             
 ````
 
 ## Code Contribution
