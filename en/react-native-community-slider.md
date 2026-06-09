@@ -1,57 +1,212 @@
-> Template version: v0.2.2
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-community/slider</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/callstack/react-native-slider">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20windows%20|%20web|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/callstack/react-native-slider/blob/main/LICENSE.md">
-        <img src="https://img.shields.io/npm/l/@react-native-community/slider.svg" alt="License" />
-    </a>
-</p>
+# <center>@react-native-community/slider</center>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/react-native-slider)
+This project is based on [react-native-slider](https://github.com/callstack/react-native-slider).
+
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compiled API Version | Community Baseline Version | npm Address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/slider | ~ 5.0.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases) | 0.61.* | No | API12+ | 5.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/slider ) |
+
+## Introduction
+
+React native slider is a slider component that allows users to select within a numerical range by dragging and dropping.
 
 ## Installation and Usage
 
-Please refer to the Releases page of the third-party library for the corresponding version information
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
-| Third-party Library Version | Release Information       | Supported RN Version |
-|-----------------------------| ------------------------------------------------------------ | ---------- |
-| <= 4.4.3-0.3.4@deprecated   | [@react-native-oh-tpl/slider Releases(deprecated)](https://github.com/react-native-oh-library/react-native-slider/releases) | 0.72       |
-| 4.4.4                       | [@react-native-ohos/slider Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases) | 0.72       |
-| 5.0.1                       | [@react-native-ohos/slider Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases) | 0.77       |
-| 5.1.2                     | [@react-native-ohos/slider Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases)               | 0.82       |
+Go to the project directory and enter the following command:
 
-For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
-
-Go to the project directory and execute the following instruction:
-
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/slider
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/slider
 ```
 
-<!-- tabs:end -->
+## Link
 
-The following code shows the basic use scenario of the repository:
+|                                      | Supports Autolink | RN Framework Version |
+|--------------------------------------|-------------------|----------------------|
+| ~ 5.0.1                              |  No             |  0.61     |
 
-> [!WARNING] The name of the imported repository remains unchanged.
+Projects using AutoLink need to configure according to this document. Autolink framework guidance document: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-> [!TIP] When using the thumbImage attribute, please ensure that the imported image path is correct. You can check whether the image has been packaged into the static resource directory under the path harmony/entry/src/main/resources/rawfile/assets. If it does not exist, the file directory where the image is placed is incorrect.
+First, you need to use DevEco Studio to open the HarmonyOS project `harmony` in the project.
 
-```js
+### 1. Overrides RN SDK
+
+To make the project depend on the same version of RN SDK, you need to add the overrides field in the `oh-package.json5` file in the project root directory, pointing to the RN SDK version that the project needs to use. The replacement version can be a specific version number, a fuzzy version, or a local HAR package or source code directory.
+
+For more information about this field, please refer to the [official explanation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides)
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm online version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // Points to the local har package path
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // Points to the source code path
+  }
+}
+```
+
+### 2. Import Native Code
+
+Currently, there are two methods:
+
+- Import through har package;
+- Directly link source code.
+
+Method 1: Import through har package (Recommended)
+
+> [!TIP] The har package is located in the `harmony` folder under the third-party library installation path.
+
+Open `entry/oh-package.json5` and add the following dependencies
+
+```json
+"dependencies": {
+    "@react-native-ohos/slider": "file:../../node_modules/@react-native-ohos/slider/harmony/slider.har"
+  }
+```
+
+Click the `sync` button in the upper right corner
+
+Or execute in the command line terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method 2: Directly link source code
+
+> [!TIP] If you need to use direct source code linking, please refer to the [Direct Source Code Linking Explanation](/link-source-code.md)
+
+### 3. Configure CMakeLists and Import SliderPackge
+
+Open `entry/src/main/cpp/CMakeLists.txt` and add:
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/slider/src/main/cpp" ./slider)
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
+add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2  
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_slider)
+# RNOH_END: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp` and add:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "SliderPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<SliderPackage>(ctx)
+    };
+}
+```
+
+### 4. Import slider component on ArkTs side
+
+Find the **function buildCustomComponent()**, generally located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add:
+
+```diff
+  ...
++ import { RNCSlider, SLIDER_TYPE } from "@react-native-ohos/slider"
+
+@Builder
+export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
+  ...
++ if (ctx.componentName === SLIDER_TYPE) {
++   RNCSlider({
++     ctx: ctx.rnComponentContext,
++     tag: ctx.tag,
++   })
++ }
+ ...
+}
+```
+
+> [!TIP] This library uses a mixed solution, so you need to add the component name.
+
+In `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, find the constant `arkTsComponentNames` and add the component name to its array
+
+```diff
+const arkTsComponentNames: Array<string> = [
+  SampleView.NAME,
+  GeneratedSampleView.NAME,
+  PropsDisplayer.NAME,
++ SLIDER_TYPE
+  ];
+```
+
+## Running
+
+Click the `sync` button in the upper right corner
+
+Or execute in the command line terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then compile and run.
+
+## Constraints and Limitations
+
+### Compatibility
+
+The content of this document is verified based on the following versions:
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenarios of this library:
+
+> [!WARNING] When using, the imported library name remains unchanged.
+
+```javascript
 import Slider from "@react-native-community/slider"
 import { View } from 'react-native'
 
@@ -70,233 +225,79 @@ export default function SliderExample() {
 };
 ```
 
-## Link
+### Slider Component Properties
 
-|                                      | Is supported autolink  | Supported RN Version |
-|--------------------------------------|-----------------------|----------------------|
-| ~5.1.2                              |  No              |  0.82     |
-| ~5.0.1                              |  No              |  0.77     |
-| ~4.4.4                               |  Yes             |  0.72     |
-| <= 4.4.3-0.3.4@deprecated            |  No              |  0.72     |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
-
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
-
-### 1. Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
-
-```json
-{
-  ...
-  "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
-  }
-}
-
-```
-
-### 2. Introducing Native Code
-
-Currently, two methods are available:
-
-Method 1 (recommended): Use the HAR file.
-
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
-
-Open `entry/oh-package.json5` file and add the following dependencies:
-
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
-    "@react-native-ohos/slider": "file:../../node_modules/@react-native-ohos/slider/harmony/slider.har"
-  }
-```
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Directly link to the source code.
-
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
-
-### 3. Configuring CMakeLists and Introducing SliderPackge
-
-> If you are using version <= 4.4.3-0.3.4, please skip this chapter.
-
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: add_package_subdirectories
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/slider/src/main/cpp" ./slider)
-# RNOH_END: add_package_subdirectories
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: link_packages
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_slider)
-# RNOH_END: link_packages
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "SliderPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<SliderPackage>(ctx)
-    };
-}
-```
-
-### 4.Introducing slider Component to ArkTS
-
-Find `function buildCustomRNComponent()`, which is usually located in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets`, and add the following code:
-
-```diff
-  ...
-+ import { RNCSlider, SLIDER_TYPE } from "@react-native-ohos/slider"
-
-@Builder
-export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
-  ...
-+ if (ctx.componentName === SLIDER_TYPE) {
-+   RNCSlider({
-+     ctx: ctx.rnComponentContext,
-+     tag: ctx.tag,
-+   })
-+ }
- ...
-}
-...
-```
-
-> [!TIP] If the repository uses a mixed solution, the component name needs to be added.
-
-Find the constant `arkTsComponentNames` in `entry/src/main/ets/pages/index.ets` or `entry/src/main/ets/rn/LoadBundle.ets` and add the component name to the array.
-
-```diff
-const arkTsComponentNames: Array<string> = [
-  SampleView.NAME,
-  GeneratedSampleView.NAME,
-  PropsDisplayer.NAME,
-+ SLIDER_TYPE
-  ];
-```
-</details>
-
-## Running
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Then build and run the code.
-
-## Constraints
-
-### Compatibility
-
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
-
-Verified successfully in the following versions:
-
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
-
-## Properties
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name   | Description       | Type     | Required | Platform     | HarmonyOS Support |
+| Name | Parameter Type | Required | Platform | HarmonyOS Platform Support | Description |
 | ----------------------- | ------------------------ | -------------------------------------------- | ---- | ------------ | ----------------- |
-| `style`         | Used to style and layout the `Slider`. See `StyleSheet.js` and `ViewStylePropTypes.js` for more info.    | View.style  | No   | All      | yes       |
-| `disabled`      | If true the user won't be able to move the slider.<br/>Default value is false. | bool    | No   | All      | yes       |
-| `maximumValue`      | Initial maximum value of the slider.<br/>Default value is 1.                      | number      | No   | All      | yes       |
-| `minimumTrackTintColor` | The color used for the track to the left of the button.<br/>Overrides the default blue gradient image on iOS.  | [color](https://reactnative.dev/docs/colors) | No   | All      | yes       |
-| `minimumValue`      | Initial minimum value of the slider.<br/>Default value is 0.       | number      | No   | All      | yes       |
-| `lowerLimit`        | Slide lower limit. The user won't be able to slide below this limit.              | number      | No   | Android, iOS | yes      |
-| `upperLimit`        | Slide upper limit. The user won't be able to slide above this limit.              | number      | No   | Android, iOS | yes        |
-| `onSlidingStart`    | Callback that is called when the user picks up the slider.<br/>The initial value is passed as an argument to the callback handler.       | function    | No   | All      | yes       |
-| `onSlidingComplete`     | Callback that is called when the user releases the slider, regardless if the value has changed.<br/>The current value is passed as an argument to the callback handler.    | function    | No   | All      | yes       |
-| `onValueChange`     | Callback continuously called while the user is dragging the slider.| function    | No   | All      | yes       |
-| `step`          | Step value of the slider. The value should be between 0 and (maximumValue - minimumValue). Default value is 0.<br/>On Windows OS the default value is 1% of slider's range (from `minimumValue` to `maximumValue`).       | number      | No   | All      | yes       |
-| `maximumTrackTintColor` | The color used for the track to the right of the button.<br/>Overrides the default gray gradient image on iOS.        | [color](https://reactnative.dev/docs/colors) | No   | All      | yes       |
-| `value`         | Write-only property representing the value of the slider. Can be used to programmatically control the position of the thumb. Entered once at the beginning still acts as an initial value. Changing the value programmatically does not trigger any event.<br/>The value should be between minimumValue and maximumValue, which default to 0 and 1 respectively. Default value is 0.<br/>_This is not a controlled component_, you don't need to update the value during dragging. | number      | No   | All      | yes       |
-| `tapToSeek`         | Permits tapping on the slider track to set the thumb position.<br/>Defaults to false on iOS. No effect on Android or Windows.       | bool    | No   | iOS      | no        |
-| `inverted`      | Reverses the direction of the slider.<br/>Default value is false.  | bool    | No   | All      | yes       |
-| `vertical`      | Changes the orientation of the slider to vertical, if set to `true`.<br/>Default value is false.   | bool    | No   | Windows      | yes       |
-| `thumbTintColor`    | Color of the foreground switch grip.<br/>**NOTE:** This prop will override the `thumbImage` prop set, meaning that if both `thumbImage` and `thumbTintColor` will be set, image used for the thumb may not be displayed correctly!| [color](https://reactnative.dev/docs/colors) | No   | Android      | yes       |
-| `maximumTrackImage`     | Assigns a maximum track image. Only static images are supported. The leftmost pixel of the image will be stretched to fill the track.              | Image<br/>.propTypes<br/>.source         | No   | iOS      | no        |
-| `minimumTrackImage`     | Assigns a minimum track image. Only static images are supported. The rightmost pixel of the image will be stretched to fill the track.             | Image<br/>.propTypes<br/>.source         | No   | iOS      | no        |
-| `thumbImage`        | Sets an image for the thumb. Only static images are supported. Needs to be a URI of a local or network image; base64-encoded SVG is not supported.     | Image<br/>.propTypes<br/>.source         | No   | All      | yes       |
-| `trackImage`        | Assigns a single image for the track. Only static images are supported. The center pixel of the image will be stretched to fill the track.         | Image<br/>.propTypes<br/>.source         | No   | iOS      | no        |
-| `ref`           | Reference object. | MutableRefObject                     | No   | web      | no        |
-| `View`          | [Inherited `View` props...](https://github.com/facebook/react-native-website/blob/master/docs/view.md#props)      |         |      |      |  |
-| `StepMarker`<sup>5.0.1+</sup> | Component to be rendered for each step on the track,<br/> with the possibility to change the styling, when thumb is at that given step. | FC\<MarkerProps\> | No | iOS, Android, Windows | yes |
-| `renderStepNumber`<sup>5.0.1+</sup> | Turns on the displaying of numbers of steps.<br/>Numbers of steps are displayed under the track. | bool | No | iOS, Android, Windows | yes |
+| `style`         |  View.style  | No   | All | Yes       | Used to set the style and layout of `Slider`. See `StyleSheet.js` and `ViewStylePropTypes.js`.    |
+| `disabled`      |  bool    | No   | All | Yes     | If true, the user cannot move the slider.<br/>Default value is false. |
+| `maximumValue`      |  number      | No   | All | Yes       | Initial maximum value of the slider.<br/>Default value is 1.                      |
+| `minimumTrackTintColor` |  [color](https://reactnative.dev/docs/colors) | No   | All | Yes       | Color of the track to the left of the slider button.<br/>On iOS, it overrides the default blue gradient image.  |
+| `minimumValue`      |  number      | No   | All | Yes       | Initial minimum value of the slider.<br/>Default value is 0.       |
+| `lowerLimit`        |  number      | No   | Android, iOS | Yes      | Slide lower limit. Users cannot slide below this limit.              |
+| `upperLimit`        |  number      | No   | Android, iOS | Yes        | Slide upper limit. Users cannot slide above this limit.              |
+| `onSlidingStart`    |  function    | No   | All | Yes       | Callback function called when the user starts dragging the slider.<br/>The initial value is passed as a parameter to the callback handler.       |
+| `onSlidingComplete`     |  function    | No   | All | Yes       | Callback function called when the user releases the slider, regardless of whether the value has changed.<br/>The current value is passed as a parameter to the callback handler.    |
+| `onValueChange`     | function    | No   | All | Yes       | Callback function continuously called when the user drags the slider.| 
+| `step`          |  number      | No   | All | Yes       | Step value of the slider. This value should be between 0 and (maximumValue - minimumValue). Default value is 0.<br/>On Windows operating system, the default value is 1% of the slider range (from `minimumValue` to `maximumValue`).       |
+| `maximumTrackTintColor` |  [color](https://reactnative.dev/docs/colors) | No   | All | Yes       | Color of the track to the right of the slider button.<br/>On iOS, it overrides the default gray gradient image.        |
+| `value`         | number      | No   | All | Yes       | Write-only property representing the slider value. Can be used to programmatically control the position of the slider thumb. Inputting once at the beginning still serves as the initial value. Changing the value programmatically does not trigger any events.<br/>This value should be between minimumValue and maximumValue, default values are 0 and 1 respectively. Default value is 0.<br/>_This is not a controlled component_, so there is no need to update the value during dragging. | 
+| `tapToSeek`         |  bool    | No   | iOS      | No        | Allows setting the thumb position by clicking the slider track.<br/>On iOS, defaults to false. Not effective on Android or Windows.       |
+| `inverted`      | bool    | No   | All | Yes       | Inverts the slider direction.<br/>Default value is false.  | 
+| `vertical`      | bool    | No   | Windows      | Yes       | If set to `true`, changes the slider direction to vertical.<br/>Default value is false.   | 
+| `thumbTintColor`    | [color](https://reactnative.dev/docs/colors) | No   | Android      | Yes       | Color of the foreground slider handle.<br/>**Note:** This property overrides the setting of the `thumbImage` property, which means that if both `thumbImage` and `thumbTintColor` are set, the image used for the thumb may not display correctly!|
+| `maximumTrackImage`     |  Image<br/>.propTypes<br/>.source         | No   | iOS      | No        | Assigns the maximum track image. Only static images are supported. The leftmost pixel of the image is stretched to fill the track.              |
+| `minimumTrackImage`     |  Image<br/>.propTypes<br/>.source         | No   | iOS      | No        | Assigns the minimum track image. Only static images are supported. The rightmost pixel of the image is stretched to fill the track.             |
+| `thumbImage`        | Image<br/>.propTypes<br/>.source         | No   | All | Yes       | Sets the image for the thumb. Only static images are supported. Needs to be a URI of a local or network image; base64-encoded SVG is not supported.     | 
+| `trackImage`        |  Image<br/>.propTypes<br/>.source         | No   | iOS      | No        | Assigns a single image to the track. Only static images are supported. The center pixel of the image is stretched to fill the track.         |
+| `ref`           |  MutableRefObject                     | No   | web      | No        | Reference object. |
+| `View`          |          |      |      |  |[Inherited `View` properties...](https://github.com/facebook/react-native-website/blob/master/docs/view.md#props)      |
+| `StepMarker` |  FC\<MarkerProps\> | No | iOS, Android, Windows | Yes | Used to render each step on the track, allowing dynamic style changes for the step based on slider position. |
+| `renderStepNumber` | bool | No | iOS, Android, Windows | Yes | Enables step number display functionality. Step numbers are displayed below the track. |
 
-## StepMarker<sup>5.0.1+</sup>
+### StepMarker Parameters
 
-Your custom component rendered for every step on the Slider, both the thumb and the rest of steps along the Slider's whole length. This StepMarker prop accepts your custom component and provides it with the following parameters:
+The custom component is rendered on each step of the slider, including the slider's thumb and the remaining steps along the slider's full length. This StepMarker property accepts a custom component and provides the following parameters:
 
-| Name         | Description                                                  | Type    | Required | Platform              | HarmonyOS Support |
-| ------------ | ------------------------------------------------------------ | ------- | -------- | --------------------- | ----------------- |
-| stepMarked   | Indicates whether that custom step is the one that the thum is currently on. If user drags or clicks on that step, thumb will be moved there and the stepMarked parameter will be set to true. Use it, to differentiate between rendering your custom thumb component, or your custom step marker. | boolean | No       | iOS, Android, Windows | yes               |
-| currentValue | Contains the `number` type saying at which value of the Slider the thumb currently is. Use it, for example, to render the Slider value on every step marker, or to render different step marker's variant depending on the Thumb position. | number  | No       | iOS, Android, Windows | yes               |
-| index        | Contains the index at which this exact instantiation of your custom step marker was rendered at. Use it if you would like to render step number within the step marker, or, for example, if you want to render many variants of step marker depending on their positions along the Slider's width. | number  | No       | iOS, Android, Windows | yes               |
-| min          | Minimum value of the Slider. It is equal to minimumValue and has the same default if not set. | number  | No       | iOS, Android, Windows | yes               |
-| max          | Maximum value of the Slider. It is equal to maximumValue and has the same default if not set. | number  | No       | iOS, Android, Windows | yes               |
+| Name | Parameter Type | Required | Platform | OpenHarmony Platform Support | Description |
+|----------------------------- |--------------------|--------------|------|------------------|---------------|
+| stepMarked   |  boolean | No  |	iOS, Android, Windows|Yes| Identifies whether the current step is the slider's position. If the user drags or clicks this step, the slider will move here and the stepMarked parameter will become true. Can be used to distinguish rendering custom slider components or custom step markers.|
+| currentValue | number  | No       | iOS, Android, Windows | Yes | Contains the numerical value of the slider's current position. Can be used to display the slider's numerical value on the step marker, or to render different variants of step markers based on the slider's position.|
+| index        | number  | No       | iOS, Android, Windows | Yes               | The rendering index number of the current custom step marker instance. Can be used to display the step sequence number within the step marker, or to render multiple variants of step markers based on their position on the track. |
+| min          | number  | No       | iOS, Android, Windows | Yes               | The minimum value of the slider, same as the minimumValue attribute, defaults to the same value if not set. |
+| max          |  number  | No       | iOS, Android, Windows | Yes               | The maximum value of the slider, same as the maximumValue attribute, defaults to the same value if not set. |
 
-## Known Issues
+## Outstanding Issues
 
-- [x] upperLimit 和 lowerLimit 只对数值生效，滑动限制不生效: [issue#2](https://github.com/react-native-oh-library/react-native-slider/issues/2)
-- [ ] 不支持滑轨设置图片: [issue#3](https://github.com/react-native-oh-library/react-native-slider/issues/3)
-- [ ] 未适配无障碍: [issue#9](https://github.com/react-native-oh-library/react-native-slider/issues/9)
-- [ ] 不支持点击滑块轨道来设置拇指位置，不支持指定最大轨迹图像，不支持分配最小轨道图像: [issue#10](https://github.com/react-native-oh-library/react-native-slider/issues/10)
+- [ ] Does not support setting track images: [issue#3](https://github.com/react-native-oh-library/react-native-slider/issues/3)
+- [ ] Not adapted for accessibility: [issue#9](https://github.com/react-native-oh-library/react-native-slider/issues/9)
+- [ ] Does not support clicking the slider track to set thumb position, does not support specifying maximum track image, does not support assigning minimum track image: [issue#10](https://github.com/react-native-oh-library/react-native-slider/issues/10)
 
-## Others
+## Other
 
-## License
+## Directory Structure
+````
+/rntpc_react-native-slider  # Project root directory
+├── example              # Example project
+├── harmony              # HarmonyOS adaptation code
+│    └─ slider.har          # har package
+│    └─ slider                  # HarmonyOS adaptation core code
+│          └─ index.ets    # HarmonyOS adaptation code entry    
+│          └─ src/main/ets  
+│              └─ Slider.ets  # Functional implementation code   
+│              └─ SliderDescriptorWrapper.ets # Functional implementation code
+├── src                  # RN code
+│    └─ index.ts  # Entry file 
+│    └─ RNCSliderNativeComponent.ts  Type file
+│    └─ Slider.tsx # Main slider component          
+├── README.md           #  Chinese installation and usage instructions
+├── README_en.md   #  English installation and usage instructions                   
+````
 
-This project is licensed under [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md).
+## Contributing Code
+
+If you encounter any problems during use, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/issues), and we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/pulls).
+
+## Open Source License
+
+This project is based on the [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md), please feel free to enjoy and participate in open source.

@@ -1,26 +1,23 @@
-> Template version: v0.4.0
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-linear-gradient</code> </h1>
-</p>
+# <center>react-native-linear-gradient</center>
 
 This project is based on [react-native-linear-gradient](https://github.com/react-native-linear-gradient/react-native-linear-gradient)
-
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-linear-gradient`, After introducing the new version of the third-party library, The version correspondence details are as follows:
 
 
 | Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
 | --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-linear-gradient   | ~ 3.2.0             | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.82.* | YES                | API12+  | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient)   |
-| @react-native-ohos/react-native-linear-gradient | ~ 3.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.77.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-ohos/react-native-linear-gradient | ~ 3.0.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.72.* | Yes | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-oh-tpl/react-native-linear-gradient | <= 3.0.0-0.5.0@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-linear-gradient/releases) | 0.72.* | No | API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-linear-gradient) | 
+| @react-native-ohos/react-native-linear-gradient | ~ 3.1.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/releases) | 0.61.* | No| API12+ | 3.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
 
-## 1. Installation and Usage
+## Introduction
+
+react-native-linear-gradient is a linear gradient component library based on React Native.
+
+## Installation and Usage
+
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
 Go to the project directory and execute the following instruction:
-
-<!-- tabs:start -->
 
 #### **npm**
 
@@ -34,7 +31,122 @@ npm install @react-native-ohos/react-native-linear-gradient
 yarn add @react-native-ohos/react-native-linear-gradient
 ```
 
-<!-- tabs:end -->
+## Link
+
+|                           | Supported Autolink | Supported RN Version |
+|---------------------------|------------------|-----------|
+| ~3.1.0                    |  No              |  0.61    |
+
+Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+
+Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
+
+### Overrides RN SDK
+
+To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
+
+For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
+  }
+}
+```
+
+### Introducing Native Code
+
+Currently, two methods are available:
+
+- Use the HAR file.
+- Directly link to the source code。
+
+Method 1 (recommended): Use the HAR file.
+
+> [!TIP] The HAR file is stored in the harmony directory in the installation path of the third-party library.
+
+Open entry/oh-package.json5 file and add the following dependencies:
+
+```json
+"dependencies": {
+    "@react-native-ohos/react-native-linear-gradient": "file:../../node_modules/@react-native-ohos/react-native-linear-gradient/harmony/linear_gradient.har"
+  }
+```
+
+Click the sync button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method 2: Directly link to the source code.
+
+> [!TIP] For details, see [Directly Linking Source Code.](/link-source-code.md)
+
+### Configuring CMakeLists and Introducing LinearGradientPackage Package
+
+Open entry/src/main/cpp/CMakeLists.txt and add the following code:
+
+```diff
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-linear-gradient/src/main/cpp" ./linear-gradient)
+# RNOH_END: manual_package_linking_1
+
+# RNOH_BEGIN: manual_package_linking_2
++ target_link_libraries(rnoh_app PUBLIC rnoh_linear_gradient)
+# RNOH_END: manual_package_linking_2
+```
+
+Open entry/src/main/cpp/PackageProvider.cpp and add the following code:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "LinearGradientPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<RNOHGeneratedPackage>(ctx),
++     std::make_shared<LinearGradientPackage>(ctx)
+    };
+}
+```
+
+### Running
+
+Click the sync button in the upper right corner.
+
+Alternatively, run the following instruction on the terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then build and run the code.
+
+## Constraints
+
+### Compatibility
+
+This document is verified based on the following versions:
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+
+### Permission Requirements
+
+## Usage example
 
 The following code shows the basic use scenario of the repository:
 
@@ -91,130 +203,7 @@ var styles = StyleSheet.create({
 });
 ```
 
-## 2. Link
-
-|                           | Supported Autolink | Supported RN Version |
-|---------------------------|------------------|-----------|
-| ~ 3.2.0                   |  Yes             |  0.82     |
-| ~3.1.0                    |  No              |  0.77     |
-| ~3.0.1                    |  Yes             |  0.72     |
-| <= 3.0.0-0.5.0@deprecated |  No              |  0.72     |
-
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
-
-<details>
-  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
-
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
-
-### 2.1 Overrides RN SDK
-
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
-
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
-  }
-}
-```
-
-### 2.2 Introducing Native Code
-
-Currently, two methods are available:
-
-- Use the HAR file.
-- Directly link to the source code。
-
-Method 1 (recommended): Use the HAR file.
-
-> [!TIP] The HAR file is stored in the harmony directory in the installation path of the third-party library.
-
-Open entry/oh-package.json5 file and add the following dependencies:
-
-```json
-"dependencies": {
-    "@react-native-ohos/react-native-linear-gradient": "file:../../node_modules/@react-native-ohos/react-native-linear-gradient/harmony/linear_gradient.har"
-  }
-```
-
-Click the sync button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Directly link to the source code.
-
-> [!TIP] For details, see [Directly Linking Source Code.](/link-source-code.md)
-
-### 2.3 Configuring CMakeLists and Introducing LinearGradientPackage Package
-
-Open entry/src/main/cpp/CMakeLists.txt and add the following code:
-
-```diff
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
-# RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-linear-gradient/src/main/cpp" ./linear-gradient)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_linear_gradient)
-# RNOH_END: manual_package_linking_2
-```
-
-Open entry/src/main/cpp/PackageProvider.cpp and add the following code:
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "generated/RNOHGeneratedPackage.h"
-+ #include "LinearGradientPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<RNOHGeneratedPackage>(ctx),
-+     std::make_shared<LinearGradientPackage>(ctx)
-    };
-}
-```
-</details>
-
-### 2.4 Running
-
-Click the sync button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Then build and run the code.
-
-## 3. Constraints
-
-### 3.1 Compatibility
-
-This document is verified based on the following versions:
-
-1. RNOH: 0.72.27; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE: DevEco Studio 5.0.3.400SP7; ROM: 3.0.0.25;
-2. RNOH：0.77.18; SDK：HarmonyOS 6.0.0.47 (API Version 20); IDE：DevEco Studio 6.0.0.858; ROM：6.0.0.107;
-3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
-
-## 4. Properties
+## Interface Description
 
 > [!TIP] The Platform column indicates the platform where the properties are supported in the original third-party library.
 
@@ -230,10 +219,30 @@ This document is verified based on the following versions:
 | start       | Starting point coordinates (default value: {x: 0.5,1})   | { x: number,y: number} | NO       | All      | yes               |
 | end         | End point coordinates (default value: {x: 0.5,1})        | { x: number,y: number} | NO       | All      | yes               |
 
-## 5. Known Issues
+## Known Issues
 
-- The current version of HarmonyOS does not support angleCenter.
+- [ ]  The current version of HarmonyOS does not support angleCenter. [issue#29](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/issues/29)
 
-## 6. License
+## Others
+
+## Directory Structure
+
+````
+/react-native-linear_gradient  # Project root directory
+├── harmony              # HarmonyOS adaptation code
+│    └─ linear_gradient.har          # Har
+│    └─ linear_gradient              # HarmonyOS Adaptation 
+│          └─ src/main/cpp  # C++ 原生代码
+│              └─ LinearGradientComponentInstance.cpp  # Main Function
+├── README_zh.md           # Installation and usage methods in Chinese
+├── README_en.md           # Installation and usage methods in English
+├── package.json  # Package configuration     
+````
+
+## Contribution code
+
+Any issues found during use can be submitted as an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/issues), and of course, [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/pulls) submissions are also welcome.
+
+## License
 
 This project is licensed under [The MIT License (MIT)](https://gitcode.com/openharmony-sig/rntpc_react-native-linear-gradient/blob/master/LICENSE).

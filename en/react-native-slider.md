@@ -1,59 +1,51 @@
-> Template version: v0.2.2
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-slider</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/jeanregisser/react-native-slider">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/jeanregisser/react-native-slider/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-slider</center>
 
-> [!TIP] [GitHub address](https://github.com/react-native-oh-library/jeanregisser-react-native-slider/tree/sig)
+This project is based on [react-native-slider](https://github.com/jeanregisser/react-native-slider) development.
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-slider`, After introducing the new version of the third-party library, The version correspondence details are as follows:
+The repository of this third-party library has been migrated to Gitcode, and it supports direct download from npm, with the new package name being: `@react-native-ohos/lottie-react-native` The version affiliation is as follows:
+| Third-party library name | Third-party library version | Release information | Supported RN version | Autolink | Compile API version | Community baseline version | npm address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-slider  | ~ 0.12.0      | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/jeanregisser-react-native-slider/releases) | 0.61.* | No | API12+ | 0.11.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-slider) |
 
-| Third-party Library Version | Release Information                                          | Supported RN Version |
-| --------------------------- | ------------------------------------------------------------ | -------------------- |
-| 0.11.0                      | [@react-native-oh-tpl/react-native-slider Releases](https://github.com/react-native-oh-library/jeanregisser-react-native-slider/releases) | 0.72                 |
-| 0.12.0                      | [@react-native-ohos/react-native-slider Releases]()          | 0.77                 |
+## Introduction
+
+react-native-slider is a pure JavaScript implementation of a React Native slider component.
 
 ## Installation and Usage
 
-Go to the project directory and execute the following instruction:
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
-<!-- tabs:start -->
+Enter the project directory and enter the following command:
 
-#### **npm**
+**npm**
 
 ```bash
-#0.72
-npm i @react-native-oh-tpl/react-native-slider
-
-#0.77
-npm i @react-native-ohos/react-native-slider
+npm install @react-native-ohos/react-native-slider
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
-#0.72
-yarn add @react-native-oh-tpl/react-native-slider
-
-#0.77
 yarn add @react-native-ohos/react-native-slider
 ```
 
-<!-- tabs:end -->
+## Constraints and Limitations
 
-The following code shows the basic use scenario of the repository:
+### Compatibility
 
-> [!WARNING] The name of the imported repository remains unchanged.
+The content of this document is based on the following versions verified:
 
-```js
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenarios of this library:
+
+> [!WARNING] When using, the imported library name remains unchanged.
+
+```javascript
 import React, { useState} from 'react';
 import {Button, View, StyleSheet, Text } from 'react-native';
 import Slider from 'react-native-slider';
@@ -130,7 +122,7 @@ export function SliderExample() {
         <Button onPress={()=>{
             setValue(0.9);
         }}
-        title="Animation test"
+        title="Animation Test"
         color="#841584"
         />
         </View>
@@ -155,52 +147,59 @@ const styles = StyleSheet.create({
         height: 30,
         borderRadius: 15,
     }
-  });
+});
 ```
 
-## Constraints
+## API Description
 
-### Compatibility
+> [!TIP] The "Platform" column indicates the platforms supported by the third-party library.
 
-Verified in the following version:
+> [!TIP] The "HarmonyOS Support" column: "yes" indicates HarmonyOS platform support for the property; "no" indicates no support; "partially" indicates partial support. Usage is consistent across platforms, with effects corresponding to iOS or Android.
 
-RNOH: 0.72.20; SDK: HarmonyOS NEXT Developer Beta1; IDE: DevEco Studio 5.0.3.200;ROM: 3.0.0.18;
+### Component
 
-RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK;IDE: DevEco Studio  6.0.0.868;ROM:6.0.0.112;
-
-## Properties
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name                  | Description                                                                                                                                                                                                   | Type                                                                    | Required | Platform    | HarmonyOS Support |
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|----------|-------------|-------------------|
-| value                 | Initial value of the slider.                                                                                                                                                                                  | number                                                                  | No       | iOS Android | yes               |
-| disabled              | If true the user won't be able to move the slider.                                                                                                                                                            | bool                                                                    | No       | iOS Android | yes               |
-| minimumValue          | Initial minimum value of the slider.                                                                                                                                                                          | number                                                                  | No       | iOS Android | yes               |
-| maximumValue          | Initial maximum value of the slider.                                                                                                                                                                          | number                                                                  | No       | iOS Android | yes               |
-| step                  | Step value of the slider. The value should be between 0 and maximumValue - minimumValue).                                                                                                                     | number                                                                  | No       | iOS Android | yes               |
-| minimumTrackTintColor | The color used for the track to the left of the button.                                                                                                                                                       | string                                                                  | No       | iOS Android | yes               |
-| maximumTrackTintColor | The color used for the track to the right of the button.                                                                                                                                                      | string                                                                  | No       | iOS Android | yes               |
-| thumbTintColor        | The color used for the thumb.                                                                                                                                                                                 | string                                                                  | No       | iOS Android | yes               |
-| thumbTouchSize        | The size of the touch area that allows moving the thumb. The touch area has the same center as the visible thumb. This allows to have a visually small thumb while still allowing the user to move it easily. | object                                                                  | No       | iOS Android | yes               |
-| onValueChange         | Callback continuously called while the user is dragging the slider.                                                                                                                                           | function                                                                | No       | iOS Android | yes               |
-| onSlidingStart        | Callback called when the user starts changing the value (e.g. when the slider is pressed).                                                                                                                    | function                                                                | No       | iOS Android | yes               |
-| onSlidingComplete     | Callback called when the user finishes changing the value (e.g. when the slider is released).                                                                                                                 | function                                                                | No       | iOS Android | yes               |
-| style                 | The style applied to the slider container.                                                                                                                                                                    | [style](http://facebook.github.io/react-native/docs/view.html#style)    | No       | iOS Android | yes               |
-| trackStyle            | The style applied to the track.                                                                                                                                                                               | [style](http://facebook.github.io/react-native/docs/view.html#style)    | No       | iOS Android | yes               |
-| thumbStyle            | The style applied to the thumb.                                                                                                                                                                               | [style](http://facebook.github.io/react-native/docs/view.html#style)    | No       | iOS Android | yes               |
-| thumbImage            | Sets an image for the thumb.                                                                                                                                                                                  | [source](http://facebook.github.io/react-native/docs/image.html#source) | No       | iOS Android | yes               |
-| debugTouchArea        | Set this to true to visually see the thumb touch rect in green.                                                                                                                                               | bool                                                                    | No       | iOS Android | yes               |
-| animateTransitions    | Set to true if you want to use the default 'spring' animation.                                                                                                                                                | bool                                                                    | No       | iOS Android | yes               |
-| animationType         | Set to 'spring' or 'timing' to use one of those two types of animations with the default [animation properties](https://facebook.github.io/react-native/docs/animations.html).                                | string                                                                  | No       | iOS Android | yes               |
-| animationConfig       | Used to configure the animation parameters. These are the same parameters in the [Animated library](https://facebook.github.io/react-native/docs/animations.html).                                            | object                                                                  | No       | iOS Android | yes               |
+| Name | Parameter Type | Required | Platform | HarmonyOS Support | Description |
+| ---- | -------------- | -------- | -------- | ----------------- | ----------- |
+| value | number| No | iOS Android | yes | Initial value of the slider. |
+| disabled              | boolean                                                        | No       | iOS Android | yes               | If true, the user will be unable to move the slider.                            |
+| minimumValue          | number                                                       | No       | iOS Android | yes               | Initial minimum value of the slider.| 
+| maximumValue          | number                                                       | No       | iOS Android | yes               | Initial maximum value of the slider.                                           |
+| step                | number                                                       | No       | iOS Android | yes               | Step value of the slider. This value should be between 0 and (maximumValue - minimumValue). | 
+| minimumTrackTintColor | string                                                       | No       | iOS Android | yes               | Color of the track (to the left of the button).                                     |
+| maximumTrackTintColor | string                                                       | No       | iOS Android | yes               | Color of the track (to the right of the button).|
+| thumbTintColor        | string                                                       | No       | iOS Android | yes               | Color of the foreground switch grip.|
+| thumbTouchSize        | object                                                       | No       | iOS Android | yes               | Defines the touch area that allows moving the thumb. The touch area has the same center as the visible thumb. This allows to have a visually small thumb while still allowing the user to move it easily. |
+| onValueChange         | function                                                     | No       | iOS Android | yes               | Callback continuously called when the user is dragging the slider.                         |
+| onSlidingStart        | function                                                     | No       | iOS Android | yes               | Called when the user starts to change the value (e.g., when the slider is pressed).   |
+| onSlidingComplete     | function                                                     | No       | iOS Android | yes               | Called when the user finishes changing the value (e.g., when the slider is released).   |
+| style                 | [style](http://facebook.github.io/react-native/docs/view.html#style) | No       | iOS Android | yes               | Style applied to the slider container.                                       |
+| trackStyle            | [style](http://facebook.github.io/react-native/docs/view.html#style) | No       | iOS Android | yes               | Style applied to the track.                                           |
+| thumbStyle            | [style](http://facebook.github.io/react-native/docs/view.html#style) | No       | iOS Android | yes               | Style applied to the slider thumb.                                       |
+| thumbImage            | [source](http://facebook.github.io/react-native/docs/image.html#source) | No       | iOS Android | yes               | Sets an image for the slider thumb.                                     | 
+| debugTouchArea        | boolean                                                         | No       | iOS Android | yes               | Setting to true allows visually seeing the green thumb touch rectangle.     | 
+| animateTransitions    | boolean                                                         | No       | iOS Android | yes               | Set to true to use the default 'spring' animation.             |
+| animationType         | string                                                       | No       | iOS Android | yes               | Set to 'spring' or 'timing' to use one of these animation types, and use the default [animation properties](https://facebook.github.io/react-native/docs/animations.html). | 
+| animationConfig       | object                                                       | No       | iOS Android | yes               | Used to configure animation parameters. These parameters are the same as those in the [Animated library](https://facebook.github.io/react-native/docs/animations.html). | 
 
 ## Known Issues
 
-## Others
+## Other
 
-## License
+## Directory Structure
 
-This project is licensed under [The MIT License (MIT)](https://github.com/jeanregisser/react-native-slider/blob/master/LICENSE).
+````
+/jeanregisser-react-native-slider # Project root directory 
+├── src                  # RN code
+│    └─ Slider.js  # Slider component
+├── index.d.ts #  Type declaration
+├── README.md           #  Chinese installation and usage method
+├── README_en.md   #  English installation and usage method                    
+````
+
+## Contributing Code
+
+During use, if you encounter any problems, you can submit an [Issue](https://gitcode.com/OpenHarmony-RN/jeanregisser-react-native-slider/issues), and we also welcome you to submit a [PR](https://gitcode.com/OpenHarmony-RN/jeanregisser-react-native-slider/pulls).
+
+## Open Source License
+
+This project is based on the [The MIT License (MIT)](https://github.com/jeanregisser/react-native-slider/blob/master/LICENSE), please feel free to enjoy and participate in open source.

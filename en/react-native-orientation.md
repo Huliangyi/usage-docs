@@ -1,266 +1,111 @@
-> Template version: v0.4.0
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-orientation</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/yamill/react-native-orientation">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/react-native-orientation/blob/sig/LICENSE.md">
-        <img src="https://img.shields.io/badge/license-ISC-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-orientation</center>
 
-This project is based on [react-native-orientation](https://github.com/yamill/react-native-orientation)
+This project is developed based on [react-native-orientation](https://github.com/yamill/react-native-orientation).
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: @react-native-ohos/react-native-orientation, The version correspondence details are as follows:
-
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address |
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compile API Version | Community Baseline Version | npm Address |
 | - | - | - | - | - | - | - | - |
-| @react-native-ohos/react-native-orientation | ~3.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.82.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
-| @react-native-ohos/react-native-orientation | ~3.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.77.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
-| @react-native-ohos/react-native-orientation | ~3.1.4 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.72.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
-| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
+| @react-native-ohos/react-native-orientation | ~3.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.61.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 
-## 1. Installation and Usage
 
-Go to the project directory and execute the following instruction:
+## Introduction
 
-<!-- tabs:start -->
+react-native-orientation provides core functionality for listening to device orientation changes and setting preferred orientation based on the screen.
 
-#### npm
+## Installation and Usage
+
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
+
+Enter the project directory and enter the following command:
+
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-orientation
 ```
 
-#### yarn
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-orientation
 ```
 
-<!-- tabs:end -->
+## Link
 
-react-native-orientation is used as an example.
+|                                      | Whether autolink is supported | RN framework version |
+|--------------------------------------|-----------------------------|------------|
+| ~3.2.0                               |  No             |  0.61     |
 
-> [!WARNING] The name of the imported repository remains unchanged.
+Projects using AutoLink need to be configured according to this document. Autolink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-```tsx
-import Orientation from "react-native-orientation";
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { useEffect, useState } from "react";
+First, you need to open the HarmonyOS project `harmony` in the project using DevEco Studio.
 
-export default function OrientationDemo() {
-  const [orientation, setOrientation] = useState<string>();
-  const [SpecificOrientation, setSpecificOrientation] = useState<string>();
-  const updateOrientation = (orientation: string) => {
-    console.info("orientation", orientation);
-    setOrientation(orientation);
-  };
-  const UpdateSpecificOrientation = (SpecificOrientation: string) => {
-    console.info("SpecificOrientation", SpecificOrientation);
-    setSpecificOrientation(SpecificOrientation);
-  };
-  useEffect(() => {
-    Orientation.addOrientationListener(updateOrientation);
-    Orientation.addSpecificOrientationListener(UpdateSpecificOrientation);
-    return () => {
-      Orientation.removeOrientationListener(updateOrientation);
-      Orientation.removeSpecificOrientationListener(UpdateSpecificOrientation);
-    };
-  }, []);
-  const getOrientationInt = () => {
-    Orientation.getOrientation((err: string, orientation: string) => {
-      if (orientation) {
-        Alert.alert(`The current screen orientation is${orientation}`);
-      } else {
-        Alert.alert(err);
-      }
-    });
-  };
-  const getSpecificOrientationInt = () => {
-    Orientation.getSpecificOrientation((err: string, orientation: string) => {
-      if (orientation) {
-        Alert.alert(`The current screen orientation is${orientation}`);
-      } else {
-        Alert.alert(err);
-      }
-    });
-  };
-  const setLockToPortrait = () => {
-    Orientation.lockToPortrait();
-  };
-  const setLockToLandscape = () => {
-    Orientation.lockToLandscape();
-  };
-  const setLockToLandscapeLeft = () => {
-    Orientation.lockToLandscapeLeft();
-  };
-  const setLockToLandscapeRight = () => {
-    Orientation.lockToLandscapeRight();
-  };
-  const unlockAllOrientations = () => {
-    Orientation.unlockAllOrientations();
-  };
-  return (
-    <View style={styles.container}>
-      <Text>{`Current Orientation: ${orientation}`}</Text>
-      <Text>{`Current SpecificOrientation: ${SpecificOrientation}`}</Text>
-      <TouchableOpacity onPress={getOrientationInt} style={styles.button}>
-        <Text style={styles.instructions}>
-          Get the current screen orientation
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        onPress={getSpecificOrientationInt}
-        style={styles.button}
-      >
-        <Text style={styles.instructions}>
-          Get the specific direction of the current screen
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={setLockToPortrait} style={styles.button}>
-        <Text style={styles.instructions}>
-          Lock the current screen to portrait mode
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={setLockToLandscape} style={styles.button}>
-        <Text style={styles.instructions}>
-          Lock the current screen to landscape mode
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={setLockToLandscapeLeft} style={styles.button}>
-        <Text style={styles.instructions}>
-          Lock the current screen to landscape and rotate it to the left
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={setLockToLandscapeRight} style={styles.button}>
-        <Text style={styles.instructions}>
-          Lock the current screen to landscape and rotate it to the right
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={unlockAllOrientations} style={styles.button}>
-        <Text style={styles.instructions}>
-          Unlock the current screen rotation lock
-        </Text>
-      </TouchableOpacity>
-    </View>
-  );
-}
+### 1. Overrides RN SDK
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "flex-start",
-    alignItems: "center",
-    backgroundColor: "#F5FCFF",
-    marginTop: 20,
-  },
-  welcome: {
-    fontSize: 20,
-    textAlign: "center",
-    margin: 10,
-  },
-  instructions: {
-    textAlign: "center",
-    color: "#eeeeee",
-    marginBottom: 0,
-  },
-  buttonContainer: {
-    flex: 0,
-    flexDirection: "row",
-    justifyContent: "space-around",
-  },
-  button: {
-    padding: 5,
-    margin: 5,
-    borderWidth: 1,
-    borderColor: "white",
-    borderRadius: 3,
-    backgroundColor: "grey",
-  },
-});
-```
+To make the project depend on the same version of the RN SDK, you need to add the overrides field in the `oh-package.json5` file in the project root directory, pointing to the RN SDK version that the project needs to use. The replacement version can be a specific version number, a fuzzy version, or a HAR package or source code directory that exists locally.
 
-## 2. Link
-
-| | Is supported autolink | Supported RN Version |
-| - | - | - |
-| ~3.3.0 | Yes | 0.82 |
-| ~3.2.0 | No | 0.77 |
-| ~3.1.4 | Yes | 0.72 |
-| <= 3.1.3-0.0.4@deprecated | No | 0.72 |
-
-Using AutoLink need to be configured according to this document, Autolink Framework Guide Documentation: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
-
-If the version you use supports Autolink and the project has been connected to Autolink, skip the ManualLink configuration.
-<details>
-  <summary>ManualLink: this step is a guide to manually configure native dependencies.</summary>
-
-First, use DevEco Studio to open the HarmonyOS project `harmony` in the project directory.
-
-### 2.1 Adding the overrides Field to oh-package.json5 File in the Root Directory of the Project
+For more information about the function of this field, please refer to [official description](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm online version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // pointing to the path of the local har package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // pointing to the source code path
   }
 }
 ```
 
-### 2.2 Introducing Native Code
+### 2. Introduce native code
 
-Currently, two methods are available:
+Currently, there are two methods:
 
-Method 1 (recommended): Use the HAR file.
+- Introduce through har package;
+- Directly link source code.
 
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
+Method 1: Introduce through har package (recommended)
 
-Open `entry/oh-package.json5` file and add the following dependencies:
+> [!TIP] The har package is located in the `harmony` folder of the third-party library installation path.
+
+Open `entry/oh-package.json5` and add the following dependency
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
     "@react-native-ohos/react-native-orientation": "file:../../node_modules/@react-native-ohos/react-native-orientation/harmony/rn_orientation.har"
   }
 ```
 
-Click the `sync` button in the upper right corner.
+Click the `sync` button in the upper right corner
 
-Alternatively, run the following instruction on the terminal:
+Or execute in the command line terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Method 2: Directly link to the source code.
+Method 2: Directly link source code
 
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
+> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Explanation](https://gitcode.com/OpenHarmony-RN/usage-docs/blob/master/zh-cn/link-source-code.md)
 
-run the following instruction on the terminal:
+### 3. Configure CMakeLists and introduce LottieAnimationViewPackage
 
-```bash
-cd entry
-ohpm install --no-link
-```
-
-### 2.3 Configuring CMakeLists and Introducing RNOrientationPackage
-
-> If you are using version <= 3.1.3-0.0.4, please skip this chapter.
-
-Open `entry/src/main/cpp/CMakeLists.txt`，add：
+Open `entry/src/main/cpp/CMakeLists.txt` and add:
 
 ```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
 + set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
@@ -269,12 +114,13 @@ add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-orientation/src/main/cpp" ./rn_orientation)
 # RNOH_END: manual_package_linking_1
 
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
+
 add_library(rnoh_app SHARED
     ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
-
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
 # RNOH_BEGIN: manual_package_linking_2
@@ -283,7 +129,7 @@ target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 # RNOH_END: manual_package_linking_2
 ```
 
-Open `entry/src/main/cpp/PackageProvider.cpp`，add：
+Open `entry/src/main/cpp/PackageProvider.cpp` and add:
 
 ```diff
 #include "RNOH/PackageProvider.h"
@@ -300,9 +146,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.4 Introducing RNOrientationPackage to ArkTS
+### 4. Introduce RNOrientationPackage on the ArkTs side
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+Open `entry/src/main/ets/RNPackagesFactory.ts` and add:
 
 ```diff
   ...
@@ -310,74 +156,235 @@ Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following co
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [
-    new SamplePackage(ctx),
 +   new RNOrientationPackage(ctx)
   ];
 }
 ```
-</details>
 
-### 2.5Running
+### Running
 
-Click the `sync` button in the upper right corner.
+Click the `sync` button in the upper right corner
 
-Alternatively, run the following instruction on the terminal:
+Or execute in the command line terminal:
 
 ```bash
 cd entry
 ohpm install
 ```
 
-Then build and run the code.
+Then compile and run.
 
-## 3. Constraints
+## Constraints and Limitations
 
-### 3.1 Compatibility
+### Compatibility
 
-To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
+The content of this document is verified based on the following versions:
 
-Verified in the following versions.
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.7; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
+## Usage Examples
+The following code demonstrates the basic usage scenario of this library:
 
-## 4. API
+> [!WARNING] When using, the imported library name remains unchanged.
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+```javascript
+import Orientation from 'react-native-orientation';
+import {Alert, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {useEffect, useState} from 'react';
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+export default function OrientationDemo() {
+  const [orientation, setOrientation] = useState<string>();
+  const [SpecificOrientation, setSpecificOrientation] = useState<string>();
+  const updateOrientation = (orientation: string) => {
+    console.info('orientation', orientation);
+    setOrientation(orientation);
+  };
+  const UpdateSpecificOrientation = (SpecificOrientation: string) => {
+    console.info('SpecificOrientation', SpecificOrientation);
+    setSpecificOrientation(SpecificOrientation);
+  };
+  useEffect(() => {
+    // Start listening for orientation changes
+    Orientation.addOrientationListener(updateOrientation);
+    Orientation.addSpecificOrientationListener(UpdateSpecificOrientation);
+    return () => {
+      // Remove orientation change listeners
+      Orientation.removeOrientationListener(updateOrientation);
+      Orientation.removeSpecificOrientationListener(UpdateSpecificOrientation);
+    };
+  }, []);
+  // Get orientation
+  const getOrientationInt = () => {
+    Orientation.getOrientation((err: string, orientation: string) => {
+      if (orientation) {
+        Alert.alert(`Current screen orientation is ${orientation}`);
+      } else {
+        Alert.alert(err);
+      }
+    });
+  };
+  // Get specific orientation
+  const getSpecificOrientationInt = () => {
+    Orientation.getSpecificOrientation((err: string, orientation: string) => {
+      if (orientation) {
+        Alert.alert(`Current screen orientation is ${orientation}`);
+      } else {
+        Alert.alert(err);
+      }
+    });
+  };
+  // Lock orientation to portrait (vertical screen)
+  const setLockToPortrait = () => {
+    Orientation.lockToPortrait();
+  };
+  // Lock orientation to landscape (horizontal screen)
+  const setLockToLandscape = () => {
+    Orientation.lockToLandscape();
+  };
+  // Lock orientation to landscape and left rotation direction
+  const setLockToLandscapeLeft = () => {
+    Orientation.lockToLandscapeLeft();
+  };
+  // Lock orientation to landscape and right rotation direction
+  const setLockToLandscapeRight = () => {
+    Orientation.lockToLandscapeRight();
+  };
+  // Release orientation lock, allowing free rotation
+  const unlockAllOrientations = () => {
+    Orientation.unlockAllOrientations();
+  };
+  return (
+    <View style={styles.container}>
+      <Text>{`Current Orientation: ${orientation}`}</Text>
+      <Text>{`Current SpecificOrientation: ${SpecificOrientation}`}</Text>
+      <TouchableOpacity onPress={getOrientationInt} style={styles.button}>
+        <Text style={styles.instructions}>Get current screen orientation</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={getSpecificOrientationInt}
+        style={styles.button}>
+        <Text style={styles.instructions}>Get current specific screen orientation</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={setLockToPortrait} style={styles.button}>
+        <Text style={styles.instructions}>Lock current screen to portrait</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={setLockToLandscape} style={styles.button}>
+        <Text style={styles.instructions}>Lock current screen to landscape</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={setLockToLandscapeLeft} style={styles.button}>
+        <Text style={styles.instructions}>Lock current screen to landscape, left rotation</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={setLockToLandscapeRight} style={styles.button}>
+        <Text style={styles.instructions}>Lock current screen to landscape, right rotation</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={unlockAllOrientations} style={styles.button}>
+        <Text style={styles.instructions}>Unlock screen rotation lock</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
 
-For details, see [react-native-orientation](https://github.com/yamill/react-native-orientation?tab=readme-ov-file#api)
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    backgroundColor: '#F5FCFF',
+    marginTop: 20,
+  },
+  welcome: {
+    fontSize: 20,
+    textAlign: 'center',
+    margin: 10,
+  },
+  instructions: {
+    textAlign: 'center',
+    color: '#eeeeee',
+    marginBottom: 0,
+  },
+  buttonContainer: {
+    flex: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  },
+  button: {
+    padding: 5,
+    margin: 5,
+    borderWidth: 1,
+    borderColor: 'white',
+    borderRadius: 3,
+    backgroundColor: 'grey',
+  },
+});
+```
 
-| Name                   | Description                                                              | Type     | Required | Platform    | HarmonyOS Support |
-| ---------------------- | ------------------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| lockToPortrait         | Lock the orientation of the application to portrait (portrait)           | function | No       | IOS/Android | yes               |
-| lockToLandscape        | Lock the orientation of the application to landscape (landscape)         | function | No       | IOS/Android | yes               |
-| lockToLandscapeLeft    | Lock the orientation of the app to landscape and rotated to the left     | function | No       | IOS/Android | yes               |
-| lockToLandscapeRight   | Lock the orientation of the app to landscape and rotated to the right    | function | No       | IOS/Android | yes               |
-| unlockAllOrientations  | Unlocks the orientation of the app, allowing the device to rotate freely | function | No       | IOS/Android | yes               |
-| getOrientation         | Get the direction of the current device                                  | callback | No       | IOS/Android | yes               |
-| getSpecificOrientation | Obtains the direction of the current device                              | callback | No       | IOS/Android | yes               |
+## Usage Instructions
+**Set screen orientation**
+```javascript
+  Orientation.lockToPortrait();
+```
 
-## 5. Events
+**Device orientation event listening**
+```javascript
+  Orientation.addOrientationListener((orientation: string) => {
+    console.info('orientation', orientation);
+  };);
+  Orientation.addSpecificOrientationListener((orientation: string) => {
+    console.info('orientation', orientation);
+  };);
+```
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+## API Reference
 
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+> [!TIP] The "Platform" column indicates the platforms supported by the original third-party library.
 
-For details, see [react-native-orientation](https://github.com/yamill/react-native-orientation?tab=readme-ov-file#orientation-events)
+> [!TIP] The "HarmonyOS Support" column indicates whether the HarmonyOS platform supports this property: "yes" means supported, "no" means not supported, and "partially" means partially supported. Usage is consistent across platforms, and the effect corresponds to iOS or Android effects.
 
-| Name                              | Description                                       | Type     | Required | Platform    | HarmonyOS Support |
-| --------------------------------- | ------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| addOrientationListener            | Enable monitoring of screen orientation changes   | callback | No       | IOS/Android | yes               |
-| addSpecificOrientationListener    | Start to monitor the change of screen orientation | callback | No       | IOS/Android | yes               |
-| removeOrientationListener         | Remove Listen Screen Orientation Change           | callback | No       | IOS/Android | yes               |
-| removeSpecificOrientationListener | Remove Monitor Screen Specific Orientation Change | callback | No       | IOS/Android | yes               |
+### API
+| Name     | Type     |     Required    | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| lockToPortrait  |  function | no       | IOS/Android | yes               | Lock the application orientation to portrait |
+| lockToLandscape  |  function | no       | IOS/Android | yes               | Lock the application orientation to landscape
+| lockToLandscapeLeft  |  function | no       | IOS/Android | yes               | Lock the application orientation to landscape and rotate left |
+| lockToLandscapeRight  | function | no       | IOS/Android | yes               |  Lock the application orientation to landscape and rotate right |
+| unlockAllOrientations  |  function | no       | IOS/Android | yes               |  Unlock the application orientation, allowing the device to rotate freely |
+| getOrientation  |  callback | no       | IOS/Android | yes               | Get the current device orientation |
+| getSpecificOrientation  | callback | no       | IOS/Android | yes               |   Get the current device specific orientation |
 
-## 6. Others
+### Events
+| Name     | Type     |     Required    | Platform | HarmonyOS Platform Support | Description  |
+|--------|---------|-------|--------|-----|-----------------|
+| addOrientationListener  |  callback | no       | IOS/Android | yes               | Enable listening for screen orientation change events |
+| addSpecificOrientationListener  |  callback | no       | IOS/Android | yes               | Start listening for specific screen orientation change events |
+| removeOrientationListener  | callback | no       | IOS/Android | yes               | Remove listening for screen orientation change events | 
+| removeSpecificOrientationListener  |  callback | no       | IOS/Android | yes               | Remove listening for specific screen orientation change events |
 
-## 7. License
+## Remaining Issues
 
-This project is licensed under [ISC License](https://github.com/yamill/react-native-orientation/blob/master/LICENSE.md).
+## Other
+
+## Directory Structure
+````
+/rntpc_react-native-orientation  # Project root directory
+├── harmony  # HarmonyOS adaptation code
+│    └─ rn_orientation.har  # har package
+│    └─ rn_orientation  # HarmonyOS adaptation core code
+│          └─ index.ets  # HarmonyOS adaptation code entry    
+│          └─ src/main/ets  
+│              └─ RNOritentionTurboModule  # Function implementation  
+├── src
+│    └─ NativeReactNativeOrientation.tsx  # Type declaration file
+├── index.js  # Entry file
+├── README.md  # Chinese installation and usage instructions
+├── README_en.md  # English installation and usage instructions
+├── package.json  # Package configuration                
+````
+   
+
+## Contributing Code
+
+If you encounter any problems during use, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/issues), and we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/pulls).
+
+## Open Source License
+
+This project is based on [ISC License](https://github.com/yamill/react-native-orientation/blob/master/LICENSE.md), please feel free to enjoy and participate in open source.
