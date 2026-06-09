@@ -1,43 +1,44 @@
-> Template version: v0.2.2
+> Template version: v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-drawer-layout-polyfill</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/rnc-archive/react-native-drawer-layout-polyfill">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://www.mit-license.org/">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-drawer-layout-polyfill</center>
 
+## Introduction
 
-> [!TIP] [GitHub address](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/tree/v2.0.0)
+react-native-drawer-layout-polyfill provides sliding drawer menu functionality, helping developers implement cross-platform navigation experiences.
 
 ## Installation and Usage
 
-Go to the project directory and execute the following instruction：
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
-<!-- tabs:start -->
+Navigate to your project directory and run the following command:
 
-#### **npm**
+**npm**
 
 ```bash
 npm install react-native-drawer-layout-polyfill@2.0.0
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add react-native-drawer-layout-polyfill@2.0.0
 ```
 
-<!-- tabs:end -->
+## Constraints and Limitations
 
-The following code shows the basic use scenario of the repository：
+### Compatibility
 
-```tsx
+The documentation content has been verified based on the following versions:
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenario of this library:
+
+> [!WARNING] When using, the imported library name remains unchanged.
+
+```javascript
 import React, { useState, useRef } from "react";
 import { Button, Text, StyleSheet, View, TextInput } from "react-native";
 import DrawerLayout from "react-native-drawer-layout-polyfill";
@@ -47,7 +48,7 @@ const App = () => {
   const [drawerPosition, setDrawerPosition] = useState("left");
   const [keyboardDismissMode, setKeyboardDismissMode] = useState("none");
   const [drawerLockMode, setDrawerLockMode] = useState("unlocked ");
-  const [isOpen, setIsOpen] = useState("closure ");
+  const [isOpen, setIsOpen] = useState("close");
   const [drawerSlideOutput, setDrawerSlideOutput] = useState("");
   const [drawerStateChangedOutput, setDrawerStateChangedOutput] = useState("");
   const [drawerWidth, setDrawerWidth] = useState(300);
@@ -62,7 +63,7 @@ const App = () => {
   };
 
   const changeDrawerPosition = () => {
-    console.log("drawerPosition-Modify the bomb frame position", drawerPosition);
+    console.log("DrawerPosition - Modify the position of the popup box", drawerPosition);
     if (drawerPosition === "left") {
       setDrawerPosition("right");
     } else {
@@ -71,7 +72,7 @@ const App = () => {
   };
 
   const changeDrawerHideKeyboard = () => {
-    console.log("keyboardDismissMode-Whether to hide the soft keyboard", keyboardDismissMode);
+    console.log("KeyboardDismissMode - Hide Soft Keyboard or Not", keyboardDismissMode);
     if (keyboardDismissMode === "none") {
       setKeyboardDismissMode("on-drag");
     } else {
@@ -80,50 +81,50 @@ const App = () => {
   };
 
   const changeDrawerWidth = () => {
-    console.log("drawerWidth-Modify the width of the bullet box", drawerWidth);
+    console.log("DrawerWidth - Modify the width of the popup", drawerWidth);
     if (value && Number(value) >= 100) {
       setDrawerWidth(Number(value));
     }
   };
 
   const changeDrawerLockMode = (type: string) => {
-    console.log("drawerLockMode-Modify the lock mode of the pop-up box", type);
+    console.log("DrawerLockMode - Modify the pop-up lock mode", type);
     setDrawerLockMode(type);
   };
 
   const handleDrawerOpen = (e: any) => {
-    console.log("onDrawerOpen-Open the callback in the pop-up box");
-    setIsOpen("Open");
+    console.log("OnDrawerOpen - Open the callback of the pop-up box");
+    setIsOpen("open");
   };
 
   const handleDrawerClose = (e: any) => {
-    console.log("onDrawerClose-Turn off the bomb frame");
-    setIsOpen("closure");
+    console.log("onDrawerClose - Callback for closing the drawer");
+    setIsOpen("close");
   };
 
   const handleDrawerSlide = (e: any) => {
-    console.log("onDrawerSlide-The callback function when navigation view occurs when interacting");
+    console.log("onDrawerSlide - Callback function triggered when the navigation drawer is interacted with");
     setDrawerSlideOutput(JSON.stringify(e.nativeEvent));
   };
 
   const handleDrawerStateChanged = (e: any) => {
-    console.log("onDrawerStateChanged-The recovery function when the state of the navigation view changes");
+    console.log("onDrawerStateChanged - Callback function when the state of the navigation view changes");
     setDrawerStateChangedOutput(JSON.stringify(e));
   };
 
   const navigationView = (
     <View style={styles.navigationContainer}>
       <Text style={styles.textCommon}>I'm in the Drawer!</Text>
-      <Text style={styles.textCommon}>Bomb state:{isOpen}</Text>
+      <Text style={styles.textCommon}>Drawer status:{isOpen}</Text>
       <Text style={styles.textCommon}>
-        Triggered during the bomb frame opening and closing process:{drawerSlideOutput}
+        Triggered during drawer open/close process:{drawerSlideOutput}
       </Text>
       <Text style={styles.textCommon}>
-        Bullet frame state switch trigger:{drawerStateChangedOutput}
+        Triggered during drawer state change:{drawerStateChangedOutput}
       </Text>
       <Button
         style={styles.buttonMargin}
-        title="Turn off the bomb frame"
+        title="Close Drawer"
         onPress={() => close()}
       />
     </View>
@@ -146,39 +147,39 @@ const App = () => {
     >
       <View style={styles.container}>
         <Text style={styles.textCommon}>
-          Set the lock mode of the navigation view:{drawerLockMode}
+          Set navigation view lock mode:{drawerLockMode}
         </Text>
         <Text style={styles.textCommon}>
-          Whether to hide the soft service:{keyboardDismissMode}
+          Whether to hide soft keyboard:{keyboardDismissMode}
         </Text>
-        <Text style={styles.textCommon}>弹框状态:{isOpen}</Text>
+        <Text style={styles.textCommon}>Drawer status:{isOpen}</Text>
         <Text style={styles.textCommon}>
-          Triggered during the bomb frame opening and closing process:{drawerSlideOutput}
+          Triggered during drawer open/close process:{drawerSlideOutput}
         </Text>
         <Text style={styles.textCommon}>
-          Bullet frame state switch trigger:{drawerStateChangedOutput}
+          Triggered during drawer state change:{drawerStateChangedOutput}
         </Text>
-        <Button title="Open the bomb frame" onPress={() => open()} />
+        <Button title="Open Drawer" onPress={() => open()} />
         <View style={styles.buttonMargin}></View>
-        <Button title="Change the bomb frame position" onPress={() => changeDrawerPosition()} />
+        <Button title="Change Drawer Position" onPress={() => changeDrawerPosition()} />
         <View style={styles.buttonMargin}></View>
         <Button
-          title="Whether the keyboard is hidden during the bomb frame animation process"
+          title="Hide Keyboard During Drawer Animation"
           onPress={() => changeDrawerHideKeyboard()}
         />
         <View style={styles.buttonMargin}></View>
         <Button
-          title="Set the lock mode of the navigation view- unlocked "
+          title="Set Navigation View Lock Mode- unlocked "
           onPress={() => changeDrawerLockMode("unlocked")}
         />
         <View style={styles.buttonMargin}></View>
         <Button
-          title="Set the lock mode of the navigation view- locked-closed"
+          title="Set Navigation View Lock Mode- locked-closed"
           onPress={() => changeDrawerLockMode("locked-closed")}
         />
         <View style={styles.buttonMargin}></View>
         <Button
-          title="Set the lock mode of the navigation view- locked-open"
+          title="Set Navigation View Lock Mode- locked-open"
           onPress={() => changeDrawerLockMode("locked-open")}
         />
         <View style={styles.buttonMargin}></View>
@@ -193,7 +194,7 @@ const App = () => {
           value={value}
         />
         <View style={styles.buttonMargin}></View>
-        <Button title="Modify the width of the bullet box" onPress={() => changeDrawerWidth()} />
+        <Button title="Change Drawer Width" onPress={() => changeDrawerWidth()} />
       </View>
     </DrawerLayout>
   );
@@ -224,51 +225,48 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## Constraints
+## Interface Description
 
-### Compatibility
+> [!TIP] The "Platform" column indicates which platforms the property supports in the original third-party library.
 
-This document is verified based on the following versions
+> [!TIP] The "HarmonyOS Support" column with "yes" indicates HarmonyOS platform supports this property; "no" indicates no support; "partially" indicates partial support. Usage method is consistent across platforms, with effects corresponding to iOS or Android effects.
 
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
+### Properties
+| Name       | Parameter Type     | Required  | Platform  | HarmonyOS Platform Support | Description |
+|------------|------------|----------------------|------|-----|----------------|
+| renderNavigationView     | function | YES | Android IOS | YES | A method to render a slide-out navigation view on the screen edge.|
+| drawerPosition           | string   | NO  | Android IOS | YES | Specifies the side from which the drawer slides in. Default is left. Enum type: ('left', 'right'). |
+| drawerWidth              | number | NO | Android IOS | YES | Specifies the width of the drawer, more precisely, the width of the view sliding in from the window edge.|
+| keyboardDismissMode      | string | NO | Android IOS | YES | Determines whether dragging will dismiss the soft keyboard. Value none (default) means dragging will not dismiss the soft keyboard; value on-drag means the soft keyboard will be dismissed during dragging.|
+| drawerLockMode           | string | NO | Android IOS | YES| Specifies the lock mode of the drawer. The drawer can be locked into three states: unlocked (default): drawer responds to touch gestures and supports open/close operations; locked-closed: drawer remains closed and cannot be opened with gestures; locked-open: drawer remains open and cannot be closed with gestures. |
+| drawerBackgroundColor    | string | NO | Android IOS | YES | Specifies the background color of the drawer, default is white. To set drawer opacity, use rgba color values.|
+| statusBarBackgroundColor | string | NO | Android | NO | Makes the drawer occupy the full screen and draw the status bar background to allow expansion over the status bar. This feature is effective only on API level 21 and above, not supported on iOS and HarmonyOS systems.|
+| onDrawerOpen             | function | NO | Android IOS | YES | Callback function after the navigation view is opened.|
+| onDrawerClose            | function | NO | Android IOS | YES | Callback function after the navigation view is closed.|
+| onDrawerSlide            | function | NO | Android IOS | YES | Callback function when navigation view interaction occurs.|
+| onDrawerStateChanged     | function | NO | Android IOS | YES | Callback function when navigation view state changes. Three states: idle - no interaction occurring; dragging - interaction in progress; settling - interaction occurring and navigation view is completing its close/open animation.|            
 
-## Properties
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-
-详情见[react-native-drawer-layout-polyfill](https://reactnative.dev/docs/drawerlayoutandroid)
-
-| Name                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                        | Type     | Required | Platform    | HarmonyOS Support | note                                                   |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- | ------------------------------------------------------ |
-| renderNavigationView     | The navigation view that will be rendered to the side of the screen and can be pulled in.                                                                                                                                                                                                                                                                                                                                          | function | YES      | Android IOS | YES               |                                                        |
-| drawerPosition           | Specifies the side of the screen from which the drawer will slide in. By default it is set to left. enum('left', 'right')                                                                                                                                                                                                                                                                                                          | string   | NO       | Android IOS | YES               |                                                        |
-| drawerWidth              | Specifies the width of the drawer, more precisely the width of the view that be pulled in from the edge of the window.                                                                                                                                                                                                                                                                                                             | number   | NO       | Android IOS | YES               |                                                        |
-| keyboardDismissMode      | Determines whether the keyboard gets dismissed in response to a drag. 'none' (the default), drags do not dismiss the keyboard. 'on-drag', the keyboard is dismissed when a drag begins.                                                                                                                                                                                                                                            | string   | NO       | Android IOS | YES               |                                                        |
-| drawerLockMode           | Specifies the lock mode of the drawer. The drawer can be locked in 3 states: unlocked (default), meaning that the drawer will respond (open/close) to touch gestures. locked-closed, meaning that the drawer will stay closed and not respond to gestures. locked-open, meaning that the drawer will stay opened and not respond to gestures. The drawer may still be opened and closed programmatically (openDrawer/closeDrawer). | string   | NO       | Android IOS | YES               |                                                        |
-| drawerBackgroundColor    | Specifies the background color of the drawer. The default value is white. If you want to set the opacity of the drawer, use rgba.                                                                                                                                                                                                                                                                                                  | string   | NO       | Android IOS | YES               |                                                        |
-| statusBarBackgroundColor | Make the drawer take the entire screen and draw the background of the status bar to allow it to open over the status bar. It will only have an effect on API 21+. IOS and harmony are not supported.                                                                                                                                                                                                                               | string   | NO       | Android     | NO                | The original library only does the function of Android |
-| onDrawerOpen             | Function called whenever the navigation view has been opened.                                                                                                                                                                                                                                                                                                                                                                      | function | NO       | Android IOS | YES               |                                                        |
-| onDrawerClose            | Function called whenever the navigation view has been closed.                                                                                                                                                                                                                                                                                                                                                                      | function | NO       | Android IOS | YES               |                                                        |
-| onDrawerSlide            | Function called whenever there is an interaction with the navigation view.                                                                                                                                                                                                                                                                                                                                                         | function | NO       | Android IOS | YES               |                                                        |
-| onDrawerStateChanged     | Function called when the drawer state has changed. The drawer can be in 3 states: idle, meaning there is no interaction with the navigation view happening at the time                                                                                                                                                                                                                                                             | function | NO       | Android IOS | YES               |                                                        |
-
-## API
-
-| Name        | Description        | Required | Platform    | HarmonyOS Support |
-| ----------- | ------------------ | -------- | ----------- | ----------------- |
-| openDrawer  | Closes the drawer. | NO       | Android IOS | YES               |
-| closeDrawer | Opens the drawer.  | NO       | Android IOS | YES               |
+### Methods
+| Name       |  Required  | Platform  | HarmonyOS Platform Support | Description |
+|-----------|--------|------|-----|----------------|
+| openDrawer  | NO | Android IOS | YES | Open the drawer.|
+| closeDrawer | NO | Android IOS | YES | Close the drawer.|
 
 ## Known Issues
 
-- [ ] The property statusbarbackgroundcolor is temporarily not supported by HarmonyOS. [issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
+- [ ] Property statusBarBackgroundColor not supported on HarmonyOS, this native library only supports Android. [issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
 
-## Others
+## Other
+   
+## Directory Structure
+````
+/react-native-drawer-layout-polyfill
+├── README.md                # Project description file
+├── package.json             # npm package configuration file
+└── src/                     # Source code directory
+    └── index.js             # Entry file         
+````
 
-## License
+## Open Source License
 
-This project is licensed under [The MIT License (MIT)](https://www.mit-license.org/).
+This project is based on [The MIT License (MIT)](https://www.mit-license.org/), please feel free to enjoy and participate in open source.
