@@ -515,6 +515,7 @@ ohpm install
 | setWifiScan  | 设置是否允许调用 WiFi 刷新 | void          | no      | Android      | no                |
 | start  | 开始持续定位 | void          | no      | iOS/Android      | yes               |
 | stop  | 停止持续定位 | void          | no      | iOS/Android      | yes               |
+| GeoLanguage  | 逆地理信息语言枚举常量：ZH=中文(1), EN=英文(2) | GeoLanguage.ZH/GeoLanguage.EN          | no      | iOS/Android        | yes               |
 | Geolocation.getCurrentPosition  | 获取当前位置信息 | void          | no      | iOS/Android        | yes               |
 | Geolocation.watchPosition  | 注册监听器进行持续定位 | void          | no      | iOS/Android      | yes               |
 | Geolocation.clearWatch  | 移除位置监听 | void          | no      | iOS/Android      | yes               |
