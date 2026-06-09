@@ -1,110 +1,69 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-community/slider</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/callstack/react-native-slider">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20windows%20|%20web|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/callstack/react-native-slider/blob/main/LICENSE.md">
-        <img src="https://img.shields.io/npm/l/@react-native-community/slider.svg" alt="License" />
-    </a>
-</p>
+# <center>@react-native-community/slider</center>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-slider)
+本项目基于 [react-native-slider](https://github.com/callstack/react-native-slider) 开发。
 
-## 安装与使用
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/slider | ~ 5.0.1     | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases) | 0.61.* | 否 | API12+ | 5.0.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/slider ) |
 
-请到三方库的 Releases 发布地址查看配套的版本信息：
 
-| 三方库版本                     | 发布信息                                                                                                                                            | 支持RN版本 |
-|---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------| ---------- |
-| <= 4.4.3-0.3.4@deprecated | [@react-native-oh-tpl/slider Releases(deprecated)](https://github.com/react-native-oh-library/react-native-slider/releases) | 0.72       |
-| 4.4.4                     | [@react-native-ohos/slider Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases)               | 0.72       |
-| 5.0.1                     | [@react-native-ohos/slider Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases)               | 0.77       |
-| 5.1.2                     | [@react-native-ohos/slider Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/releases)               | 0.82       |
+## 简介
 
-对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+react-native-slider 是一个滑块组件，能让用户通过拖拽在一个数值范围内进行选择。
+
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/slider
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
+
 yarn add @react-native-ohos/slider
-```
-
-<!-- tabs:end -->
-
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-> [!TIP] 使用thumbImage属性时请确保引入的图片路径地址正确，可检查harmony/entry/src/main/resources/rawfile/assets目录下是否被打包至静态资源目录，如若不存在则图片放置文件目录不对
-
-```js
-import Slider from "@react-native-community/slider"
-import { View } from 'react-native'
-
-export default function SliderExample() {
-    return (
-        <View style={{ backgroundColor: 'red', width: 200, height: 100 }}>
-            <Slider
-                style={{ width: 200, height: 40 }}
-                minimumValue={0}
-                maximumValue={1}
-                minimumTrackTintColor="#FFFFFF"
-                maximumTrackTintColor="#000000"
-            />
-        </View>
-    );
-};
-
 ```
 
 ## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~5.1.2                              |  No              |  0.82     |
-| ~5.0.1                              |  No              |  0.77     |
-| ~4.4.4                               |  Yes             |  0.72     |
-| <= 4.4.3-0.3.4@deprecated            |  No              |  0.72     |
+| ~ 5.0.1                              |  No             |  0.61     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+### 1. Overrides RN SDK
 
-### 1.在工程根目录的 oh-package.json5 添加 overrides 字段
+为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
+
+关于该字段的作用请阅读[官方说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
 
 ```json
 {
-  ...
   "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+    "@rnoh/react-native-openharmony": "^0.77.64" // ohpm 在线版本
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // 指向本地 har 包的路径
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // 指向源码路径
   }
 }
 ```
 
-### 2.引入原生端代码
+### 2. 引入原生端代码
 
 目前有两种方法：
 
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
+- 通过 har 包引入；
+- 直接链接源码。
 
 方法一：通过 har 包引入（推荐）
 
@@ -114,15 +73,13 @@ export default function SliderExample() {
 
 ```json
 "dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-
     "@react-native-ohos/slider": "file:../../node_modules/@react-native-ohos/slider/harmony/slider.har"
   }
 ```
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -133,37 +90,44 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 3.配置 CMakeLists 和引入 SliderPackge
-
-> 若使用的是 <= 4.4.3-0.3.4 版本，请跳过本章
+### 3. 配置 CMakeLists 和引入 SliderPackge
 
 打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
 
 ```diff
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
 set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-+set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
 set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
-# RNOH_BEGIN: add_package_subdirectories
+# RNOH_BEGIN: manual_package_linking_1
 add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
 + add_subdirectory("${OH_MODULES}/@react-native-ohos/slider/src/main/cpp" ./slider)
-# RNOH_END: add_package_subdirectories
+# RNOH_END: manual_package_linking_1
+
+file(GLOB GENERATED_CPP_FILES "./generated/*.cpp")
 
 add_library(rnoh_app SHARED
+    ${GENERATED_CPP_FILES}
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
 )
-
 target_link_libraries(rnoh_app PUBLIC rnoh)
 
-# RNOH_BEGIN: link_packages
+# RNOH_BEGIN: manual_package_linking_2  
 target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
 + target_link_libraries(rnoh_app PUBLIC rnoh_slider)
-# RNOH_END: link_packages
+# RNOH_END: manual_package_linking_2
 ```
 
 打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
@@ -183,9 +147,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 4.在 ArkTs 侧引入 slider 组件
+### 4. 在 ArkTs 侧引入 slider 组件
 
-找到 function buildCustomRNComponent()，一般位于 entry/src/main/ets/pages/index.ets 或 entry/src/main/ets/rn/LoadBundle.ets，添加：
+找到 **function buildCustomComponent()**，一般位于 `entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets`，添加：
 
 ```diff
   ...
@@ -202,8 +166,8 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
 + }
  ...
 }
-...
 ```
+
 > [!TIP] 本库使用了混合方案，需要添加组件名。
 
 在`entry/src/main/ets/pages/index.ets` 或 `entry/src/main/ets/rn/LoadBundle.ets` 找到常量 `arkTsComponentNames` 在其数组里添加组件名
@@ -216,13 +180,12 @@ const arkTsComponentNames: Array<string> = [
 + SLIDER_TYPE
   ];
 ```
-</details>
 
-## 运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
-或者在终端执行：
+或者在命令行终端执行：
 
 ```bash
 cd entry
@@ -231,72 +194,112 @@ ohpm install
 
 然后编译、运行即可。
 
-## 兼容性
+## 约束与限制
 
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
+### 兼容性
 
-在以下版本验证通过：
+本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120 SP7
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+  
+## 使用示例
+下面的代码展示了这个库的基本使用场景：
 
-## 属性
+> [!WARNING] 使用时 import 的库名不变。
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+```javascript
+import Slider from "@react-native-community/slider"
+import { View } from 'react-native'
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+export default function SliderExample() {
+    return (
+        <View style={{ backgroundColor: 'red', width: 200, height: 100 }}>
+            <Slider
+                style={{ width: 200, height: 40 }}
+                minimumValue={0}
+                maximumValue={1}
+                minimumTrackTintColor="#FFFFFF"
+                maximumTrackTintColor="#000000"
+            />
+        </View>
+    );
+};
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support |
+```
+
+### Slider组件属性
+
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持 |描述 |
 | ----------------------- | ------------------------ | -------------------------------------------- | ---- | ------------ | ----------------- |
-| `style`         | 用于设置 `Slider` 的样式和布局。详见 `StyleSheet.js` 和 `ViewStylePropTypes.js`。    | View.style  | 否   | 所有平台 | 是       |
-| `disabled`      | 如果为 true，用户将无法移动滑块。<br/>默认值为 false。 | bool    | 否   | 所有平台 | 是       |
-| `maximumValue`      | 滑块的初始最大值。<br/>默认值为 1。                      | number      | 否   | 所有平台 | 是       |
-| `minimumTrackTintColor` | 滑块按钮左侧轨道的颜色。<br/>在 iOS 上覆盖默认的蓝色渐变图像。  | [color](https://reactnative.dev/docs/colors) | 否   | 所有平台 | 是       |
-| `minimumValue`      | 滑块的初始最小值。<br/>默认值为 0。       | number      | 否   | 所有平台 | 是       |
-| `lowerLimit`        | 滑动下限。用户将无法滑到该限制以下。              | number      | 否   | Android, iOS | 是      |
-| `upperLimit`        | 滑动上限。用户将无法滑到该限制以上。              | number      | 否   | Android, iOS | 是        |
-| `onSlidingStart`    | 用户开始拖动滑块时调用的回调函数。<br/>初始值作为参数传递给回调处理函数。       | function    | 否   | 所有平台 | 是       |
-| `onSlidingComplete`     | 用户释放滑块时调用的回调函数，无论值是否已更改。<br/>当前值作为参数传递给回调处理函数。    | function    | 否   | 所有平台 | 是       |
-| `onValueChange`     | 用户拖动滑块时持续调用的回调函数。| function    | 否   | 所有平台 | 是       |
-| `step`          | 滑块的步长值。该值应在 0 到 (maximumValue - minimumValue) 之间。默认值为 0。<br/>在 Windows 操作系统上，默认值为滑块范围（从 `minimumValue` 到 `maximumValue`）的 1%。       | number      | 否   | 所有平台 | 是       |
-| `maximumTrackTintColor` | 滑块按钮右侧轨道的颜色。<br/>在 iOS 上覆盖默认的灰色渐变图像。        | [color](https://reactnative.dev/docs/colors) | 否   | 所有平台 | 是       |
-| `value`         | 表示滑块值的只写属性。可用于以编程方式控制滑块拇指的位置。在开始时输入一次仍作为初始值。以编程方式更改值不会触发任何事件。<br/>该值应在 minimumValue 和 maximumValue 之间，默认值分别为 0 和 1。默认值为 0。<br/>_这不是受控组件_，您不需要在拖动过程中更新值。 | number      | 否   | 所有平台 | 是       |
-| `tapToSeek`         | 允许点击滑块轨道来设置拇指位置。<br/>在 iOS 上默认为 false。在 Android 或 Windows 上无效。       | bool    | 否   | iOS      | 否        |
-| `inverted`      | 反转滑块的方向。<br/>默认值为 false。  | bool    | 否   | 所有平台 | 是       |
-| `vertical`      | 如果设置为 `true`，则将滑块方向更改为垂直。<br/>默认值为 false。   | bool    | 否   | Windows      | 是       |
-| `thumbTintColor`    | 前景滑块手柄的颜色。<br/>**注意：** 此属性将覆盖设置的 `thumbImage` 属性，这意味着如果同时设置了 `thumbImage` 和 `thumbTintColor`，用于拇指的图像可能无法正确显示！| [color](https://reactnative.dev/docs/colors) | 否   | Android      | 是       |
-| `maximumTrackImage`     | 分配最大轨道图像。仅支持静态图像。图像的最左侧像素将被拉伸以填充轨道。              | Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |
-| `minimumTrackImage`     | 分配最小轨道图像。仅支持静态图像。图像的最右侧像素将被拉伸以填充轨道。             | Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |
-| `thumbImage`        | 为拇指设置图像。仅支持静态图像。需要是本地或网络图像的 URI；不支持 base64 编码的 SVG。     | Image<br/>.propTypes<br/>.source         | 否   | 所有平台 | 是       |
-| `trackImage`        | 为轨道分配单个图像。仅支持静态图像。图像的中心像素将被拉伸以填充轨道。         | Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |
-| `ref`           | 引用对象。 | MutableRefObject                     | 否   | web      | 否        |
-| `View`          | [继承的 `View` 属性...](https://github.com/facebook/react-native-website/blob/master/docs/view.md#props)      |         |      |      |  |
-| `StepMarker`<sup>5.0.1+</sup> | 用于在滑轨上渲染每个刻度的组件，可根据滑块位置动态改变该刻度的样式。 | FC\<MarkerProps\> | 否 | iOS, Android, Windows | 是 |
-| `renderStepNumber`<sup>5.0.1+</sup> | 启用步骤编号显示功能。步骤编号将显示在滑轨下方。 | bool | 否 | iOS, Android, Windows | 是 |
+| `style`         |  View.style  | 否   | 所有平台 | 是       |用于设置 `Slider` 的样式和布局。详见 `StyleSheet.js` 和 `ViewStylePropTypes.js`。    |
+| `disabled`      |  bool    | 否   | 所有平台 | 是     |如果为 true，用户将无法移动滑块。<br/>默认值为 false。 |
+| `maximumValue`      |  number      | 否   | 所有平台 | 是       |滑块的初始最大值。<br/>默认值为 1。                      |
+| `minimumTrackTintColor` |  [color](https://reactnative.dev/docs/colors) | 否   | 所有平台 | 是       |滑块按钮左侧轨道的颜色。<br/>在 iOS 上覆盖默认的蓝色渐变图像。  |
+| `minimumValue`      |  number      | 否   | 所有平台 | 是       |滑块的初始最小值。<br/>默认值为 0。       |
+| `lowerLimit`        |  number      | 否   | Android, iOS | 是      |滑动下限。用户将无法滑到该限制以下。              |
+| `upperLimit`        |  number      | 否   | Android, iOS | 是        |滑动上限。用户将无法滑到该限制以上。              |
+| `onSlidingStart`    |  function    | 否   | 所有平台 | 是       |用户开始拖动滑块时调用的回调函数。<br/>初始值作为参数传递给回调处理函数。       |
+| `onSlidingComplete`     |  function    | 否   | 所有平台 | 是       |用户释放滑块时调用的回调函数，无论值是否已更改。<br/>当前值作为参数传递给回调处理函数。    |
+| `onValueChange`     | function    | 否   | 所有平台 | 是       |用户拖动滑块时持续调用的回调函数。| 
+| `step`          |  number      | 否   | 所有平台 | 是       |滑块的步长值。该值应在 0 到 (maximumValue - minimumValue) 之间。默认值为 0。<br/>在 Windows 操作系统上，默认值为滑块范围（从 `minimumValue` 到 `maximumValue`）的 1%。       |
+| `maximumTrackTintColor` |  [color](https://reactnative.dev/docs/colors) | 否   | 所有平台 | 是       |滑块按钮右侧轨道的颜色。<br/>在 iOS 上覆盖默认的灰色渐变图像。        |
+| `value`         | number      | 否   | 所有平台 | 是       |表示滑块值的只写属性。可用于以编程方式控制滑块拇指的位置。在开始时输入一次仍作为初始值。以编程方式更改值不会触发任何事件。<br/>该值应在 minimumValue 和 maximumValue 之间，默认值分别为 0 和 1。默认值为 0。<br/>_这不是受控组件_，不需要在拖动过程中更新值。 | 
+| `tapToSeek`         |  bool    | 否   | iOS      | 否        |允许点击滑块轨道来设置拇指位置。<br/>在 iOS 上默认为 false。在 Android 或 Windows 上无效。       |
+| `inverted`      | bool    | 否   | 所有平台 | 是       |反转滑块的方向。<br/>默认值为 false。  | 
+| `vertical`      | bool    | 否   | Windows      | 是       |如果设置为 `true`，则将滑块方向更改为垂直。<br/>默认值为 false。   | 
+| `thumbTintColor`    | [color](https://reactnative.dev/docs/colors) | 否   | Android      | 是       |前景滑块手柄的颜色。<br/>**注意：** 此属性将覆盖设置的 `thumbImage` 属性，这意味着如果同时设置了 `thumbImage` 和 `thumbTintColor`，用于拇指的图像可能无法正确显示！|
+| `maximumTrackImage`     |  Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |分配最大轨道图像。仅支持静态图像。图像的最左侧像素将被拉伸以填充轨道。              |
+| `minimumTrackImage`     |  Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |分配最小轨道图像。仅支持静态图像。图像的最右侧像素将被拉伸以填充轨道。             |
+| `thumbImage`        | Image<br/>.propTypes<br/>.source         | 否   | 所有平台 | 是       |为拇指设置图像。仅支持静态图像。需要是本地或网络图像的 URI；不支持 base64 编码的 SVG。     | 
+| `trackImage`        |  Image<br/>.propTypes<br/>.source         | 否   | iOS      | 否        |为轨道分配单个图像。仅支持静态图像。图像的中心像素将被拉伸以填充轨道。         |
+| `ref`           |  MutableRefObject                     | 否   | web      | 否        |引用对象。 |
+| `View`          |          |      |      |  |[继承的 `View` 属性...](https://github.com/facebook/react-native-website/blob/master/docs/view.md#props)      |
+| `StepMarker` |  FC\<MarkerProps\> | 否 | iOS, Android, Windows | 是 |用于在滑轨上渲染每个刻度的组件，可根据滑块位置动态改变该刻度的样式。 |
+| `renderStepNumber` | bool | 否 | iOS, Android, Windows | 是 | 启用步骤编号显示功能。步骤编号将显示在滑轨下方。 |
 
-## StepMarker<sup>5.0.1+</sup>
+### StepMarker参数
 
-您的自定义组件会渲染到滑块的每一步上，包括滑块的拖动块以及沿滑块全长的其余步骤。该StepMarker属性接受您的自定义组件，并为其提供以下参数：
+自定义组件会渲染到滑块的每一步上，包括滑块的拖动块以及沿滑块全长的其余步骤。该StepMarker属性接受自定义组件，并为其提供以下参数：
 
-| Name         | Description                                                  | Type    | Required | Platform              | HarmonyOS Support |
-| ------------ | ------------------------------------------------------------ | ------- | -------- | --------------------- | ----------------- |
-| stepMarked   | 标识当前刻度是否为滑块所在位置。若用户拖动或点击该刻度，滑块将移至此处且stepMarked参数将变为true。可用于区分渲染自定义滑块组件或自定义刻度标记。 | boolean | 否       | iOS, Android, Windows | 是               |
-| currentValue | 包含Slider当前滑块位置的数值。可用于在刻度标记上显示Slider数值，或根据滑块位置渲染不同变体的刻度标记。 | number  | 否       | iOS, Android, Windows | 是               |
-| index        | 当前自定义刻度标记实例的渲染索引号。可用于在刻度标记内显示步骤序号，或根据刻度在滑轨上的位置渲染多种变体。 | number  | 否       | iOS, Android, Windows | 是               |
-| min          | Slider的最小值，与minimumValue属性相同，未设置时采用相同默认值。 | number  | 否       | iOS, Android, Windows | 是               |
-| max          | Slider的最大值，与maximumValue属性相同，未设置时采用相同默认值。 | number  | 否       | iOS, Android, Windows | 是               |
+| 名称                         | 参数类型            | 必填          |平台  | OpenHarmony平台支持| 描述 |
+|----------------------------- |--------------------|--------------|------|------------------|---------------|
+| stepMarked   |  boolean | 否  |	iOS, Android, Windows|是|标识当前刻度是否为滑块所在位置。若用户拖动或点击该刻度，滑块将移至此处且stepMarked参数将变为true。可用于区分渲染自定义滑块组件或自定义刻度标记。|
+| currentValue | number  | 否       | iOS, Android, Windows | 是 |包含Slider当前滑块位置的数值。可用于在刻度标记上显示Slider数值，或根据滑块位置渲染不同变体的刻度标记。|
+| index        | number  | 否       | iOS, Android, Windows | 是               | 当前自定义刻度标记实例的渲染索引号。可用于在刻度标记内显示步骤序号，或根据刻度在滑轨上的位置渲染多种变体。 |
+| min          | number  | 否       | iOS, Android, Windows | 是               | Slider的最小值，与minimumValue属性相同，未设置时采用相同默认值。 |
+| max          |  number  | 否       | iOS, Android, Windows | 是               |Slider的最大值，与maximumValue属性相同，未设置时采用相同默认值。 |
 
 ## 遗留问题
 
-- [x] upperLimit 和 lowerLimit 只对数值生效，滑动限制不生效: [issue#2](https://github.com/react-native-oh-library/react-native-slider/issues/2)
 - [ ] 不支持滑轨设置图片: [issue#3](https://github.com/react-native-oh-library/react-native-slider/issues/3)
 - [ ] 未适配无障碍: [issue#9](https://github.com/react-native-oh-library/react-native-slider/issues/9)
 - [ ] 不支持点击滑块轨道来设置拇指位置，不支持指定最大轨迹图像，不支持分配最小轨道图像: [issue#10](https://github.com/react-native-oh-library/react-native-slider/issues/10)
 
 ## 其他
+  
+## 目录结构
+````
+/rntpc_react-native-slider  # 项目根目录
+├── example              # 示例工程
+├── harmony              # 鸿蒙适配代码
+│    └─ slider.har          # har包
+│    └─ slider                  # 鸿蒙适配核心代码
+│          └─ index.ets    # 鸿蒙适配代码入口    
+│          └─ src/main/ets  
+│              └─ Slider.ets  # 功能实现代码   
+│              └─ SliderDescriptorWrapper.ets # 功能实现代码
+├── src                  # RN代码
+│    └─ index.ts  # 入口文件 
+│    └─ RNCSliderNativeComponent.ts 类型文件
+│    └─ Slider.tsx # 主滑块组件          
+├── README.md           #  中文安装使用方法
+├── README_en.md   #  英文安装使用方法                   
+````
+  
+## 贡献代码
 
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-slider/pulls) 。
+  
 ## 开源协议
 
 本项目基于 [The MIT License (MIT)](https://github.com/callstack/react-native-slider/blob/main/LICENSE.md) ，请自由地享受和参与开源。
