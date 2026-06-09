@@ -18,6 +18,7 @@
 | ------------------------- | -------------------------- |
 | 1.1304.1               |  0.72 |
 | 1.1313.0               |  0.77 |
+| 1.1314.0               |  0.82 |
 
 For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
 
@@ -32,6 +33,8 @@ Go to the project directory and execute the following instruction:
 npm install --save react-native-calendars@1.1304.1
 #0.77
 npm install --save react-native-calendars@1.1313.0
+#0.82
+npm install --save react-native-calendars@1.1314.0
 ```
 
 #### **yarn**
@@ -41,6 +44,8 @@ npm install --save react-native-calendars@1.1313.0
 yarn add react-native-calendars@1.1304.1
 #0.77
 yarn add react-native-calendars@1.1313.0
+#0.82
+yarn add react-native-calendars@1.1314.0
 ```
 
 The following code shows the basic use scenario of the repository:
@@ -140,7 +145,8 @@ export default MySvgComponent;
 This document is verified based on the following versions:
 
 1. RNOH: 0.72.28; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE：DevEco Studio  5.0.3.535; ROM：5.0.0.31;
-2. RNOH： 0.77.17; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+2. RNOH：0.77.17; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM:6.0.0.120;
 
 ## Properties (If Any)
 
