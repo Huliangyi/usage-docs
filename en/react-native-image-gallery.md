@@ -1,24 +1,22 @@
-> Template version: v0.2.0
+> Template version: v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-gallery</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-image-gallery">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="">
-        <img src="https://img.shields.io/badge/license-ISC-green.svg" alt="License" />
-    </a>
-</p>
 
->   [!tip]  
->
-> [GitHub address](https://github.com/react-native-oh-library/react-native-image-gallery/tree/sig)
+This project is based on [react-native-image-gallery](https://github.com/meliorence/react-native-image-gallery).
 
-## Installation and Usage
+> [!TIP] [GitHub](https://github.com/react-native-oh-library/react-native-image-gallery/tree/sig)
 
-Find the matching version information in the release address of a third-party library：[@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases).For older versions that are not published to npm, please refer to the [installation guide](/tgz-usage-en.md) to install the tgz package.
+Please refer to the Release page of the corresponding third-party library for version information:
+
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | API Version | Community Baseline Version | npm Address              |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-gallery | ~ 2.2.0    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-gallery/releases) | 0.77/0.82 | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-gallery) | 
+| @react-native-ohos/react-native-image-gallery | ~ 2.1.6    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-gallery/releases) | 0.72 | No | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-gallery) |
+| @react-native-oh-tpl/react-native-image-gallery | <= 2.1.5-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-gallery/releases) | 0.72 | No | API12+ |2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-gallery) | 
+
+## 1. Installation and Usage
 
 Go to the project directory and execute the following instruction:
 
@@ -29,13 +27,13 @@ Go to the project directory and execute the following instruction:
 #### **npm**
 
 ```bash
-npm i @react-native-oh-tpl/react-native-image-gallery
+npm install @react-native-ohos/react-native-image-gallery
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-image-gallery
+yarn add @react-native-ohos/react-native-image-gallery
 ```
 
 <!-- tabs:end -->
@@ -63,13 +61,15 @@ import Gallery from 'react-native-image-gallery';
   }
 ```
 
-### Compatibility
+### 2. Compatibility
 
 To use this repository, you need to use the correct React-Native and RNOH versions. In addition, you need to use DevEco Studio and the ROM on your phone.
 
-Check the release version information in the release address of the third-party library: [@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases)
+The content of this document has been verified based on the following versions:
 
-#### Properties
+1. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
+
+### 3. Properties
 
 | Prop   | Description | Type  | Default | Platform | HarmonyOS Support |
 | --------------------- | --------------------- | -------- | -------- |----------|-------------------|
@@ -86,10 +86,10 @@ Check the release version information in the release address of the third-party 
 `onSingleTapConfirmed` | Fired after a single tap | `function`|   |      all    | yes               |
 `onLongPress` | Fired after a long press | `function`|     |      all    | yes               |
 
-## Known Issues
+## 4. Known Issues
 
-## Others
+## 5. Others
 
-## License
+## 6. License
 
 This project is licensed under [The ISC License (ISC)](https://choosealicense.com/licenses/isc).
