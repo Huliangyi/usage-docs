@@ -21,7 +21,7 @@ This third-party library has been migrated to Gitcode and is now available for d
 | @react-native-ohos/react-native-orientation | ~3.3.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.82.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 | @react-native-ohos/react-native-orientation | ~3.2.0 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.77.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
 | @react-native-ohos/react-native-orientation | ~3.1.4 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-orientation/releases) | 0.72.* | Yes | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-orientation) |
-| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
+| @react-native-oh-tpl/react-native-orientation | <= 3.1.3-0.0.4@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-orientation/releases) | 0.72.* | No | API12+ | 3.1.3 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-orientation) |
 
 ## 1. Installation and Usage
 
@@ -358,8 +358,8 @@ For details, see [react-native-orientation](https://github.com/yamill/react-nati
 | lockToLandscapeLeft    | Lock the orientation of the app to landscape and rotated to the left     | function | No       | IOS/Android | yes               |
 | lockToLandscapeRight   | Lock the orientation of the app to landscape and rotated to the right    | function | No       | IOS/Android | yes               |
 | unlockAllOrientations  | Unlocks the orientation of the app, allowing the device to rotate freely | function | No       | IOS/Android | yes               |
-| getOrientation         | Get the direction of the current device                                  | callback | No       | IOS/Android | yes               |
-| getSpecificOrientation | Obtains the direction of the current device                              | callback | No       | IOS/Android | yes               |
+| getOrientation         | Get the direction of the current device                                  | function | No       | IOS/Android | yes               |
+| getSpecificOrientation | Obtains the direction of the current device                              | function | No       | IOS/Android | yes               |
 
 ## 5. Events
 
@@ -371,10 +371,10 @@ For details, see [react-native-orientation](https://github.com/yamill/react-nati
 
 | Name                              | Description                                       | Type     | Required | Platform    | HarmonyOS Support |
 | --------------------------------- | ------------------------------------------------- | -------- | -------- | ----------- | ----------------- |
-| addOrientationListener            | Enable monitoring of screen orientation changes   | callback | No       | IOS/Android | yes               |
-| addSpecificOrientationListener    | Start to monitor the change of screen orientation | callback | No       | IOS/Android | yes               |
-| removeOrientationListener         | Remove Listen Screen Orientation Change           | callback | No       | IOS/Android | yes               |
-| removeSpecificOrientationListener | Remove Monitor Screen Specific Orientation Change | callback | No       | IOS/Android | yes               |
+| addOrientationListener            | Enable monitoring of screen orientation changes   | function | No       | IOS/Android | yes               |
+| addSpecificOrientationListener    | Start to monitor the change of screen orientation | function | No       | IOS/Android | yes               |
+| removeOrientationListener         | Remove Listen Screen Orientation Change           | function | No       | IOS/Android | yes               |
+| removeSpecificOrientationListener | Remove Monitor Screen Specific Orientation Change | function | No       | IOS/Android | yes               |
 
 ## 6. Others
 
