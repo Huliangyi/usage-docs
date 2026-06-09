@@ -1,43 +1,43 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-drawer-layout-polyfill</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/rnc-archive/react-native-drawer-layout-polyfill">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://www.mit-license.org/">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-drawer-layout-polyfill</center>
 
+## 简介
 
-> [!TIP] [Github 地址](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/tree/v2.0.0)
+react-native-drawer-layout-polyfill 提供了侧滑抽屉菜单功能，帮助开发者实现跨平台的导航体验。
 
-## 安装与使用
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install react-native-drawer-layout-polyfill@2.0.0
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add react-native-drawer-layout-polyfill@2.0.0
 ```
 
-<!-- tabs:end -->
+## 约束与限制
 
+### 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 使用示例
 下面的代码展示了这个库的基本使用场景：
 
-```tsx
+> [!WARNING] 使用时 import 的库名不变。
+
+```javascript
 import React, { useState, useRef } from "react";
 import { Button, Text, StyleSheet, View, TextInput } from "react-native";
 import DrawerLayout from "react-native-drawer-layout-polyfill";
@@ -224,49 +224,47 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 约束与限制
-
-### 兼容性
-
-在以下版本验证通过
-
-1. RNOH：0.72.20; SDK：HarmonyOS NEXT Developer Preview2; IDE：DevEco Studio 5.0.3.200; ROM：205.0.0.18;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-
-## 属性
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-详情见[react-native-drawer-layout-polyfill](https://reactnative.dev/docs/drawerlayoutandroid)
+### 属性
+| 名称       | 参数类型     | 必填  | 平台  | HarmonyOS平台支持 | 描述 |
+|------------|------------|----------------------|------|-----|----------------|
+| renderNavigationView     | function | YES | Android IOS | YES | 一种将渲染在屏幕侧边、可滑动唤出的导航视图。|
+| drawerPosition           | string   | NO  | Android IOS | YES | 指定抽屉式导航栏滑入屏幕时对应的侧边方向。默认设置为左侧。枚举类型：('left', 'right')。 |
+| drawerWidth              | number | NO | Android IOS | YES | 指定抽屉的宽度，更准确地说，是从窗口边缘滑入的视图的宽度。|
+| keyboardDismissMode      | string | NO | Android IOS | YES | 决定拖动操作是否会收起软键盘。取值 none（默认值）时，拖动不会收起软键盘；取值 on-drag 时，拖动时软键盘即会收起。|
+| drawerLockMode           | string | NO | Android IOS | YES| 指定抽屉的锁定模式。抽屉可被锁定为三种状态：unlocked（默认）：抽屉会响应触摸手势，支持打开 / 关闭操作；locked-closed：抽屉保持关闭状态，不能使用手势打开；locked-open：抽屉保持打开状态，不能使用手势关闭。 |
+| drawerBackgroundColor    | string | NO | Android IOS | YES | 指定抽屉的背景颜色，默认值为白色。若需设置抽屉的不透明度，请使用 rgba 颜色值。|
+| statusBarBackgroundColor | string | NO | Android | NO | 使抽屉占据整个屏幕并绘制状态栏背景，以允许其在状态栏上方展开。此功能仅在 API 21 及以上版本生效，不支持 iOS 和鸿蒙系统。|
+| onDrawerOpen             | function | NO | Android IOS | YES | 导航视图被打开后的回调函数。|
+| onDrawerClose            | function | NO | Android IOS | YES | 导航视图被关闭后的回调函数。|
+| onDrawerSlide            | function | NO | Android IOS | YES | 导航视图发生交互时的回调函数。|
+| onDrawerStateChanged     | function | NO | Android IOS | YES | 导航视图的状态变化时的回调函数。有三种状态： idle，导航视图没有发生任何交互；dragging，导航视图正在进行交互； settling，导航视图正在发生交互，并且导航视图正在完成其关闭或打开动画。|            
 
-| Name                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                        | Type     | Required | Platform    | HarmonyOS Support | note                                                   |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ----------- | ----------------- | ------------------------------------------------------ |
-| renderNavigationView     | 一种将渲染在屏幕侧边、可滑动唤出的导航视图。                                                                                                                                                                                                                                                                                                                                          | function | YES      | Android IOS | YES               |                                                        |
-| drawerPosition           | 指定抽屉式导航栏滑入屏幕时对应的侧边方向。默认设置为左侧。枚举类型：('left', 'right')                                                                                                                                                                                                                                                                                                          | string   | NO       | Android IOS | YES               |                                                        |
-| drawerWidth              | 指定抽屉的宽度，更准确地说，是从窗口边缘滑入的视图的宽度。                                                                                                                                                                                                                                                                                                             | number   | NO       | Android IOS | YES               |                                                        |
-| keyboardDismissMode      | 决定拖动操作是否会收起软键盘。取值 none（默认值）时，拖动不会收起软键盘；取值 on-drag 时，拖动时软键盘即会收起。                                                                                                                                                                                                                                            | string   | NO       | Android IOS | YES               |                                                        |
-| drawerLockMode           | 指定抽屉的锁定模式。抽屉可被锁定为三种状态：unlocked（默认）：抽屉会响应触摸手势，支持打开 / 关闭操作；locked-closed：抽屉保持关闭状态，不能使用手势打开；locked-open：抽屉保持打开状态，不能使用手势关闭。 | string   | NO       | Android IOS | YES               |                                                        |
-| drawerBackgroundColor    | 指定抽屉的背景颜色，默认值为白色。若需设置抽屉的不透明度，请使用 rgba 颜色值。                                                                                                                                                                                                                                                                                                  | string   | NO       | Android IOS | YES               |                                                        |
-| statusBarBackgroundColor | 使抽屉占据整个屏幕并绘制状态栏背景，以允许其在状态栏上方展开。此功能仅在 API 21 及以上版本生效，不支持 iOS 和鸿蒙系统。                                                                                                                                                                                                                       | string   | NO       | Android     | NO                | 该原生库仅支持安卓。|
-| onDrawerOpen             | 导航视图被打开后的回调函数。                                                                                                                                                                                                                                                                                                                                                                      | function | NO       | Android IOS | YES               |                                                        |
-| onDrawerClose            | 导航视图被关闭后的回调函数。                                                                                                                                                                                                                                                                                                                                                                      | function | NO       | Android IOS | YES               |                                                        |
-| onDrawerSlide            | 导航视图发生交互时的回调函数。                                                                                                                                                                                                                                                                                                                                                         | function | NO       | Android IOS | YES               |                                                        |
-| onDrawerStateChanged     | 导航视图的状态变化时的回调函数。有三种状态： idle，导航视图没有发生任何交互；dragging，导航视图正在进行交互； settling，导航视图正在发生交互，并且导航视图正在完成其关闭或打开动画。                                                                                                                                                                                                                                                            | function | NO       | Android IOS | YES               |                                                        |
-
-## 方法
-
-| Name        | Description        | Required | Platform    | HarmonyOS Support |
-| ----------- | ------------------ | -------- | ----------- | ----------------- |
-| openDrawer  | 打开弹框。          | NO       | Android IOS | YES               |
-| closeDrawer | 关闭弹框。          | NO       | Android IOS | YES               |
+### 方法
+| 名称       |  必填  | 平台  | HarmonyOS平台支持 | 描述 |
+|-----------|--------|------|-----|----------------|
+| openDrawer  | NO | Android IOS | YES | 打开弹框。|
+| closeDrawer | NO | Android IOS | YES | 关闭弹框。|
 
 ## 遗留问题
 
-- [ ] 属性statusBarBackgroundColor 鸿蒙暂不支持。[issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
+- [ ] 属性statusBarBackgroundColor 鸿蒙暂不支持，该原生库仅支持安卓。[issue#10](https://github.com/rnc-archive/react-native-drawer-layout-polyfill/issues/10)
 
 ## 其他
+  
+## 目录结构
+````
+/react-native-drawer-layout-polyfill
+├── README.md                # 项目说明文档
+├── package.json             # npm 包配置文件
+└── src/                     # 源代码目录
+    └── index.js             # 入口文件          
+````
 
 ## 开源协议
 

@@ -1,46 +1,43 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-indicators</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/n4kz/react-native-indicators">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/n4kz/react-native-indicators/blob/master/license.txt">
-        <img src="https://img.shields.io/badge/license-BSD-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-indicators</center>
 
-> [!TIP] [Github 地址](https://github.com/n4kz/react-native-indicators)
+## 简介
 
-## 安装与使用
+react-native-indicators是一个为应用设计的加载指示器组件库，提供了多种风格的活动指示器。
+
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-
-
-<!-- tabs:start -->
-
-#### **npm**
+**npm**
 
 ```bash
 npm install react-native-indicators@0.17.0
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add react-native-indicators@0.17.0
 ```
 
-<!-- tabs:end -->
+## 约束与限制
 
+### 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 使用示例
 下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
 
-```js
+```javascript
 import React, { Component } from 'react';
 import { AppRegistry, StatusBar, View, Platform, Dimensions } from 'react-native';
 import {
@@ -132,7 +129,6 @@ const { width, height } = Dimensions.get('window');
     }
   }
 
-
 const styles = {
   container: {
   height: height-100,
@@ -157,112 +153,114 @@ const styles = {
 };
 ```
 
-## 约束与限制
-
-### 兼容性
-
-要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
-
-本文档内容基于以下版本验证通过：
-
-1. RNOH: 0.72.27; SDK: HarmonyOS-Next-DB1 5.0.0.25 (API Version 12 Canary4); IDE: DevEco Studio 5.0.3.400; ROM: 3.0.0.25;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-
-## 属性
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
-> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
-
+> [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS平台支持 该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### Common properties
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
-| ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| animationEasing  | Animation easing function	   | Function  | NO | ALL      | YES |
-| animationDuration  | 	Animation duration in ms     | Number | NO | ALL      | YES |
-| animating  | 	Animation toggle    | Boolean | NO | ALL      | YES |
-| interaction  | Animation is interaction  | Boolean | NO | ALL      | YES |
-| hidesWhenStopped  | Hide when not animating   | Boolean | NO | ALL      | YES |
+
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  | 描述 |
+| ---- |  ---- | -------- | -------- | ------------------ |----------- |
+| animationEasing | Function  | No | All | Yes |动画缓动函数	|
+| animationDuration | Number | No | All | Yes |	动画持续时间（毫秒） | 
+| animating | Boolean | No | All  | Yes |	动画开关 |
+| interaction | Boolean | No | All | Yes |动画是否为交互式 | 
+| hidesWhenStopped |Boolean | No | All | Yes | 未动画时隐藏 |
 
 ### BallIndicator
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| count  | Component count    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color |  String  | No | All      | Yes |组件颜色    |
+| count |  Number  | No | All      | Yes |组件数量    |
+| size  |  Number  | No | All      | Yes |基础组件尺寸    |
 
 
 ### BarIndicator 
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| count  | Component count    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color | String  | No | All      | Yes | 组件颜色    |
+| count | Number  | No | All      | Yes | 组件数量     |
+| size  | Number  | No | All      | Yes | 基础组件尺寸    | 
 
 ### DotIndicator  
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| count  | Component count    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color | String  | No | All      | Yes | 组件颜色    |
+| count | Number  | No | All      | Yes | 组件数量    | 
+| size  | Number  | No | All      | Yes | 基础组件尺寸    | 
 
 ### MaterialIndicator   
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| trackWidth  | Indicator track width    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color  |  String  | No | All | Yes | 组件颜色 |
+| trackWidth  | Number  | No | All | Yes | 指示器轨道宽度 |
+| size  | Number  | No | All | Yes |  基础组件尺寸 |
 
 ### PacmanIndicator    
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color | String  | No | All      | Yes | 组件颜色    | 
+| size  | Number  | No | All      | Yes | 基础组件尺寸    |
 
 ### PulseIndicator     
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color |  String  | No | All      | Yes | 组件颜色    |
+| size  |  Number  | No | All      | Yes | 基础组件尺寸    |
 
 ### SkypeIndicator    
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| count  | Component count    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
-| minScale  | Minimum component scale    | Number  | NO | ALL      | YES |
-| maxScale  | Maximum component scale    | Number  | NO | ALL      | YES |
+| color | String  | No | All      | Yes | 组件颜色    |
+| count | Number  | No | All      | Yes | 组件数量    |
+| size  | Number  | No | All      | Yes | 基础组件尺寸    |
+| minScale | Number  | No | All      | Yes | 最小组件缩放比例    |
+| maxScale | Number  | No | All      | Yes | 最大组件缩放比例    |
 
 ### UIActivityIndicator    
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| count  | Component count    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
+| color | String  | No | All | Yes | 组件颜色 |
+| count | Number  | No | All | Yes | 组件数量  |
+| size  | Number  | No | All | Yes | 基础组件尺寸 |
 
 ### WaveIndicator     
 
-| Name | Description | Type | Required | Platform | HarmonyOS Support  |
+| 名称 |  参数类型 | 必填 | 平台 | HarmonyOS平台支持  |描述 |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| color  | Component color    | String  | NO | ALL      | YES |
-| count  | Component count    | Number  | NO | ALL      | YES |
-| size  | Base component size    | Number  | NO | ALL      | YES |
-| waveFactor  | Wave base number   | Number  | NO | ALL      | YES |
-| waveMode  | Wave appearance    | String  | NO | ALL      | YES |
+| color | String | No | ALL | Yes | 组件颜色 |
+| count | Number | No | ALL | Yes | 组件数量 |
+| size  | Number | No | ALL | Yes | 基础组件尺寸 |
+| waveFactor| Number | No | ALL | Yes |  波浪基数 | 
+| waveMode  | String | No | ALL | Yes | 波浪外观 |
 
 ## 遗留问题
 
 ## 其他
+  
+## 目录结构
+````
+/react-native-indicators  # 项目根目录
+├── example              # 示例工程
+├── src                 
+│    └─ components # 功能组件  
+├── src  # 入口文件       
+├── README.md           # 中文安装使用方法 
+├── README_en.md   # 英文安装使用方法                  
+````
+  
+## 贡献代码
 
 ## 开源协议
 
