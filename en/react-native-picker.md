@@ -267,7 +267,7 @@ This document is verified based on the following versions:
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | --- |---------|---------| ------ | ----------- |-------------------|
 |isLoop                | Whether the column content can be looped | boolean      | yes   |    Android   | yes               |
-|pickerTextEllipsisLen | Starting ellipsis length of the text | number       | yes   |    Android   | yes<sup>changed in 4.5.0</sup> |
+|pickerTextEllipsisLen | Starting ellipsis length of the text | number       | yes   |    Android   | yes<sup>changed in 4.4.1</sup> |
 |pickerConfirmBtnText  | Text content of the confirm button | string       | yes   |iOS/Android  | yes               |
 |pickerCancelBtnText   | Text content of the cancel button | string       | yes   |iOS/Android  | yes               |
 |pickerTitleText       | Text content of the top title | string       | yes   |iOS/Android  | yes               |
@@ -280,7 +280,7 @@ This document is verified based on the following versions:
 |wheelFlex             | Proportion of each column in the picker | array        | yes   |iOS/Android  | no                |
 |pickerFontSize        | Font size of the picker content | number       | yes   |iOS/Android  | yes               |
 |pickerFontColor       | Font color of the picker | array        | yes   |iOS/Android  | yes               |
-|pickerFontFamily      | Font style of the picker | string       | no    |iOS/Android  | yes<sup>changed in 4.5.0</sup> |
+|pickerFontFamily      | Font style of the picker | string       | no    |iOS/Android  | yes<sup>changed in 4.4.1</sup> |
 |pickerRowHeight       | Row height of the picker | number       | yes   |iOS           | yes               |
 |pickerData            | Data to be filled in the picker | array        |  no   |iOS/Android  | yes               |
 |selectedValue         | Default selected value of the picker | array        |  no   |iOS/Android  | yes               |
