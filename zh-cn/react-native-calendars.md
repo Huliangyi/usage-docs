@@ -18,6 +18,7 @@
 | ------------------------- | -------------------------- |
 | 1.1304.1               |  0.72 |
 | 1.1313.0               |  0.77 |
+| 1.1314.0               |  0.82 |
 
 对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
 
@@ -32,6 +33,8 @@
 npm install --save react-native-calendars@1.1304.1
 #0.77
 npm install --save react-native-calendars@1.1313.0
+#0.82
+npm install --save react-native-calendars@1.1314.0
 ```
 
 #### **yarn**
@@ -41,6 +44,8 @@ npm install --save react-native-calendars@1.1313.0
 yarn add react-native-calendars@1.1304.1
 #0.77
 yarn add react-native-calendars@1.1313.0
+#0.82
+yarn add react-native-calendars@1.1314.0
 ```
 
 下面的代码展示了这个库的基本使用场景：
@@ -139,8 +144,9 @@ export default MySvgComponent;
 
 本文档内容基于以下版本验证：
 
-1. RNOH: 0.72.28; SDK：HarmonyOS-Next-DB1 5.0.0.25; IDE：DevEco Studio  5.0.3.535; ROM：5.0.0.31;
-2. RNOH： 0.77.17; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+1. RNOH: 0.72.28; SDK: HarmonyOS-Next-DB1 5.0.0.25; IDE: DevEco Studio  5.0.3.535; ROM: 5.0.0.31;
+2. RNOH: 0.77.17; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio  6.0.0.868; ROM: 6.0.0.112;
+3. RNOH: 0.82.1; SDK: HarmonyOS 6.0.1 Release SDK; IDE: DevEco Studio 6.0.1 Release; ROM: 6.0.0.120;
 
 ## 属性
 
