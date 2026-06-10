@@ -129,8 +129,9 @@ The following lists the mapping between [textContentType](https://reactnative.cn
 
 //Instructions:
 // 1. The textContentType configuration item 'name' and ('familyName', 'givenName') cannot be used in the same form at the same time (they can be used together in the passport information scenario).
-// 2. 'nickName', 'organization', and 'taxId' cannot be saved, but they can be autofilled, provided that the logged-in Huawei account is real-name verified and has set a nickname, company name, and company tax ID.
+// 2. 'nickName', 'organization' (API 18+), and 'taxId' (API 18+) cannot be saved, but they can be autofilled, provided that the logged-in Huawei account is real-name verified and has set a nickname, company name, and company tax ID.
 // 3. The use of 'licensePlate' requires the logged-in Huawei account to be real-name verified, and a record of the Huawei account owner's data (name and email, with the name being the real name in the real-name verification) must be added to the autofill history form first.
+// 4. The following fields are supported from API 18: 'passportNumber' (passport number), 'validity' (passport validity), 'issueAt' (place of issue), 'organization' (company name), 'taxId' (company tax ID), and 'licensePlate' (license plate). On devices earlier than API 18, saving or autofilling these fields may not work.
 {
     "countryName": COUNTRY_ADDRESS, // Country
     "fullStreetAddress": FULL_STREET_ADDRESS, // Detailed address
@@ -142,15 +143,15 @@ The following lists the mapping between [textContentType](https://reactnative.cn
     "idCardNumber":ID_CARD_NUMBER,//ID card number
     "familyName":PERSON_LAST_NAME,//Last name
     "givenName":PERSON_FIRST_NAME,//First name
-    "passportNumber":PASSPORT_NUMBER,//passportNumber
-    "validity":VALIDITY,//validity
-    "issueAt":ISSUE_AT,//issueAt
+    "passportNumber":PASSPORT_NUMBER,//passportNumber, API 18+
+    "validity":VALIDITY,//validity, API 18+
+    "issueAt":ISSUE_AT,//issueAt, API 18+
     "nickName":NICKNAME,//nickName
     "formatAddress":FORMAT_ADDRESS,//format address
     "detailInfoWithoutStreet":DETAIL_INFO_WITHOUT_STREET,//detail info without street
-    "licensePlate":LICENSE_PLATE,//license plate
-    "organization":ORGANIZATION,//organization
-    "taxId":TAX_ID,//tax id
+    "licensePlate":LICENSE_PLATE,//license plate, API 18+
+    "organization":ORGANIZATION,//organization, API 18+
+    "taxId":TAX_ID,//tax id, API 18+
     
 }
 ```
