@@ -338,8 +338,10 @@ ohpm install
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| onProgress | 录音进度回调函数，接收 { currentTime: number }。stopRecording会在200ms延迟后自动清除onProgress回调引用。 | function | no | Android/IOS | yes |
-| onFinished | 录音完成回调函数，接收 { base64(仅当IncludeBase64为true时可用，否则为 undefined。), duration, status, audioFileURL, audioFileSize }。stopRecording会在200ms延迟后自动清除onFinished回调引用 | function | no | Android/IOS | yes |
+| onProgress | 录音进度回调函数，接收 { currentTime: number } | function | no | Android/IOS | yes |
+| onFinished | 录音完成回调函数，接收 { base64(仅当IncludeBase64为true时可用，否则为 undefined), duration, status, audioFileURL, audioFileSize } | function | no | Android/IOS | yes |
+
+注意：stopRecording会在200ms延迟后自动清除onProgress和onFinished回调引用。在开始新的录音前，需要重新设置这些回调并调用prepareRecordingAtPath。
 
 ## 5. API
 

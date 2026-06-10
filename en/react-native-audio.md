@@ -336,8 +336,10 @@ This document is verified based on the following versions:
 
 | Name | Description | Type | Required | Platform | HarmonyOS Support  |
 | ---- | ----------- | ---- | -------- | -------- | ------------------ |
-| onProgress | Recording progress callback function. Receives { currentTime: number }. The onProgress callback reference is automatically cleared by stopRecording after a 200ms delay. | function | no | Android/IOS | yes |
-| onFinished | Recording completion callback function. Receives { base64 (available only when IncludeBase64 is true), duration, status, audioFileURL, audioFileSize }. The onFinished callback reference is automatically cleared by stopRecording after a 200ms delay. | function | no | Android/IOS | yes |
+| onProgress | Recording progress callback function. Receives { currentTime: number }. | function | no | Android/IOS | yes |
+| onFinished | Recording completion callback function. Receives { base64 (available only when IncludeBase64 is true; otherwise undefined), duration, status, audioFileURL, audioFileSize }. | function | no | Android/IOS | yes |
+
+Note: stopRecording automatically clears the onProgress and onFinished callback references after a 200ms delay. Before starting a new recording session, you must reassign these callbacks and call prepareRecordingAtPath.
 
 ## 5. APIs
 
