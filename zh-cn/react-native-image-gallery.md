@@ -1,24 +1,22 @@
-> 模板版本：v0.2.0
+> 模板版本：v0.4.0
 
 <p align="center">
   <h1 align="center"> <code>react-native-image-gallery</code> </h1>
 </p>
-<p align="center">
-    <a href="https://github.com/react-native-oh-library/react-native-image-gallery">
-        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="">
-        <img src="https://img.shields.io/badge/license-ISC-green.svg" alt="License" />
-    </a>
-</p>
 
->   [!TIP]  
->
-> [Github 地址](https://github.com/react-native-oh-library/react-native-image-gallery/tree/sig)
+本项目基于 [react-native-image-gallery](https://github.com/meliorence/react-native-image-gallery) 开发。
 
-## 安装与使用
+> [!TIP] [GitHub](https://github.com/react-native-oh-library/react-native-image-gallery/tree/sig)
 
-请到三方库的 Releases 发布地址查看配套的版本信息：[@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases) 。对于未发布到npm的旧版本，请参考[安装指南](/tgz-usage.md)安装tgz包。
+请到三方库的 Releases 发布地址查看配套的版本信息：
+
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-image-gallery | ~ 2.2.0    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-gallery/releases) | 0.77/0.82 | 否 | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-gallery) | 
+| @react-native-ohos/react-native-image-gallery | ~ 2.1.6    | [Gitcode](https://gitcode.com/openharmony-sig/rntpc_react-native-image-gallery/releases) | 0.72 | 否 | API12+ | 2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-image-gallery) |
+| @react-native-oh-tpl/react-native-image-gallery | <= 2.1.5-0.0.1@deprecated    | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-image-gallery/releases) | 0.72 | 否 | API12+ |2.1.5 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-image-gallery) | 
+
+## 1. 安装与使用
 
 进入到工程目录并输入以下命令：
 
@@ -27,18 +25,18 @@
 #### **npm**
 
 ```bash
-npm i @react-native-oh-tpl/react-native-image-gallery
+npm install @react-native-ohos/react-native-image-gallery
 ```
 
 #### **yarn**
 
 ```bash
-yarn add @react-native-oh-tpl/react-native-image-gallery
+yarn add @react-native-ohos/react-native-image-gallery
 ```
 
 <!-- tabs:end -->
 
-快速使用：
+下面的代码展示了这个库的基本使用场景：
 
 > [!WARNING] 使用时 import 的库名不变。
 
@@ -61,33 +59,35 @@ import Gallery from 'react-native-image-gallery';
   }
 ```
 
-### 兼容性
+### 2. 兼容性
 
 要使用此库，需要使用正确的 React-Native 和 RNOH 版本。另外，还需要使用配套的 DevEco Studio 和 手机 ROM。
 
-请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：[@react-native-oh-tpl/react-native-image-gallery Releases](https://github.com/react-native-oh-library/react-native-image-gallery/releases)
+在以下版本验证通过：
 
-#### 属性
+1. RNOH: 0.82.22; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.878; ROM: 6.0.0.130;
 
-| Prop   | Description | Type  | Default | Platform | HarmonyOS Support |
+### 3. 属性
+
+| 名称 | 描述 | 类型 | 默认设置 | 平台 | HarmonyOS 支持  |
 | --------------------- | --------------------- | -------- | -------- |----------|-------------------|
-`images` | Your array of images | `array` | Required | all      | yes               |
-`initialPage` | Image displayed first | `number` | `0`|    all      | yes               |
-`imageComponent` | Custom function to render your images, 1st param is the image props, 2nd is its dimensions | `function` | `<Image>` component|    all      | yes               |
-`errorComponent` | Custom function to render the page of an image that couldn't be displayed | `function` | A `<View>` with a stylized error|    all      | yes               |
-`flatListProps` | Props to be passed to the underlying `FlatList` | `object` | `{windowSize: 3}`|     all     | yes               |
-`pageMargin` | Blank space to show between images | `number` | `0`|     all     | yes               |
-`onPageSelected` | Fired with the index of page that has been selected | `function`|          |    all      | yes               |
-`onPageScrollStateChanged` | Called when page scrolling state has changed, see [scroll state and events](#scroll-state-and-events) | `function`|     |  all        | yes               |
-`onPageScroll` | Scroll event, see [scroll state and events](#scroll-state-and-events) | `function`|      |    all      | yes               |
-`scrollViewStyle` | Custom style for the `FlatList` component | `object` | `{}`|     all     | yes               |
-`onSingleTapConfirmed` | Fired after a single tap | `function`|   |      all    | yes               |
-`onLongPress` | Fired after a long press | `function`|     |      all    | yes               |
+`images` | 图片数组 | `array` | Required | 所有平台      | 是               |
+`initialPage` | 初始显示的图片索引 | `number` | `0`|    所有平台      | 是               |
+`imageComponent` | 自定义渲染图片的函数，第一个参数为图片属性，第二个为图片尺寸 | `function` | `<Image>` component|    所有平台      | 是               |
+`errorComponent` | 自定义渲染加载失败图片页面的函数 | `function` | A `<View>` with a stylized error|    所有平台      | 是               |
+`flatListProps` | 传递给底层 FlatList 的属性 | `object` | `{windowSize: 3}`|     所有平台     | 是               |
+`pageMargin` | 图片之间的空白间距 | `number` | `0`|     所有平台     | 是               |
+`onPageSelected` | 当页面被选中时触发，回调参数为选中页面的索引 | `function`|          |    所有平台      | 是               |
+`onPageScrollStateChanged` | 页面滚动状态变化时调用，详见滚动状态与事件 | `function`|     |  所有平台        | 是               |
+`onPageScroll` | 滚动事件，详见滚动状态与事件 | `function`|      |    所有平台      | 是               |
+`scrollViewStyle` | 	自定义 FlatList 组件的样式 | `object` | `{}`|     所有平台     | 是               |
+`onSingleTapConfirmed` | 单击确认后触发 | `function`|   |      所有平台    | 是               |
+`onLongPress` | 长按后触发 | `function`|     |      所有平台    | 是               |
 
-## 遗留问题
+## 4. 遗留问题
 
-## 其他
+## 5. 其他
 
-## 开源协议
+## 6. 开源协议
 
 本项目基于 [The ISC License (ISC)](https://choosealicense.com/licenses/isc) ，请自由地享受和参与开源。
