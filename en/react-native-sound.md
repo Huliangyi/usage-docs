@@ -4,7 +4,7 @@ This project is based on [react-native-sound](https://github.com/zmxv/react-nati
 
 | Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-sound |  ~ 1.2.3    | [Github Releases](https://gitcode.com/du-wenboboo/usage-docs/releases?presetConfig={%22tags%22:0,%22release%22:0}) | 0.61.* | No | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/react-native-sound) |
+| @react-native-ohos/react-native-sound |  ~ 0.11.2-0.61.1    | [Github Releases](https://gitcode.com/du-wenboboo/usage-docs/releases?presetConfig={%22tags%22:0,%22release%22:0}) | 0.61.* | No | API12+ | 0.11.2 | [Npm Address](https://www.npmjs.com/package/react-native-sound) |
 
 ## Introduction
 
@@ -31,7 +31,7 @@ yarn add @react-native-ohos/react-native-sound
 
 |                                      | Whether to support autolink | RN framework version |
 |--------------------------------------|-----------------|------------|
-| ~ 0.11.3                             |  No              |  0.61    |
+| ~ 0.11.2-0.61.1                           |  No              |  0.61    |
 
 
 Projects using AutoLink need to configure according to this document. Autolink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md

@@ -4,7 +4,7 @@ This project is based on [react-native-udp](https://github.com/tradle/react-nati
 
 | Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-udp | ~ 4.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.77.* | No | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-udp) |
+| @react-native-ohos/react-native-udp | ~ 4.1.7-0.61.1    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.61.* | No | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-udp) |
 
 ## Introduction
 
@@ -31,7 +31,7 @@ yarn add @react-native-ohos/react-native-udp
 
 |                                      | Whether to support autolink | RN framework version |
 |--------------------------------------|-----------------|------------|
-| ~4.2.0                             |  No              |  0.61    |
+| ~ 4.1.7-0.61.1                       |  No              |  0.61    |
 
 Projects using AutoLink need to configure according to this document. Autolink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 

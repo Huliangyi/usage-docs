@@ -4,7 +4,7 @@ This project is based on [react-native-swiper](https://github.com/leecade/react-
 
 | Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compile API Version | Community Baseline Version | npm Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-oh-tpl/react-native-swiper |  1.6.1    | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases}) | 0.61.* | No | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/react-native-swiper) |
+| @react-native-ohos/react-native-swiper |  ~ 1.6.0-0.61.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases}) | 0.61.* | No | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/react-native-swiper) |
 
 ## Introduction
 
