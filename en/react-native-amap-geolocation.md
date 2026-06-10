@@ -516,6 +516,7 @@ open `entry/src/main/resources/base/element/string.json`, add the following cont
 | setWifiScan  | Set whether to allow WiFi refresh calls | void          | no      | Android      | no                |
 | start  | Start continuous location | void          | no      | iOS/Android      | yes               |
 | stop  | Stop continuous location | void          | no      | iOS/Android      | yes               |
+| GeoLanguage  | Reverse Geographical Information Language Enum Constants: ZH=Chinese (1), EN=English (2) | GeoLanguage.ZH/GeoLanguage.EN          | no      | iOS/Android        | yes               |
 | Geolocation.getCurrentPosition  | Get current location information | void          | no      | iOS/Android        | yes               |
 | Geolocation.watchPosition  | Register listener for continuous location | void          | no      | iOS/Android      | yes               |
 | Geolocation.clearWatch  | Remove location listener | void          | no      | iOS/Android      | yes               |
