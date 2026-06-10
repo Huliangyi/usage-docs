@@ -258,7 +258,7 @@ ohpm install
 | Name | Description | Type | Required | Platform | HarmonyOS Support |
 | --- |----------|---------| ------ | ----------- |-------------------|
 |isLoop                | 列的内容是否可以循环 | boolean      | yes   |    Android   | yes               |
-|pickerTextEllipsisLen | 文本的起始省略长度 | number       | yes   |    Android   | yes<sup>changed in 4.5.0</sup> |
+|pickerTextEllipsisLen | 文本的起始省略长度 | number       | yes   |    Android   | yes<sup>changed in 4.4.1</sup> |
 |pickerConfirmBtnText  | 确认按钮的文本内容 | string       | yes   |iOS/Android  | yes               |
 |pickerCancelBtnText   | 取消按钮的文本内容 | string       | yes   |iOS/Android  | yes               |
 |pickerTitleText       | 顶部标题的文本内容 | string       | yes   |iOS/Android  | yes               |
@@ -271,7 +271,7 @@ ohpm install
 |wheelFlex             | picker每一列所占的比例 | array        | yes   |iOS/Android  | no                |
 |pickerFontSize        | picker选择器字体内容的大小 | number       | yes   |iOS/Android  | yes               |
 |pickerFontColor       | picker选择器的字体颜色 | array        | yes   |iOS/Android  | yes               |
-|pickerFontFamily      | picker选择器的字体样式 | string       | no    |iOS/Android  | yes<sup>changed in 4.5.0</sup> |
+|pickerFontFamily      | picker选择器的字体样式 | string       | no    |iOS/Android  | yes<sup>changed in 4.4.1</sup> |
 |pickerRowHeight       | picker选择器的行高 | number       | yes   |iOS           | yes               |
 |pickerData            | picker选择器所填充的数据 | array        |  no   |iOS/Android  | yes               |
 |selectedValue         | picker选择器所选的默认值 | array        |  no   |iOS/Android  | yes               |
