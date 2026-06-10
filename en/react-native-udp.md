@@ -1,45 +1,169 @@
-> Template version: v0.4.0
+# <center>react-native-udp</center>
 
-<p align="center">
-  <h1 align="center"> <code>原库 npm 包名</code> </h1>
-</p>
+This project is based on [react-native-udp](https://github.com/tradle/react-native-udp) development.
 
-This project is based on [react-native-udp](https://github.com/tradle/react-native-udp).
+| Third-party Library Name | Third-party Library Version | Release Information | Supported RN Versions | Autolink | Compile API Version | Community Baseline Version | npm Address |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-udp | ~ 4.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.61.* | No | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-udp) |
 
-This third-party library has been migrated to Gitcode and is now available for direct download from npm, the new package name is: `@react-native-ohos/react-native-linear-gradient`, The version correspondence details are as follows:
+## Introduction
 
-| Name | Version | Release Information | Supported RN Version | Supported Autolink | Compile API Version | Community Baseline Version | npm Address     |
-| --------------| -------------- | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-udp | ~ 4.3.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.82.* | Yes | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-ohos/react-native-udp | ~ 4.2.0    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.77.* | No | API20+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-ohos/react-native-udp | ~ 4.1.8    | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/releases) | 0.72.* | Yes | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-linear-gradient) | 
-| @react-native-oh-tpl/react-native-udp | <= 4.1.7-0.0.2@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-udp/releases) | 0.72.* | No | API12+ | 4.1.7 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/react-native-linear-gradient) | 
+react-native-udp is a React Native library used to implement network communication based on the User Datagram Protocol (UDP) in mobile applications. UDP is a connectionless transport layer protocol known for low latency and minimal overhead, suitable for scenarios requiring high real-time performance but tolerating occasional packet loss.<br/>
 
-## 1. Installation and Usage
+## Download and Installation
 
-Go to the project directory and execute the following instruction:
+Projects using the RNOH0.61 framework need to be configured according to this document. RNOH0.61 Framework Guidance Document: https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/en/rnoh0.61_usage.md
 
-<!-- tabs:start -->
+Enter the project directory and enter the following command:
 
-#### **npm**
+**npm**
 
 ```bash
 npm install @react-native-ohos/react-native-udp
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-udp
 ```
+## Link
 
-<!-- tabs:end -->
+|                                      | Whether to support autolink | RN framework version |
+|------------------------------|-----------------|------------|
+| ~ 4.2.0                      |  No              |  0.61    |
 
-The following code shows the basic use scenario of the repository:
+Projects using AutoLink need to configure according to this document. Autolink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-> [!WARNING] The name of the imported repository remains unchanged.
+First, use DevEco Studio to open the HarmonyOS project `harmony` in the project.
 
-```js
+### 1. Overrides RN SDK
+
+To make the project depend on the same version of RN SDK, add the overrides field in the `oh-package.json5` file in the project root directory, pointing to the RN SDK version the project needs to use. The replaced version can be a specific version number, a fuzzy version, or a local HAR package or source code directory.
+
+For the function of this field, please read [official description](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#zh-cn_topic_0000001792256137_overrides)
+
+```json
+{
+  "overrides": {
+    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm online version
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // Point to the path of the local har package
+    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // Point to the source code path
+  }
+}
+```
+
+### 2. Introduce native code
+
+Currently there are two methods:
+
+- Introduce through har package;
+- Directly link source code.
+
+Method one: Introduce through har package (recommended)
+
+> [!TIP] The har package is located in the `harmony` folder under the third-party library installation path.
+
+Open `entry/oh-package.json5`, add the following dependencies
+
+```json
+"dependencies": {
+    "@react-native-ohos/react-native-udp": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
+  }
+```
+
+Click the `sync` button in the upper right corner
+
+Or execute in the command line terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Method two: Directly link source code
+
+> [!TIP] If you need to use direct source code linking, please refer to [Direct Source Code Linking Explanation](/link-source-code.md)
+
+### 3. Configure CMakeLists and introduce UdpPackage
+
+> [!TIP] If using <=4.1.7-0.0.2 version, please skip this chapter.
+
+Open `entry/src/main/cpp/CMakeLists.txt`, add:
+
+```diff
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+
+# RNOH_BEGIN: manual_package_linking_1
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-udp/src/main/cpp" ./rnoh_udp)
+# RNOH_END: manual_package_linking_1
+
+# RNOH_BEGIN: manual_package_linking_2
++ target_link_libraries(rnoh_app PUBLIC rnoh_udp)
+# RNOH_END: manual_package_linking_2
+```
+
+Open `entry/src/main/cpp/PackageProvider.cpp`, add:
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "generated/RNOHGeneratedPackage.h"
++ #include "UdpPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+        std::make_shared<RNOHGeneratedPackage>(ctx),
++       std::make_shared<UdpPackage>(ctx),
+    };
+}
+```
+
+### 4. Introduce RNUdpPackage on ArkTs side
+
+Open `entry/src/main/ets/RNPackagesFactory.ts`, add:
+
+```diff
+  ...
++ import {RNUdpPackage} from '@react-native-ohos/react-native-udp/ts';
+
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
++   new RNUdpPackage(ctx)
+  ];
+}
+```
+
+### Running
+
+Click the `sync` button in the upper right corner
+
+Or execute in the command line terminal:
+
+```bash
+cd entry
+ohpm install
+```
+
+Then compile and run.
+
+
+## Constraints and Limitations
+
+### Compatibility
+
+The content of this document is based on the following versions verified:
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## Usage Example
+
+The following code demonstrates the basic usage scenario of this library:
+
+> [!WARNING] When using, the imported library name is `react-native-udp`.
+
+```javascript
 import React, {Component} from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
 
@@ -157,176 +281,133 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-## 2. Manual Link
+## Usage Instructions
 
-|                                      | Supported Autolink | Supported RN Version |
-|--------------------------------------|------------------|-----------|
-| ~4.3.0                               |  Yes             |  0.82     |
-| ~4.2.0                               |  No              |  0.77     |
-| ~4.1.8                               |  Yes             |  0.72     |
-| <= 4.1.7-0.0.2@deprecated            |  No              |  0.72     |
+### API Usage
+```javascript
+import dgram from 'react-native-udp';
 
-Projects using AutoLink need to be configured according to this document, AutoLink framework guide.：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-If the version you are using supports Autolink and the project has integrated Autolink, you can skip the ManualLink configuration.
+export function UDPTest() {
+    
+    const [udpA, setUDPA] = useState(null);
+    const [aPort,setAPort] = useState(null);
+    const [bAddress, setBAddress] = useState('');
+    const [aMessage,setASendMessage] = useState('');
+    const [aReciveTex, setARText] = useState('');
 
-<details>
-  <summary>ManualLink: This step provides guidance for manually configuring native dependencies.</summary>
+    const udpPort= 12345;
+    const membershipAddress = '230.0.0.1'
 
-Open the `harmony` directory of the HarmonyOS project in DevEco Studio.
-
-### 2.1 Overrides RN SDK
-
-To ensure the project relies on the same version of the RN SDK, you need to add an `overrides` field in the project's root `oh-package.json5` file, specifying the RN SDK version to be used. The replacement version can be a specific version number, a semver range, or a locally available HAR package or source directory.
-
-For more information about the purpose of this field, please refer to the [official documentation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-oh-package-json5-V5#en-us_topic_0000001792256137_overrides).
-
-```json
-{
-  "overrides": {
-    "@rnoh/react-native-openharmony": "^0.72.38" // ohpm version
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony.har" // a locally available HAR package
-    // "@rnoh/react-native-openharmony" : "./react_native_openharmony" // source code directory
-  }
-}
-```
-
-### 2.2 Introducing Native Code
-
-Currently, two methods are available:
-
-- Use the HAR file.
-- Directly link to the source code。
-
-Method 1 (recommended): Use the HAR file.
-
-> [!TIP] The HAR file is stored in the `harmony` directory in the installation path of the third-party library.
-
-Open `entry/oh-package.json5` file and add the following dependencies:
-
-```json
-"dependencies": {
-    "@react-native-ohos/react-native-udp": "file:../../node_modules/@react-native-ohos/react-native-udp/harmony/react_native_udp.har"
-  }
-```
-
-Click the `sync` button in the upper right corner.
-
-Alternatively, run the following instruction on the terminal:
-
-```bash
-cd entry
-ohpm install
-```
-
-Method 2: Directly link to the source code.
-
-> [!TIP] For details, see [Directly Linking Source Code](/link-source-code.md).
-
-### 2.3 Configuring CMakeLists and Introducing UdpPackage Package
-
-> [!TIP] If using version <=4.1.7-0.0.2, please skip this chapter.
-
-Open `entry/src/main/cpp/CMakeLists.txt` and add the following code:
-
-```diff
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-
-# RNOH_BEGIN: manual_package_linking_1
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-udp/src/main/cpp" ./rnoh_udp)
-# RNOH_END: manual_package_linking_1
-
-# RNOH_BEGIN: manual_package_linking_2
-+ target_link_libraries(rnoh_app PUBLIC rnoh_udp)
-# RNOH_END: manual_package_linking_2
-```
-
-Open `entry/src/main/cpp/PackageProvider.cpp` and add the following code:
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "generated/RNOHGeneratedPackage.h"
-+ #include "UdpPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-        std::make_shared<RNOHGeneratedPackage>(ctx),
-+       std::make_shared<UdpPackage>(ctx),
+    const createAndBindUDP = () =>{
+        if (udpA) {
+            return;
+        }
+        let a = dgram.createSocket('udp4');
+        a.bind(udpPort, function(err) {
+            if (err) throw err;
+        });
+        
+        a.on('message', function(data, rinfo) {
+            var str = String.fromCharCode.apply(null, new Uint8Array(data));
+            console.log("udpA recive message:"+str+' '+JSON.stringify(rinfo))
+            setARText("udpA recive message:"+str+' '+JSON.stringify(rinfo))
+        });
+        setUDPA(a);
+        setAPort(aPort);
     };
-}
+    
+    const sendMessageTOB = () =>{
+        if(!udpA){
+            Alert.alert("udpA is null ")
+            return;
+        }
+        var msg = toByteArray(aMessage);
+        udpA.send(msg, 0, msg.length, udpPort, bAddress, function(err) {
+            if (err) Alert.alert("err:"+err);
+        });
+    }
+    
+    const sendBroadcastMessage=()=>{
+        if(!udpA){
+            Alert.alert("udpA is null ")
+            return;
+        }
+        console.log("sendBroadcastMessage")
+        var msg = toByteArray('sendBroadcastMessage hello');
+        udpA.send(msg, 0, msg.length, udpPort, "255.255.255.255", function(err) {
+            if (err) Alert.alert("err:"+err);
+        });
+    }
+
+    const getAddress = () =>{
+        let addressInfo = udpA.address();
+        Alert.alert("Title","aUdp info"+ JSON.stringify(addressInfo))
+    }
+
+    const addAMembership = ()=>{
+        udpA.addMembership(membershipAddress)
+    }
+
+    const dropMembership = ()=>{
+        udpA.dropMembership(membershipAddress)
+    }
+
+    const sendGroupMessage = ()=>{
+        let message = " 123welcome to the groupxxxxx"
+        var msg = toByteArray(message);
+        udpA.send(msg, 0, msg.length, udpPort, membershipAddress, function(err) {
+            if (err) Alert.alert("err:"+err);
+        });
+    }
+
+    useEffect(() => {
+        if(udpA) {
+            return () => {
+                udpA.close()
+            };
+        }
+    }, [udpA]);
 ```
 
-### 2.4 Introducing RNUdpPackage Package to ArkTS
 
-Open the `entry/src/main/ets/RNPackagesFactory.ts` file and add the following code:
+## Interface Description
 
-```diff
-  ...
-+ import {RNUdpPackage} from '@react-native-ohos/react-native-udp/ts';
+> [!TIP] The "Platform" column indicates the platforms supported by this property in the original third-party library.
 
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-+   new RNUdpPackage(ctx)
-  ];
-}
-```
-</details>
+> [!TIP] The "HarmonyOS Support" column: yes indicates that the HarmonyOS platform supports this property; no indicates that it is not supported; partially indicates partial support. The usage method is consistent across platforms, and the effect corresponds to iOS or Android.
 
-### 2.5 Running
+| Name           | Parameter Type  | Required           | Platform   | HarmonyOS Platform Support    | Description |
+| -------------- | -------- | -------- | -------- | ----------- | ----------------- |
+| close          | Function | false    | Android/iOS | yes               | Close the underlying socket and stop listening for data on it. If a callback function is provided, it is called when the close completes. |
+| bind           | Function | false    | Android/iOS | yes               | For UDP sockets, causes the socket to listen for datagram messages on the specified port.|
+| send           | Function | false    | Android/iOS | yes               | Sends (broadcasts) a datagram on the socket.|
+| address        | Function | false    | Android/iOS | yes               | Returns an object containing the socket's address information.|
+| setBroadcast   | Function | false    | Android/iOS | yes               | Sets or clears the SO_BROADCAST socket option.|
+| addMembership  | Function | false    | Android/iOS | yes               | Via the IP_ADD_MEMBERSHIP socket option, tells the kernel to join a multicast group (multicastAddress and multicastInterface). |
+| dropMembership | Function | false    | Android/iOS | yes               | Via the IP_DROP_MEMBERSHIP socket option, tells the kernel to leave a multicast group (multicastAddress). |
 
-Click the `sync` button in the upper right corner.
 
-Alternatively, run the following instruction on the terminal:
+## Remaining Issues
 
-```bash
-cd entry
-ohpm install
-```
+## Other
 
-Then build and run the code.
+## Directory Structure
+````
+/react-native-udp  # Project root directory
+├── example  # Example project
+├── harmony              # HarmonyOS adaptation code
+│   ├── react_native_udp.har          # har package
+│   ├── react_native_udp                  # HarmonyOS adaptation core code
+│         ├── index.ets    # HarmonyOS adaptation code entry point  
+├── index.js  # Entry file 
+├── README.md  # Installation and usage method             
+````
 
-## 3. Constraints
+## Code Contribution
 
-### 3.1 Compatibility
+If you encounter any problems during use, you can submit an [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/issues). Of course, we also welcome you to submit a [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/pulls).
 
-This document is verified based on the following versions:
+## Open Source License
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.7; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-
-### 3.2 Permission Requirements
-
-### 3.3. API requirements
-
-## 4. Properties
-
-## 5. Static Methods
-
-## 6. APIs
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **HarmonyOS Support** is **yes**, it means that the HarmonyOS platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name           | Description                                                                                                                                      | Type     | Required | Platform    | HarmonyOS Support |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | -------- | ----------- | ----------------- |
-| createSocket   | Creates a Socket object.                                                                                                                         | Function | false    | Android/iOS | yes               |
-| close          | Close the underlying socket and stop listening for data on it. If a callback is provided.                                                        | Function | false    | Android/iOS | yes               |
-| bind           | For UDP sockets, causes the `UdpSocket` to listen for datagram messages on a named `port`.                                                       | Function | false    | Android/iOS | yes               |
-| send           | Broadcasts a datagram on the socket.                                                                                                             | Function | false    | Android/iOS | yes               |
-| address        | Returns an object containing the address information for a socket.                                                                               | Function | false    | Android/iOS | yes               |
-| setBroadcast   | Sets or clears the `SO_BROADCAST` socket option.                                                                                                 | Function | false    | Android/iOS | yes               |
-| addMembership  | Tells the kernel to join a multicast group at the given `multicastAddress` and `multicastInterface` using the `IP_ADD_MEMBERSHIP` socket option. | Function | false    | Android/iOS | yes               |
-| dropMembership | Instructs the kernel to leave a multicast group at `multicastAddress` using the `IP_DROP_MEMBERSHIP` socket option.                              | Function | false    | Android/iOS | yes               |
-
-## 7. Known Issues
-
-## 8. Others
-
-## 9. License
-
-This project is licensed under [MIT License](https://github.com/tradle/react-native-udp/blob/master/LICENSE).
+This project is based on the [MIT License](https://gitcode.com/openharmony-sig/rntpc_react-native-udp/blob/master/LICENSE). Please feel free to enjoy and participate in open source.

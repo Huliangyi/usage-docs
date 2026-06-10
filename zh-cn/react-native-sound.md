@@ -1,53 +1,193 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>react-native-sound</code> </h1>
-</p>
-<p align="center">
-    <a href="https://github.com/zmxv/react-native-sound">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/zmxv/react-native-sound/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>react-native-sound</center>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-sound)
+本项目基于 [react-native-sound](https://github.com/zmxv/react-native-sound) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/react-native-sound`，具体版本所属关系如下：
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-sound |  ~ 0.11.3    | [Github Releases](https://gitcode.com/du-wenboboo/usage-docs/releases?presetConfig={%22tags%22:0,%22release%22:0}) | 0.61.* | 否 | API12+ | 0.11.2 | [Npm Address](https://www.npmjs.com/package/react-native-sound) |
 
-| 三方库版本   | 包名 | 仓库地址   | 发布(Release)   |  支持RN版本 |
-| --------- | ------- | -------- |------ | ------ |
-| <= 0.11.2-0.0.13@deprecated | @react-native-oh-tpl/react-native-sound | [Github(deprecated)](https://github.com/react-native-oh-library/react-native-sound) | [Github Releases(deprecated)](https://github.com/react-native-oh-library/react-native-sound/releases) | 0.72 |
-| >= 0.11.3                        | @react-native-ohos/react-native-sound       | [GitCode](https://gitcode.com/openharmony-sig/rntpc_react-native-sound) | [GitCode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-sound/releases) | 0.77 |
+## 简介
 
-## 安装与使用
+react-native-sound 是短音频播放的首选轻量库，稳定、易用、跨平台，适合绝大多数音效与语音场景；不适合长音频流媒体或复杂音乐播放需求。<br/>
+
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### npm
+**npm**
 
 ```bash
-# 0.72
-npm install @react-native-oh-tpl/react-native-sound
-
-# 0.77
 npm install @react-native-ohos/react-native-sound
 ```
 
-#### yarn
+**yarn**
 
 ```bash
-# 0.72
-yarn add @react-native-oh-tpl/react-native-sound
-
-# 0.77
 yarn add @react-native-ohos/react-native-sound
 ```
+## Link
 
-<!-- tabs:end -->
+|                                      | 是否支持autolink | RN框架版本 |
+|-------------------------------------|-----------------|------------|
+| ~ 0.11.3                     |  No              |  0.61    |
+
+
+使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+
+首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
+
+### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+
+```json
+{
+  ...
+  "overrides": {
+    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
+  }
+}
+```
+
+### 2.引入原生端代码
+
+目前有两种方法：
+
+1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
+2. 直接链接源码。
+
+方法一：通过 har 包引入（推荐）
+
+> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
+
+打开 `entry/oh-package.json5`，添加以下依赖
+
+RN 72
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-oh-tpl/react-native-sound": "file:../../node_modules/@react-native-oh-tpl/react-native-sound/harmony/sound.har"
+  }
+```
+RN 77
+```json
+"dependencies": {
+    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
+    "@react-native-ohos/react-native-sound": "file:../../node_modules/@react-native-ohos/react-native-sound/harmony/sound.har"
+  }
+```
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+方法二：直接链接源码
+
+如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
+
+### 3.配置 CMakeLists 和引入 SoundPackge
+
+打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
+
+```diff
+project(rnapp)
+cmake_minimum_required(VERSION 3.4.1)
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
++ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
+set(LOG_VERBOSITY_LEVEL 1)
+set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
+set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
+set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
+add_compile_definitions(WITH_HITRACE_SYSTRACE)
+
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+
+# RNOH_BEGIN: manual_package_linking_1
+add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
+
+
++ # 0.61
++ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-sound/src/main/cpp" ./sound)
+# RNOH_BEGIN: manual_package_linking_1
+
+add_library(rnoh_app SHARED
+    "./PackageProvider.cpp"
+    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+)
+
+target_link_libraries(rnoh_app PUBLIC rnoh)
+
+# RNOH_BEGIN: manual_package_linking_2
+target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
++ target_link_libraries(rnoh_app PUBLIC rnoh_sound)
+# RNOH_BEGIN: manual_package_linking_2
+```
+
+打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
+
+```diff
+#include "RNOH/PackageProvider.h"
+#include "SamplePackage.h"
++ #include "SoundPackage.h"
+
+using namespace rnoh;
+
+std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
+    return {
+      std::make_shared<SamplePackage>(ctx),
++     std::make_shared<SoundPackage>(ctx),
+    };
+}
+```
+
+### 4.在 ArkTs 侧引入 SoundPackage
+
+打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
+
+```diff
+  ...
++ import { SoundPackage } from '@react-native-ohos/react-native-sound/ts';
+export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
+  return [
+    new SamplePackage(ctx),
++   new SoundPackage(ctx)
+  ];
+}
+```
+
+### 运行
+
+点击右上角的 `sync` 按钮
+
+或者在终端执行：
+
+```bash
+cd entry
+ohpm install
+```
+
+然后编译、运行即可。
+
+
+## 约束与限制
+
+### 兼容性
+
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 使用示例
 
 下面的代码展示了这个库的基本使用场景：
 
@@ -166,182 +306,188 @@ const styles = StyleSheet.create({
 export default SoundDemo;
 ```
 
-## Link
+## 使用说明
 
-Version >= @react-native-ohos/react-native-sound@0.11.3，已支持 Autolink，无需手动配置，目前只支持72框架。
-Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
+### 常用的使用方法
+```javascript
+const AddMenuSetVolume10Test= (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const addCustomMenuItem = () => {
+    sound?.setVolume(1)
+    props.setState(true);
+  };
 
-Version <= @react-native-oh-tpl/react-native-sound@0.11.2-0.0.13@deprecated 暂不支持 AutoLink，所以 Link 步骤需要手动配置。
+  return (
+    <View style={styles.container}>
+      <Button title={"设置音量为1"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
 
-首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`
+const AddMenuSetVolume05Test= (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const addCustomMenuItem = () => {
+    sound?.setVolume(0.5)
+    props.setState(true);
+  };
 
-### 1.在工程根目录的 `oh-package.json5` 添加 overrides 字段
+  return (
+    <View style={styles.container}>
+      <Button title={"设置音量为0.5"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
 
-```json
-{
-  ...
-  "overrides": {
-    "@rnoh/react-native-openharmony" : "./react_native_openharmony"
-  }
-}
+const AddMenuSetVolumeTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const addCustomMenuItem = () => {
+    sound?.setVolume(0.2)
+    props.setState(true);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Button title={"设置音量为0.2"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuVolumeTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const [volume, setVolume] = useState("")
+
+  const addCustomMenuItem = () => {
+    const volume = sound?.getVolume()
+    setVolume(volume)
+    props.setState(true);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={{ fontSize: 20 }}>{volume}</Text>
+      <Button title={"获取音量"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuDurationTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const [duration, setDuration] = useState("")
+
+  const addCustomMenuItem = () => {
+    const duration = sound?.getDuration()
+    setDuration(duration)
+    props.setState(true);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={{ fontSize: 20 }}>{duration}</Text>
+      <Button title={"获取时长"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuFileNameTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const [fileName, setFileName] = useState("")
+
+  const addCustomMenuItem = () => {
+    const fileName = sound?.getFilename()
+    setFileName(fileName)
+    props.setState(true);
+  };
+
+  return (
+    <View style={{height:150}}>
+      <Text style={{ fontSize: 20,height:110 }}>{fileName}</Text>
+      <Button title={"获取文件名称"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuResetTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const addCustomMenuItem = () => {
+    sound?.reset();
+    state = "reset"
+    props.setState(true);
+  };
+  return (
+    <View style={styles.container}>
+      <Button title="重置" onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuStopTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+
+  const addCustomMenuItem = () => {
+    sound?.stop(() => {
+      state = "stop"
+    });
+    props.setState(true);
+  };
+  return (
+    <View style={styles.container}>
+      <Button title={"停止"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuPauseTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+
+  const addCustomMenuItem = () => {
+    sound?.pause(() => {
+      state = "pause"
+    });
+    props.setState(true);
+  };
+  return (
+    <View style={styles.container}>
+      <Button title={"暂停"} onPress={addCustomMenuItem} />
+    </View>
+  );
+};
+
+const AddMenuPlayTest = (props: {
+  setState: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const [playResult, setPlayResult] = useState("")
+
+  const handlePlayComplete = (success: boolean) => {
+    setPlayResult(success ? "success" : "failed")
+    state = ""
+  };
+
 ```
 
-### 2.引入原生端代码
 
-目前有两种方法：
-
-1. 通过 har 包引入（在 IDE 完善相关功能后该方法会被遗弃，目前首选此方法）；
-2. 直接链接源码。
-
-方法一：通过 har 包引入（推荐）
-
-> [!TIP] har 包位于三方库安装路径的 `harmony` 文件夹下。
-
-打开 `entry/oh-package.json5`，添加以下依赖
-
-RN 72
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-oh-tpl/react-native-sound": "file:../../node_modules/@react-native-oh-tpl/react-native-sound/harmony/sound.har"
-  }
-```
-RN 77
-```json
-"dependencies": {
-    "@rnoh/react-native-openharmony": "file:../react_native_openharmony",
-    "@react-native-ohos/react-native-sound": "file:../../node_modules/@react-native-ohos/react-native-sound/harmony/sound.har"
-  }
-```
-
-点击右上角的 `sync` 按钮
-
-或者在终端执行：
-
-```bash
-cd entry
-ohpm install
-```
-
-方法二：直接链接源码
-
-如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
-
-### 3.配置 CMakeLists 和引入 SoundPackge
-
-打开 `entry/src/main/cpp/CMakeLists.txt`，添加：
-
-```diff
-project(rnapp)
-cmake_minimum_required(VERSION 3.4.1)
-set(CMAKE_SKIP_BUILD_RPATH TRUE)
-set(RNOH_APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-+ set(OH_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules")
-set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../react-native-harmony/harmony/cpp")
-set(LOG_VERBOSITY_LEVEL 1)
-set(CMAKE_ASM_FLAGS "-Wno-error=unused-command-line-argument -Qunused-arguments")
-set(CMAKE_CXX_FLAGS "-fstack-protector-strong -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -pie")
-set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
-add_compile_definitions(WITH_HITRACE_SYSTRACE)
-
-add_subdirectory("${RNOH_CPP_DIR}" ./rn)
-
-# RNOH_BEGIN: manual_package_linking_1
-add_subdirectory("../../../../sample_package/src/main/cpp" ./sample-package)
-
-+ # 0.72
-+ add_subdirectory("${OH_MODULES}/@react-native-oh-tpl/react-native-sound/src/main/cpp" ./sound)
-
-+ # 0.77
-+ add_subdirectory("${OH_MODULES}/@react-native-ohos/react-native-sound/src/main/cpp" ./sound)
-# RNOH_BEGIN: manual_package_linking_1
-
-add_library(rnoh_app SHARED
-    "./PackageProvider.cpp"
-    "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
-)
-
-target_link_libraries(rnoh_app PUBLIC rnoh)
-
-# RNOH_BEGIN: manual_package_linking_2
-target_link_libraries(rnoh_app PUBLIC rnoh_sample_package)
-+ target_link_libraries(rnoh_app PUBLIC rnoh_sound)
-# RNOH_BEGIN: manual_package_linking_2
-```
-
-打开 `entry/src/main/cpp/PackageProvider.cpp`，添加：
-
-```diff
-#include "RNOH/PackageProvider.h"
-#include "SamplePackage.h"
-+ #include "SoundPackage.h"
-
-using namespace rnoh;
-
-std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Context ctx) {
-    return {
-      std::make_shared<SamplePackage>(ctx),
-+     std::make_shared<SoundPackage>(ctx),
-    };
-}
-```
-
-### 4.在 ArkTs 侧引入 SoundPackage
-
-打开 `entry/src/main/ets/RNPackagesFactory.ts`，添加：
-
-```diff
-  ...
-+ // 0. 72  
-+ import { SoundPackage } from '@react-native-oh-tpl/react-native-sound/ts';
-
-+ // 0. 77
-+ import { SoundPackage } from '@react-native-ohos/react-native-sound/ts';
-export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
-  return [
-    new SamplePackage(ctx),
-+   new SoundPackage(ctx)
-  ];
-}
-```
-
-### 5.运行
-
-点击右上角的 `sync` 按钮
-
-或者在终端执行：
-
-```bash
-cd entry
-ohpm install
-```
-
-然后编译、运行即可。
-
-## 约束与限制
-
-### 兼容性
-
-本文档内容基于以下版本验证通过:
-
-1. RNOH: 0.72.28; SDK: HarmonyOS-NEXT-DB1 5.0.0.31; IDE: DevEco Studio 5.0.3.500; ROM: 3.0.0.25;
-2. RNOH: 0.77.18; SDK: HarmonyOS-5.1.1.208(API19); IDE: DevEco Studio 5.1.1.830; ROM: 6.0.0.112 SP12;
-
-## 静态方法
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                     | Description                               | Type   | Required | Platform    | HarmonyOS Support |
-| ------------------------ | ------------------------------------------ | ------ | -------- | ----------- | ----------------- |
-| setActive                | Set the device activation status           | function | No       | iOS       | no               |
-| setCategory              | Set the device activation status            | function | No       | iOS、Android | no               |
-| enable                   | Enable or disable audio playback           | function  | No       | iOS       | no               |
-| enableInSilenceMode      | Whether to enable playback in silence mode | function  | No       | iOS       | no               |
-| setMode                  | Set session mode                            | function  | No       | iOS       | no               |
-| setSpeakerphoneOn       | Set up speakers                          | function  | No       | Android       | no               |
+| 名称                     | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
+| ------------------------ | ------ | -------- | ----------- | ----------------- | -------------------------- |
+| setActive | function | No | iOS | no | 设置设备激活状态 |
+| setCategory | function | No | iOS、Android| no | 设置设备激活状态 |
+| enable | function | No | iOS | no | 开启 / 关闭音频播放 |
+| enableInSilenceMode | function | No | iOS | no | 静音模式下是否允许播放 |
+| setMode | function | No | iOS | no | 设置会话模式 |
+| setSpeakerphoneOn | function | No | Android | no | 开启扬声器 |
 
 ## API
 
@@ -349,40 +495,58 @@ ohpm install
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                    | Description                              | Type    | Required | Platform    | HarmonyOS Support |
-| ------------------------| ---------------------------------------- | ------- | -------- | ----------- | ----------------- |
-| play                    | Start playing audio.                     | function  | No       | iOS、Android | yes               |
-| pause                   | Pause audio playback.                    | function  | No       | iOS、Android | yes               |
-| stop                    | Stop playing audio.                      | function  | No       | iOS、Android | yes               |
-| reset                   | Reset Audio Status.                      | function  | No       | Android      | yes               |
-| release                 | Releasing audio resources.               | function  | No       | iOS、Android | yes               |
-| getVolume               | Obtains the audio volume.                | function  | No       | iOS、Android | yes               |
-| setVolume               | Setting the Relative Audio Volume.       | function  | No       | iOS、Android | yes               |
-| getCurrentTime          | Obtains the current playback time point. | function  | No       | iOS、Android | yes               |
-| setCurrentTime          | Sets the playback time point.            | function  | No       | iOS、Android | yes               |
-| getSpeed                | Obtains the playback speed.              | function  | No       | iOS、Android | yes               |
-| setSpeed                | Setting the Playback Speed               | function  | No       | iOS、Android | yes               |
-| getFilename             | Obtains the audio file name              | function  | No       | iOS、Android | yes               |
-| getDuration             | Obtains the audio duration               | function  | No       | iOS、Android | yes               |
-| getNumberOfLoops        | Obtains whether the audio loops          | function | No       | iOS、Android | yes               |
-| setNumberOfLoops        | Sets whether the audio loops             | function | No       | iOS、Android | yes               |
-| isPlaying               | Whether the audio is being played        |function  | No       | iOS、Android | yes               |
-| isLoaded                | Is loading completed                     | function  | No       | iOS、Android | yes               |
-| getPitch                | get pitch                                | function  | No       | Android      | no               |
-| setPitch                | Set pitch                                | function  | No       | Android      | no               |
-| getPan                  | set left and right channel balance       | function  | No  | iOS、Android      | no               |
-| setPan                  | set left and right channel balance       | function  | No  | iOS、Android      | no               |
-| getSystemVolume         | set system volume                        | function  | No       | iOS、Android       | no               |
-| setSystemVolume         | set system volume                        | function  | No       | iOS、Android       | no               |
-| getNumberOfChannels      | get the number of channels              | function  | No       | iOS、Android       | no               |
-
-
-
+| 名称                     | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
+| ------------------------ | ------ | -------- | ------------- | --------- | ------------------------ |
+| play | function | No | iOS、Android | yes | 开始播放音频 |
+| pause | function | No | iOS、Android | yes | 暂停音频播放 |
+| stop | function | No | iOS、Android | yes | 停止播放音频 |
+| reset | function | No | Android | yes | 重置音频状态 |
+| release | function | No | iOS、Android | yes | 释放音频资源 |
+| getVolume | function | No | iOS、Android | yes | 获取音频音量 |
+| setVolume | function | No | iOS、Android | yes | 设置相对音频音量 |
+| getCurrentTime | function | No | iOS、Android | yes | 获取当前播放进度 |
+| setCurrentTime | function | No | iOS、Android | yes | 设置播放进度 |
+| getSpeed | function | No | iOS、Android | yes | 获取播放速度 |
+| setSpeed | function | No | iOS、Android | yes | 设置播放速度 |
+| getFilename | function | No | iOS、Android | yes | 获取音频文件名 |
+| getDuration | function | No | iOS、Android | yes | 获取音频时长 |
+| getNumberOfLoops | function | No | iOS、Android | yes | 获取音频循环状态 |
+| setNumberOfLoops | function | No | iOS、Android | yes | 设置音频循环状态 |
+| isPlaying | function | No | iOS、Android | yes | 判断音频是否正在播放 |
+| isLoaded | function | No | iOS、Android | yes | 判断是否加载完成 |
+| getPitch | function | No | Android | no | 获取音调 |
+| setPitch | function | No | Android | no | 设置音调 |
+| getPan | function | No | iOS、Android | no | 获取左右声道平衡 |
+| setPan | function | No | iOS、Android | no | 设置左右声道平衡 |
+| getSystemVolume | function | No | iOS、Android | no | 获取系统音量 |
+| setSystemVolume | function | No | iOS、Android | no | 设置系统音量 |
+| getNumberOfChannels | function | No | iOS、Android | no | 获取声道数量 |
 
 ## 遗留问题
 - [ ] 方法getNumberOfChannels,setSystemVolume,getSystemVolume,setPan，getPan，setPitch，getPitch，setSpeakerphoneOn，setMode，enableInSilenceMode，enable，setCategory， setActive 在Harmony没有对应的api 问题: [issue#1](https://github.com/react-native-oh-library/react-native-sound/issues/21)
+
 ## 其他
+
+## 目录结构
+````
+/react-native-sound  # 项目根目录
+├── harmony              # 鸿蒙适配代码
+│    └─ sound.har          # har包
+│    └─ sound                  # 鸿蒙适配核心代码
+│          └─ index.ets    # 鸿蒙适配代码入口    
+│          └─ src/main/ets  
+│              └─ SoundTurboModule  # sound组件
+├── src                  # RN代码
+│    └─ src/NativeSound.ts  # 入口文件 
+│    └─ codegenUtils.ts # 类型文件          
+├── README.md           # 英文安装使用方法    
+├── README_zh.md   # 中文安装使用方法                  
+````
+
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_react-native-sound/issues/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_react-native-sound/issues/pulls) 。
 
 ## 开源协议
 
-本项目基于 [The MIT License (MIT)](https://github.com/zmxv/react-native-sound/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [MIT License]https://github.com/zmxv/react-native-sound/blob/master/LICENSE) ，请自由地享受和参与开源。

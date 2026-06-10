@@ -1,47 +1,50 @@
-> 模板版本：v0.2.2
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-oh-tpl/react-native-swiper</code> </h1>
-</p>
-<p align="center">
-        <a href="https://github.com/react-native-oh-library/react-native-swiper/blob/master">
-        <img src="https://img.shields.io/badge/platforms-android%20|%20ios%20|%20harmony%20-lightgrey.svg" alt="Supported platforms" />
-    </a>
-    <a href="https://github.com/leecade/react-native-swiper/blob/master/LICENSE">
-        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
-    </a>
-</p>
+# <center>@react-native-oh-tpl/react-native-swiper</center>
 
-> [!TIP] [Github 地址](https://github.com/react-native-oh-library/react-native-swiper)
-> 
->请到三方库相应的 Releases 发布地址查看 Release 配套的版本信息：
+本项目基于 [react-native-swiper](https://github.com/leecade/react-native-swiper) 开发。
 
-| 三方库版本 | 发布信息                                                                                                                           | 支持RN版本 | 
-| ---------- |--------------------------------------------------------------------------------------------------------------------------------|------|
-| 1.6.1 @deprecated    | [@react-native-oh-tpl/react-native-swiper Releases(deprecated)](https://github.com/react-native-oh-library/react-native-swiper/releases) | 0.72 |
-| 1.6.1    | [@react-native-ohos/react-native-swiper](https://github.com/react-native-oh-library/react-native-swiper/releases)                                                                                     | 0.72/0.77 |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
+| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
+| @react-native-ohos/react-native-swiper | ~ 1.6.1   | [Github Releases](https://github.com/react-native-oh-library/react-native-swiper/releases}) | 0.61.* | 否 | API12+ | 1.6.0 | [Npm Address](https://www.npmjs.com/package/react-native-swiper) |
 
-## 安装与使用
+## 简介
 
-<!-- tabs:start -->
+react-native-swiper是React Native中流行的轮播组件，用于创建可滑动的页面视图。它支持水平/垂直滑动、循环播放、自定义动画等功能，常用于图片展示、引导页和内容切换场景。提供简单API实现触摸滑动效果。<br/>
 
-#### **npm**
+## 下载安装
+
+使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
+
+进入到工程目录并输入以下命令：
+
+**npm**
 
 ```bash
 npm i @react-native-ohos/react-native-swiper --save
 ```
 
-#### **yarn**
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/react-native-swiper
 ```
 
-<!-- tabs:end -->
+## 约束与限制
 
-快速使用：
+### 兼容性
 
-```js
+本文档内容基于以下版本验证通过：
+
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+
+## 使用示例
+
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名为 `react-native-swiper`。
+
+```javascript
 import React, { Component } from "react";
 import { AppRegistry, StyleSheet, Text, View } from "react-native";
 
@@ -95,109 +98,136 @@ export default class SwiperComponent extends Component {
 AppRegistry.registerComponent("myproject", () => SwiperComponent);
 ```
 
-## 约束与限制
+## 使用说明
 
-### 兼容性
+### 支持的滚动事件使用
+```javascript
+import Swiper from 'react-native-swiper'
 
-在以下版本验证通过
+    <Swiper
+      ref={swiper}
+      containerStyle={styles.wrapper}
+      index={0}
+      showsButtons
+      onTouchStart={e => {
+        setEnable(222)
 
-1. RNOH：0.72.13; SDK：HarmonyOS NEXT Developer Preview1; IDE：DevEco Studio 4.1.3.500; ROM：2.0.0.58;
-2. RNOH：0.72.33; SDK：OpenHarmony 5.0.0.71(API Version 12 Release); IDE：DevEco Studio 5.0.3.900; ROM：NEXT.0.0.71;
-3. RNOH：0.77.18; SDK：OpenHarmony 6.0.0.47(API Version 20 Release); IDE：DevEco Studio 6.0.0.47 Releas; 5.1.1.45（SP1C00E45R4P4）;
+      }}
+      onTouchEnd={e => {
+        setEnable(333)
+   
+      }}
+      onScrollBeginDrag={
+        e => {
+          setEnable(9999)
+       
+        }
+      }
+      onTouchStartCapture={e => {
+        setIndex(444)
+      
+      }}
+      onMomentumScrollEnd={e => {
+        setEnable(5555)
+       
+      }}
+    >
+```
 
-## 属性
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-#### basics
+#### 基础属性
 
-| Name           | Description                                                  |   Type   |     Default     | platform | HarmonyOS Support |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
 | :------------- | ------------------------------------------------------------ | :------: | :-------------: | -------- | ----------------- |
-| horizontal     | If `true`, the scroll view's children are arranged horizontally in a row instead of vertically in a column. |  `bool`  |      true       | All      | YES               |
-| loop           | Set to `false` to disable continuous loop mode.              |  `bool`  |      true       | All      | YES               |
-| index          | Index number of initial slide.                               | `number` |        0        | All      | YES               |
-| showsButtons   | Set to `true` make control buttons visible.                  |  `bool`  |      false      | All      | YES               |
-| autoplay       | Set to `true` enable auto play mode.                         |  `bool`  |      false      | All      | YES               |
-| onIndexChanged | Called with the new index when the user swiped               |  `func`  | (index) => null | All      | YES               |
+| horizontal | bool | true | All | YES | 如果为 true，滚动视图的子元素将横向排成一行，而非纵向排成一列 |
+| loop | bool | true | All | YES | 设置为 false 可禁用无限循环模式 |
+| index | number | 0 | All | YES | 初始轮播项的索引值 |
+| showsButtons | bool | false | All | YES | 设置为 true 显示控制按钮 |
+| autoplay | bool | false | All | YES | 设置为 true 开启自动播放模式 |
+| onIndexChanged | func | (index) => null | All | YES | 用户滑动时触发，会返回新的索引值 |
 
-#### Custom basic style & content
+#### 自定义基础样式与内容
 
-| Name              | Description                                                  |   Type    |         Default         | platform | HarmonyOS Support |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
 | :---------------- | :----------------------------------------------------------- | :-------: | :---------------------: | -------- | ----------------- |
-| width             | If no specify default enable fullscreen mode by `flex: 1`.   | `number`  |            -            | All      | YES               |
-| height            | If no specify default fullscreen mode by `flex: 1`.          | `number`  |            -            | All      | YES               |
-| style             | See default style in source.                                 |  `style`  |          {...}          | All      | YES               |
-| containerStyle    | See default container style in source.                       |  `style`  |          {...}          | All      | YES               |
-| loadMinimal       | Only load current index slide , `loadMinimalSize` slides before and after. |  `bool`   |          false          | All      | YES               |
-| loadMinimalSize   | see `loadMinimal`                                            | `number`  |            1            | All      | YES               |
-| loadMinimalLoader | Custom loader to display when slides aren't loaded           | `element` | `<ActivityIndicator />` | All      | YES               |
+| width | number | - | All | YES | 未指定时默认通过 flex: 1 开启全屏模式 |
+| height | number | - | All | YES | 未指定时默认通过 flex: 1 开启全屏模式 |
+| style | style | {...} | All | YES | 查看源码中的默认样式 |
+| containerStyle | style | {...} | All | YES | 查看源码中的默认容器样式 |
+| loadMinimal | bool | false | All | YES | 仅加载当前索引对应的轮播项，以及前后各 loadMinimalSize 个轮播项 |
+| loadMinimalSize | number | 1 | All | YES | 参考 loadMinimal 属性说明 |
+| loadMinimalLoader | element | <ActivityIndicator /> | All | YES | 自定义轮播项未加载时显示的加载组件 |
 
-#### Pagination
+#### 分页指示器
 
-| Name             | Description                                                  |    Type    |                           Default                            | platform | HarmonyOS Support |
-| :--------------- | :----------------------------------------------------------- | :--------: | :----------------------------------------------------------: | -------- | ----------------- |
-| showsPagination  | Set to `true` make pagination visible.                       |   `bool`   |                             true                             | All      | YES               |
-| paginationStyle  | Custom styles will merge with the default styles.            |  `style`   |                            {...}                             | All      | YES               |
-| renderPagination | Complete control how to render pagination with three params (`index`, `total`, `context`) ref to `this.state.index` / `this.state.total` / `this`, For example: show numbers instead of dots. | `function` |                              -                               | All      | YES               |
-| dot              | Allow custom the dot element.                                | `element`  | `<View style={{backgroundColor:'rgba(0,0,0,.2)', width: 8, height: 8,borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               |
-| activeDot        | Allow custom the active-dot element.                         | `element`  | `<View style={{backgroundColor: '#007aff', width: 8, height: 8, borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               |
-| dotStyle         | Allow custom the dot element.                                |  `object`  |                              -                               | All      | YES               |
-| dotColor         | Allow custom the dot element.                                |  `string`  |                              -                               | All      | YES               |
-| activeDotColor   | Allow custom the active-dot element.                         |  `string`  |                              -                               | All      | YES               |
-| activeDotStyle   | Allow custom the active-dot element.                         |  `object`  |                              -                               | All      | YES               |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
+| :--------------- | :----------------------------------------------------- | :--------: | :---------------------------: | -------- | ----------------- |
+| showsPagination  |   `bool`   |                             true                             | All      | YES               | 设置为 `true` 显示分页指示器 |
+| paginationStyle  |  `style`   |                            {...}                             | All      | YES               | 自定义样式将与默认样式合并 |
+| renderPagination | `function` |                              -                               | All      | YES               | 完全控制分页指示器的渲染方式，接收三个参数（index、total、context），示例：用数字代替圆点 |
+| dot              | `element`  | `<View style={{backgroundColor:'rgba(0,0,0,.2)', width: 8, height: 8,borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               | 允许自定义分页点元素 |
+| activeDot        | `element`  | `<View style={{backgroundColor: '#007aff', width: 8, height: 8, borderRadius: 4, marginLeft: 3, marginRight: 3, marginTop: 3, marginBottom: 3,}} />` | All      | YES               | 允许自定义激活状态分页点元素 |
+| dotStyle         |  `object`  |                              -                               | All      | YES               | 允许自定义分页点元素样式 |
+| dotColor         |  `string`  |                              -                               | All      | YES               | 允许自定义分页点元素颜色 |
+| activeDotColor   |  `string`  |                              -                               | All      | YES               | 允许自定义激活状态分页点元素颜色 |
+| activeDotStyle   |  `object`  |                              -                               | All      | YES               | 允许自定义激活状态分页点元素样式 |
 
-#### Autoplay
+#### 自动播放
 
-| Name              | Description                                      |   Type   | Default | platform | HarmonyOS Support |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
 | :---------------- | :----------------------------------------------- | :------: | :-----: | -------- | ----------------- |
-| autoplay          | Set to `true` enable auto play mode.             |  `bool`  |  true   | All      | YES               |
-| autoplayTimeout   | Delay between auto play transitions (in second). | `number` |   2.5   | All      | YES               |
-| autoplayDirection | Cycle direction control.                         |  `bool`  |  true   | All      | YES               |
+| autoplay | bool | true | All | YES | 设置为 true 开启自动播放模式 |
+| autoplayTimeout | number | 2.5 | All | YES | 自动播放切换间隔时间（单位：秒） |
+| autoplayDirection | bool | true | All | YES | 自动循环方向控制 |
 
-#### Control buttons
+#### 控制按钮
 
-| Prop               |                                                                                                   Default                                                                                                   |   Type    | Description                                 | platform | HarmonyOS Support | remark |
-| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------: | :------------------------------------------ | -------- | ----------------- | ------ |
-| showsButtons       |                                                                                                    true                                                                                                     |  `bool`   | Set to `true` make control buttons visible. | All      | YES               | --     |
-| buttonWrapperStyle | `{backgroundColor: 'transparent', flexDirection: 'row', position: 'absolute', top: 0, left: 0, flex: 1, paddingHorizontal: 10, paddingVertical: 10, justifyContent: 'space-between', alignItems: 'center'}` |  `style`  | Custom styles.                              | All      | YES               | --     |
-| nextButton         |                                                                                 `<Text style={styles.buttonText}>›</Text>`                                                                                  | `element` | Allow custom the next button.               | All      | YES               | --     |
-| prevButton         |                                                                                 `<Text style={styles.buttonText}>‹</Text>`                                                                                  | `element` | Allow custom the prev button.               | All      | YES               | --     |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 | 备注 |
+| :----------------- | :--------------------------: | :-------: | :---------------------------- | -------- | ----------------- | ------ |
+| showsButtons       |                                                                                                    true                                                                                                     |  `bool`   | All      | YES               | 设置为 `true` 显示控制按钮 | --     |
+| buttonWrapperStyle | `{backgroundColor: 'transparent', flexDirection: 'row', position: 'absolute', top: 0, left: 0, flex: 1, paddingHorizontal: 10, paddingVertical: 10, justifyContent: 'space-between', alignItems: 'center'}` |  `style`  | All      | YES               | 自定义样式 | --     |
+| nextButton         |                                                                                 `<Text style={styles.buttonText}>›</Text>`                                                                                  | `element` | All      | YES               | 允许自定义下一页按钮 | --     |
+| prevButton         |                                                                                 `<Text style={styles.buttonText}>‹</Text>`                                                                                  | `element` | All      | YES               | 允许自定义上一页按钮 | --     |
 
-#### Props of Children
+#### 子组件属性
 
-| Name  | Description                                                  |   Type    |               Default                | platform | HarmonyOS Support |
-| :---- | :----------------------------------------------------------- | :-------: | :----------------------------------: | -------- | ----------------- |
-| style | Custom styles will merge with the default styles.            |  `style`  |                {...}                 | All      | YES               |
-| title | If this parameter is not specified, will not render the title. | `element` | {<Text numberOfLines={1}>...</Text>} | All      | YES               |
+| 名称                     | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
+| :---- | :------------- | :-------: | :----------------------------------: | -------- | ----------------- |
+| style | style | {...} | All | YES | 自定义样式将与默认样式合并 |
+| title | element | {<Text numberOfLines={1}>...</Text>} | All | YES | 未传入该参数时将不渲染标题 |
 
-#### Basic props of `<ScrollView />`
+####  `<ScrollView />`的基础属性
 
-| Name                             | Description                                                  |  Type  | Default | platform | HarmonyOS Support | remark                                                       |
-| :------------------------------- | :----------------------------------------------------------- | :----: | :-----: | -------- | ----------------- | ------------------------------------------------------------ |
-| horizontal                       | If `true`, the scroll view's children are arranged horizontally in a row instead of vertically in a column. | `bool` |  true   | All      | YES               | --                                                           |
-| pagingEnabled                    | If true, the scroll view stops on multiples of the scroll view's size when scrolling. This can be used for horizontal pagination. | `bool` |  true   | All      | YES               | --                                                           |
-| showsHorizontalScrollIndicator   | Set to `true` if you want to show horizontal scroll bar.     | `bool` |  false  | All      | YES               | --                                                           |
-| showsVerticalScrollIndicator     | Set to `true` if you want to show vertical scroll bar.       | `bool` |  false  | All      | YES               | --                                                           |
-| bounces                          | If `true`, the scroll view bounces when it reaches the end of the content if the content is larger then the scroll view along the axis of the scroll direction. If `false`, it disables all bouncing even if the alwaysBounce\* props are true. | `bool` |  false  | All      | YES               | --                                                           |
-| scrollsToTop                     | If true, the scroll view scrolls to top when the status bar is tapped. | `bool` |  false  | All      | NO                | 组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持 |
-| removeClippedSubviews            | If true, offscreen child views (whose overflow value is hidden) are removed from their native backing superview when offscreen. This canimprove scrolling performance on long lists. | `bool` |  true   | All      | NO                | 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持 |
-| automaticallyAdjustContentInsets | Set to `true` if you need adjust content insets automation.  | `bool` |  false  | All      | NO                | 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持 |
-| scrollEnabled                    | Enables/Disables swiping                                     | `bool` |  true   | All      | YES               | --                                                           |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 | 备注 |
+| :---------------------------- | :----------------------------------------- | :----: | :-----: | -------- | ----------------- | --------------------------------- |
+| horizontal                       | `bool` |  true   | All      | YES               | 若为 `true`，滚动视图的子元素将横向排列，而非纵向排列 | --                                                           |
+| pagingEnabled                    | `bool` |  true   | All      | YES               | 若为 `true`，滚动时会按滚动视图尺寸整页停靠，可用于水平分页 | --                                                           |
+| showsHorizontalScrollIndicator   | `bool` |  false  | All      | YES               | 设置为 `true` 显示水平滚动条 | --                                                           |
+| showsVerticalScrollIndicator     | `bool` |  false  | All      | YES               | 设置为 `true` 显示垂直滚动条 | --                                                           |
+| bounces                          | `bool` |  false  | All      | YES               | 若为 `true`，内容超出滚动视图时滚动到边缘会有弹性效果；为 `false` 则禁用所有弹性效果 | --                                                           |
+| scrollsToTop                     | `bool` |  false  | All      | NO                | 若为 `true`，点击状态栏时滚动视图自动滚动到顶部 | 组件属性继承RNOH scrollview,当前RNOH中的scrollsToTop暂时不支持 |
+| removeClippedSubviews            | `bool` |  true   | All      | NO                | 若为 `true`，会移除屏幕外的子视图，可提升长列表滚动性能 | 组件属性继承RNOH scrollview,当前RNOH中的removeClippedSubviews暂时不支持 |
+| automaticallyAdjustContentInsets | `bool` |  false  | All      | NO                | 设置为 `true` 自动调整内容内边距 | 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持 |
+| scrollEnabled                    | `bool` |  true   | All      | YES               | 启用/禁用滑动操作 | --                                                           |
 
 > @see: http://facebook.github.io/react-native/docs/scrollview.html
 
-#### Supported ScrollResponder
+#### 支持的滚动事件
 
-| Name                | Description                                                 |    Type    |          Params           | platform | HarmonyOS Support |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
 | :------------------ | :---------------------------------------------------------- | :--------: | :-----------------------: | -------- | ----------------- |
-| onScrollBeginDrag   | When animation begins after letting up                      | `function` | `e` / `state` / `context` | All      | YES               |
-| onMomentumScrollEnd | Makes no sense why this occurs first during bounce          | `function` | `e` / `state` / `context` | All      | YES               |
-| onTouchStartCapture | Immediately after `onMomentumScrollEnd`                     | `function` | `e` / `state` / `context` | All      | YES               |
-| onTouchStart        | Same, but bubble phase                                      | `function` | `e` / `state` / `context` | All      | YES               |
-| onTouchEnd          | You could hold the touch start for a long time              | `function` | `e` / `state` / `context` | All      | YES               |
-| onResponderRelease  | When lifting up - you could pause forever before \* lifting | `function` | `e` / `state` / `context` | All      | YES               |
+| onScrollBeginDrag   | `function` | `e` / `state` / `context` | All      | YES               | 开始拖拽滚动时触发 |
+| onMomentumScrollEnd | `function` | `e` / `state` / `context` | All      | YES               | 滚动惯性动画结束时触发 |
+| onTouchStartCapture | `function` | `e` / `state` / `context` | All      | YES               | 触摸开始捕获阶段触发 |
+| onTouchStart        | `function` | `e` / `state` / `context` | All      | YES               | 触摸开始冒泡阶段触发 |
+| onTouchEnd          | `function` | `e` / `state` / `context` | All      | YES               | 触摸结束时触发 |
+| onResponderRelease  | `function` | `e` / `state` / `context` | All      | YES               | 触摸响应释放时触发 |
 
 > 注意：每个ScrollResponder都注入了两个参数：state和context，你可以从params中获取state和context（引用swiper的this），例如：
 
@@ -219,12 +249,12 @@ var swiper = React.createClass({
 
 ### 方法
 
-#### scrollBy(index, animated)
+#### 滚动到(index, animated)
 
-| Name     | Description  |   Type   |   default   | platform | HarmonyOS Support |
+| 名称                           | 参数类型          | 必填          | 平台   | HarmonyOS平台支持    | 描述 |
 | :------- | :----------- | :------: | :---------: | -------- | ----------------- |
-| index    | offset index | `number` | `undefined` | All      | YES               |
-| animated | offset index |  `bool`  |   `true`    | All      | YES               |
+| index    | `number` | `undefined` | All      | YES               | 偏移索引 |
+| animated |  `bool`  |   `true`    | All      | YES               | 偏移索引（是否开启动画） |
 
 ### 遗留问题
 
@@ -233,8 +263,23 @@ var swiper = React.createClass({
 - [ ] 组件属性继承RNOH scrollview,当前RNOH中的automaticallyAdjustContentInsets暂时不支持
 - [ ] 组件轮播图RNOH版本为0.72.13暂时有不居中问题，在RNOH版本为0.72.19上解决
 
-### 其他
+## 其他
 
-### 开源协议
+## 目录结构
+````
+/react-native-swiper  # 项目根目录
+├── example  # 示例工程
+├── harmony              # 鸿蒙适配代码
+│    └─ .gitkeep         # 主程序   
+├── index.js  # 入口文件 
+├── README.md  # 安装使用方法
+                 
+````
 
-本项目基于 [The MIT License (MIT)](https://github.com/leecade/react-native-swiper/blob/master/LICENSE) ，请自由地享受和参与开源。
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://github.com/react-native-oh-library/react-native-swiper/issues)，当然，也非常欢迎提交 [PR](https://github.com/react-native-oh-library/react-native-swiper/pulls) 。
+
+## 开源协议
+
+本项目基于 [MIT License](https://github.com/leecade/react-native-swiper/blob/master/LICENSE) ，请自由地享受和参与开源。

@@ -1,123 +1,45 @@
-> 模板版本：v0.4.0
+> 文档模板：v0.4.1
 
-<p align="center">
-  <h1 align="center"> <code>@react-native-masked-view/masked-view</code> </h1>
-</p>
+# <center>@react-native-masked-view/masked-view</center>
 
-本项目基于 [@react-native-masked-view/masked-view](https://github.com/react-native-masked-view/masked-view) 开发。
+本项目基于 [@react-native-masked-view/masked-view](https://github.com/callstack/masked-view) 开发。
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：`@react-native-ohos/masked-view` 版本所属关系如下：
-
-| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/masked-view | ~0.4.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.82.* | 是 | API12+ | 0.3.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
-| @react-native-ohos/masked-view | ~0.3.3 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.77.* | 否 | API12+ | 0.3.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
-| @react-native-ohos/masked-view | ~0.2.11 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.72.* | 是 | API12+ | 0.2.9 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
-| @react-native-oh-tpl/masked-view@deprecated | <=0.2.9-0.2.2 | [Github Releases(deprecated)](https://github.com/react-native-oh-library/masked-view/releases) | 0.72.* | 否 | API12+ | 0.2.9 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/masked-view) |
+| @react-native-ohos/masked-view | ~ 0.3.2-0.61.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_masked-view/releases) | 0.61.* | 否 | API12+ | 0.3.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/masked-view) |
 
-## 1. 安装与使用
+## 简介
+
+@react-native-masked-view/masked-view 是一个是 React Native 生态中最常用的遮罩（蒙版）视图组件库。<br/>
+
+## 下载安装
+
+ 使用RNOH0.61框架的工程需要根据该文档配置，RNOH0.61框架指导文档：https://gitcode.com/CPF-RN/usage-docs/blob/br_rnoh0.61/zh-cn/rnoh0.61_usage.md
 
 进入到工程目录并输入以下命令：
 
-<!-- tabs:start -->
-
-#### npm
+**npm**
 
 ```bash
 npm install @react-native-ohos/masked-view
 ```
 
-#### yarn
+**yarn**
 
 ```bash
 yarn add @react-native-ohos/masked-view
 ```
-
-<!-- tabs:end -->
-
-下面的代码展示了这个库的基本使用场景：
-
-> [!WARNING] 使用时 import 的库名不变。
-
-```tsx
-import { StyleSheet, Text, View } from 'react-native';
-import MaskedView from '@react-native-masked-view/masked-view';
-
-const MaskedDemo = () => {
-    return (
-        <MaskedView
-            style={styles.maskedView}
-            maskElement={
-                <View style={styles.maskElementView}>
-                    <Text style={styles.maskElementText}>Basic Mask</Text>
-                </View>
-            }
-        > 
-        <View style={{ width:'100%', height: 40, backgroundColor: '#fe4b83' }} />
-        <View style={{ width:'100%', height: 40, backgroundColor: '#F5DD90' }} />
-        </MaskedView>
-    )
-}
-
-const styles = StyleSheet.create({
-    maskedView: {
-        width:'100%',
-        height:'40%'
-    },
-    maskElementView: {
-        backgroundColor: 'transparent',
-        alignItems: 'center',
-        width:'100%',
-        height:'100%',
-        justifyContent: 'center',
-    },
-    maskElementText: {
-        color: "#00ccffff",
-        width:'100%',
-        height:60,
-        fontSize: 50,
-        fontWeight: 'bold',
-    },
-    textView: {
-        fontSize: 20,
-        alignItems: 'center',
-        width:'100%',
-        height:40,
-        flexDirection: 'row',
-        justifyContent: 'center',
-    },
-    text: {
-        color: "#ffee00ff",
-        fontSize: 8,
-        width:'100%',
-        height:40,
-        fontVariant: ['small-caps'],
-        fontWeight: 'bold',
-    },
-});
-
-export default MaskedDemo
-```
-
-## 2. Link
+## Link
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~0.4.3                               |  Yes             |  0.82     |
-| ~0.3.3                               |  No              |  0.77     |
-| ~0.2.11                              |  Yes             |  0.72     |
-| <= 0.2.9-0.2.2@deprecated            |  No              |  0.72     |
+| ~ 0.3.2-0.61.1                              |  No              |  0.61    |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
-如您使用的版本支持 Autolink，并且工程已接入 Autolink，可跳过ManualLink配置。
-
-<details>
-  <summary>ManualLink: 此步骤为手动配置原生依赖项的指导</summary>
-
 首先需要使用 DevEco Studio 打开项目里的 HarmonyOS 工程 `harmony`。
 
-### 2.1. Overrides RN SDK
+### 1. Overrides RN SDK
 
 为了让工程依赖同一个版本的 RN SDK，需要在工程根目录的 `oh-package.json5` 添加 overrides 字段，指向工程需要使用的 RN SDK 版本。替换的版本既可以是一个具体的版本号，也可以是一个模糊版本，还可以是本地存在的 HAR 包或源码目录。
 
@@ -131,7 +53,7 @@ export default MaskedDemo
 }
 ```
 
-### 2.2. 引入原生端代码
+### 2. 引入原生端代码
 
 目前有两种方法：
 
@@ -166,7 +88,7 @@ ohpm install
 
 > [!TIP] 如需使用直接链接源码，请参考[直接链接源码说明](/link-source-code.md)
 
-### 2.3. 配置 CMakeLists 和引入 MaskedPackage
+### 3. 配置 CMakeLists 和引入 MaskedPackage
 
 > 若使用的是 <= 0.2.9-0.2.2 版本，请跳过本章。
 
@@ -229,7 +151,7 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
 }
 ```
 
-### 2.5. 运行
+### 运行
 
 点击右上角的 `sync` 按钮
 
@@ -241,35 +163,228 @@ ohpm install
 ```
 
 然后编译、运行即可。
-</details>
 
-## 3. 约束与限制
+## 约束与限制
 
-### 3.1. 兼容性
+### 兼容性
 
 本文档内容基于以下版本验证通过：
 
-1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
-3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
-4. RNOH: 0.82.1; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+1. RNOH: 0.61; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 
-## 4. 属性
+## 使用示例
+
+下面的代码展示了这个库的基本使用场景：
+
+> [!WARNING] 使用时 import 的库名为 `@react-native-masked-view/masked-view`。
+
+```javascript
+import { StyleSheet, Text, View } from 'react-native';
+import MaskedView from '@react-native-masked-view/masked-view';
+
+const MaskedDemo = () => {
+    return (
+        <MaskedView
+            style={styles.maskedView}
+            maskElement={
+                <View style={styles.maskElementView}>
+                    <Text style={styles.maskElementText}>Basic Mask</Text>
+                </View>
+            }
+        > 
+        <View style={{ width:'100%', height: 40, backgroundColor: '#fe4b83' }} />
+        <View style={{ width:'100%', height: 40, backgroundColor: '#F5DD90' }} />
+        </MaskedView>
+    )
+}
+
+const styles = StyleSheet.create({
+    maskedView: {
+        width:'100%',
+        height:'40%'
+    },
+    maskElementView: {
+        backgroundColor: 'transparent',
+        alignItems: 'center',
+        width:'100%',
+        height:'100%',
+        justifyContent: 'center',
+    },
+    maskElementText: {
+        color: "#00ccffff",
+        width:'100%',
+        height:60,
+        fontSize: 50,
+        fontWeight: 'bold',
+    },
+    textView: {
+        fontSize: 20,
+        alignItems: 'center',
+        width:'100%',
+        height:40,
+        flexDirection: 'row',
+        justifyContent: 'center',
+    },
+    text: {
+        color: "#ffee00ff",
+        fontSize: 8,
+        width:'100%',
+        height:40,
+        fontVariant: ['small-caps'],
+        fontWeight: 'bold',
+    },
+});
+
+export default MaskedDemo
+```
+
+## 使用说明
+
+### masked view 使用说明
+```javascript
+import { StyleSheet, Text, View } from 'react-native';
+import MaskedView from '@react-native-masked-view/masked-view';
+
+ return (
+    <Tester>
+      <TestSuite name="MaskedView">
+        <TestCase
+          tags={['C_API']}
+          itShould="MaskedView for view">
+          <MaskedView
+            style={styles.maskedView}
+            maskElement={
+              <View style={styles.maskElementView}>
+                <Text style={styles.maskElementText}>Basic Mask</Text>
+              </View>
+            }
+          >
+            <View style={{ flex: 1, flexDirection: 'row' }}>
+              <View style={{ width: '25%', height: '100%', backgroundColor: Colors.americanBlue }} />
+              <View style={{ width: '25%', height: '100%', backgroundColor: Colors.khaki }} />
+              <View style={{ width: '25%', height: '100%', backgroundColor: Colors.bittersweet }} />
+              <View style={{ width: '25%', height: '100%', backgroundColor: Colors.chineseWhite }} />
+            </View>
+          </MaskedView>
+        </TestCase>
+        <TestCase
+          tags={['C_API']}
+          itShould="MaskedView for image">
+          <MaskedView
+            style={styles.maskedView}
+            maskElement={
+              <View style={styles.maskElementView}>
+                <Text style={styles.maskElementText}>Basic Mask</Text>
+              </View>
+            }
+          >
+            <Image
+              resizeMode="cover"
+              source={{ uri: 'https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fsafe-img.xhscdn.com%2Fbw1%2F6651224a-b18d-4456-97b8-14c6daad236d%3FimageView2%2F2%2Fw%2F1080%2Fformat%2Fjpg&refer=http%3A%2F%2Fsafe-img.xhscdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto?sec=1694154457&t=37e024c7f8fb33d10e154f32353baf4a' }}
+              style={styles.image}
+            />
+          </MaskedView>
+        </TestCase>
+        <TestCase
+          tags={['C_API']}
+          itShould="MaskedView for test">
+          <MaskedView
+            style={styles.maskedView}
+            maskElement={
+              <View style={styles.maskElementView}>
+                <Text style={styles.maskElementText}>Basic Mask</Text>
+              </View>
+            }
+          >
+            <View style={styles.textView}>
+              <Text style={styles.text}>
+                Dear Doctor Brown, on the night that I go back in time, you will be shot
+                by terrorists. Please take whatever precautions are necessary to prevent
+                this terrible disaster. Your friend, Marty. Over there, on my hope
+                chest. I've never seen purple underwear before, Calvin. They're late. My
+                experiment worked. They're all exactly twenty-five minutes slow. Yeah,
+                gimme a Tab. Remember, fellas, the future is in your hands. If you
+                believe in progress, re-elect Mayor Red Thomas, progress is his middle
+                name. Mayor Red Thomas's progress platform means more jobs, better
+                education, bigger civic improvements, and lower taxes. On election day,
+                cast your vote for a proven leader, re-elect Mayor Red Thomas...
+              </Text>
+            </View>
+          </MaskedView>
+        </TestCase>
+        <TestCase
+          tags={['C_API']}
+          itShould="MaskedView for animated">
+          {!animDone ? <View style={[StyleSheet.absoluteFill, styles.backgroundFillBlue]}></View> : null}
+          <MaskedView
+            style={styles.maskedViewAnim}
+            maskElement={
+              <View style={styles.maskWrapper}>
+                <Animated.Image source={heartImage}
+                  style={[styles.mask]} />
+              </View>
+            }>
+            {!animDone ? <View style={[StyleSheet.absoluteFill, styles.backgroundFillWhite]}></View> : null}
+            <Animated.View style={[styles.loginBox, appScale, appOpacity]}>
+              <TextInput
+                value=""
+                placeholder="Username"
+                placeholderTextColor="#666"
+                style={styles.input}
+              />
+              <TextInput
+                value=""
+                placeholder="Password"
+                placeholderTextColor="#666"
+                secureTextEntry={true}
+                style={styles.input}
+              />
+              <View style={styles.separator} />
+              <Button title="Login" />
+            </Animated.View>
+          </MaskedView>
+        </TestCase>
+      </TestSuite>
+    </Tester>
+  );
+```
+
+
+## 接口说明
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "HarmonyOS Support"列为 yes 表示 HarmonyOS 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                   | Description  | Type               | Required | Platform | HarmonyOS Support |
-| ---------------------- | ------------ | ------------------ | -------- | -------- | ----------------- |
-| `maskElement`          | 遮罩元素     | element            | yes      | All      | yes               |
-| `androidRenderingMode` | 安卓渲染模式 | software, hardware | no       | android  | no                |
-
-## 5. 遗留问题
+| 名称 | 类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述 |
+|------------|------------|----------------------|------|-----|----------------|
+| maskElement | element | yes | All | yes | 遮罩元素 |
+| androidRenderingMode | software, hardware | no | android | no | 安卓渲染模式 |
 
 
-## 6. 其他
+## 遗留问题
 
-## 7. 开源协议
+## 其他
 
-本项目基于 [The MIT License (MIT)](https://github.com/react-native-masked-view/masked-view/blob/master/LICENSE) ，请自由地享受和参与开源。
+## 目录结构
+````
+/masked_view  # 项目根目录
+├── example  # 示例工程
+├── harmony              # 鸿蒙适配代码
+│    └─ masked-view.har          # har包
+│    └─ masked-view                  # 鸿蒙适配核心代码
+│          └─ index.ets    # 鸿蒙适配代码入口    
+│          └─ src/main/cpp  
+│              └─ MaskedViewStackNode  # masked_view组件   
+├── js              # 鸿蒙入口代码
+│   └─ index.ets    # 鸿蒙适配代码入口  
+├── README.md  # 安装使用方法              
+````
+
+## 贡献代码
+
+使用过程中发现任何问题都可以提交 [Issue](https://gitcode.com/openharmony-sig/rntpc_masked-view/issues)，当然，也非常欢迎提交 [PR](https://gitcode.com/openharmony-sig/rntpc_masked-view/pulls) 。
+
+## 开源协议
+
+本项目基于 [MIT License](https://github.com/callstack/masked-view/blob/master/LICENSE) ，请自由地享受和参与开源。
