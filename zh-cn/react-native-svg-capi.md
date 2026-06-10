@@ -6,7 +6,7 @@
 
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-svg | ~ 15.12.0-0.61.1 | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-svg/releases) | 0.61.* | 否 | API15+ | 15.12.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-svg) |
+| @react-native-ohos/react-native-svg | ~15.12.1| [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-svg/releases) | 0.61.* | 否 | API15+ | 15.12.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-svg) |
 
 ## 简介
 
@@ -35,7 +35,7 @@ yarn add @react-native-ohos/react-native-svg
 
 |                                      | 是否支持autolink | RN框架版本 |
 |----------------------------|-----------------|------------|
-| ~ 15.12.0-0.61.1            |  No              |  0.61     |
+| ~15.12.1            |  No              |  0.61     |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 

@@ -6,7 +6,7 @@ This project is based on [react-native-svg](https://github.com/software-mansion/
 
 | Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | Compilation API Version | Community Baseline Version | npm Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-svg | ~ 15.12.0-0.61.1  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-svg/releases) | 0.61.* | No | API15+ | 15.12.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-svg) |
+| @react-native-ohos/react-native-svg | ~15.12.1  | [Gitcode Releases](https://gitcode.com/openharmony-sig/rntpc_react-native-svg/releases) | 0.61.* | No | API15+ | 15.12.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-svg) |
 
 ## Introduction
 
@@ -34,8 +34,8 @@ yarn add @react-native-ohos/react-native-svg
 ## Link
 
 |                      | Supports Autolink | RN Framework Version |
-|---------------------------|-----------------|------------|
-| ~ 15.12.0-0.61.1          |  No              |  0.61        |
+|---------------------|-----------------|------------|
+| ~15.12.1         |  No              |  0.61        |
 
 Projects using Autolink need to configure according to this document. Autolink framework guide: https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/en/Autolinking.md
 
