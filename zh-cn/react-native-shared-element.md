@@ -388,6 +388,7 @@ ohpm install
 | ------------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
 | children      | 设置或取消设置节点句柄的事件处理程序                            | element  | yes      | ALL      | yes               |
 | onNode        | 设置或取消设置节点句柄的事件处理程序            | function | yes      | ALL      | yes               |
+| nodeFromRef        | 从ref获取共享元素节点            | function | yes      | ALL      | yes               |
 | View props... | View 支持的其他属性                                | NA       | yes      | ALL      | yes               |
 
 ### SharedElementTransition

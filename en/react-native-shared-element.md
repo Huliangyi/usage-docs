@@ -385,6 +385,7 @@ Verified in the following versions:
 | ------------- | ------------------------------------------------------------ | -------- | -------- | -------- | ----------------- |
 | children      | A single child component, which must map to a real view in the native view hierarchy | element  | yes      | ALL      | yes               |
 | onNode        | Event handler that sets or unsets the node-handle            | function | yes      | ALL      | yes               |
+| nodeFromRef        | Retrieve the shared element node from a ref            | function | yes      | ALL      | yes               |
 | View props... | Other props supported by View                                | NA       | yes      | ALL      | yes               |
 
 ### SharedElementTransition
