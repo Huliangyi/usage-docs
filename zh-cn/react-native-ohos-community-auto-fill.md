@@ -129,6 +129,7 @@ React-Native 侧 TextInput 组件接收的 [textContentType](https://reactnative
 // 1、textContentType配置项name和（familyName，givenName）不能同时在同一个表单中使用（在护照信息场景中可以同时使用）。
 // 2、nickName、organization、taxId不能保存，可以智能填充，前提是登陆的华为账号需要实名制，并且设置昵称、公司名称、公司税号
 // 3、licensePlate使用的前提是登陆的华为账号需要实名制，并且要先在智能填充的历史表单中添加一条华为账号本人的数据（姓名+邮箱，姓名为实名制中的真实姓名）
+// 4、以下字段从 API 18 开始支持，低于 API 18 的设备上保存或填充可能无效：passportNumber（护照号）、validity（护照有效期）、issueAt（签发地）、organization（公司名称）、taxId（公司税号）、licensePlate（车牌号）。
 {
     "countryName": COUNTRY_ADDRESS, // 国家
     "fullStreetAddress": FULL_STREET_ADDRESS, // 详细地址
@@ -140,15 +141,15 @@ React-Native 侧 TextInput 组件接收的 [textContentType](https://reactnative
     "idCardNumber":ID_CARD_NUMBER,//身份证号
     "familyName":PERSON_LAST_NAME,//姓氏
     "givenName":PERSON_FIRST_NAME,//名字
-    "passportNumber":PASSPORT_NUMBER,//护照号
-    "validity":VALIDITY,//有效期至
-    "issueAt":ISSUE_AT,//签发地
+    "passportNumber":PASSPORT_NUMBER,//护照号，API 18+
+    "validity":VALIDITY,//有效期至，API 18+
+    "issueAt":ISSUE_AT,//签发地，API 18+
     "nickName":NICKNAME,//昵称
     "formatAddress":FORMAT_ADDRESS,//全量地址
     "detailInfoWithoutStreet":DETAIL_INFO_WITHOUT_STREET,//详细地址
-    "licensePlate":LICENSE_PLATE,//车牌号
-    "organization":ORGANIZATION,//公司名称
-    "taxId":TAX_ID,//公司税号
+    "licensePlate":LICENSE_PLATE,//车牌号，API 18+
+    "organization":ORGANIZATION,//公司名称，API 18+
+    "taxId":TAX_ID,//公司税号，API 18+
 }
 ```
 
