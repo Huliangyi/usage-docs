@@ -6,7 +6,7 @@ This project is based on [react-native-shadow](https://github.com/879479119/reac
 
 | Third-party Library Name | Third-party Library Version | Release Information | Supported RN Version | Autolink | Compile API Version | Community Baseline Version | NPM Address |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-shadow |  ~ 1.2.3    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-shadow/releases?presetConfig={%22tags%22:3,%22release%22:0}) | 0.61.* | No | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shadow) |
+| @react-native-ohos/react-native-shadow |  ~ 1.2.2-0.61.1    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-shadow/releases?presetConfig={%22tags%22:3,%22release%22:0}) | 0.61.* | No | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shadow) |
 
 ## Introduction
 
@@ -34,7 +34,7 @@ yarn add @react-native-ohos/react-native-shadow
 
 |                                      | Whether to support autolink | RN framework version |
 |--------------------------------------|-----------------|------------|
-| ~ 1.2.3                               |  No              |  0.61    |
+| ~ 1.2.2-0.61.1                       |  No             |  0.61      |
 
 This library's HarmonyOS side implementation depends on the native code of react-native-svg. If this library has already been introduced in the HarmonyOS project, there is no need to introduce it again, and you can skip the steps in this section and use it directly.
 

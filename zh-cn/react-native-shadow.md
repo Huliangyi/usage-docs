@@ -6,7 +6,7 @@
 
 | 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
 | ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/react-native-shadow |  ~ 1.2.3    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-shadow/releases?presetConfig={%22tags%22:3,%22release%22:0}) | 0.61.* | 否 | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shadow) |
+| @react-native-ohos/react-native-shadow |  ~ 1.2.2-0.61.1    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_react-native-shadow/releases?presetConfig={%22tags%22:3,%22release%22:0}) | 0.61.* | 否 | API12+ | 1.2.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/react-native-shadow) |
 
 ## 简介
 
@@ -33,7 +33,7 @@ yarn add @react-native-ohos/react-native-shadow
 
 |                                      | 是否支持autolink | RN框架版本 |
 |--------------------------------------|-----------------|------------|
-| ~ 1.2.3                               |  No              |  0.61    |
+| ~ 1.2.2-0.61.1                       |  No             |  0.61      |
 
 本库HarmonyOS侧实现依赖 react-native-svg 的原生端代码，如已在HarmonyOS工程中引入过该库，则无需再次引入，可跳过本章节步骤，直接使用。
 

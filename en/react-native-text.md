@@ -70,12 +70,12 @@ export default WelcomeText;
 | Name | Parameter | Required | Platform | HarmonyOS Support | Description |
 |------|---------|------|------|------------------|------|
 | ScalableText | ScalableTextProps | Yes | All | Yes | Text component for automatically scaling font size |
-| style | TextStyle | No | All | Yes | Text Style |
 
 **ScalableTextProps**
 | Name | Type | Required | Platform | HarmonyOS Support | Description |
 |-----|---------|------|------|------------------|--------|
 | deviceBaseWidth | number | No | All | Yes | Reference device width (logical pixels), used to calculate scaling ratio |
+| style | TextStyle | No | All | Yes | Text Style |
 
 ### Function
 

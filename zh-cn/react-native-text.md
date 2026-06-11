@@ -70,12 +70,12 @@ export default WelcomeText;
 | 名称 | 参数类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述 |
 |------|---------|------|------|------------------|------|
 | ScalableText | ScalableTextProps | Yes | All | Yes | 自动缩放字体大小的 Text 组件 |
-| style | TextStyle | No | All | Yes | 文本样式 |
 
 **ScalableTextProps**
 | 名称 | 类型 | 必填 | 平台 | HarmonyOS平台支持 | 描述 |
 |-----|---------|------|------|-----------------|------|
 | deviceBaseWidth | number | No | All | Yes | 基准设备宽度（逻辑像素），用于计算缩放比例 |
+| style | TextStyle | No | All | Yes | 文本样式 |
 
 ### 函数
 
