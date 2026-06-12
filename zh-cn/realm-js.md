@@ -3,15 +3,22 @@
 <p align="center">
   <h1 align="center"> <code>realm-js</code> </h1>
 </p>
-本项目基于 [realm-js](https://github.com/realm/realm-js) 开发。
+<p align="center">
+    <a href="https://github.com/realm/realm-js">
+        <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20harmony%20-lightgrey.svg" alt="Supported platforms" />
+    </a>
+    <a href="https://github.com/realm/realm-js/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" />
+    </a>
+</p>
 
-该第三方库的仓库已迁移至 Gitcode，且支持直接从 npm 下载，新的包名为：@react-native-ohos/realm 版本所属关系如下：
-| 三方库名称    | 三方库版本    | 发布信息     | 支持RN版本    | Autolink     | 编译API版本     | 社区基线版本    | npm地址                |
-| ------------ | ------------ | ------------------------------ | ------------- | ------------- |------------------------ | ------------- | ------------- |
-| @react-native-ohos/realm | ~ 12.14.2    | [Github Releases](https://github.com/react-native-oh-library/realm-js/releases) | 0.77.* | 否 | API12+ | 12.14.2 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) | 
-| @react-native-ohos/realm | ~ 12.13.2    | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_realm-js/releases) | 0.72.* | 是 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) | 
-| @react-native-oh-tpl/realm | <= 12.13.1-0.0.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/realm-js/releases) | 0.72.* | 否 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/realm) | 
+本项目基于[realm-js](https://github.com/realm/realm-js) 开发
 
+| 三方库名称 | 三方库版本 | 发布信息 | 支持RN版本 | Autolink | 编译API版本 | 社区基线版本 | npm地址 |
+| - | - | - | - | - | - | - | - |
+| @react-native-ohos/realm | ~12.14.2 | [Github Releases](https://github.com/react-native-oh-library/realm-js/releases) | 0.77.* / 0.82.* | 是 | API12+ | 12.15.0 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) |
+| @react-native-ohos/realm | ~12.13.2 | [Gitcode Releases](https://gitcode.com/OpenHarmony-RN/rntpc_realm-js/releases) | 0.72.* | 是 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-ohos/realm) |
+| @react-native-oh-tpl/realm | <= 12.13.1-0.0.7@deprecated | [Github Releases(deprecated)](https://github.com/react-native-oh-library/realm-js/releases) | 0.72.* | 否 | API12+ | 12.13.1 | [Npm Address](https://www.npmjs.com/package/@react-native-oh-tpl/realm) |
 
 ## 1. 安装与使用
 
@@ -119,11 +126,11 @@ function TaskApp() {
 
 ## 2. Link
 
-|                                      | 是否支持autolink       | RN框架版本           |
-|--------------------------------------|-----------------------|----------------------|
-| ~12.14.2                             |  No                   |  0.77                |
-| ~12.13.2                               |  Yes                  |  0.72                |
-| <= 12.13.1-0.0.7@deprecated                  |  No                   |  0.72                |
+| | 是否支持autolink | RN框架版本 |
+| - | - | - |
+| ~12.14.2 | 是 | 0.77 / 0.82 |
+| ~12.13.2 | 是 | 0.72 |
+| <= 12.13.1-0.0.7@deprecated | 否 | 0.72 |
 
 使用AutoLink的工程需要根据该文档配置，Autolink框架指导文档：https://gitcode.com/openharmony-sig/ohos_react_native/blob/master/docs/zh-cn/Autolinking.md
 
@@ -255,17 +262,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 ```
 </details>
 
-### 2.5 必要的配置项
-
-> [!TIP] 该配置的内容无法通过autolink自动生成，始终需要手动配置。
-
-**(1) 在 entry/src/main/cpp/CMakeLists.txt 添加配置**
-
-```
-+ set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../node_modules")
-```
-
-### 2.6. 运行
+### 2.5 运行
 
 点击右上角的 `sync` 按钮
 
@@ -289,6 +286,7 @@ ohpm install
 1. RNOH: 0.72.96; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
 2. RNOH: 0.72.33; SDK: HarmonyOS NEXT B1; IDE: DevEco Studio: 5.0.3.900; ROM: Next.0.0.71;
 3. RNOH: 0.77.18; SDK: HarmonyOS 6.0.0 Release SDK; IDE: DevEco Studio 6.0.0.858; ROM: 6.0.0.112;
+4. RNOH: 0.82.1; SDK: HarmonyOS API Version 21 Release SDK; IDE: DevEco Studio 6.0.1.260; ROM: 6.0.0.130;
 
 ## 4. API
 
